@@ -15,7 +15,7 @@
  */
 
 import { AttributeError, InvalidOperation, KeyError, OverflowError, PyTypeError, ValueError } from "../engine/errors.ts";
-import { PyFloat, floatRepr, isPyNumber } from "./python_json.ts";
+import { PyFloat, checkIntegerDigits, floatRepr, isPyNumber } from "./python_json.ts";
 import unicode from "./unicode15.json" with { type: "json" };
 
 // Characters for which Python's str.isspace() is true.
@@ -208,8 +208,11 @@ function pyIntFromString(text: string, base: number, original: string): bigint {
   const valid = body.length > 0 && !body.startsWith("_") && !body.endsWith("_") && !body.includes("__") &&
     Array.from(body.replace(/_/g, "").toLowerCase()).every((char) => alphabet.includes(char));
   if (!valid) throw new ValueError(`invalid literal for int() with base ${base}: ${[...reprString(original)].slice(0, 200).join("")}`);
+  const digits = body.replace(/_/g, "").toLowerCase();
+  // The limit does not apply to powers of two.
+  if ((base & (base - 1)) !== 0) checkIntegerDigits(digits.length);
   let result = 0n;
-  for (const char of body.replace(/_/g, "").toLowerCase()) result = result * BigInt(base) + BigInt(alphabet.indexOf(char));
+  for (const char of digits) result = result * BigInt(base) + BigInt(alphabet.indexOf(char));
   return negative ? -result : result;
 }
 

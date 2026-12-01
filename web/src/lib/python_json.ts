@@ -107,6 +107,16 @@ const MAX_HOOK_DEPTH = 9995;
 /** `sys.int_info.default_max_str_digits`. It only applies to integers. */
 const MAX_INTEGER_DIGITS = 4300;
 
+/** The error of Python for an integer in a text with too many digits. */
+export function checkIntegerDigits(digits: number): void {
+  if (digits > MAX_INTEGER_DIGITS) {
+    throw new ValueError(
+      `Exceeds the limit (${MAX_INTEGER_DIGITS} digits) for integer string conversion: value has ${digits} ` +
+        "digits; use sys.set_int_max_str_digits() to increase the limit",
+    );
+  }
+}
+
 /** An array or object that has not ended yet. */
 type Container =
   | { kind: "array"; items: JsonValue[] }
@@ -238,13 +248,7 @@ class Parser {
     if (!match) throw this.error("Expecting value", start);
     this.position = NUMBER.lastIndex;
     if (match[2] !== undefined || match[3] !== undefined) return pyFloat(Number(match[0]));
-    const digits = match[1]!.length - (match[1]!.startsWith("-") ? 1 : 0);
-    if (digits > MAX_INTEGER_DIGITS) {
-      throw new ValueError(
-        `Exceeds the limit (${MAX_INTEGER_DIGITS} digits) for integer string conversion: value has ${digits} ` +
-          "digits; use sys.set_int_max_str_digits() to increase the limit",
-      );
-    }
+    checkIntegerDigits(match[1]!.length - (match[1]!.startsWith("-") ? 1 : 0));
     const integer = Number(match[1]);
     if (!Number.isSafeInteger(integer)) return BigInt(match[1]!);
     return integer === 0 ? 0 : integer;
