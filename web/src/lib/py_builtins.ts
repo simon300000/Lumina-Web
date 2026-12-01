@@ -258,7 +258,7 @@ export function formatFixed(value: number, digits: number): string {
   return negative ? `-${text}` : text;
 }
 
-const DECIMAL_FINITE = /^([+-]?)(?:([0-9](?:_?[0-9])*)(?:\.([0-9](?:_?[0-9])*)?)?|\.([0-9](?:_?[0-9])*))(?:[eE]([+-]?[0-9](?:_?[0-9])*))?$/;
+const DECIMAL_FINITE = /^([+-]?)(?:([0-9]+)(?:\.([0-9]*))?|\.([0-9]+))(?:[eE]([+-]?[0-9]+))?$/;
 const DECIMAL_SPECIAL = /^([+-]?)(inf|infinity|nan|snan)([0-9]*)$/i;
 
 /**
@@ -266,7 +266,8 @@ const DECIMAL_SPECIAL = /^([+-]?)(inf|infinity|nan|snan)([0-9]*)$/i;
  * (28 digits, round half even). Returns null when `Decimal(text)` raises.
  */
 export function decimalNormalizedFixed(text: string): string | null {
-  const body = pyStrip(text);
+  // mpdecimal removes underscores anywhere in the text.
+  const body = pyStrip(text).replaceAll("_", "");
   const special = DECIMAL_SPECIAL.exec(body);
   if (special) {
     const kind = special[2]!.toLowerCase();
@@ -319,4 +320,22 @@ export function deepcopyJson<T>(value: T): T {
     Object.defineProperty(copy, key, { value: deepcopyJson(item), writable: true, enumerable: true, configurable: true });
   }
   return copy as T;
+}
+
+/** Iterate like a Python `for` loop over a list, str or dict (keys); TypeError otherwise. */
+export function pyIterate(value: any): any[] {
+  if (Array.isArray(value)) return value;
+  if (typeof value === "string") return Array.from(value);
+  if (value instanceof PyFloat) throw pyTypeError("'float' object is not iterable");
+  if (value !== null && typeof value === "object") return value instanceof Map ? [...value.keys()] : Object.keys(value);
+  throw pyTypeError(`'${pyTypeName(value)}' object is not iterable`);
+}
+
+/** `mapping[key]`: raises KeyError when the key is missing. */
+export function pyGetItem(mapping: any, key: string): any {
+  if (mapping === null || typeof mapping !== "object" || Array.isArray(mapping)) {
+    throw pyTypeError(`${pyTypeName(mapping)} indices must be integers or slices, not str`);
+  }
+  if (!Object.prototype.hasOwnProperty.call(mapping, key)) throw pyKeyError(key);
+  return mapping[key];
 }

@@ -1,0 +1,39 @@
+{
+ "generator": "gen_machine_registry.py",
+ "source": "upstream @ ec3df716 (Lumina-Layers), machine_registry/*, config.py, utils/slicer_3mf_support.py",
+ "license": "AGPL-3.0-only (reference output)",
+ "files": {
+  "config_cases.json": {
+   "bytes": 77980,
+   "sha256": "4259244e80061616e81d03b1d2277dd94727e663722f5f10b6872df4f08257b9"
+  },
+  "process_overlay_cases.json": {
+   "bytes": 181965,
+   "sha256": "64c022c6384fbf2e46c02583a8d3838feea04119073bb35a12b0706fe2d8b782"
+  },
+  "prusa_catalog.json": {
+   "bytes": 31197,
+   "sha256": "b40ea8ef11fb00ec8b43a347557e024fd9567db255bd2a6535790cdaae6da84e"
+  },
+  "prusa_picker_assets.json": {
+   "bytes": 3017,
+   "sha256": "1a92122b1f8b74dea2b34566cade323dfc855300315700c68b3a2326e6a61db8"
+  },
+  "registry_cases.json": {
+   "bytes": 1090750,
+   "sha256": "7b800d44fed30950cc7a0dff50ca324f5a656164583ff853dbc5cdbd4444f4d6"
+  },
+  "registry_devices.json": {
+   "bytes": 510381,
+   "sha256": "8954e9466e303f46f4ebbd82cba8ca599ca1e42d93802a4a565485855084fd27"
+  },
+  "slicer_3mf_support_cases.json": {
+   "bytes": 980907,
+   "sha256": "97a513ce9a81754796870ed88edbd5c313b99b02cfa51aa960088f6df1b02d2c"
+  },
+  "template_material_mapping_cases.json": {
+   "bytes": 36680,
+   "sha256": "8da6c009e2412ace9e8ddf98355d4674ce3aed5f1df0d61f6ecafa9d50258063"
+  }
+ }
+}

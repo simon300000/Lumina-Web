@@ -28,11 +28,13 @@ import {
   PyException,
   pyBool,
   pyFloatValue,
+  pyGetItem,
   pyInt,
+  pyIterate,
   pyStrip,
   pyValueError,
 } from "../lib/py_builtins.ts";
-import { toNumber } from "../lib/python_json.ts";
+import { PyFloat, pyFloat, toNumber } from "../lib/python_json.ts";
 
 /** The part of the structured logger this module uses. */
 export interface WarningLogger {
@@ -40,7 +42,7 @@ export interface WarningLogger {
 }
 
 // Preserve the established logger name for the existing placement event contract
-// ("utils.bambu_3mf_writer"); the engine may replace the default console logger.
+// ("lumina.utils.bambu_3mf_writer"); the engine may replace the default console logger.
 let log: WarningLogger = {
   warning(message, { extra }) {
     console.warn(message, extra);
@@ -150,12 +152,18 @@ export function resolveExportDevice(options: {
 }
 
 function point(value: any): [number, number] {
-  return [toNumber(value[0]), toNumber(value[1])];
+  // `tuple(point)` keeps every coordinate of the point.
+  return pyIterate(value).map(toNumber) as unknown as [number, number];
 }
 
-function polygon(value: any[]): [number, number][] {
-  return Array.from(value, point);
+function polygon(value: any): [number, number][] {
+  return pyIterate(value).map(point);
 }
+
+const req = pyGetItem;
+
+/** Python passes layout values through unchanged; PyFloat/bigint become plain numbers. */
+const num = (value: any): any => (value instanceof PyFloat ? value.value : typeof value === "bigint" ? Number(value) : value);
 
 /**
  * Build placement input from decoded layout and geometry facts.
@@ -176,22 +184,22 @@ export function buildWipeTowerPlacementRequest(
 ): WipeTowerPlacementRequest | null {
   const { modelBounds, modelHeight, materialCount, printerId, slicer, nozzleSize } = options;
   const process = options.processLayout ?? layout;
-  const printableArea = polygon(layout["printable_area"]);
+  const printableArea = polygon(req(layout, "printable_area"));
   if (printableArea.length < 3) return null;
 
   const usesAnycubicTowerInterface = slicer === "AnycubicSlicerNext";
   const usesNativeTowerEnvelope = usesAnycubicTowerInterface;
-  const usesRibWall = layout["uses_rib_wall"];
-  const towerBrim = pyBool(layout["tower_brim_auto"])
+  const usesRibWall = req(layout, "uses_rib_wall");
+  const towerBrim = pyBool(req(layout, "tower_brim_auto"))
     ? pyMin2(8.0, (pyMax2(0.0, modelHeight) / 100.0) * 8.0)
-    : toNumber(layout["tower_brim_width"]);
-  let layerHeight = toNumber(process["layer_height"]);
+    : num(req(layout, "tower_brim_width"));
+  let layerHeight = num(req(process, "layer_height"));
   const firstLayerValue = Object.prototype.hasOwnProperty.call(process, "initial_layer_height")
-    ? process["initial_layer_height"]
+    ? req(process, "initial_layer_height")
     : null;
-  if (slicer === "BambuStudio" && pyBool(firstLayerValue) && toNumber(firstLayerValue) > 0) {
+  if (slicer === "BambuStudio" && pyBool(firstLayerValue) && num(firstLayerValue) > 0) {
     // The tower footprint must also hold the purge on its first layer.
-    layerHeight = pyMin2(layerHeight, toNumber(firstLayerValue));
+    layerHeight = pyMin2(layerHeight, num(firstLayerValue));
   }
   if (options.coatingLayerHeightMm !== null && options.coatingLayerHeightMm !== undefined) {
     layerHeight = pyMin2(layerHeight, options.coatingLayerHeightMm);
@@ -201,27 +209,27 @@ export function buildWipeTowerPlacementRequest(
   const squareRibBodyValue = optional("tower_square_rib_body", null);
   return createWipeTowerPlacementRequest({
     printableArea,
-    bedExclusions: Array.from(layout["bed_exclusions"], (item: any) => polygon(item)),
-    extruderPrintableAreas: Array.from(layout["extruder_printable_areas"], (item: any) => polygon(item)),
+    bedExclusions: pyIterate(req(layout, "bed_exclusions")).map(polygon),
+    extruderPrintableAreas: pyIterate(req(layout, "extruder_printable_areas")).map(polygon),
     modelBounds,
     modelHeight: pyMax2(0.0, pyFloatValue(modelHeight)),
-    modelBrim: toNumber(process["model_brim"]),
+    modelBrim: num(req(process, "model_brim")),
     materialCount: pyMax2(1, Number(pyInt(materialCount))),
     layerHeight,
     nozzleDiameter: pyMax2(0.1, pyFloatValue(nozzleSize)),
-    purgeVolume: toNumber(layout["purge_volume"]),
+    purgeVolume: num(req(layout, "purge_volume")),
     toolPurgeVolumes: Array.from(optional("tower_tool_purge_volumes", []), (value: any) => toNumber(value)),
-    towerX: toNumber(layout["tower_x"]),
-    towerY: toNumber(layout["tower_y"]),
-    towerWidth: toNumber(layout["tower_width"]),
-    towerRotation: toNumber(layout["tower_rotation"]),
+    towerX: num(req(layout, "tower_x")),
+    towerY: num(req(layout, "tower_y")),
+    towerWidth: num(req(layout, "tower_width")),
+    towerRotation: num(req(layout, "tower_rotation")),
     towerBrim: usesNativeTowerEnvelope ? 0.0 : towerBrim,
-    towerInfillSpacingRatio: toNumber(layout["tower_infill_spacing_ratio"]),
+    towerInfillSpacingRatio: num(req(layout, "tower_infill_spacing_ratio")),
     cyclicToolchanges: pyBool(optional("tower_cyclic_toolchanges", false)),
     towerWallTypes: Array.from(optional("tower_wall_types", [])),
     towerRibWidth:
-      pyBool(usesRibWall) && !usesNativeTowerEnvelope ? toNumber(layout["tower_rib_width"]) : 0.0,
-    towerExtraRibLength: toNumber(layout["tower_extra_rib_length"]),
+      pyBool(usesRibWall) && !usesNativeTowerEnvelope ? num(req(layout, "tower_rib_width")) : 0.0,
+    towerExtraRibLength: num(req(layout, "tower_extra_rib_length")),
     // `uses_rib_wall and (...)` keeps a falsy uses_rib_wall value as is.
     towerSquareRibBody: (pyBool(usesRibWall)
       ? squareRibBodyValue !== null
@@ -231,12 +239,12 @@ export function buildWipeTowerPlacementRequest(
     towerPreviewXGuardEnabled: pyBool(optional("tower_preview_x_guard_enabled", false)),
     towerPreviewXGuardMargin: pyMax2(
       0.0,
-      pyFloatValue(pyBool(optional("tower_preview_x_guard_margin", null)) ? layout["tower_preview_x_guard_margin"] : 0.0),
+      pyFloatValue(pyBool(optional("tower_preview_x_guard_margin", null)) ? req(layout, "tower_preview_x_guard_margin") : 0.0),
     ),
-    extruderCount: Number(pyInt(layout["extruder_count"])),
-    nozzleChangeVolume: toNumber(optional("nozzle_change_volume", 0.0)),
+    extruderCount: Number(pyInt(req(layout, "extruder_count"))),
+    nozzleChangeVolume: num(optional("nozzle_change_volume", 0.0)),
     separateMaterialBands: slicer === "BambuStudio",
-    filamentChangeVolume: toNumber(layout["filament_change_volume"]),
+    filamentChangeVolume: num(req(layout, "filament_change_volume")),
     modelTowerClearance: 8.0,
     edgeClearance: usesNativeTowerEnvelope ? 0.0 : 2.0,
     preferredEdgeClearance: 4.0,
@@ -255,9 +263,9 @@ export function buildWipeTowerPatchSettings(placement: WipeTowerPlacementResult 
   if (placement === null || !placement.placementAvailable) return {};
   const settings: Record<string, any> = {
     enabled: true,
-    width_mm: placement.towerWidth,
-    rotation_deg: placement.towerRotation,
-    positions: [{ plate_index: 0, x_mm: placement.towerX, y_mm: placement.towerY }],
+    width_mm: pyFloat(placement.towerWidth),
+    rotation_deg: pyFloat(placement.towerRotation),
+    positions: [{ plate_index: 0, x_mm: pyFloat(placement.towerX), y_mm: pyFloat(placement.towerY) }],
   };
   if (placement.towerWallType !== null) settings["wall_type"] = placement.towerWallType;
   return settings;
@@ -315,10 +323,10 @@ export function buildWipeTowerPlacementMetadataPayload(
       requires_manual_adjustment: true,
       warning_code: WIPE_TOWER_MANUAL_WARNING_CODE,
       reason: placement.reason,
-      model_size_mm: [placement.modelBounds.width, placement.modelBounds.height],
-      reserved_envelope_mm: [placement.modelOuterBounds.width, placement.modelOuterBounds.height],
+      model_size_mm: [pyFloat(placement.modelBounds.width), pyFloat(placement.modelBounds.height)],
+      reserved_envelope_mm: [pyFloat(placement.modelOuterBounds.width), pyFloat(placement.modelOuterBounds.height)],
       envelope_policy: "axis_aligned_bounds_with_full_brim_allowance",
-      printable_bounds_mm: placement.bedBounds ? [placement.bedBounds.width, placement.bedBounds.height] : null,
+      printable_bounds_mm: placement.bedBounds ? [pyFloat(placement.bedBounds.width), pyFloat(placement.bedBounds.height)] : null,
     };
   }
   return {
@@ -331,30 +339,30 @@ export function buildWipeTowerPlacementMetadataPayload(
     requires_manual_adjustment: placement.requiresManualAdjustment,
     warning_code: placement.warningCode,
     reason: placement.reason,
-    model_translation_mm: [...placement.modelTranslation],
+    model_translation_mm: placement.modelTranslation.map(pyFloat),
     model_bounds_mm: [
-      placement.modelBounds.left,
-      placement.modelBounds.bottom,
-      placement.modelBounds.right,
-      placement.modelBounds.top,
+      pyFloat(placement.modelBounds.left),
+      pyFloat(placement.modelBounds.bottom),
+      pyFloat(placement.modelBounds.right),
+      pyFloat(placement.modelBounds.top),
     ],
     model_outer_bounds_mm: [
-      placement.modelOuterBounds.left,
-      placement.modelOuterBounds.bottom,
-      placement.modelOuterBounds.right,
-      placement.modelOuterBounds.top,
+      pyFloat(placement.modelOuterBounds.left),
+      pyFloat(placement.modelOuterBounds.bottom),
+      pyFloat(placement.modelOuterBounds.right),
+      pyFloat(placement.modelOuterBounds.top),
     ],
     tower: {
-      x_mm: placement.towerX,
-      y_mm: placement.towerY,
-      width_mm: placement.towerWidth,
-      estimated_depth_mm: placement.towerDepth,
-      rotation_deg: placement.towerRotation,
+      x_mm: pyFloat(placement.towerX),
+      y_mm: pyFloat(placement.towerY),
+      width_mm: pyFloat(placement.towerWidth),
+      estimated_depth_mm: pyFloat(placement.towerDepth),
+      rotation_deg: pyFloat(placement.towerRotation),
       outer_bounds_mm: [
-        placement.towerOuterBounds.left,
-        placement.towerOuterBounds.bottom,
-        placement.towerOuterBounds.right,
-        placement.towerOuterBounds.top,
+        pyFloat(placement.towerOuterBounds.left),
+        pyFloat(placement.towerOuterBounds.bottom),
+        pyFloat(placement.towerOuterBounds.right),
+        pyFloat(placement.towerOuterBounds.top),
       ],
     },
   };

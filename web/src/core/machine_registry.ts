@@ -15,6 +15,8 @@ import {
   pyInt,
   pyKeyError,
   pyRepr,
+  pyGetItem,
+  pyIterate,
   pyStr,
   pyStrip,
   pyTypeError,
@@ -208,7 +210,7 @@ export function validateDeviceProfileSelection(
   }
   if (!printerMatches) {
     throw new MachineRegistrySelectionError(
-      `Machine registry device profile does not match requested printer: ${deviceProfileId} != ${printerId}`,
+      `Machine registry device profile does not match requested printer: ${pyStr(deviceProfileId)} != ${pyStr(printerId)}`,
     );
   }
 
@@ -238,23 +240,12 @@ function requireMapping(value: any, label: string): Mapping {
   return value as Mapping;
 }
 
-/** `mapping[key]`: raises KeyError when missing. */
-function item(mapping: Mapping, key: string): any {
-  if (!hasOwn(mapping, key)) throw pyKeyError(key);
-  return mapping[key];
-}
+const item = pyGetItem;
+const iterate = pyIterate;
 
 /** `mapping.get(key, fallback)`. */
 function get(mapping: Mapping, key: string, fallback: any = null): any {
   return hasOwn(mapping, key) ? mapping[key] : fallback;
-}
-
-function iterate(value: any): any[] {
-  if (Array.isArray(value)) return value;
-  if (typeof value === "string") return Array.from(value);
-  if (value !== null && typeof value === "object" && !(value instanceof PyFloat)) return Object.keys(value);
-  const typeName = value === null ? "NoneType" : typeof value === "boolean" ? "bool" : typeof value === "string" ? "str" : "int";
-  throw pyTypeError(`'${typeName}' object is not iterable`);
 }
 
 function intValue(value: any): number {

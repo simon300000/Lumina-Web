@@ -121,7 +121,19 @@ function profile(
   fields: Omit<PrinterProfile, "thumbnail" | "supportedNozzleSizes"> &
     Partial<Pick<PrinterProfile, "thumbnail" | "supportedNozzleSizes">>,
 ): PrinterProfile {
-  return { thumbnail: "", supportedNozzleSizes: ["0.2", "0.4"], ...fields };
+  // Fields in the order of the Python dataclass.
+  return {
+    id: fields.id,
+    displayName: fields.displayName,
+    brand: fields.brand,
+    bedWidth: fields.bedWidth,
+    bedDepth: fields.bedDepth,
+    bedHeight: fields.bedHeight,
+    nozzleCount: fields.nozzleCount,
+    isDualHead: fields.isDualHead,
+    thumbnail: fields.thumbnail ?? "",
+    supportedNozzleSizes: fields.supportedNozzleSizes ?? ["0.2", "0.4"],
+  };
 }
 
 // Supported slicer software list
