@@ -11,9 +11,9 @@ import {
 import { rint, roundDecimals } from "../../lib/np_round.ts";
 import { searchsorted, union1d } from "../../lib/np_sort.ts";
 import type { ImageArray, TypedArray } from "../../lib/types.ts";
-import { Allocations, type ReserveMemory } from "../allocations.ts";
+import type { ReserveMemory } from "../allocations.ts";
 import type { HeightmapStats } from "../heightmap_loader.ts";
-import { type NdArray, type PyInt, equalMasks } from "../layered_meshing.ts";
+import { MeshArrays, type NdArray, type PyInt, equalMasks } from "../layered_meshing.ts";
 import { DEFAULT_LAYER_HEIGHT, resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
 import { checkTaskCancelled } from "../task_cancellation.ts";
 
@@ -132,7 +132,7 @@ function layerCount(thicknessMm: number, layerHeightMm: number): number {
 const pyTuple = (shape: readonly number[]): string => `(${shape.join(", ")}${shape.length === 1 ? "," : ""})`;
 
 /** Zero-based integers up to `largest`, in the smallest type that holds them. */
-function createIntegers(largest: number, length: number, allocations: Allocations): Int32Array | Float64Array {
+function createIntegers(largest: number, length: number, allocations: MeshArrays): Int32Array | Float64Array {
   return allocations.create<Int32Array | Float64Array>(largest < 2 ** 31 ? Int32Array : Float64Array, length);
 }
 
@@ -150,7 +150,7 @@ function labelReader(matrix: NdArray): (index: number) => number {
 /** A volume of -1 that can hold the labels of the matrix and `extra`. */
 function createVolume(
   material: NdArray, extra: readonly number[], shape: [number, number, number], dtype: string,
-  allocations: Allocations,
+  allocations: MeshArrays,
 ): LabelVolume {
   const read = labelReader(material);
   let low = Math.min(-1, ...extra);
@@ -262,7 +262,7 @@ function convertCenteredFridgeCoordsToRawMm(
 
 /** Build a 2D raster mask for a fridge-magnet cavity footprint. */
 function buildFridgeMagnetFootprintMask(
-  mask: Mask, pixelScale: number, magnet: FridgeMagnet, allocations: Allocations,
+  mask: Mask, pixelScale: number, magnet: FridgeMagnet, allocations: MeshArrays,
 ): Uint8Array {
   const [height, width] = mask.shape;
   const footprint = allocations.create(Uint8Array, height * width);
@@ -320,7 +320,7 @@ function resolveMinFridgeSpacerThick(magnets: readonly FridgeMagnet[], layerHeig
 }
 
 /** Copy the given planes into a new volume. */
-function takePlanes(volume: LabelVolume, planes: ArrayLike<number>, allocations: Allocations): LabelVolume {
+function takePlanes(volume: LabelVolume, planes: ArrayLike<number>, allocations: MeshArrays): LabelVolume {
   const [, height, width] = volume.shape;
   const size = height * width;
   const data = allocations.create<LabelData>(
@@ -336,7 +336,7 @@ function takePlanes(volume: LabelVolume, planes: ArrayLike<number>, allocations:
 /** Cut backing at physical layer boundaries, including inside a compact slab. */
 function carveFridgeMagnetCavities(
   volume: LabelVolume, mask: Mask, pixelScale: number, metadata: BackingMetadata, magnets: readonly FridgeMagnet[],
-  layerHeightMm: number, allocations: Allocations,
+  layerHeightMm: number, allocations: MeshArrays,
 ): LabelVolume {
   const shellLayers = layerCount(0.4, layerHeightMm);
   const { backing_z_min_map: minMap, backing_z_max_map: maxMap } = metadata;
@@ -384,7 +384,7 @@ function carveFridgeMagnetCavities(
 
 /** Store one complete label plane per consecutive run after all cuts. */
 export function coalesceCarvedPlanes(
-  volume: LabelVolume, metadata: Pick<BackingMetadata, "voxel_z_edges">, allocations = new Allocations(),
+  volume: LabelVolume, metadata: Pick<BackingMetadata, "voxel_z_edges">, allocations = new MeshArrays(),
 ): LabelVolume {
   const [depth, height, width] = volume.shape;
   const size = height * width;
@@ -421,11 +421,11 @@ export interface BuildOptions {
   backingMask?: NdArray | null;
   compactBacking?: boolean;
   layerHeightMm?: number;
-  allocations?: Allocations;
+  allocations?: MeshArrays;
 }
 
 /** Use the physical backing footprint, falling back to the color mask. */
-function resolveBackingMask(backingMask: NdArray | null | undefined, solid: Mask, allocations: Allocations): Mask {
+function resolveBackingMask(backingMask: NdArray | null | undefined, solid: Mask, allocations: MeshArrays): Mask {
   if (!backingMask) return solid;
   const { data, shape } = backingMask;
   if (shape.length !== solid.shape.length || shape.some((size, axis) => size !== solid.shape[axis])) {
@@ -440,7 +440,7 @@ function resolveBackingMask(backingMask: NdArray | null | undefined, solid: Mask
 
 /** Per-pixel backing Z bounds: -1 outside the footprint. */
 function uniformMetadata(
-  backingColorId: number, footprint: Mask, range: [number, number], allocations: Allocations,
+  backingColorId: number, footprint: Mask, range: [number, number], allocations: MeshArrays,
 ): BackingMetadata {
   const map = (value: number): BackingMetadata["backing_z_min_map"] => {
     const data = createIntegers(range[1], footprint.data.length, allocations);
@@ -496,7 +496,7 @@ export function buildVoxelMatrix(
   material: NdArray, solid: Mask, spacerThick: number, structureMode: string, backingColorId = 0,
   options: BuildOptions = {},
 ): VoxelResult {
-  const { compactBacking = false, layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new Allocations() } = options;
+  const { compactBacking = false, layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new MeshArrays() } = options;
   if (material.shape.length !== 3) {
     throw new ValueError(`material_matrix must be 3D (H, W, N), got shape=${pyTuple(material.shape)}`);
   }
@@ -536,7 +536,7 @@ export function buildVoxelMatrix(
 export function buildVoxelMatrixFaceup(
   material: NdArray, solid: Mask, spacerThick: number, backingColorId = 0, options: BuildOptions = {},
 ): VoxelResult {
-  const { compactBacking = false, layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new Allocations() } = options;
+  const { compactBacking = false, layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new MeshArrays() } = options;
   const [height, width, opticalLayers] = checkGrid(material, [solid]);
   const footprint = resolveBackingMask(options.backingMask, solid, allocations);
   const spacerLayers = layerCount(spacerThick, layerHeightMm);
@@ -580,7 +580,7 @@ export interface ReliefOptions {
   heightIdentityRgb?: ImageArray | null;
   backingMask?: NdArray | null;
   layerHeightMm?: number;
-  allocations?: Allocations;
+  allocations?: MeshArrays;
 }
 
 /**
@@ -592,7 +592,7 @@ export interface ReliefOptions {
 export function buildReliefVoxelMatrix(options: ReliefOptions): VoxelResult {
   const {
     matchedRgb, material, solid, defaultHeight, backingColorId, heightMatrix = null, globalMaxHeight = null,
-    layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new Allocations(),
+    layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new MeshArrays(),
   } = options;
   const colorHeightMap = normalizeColorHeightMap(options.colorHeightMap);
   const [height, width, opticalLayers] = checkGrid(material, [solid]);
@@ -720,7 +720,7 @@ export function buildCloisonneVoxelMatrix(
   material: NdArray, solid: Mask, wireframe: Uint8Array, spacerThick: number, wireHeightMm: number,
   backingColorId = 0, options: BuildOptions = {},
 ): VoxelResult {
-  const { compactBacking = false, layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new Allocations() } = options;
+  const { compactBacking = false, layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new MeshArrays() } = options;
   const [height, width, opticalLayers] = checkGrid(material, [solid]);
   if (wireframe.length !== height * width) throw new Error("S06 arrays have different sizes");
   const footprint = resolveBackingMask(options.backingMask, solid, allocations);
@@ -797,7 +797,7 @@ async function wireframeMask(ctx: VoxelContext): Promise<Uint8Array> {
  */
 export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory } = {}): Promise<VoxelContext> {
   const start = performance.now();
-  const allocations = new Allocations(options.reserve);
+  const allocations = new MeshArrays(options.reserve);
   const {
     material_matrix: material, mask_solid: solid, color_mode: colorMode = "4-Color", pixel_scale: pixelScale,
     enable_cloisonne: enableCloisonne = false, enable_relief: enableRelief = false,

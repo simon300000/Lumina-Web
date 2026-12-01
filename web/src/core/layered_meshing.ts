@@ -17,7 +17,7 @@ import { connectedComponents } from "../lib/csgraph.ts";
 import { type Shape3, findObjects, label } from "../lib/label.ts";
 import { argsort } from "../lib/np_sort.ts";
 import type { TypedArray } from "../lib/types.ts";
-import { Allocations, type ReserveMemory } from "./allocations.ts";
+import { ReservedArrays, type ReserveMemory } from "./allocations.ts";
 import { mapDoubledLayerZ, validateLayerZEdges } from "./layered_z.ts";
 import { checkTaskCancelled } from "./task_cancellation.ts";
 
@@ -97,6 +97,28 @@ export class DiagonalContactNormalizationRequired extends ValueError {}
 registerError("_DiagonalContactNormalizationRequired", DiagonalContactNormalizationRequired);
 
 type Labels = Int32Array | Uint8Array;
+
+/** The reserved arrays of one calculation. Call `releaseAll` in a `finally`. */
+export class MeshArrays extends ReservedArrays {
+  constructor(private readonly reserve?: ReserveMemory) {
+    super(reserve);
+  }
+
+  /** Reserve an array that another function created without doing so. */
+  track<T extends TypedArray>(array: T): T {
+    if (array.byteLength > 0) this.reserve?.(array.byteLength);
+    this.adopt(array);
+    return array;
+  }
+
+  override release(...arrays: ArrayBufferView[]): void {
+    for (const array of arrays) super.release(array);
+  }
+
+  override keep(...arrays: ArrayBufferView[]): void {
+    for (const array of arrays) super.keep(array);
+  }
+}
 
 function toPyInt(value: bigint): PyInt {
   return value <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(value) : value;
@@ -180,7 +202,7 @@ export class GridKeys {
   readonly values: Float64Array | BigUint64Array;
   private readonly words: Uint32Array | null;
 
-  constructor(private readonly base: number, length: number, allocations = new Allocations()) {
+  constructor(private readonly base: number, length: number, allocations = new MeshArrays()) {
     if (base <= 0) throw new ValueError("Layered mesh coordinate base must be positive");
     // The largest key is 3 * base**4 - 1.
     const maximum = 3n * BigInt(base) ** 4n;
@@ -227,24 +249,24 @@ class RowList {
   private data: Int32Array;
   length = 0;
 
-  constructor(private readonly allocations: Allocations) {
+  constructor(private readonly allocations: MeshArrays) {
     this.data = allocations.create(Int32Array, 1024);
   }
 
   /** Make room for `count` values and return the array to write them to, starting at `length`. */
   room(count: number): Int32Array {
     if (this.length + count > this.data.length) {
-      this.data = this.allocations.grow(this.data, Math.max(this.data.length * 2, this.length + count));
+      const larger = this.allocations.create(Int32Array, Math.max(this.data.length * 2, this.length + count));
+      larger.set(this.data);
+      const smaller = this.data;
+      this.data = larger;
+      this.allocations.release(smaller);
     }
     return this.data;
   }
 
   view(): Int32Array {
     return this.data.subarray(0, this.length);
-  }
-
-  release(): void {
-    this.allocations.release(this.data);
   }
 }
 
@@ -361,7 +383,7 @@ interface Patches {
 
 /** Extract and merge the six exposed face families of one component (a 0/1 box). */
 function componentPatches(
-  component: Uint8Array, shape: Shape3, origin: readonly [x: number, y: number, z: number], allocations: Allocations,
+  component: Uint8Array, shape: Shape3, origin: readonly [x: number, y: number, z: number], allocations: MeshArrays,
 ): Patches {
   const [depth, height, width] = shape;
   const planeSize = height * width;
@@ -434,7 +456,7 @@ function componentPatches(
  * over a grid that is cleared for each axis.
  */
 export function splitPatchEdges(
-  first: Int32Array, second: Int32Array, axes: ArrayLike<number>, allocations = new Allocations(),
+  first: Int32Array, second: Int32Array, axes: ArrayLike<number>, allocations = new MeshArrays(),
 ): { start: Int32Array; end: Int32Array; counts: Int32Array } {
   const edgeCount = axes.length;
   if (edgeCount === 0 || first.length !== edgeCount * 3 || second.length !== edgeCount * 3) {
@@ -596,7 +618,7 @@ interface ComponentMesh {
 
 function meshArraysFromPatches(
   patches: Patches, heightPx: number, voxels: ComponentVoxels, audit: LatticeFloat32Audit,
-  isNormalizing: boolean, allocations: Allocations,
+  isNormalizing: boolean, allocations: MeshArrays,
 ): ComponentMesh {
   const { corners, directions } = patches;
   const patchCount = directions.length;
@@ -720,7 +742,7 @@ function meshArraysFromPatches(
 /** Resolve which boundary tokens are the same vertex. */
 function tokenVertices(
   coordinates: Int32Array | Float64Array, segmentEnd: Uint32Array, segmentDirection: Uint8Array,
-  voxels: ComponentVoxels, allocations: Allocations,
+  voxels: ComponentVoxels, allocations: MeshArrays,
 ): Int32Array {
   const tokenCount = segmentEnd.length;
   let largest = 0;
@@ -837,9 +859,9 @@ function tokenVertices(
 /** Build one component. Its arrays are added to `allocations` and the patches are released. */
 function componentMesh(
   patches: Patches, heightPx: number, voxels: ComponentVoxels, audit: LatticeFloat32Audit, reserve?: ReserveMemory,
-): { mesh: ComponentMesh; allocations: Allocations } {
+): { mesh: ComponentMesh; allocations: MeshArrays } {
   for (const isNormalizing of [false, true]) {
-    const allocations = new Allocations(reserve);
+    const allocations = new MeshArrays(reserve);
     let isDone = false;
     try {
       const mesh = meshArraysFromPatches(patches, heightPx, voxels, audit, isNormalizing, allocations);
@@ -982,7 +1004,7 @@ class MeshChunks {
   faceCount = 0;
   private rangeCount = 0;
 
-  constructor(componentCount: number, allocations: Allocations) {
+  constructor(componentCount: number, allocations: MeshArrays) {
     this.ranges = allocations.create(Float64Array, componentCount * 4);
   }
 
@@ -1016,7 +1038,7 @@ class MeshChunks {
  * plane fills its complete interval. Without them, every plane is one layer.
  */
 export function buildLabeledSurfaceMesh(volume: NdArray, options: SurfaceOptions): SurfaceMesh | null {
-  const allocations = new Allocations(options.reserve);
+  const allocations = new MeshArrays(options.reserve);
   try {
     const mesh = buildSurface(volume, options, allocations);
     if (mesh !== null) allocations.keep(mesh.vertices, mesh.faces, mesh.exportPartRanges);
@@ -1026,7 +1048,7 @@ export function buildLabeledSurfaceMesh(volume: NdArray, options: SurfaceOptions
   }
 }
 
-function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: Allocations): SurfaceMesh | null {
+function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: MeshArrays): SurfaceMesh | null {
   const { materialId, heightPx, zEdges = null, reserve } = options;
   if (options.validateOutput) {
     throw new Error("validateOutput needs the shared NumPy reductions, which are not in main yet");
@@ -1119,7 +1141,7 @@ function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: All
   }
 
   /** Copy the box of a component as 0/1. */
-  const componentBox = (component: number, owner: Allocations): { box: Uint8Array; boxShape: Shape3 } => {
+  const componentBox = (component: number, owner: MeshArrays): { box: Uint8Array; boxShape: Shape3 } => {
     const [z0, y0, x0] = bounds.subarray(component * 6, component * 6 + 3);
     const boxShape: Shape3 = [sizeOf(component, 0), sizeOf(component, 1), sizeOf(component, 2)];
     const box = owner.create(Uint8Array, boxVolume(component));
@@ -1143,7 +1165,7 @@ function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: All
       continue;
     }
     if (component % 1024 === 0) checkTaskCancelled();
-    const temporary = new Allocations(reserve);
+    const temporary = new MeshArrays(reserve);
     let key: string;
     try {
       const { box, boxShape } = componentBox(component, temporary);
@@ -1164,10 +1186,10 @@ function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: All
   /** Build one component, and pass its mesh to `use` before its memory is released. */
   const buildComponent = (
     component: number, isTemplate: boolean, componentAudit: LatticeFloat32Audit,
-    use: (mesh: ComponentMesh, patches: Patches, owner: Allocations) => void,
+    use: (mesh: ComponentMesh, patches: Patches, owner: MeshArrays) => void,
   ): void => {
     checkTaskCancelled();
-    const temporary = new Allocations(reserve);
+    const temporary = new MeshArrays(reserve);
     let built: ReturnType<typeof componentMesh> | null = null;
     try {
       const { box, boxShape } = componentBox(component, temporary);
@@ -1230,8 +1252,9 @@ function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: All
       output.checkVertexCount(mesh.vertices.length / 3);
       const base = output.vertexCount;
       if (base > 0) for (let index = 0; index < mesh.faces.length; index++) mesh.faces[index] += base;
-      owner.move(mesh.vertices, allocations);
-      owner.move(mesh.faces, allocations);
+      owner.keep(mesh.vertices, mesh.faces);
+      allocations.adopt(mesh.vertices);
+      allocations.adopt(mesh.faces);
       output.add(mesh, 1);
       exposedCount += patches.exposedCount;
       mergedPatchCount += patches.directions.length;

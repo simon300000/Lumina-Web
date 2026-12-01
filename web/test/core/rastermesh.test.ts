@@ -44,7 +44,7 @@
 // height maps and validate_output=True (np_reduce, fsum), and the wire mask and image decoding
 // (OpenCV/codec WASM). Their references are already in the fixtures.
 import { describe, expect, it } from "vitest";
-import { Allocations, MemoryTracker } from "../../src/core/allocations.ts";
+import { ReservedArrays } from "../../src/core/allocations.ts";
 import {
   GridKeys, buildLabeledSurfaceMesh, countSourceContacts, groupIdenticalMaterialLayers, mergeBooleanRectangles,
   rectangleRingTriangleOffsets, splitPatchEdges, weightedExposedFaceCount,
@@ -54,7 +54,7 @@ import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../../src/core/pri
 import { MemoryError } from "../../src/engine/errors.ts";
 import { label } from "../../src/lib/label.ts";
 import { argsort } from "../../src/lib/np_sort.ts";
-import { Fixture, type Json, digest, expectClosed, expectResult } from "./rastermesh_support.ts";
+import { Fixture, type Json, MemoryTracker, digest, expectClosed, expectResult } from "./rastermesh_support.ts";
 
 const kernels = new Fixture("kernels");
 const layers = new Fixture("layers");
@@ -326,10 +326,11 @@ describe("memory accounting", () => {
 
   it("only converts failed allocations, and releases each array once", () => {
     const tracker = new MemoryTracker();
-    const allocations = new Allocations(tracker.reserve);
+    const allocations = new ReservedArrays(tracker.reserve);
     const array = allocations.create(Int32Array, 10);
     expect(tracker.used).toBe(40);
-    const larger = allocations.grow(array, 20);
+    const larger = allocations.create(Int32Array, 20);
+    allocations.release(array);
     expect([tracker.used, tracker.peak]).toEqual([80, 120]);
     class Failing extends Uint8Array {
       constructor(_length: number) {
@@ -347,14 +348,30 @@ describe("memory accounting", () => {
     expect(() => allocations.create(Broken as unknown as Uint8ArrayConstructor, 7)).toThrow(TypeError);
     expect(() => allocations.create(Float64Array, Number.MAX_SAFE_INTEGER)).toThrow(MemoryError);
     expect(tracker.used).toBe(80);
-    allocations.release(larger, larger);
     allocations.release(larger);
+    allocations.release(larger);
+    allocations.release(new Uint8Array(3));
     allocations.releaseAll();
     expect(tracker.used).toBe(0);
-    const kept = new Allocations(tracker.reserve);
-    kept.keep(kept.create(Uint8Array, 5));
-    kept.releaseAll();
+    const first = new ReservedArrays(tracker.reserve);
+    const second = new ReservedArrays(tracker.reserve);
+    const handed = first.create(Uint8Array, 5);
+    first.keep(handed);
+    second.adopt(handed);
+    second.adopt(handed);
+    first.releaseAll();
     expect(tracker.used).toBe(5);
-    expect(() => new MemoryTracker(10).reserve(11)).toThrow(MemoryError);
+    second.releaseAll();
+    expect(tracker.used).toBe(0);
+  });
+
+  it("keeps the original error when reserve() wrongly throws for a release", () => {
+    const reserve = (bytes: number): void => {
+      if (bytes < 0) throw new Error("not allowed");
+    };
+    const arrays = new ReservedArrays(reserve);
+    arrays.create(Uint8Array, 4);
+    arrays.create(Uint8Array, 4);
+    expect(() => arrays.releaseAll()).not.toThrow();
   });
 });

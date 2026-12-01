@@ -2,90 +2,73 @@
 // Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio)
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
+// Temporary: the same interface as lib/reserve.ts. Delete this file and import that one once it is in main.
+
 import { MemoryError } from "../engine/errors.ts";
-import type { TypedArray } from "../lib/types.ts";
 
 /**
- * Keeps a caller informed about large arrays. Positive bytes are registered before an allocation and may
- * throw to stop it. The same amount is passed as a negative number once, after the last reference is gone.
- * That call must never throw, or it could replace the error that is being handled. The browser frees the
- * memory later, when it wants to, and a registered allocation can still fail.
+ * Called with the size of a large array in bytes before it is created, and with the negative size after
+ * it is released. It may throw to refuse an array, but must never throw for a negative size.
  */
 export type ReserveMemory = (bytes: number) => void;
 
-/** Counts registered bytes. Without a limit it only measures; a limit must be known to be correct. */
-export class MemoryTracker {
-  used = 0;
-  peak = 0;
-
-  constructor(private readonly limit: number | null = null) {}
-
-  readonly reserve: ReserveMemory = (bytes) => {
-    if (bytes > 0 && this.limit !== null && this.used + bytes > this.limit) throw new MemoryError();
-    this.used += bytes;
-    this.peak = Math.max(this.peak, this.used);
-  };
+interface ArrayType<T> {
+  new (length: number): T;
+  readonly BYTES_PER_ELEMENT: number;
 }
 
-/** The registered arrays of one calculation. Call `releaseAll` in a `finally`. */
-export class Allocations {
-  private readonly sizes = new Map<ArrayBufferView, number>();
+/** The arrays that one function has reserved. They must own their whole buffer. */
+export class ReservedArrays {
+  readonly #reserve: ReserveMemory | undefined;
+  readonly #arrays = new Set<ArrayBufferView>();
 
-  constructor(private readonly reserve?: ReserveMemory) {}
+  constructor(reserve?: ReserveMemory) {
+    this.#reserve = reserve;
+  }
 
-  create<T extends TypedArray>(type: { new (length: number): T; BYTES_PER_ELEMENT: number }, length: number): T {
+  create<T extends ArrayBufferView>(
+    type: ArrayType<T>, length: number, error: () => Error = () => new MemoryError(),
+  ): T {
     const bytes = length * type.BYTES_PER_ELEMENT;
-    if (!Number.isSafeInteger(bytes)) throw new MemoryError();
-    if (bytes > 0) this.reserve?.(bytes);
-    let array: T;
+    if (!Number.isSafeInteger(bytes)) throw error();
+    if (bytes > 0) this.#reserve?.(bytes);
     try {
-      array = new type(length);
-    } catch (error) {
-      if (bytes > 0) this.reserve?.(-bytes);
-      if (error instanceof RangeError) throw new MemoryError();
-      throw error;
-    }
-    this.sizes.set(array, bytes);
-    return array;
-  }
-
-  /** Take over an array that the caller of this calculation, or a library, allocated without registering it. */
-  track<T extends TypedArray>(array: T): T {
-    if (array.byteLength > 0) this.reserve?.(array.byteLength);
-    this.sizes.set(array, array.byteLength);
-    return array;
-  }
-
-  /** Copy an array into a larger one. Both exist during the copy. */
-  grow<T extends TypedArray>(array: T, length: number): T {
-    const larger = this.create(array.constructor as { new (length: number): T; BYTES_PER_ELEMENT: number }, length);
-    (larger as Uint8Array).set(array as Uint8Array);
-    this.release(array);
-    return larger;
-  }
-
-  release(...arrays: ArrayBufferView[]): void {
-    for (const array of arrays) {
-      const bytes = this.sizes.get(array);
-      this.sizes.delete(array);
-      if (bytes) this.reserve?.(-bytes);
+      const array = new type(length);
+      this.#arrays.add(array);
+      return array;
+    } catch (cause) {
+      try {
+        if (bytes > 0) this.#reserve?.(-bytes);
+      } catch {
+        // Keep the original error.
+      }
+      throw cause instanceof RangeError ? error() : cause;
     }
   }
 
-  /** Make another set of allocations responsible for a registered array. */
-  move(array: ArrayBufferView, target: Allocations): void {
-    const bytes = this.sizes.get(array);
-    if (bytes === undefined) return;
-    this.sizes.delete(array);
-    target.sizes.set(array, bytes);
+  /** Release an array. Arrays that are not reserved here are ignored. */
+  release(array: ArrayBufferView): void {
+    if (this.#arrays.delete(array) && array.byteLength > 0) this.#reserve?.(-array.byteLength);
   }
 
-  /** Hand registered arrays to the caller, who releases them. */
-  keep(...arrays: ArrayBufferView[]): void {
-    for (const array of arrays) this.sizes.delete(array);
+  /** Hand a reserved array to the caller, who releases it. */
+  keep(array: ArrayBufferView): void {
+    this.#arrays.delete(array);
   }
 
+  /** Take over an array that is already reserved and that nobody else will release. */
+  adopt(array: ArrayBufferView): void {
+    this.#arrays.add(array);
+  }
+
+  /** Release everything, newest first, without replacing the error that is being handled. */
   releaseAll(): void {
-    this.release(...this.sizes.keys());
+    for (const array of [...this.#arrays].reverse()) {
+      try {
+        this.release(array);
+      } catch {
+        // reserve() must not throw here.
+      }
+    }
   }
 }

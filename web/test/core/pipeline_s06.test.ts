@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // S06 against upstream. The rules are in rastermesh.test.ts.
 import { describe, expect, it } from "vitest";
-import { MemoryTracker } from "../../src/core/allocations.ts";
 import { type NdArray, buildLabeledSurfaceMesh } from "../../src/core/layered_meshing.ts";
 import {
   type BackingMetadata, type LabelVolume, type Mask, type VoxelContext, buildReliefVoxelMatrix,
@@ -10,7 +9,7 @@ import {
 import { TaskCancelled, taskCancellationScope } from "../../src/core/task_cancellation.ts";
 import { MemoryError } from "../../src/engine/errors.ts";
 import type { ImageArray } from "../../src/lib/types.ts";
-import { Fixture, type Json, expectResult } from "./rastermesh_support.ts";
+import { Fixture, type Json, MemoryTracker, expectResult } from "./rastermesh_support.ts";
 
 const voxels = new Fixture("s06");
 

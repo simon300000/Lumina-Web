@@ -16,9 +16,9 @@
  */
 
 import { getLogger } from "../api/structured_logging.ts";
-import { Allocations, type ReserveMemory } from "./allocations.ts";
+import type { ReserveMemory } from "./allocations.ts";
 import {
-  type LayerGroup, type LayeredMeshStats, type NdArray, type SurfaceMesh, buildLabeledSurfaceMesh, equalMasks,
+  type LayerGroup, type LayeredMeshStats, MeshArrays, type NdArray, type SurfaceMesh, buildLabeledSurfaceMesh, equalMasks,
   groupIdenticalMaterialLayers, selectMaterial,
 } from "./layered_meshing.ts";
 import { checkTaskCancelled } from "./task_cancellation.ts";
@@ -193,7 +193,7 @@ export class HighFidelityMesher extends BaseMesher {
     const boundary = options.boundaryGeometry ?? this.boundaryGeometry;
     if (boundary !== null) rasterizeBoundaryGeometry(boundary, { heightPx, widthPx: volume.shape[2] });
     const withoutDilation = options.disableMaterialDilation ?? this.disableMaterialDilation;
-    const allocations = new Allocations(options.reserve);
+    const allocations = new MeshArrays(options.reserve);
     let mesh: SurfaceMesh | null;
     try {
       const surface = { heightPx, zEdges: options.zEdges, reserve: options.reserve };

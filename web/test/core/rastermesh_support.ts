@@ -38,6 +38,17 @@ export function digest(data: ArrayLike<number | bigint>, shape: readonly number[
     .update(new Uint8Array(values.buffer)).digest("hex");
 }
 
+/** Adds up what reserve() is told. */
+export class MemoryTracker {
+  used = 0;
+  peak = 0;
+
+  readonly reserve = (bytes: number): void => {
+    this.used += bytes;
+    this.peak = Math.max(this.peak, this.used);
+  };
+}
+
 export class Fixture {
   readonly index: Json;
   private readonly arrays: ReturnType<typeof loadNpz>;
