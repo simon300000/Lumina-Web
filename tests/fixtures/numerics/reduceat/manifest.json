@@ -1,0 +1,16 @@
+{
+ "generator": "gen_numerics_reduceat.py",
+ "source": "synthetic: formulas",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 7266,
+   "sha256": "e08c8df69c6d18c2d4ef8581ae29b4610f33df54559007bc6ec596f489eea3f0"
+  },
+  "expected.npz": {
+   "bytes": 12170,
+   "sha256": "e5b533ff1beaaeaeb58a6b1177c4696bf905ec387d32485d4a99d07f98e07780"
+  }
+ }
+}
