@@ -10,6 +10,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "fflate": "0.8.2"
+  },
   "devDependencies": {
     "@types/node": "^25.3.3",
     "fake-indexeddb": "6.2.5",
