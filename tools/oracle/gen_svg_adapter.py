@@ -122,7 +122,8 @@ def mutations():
         for value in (-2, 0, 5, 10**6):
             out += [[name, "hole_parent", "set", 0, value], [name, "hole_parent", "set", 1, value]]
         for value in (2**53, 2**53 + 1, -(2**53), -(2**53) - 1, 2**62):
-            out.append([name, "coordinates", "set", 2, value])
+            # JSON numbers lose the last bit of such integers in JavaScript.
+            out.append([name, "coordinates", "set", 2, str(value)])
         out += [[name, "coordinates", "set", 0, 12345], [name, "geometry_count", "value", 0],
                 [name, "geometry_count", "value", 99]]
     for name in ("raw", "visible"):
@@ -188,7 +189,7 @@ def mutate(result, change):
             flat = array.reshape(-1)
             if flat.size == 0:
                 return False
-            value = to_number(args[1])
+            value = int(args[1]) if field == "coordinates" else to_number(args[1])
             try:
                 flat[args[0]] = flat[args[0]] + value if op == "add" else value
             except (OverflowError, IndexError):
@@ -338,9 +339,14 @@ def compensation_cases():
         rings = lambda values: [np.asarray(v, float).ravel().tolist() for v in values]
 
         def find(values, area, width):
-            result = real_find(values, area, width)
-            calls.append({"call": "find", "rings": rings(values), "area": area, "width": width,
-                          "result": [[[rings([shell])[0], rings(holes)] for shell, holes in part] for part in result]})
+            call = {"call": "find", "rings": rings(values), "area": area, "width": width}
+            calls.append(call)
+            try:
+                result = real_find(values, area, width)
+            except ValueError as error:
+                call["error"] = str(error)
+                raise
+            call.update({"result": [[[rings([shell])[0], rings(holes)] for shell, holes in part] for part in result]})
             return result
 
         def project(regions, units):

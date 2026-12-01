@@ -35,9 +35,10 @@ function replay(calls: NativeCall[]) {
   const take = (actual: Record<string, unknown>) => {
     const call = calls[next++];
     if (!call) throw new Error("unexpected native call");
-    const { result, ...expected } = call;
+    const { result, error, ...expected } = call;
     expect(digest(actual)).toBe(digest(expected));
-    return result.map(nativePolygons);
+    if (error !== undefined) throw new ValueError(error);
+    return result!.map(nativePolygons);
   };
   const plain = (rings: readonly Float64Array[]) => rings.map((ring) => Array.from(ring));
   const kernel: HoleCompensationKernel = {
@@ -76,9 +77,8 @@ describe("SVG hole compensation", () => {
     const { kernel, finished } = replay(test.calls);
     const actual = run(test, kernel);
     if ("error" in test.outcome) {
-      // The only native error in these cases is a coordinate outside the native range.
-      if (test.calls.length === 0 && "result" in actual) throw new Error("expected an error");
       expect(actual).toEqual(test.outcome);
+      expect(finished()).toBe(true);
       return;
     }
     if (!actual.result) throw new Error(`unexpected ${actual.message}`);

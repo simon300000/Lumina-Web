@@ -32,8 +32,8 @@ export interface GeometryJson {
 type PolygonJson = [number[], number[][]];
 
 export type NativeCall =
-  | { call: "find"; rings: number[][]; area: number; width: number; result: PolygonJson[][] }
-  | { call: "project"; regions: number[][][]; units: number; result: PolygonJson[][] };
+  | { call: "find"; rings: number[][]; area: number; width: number; result?: PolygonJson[][]; error?: string }
+  | { call: "project"; regions: number[][][]; units: number; result: PolygonJson[][]; error?: undefined };
 
 export interface CompensationCase {
   name: string;
@@ -179,7 +179,7 @@ export function mutate(result: NativeResult, [target, field, operation, ...args]
       const index = args[0] as number;
       const at = index < 0 ? array.length + index : index;
       if (array instanceof BigInt64Array || array instanceof BigUint64Array) {
-        // JSON.parse rounds 2**53 + 1, so the test passes those values as text.
+        // Coordinates are text because JSON numbers cannot hold 2**53 + 1.
         array[at] = BigInt(args[1] as number | string);
       } else {
         const value = toNumber(args[1]) as number;

@@ -137,7 +137,7 @@ describe("svg-core", () => {
   }, TIMEOUT);
 
   it("retries serially when a parallel task fails, with the same result", () => {
-    const test = load<Cases>(SMALL, "cases.json.gz").analyze.find((c) => c.id === "analyze:generated:alpha/stack")!;
+    const test = load<Cases>(SMALL, "cases.json.gz").analyze.find((c) => c.id === "analyze:generated:topology/shared-edges")!;
     const run = () => toReference(analyzeSvg(svgBytes(test), 200, 0.02));
     setSvgCoreEnv("LUMINA_SVG_REPLAY_THREADS", "1");
     const serial = run();

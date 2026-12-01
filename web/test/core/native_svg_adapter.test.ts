@@ -18,7 +18,7 @@ import type { NativeResult } from "../../src/wasm/svg_core";
 import * as svgCore from "../../src/wasm/svg_core";
 import { type Cases, type Reference, SMALL, load, number } from "../wasm/svg_core_cases";
 import {
-  type Change, type ReferenceOutcome, digest, loadAdapterFixture, mutate, toNativeResult,
+  type ReferenceOutcome, digest, loadAdapterFixture, mutate, toNativeResult,
 } from "./svg_adapter_fixtures";
 
 const fixture = loadAdapterFixture().adapter;
@@ -90,11 +90,8 @@ describe("native SVG adapter", () => {
   it("rejects the same damaged native results", () => {
     expect(fixture.mutations.length).toBeGreaterThan(400);
     for (const { change, outcome: expected } of fixture.mutations) {
-      const exact = change.map((value) =>
-        // These integers are not exact after JSON.parse.
-        change[1] === "coordinates" && value === 9007199254740992 ? value : value) as Change;
       const result = toNativeResult(fixture.mutation_base);
-      mutate(result, exact);
+      mutate(result, change);
       const actual = outcome(() => analyzeNativeSvg(
         NO_BYTES, 40, 0.02, { native: fakeModule(result), expandStrokeToFill: true }));
       expect(actual, JSON.stringify(change)).toEqual(expected);

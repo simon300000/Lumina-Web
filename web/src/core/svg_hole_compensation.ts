@@ -48,11 +48,11 @@ export interface SvgHoleCompensationResult {
   unprintableFragments: Region[];
 }
 
-/** `Path(path).suffix.lower()`. Names such as `.svg` have no suffix. */
+/** `Path(path).suffix.lower()` in Python 3.12: `.svg` has no suffix, but `..svg` does. */
 function pathSuffix(path: string): string {
-  const name = path.replace(/\/+$/, "").split("/").pop()!.replace(/^\.+/, "");
+  const name = path.replace(/\/+$/, "").split("/").pop()!;
   const dot = name.lastIndexOf(".");
-  return dot > 0 ? name.slice(dot).toLowerCase() : "";
+  return dot > 0 && dot < name.length - 1 ? name.slice(dot).toLowerCase() : "";
 }
 
 /** Require an SVG input in vector mode only when compensation is enabled. */
