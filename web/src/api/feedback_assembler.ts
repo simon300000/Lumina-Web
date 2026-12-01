@@ -893,8 +893,8 @@ export async function runStartupCleanup(now = new Date()): Promise<{ interrupted
   const counters = { interrupted: 0, pruned: 0 };
   if ((getEnv("LUMINA_FEEDBACK_STARTUP_CLEANUP") ?? "").toLowerCase() === "false") return counters;
   const ttlDays = ticketAttachmentTtlDays();
-  // As documented, zero disables the removal of attachments. Upstream's code would remove all of them.
-  const attachmentCutoff = ttlDays === 0 ? -Infinity : now.getTime() - ttlDays * 24 * 60 * 60 * 1000;
+  // Same as the original code: with zero days the cutoff is "now", so every earlier ticket loses its attachments.
+  const attachmentCutoff = now.getTime() - ttlDays * 24 * 60 * 60 * 1000;
   const interruptedCutoff = now.getTime() - STARTUP_INTERRUPTED_AFTER_MINUTES * 60 * 1000;
 
   const ticketDirs = await listTicketDirs();

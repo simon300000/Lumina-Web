@@ -357,17 +357,14 @@ describe("startup cleanup", () => {
     }
     for (const [name, value] of Object.entries(env)) setEnv(name, value as string);
     const result = await runStartupCleanup(new Date(cleanup.now));
-    // Documented difference: zero disables the removal, as upstream's documentation says. Its code removes all.
-    const keepAll = "LUMINA_FEEDBACK_TICKET_TTL_DAYS" in env && env.LUMINA_FEEDBACK_TICKET_TTL_DAYS === "0";
-    expect(result).toEqual(keepAll ? { ...counters, pruned: 0 } : counters);
+    expect(result).toEqual(counters);
     for (const { id, text } of cleanup.tickets) {
       const expected = (after as Record<string, { ticket: string | null; removed: string[] }>)[id];
       const directory = ticketDirOf(id);
       expect(await directory.readText("ticket.json"), id).toBe(expected.ticket ?? text);
       expect(await directory.readText("index.md")).toBe("index");
       const kept = await directory.listAttachments();
-      expect(cleanup.attachments.filter((name) => !kept.includes(name)).sort(), id)
-        .toEqual(keepAll ? [] : expected.removed);
+      expect(cleanup.attachments.filter((name) => !kept.includes(name)).sort(), id).toEqual(expected.removed);
     }
   });
 });
