@@ -42,15 +42,37 @@
 // All but the last can change the sign of almost singular matrices. The algorithm must come from a
 // public source and be named in the code. It must not be chosen or changed to fit single cases.
 //
+// Source, chosen before any code of it was written or run: LAPACK 3.2 and its reference BLAS as included in
+// the NumPy 2.5.5 source archive from PyPI (SHA-256
+// 5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf), BSD-3-Clause:
+// https://github.com/numpy/numpy/tree/v2.5.5/numpy/linalg/lapack_lite
+// f2c_d_lapack.c 324cf7772bca516b2910cf60bb4ff969bf6f3405aff116f281f9276f856f7fd4 (dgetrf, dgetf2)
+// f2c_blas.c     8e86fc4768ff8ac863589cc53c6c48383985ea840c05f2a3249db7fb0be1333f (idamax, dswap, dscal, dger)
+// f2c_lapack.c   467c1d4ff22220f85cd0769ae7aeff2f2332645753ebe5817ad85fb9c5001132 (ilaenv)
+// Reason: NumPy includes exactly this public code for this call, for builds without another LAPACK, so
+// nothing else has to be chosen. Its version and license are fixed. It was not compared with any case.
+// - dgetrf of a 3x3 matrix calls dgetf2, because the block size (64) is larger than 3. There is no
+//   recursion: dgetrf2 does not exist in this version.
+// - Pivot (idamax): the first largest absolute value. An element replaces the current one unless its
+//   absolute value is <= the current one. So NaN replaces every number, and every later element
+//   replaces NaN.
+// - A pivot that is not 0, also NaN, exchanges the complete rows. The rest of the column is multiplied by
+//   1 / pivot, or divided by the pivot if its absolute value is not >= 2^-1022 (also for NaN). For a
+//   pivot of 0, info is the first such column, the column is not scaled, and the factorization continues.
+// - Update (dger, right-looking): column by column, a += x * (-y), and nothing if y is 0.
+// - No fused multiply-add: the source has a separate multiplication and addition, and does not ask for
+//   them to be joined. Whether a compiler joins them depends on the build, not on the source.
+//
 // Limits:
 // - det < 0 ("flips"): E for every case, also next to zero, for singular, signed-zero and non-finite input.
 //   No tolerance may decide it.
 // - det: N float64_math_functions (absolute or relative 1e-12). Each finite reference needs a finite
 //   result within that limit. A NaN needs a NaN, and an infinity the same infinity. 0 and -0 are equal.
-//   This entry is for log() and exp(), and no entry names the LU factorization. Applying it to the whole
-//   result IS INFERRED AND WAITS FOR REVIEW. The result has no use in the product apart from its sign.
-//   The absolute limit says nothing about very small values (66 of the 120 geos cases are not 0 but
-//   below 1e-12): only the sign checks those. Relative errors are reported for all cases.
+//   No entry names the LU factorization. Main decided to use this one for the whole result, before any
+//   TypeScript of this determinant existed. A value within the limit does not excuse a wrong sign of
+//   det < 0. The result has no use in the product apart from that. The absolute limit says nothing about
+//   very small values (66 of the 120 geos cases are not 0 but below 1e-12): only the sign checks those.
+//   Every run reports the absolute and relative errors, zeros, signs and the largest differences.
 // - Product cases with an error, and their errors, are for information: the port of those functions
 //   belongs to other modules.
 //
