@@ -17,6 +17,7 @@ import { toHttpException } from "./errors";
 import { serveFile } from "./file_response";
 import { createE2eRouter } from "./routers/e2e";
 import { router as healthRouter } from "./routers/health";
+import { router as lutRegistryRouter } from "./routers/lut_registry";
 import { router as materialSyncRouter } from "./routers/material_sync";
 import { router as sessionRouter } from "./routers/session";
 import { type LogExtra, getLogger } from "./structured_logging";
@@ -120,6 +121,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 /** Routers in upstream's order. Routes are matched from top to bottom. */
 const ROUTERS: APIRouter[] = [
   healthRouter,
+  lutRegistryRouter,
   materialSyncRouter,
   sessionRouter,
   appRouter,
