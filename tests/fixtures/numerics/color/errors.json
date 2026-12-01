@@ -1,0 +1,145 @@
+{
+ "rgb_to_lab": {
+  "5186": [
+   "OverflowError",
+   "math range error"
+  ],
+  "5187": [
+   "OverflowError",
+   "math range error"
+  ],
+  "5188": [
+   "OverflowError",
+   "math range error"
+  ],
+  "5189": [
+   "OverflowError",
+   "math range error"
+  ],
+  "5190": [
+   "OverflowError",
+   "math range error"
+  ],
+  "5191": [
+   "OverflowError",
+   "math range error"
+  ],
+  "5201": [
+   "OverflowError",
+   "math range error"
+  ]
+ },
+ "lab_to_rgb": {
+  "3474": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3475": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3476": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3486": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3487": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3488": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3489": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3490": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3491": [
+   "OverflowError",
+   "math range error"
+  ]
+ },
+ "lab_to_rgb8": {
+  "3465": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3466": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3467": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3468": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3469": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3470": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3471": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3472": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3473": [
+   "ValueError",
+   "cannot convert float NaN to integer"
+  ],
+  "3474": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3475": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3476": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3486": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3487": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3488": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3489": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3490": [
+   "OverflowError",
+   "math range error"
+  ],
+  "3491": [
+   "OverflowError",
+   "math range error"
+  ]
+ },
+ "delta_e": {}
+}
