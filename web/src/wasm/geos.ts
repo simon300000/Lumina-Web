@@ -18,34 +18,25 @@
  * `x, y`. Never modify the arrays that a geometry exposes.
  */
 
-import createGeos from "../../../build/wasm/geos/geos.mjs";
-import { PyError } from "../lib/types.ts";
+import { MemoryError, ValueError, registerError } from "../engine/errors.ts";
+import { type EmscriptenModule, loadWasm } from "./loader.ts";
 
 // --------------------------------------------------------------------- errors
 
-/** Other Python exceptions (ValueError, MemoryError) are plain {@link PyError} objects. */
-export class ShapelyError extends PyError {
-  constructor(message: string, pyType = "ShapelyError") {
-    super(pyType, message);
-  }
-}
+export class ShapelyError extends Error {}
+registerError("ShapelyError", ShapelyError);
 
-export class GEOSException extends ShapelyError {
-  constructor(message: string) {
-    super(message, "GEOSException");
-  }
-}
+export class GEOSException extends ShapelyError {}
+registerError("GEOSException", GEOSException);
 
-export class GeometryTypeError extends ShapelyError {
-  constructor(message: string) {
-    super(message, "GeometryTypeError");
-  }
-}
+export class GeometryTypeError extends ShapelyError {}
+registerError("GeometryTypeError", GeometryTypeError);
 
-const valueError = (message: string): PyError => new PyError("ValueError", message);
+export class TopologicalError extends ShapelyError {}
+registerError("TopologicalError", TopologicalError);
 
 /** WebAssembly memory ran out. This is never a ShapelyError. */
-const memoryError = (): PyError => new PyError("MemoryError", "Could not allocate memory");
+const memoryError = (): MemoryError => new MemoryError("Could not allocate memory");
 
 const TYPE_ERROR = "One of the Geometry inputs is of incorrect geometry type.";
 
@@ -53,36 +44,17 @@ const TYPE_ERROR = "One of the Geometry inputs is of incorrect geometry type.";
 
 type Fn = (...args: number[]) => number;
 
-interface GeosModule {
-  HEAPU8: Uint8Array;
+interface GeosModule extends EmscriptenModule {
   HEAP32: Int32Array;
   HEAPF64: Float64Array;
-  _malloc: Fn;
-  _free: Fn;
   [name: `_lg_${string}`]: Fn;
 }
 
 let instance: GeosModule | undefined;
-let loading: Promise<void> | undefined;
 
-export interface GeosOptions {
-  /** Overrides where `geos.wasm` is loaded from. */
-  locateFile?: (path: string, prefix: string) => string;
-  wasmBinary?: ArrayBuffer | Uint8Array;
-}
-
-/** Loads the module. Later calls return the same promise. */
-export function initGeos(options: GeosOptions = {}): Promise<void> {
-  loading ??= (createGeos(options) as Promise<GeosModule>).then(
-    (module) => {
-      instance = module;
-    },
-    (error: unknown) => {
-      loading = undefined;
-      throw error;
-    },
-  );
-  return loading;
+/** Loads the module. Later calls reuse it. */
+export async function initGeos(): Promise<void> {
+  instance ??= await loadWasm<GeosModule>("geos");
 }
 
 function geos(): GeosModule {
@@ -121,7 +93,7 @@ function raise(m: GeosModule): never {
     case 1:
       throw new GEOSException(message);
     case 2:
-      throw new TypeError("Only 2D geometries are supported");
+      throw new Error("Only 2D geometries are supported");
     default:
       throw new Error(message);
   }
@@ -175,7 +147,7 @@ function enumValue(options: Readonly<Record<string, number>>, item: string | num
   if (typeof item === "number") return item;
   const value = Object.hasOwn(options, item) ? options[item] : undefined;
   if (value === undefined) {
-    throw valueError(`'${item}' is not a valid option, must be one of '${Object.keys(options).join("', '")}'`);
+    throw new ValueError(`'${item}' is not a valid option, must be one of '${Object.keys(options).join("', '")}'`);
   }
   return value;
 }
@@ -236,8 +208,8 @@ export abstract class BaseGeometry {
   }
 
   buffer(distance: number, options: BufferOptions = {}): Geometry {
-    if (options.mitreLimit === 0) throw valueError("Cannot compute offset from zero-length line segment");
-    if (!Number.isFinite(distance)) throw valueError("buffer distance must be finite");
+    if (options.mitreLimit === 0) throw new ValueError("Cannot compute offset from zero-length line segment");
+    if (!Number.isFinite(distance)) throw new ValueError("buffer distance must be finite");
     return buffer(self(this), distance, { quadSegs: 16, ...options });
   }
 
@@ -358,7 +330,7 @@ export class Point extends CoordinateGeometry {
     super();
     if (x === undefined) return;
     const [px, py] = typeof x === "number" ? [x, y] : x;
-    if (py === undefined) throw valueError("Point needs 2 coordinates");
+    if (py === undefined) throw new ValueError("Point needs 2 coordinates");
     assign(this, { xy: Float64Array.of(px, py) });
   }
 
@@ -411,7 +383,7 @@ export class LinearRing extends LineString {
     if (coordinates === undefined) return;
     if (coordinates instanceof LinearRing) return coordinates;
     if (coordinates instanceof LineString && !coordinates.isValid) {
-      throw new ShapelyError("An input LineString must be valid.");
+      throw new TopologicalError("An input LineString must be valid.");
     }
     assign(this, { xy: closedRing(coordinates instanceof LineString ? coordinates.xy : toXY(coordinates)) });
   }
@@ -533,12 +505,12 @@ export class MultiPolygon extends BaseMultipartGeometry<Polygon> {
     if (polygons instanceof MultiPolygon) return polygons;
     const kept = polygons.filter((part) => part !== null && !(part instanceof BaseGeometry && part.isEmpty));
     if (kept.some((part) => part instanceof MultiPolygon)) {
-      throw valueError("Sequences of multi-polygons are not valid arguments");
+      throw new ValueError("Sequences of multi-polygons are not valid arguments");
     }
     const geoms = kept.map((part) => {
       if (part instanceof Polygon) return part;
       if (part instanceof BaseGeometry) {
-        throw valueError(
+        throw new ValueError(
           `Input must be valid Polygon objects or sequences of (shell, holes) tuples, got a ${part.geomType}`,
         );
       }
@@ -603,13 +575,13 @@ function makeCollection(typeId: number, geoms: readonly Geometry[], scale: numbe
 
 function toXY(coordinates: CoordinatesLike): Float64Array {
   if (coordinates instanceof Float64Array) {
-    if (coordinates.length % 2 !== 0) throw valueError("Coordinate arrays must hold x, y pairs");
+    if (coordinates.length % 2 !== 0) throw new ValueError("Coordinate arrays must hold x, y pairs");
     return coordinates.slice();
   }
   const out = new Float64Array(coordinates.length * 2);
   coordinates.forEach((item, index) => {
     const pair = item instanceof Point ? item.xy : (item as Coordinate);
-    if (pair.length !== 2) throw valueError("Only 2D coordinates are supported");
+    if (pair.length !== 2) throw new ValueError("Only 2D coordinates are supported");
     out[index * 2] = pair[0]!;
     out[index * 2 + 1] = pair[1]!;
   });
@@ -627,7 +599,7 @@ function closedRing(xy: Float64Array): Float64Array {
     ring[2 * n] = xy[0]!;
     ring[2 * n + 1] = xy[1]!;
   }
-  if (ring.length < 8) throw valueError("A linearring requires at least 4 coordinates.");
+  if (ring.length < 8) throw new ValueError("A linearring requires at least 4 coordinates.");
   if (ring[0] !== ring[ring.length - 2] || ring[1] !== ring[ring.length - 1]) {
     throw new GEOSException("IllegalArgumentException: Points of LinearRing do not form a closed linestring");
   }
@@ -920,7 +892,7 @@ function mapUnary(
   if (isArray(input) || (value !== undefined && typeof value !== "number")) {
     const geometries = (isArray(input) ? input : [input]) as GeometryArray;
     if (values.length !== 1 && values.length !== 0 && geometries.length !== 1 && values.length !== geometries.length) {
-      throw valueError("operands could not be broadcast together");
+      throw new ValueError("operands could not be broadcast together");
     }
     if (value !== undefined && values.length === 0) return [];
     return unaryArray(op, geometries, parameters, values);
@@ -1019,9 +991,9 @@ export function makeValid(geometry: Geometry, options?: MakeValidOptions): Geome
 export function makeValid(geometry: GeometryArray, options?: MakeValidOptions): MaybeGeometry[];
 export function makeValid(geometry: GeometryInput, options: MakeValidOptions = {}): MaybeGeometry | MaybeGeometry[] {
   const method = options.method ?? "linework";
-  if (!Object.hasOwn(MAKE_VALID_METHODS, method)) throw valueError(`Unknown method: ${method}`);
+  if (!Object.hasOwn(MAKE_VALID_METHODS, method)) throw new ValueError(`Unknown method: ${method}`);
   if (method === "linework" && options.keepCollapsed === false) {
-    throw valueError("The 'linework' method does not support 'keep_collapsed=False'");
+    throw new ValueError("The 'linework' method does not support 'keep_collapsed=False'");
   }
   return mapUnary(UnaryOp.MAKE_VALID, geometry, [MAKE_VALID_METHODS[method], options.keepCollapsed === false ? 0 : 1]);
 }
@@ -1069,7 +1041,7 @@ const BinaryOp = { INTERSECTION: 0, DIFFERENCE: 1, UNION: 2, SYMMETRIC_DIFFERENC
 function broadcastLength(a: GeometryArray, b: GeometryArray): number {
   if (a.length === b.length || b.length === 1) return a.length;
   if (a.length === 1) return b.length;
-  throw valueError(`operands could not be broadcast together with shapes (${a.length},) (${b.length},)`);
+  throw new ValueError(`operands could not be broadcast together with shapes (${a.length},) (${b.length},)`);
 }
 
 function mapBinary(
@@ -1109,7 +1081,7 @@ export const symmetricDifference = ((a: GeometryInput, b: GeometryInput, gridSiz
 export function nearestPoints(a: Geometry, b: Geometry): [Point, Point] {
   const line = mapBinary(BinaryOp.SHORTEST_LINE, a, b, undefined) as LineString | null;
   if (line === null) {
-    throw valueError(a.isEmpty ? "The first input geometry is empty" : "The second input geometry is empty");
+    throw new ValueError(a.isEmpty ? "The first input geometry is empty" : "The second input geometry is empty");
   }
   const { xy } = line;
   return [new Point(xy[0]!, xy[1]!), new Point(xy[2]!, xy[3]!)];
@@ -1278,19 +1250,19 @@ export function multipolygonsFromRaggedArray(
   const partCount = partOffsets.length - 1;
   const last = (values: ArrayLike<number>): number => values[values.length - 1]!;
   if (last(geometryOffsets) > partCount) {
-    throw valueError(
+    throw new ValueError(
       `Number of geometry parts indicated by the geometry offsets (${last(geometryOffsets)}) ` +
         `larger than indicated by the shape of the part offsets array (${partCount})`,
     );
   }
   if (last(partOffsets) > ringCount) {
-    throw valueError(
+    throw new ValueError(
       `Number of rings indicated by the part offsets (${last(partOffsets)}) ` +
         `larger than indicated by the shape of the linear offsets array (${ringCount})`,
     );
   }
   if (last(ringOffsets) > coords.length / 2) {
-    throw valueError(
+    throw new ValueError(
       `Number of coordinates indicated by the linear offsets (${last(ringOffsets)}) ` +
         `larger than the shape of the coordinates array (${coords.length / 2})`,
     );
@@ -1410,7 +1382,7 @@ export type AffineOrigin = "center" | "centroid" | Coordinate | Point;
 
 /** `shapely.affinity.affine_transform` with a 6-element matrix. */
 export function affineTransform<T extends Geometry>(geometry: T, matrix: AffineMatrix): T {
-  if (matrix.length !== 6) throw valueError("'matrix' expects either 6 or 12 coefficients");
+  if (matrix.length !== 6) throw new ValueError("'matrix' expects either 6 or 12 coefficients");
   const [a, b, d, e, xoff, yoff] = matrix;
   return mapLines(geometry, (xy) => {
     const out = new Float64Array(xy.length);
@@ -1567,7 +1539,7 @@ export class PreparedGeometry {
 
   /** One byte (0 or 1) per point; NaN coordinates give 0. */
   containsXY(xs: ArrayLike<number>, ys: ArrayLike<number>): Uint8Array {
-    if (xs.length !== ys.length) throw valueError("x and y must have the same length");
+    if (xs.length !== ys.length) throw new ValueError("x and y must have the same length");
     const pointer = this.#use();
     const m = geos();
     const n = xs.length;
@@ -1654,7 +1626,7 @@ export class STRtree {
   ): { source: Int32Array; tree: Int32Array; distance: Float64Array } {
     const tree = this.#use();
     const { maxDistance, exclusive = false, allMatches = true } = options;
-    if (maxDistance !== undefined && maxDistance <= 0) throw valueError("max_distance must be greater than 0");
+    if (maxDistance !== undefined && maxDistance <= 0) throw new ValueError("max_distance must be greater than 0");
     const sources = (isArray(geometry) ? geometry : [geometry]) as GeometryArray;
     return withList(sources, (m, list) =>
       takePairs(m, checked(m, m._lg_tree_nearest!(

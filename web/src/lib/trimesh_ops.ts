@@ -10,7 +10,7 @@
 
 import { triangulateFloat64 } from "../wasm/earcut.ts";
 import type { Polygon } from "../wasm/geos.ts";
-import { PyError } from "./types.ts";
+import { ValueError } from "../engine/errors.ts";
 import { type FaceArray, Trimesh } from "./trimesh.ts";
 
 /**
@@ -127,7 +127,7 @@ export type Matrix4 = readonly number[];
 const IDENTITY4: Matrix4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
 function checkMatrix(matrix: Matrix4): void {
-  if (matrix.length !== 16) throw new PyError("ValueError", "Transformation matrix must be (4, 4)!");
+  if (matrix.length !== 16) throw new ValueError("Transformation matrix must be (4, 4)!");
 }
 
 /** `transformations.flips_winding`. */
@@ -273,7 +273,7 @@ export function concatenate(meshes: readonly Trimesh[]): Trimesh {
 /** `trimesh.creation.extrude_polygon` with its default engine, earcut. */
 export function extrudePolygon(polygon: Polygon | null, height: number): Trimesh {
   // NumPy cannot read the empty triangulation as (n, 2) vertices.
-  if (polygon === null || polygon.isEmpty) throw new PyError("ValueError", "Vertices must be (n,2)");
+  if (polygon === null || polygon.isEmpty) throw new ValueError("Vertices must be (n,2)");
   const flat = new Float64Array(polygon.rings.reduce((total, ring) => total + ring.length, 0));
   const ringEnds: number[] = [];
   let cursor = 0;
@@ -283,7 +283,7 @@ export function extrudePolygon(polygon: Polygon | null, height: number): Trimesh
     ringEnds.push(cursor / 2);
   }
   const faces = triangulateFloat64(flat, ringEnds);
-  if (Math.abs(height) < 1e-8) throw new PyError("ValueError", "Height must be nonzero!");
+  if (Math.abs(height) < 1e-8) throw new ValueError("Height must be nonzero!");
 
   // Make the first faces agree with the extrusion direction.
   let signSum = 0;

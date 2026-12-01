@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only
-# Builds build/wasm/earcut/earcut.{mjs,wasm}.
+# Builds build/wasm/earcut/earcut.{js,wasm}.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 root="$PWD"; . tools/env.sh
@@ -13,5 +13,5 @@ rm -rf "$out" "$work"; mkdir -p "$out"
 emcmake cmake -G Ninja -S native/wasm/earcut -B "$work" -DCMAKE_BUILD_TYPE=Release \
   "-DCMAKE_CXX_FLAGS=-ffile-prefix-map=$root=."
 cmake --build "$work"
-cp "$work"/earcut.{mjs,wasm} "$out/"
-(cd "$out" && shasum -a 256 earcut.mjs earcut.wasm)
+cp "$work"/earcut.{js,wasm} "$out/"
+(cd "$out" && shasum -a 256 earcut.js earcut.wasm)

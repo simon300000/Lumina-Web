@@ -6,16 +6,9 @@ Each component keeps its own license files. Notices for the original application
 | Component | Version | Used for | License |
 |---|---|---|---|
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
-## Development and testing only
 
-These packages are not part of the published site.
+## Vector geometry
 
-| Package | Version | License | Source |
-|---|---|---|---|
-| `@playwright/test` | 1.65.1 | Apache-2.0 | https://github.com/microsoft/playwright |
-| `fake-indexeddb` | 6.2.5 | Apache-2.0 | https://github.com/dumbmatter/fakeIndexedDB |
-
-The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
 - **GEOS 3.14.1** (`third_party/geos`, commit `c389f532d25fe6228861d9b19339f9cb57ca4bdb`,
   https://libgeos.org) — LGPL-2.1, see `third_party/geos/COPYING`. Built as the separate WebAssembly module
   `geos.wasm` by `native/wasm/geos/build.sh`. Our changes are in `native/wasm/geos/patches/` and are applied
@@ -28,3 +21,14 @@ The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
   https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
 - **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
   code. License text: `web/src/lib/LICENSE.trimesh`.
+
+## Development and testing only
+
+These packages are not part of the published site.
+
+| Package | Version | License | Source |
+|---|---|---|---|
+| `@playwright/test` | 1.65.1 | Apache-2.0 | https://github.com/microsoft/playwright |
+| `fake-indexeddb` | 6.2.5 | Apache-2.0 | https://github.com/dumbmatter/fakeIndexedDB |
+
+The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.

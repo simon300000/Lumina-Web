@@ -2,7 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) core/vector_mesh_spill.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-import { PyError } from "../lib/types.ts";
+import { ValueError } from "../engine/errors.ts";
 import { Trimesh } from "../lib/trimesh.ts";
 import { type Matrix4, applyTransform, flipFaces, flipsWinding } from "../lib/trimesh_ops.ts";
 
@@ -28,7 +28,7 @@ export class AdaptiveMeshAccumulator {
 
   /** Can only be called once. */
   finish(): Trimesh {
-    if (this.componentCount === 0) throw new PyError("ValueError", "Vector layered-volume has no component meshes");
+    if (this.componentCount === 0) throw new ValueError("Vector layered-volume has no component meshes");
     const meshes = this.#meshes;
     this.#meshes = [];
     const vertices = new Float64Array(3 * this.#vertexCount);

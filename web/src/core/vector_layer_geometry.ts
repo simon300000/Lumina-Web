@@ -15,7 +15,7 @@
 
 import { Trimesh } from "../lib/trimesh.ts";
 import { forEachEdgeGroup, sortFaceEdges } from "../lib/trimesh_ops.ts";
-import { PyError } from "../lib/types.ts";
+import { ValueError } from "../engine/errors.ts";
 import { triangulateFloat64 } from "../wasm/earcut.ts";
 import {
   BaseGeometry,
@@ -42,8 +42,6 @@ import {
 } from "../wasm/geos.ts";
 import { PRINT_GRID_KEY } from "./svg_coordinate_domain.ts";
 import { AdaptiveMeshAccumulator } from "./vector_mesh_spill.ts";
-
-const valueError = (message: string): PyError => new PyError("ValueError", message);
 
 /** Physical-grid and fidelity policy for one Vector run group. */
 export interface VectorLayerGeometryPolicy {
@@ -77,10 +75,10 @@ export function resolveVectorWriterGridMm(
     !Number.isFinite(maximumAbsCoordinateMm) || maximumAbsCoordinateMm < 0
     || !Number.isFinite(minimumGrid) || minimumGrid <= 0
   ) {
-    throw valueError("Vector writer grid inputs must be finite and positive");
+    throw new ValueError("Vector writer grid inputs must be finite and positive");
   }
   const writerUlp = Math.abs(float32Spacing(Math.fround(maximumAbsCoordinateMm)));
-  if (!Number.isFinite(writerUlp)) throw valueError("Vector physical coordinates exceed float32 writer range");
+  if (!Number.isFinite(writerUlp)) throw new ValueError("Vector physical coordinates exceed float32 writer range");
   const requiredGrid = Math.max(minimumGrid, writerUlp * 4);
   let exponent = Math.ceil(Math.log2(requiredGrid));
   while (2 ** exponent < requiredGrid) exponent += 1;
@@ -92,10 +90,10 @@ export function resolveVectorWriterGridMm(
 export function snapVectorWriterCoordinateMm(coordinateMm: number, options: { gridMm: number }): number {
   const { gridMm } = options;
   if (!Number.isFinite(coordinateMm) || !Number.isFinite(gridMm) || gridMm <= 0) {
-    throw valueError("Vector writer coordinate inputs must be finite");
+    throw new ValueError("Vector writer coordinate inputs must be finite");
   }
   const scaled = coordinateMm / gridMm;
-  if (!Number.isFinite(scaled)) throw valueError("Vector writer coordinate exceeds canonical grid range");
+  if (!Number.isFinite(scaled)) throw new ValueError("Vector writer coordinate exceeds canonical grid range");
   return Math.floor(scaled + 0.5) * gridMm;
 }
 
@@ -245,10 +243,10 @@ export function nodeIndexedPolygonRingContacts(polygon: IndexedPolygon): Indexed
   );
   pairs.forEach(([first, second], index) => {
     for (const part of getParts(intersections[index]!)) {
-      if (!(part instanceof Point)) throw valueError("Vector polygon rings overlap on the writer grid");
+      if (!(part instanceof Point)) throw new ValueError("Vector polygon rings overlap on the writer grid");
       const { x, y } = part;
       if (!Number.isInteger(x) || !Number.isInteger(y)) {
-        throw valueError("Vector polygon ring contact left the canonical grid");
+        throw new ValueError("Vector polygon ring contact left the canonical grid");
       }
       const key = `${x},${y}`;
       contacts[first]!.set(key, [x, y]);
@@ -278,7 +276,7 @@ function printablePolygonParts(geometry: Geometry): Polygon[] {
 /** Return printable polygon parts, ignoring zero-area collection residue. */
 function polygonParts(geometry: Geometry): Polygon[] {
   const parts = printablePolygonParts(geometry);
-  if (parts.length === 0) throw valueError("Vector run group requires polygonal geometry");
+  if (parts.length === 0) throw new ValueError("Vector run group requires polygonal geometry");
   return parts;
 }
 
@@ -286,7 +284,7 @@ function indexedPolygonAreaMm2(polygon: IndexedPolygon, gridMm: number): number 
   let twiceAreaUnits = Math.abs(signedTwiceRingArea(polygon.exteriorUnits));
   twiceAreaUnits -= polygon.holeUnits.reduce((total, ring) => total + Math.abs(signedTwiceRingArea(ring)), 0);
   if (!Number.isFinite(twiceAreaUnits) || twiceAreaUnits <= 0) {
-    throw valueError("Vector canonical polygon has non-positive area");
+    throw new ValueError("Vector canonical polygon has non-positive area");
   }
   return twiceAreaUnits * gridMm * gridMm * 0.5;
 }
@@ -313,7 +311,7 @@ function orientedPolygonRings(polygon: IndexedPolygon): Float64Array[] {
   return [polygon.exteriorUnits, ...polygon.holeUnits].map((ring, index) => {
     const signedArea = signedTwiceRingArea(ring);
     if (signedArea === 0 || !Number.isFinite(signedArea)) {
-      throw valueError("Vector canonical ring has zero signed area");
+      throw new ValueError("Vector canonical ring has zero signed area");
     }
     return canonicalizeRingStart(signedArea > 0 === (index === 0) ? ring : reversedRing(ring));
   });
@@ -321,10 +319,10 @@ function orientedPolygonRings(polygon: IndexedPolygon): Float64Array[] {
 
 /** Return the planar-triangulation face count for possibly touching rings. */
 function canonicalCapFaceCount(rings: readonly Float64Array[], coordinateAliasCount: number): number {
-  if (coordinateAliasCount < 0) throw valueError("Vector canonical cap has invalid coordinate aliases");
+  if (coordinateAliasCount < 0) throw new ValueError("Vector canonical cap has invalid coordinate aliases");
   const vertexCount = rings.reduce((total, ring) => total + ring.length / 2, 0);
   const faceCount = vertexCount + 2 * (rings.length - 1) - 2 - 2 * coordinateAliasCount;
-  if (faceCount <= 0) throw valueError("Vector canonical cap has no printable faces");
+  if (faceCount <= 0) throw new ValueError("Vector canonical cap has no printable faces");
   return faceCount;
 }
 
@@ -466,9 +464,9 @@ function restoreNodedCapBoundary(
     const first = edges.low[unexpected]!;
     const second = edges.high[unexpected]!;
     const chain = straightRingChain(vertices, ringEnds, first, second);
-    if (chain === null) throw valueError("Vector canonical cap introduced a non-ring boundary edge");
+    if (chain === null) throw new ValueError("Vector canonical cap introduced a non-ring boundary edge");
     const owning = facesWithEdge(faces, first, second);
-    if (owning.length !== 1) throw valueError("Vector canonical cap boundary edge has ambiguous ownership");
+    if (owning.length !== 1) throw new ValueError("Vector canonical cap boundary edge has ambiguous ownership");
     const face = owning[0]!;
     const opposite = oppositeVertex(faces, face, first, second);
     const next = new Uint32Array(faces.length + 3 * (chain.length - 2));
@@ -477,7 +475,7 @@ function restoreNodedCapBoundary(
     next.set(faces.subarray(3 * face + 3), 3 * (face + chain.length - 1));
     faces = next;
   }
-  throw valueError("Vector canonical cap could not restore all ring nodes");
+  throw new ValueError("Vector canonical cap could not restore all ring nodes");
 }
 
 /**
@@ -495,7 +493,7 @@ function splitCoincidentCapFans(
 ): Uint32Array {
   const faces = capFaces.slice();
   if (vertices.count - vertices.distinct !== expectedAliasCount) {
-    throw valueError("Vector cap coordinate aliases differ from its rings");
+    throw new ValueError("Vector cap coordinate aliases differ from its rings");
   }
   for (let groupStart = 0; groupStart < vertices.count;) {
     const id = vertices.ids[vertices.order[groupStart]!]!;
@@ -525,9 +523,9 @@ function splitFans(faces: Uint32Array, aliases: Uint32Array): void {
     }
     if (incident) faceNeighbors.set(face, neighbors);
   }
-  if (faceNeighbors.size === 0) throw valueError("Vector cap omitted a coincident boundary vertex");
+  if (faceNeighbors.size === 0) throw new ValueError("Vector cap omitted a coincident boundary vertex");
   for (const [face, neighbors] of faceNeighbors) {
-    if (neighbors.length !== 2) throw valueError("Vector cap has a degenerate contact fan");
+    if (neighbors.length !== 2) throw new ValueError("Vector cap has a degenerate contact fan");
     for (const neighbor of neighbors) {
       const list = neighborFaces.get(neighbor);
       if (list) list.push(face);
@@ -553,7 +551,7 @@ function splitFans(faces: Uint32Array, aliases: Uint32Array): void {
     components.push(component);
   }
   if (components.length !== aliases.length) {
-    throw valueError("Vector cap contact fans do not match boundary occurrences");
+    throw new ValueError("Vector cap contact fans do not match boundary occurrences");
   }
   components.forEach((component, index) => {
     for (const face of component) {
@@ -569,7 +567,7 @@ function orientedCapBoundaryEdges(faces: Uint32Array, vertexCount: number): Uint
   const edges = sortFaceEdges(faces, vertexCount);
   const boundary: number[] = [];
   forEachEdgeGroup(edges, (start, end) => {
-    if (end - start > 2) throw valueError("Vector canonical cap has non-manifold edge incidence");
+    if (end - start > 2) throw new ValueError("Vector canonical cap has non-manifold edge incidence");
     if (end - start === 2) return;
     const edge = edges.order[start]!;
     boundary.push(faces[edge]!, faces[edge % 3 === 2 ? edge - 2 : edge + 1]!);
@@ -584,17 +582,17 @@ function validateCapIndices(
 ): ValidatedCap {
   let faces = capFaces;
   if (faces.length === 0 || faces.some((vertex) => vertex >= vertices.count)) {
-    throw valueError("Vector canonical cap triangulation has invalid indices");
+    throw new ValueError("Vector canonical cap triangulation has invalid indices");
   }
   for (let i = 0; i < faces.length; i += 3) {
     if (faces[i] === faces[i + 1] || faces[i + 1] === faces[i + 2] || faces[i + 2] === faces[i]) {
-      throw valueError("Vector canonical cap triangulation is index-degenerate");
+      throw new ValueError("Vector canonical cap triangulation is index-degenerate");
     }
   }
   const areas = new Float64Array(faces.length / 3);
   for (let face = 0; face < areas.length; face += 1) {
     areas[face] = signedTwiceTriangle(vertices.units, faces, face);
-    if (areas[face] === 0) throw valueError("Vector canonical cap triangulation is coordinate-degenerate");
+    if (areas[face] === 0) throw new ValueError("Vector canonical cap triangulation is coordinate-degenerate");
   }
   let twiceAreaUnits = 0;
   areas.forEach((value, face) => {
@@ -608,7 +606,7 @@ function validateCapIndices(
   const { gridMm } = vertices;
   const capArea = twiceAreaUnits * gridMm * gridMm * 0.5;
   if (Math.abs(capArea - expectedAreaMm2) > Math.max(1e-9, expectedAreaMm2 * 1e-9)) {
-    throw valueError("Vector canonical cap triangulation changed coverage");
+    throw new ValueError("Vector canonical cap triangulation changed coverage");
   }
 
   if (coordinateAliasCount !== 0) faces = splitCoincidentCapFans(vertices, faces, coordinateAliasCount);
@@ -616,7 +614,7 @@ function validateCapIndices(
   const degrees = new Uint32Array(vertices.count);
   for (const vertex of boundaryEdges) degrees[vertex]! += 1;
   if (degrees.some((degree) => degree !== 0 && degree !== 2)) {
-    throw valueError("Vector canonical cap retains a pinched boundary vertex");
+    throw new ValueError("Vector canonical cap retains a pinched boundary vertex");
   }
 
   const actual = new Float64Array(boundaryEdges.length / 2);
@@ -626,7 +624,7 @@ function validateCapIndices(
   actual.sort();
   const expected = expectedBoundaryKeys(vertices, ringEnds).sort();
   if (actual.length !== expected.length || actual.some((key, index) => key !== expected[index])) {
-    throw valueError("Vector canonical cap boundary differs from its rings");
+    throw new ValueError("Vector canonical cap boundary differs from its rings");
   }
   return { faces, boundaryEdges };
 }
@@ -651,7 +649,7 @@ export function expandWriterDegenerateCapFaces(vertices: CapVertices, capFaces: 
 
   const findFlip = (zeroFace: number): { adjacent: number; replacement: number[] } | null => {
     const corners = Array.from(output.subarray(3 * zeroFace, 3 * zeroFace + 3));
-    if (new Set(corners).size !== 3) throw valueError("Vector canonical cap has an index-degenerate ear");
+    if (new Set(corners).size !== 3) throw new ValueError("Vector canonical cap has an index-degenerate ear");
     for (let position = 0; position < 3; position += 1) {
       const middle = corners[position]!;
       const [first, second] = corners.filter((_, index) => index !== position) as [number, number];
@@ -696,13 +694,13 @@ export function expandWriterDegenerateCapFaces(vertices: CapVertices, capFaces: 
     }
     if (repaired) continue;
     if (signedTwiceTriangle(units, output, firstDegenerate) !== 0) {
-      throw valueError("Vector cap contains an unrepresentable float32 ear");
+      throw new ValueError("Vector cap contains an unrepresentable float32 ear");
     }
     output = output.filter((_, index) => Math.floor(index / 3) !== firstDegenerate);
     flags = flags.filter((_, face) => face !== firstDegenerate);
-    if (output.length === 0) throw valueError("Vector canonical cap contains no positive-area triangles");
+    if (output.length === 0) throw new ValueError("Vector canonical cap contains no positive-area triangles");
   }
-  throw valueError("Vector canonical cap has too many degenerate ears");
+  throw new ValueError("Vector canonical cap has too many degenerate ears");
 }
 
 /** Triangulate canonical rings without changing their printable boundary. */
@@ -712,7 +710,7 @@ function canonicalCapFaces(
   if (polygon.holeUnits.length === 0) {
     const faces = triangulateFloat64(vertices.units, ringEnds);
     if (faces.length === 0 || faces.some((vertex) => vertex >= vertices.count)) {
-      throw valueError("Vector canonical cap triangulation has invalid indices");
+      throw new ValueError("Vector canonical cap triangulation has invalid indices");
     }
     return faces;
   }
@@ -733,7 +731,7 @@ function canonicalCapFaces(
   }
   const parts = getParts(triangles);
   if (parts.length === 0 || parts.some((part) => getNumCoordinates(part) !== 4)) {
-    throw valueError("Vector holed cap triangulation did not produce triangles");
+    throw new ValueError("Vector holed cap triangulation did not produce triangles");
   }
 
   // The first vertex stands for all vertices that share a coordinate.
@@ -754,7 +752,7 @@ function canonicalCapFaces(
       }
       const vertex = order[low];
       if (vertex === undefined || units[2 * vertex] !== x || units[2 * vertex + 1] !== y) {
-        throw valueError("Vector holed cap introduced a non-ring vertex");
+        throw new ValueError("Vector holed cap introduced a non-ring vertex");
       }
       faces[3 * face + corner] = vertex;
     }
@@ -775,11 +773,11 @@ export function extrudeIndexedRunGroup(
 ): Trimesh {
   const { heightMm: height, zOffsetMm: zOffset } = options;
   const { gridMm } = prepared;
-  if (!Number.isFinite(height) || height <= 0) throw valueError("Vector prism height must be positive finite");
-  if (!Number.isFinite(zOffset)) throw valueError("Vector prism Z offset must be finite");
-  if (prepared.polygons.length === 0) throw valueError("Vector prism requires canonical polygons");
+  if (!Number.isFinite(height) || height <= 0) throw new ValueError("Vector prism height must be positive finite");
+  if (!Number.isFinite(zOffset)) throw new ValueError("Vector prism Z offset must be finite");
+  if (prepared.polygons.length === 0) throw new ValueError("Vector prism requires canonical polygons");
   if (Math.fround(zOffset) === Math.fround(zOffset + height)) {
-    throw valueError("Vector prism height collapses in float32 writer space");
+    throw new ValueError("Vector prism height collapses in float32 writer space");
   }
 
   const items = prepared.polygons.map((polygon) => {
@@ -793,7 +791,7 @@ export function extrudeIndexedRunGroup(
   });
   const vertexCount = items.reduce((total, item) => total + 2 * item.vertexCount, 0);
   const faceCount = items.reduce((total, item) => total + 2 * item.capFaceCount + 2 * item.vertexCount, 0);
-  if (vertexCount > 2 ** 32 - 1) throw valueError("Vector canonical mesh exceeds uint32 vertex indices");
+  if (vertexCount > 2 ** 32 - 1) throw new ValueError("Vector canonical mesh exceeds uint32 vertex indices");
 
   const vertices = new Float64Array(3 * vertexCount);
   const faces = new Uint32Array(3 * faceCount);
@@ -812,10 +810,10 @@ export function extrudeIndexedRunGroup(
       expectedArea, polygon.coordinateAliasCount,
     );
     if (capFaces.length !== 3 * capFaceCount) {
-      throw valueError("Vector canonical cap triangle count is inconsistent");
+      throw new ValueError("Vector canonical cap triangle count is inconsistent");
     }
     if (boundaryEdges.length !== 2 * localCount) {
-      throw valueError("Vector canonical cap boundary edge count is inconsistent");
+      throw new ValueError("Vector canonical cap boundary edge count is inconsistent");
     }
 
     const bottom = vertexCursor;
@@ -851,7 +849,7 @@ export function extrudeIndexedRunGroup(
     vertexCursor += 2 * localCount;
   }
   if (vertexCursor !== vertexCount || faceCursor !== 3 * faceCount) {
-    throw valueError("Vector canonical mesh allocation count mismatch");
+    throw new ValueError("Vector canonical mesh allocation count mismatch");
   }
 
   return new Trimesh(vertices, faces, {
@@ -908,7 +906,7 @@ function indexedRingUnits(xy: Float64Array, gridMm: number): Float64Array {
   }
   if (kept.length > 2 && kept[0] === kept.at(-2) && kept[1] === kept.at(-1)) kept.length -= 2;
   const units = removeRedundantRingUnits(Float64Array.from(kept));
-  if (units.length < 6) throw valueError("Vector layered-volume ring collapsed below three points");
+  if (units.length < 6) throw new ValueError("Vector layered-volume ring collapsed below three points");
   return units;
 }
 
@@ -951,7 +949,7 @@ function slabNumber(value: unknown): number {
     return /nan/i.test(value) ? NaN : value.trim().startsWith("-") ? -Infinity : Infinity;
   }
   if (typeof value === "string" && /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(value.trim())) return Number(value);
-  throw valueError("Vector layered-volume slab has invalid height");
+  throw new ValueError("Vector layered-volume slab has invalid height");
 }
 
 const collect = (parts: readonly Polygon[]): Geometry => (parts.length === 1 ? parts[0]! : new GeometryCollection(parts));
@@ -961,13 +959,13 @@ function physicalLayerSlabs(
   slabs: readonly VectorSlab[], scale: number, policy: VectorLayerGeometryPolicy,
 ): { slabs: PhysicalLayerSlab[]; gridMm: number } {
   if (!Number.isFinite(scale) || scale <= 0) {
-    throw valueError("Vector layered-volume scale must be positive finite");
+    throw new ValueError("Vector layered-volume scale must be positive finite");
   }
   let maximumAbsCoordinate = 0;
   const rawSlabs: PhysicalLayerSlab[] = [];
   for (const slab of slabs) {
     if (typeof slab !== "object" || slab === null || Array.isArray(slab)) {
-      throw valueError("Vector layered-volume slabs must be mappings");
+      throw new ValueError("Vector layered-volume slabs must be mappings");
     }
     const zStart = slabNumber(slab.z_offset);
     const height = slabNumber(slab.height);
@@ -975,7 +973,7 @@ function physicalLayerSlabs(
     if (!(geometry instanceof BaseGeometry) || geometry.isEmpty || height <= 1e-9) continue;
     const zEnd = zStart + height;
     if (!Number.isFinite(zStart) || !Number.isFinite(zEnd)) {
-      throw valueError("Vector layered-volume Z range must be finite");
+      throw new ValueError("Vector layered-volume Z range must be finite");
     }
     const physical = scaleGeometry(collect(polygonParts(geometry)), scale, scale, [0, 0]);
     for (const part of polygonParts(physical)) {
@@ -1049,25 +1047,25 @@ function preparedIntervalGroup(footprints: readonly Polygon[], gridMm: number): 
       areaMm2 += part.area;
     }
   }
-  if (polygons.length === 0) throw valueError("Vector interval footprint contains no printable shell");
+  if (polygons.length === 0) throw new ValueError("Vector interval footprint contains no printable shell");
   return { polygons, gridMm, areaMm2, coordinateCount, holeCount };
 }
 
 function integerLayerSlabs(slabs: readonly VectorSlab[], gridMm: number): PhysicalLayerSlab[] {
   if (slabs.some((slab) => Number(slab[PRINT_GRID_KEY]) !== gridMm)) {
-    throw valueError("Material slabs do not share the declared print grid");
+    throw new ValueError("Material slabs do not share the declared print grid");
   }
   const prepared: PhysicalLayerSlab[] = [];
   for (const slab of slabs) {
     const geometry = slab.geometry!;
     if (geometry.isEmpty) continue;
     if (!geometry.isValid || !getCoordinates(geometry).every(Number.isInteger)) {
-      throw valueError("Prepared print slab must contain valid integer topology");
+      throw new ValueError("Prepared print slab must contain valid integer topology");
     }
     const zStart = slabNumber(slab.z_offset);
     const zEnd = zStart + slabNumber(slab.height);
     if (!Number.isFinite(zStart) || !Number.isFinite(zEnd) || zEnd <= zStart) {
-      throw valueError("Prepared print slab has an invalid layer interval");
+      throw new ValueError("Prepared print slab has an invalid layer interval");
     }
     prepared.push({ geometry, zStartMm: zStart, zEndMm: zEnd });
   }
@@ -1097,7 +1095,7 @@ export function buildVectorLayeredVolume(
   let gridMm = snappedGridMm;
   if (snappedSlabs.length === 0 && canonicalSlabs.length === 0) return null;
   if (canonicalSlabs.length > 0 && snappedSlabs.length > 0 && gridMm !== policy.gridMm) {
-    throw valueError("Mixed slab domains require the same declared print grid");
+    throw new ValueError("Mixed slab domains require the same declared print grid");
   }
   const accumulator = new AdaptiveMeshAccumulator();
   const coalescedSlabs = coalescedLayerSlabs(snappedSlabs);

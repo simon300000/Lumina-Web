@@ -2,7 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) core/svg_coordinate_domain.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-import { PyError } from "../lib/types.ts";
+import { ValueError } from "../engine/errors.ts";
 import {
   type Bounds,
   type Geometry,
@@ -39,7 +39,6 @@ export interface PrintGridKernel {
   ): [shell: Float64Array, holes: Float64Array[]][][];
 }
 
-const valueError = (message: string): PyError => new PyError("ValueError", message);
 const isPositive = (value: number): boolean => Number.isFinite(value) && value > 0;
 
 /** Mirror only face-down artwork, consistently for body and auxiliaries. */
@@ -104,18 +103,18 @@ export class SvgCoordinateDomain {
     this.frameExtentMm = fields.frameExtentMm ?? null;
     this.sourceViewportBounds = fields.sourceViewportBounds ?? null;
 
-    if (this.version !== SVG_COORDINATE_CONTRACT_VERSION) throw valueError("Unsupported SVG coordinate contract");
+    if (this.version !== SVG_COORDINATE_CONTRACT_VERSION) throw new ValueError("Unsupported SVG coordinate contract");
     if (!isPositive(this.sourceGridSize) || !isPositive(this.sourceMmPerUnit)) {
-      throw valueError("SVG coordinate scales must be positive and finite");
+      throw new ValueError("SVG coordinate scales must be positive and finite");
     }
     if (this.sourceBbox.length !== 4 || !this.sourceBbox.every(Number.isFinite)) {
-      throw valueError("SVG source bounds must be finite");
+      throw new ValueError("SVG source bounds must be finite");
     }
     if (this.frameOriginMm.length !== 2 || !this.frameOriginMm.every(Number.isFinite)) {
-      throw valueError("SVG frame origin must be finite");
+      throw new ValueError("SVG frame origin must be finite");
     }
     if (this.frameExtentMm !== null && (this.frameExtentMm.length !== 2 || !this.frameExtentMm.every(isPositive))) {
-      throw valueError("SVG frame extent must be positive and finite");
+      throw new ValueError("SVG frame extent must be positive and finite");
     }
   }
 
@@ -148,7 +147,7 @@ export class SvgCoordinateDomain {
   restorePrecision(geometry: MaybeGeometry): MaybeGeometry {
     if (geometry === null || getPrecision(geometry) === this.gridSize) return geometry;
     const units = getCoordinates(geometry).map((value) => value / this.gridSize);
-    if (!isInteger(units)) throw valueError("SVG topology is not on its declared coordinate grid");
+    if (!isInteger(units)) throw new ValueError("SVG topology is not on its declared coordinate grid");
     return setPrecision(geometry, this.gridSize, "pointwise");
   }
 
@@ -161,7 +160,7 @@ export class SvgCoordinateDomain {
       if (PRINT_GRID_KEY in copy && "print_geometry" in copy) {
         const printGeometry = copy.print_geometry as Geometry;
         if (!isInteger(getCoordinates(printGeometry))) {
-          throw valueError("Cached print geometry is not on its integer grid");
+          throw new ValueError("Cached print geometry is not on its integer grid");
         }
         copy.print_geometry = setPrecision(printGeometry, 1, "pointwise");
       }
@@ -191,7 +190,7 @@ function fromNativeRegions(
     const geometry = parts.length === 0
       ? new GeometryCollection()
       : parts.length === 1 ? parts[0]! : new MultiPolygon(parts);
-    if (!geometry.isValid) throw valueError(message);
+    if (!geometry.isValid) throw new ValueError(message);
     return setPrecision(geometry as Geometry, 1, "pointwise");
   });
 }
@@ -216,12 +215,12 @@ function nativeCanonicalGridRegions(kernel: PrintGridKernel, regions: readonly (
     const rings: Float64Array[] = [];
     for (const cell of cells) {
       const cellArea = areaGeometry(cell);
-      if (!cellArea.isValid) throw valueError("Owned print-grid cells must be valid polygons");
+      if (!cellArea.isValid) throw new ValueError("Owned print-grid cells must be valid polygons");
       const oriented = orientPolygons(cellArea);
       const coordinates = getCoordinates(oriented);
-      if (!isInteger(coordinates)) throw valueError("Owned print-grid cells must use integer coordinates");
+      if (!isInteger(coordinates)) throw new ValueError("Owned print-grid cells must use integer coordinates");
       if (coordinates.some((value) => Math.abs(value) > 2 ** 52)) {
-        throw valueError("Owned print-grid coordinates exceed the exact integer range");
+        throw new ValueError("Owned print-grid coordinates exceed the exact integer range");
       }
       pushRings(rings, oriented);
     }
@@ -251,7 +250,7 @@ export function projectPrintRegions(
 ): Geometry[] {
   const { kernel, mmPerUnit, gridMm, metrics = null, resolveOwnership = true } = options;
   if (!isPositive(mmPerUnit) || !isPositive(gridMm)) {
-    throw valueError("Print coordinate scales must be positive and finite");
+    throw new ValueError("Print coordinate scales must be positive and finite");
   }
   const unitsPerCoordinate = mmPerUnit / gridMm;
   const projected = nativeGridRegions(kernel, geometries, unitsPerCoordinate);

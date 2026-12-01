@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only
-# Builds build/wasm/geos/geos.{mjs,wasm}. GEOS is compiled from a copy of the pinned
+# Builds build/wasm/geos/geos.{js,wasm}. GEOS is compiled from a copy of the pinned
 # submodule with patches/ applied; the submodule stays unmodified.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -19,5 +19,5 @@ flags="-ffile-prefix-map=$root=."
 emcmake cmake -G Ninja -S native/wasm/geos -B "$work/build" -DCMAKE_BUILD_TYPE=Release \
   -DGEOS_SOURCE="$work/source" "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags"
 cmake --build "$work/build" --parallel "${LUMINA_BUILD_JOBS:-6}"
-cp "$work"/build/geos.{mjs,wasm} "$out/"
-(cd "$out" && shasum -a 256 geos.mjs geos.wasm)
+cp "$work"/build/geos.{js,wasm} "$out/"
+(cd "$out" && shasum -a 256 geos.js geos.wasm)

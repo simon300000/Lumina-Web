@@ -9,7 +9,7 @@ target_compile_features(lumina_earcut PRIVATE cxx_std_17)
 target_compile_options(lumina_earcut PRIVATE -fwasm-exceptions)
 target_include_directories(lumina_earcut PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/../../../third_party/earcut.hpp/include")
-set_target_properties(lumina_earcut PROPERTIES OUTPUT_NAME earcut SUFFIX .mjs)
+set_target_properties(lumina_earcut PROPERTIES OUTPUT_NAME earcut SUFFIX .js)
 target_link_options(lumina_earcut PRIVATE
   -fwasm-exceptions
   -sMODULARIZE=1
