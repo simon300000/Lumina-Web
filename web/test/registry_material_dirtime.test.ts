@@ -978,7 +978,7 @@ describe("files and times are saved or kept together", () => {
       await expectConsistent();
     }
     expect(await order()).toEqual(["乙", "甲", "品牌/新"]);
-  });
+  }, 60_000); // Every write is interrupted once, and each time the whole list is read again.
 
   test("a cancelled import saves nothing", async () => {
     const { save, remove, bundle, prepare: prepareArchive, order, sync } = await loadLibrary();
