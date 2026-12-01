@@ -19,8 +19,11 @@
 //   When persistSelectionMask() raises an error, nothing has changed. This is stricter than upstream, which
 //   has already changed some fields in the "persist_error" cases.
 //
-// core/color_similarity.py is not ported yet. The tests pass its recorded results to the selection code.
-// So the "delta_e" cases only test what happens after the colour differences were compared. They do NOT
+// Of core/color_similarity.py, only parse_hex_color() is ported. Standard E, written before it existed: the
+// values, error class and text are identical for every recorded input. With it as the default, the
+// same_color_remove and colors_set cases must still give the same results. They are also run with the
+// recorded results.
+// The rest waits for ΔE00. The tests pass its recorded results to the selection code. So the "delta_e" cases only test what happens after the colour differences were compared. They do NOT
 // show that ΔE00, its threshold or the whole colour-range selection is correct. The reference data also has
 // the distances and Lab values for a later test.
 // These modules do not choose HTTP status codes. The routes in replace.py do.
@@ -43,6 +46,7 @@ import {
   getComponentAt, getValidVisibleRegionCache, getVisibleRegionCacheBuildLock, getVisibleRegionGeneration,
   invalidateVisibleRegionCache, scheduleVisibleRegionCachePrewarm, unionMaskContours,
 } from "../src/api/visible_region_cache";
+import { parseHexColor } from "../src/core/color_similarity";
 import { type NdArray, isNdArray } from "../src/core/ndarray";
 import { BuiltinError, RuntimeError, ValueError } from "../src/engine/errors";
 import { loadNpz } from "../src/lib/npy";
@@ -476,6 +480,27 @@ for (const [group, cases] of Object.entries(groups)) {
   });
 }
 
+const parseCases = Object.entries(fixture.parse_hex_color as Record<string, any>);
+test.each(parseCases.map(([text, recorded]) => [JSON.stringify(text), text, recorded] as const))(
+  "parse_hex_color %s",
+  (_name, text, recorded) => {
+    expect(outcome(() => parseHexColor(text))).toEqual(recorded);
+  },
+);
+
+const parseTools = groups.tools.filter(({ fn }) => fn === "same_color_remove" || fn === "colors_set");
+test.each(parseTools.map((testCase, i) => [i, testCase.fn, testCase] as const))(
+  "with the default parse_hex_color %i: %s",
+  (_i, fn, testCase) => {
+    const a = decode(testCase.args);
+    const result = outcome(() =>
+      fn === "colors_set"
+        ? mutateColorsSet(loadCache(a.cache), a.color_hexes)
+        : tool(a.current, () => mutateSameColorRemove(loadCache(a.cache), a.current, a)));
+    expect(result).toEqual(testCase.error ? { error: testCase.error } : { value: wanted(testCase.value) });
+  },
+);
+
 test("a sequence of 48 tool gestures", () => {
   const session: Record<string, any> = {};
   const store = recordingStore();
@@ -585,4 +610,5 @@ test("every case is covered", () => {
     build: 33, detect: 283, scale: 79, query: 116, contours: 108, tools: 480, brush: 150, delta_e: 145,
     state: 152, packed: 206, summary: 60, sequence: 48, prewarm: 10,
   });
+  expect([parseCases.length, parseTools.length]).toEqual([116, 198]);
 });

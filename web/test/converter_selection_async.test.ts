@@ -299,16 +299,16 @@ test("the worker functions give the same caches and do not detach the preview", 
   expect(image.mask_solid.data.length).toBe(4);
 });
 
-test("tools that need core/color_similarity.py are not available yet", () => {
+test("only the tool that needs ΔE00 is not available yet", () => {
   const cache = built(0);
   const current: NdArray<"bool"> = { dtype: "bool", shape: [1, 4], data: new Uint8Array(4) };
   const point = { x: 0, y: 0, color_hex: null };
-  for (const run of [
-    () => mutateSameColorRemove(cache, current, point),
-    () => mutateColorsSet(cache, ["#ff0000"]),
-    () => mutateColorRangeToggle(cache, current, { ...point, tolerance: 0 }),
-  ]) expect(run).toThrow(NotImplementedError);
-  // This one does not need it.
+  for (const tolerance of [0, 5, -1]) {
+    expect(() => mutateColorRangeToggle(cache, current, { ...point, tolerance })).toThrow(NotImplementedError);
+  }
+  expect([...mutateColorsSet(cache, ["#ff0000"]).data]).toEqual([1, 1, 0, 1]);
+  expect([...mutateSameColorRemove(cache, mutateColorsSet(cache, ["0000FF", "#ff0000"]), point).data])
+    .toEqual([0, 0, 1, 0]);
   expect([...mutateSameColorToggle(cache, current, point).data]).toEqual([1, 1, 0, 1]);
   expect(getVisibleRegionGeneration({ [VISIBLE_REGION_GENERATION_KEY]: 0 })).toBe(0);
 });
