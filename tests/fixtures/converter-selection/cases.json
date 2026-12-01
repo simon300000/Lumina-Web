@@ -251,6 +251,13 @@
     "Invalid hex colour: '#ff00000'"
    ]
   },
+  "FF0000": {
+   "value": [
+    255,
+    0,
+    0
+   ]
+  },
   "#fefefe": {
    "value": [
     254,
