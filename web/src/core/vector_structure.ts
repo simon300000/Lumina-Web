@@ -45,9 +45,9 @@ export function finishNormalizedContour(
     // DE-9IM cell IE asks whether any source interior lies in the
     // result exterior. This ignores harmless boundary-only round-off.
     if (!relatePattern(geom, result, "**F******")) {
-      const covered = result;
       const sourceParts: readonly Geometry[] = geom instanceof MultiPolygon ? geom.geoms : [geom];
-      const uncoveredParts = sourceParts.filter((part) => !relatePattern(part, covered, "**F******"));
+      const covered = relatePattern(sourceParts, result, "**F******");
+      const uncoveredParts = sourceParts.filter((_part, index) => !covered[index]);
       if (uncoveredParts.length > 0) {
         const restored = unionAll([result, ...uncoveredParts]);
         if (
