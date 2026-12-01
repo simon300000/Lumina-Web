@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Acceptance rules for K-Means without a LUT in kmeans_quantizer.ts, written and committed before the
+// file existed.
+//
+// Level E: every pixel is the same as in upstream ec3df716. This is stricter than "kmeans" in
+// tests/fixtures/tolerances.json. The cache (at most 4 results, hits do not change the order) and the
+// errors are level E too. The input must not change or share memory with the result.
+// 1. Synthetic images and masks, compared by SHA-256: tools/oracle/gen_rasterpipe_quantize.py.
+// 2. The saved filtered image of each high-fidelity case in tests/fixtures/raster, with its saved result.
+//    Not used: hifi_large, whose arrays are not in Git, and hifi_merged_constrained (LUT-constrained).
+// Not ported yet, and these must throw NotImplementedError instead of using another algorithm:
+// LUT-constrained K-Means, and masks with more than 500,000 selected pixels. They need allclose and
+// linspaceInt64, which are not in main. Mask shapes that ImageArray cannot hold are not covered.
+// Reference data must not be changed to make a test pass.
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { beforeEach, describe, expect, test } from "vitest";
+import { kmeansCache, quantizeColors } from "../../src/core/pipeline/processing_ops/kmeans_quantizer.ts";
+import { NotImplementedError, ValueError } from "../../src/engine/errors.ts";
+import { KDTree } from "../../src/lib/kdtree.ts";
+import { loadNpz } from "../../src/lib/npy.ts";
+import type { ImageArray } from "../../src/lib/types.ts";
+import { loadOpenCV } from "../../src/wasm/opencv.ts";
+
+const fixtures = new URL("../../../tests/fixtures/", import.meta.url);
+const json = (name: string) => JSON.parse(readFileSync(new URL(name, fixtures), "utf8"));
+const reference = json("rasterpipe/quantize/cases.json");
+const cv = await loadOpenCV();
+
+const MASKS: Record<string, (y: number, x: number) => boolean> = {
+  none: () => false,
+  all: () => true,
+  stripes: (y, x) => (x + 2 * y) % 5 < 3,
+  two: (y, x) => y === 1 && x < 2,
+};
+
+/** picture() in gen_rasterpipe_quantize.py */
+function picture(height: number, width: number, levels: number): ImageArray {
+  const data = new Uint8Array(height * width * 3);
+  const step = Math.floor(256 / levels);
+  for (let y = 0, p = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const noise = (x * 7919 + y * 104729 + x * y * 31) % 23;
+      const channels = [
+        Math.floor((x * 255) / width) + noise,
+        Math.floor((y * 255) / height) + noise * 2,
+        (x + y) * 2 + noise,
+      ];
+      for (const value of channels) data[p++] = Math.floor((value % 256) / step) * step;
+    }
+  }
+  return { data, height, width, channels: 3 };
+}
+
+function maskOf(name: string, height: number, width: number): ImageArray {
+  const data = new Uint8Array(height * width);
+  for (let i = 0; i < data.length; i++) data[i] = MASKS[name](Math.floor(i / width), i % width) ? 1 : 0;
+  return { data, height, width, channels: 1 };
+}
+
+const sha256 = (data: Uint8Array) => createHash("sha256").update(data).digest("hex");
+
+describe("synthetic images", () => {
+  test.each(reference.cases.map((c: any, i: number) => [i, c]))("%i %o", (_, c: any) => {
+    if (c.clear) kmeansCache.length = 0;
+    const [height, width] = c.size;
+    const rgb = picture(height, width, c.levels);
+    const before = sha256(rgb.data);
+    const mask = c.mask === null ? null : maskOf(c.mask, height, width);
+    const result = quantizeColors(cv, rgb, c.colors, { seed: c.seed, mask });
+    expect([result.height, result.width, result.channels]).toEqual([height, width, 3]);
+    expect(sha256(result.data)).toBe(c.sha256);
+    expect(kmeansCache.length).toBe(c.cached);
+    expect(result.data.buffer).not.toBe(rgb.data.buffer);
+    expect(sha256(rgb.data)).toBe(before);
+    // Changing a result must not change the cache.
+    result.data.fill(1);
+  });
+});
+
+describe("saved filtered images", () => {
+  beforeEach(() => {
+    kmeansCache.length = 0;
+  });
+  test.each([
+    "hifi_bw_outline_loop", "hifi_cmyw4_alpha_single", "hifi_cmyw6_photo", "hifi_ext5_alpha",
+    "hifi_fully_transparent", "hifi_keyed_no_cleanup", "hifi_max8_hue", "hifi_model_package",
+    "hifi_rybw4_photo", "hifi_rybw6_dynamic_range", "hifi_svg_shapes",
+  ])("%s", (name) => {
+    const { steps } = json(`raster/${name}.json`).generate;
+    const npz = loadNpz(new Uint8Array(readFileSync(new URL(`raster/${name}.npz`, fixtures))));
+    const saved = (step: string): any => npz.get(steps.find((s: any) => s.step === step).values.rgb.array);
+    const colors = steps.find((s: any) => s.step === "input").changed.quantize_colors;
+    const input = saved("op:apply_median_filter");
+    const expected = saved("op:kmeans_quantize");
+    const [height, width, channels] = input.shape;
+    const result = quantizeColors(cv, { data: input.data, height, width, channels }, colors);
+    expect([result.height, result.width, result.channels]).toEqual(expected.shape);
+    expect(sha256(result.data)).toBe(sha256(expected.data));
+  });
+});
+
+describe("errors", () => {
+  const rgb = picture(4, 3, 256);
+  const lutLab = new Float64Array(12);
+  const lut = { lutLab, lutRgb: new Uint8Array(12), lutTree: new KDTree(lutLab), useLutConstrained: true };
+
+  test("mask shape", () => {
+    const { message } = reference.mask_errors.find((e: any) => e.shape.length === 2);
+    const call = () => quantizeColors(cv, rgb, 2, { mask: maskOf("all", 3, 4) });
+    expect(call).toThrow(ValueError);
+    expect(call).toThrow(new ValueError(message).message);
+  });
+  test("mask with a LUT", () => {
+    const call = () => quantizeColors(cv, rgb, 2, { mask: maskOf("two", 4, 3), ...lut });
+    expect(call).toThrow(ValueError);
+    expect(call).toThrow(reference.lut_mask_error);
+  });
+  test("not ported yet", () => {
+    expect(() => quantizeColors(cv, rgb, 2, lut)).toThrow(NotImplementedError);
+    const mask = maskOf("all", 720, 720);
+    mask.data[0] = 0;
+    expect(() => quantizeColors(cv, picture(720, 720, 256), 16, { mask })).toThrow(NotImplementedError);
+  });
+});
