@@ -355,3 +355,32 @@ export function pyRoundInt(value: number): number {
   if (diff > 0.5) return floor + 1;
   return floor % 2 === 0 ? floor : floor + 1;
 }
+
+/** Python `format(value, f".{precision}g")` for a finite number, rounding half to even. */
+export function formatGeneral(value: number, precision = 6): string {
+  if (!Number.isFinite(value)) return floatRepr(value);
+  if (value === 0) return Object.is(value, -0) ? "-0" : "0";
+  const digits = Math.max(1, precision);
+  const sign = value < 0 ? "-" : "";
+  // toExponential rounds exact ties up; with all digits available, check for a tie.
+  const exact = Math.abs(value).toExponential(digits - 1);
+  let [mantissa, exponentText] = exact.split("e") as [string, string];
+  const full = Math.abs(value).toExponential(Math.min(100, digits + 60)).split("e") as [string, string];
+  const fullDigits = full[0].replace(".", "");
+  if (/^50*$/.test(fullDigits.slice(digits)) && (fullDigits.charCodeAt(digits - 1) - 48) % 2 === 0) {
+    const kept = fullDigits.slice(0, digits);
+    mantissa = kept.length > 1 ? `${kept[0]}.${kept.slice(1)}` : kept;
+    exponentText = full[1];
+  }
+  const exponent = Number(exponentText);
+  const all = mantissa.replace(".", "");
+  const trimmed = all.replace(/0+$/, "") || "0";
+  if (exponent < -4 || exponent >= digits) {
+    const body = trimmed.length > 1 ? `${trimmed[0]}.${trimmed.slice(1)}` : trimmed;
+    return `${sign}${body}e${exponent < 0 ? "-" : "+"}${String(Math.abs(exponent)).padStart(2, "0")}`;
+  }
+  if (exponent < 0) return `${sign}0.${"0".repeat(-exponent - 1)}${trimmed}`;
+  const integer = all.slice(0, exponent + 1);
+  const fraction = all.slice(exponent + 1).replace(/0+$/, "");
+  return sign + integer + (fraction ? `.${fraction}` : "");
+}
