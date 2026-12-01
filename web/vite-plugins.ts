@@ -97,6 +97,29 @@ export function entryPlugin(): Plugin {
   };
 }
 
+/**
+ * Check that no file imports the entry of the compute Workers. Their URLs are all different, so an import
+ * would run the entry and its code a second time in the same Worker.
+ */
+export function computeEntryPlugin(): Plugin {
+  return {
+    name: "lumina-web-compute-entry",
+    generateBundle(_options, bundle) {
+      const chunks = Object.values(bundle).filter((chunk) => chunk.type === "chunk");
+      const entry = chunks.find((chunk) => chunk.facadeModuleId?.endsWith("/engine/compute_entry.ts"));
+      if (!entry) return; // another Worker
+      const importers = chunks.filter((chunk) => [...chunk.imports, ...chunk.dynamicImports].includes(entry.fileName));
+      if (importers.length > 0 || entry.exports.length > 0 || entry.imports.length > 0) {
+        this.error(
+          `compute_entry.ts must not share code. Imported by: ${importers.map((chunk) => chunk.fileName).join(", ")}; ` +
+            `exports: ${entry.exports.join(", ")}; imports: ${entry.imports.join(", ")}; ` +
+            `modules: ${Object.keys(entry.modules).join(", ")}`,
+        );
+      }
+    },
+  };
+}
+
 /** Publish static data, WASM files and the service worker; serve the same URLs in development. */
 export function sitePlugin(): Plugin {
   let outDir = "";
