@@ -2,9 +2,11 @@
 // Compares core/wipe_tower_placement.ts with upstream Python (tools/oracle/gen_wipe_tower.py)
 // and ports upstream/tests/test_wipe_tower_placement_unit.py.
 //
-// Tolerances, fixed before the first comparison:
+// Tolerances:
 // - booleans, reason/warning codes, wall types, nulls and the chosen candidate: exact;
-// - coordinates, sizes and depths: absolute difference <= 1e-9 (libm sin/cos may differ);
+// - coordinates, sizes and depths: exact (float64_basic_ops in tests/fixtures/tolerances.json), except
+//   layouts with a rotated tower, which use sin/cos: <= 1e-12 absolute or relative (float64_math_functions).
+//   The first version of this test allowed 1e-9; it was tightened when tolerances.json was added.
 // - pyHypot against math.hypot: exact.
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
@@ -25,7 +27,7 @@ import {
   widthCanStillWin,
 } from "../src/core/wipe_tower_placement.ts";
 
-const TOLERANCE = 1e-9;
+const MATH_FUNCTION_TOLERANCE = 1e-12;
 
 const load = (path: string): any =>
   JSON.parse(readFileSync(new URL(`../../tests/${path}`, import.meta.url), "utf8"));
@@ -37,15 +39,15 @@ const camelKeys = (value: Record<string, unknown>): any =>
   Object.fromEntries(Object.entries(value).map(([key, item]) => [camelCase(key), item]));
 
 /** Differences between a ported value and the reference, under the tolerances above. */
-function differences(actual: unknown, expected: unknown, path = ""): string[] {
+function differences(actual: unknown, expected: unknown, path = "", tolerance = 0): string[] {
   const value = actual instanceof Rect
     ? [actual.left, actual.bottom, actual.right, actual.top]
     : actual;
   if (Array.isArray(expected) && Array.isArray(value) && expected.length === value.length) {
-    return expected.flatMap((item, index) => differences(value[index], item, `${path}[${index}]`));
+    return expected.flatMap((item, index) => differences(value[index], item, `${path}[${index}]`, tolerance));
   }
   const equal = typeof expected === "number" && typeof value === "number"
-    ? Math.abs(value - expected) <= TOLERANCE
+    ? value === expected || Math.abs(value - expected) <= tolerance * Math.max(1, Math.abs(expected))
     : value === expected;
   return equal ? [] : [`${path}: ${JSON.stringify(value)} != ${JSON.stringify(expected)}`];
 }
@@ -59,11 +61,12 @@ function layoutDifferences(layout: any): string[] {
   });
   const depth = estimateRequestTowerDepth(request, request.towerWidth);
   const result = solveWipeTowerPlacement(request);
+  const tolerance = request.towerRotation === 0 ? 0 : MATH_FUNCTION_TOLERANCE;
   return [
-    ...differences(depth, layout.estimated_depth, "depth"),
-    ...differences(towerFootprintDimensions(request, request.towerWidth, depth), layout.footprint, "footprint"),
+    ...differences(depth, layout.estimated_depth, "depth", tolerance),
+    ...differences(towerFootprintDimensions(request, request.towerWidth, depth), layout.footprint, "footprint", tolerance),
     ...Object.entries(camelKeys(layout.expected)).flatMap(([key, expected]) =>
-      differences(result[key as keyof WipeTowerPlacementResult], expected, key)),
+      differences(result[key as keyof WipeTowerPlacementResult], expected, key, tolerance)),
   ].map((difference) => `${layout.name} ${difference}`);
 }
 
