@@ -84,6 +84,13 @@ def base(name: str, scene: list[dict[str, Any]], **options: Any) -> str:
     return name
 
 
+def add_member(package: zipfile.ZipFile, member: str, data: bytes, method: int) -> None:
+    """``writestr`` with a fixed time, so that the same bytes are written every time."""
+    entry = zipfile.ZipInfo(member)
+    entry.compress_type = method
+    package.writestr(entry, data)
+
+
 def edit(name: str, origin: str, replace_text: dict[str, list[tuple[str, str]]] | None = None,
          contents: dict[str, str | bytes] | None = None, remove: list[str] | None = None) -> str:
     """Derive a source: replace the first match of each text, set whole members, or remove them."""
@@ -109,7 +116,7 @@ def edit(name: str, origin: str, replace_text: dict[str, list[tuple[str, str]]] 
             del result[member]
     with zipfile.ZipFile(WORK / f"{name}.3mf", "w", zipfile.ZIP_DEFLATED) as package:
         for member, data in result.items():
-            package.writestr(member, data)
+            add_member(package, member, data, zipfile.ZIP_DEFLATED)
     members[name] = result
     sources[name] = spec
     return name
@@ -127,8 +134,8 @@ def stored(name: str, origin: str, change: Any) -> str:
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as package:
         for member, data in members[origin].items():
             if not member.endswith(".png") and member != PROJECT:
-                package.writestr(member, data)
-        package.writestr(PROJECT, members[origin][PROJECT], zipfile.ZIP_DEFLATED)
+                add_member(package, member, data, zipfile.ZIP_STORED)
+        add_member(package, PROJECT, members[origin][PROJECT], zipfile.ZIP_DEFLATED)
     return raw(name, change(buffer.getvalue()))
 
 
