@@ -86,6 +86,8 @@ def build_scene(spec: list[dict[str, Any]]) -> trimesh.Scene:
             ranges.append((vertex_count, vertex_count + len(v), face_count, face_count + len(f)))
             vertex_count += len(v)
             face_count += len(f)
+        if item.get("unused"):  # vertices that no face uses
+            vertices.append(np.array(item["unused"], dtype=np.float64))
         mesh = trimesh.Trimesh(np.concatenate(vertices), np.concatenate(faces), process=False)
         mesh.metadata.update(item.get("metadata", {}))
         if item.get("parts"):
@@ -304,6 +306,14 @@ for thickness in (0.04, 0.08, 0.1, 0.24, 0.3, 0.01):
             film = [[0, 0, -thickness, 30, 30, 0.0], *(film if face == "double" else [])]
         run(f"coating {thickness} {face}", [*FILM, {"name": "Coating", "boxes": film}], keep=False,
             **X1C, **{**BASE, "face_orientation": face}, coating_height_mm=thickness)
+# Scene.bounds uses every vertex, also those that no face uses; Trimesh.bounds does not.
+for height in (-0.1, -0.5, 5.0):
+    for face in ("up", "down", "double"):
+        film = [[0, 0, 1.2, 30, 30, 1.3]] if face == "up" else [[0, 0, -0.1, 30, 30, 0.0]]
+        run(f"coating unused {height} {face}", [
+            {"name": "body", "boxes": [[0, 0, 0, 30, 30, 1.2]], "unused": [[1, 1, height]]},
+            {"name": "Coating", "boxes": film},
+        ], keep=False, **X1C, **{**BASE, "face_orientation": face}, coating_height_mm=0.1)
 for slicer_device in [next((d for d in registry.devices_by_id.values()
                             if d.slicer_id == slicer and d.supported and d.nozzle_size == "0.4"), None)
                       for slicer in ("OrcaSlicer", "PrusaSlicer", "QIDIStudio", "SnapmakerOrca")]:

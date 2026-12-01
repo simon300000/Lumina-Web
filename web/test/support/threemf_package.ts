@@ -50,6 +50,7 @@ export function buildScene(spec: any[]): Scene {
       faces.push(...BOX_FACES.map((index) => index + vertexCount));
       ranges.push([vertexCount, vertexCount + 8, faceCount, faceCount + 12]);
     }
+    for (const vertex of (item.unused ?? []) as number[][]) vertices.push(...vertex);
     const mesh = new Trimesh(Float64Array.from(vertices), Int32Array.from(faces), { ...item.metadata });
     if (item.parts) {
       setMeshExportPartRanges(mesh, ranges, { onlyWhenCombinedUnsafe: item.conditional ?? false });
