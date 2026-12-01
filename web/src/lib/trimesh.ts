@@ -65,17 +65,31 @@ export class Scene {
     this.geometry.set(name, mesh);
   }
 
+  /**
+   * Axis-aligned bounds of all vertices, or null without vertices. Unlike the bounds of a mesh, this
+   * includes vertices that no face uses. trimesh multiplies by the identity matrix first, so NaN or
+   * infinity in one coordinate makes the other two coordinates of that vertex NaN.
+   */
   get bounds(): Bounds | null {
     let result: [number, number, number, number, number, number] | null = null;
-    for (const mesh of this.geometry.values()) {
-      const bounds = mesh.bounds;
-      if (!bounds) continue;
-      if (!result) result = [...bounds];
-      else {
-        for (let axis = 0; axis < 3; axis += 1) {
-          result[axis] = Math.min(result[axis]!, bounds[axis]!);
-          result[axis + 3] = Math.max(result[axis + 3]!, bounds[axis + 3]!);
-        }
+    for (const { vertices } of this.geometry.values()) {
+      if (vertices.length === 0) continue;
+      result ??= [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+      for (let index = 0; index < vertices.length; index += 3) {
+        // 0, or NaN if any coordinate of the vertex is not finite.
+        const x0 = 0 * vertices[index]!;
+        const y0 = 0 * vertices[index + 1]!;
+        const z0 = 0 * vertices[index + 2]!;
+        const x = vertices[index]! + y0 + z0;
+        const y = x0 + vertices[index + 1]! + z0;
+        const z = x0 + y0 + vertices[index + 2]!;
+        // Math.min and Math.max pass on NaN, like NumPy.
+        result[0] = Math.min(result[0], x);
+        result[1] = Math.min(result[1], y);
+        result[2] = Math.min(result[2], z);
+        result[3] = Math.max(result[3], x);
+        result[4] = Math.max(result[4], y);
+        result[5] = Math.max(result[5], z);
       }
     }
     return result;

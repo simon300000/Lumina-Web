@@ -18,7 +18,7 @@ import {
 } from "../../lib/py_builtins.ts";
 import { floatRepr } from "../../lib/python_json.ts";
 import { basenameWithoutExtension } from "../../lib/python_path.ts";
-import { type Bounds, type Scene, Trimesh } from "../../lib/trimesh.ts";
+import { type Scene, Trimesh } from "../../lib/trimesh.ts";
 import { type ExportSceneOptions } from "../../utils/bambu_3mf_writer.ts";
 import { exportSceneWithSlicerMetadata } from "../../utils/slicer_3mf_writer.ts";
 import { copyMeshExportPartRanges } from "../mesh_export_parts.ts";
@@ -93,30 +93,9 @@ function transformScene(scene: Scene, mirrorX: boolean, dx: number, dy: number):
   }
 }
 
-/**
- * `trimesh.Scene.bounds`. Unlike the bounds of a mesh (and `Scene.bounds` in lib/trimesh.ts), it includes
- * vertices that no face uses.
- */
-function sceneBounds(scene: Scene): Bounds | null {
-  let result: [number, number, number, number, number, number] | null = null;
-  for (const { vertices } of scene.geometry.values()) {
-    if (vertices.length === 0) continue;
-    result ??= [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
-    for (let index = 0; index < vertices.length; index += 3) {
-      for (let axis = 0; axis < 3; axis += 1) {
-        const value = vertices[index + axis]!;
-        // Math.min and Math.max pass on NaN, like NumPy.
-        result[axis] = Math.min(result[axis]!, value);
-        result[axis + 3] = Math.max(result[axis + 3]!, value);
-      }
-    }
-  }
-  return result;
-}
-
 /** Translate the export scene to the selected printer's bed center. */
 export function centerSceneOnPrinterBed(scene: Scene, printerId: string): void {
-  const bounds = sceneBounds(scene);
+  const { bounds } = scene;
   if (bounds === null || !bounds.every(Number.isFinite)) return;
   const [minX, minY, , maxX, maxY] = bounds;
   if (maxX <= minX || maxY <= minY) return;
