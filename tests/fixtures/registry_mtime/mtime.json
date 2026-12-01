@@ -1,0 +1,177 @@
+{
+ "platform": "Darwin arm64",
+ "sorted_by": "st_mtime_ns of the material directory, newest first; equal values keep os.walk order",
+ "experiments": [
+  {
+   "name": "save: new material",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": null,
+   "created": true,
+   "parent_changed": null
+  },
+  {
+   "name": "save: merge into the same directory",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "save: override",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "update metadata (in place)",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "first usage record (creates usage_stats.json)",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "second usage record (overwrites usage_stats.json)",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "delete",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": false,
+   "changed": null,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "import (rename of a prepared directory)",
+   "target": "甲",
+   "error": null,
+   "target_exists_after": true,
+   "changed": null,
+   "created": true,
+   "parent_changed": null,
+   "imported_mtime_older_than_import_started": false
+  },
+  {
+   "name": "second import of the same archive imports nothing",
+   "new_directories": 0,
+   "imported": [],
+   "entries": [
+    "_sync",
+    "甲"
+   ]
+  },
+  {
+   "name": "write_text over an existing file (in place)",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "write_text to a new file",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "temporary file then replace over an existing file",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "remove a file",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "rename a file",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "rename the directory inside the same parent",
+   "moved_directory_mtime_changed": false,
+   "new_parent_mtime_changed": true
+  },
+  {
+   "name": "rename the directory into another parent",
+   "moved_directory_mtime_changed": false,
+   "new_parent_mtime_changed": true
+  },
+  {
+   "name": "copytree keeps the source directory mtime",
+   "same_as_source": true
+  },
+  {
+   "name": "mkdir + copy2 files: directory mtime is the last entry creation",
+   "later_than_source": true
+  }
+ ],
+ "orders": {
+  "after three saves": [
+   "丙",
+   "乙",
+   "甲"
+  ],
+  "after the first usage record of the oldest": [
+   "甲",
+   "丙",
+   "乙"
+  ],
+  "after an in-place metadata update of the middle one": [
+   "甲",
+   "丙",
+   "乙"
+  ],
+  "after the second usage record of the oldest": [
+   "甲",
+   "丙",
+   "乙"
+  ],
+  "after deleting the newest": [
+   "甲",
+   "乙"
+  ]
+ }
+}
