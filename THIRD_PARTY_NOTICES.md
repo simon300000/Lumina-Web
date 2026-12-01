@@ -42,7 +42,7 @@ Each component keeps its own license files. Notices for the original application
 | Rubik font (in OpenCV) | bundled with OpenCV 5.1.0 | `putText` in `opencv.wasm` | OFL-1.1, `third_party/opencv5/modules/imgproc/fonts/Rubik_OFL.txt` |
 | [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
 | Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
-| [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `norm` and `det` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts`, `np_reduce.ts` and `det3.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `cross`, `norm`, `det`, `add.reduceat` and row `einsum` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts`, `np_reduce.ts` and `det3.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
