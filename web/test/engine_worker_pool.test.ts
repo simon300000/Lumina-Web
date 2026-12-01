@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// The memory accounting of the Worker pool, with simulated Workers. tests/e2e/engine.spec.ts uses real ones.
+// The memory accounting of the Worker pool, with simulated Workers. The rules are in
+// tests/e2e/task_memory.spec.ts, which uses real Workers. However a task ends, its counter is dropped. The case
+// of a failed thread was added before its first run; the others had already run on an older main.
 import { describe, expect, it } from "vitest";
 import { WorkerPoolManager } from "../src/api/worker_pool.ts";
 import { TaskCancelled } from "../src/core/task_cancellation.ts";
@@ -36,6 +38,11 @@ class FakeWorker {
 
   crash(): void {
     this.onerror!({ preventDefault: () => undefined });
+  }
+
+  /** A thread of a WASM module failed. */
+  thread(): void {
+    this.onmessage!({ data: { type: "crashed" } });
   }
 
   terminate(): void {
@@ -152,8 +159,9 @@ describe("Worker pool", () => {
     await second;
   });
 
-  it("forgets everything when a task succeeds, fails or crashes, even after a late release", async () => {
-    for (const end of ["finish", "fail", "crash"] as const) {
+  it("forgets everything when a task succeeds, fails or its Worker stops, even after a late release", async () => {
+    for (const end of ["finish", "fail", "crash", "thread"] as const) {
+      const isStopped = end === "crash" || end === "thread";
       const { started, submit } = createPool(1000);
       const first = submit(100);
       const outcome = first.then(() => "done", (error: unknown) => error);
@@ -164,7 +172,8 @@ describe("Worker pool", () => {
       const result = await outcome;
       if (end === "finish") expect(result).toBe("done");
       if (end === "fail") expect((result as Error).message).toBe("bad");
-      if (end === "crash") expect(result).toBeInstanceOf(BrokenProcessPool);
+      if (isStopped) expect(result).toBeInstanceOf(BrokenProcessPool);
+      expect(started[0].isTerminated).toBe(isStopped);
       await settled();
       expect(started[1].memory.availableBytes).toBe(1000);
       // Its old counter is not used any more, also when the same Worker runs the next task.
@@ -172,8 +181,8 @@ describe("Worker pool", () => {
       const third = submit(100);
       oldMemory.reserve(-600);
       oldMemory.reserve(5000);
-      expect(started[1].memory.availableBytes).toBe(end === "crash" ? 1000 : 900);
-      if (end === "crash") {
+      expect(started[1].memory.availableBytes).toBe(isStopped ? 1000 : 900);
+      if (isStopped) {
         // After a crash with two tasks, the pool only runs one at a time.
         expect(started.length).toBe(2);
         started[1].finish();
@@ -182,8 +191,8 @@ describe("Worker pool", () => {
       }
       expect(started.length).toBe(3);
       expect(started[2].memory.registeredBytes).toBe(0);
-      expect(started[2].memory.availableBytes).toBe(end === "crash" ? 1000 : 900);
-      if (end !== "crash") started[1].finish();
+      expect(started[2].memory.availableBytes).toBe(isStopped ? 1000 : 900);
+      if (!isStopped) started[1].finish();
       started[2].finish();
       await Promise.all([second, third]);
     }

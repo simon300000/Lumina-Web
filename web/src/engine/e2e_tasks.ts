@@ -86,6 +86,54 @@ const tasks = {
     }
     return new Promise(() => undefined);
   },
+  /** Registers memory, and then ends in one way. Returns the estimates from before and after that. */
+  "e2e.register": async () => async (
+    payload: {
+      bytes: number;
+      end: "finish" | "fail" | "spin" | "block" | "crash" | "thread" | "helpers" | "helper-crash" | "helper-thread";
+    },
+    context: TaskContext,
+  ): Promise<(number | null)[]> => {
+    const { bytes, end } = payload;
+    const estimates = [context.availableBytes ?? null];
+    context.reserve!(bytes);
+    estimates.push(context.availableBytes ?? null);
+    if (end === "fail") throw new CoreValidationError("e2e validation error");
+    if (end === "spin") for (;;) checkTaskCancelled();
+    if (end === "block") {
+      const stop = performance.now() + 20_000;
+      while (performance.now() < stop);
+    }
+    if (end === "crash") {
+      self.close();
+      return new Promise(() => undefined);
+    }
+    if (end === "thread") {
+      new Worker("/wasm/missing/missing.js", { type: "module" });
+      return new Promise(() => undefined);
+    }
+    if (end.startsWith("helper")) {
+      const helperEnd = end === "helper-crash" ? "crash" : end === "helper-thread" ? "thread" : "finish";
+      const payloads = [0, 1, 2, 3].map((index) => (
+        { bytes, end: index === 3 ? helperEnd : "finish" } as const
+      ));
+      await context.map("e2e.register", payloads);
+      estimates.push(context.availableBytes ?? null);
+    }
+    return estimates;
+  },
+  "e2e.workerId": async () => async (index: number): Promise<{ index: number; worker: string }> => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return { index, worker: self.location.href };
+  },
+  "e2e.helperCount": async () => async (
+    payload: { count: number; maxWorkers: number },
+    context: TaskContext,
+  ): Promise<{ order: number[]; workers: string[] }> => {
+    const indices = Array.from({ length: payload.count }, (_, index) => index);
+    const results = await context.map("e2e.workerId", indices, () => [], payload.maxWorkers);
+    return { order: results.map(({ index }) => index), workers: results.map(({ worker }) => worker) };
+  },
   "e2e.geos": async () => (await import("./e2e_geos")).runGeosCheck,
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {
