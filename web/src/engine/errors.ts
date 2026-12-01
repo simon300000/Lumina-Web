@@ -174,6 +174,9 @@ registerError("ArithmeticError", ArithmeticError);
 export class OverflowError extends ArithmeticError {}
 registerError("OverflowError", OverflowError);
 
+export class ZeroDivisionError extends ArithmeticError {}
+registerError("ZeroDivisionError", ZeroDivisionError);
+
 /** `decimal.InvalidOperation`. */
 export class InvalidOperation extends ArithmeticError {}
 registerError("InvalidOperation", InvalidOperation);
