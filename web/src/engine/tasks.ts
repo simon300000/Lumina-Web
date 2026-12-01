@@ -37,6 +37,7 @@ export const TASKS = {
   "feedback.hash": async () => (await import("../api/workers/feedback_worker")).hashFiles,
   "feedback.proof_of_work": async () => (await import("../api/workers/feedback_worker")).solveProofOfWork,
   ...e2eTasks,
+  "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
 };
 
 type Tasks = typeof TASKS;

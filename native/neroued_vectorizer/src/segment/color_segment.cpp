@@ -57,8 +57,7 @@ SegmentationResult SegmentMultiColor(const cv::Mat& lab, int num_colors, int sli
                                      float slic_compactness, const cv::Mat& edge_map,
                                      float edge_sensitivity) {
     SegmentationResult out;
-    out.lab    = lab;
-    out.labels = cv::Mat(lab.rows, lab.cols, CV_32SC1, cv::Scalar(0));
+    out.lab = lab;
 
     SlicConfig slic_cfg;
     slic_cfg.region_size      = std::max(0, slic_region_size);
@@ -75,6 +74,7 @@ SegmentationResult SegmentMultiColor(const cv::Mat& lab, int num_colors, int sli
         num_colors, slic_region_size, num_sp);
 
     if (num_sp < num_colors) {
+        slic.labels.release();
         spdlog::warn("Vectorize segmentation fallback: superpixels={} < requested_colors={}, "
                      "switching to pixel kmeans",
                      num_sp, num_colors);
@@ -110,11 +110,11 @@ SegmentationResult SegmentMultiColor(const cv::Mat& lab, int num_colors, int sli
                cv::TermCriteria(cv::TermCriteria::EPS + cv::TermCriteria::COUNT, 30, 0.2), 5,
                cv::KMEANS_PP_CENTERS, km_centers);
 
+    out.labels = std::move(slic.labels);
     for (int r = 0; r < lab.rows; ++r) {
-        const int* slic_row = slic.labels.ptr<int>(r);
-        int* out_row        = out.labels.ptr<int>(r);
+        int* out_row = out.labels.ptr<int>(r);
         for (int c = 0; c < lab.cols; ++c) {
-            int sp_id = slic_row[c];
+            int sp_id = out_row[c];
             if (sp_id >= 0 && sp_id < num_sp) {
                 out_row[c] = km_labels.at<int>(sp_id, 0);
             } else {
@@ -133,21 +133,20 @@ SegmentationResult SegmentMultiColor(const cv::Mat& lab, int num_colors, int sli
 }
 
 cv::Mat ComputeEdgeMap(const cv::Mat& bgr) {
-    cv::Mat bgr_float;
-    bgr.convertTo(bgr_float, CV_32F, 1.0 / 255.0);
-    cv::Mat lab;
-    cv::cvtColor(bgr_float, lab, cv::COLOR_BGR2Lab);
+    cv::Mat lab = BgrToLab(bgr);
 
     cv::Mat channels[3];
     cv::split(lab, channels);
+    lab.release();
 
     cv::Mat mag_max = cv::Mat::zeros(bgr.size(), CV_32FC1);
     for (int ch = 0; ch < 3; ++ch) {
-        cv::Mat gx, gy, mag;
+        cv::Mat gx, gy;
         cv::Sobel(channels[ch], gx, CV_32F, 1, 0, 3);
         cv::Sobel(channels[ch], gy, CV_32F, 0, 1, 3);
-        cv::magnitude(gx, gy, mag);
-        mag_max = cv::max(mag_max, mag);
+        channels[ch].release();
+        cv::magnitude(gx, gy, gx);
+        cv::max(mag_max, gx, mag_max);
     }
 
     double max_val = 0.0;
@@ -256,6 +255,9 @@ void MergeSmallComponents(cv::Mat& labels, const cv::Mat& lab, std::vector<cv::V
                 component.clear();
                 component.push_back({sc, sr});
 
+                // Only components below min_region_area are used, so larger ones are counted
+                // but not stored.
+                int component_size = 1;
                 std::unordered_map<int, int> border_hist;
                 cv::Vec3f mean_lab(0, 0, 0);
 
@@ -273,7 +275,8 @@ void MergeSmallComponents(cv::Mat& labels, const cv::Mat& lab, std::vector<cv::V
                             if (visited.at<uint8_t>(nr, nc) == 0) {
                                 visited.at<uint8_t>(nr, nc) = 1;
                                 q.push({nc, nr});
-                                component.push_back({nc, nr});
+                                if (++component_size < min_region_area)
+                                    component.push_back({nc, nr});
                             }
                         } else if (nl >= 0) {
                             border_hist[nl]++;
@@ -281,8 +284,7 @@ void MergeSmallComponents(cv::Mat& labels, const cv::Mat& lab, std::vector<cv::V
                     }
                 }
 
-                if (static_cast<int>(component.size()) >= min_region_area || border_hist.empty())
-                    continue;
+                if (component_size >= min_region_area || border_hist.empty()) continue;
                 mean_lab *= (1.0f / static_cast<float>(component.size()));
 
                 int best_label       = label0;

@@ -121,8 +121,10 @@ void PerturbCentersToMinGradient(const cv::Mat& target, const cv::Mat& mask,
     cv::Mat gx, gy;
     cv::Sobel(channel, gx, CV_32F, 1, 0, 3);
     cv::Sobel(channel, gy, CV_32F, 0, 1, 3);
-    cv::Mat grad;
-    cv::magnitude(gx, gy, grad);
+    channel.release();
+    cv::magnitude(gx, gy, gx);
+    gy.release();
+    const cv::Mat& grad = gx;
 
     for (auto& center : centers) {
         int cy = static_cast<int>(std::round(center.y));
@@ -303,6 +305,8 @@ void EnforceConnectivity(cv::Mat& labels, const cv::Mat& mask, int min_region_ar
             visited.at<uint8_t>(sr, sc) = 1;
             component.clear();
             component.push_back({sc, sr});
+            // Larger components are never relabelled, so they are counted but not stored.
+            int component_size = 1;
             std::unordered_map<int, int> neighbor_hist;
 
             while (!q.empty()) {
@@ -320,7 +324,7 @@ void EnforceConnectivity(cv::Mat& labels, const cv::Mat& mask, int min_region_ar
                         if (visited.at<uint8_t>(nr, nc) == 0) {
                             visited.at<uint8_t>(nr, nc) = 1;
                             q.push({nc, nr});
-                            component.push_back({nc, nr});
+                            if (++component_size < min_region_area) component.push_back({nc, nr});
                         }
                     } else if (nl >= 0) {
                         neighbor_hist[nl]++;
@@ -328,7 +332,7 @@ void EnforceConnectivity(cv::Mat& labels, const cv::Mat& mask, int min_region_ar
                 }
             }
 
-            if (static_cast<int>(component.size()) >= min_region_area || neighbor_hist.empty()) {
+            if (component_size >= min_region_area || neighbor_hist.empty()) {
                 continue;
             }
 
@@ -442,7 +446,9 @@ SlicResult SegmentBySlic(const cv::Mat& target, const cv::Mat& mask, const SlicC
 
     std::vector<SlicCenter> centers = InitializeCenters(target, mask, target_superpixels, step);
     if (centers.empty()) { return out; }
+    out.labels.release(); // not needed while the gradient images exist
     PerturbCentersToMinGradient(target, mask, centers);
+    out.labels.create(target.rows, target.cols, CV_32SC1); // AssignLabels clears it
 
     const int iterations    = std::max(1, cfg.iterations);
     const float compactness = std::max(0.001f, cfg.compactness);

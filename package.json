@@ -9,6 +9,7 @@
   },
   "scripts": {
     "install:frontend": "pnpm --dir upstream/frontend install --frozen-lockfile",
+    "build:wasm": "native/wasm/build.sh",
     "dev": "pnpm install:frontend && pnpm --dir web dev",
     "build": "pnpm install:frontend && pnpm --dir web build",
     "test": "pnpm --dir web test",

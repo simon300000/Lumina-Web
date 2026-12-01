@@ -25,6 +25,7 @@ import { router as sessionRouter } from "./routers/session";
 import { router as slicerRouter } from "./routers/slicer";
 import { router as systemRouter } from "./routers/system";
 import { startContributionWorker } from "./services/contribution_queue";
+import { router as vectorizerRouter } from "./routers/vectorizer";
 import { type LogExtra, getLogger } from "./structured_logging";
 
 const log = getLogger("api.app");
@@ -132,6 +133,7 @@ const ROUTERS: APIRouter[] = [
   sessionRouter,
   slicerRouter,
   systemRouter,
+  vectorizerRouter,
   appRouter,
   ...(__LUMINA_E2E__ ? [createE2eRouter()] : []),
 ];
