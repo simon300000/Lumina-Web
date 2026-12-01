@@ -58,4 +58,4 @@ awk '
     print "}"
   }' "$out.ll" > "$out.fma.ll"
 "$compiler" "${second[@]}" -Wno-unused-command-line-argument -c "$out.fma.ll" -o "$out"
-rm -f "$out.ll" "$out.fma.ll"
+rm -f "${out:?}.ll" "${out:?}.fma.ll"

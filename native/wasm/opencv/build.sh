@@ -5,14 +5,21 @@
 # only again when one of its inputs changes: configuring an existing build directory twice gives
 # libjpeg-turbo other settings.
 #   LUMINA_BUILD_JOBS    parallel jobs (default 6)
-#   LUMINA_OPENCV_OUT    output directory
+#   LUMINA_OPENCV_OUT    output directory: an absolute path below build/ of this checkout, without ".", "..",
+#                        empty parts or symbolic links (default build/wasm/opencv)
 #   LUMINA_OPENCV_SIMD   ON (default) or OFF. OFF is only for measurements: its results differ from cv2
 set -euo pipefail
-here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
+here="$(cd "$(dirname "$0")" && pwd -P)"; root="$(cd "$here/../../.." && pwd -P)"
+out="${LUMINA_OPENCV_OUT:-$root/build/wasm/opencv}"
+# This script deletes and writes files in $out. Check the paths before anything else.
+. "$here/output_path.sh"
+check_output_path "$root" "$out" || exit 1
+check_no_links "$root" "$out" || exit 1
+
 cd "$root"; . tools/env.sh
 OPENCV_REVISION=e4f78fbcf1a773fbed69e14500e8b734963eb585
 jobs="${LUMINA_BUILD_JOBS:-6}" simd="${LUMINA_OPENCV_SIMD:-ON}"
-out="${LUMINA_OPENCV_OUT:-$root/build/wasm/opencv}"; mkdir -p "$out"; out="$(cd "$out" && pwd -P)"
+mkdir -p "$out"
 src="$out/source"
 
 [ "$(git -C third_party/opencv5 rev-parse HEAD 2>/dev/null)" = "$OPENCV_REVISION" ] || {
@@ -34,7 +41,8 @@ common=(-G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CX
 stamp="$({ echo "$OPENCV_REVISION $simd"; emcc --version | head -1
   cd "$here"; shasum -a 256 build.sh compile.sh hal/* patches/*; } | shasum -a 256)"
 if [ "$(cat "$out/opencv.stamp" 2>/dev/null)" != "$stamp" ]; then
-  rm -rf "$out"/{opencv.stamp,source,cv,install,downloads}; mkdir -p "$src"
+  rm -rf "${out:?}"/{opencv.stamp,source,cv,install,downloads}
+  mkdir -p "$src"
   git -C third_party/opencv5 archive HEAD -- CMakeLists.txt LICENSE cmake include 3rdparty hal apps \
     platforms doc docs_sphinx samples modules/CMakeLists.txt \
     modules/core modules/flann modules/geometry modules/imgproc modules/imgcodecs | tar -x -C "$src"
@@ -63,7 +71,7 @@ if [ "$(cat "$out/opencv.stamp" 2>/dev/null)" != "$stamp" ]; then
   echo "$stamp" > "$out/opencv.stamp"
 fi
 
-rm -rf "$out/binding"
+rm -rf "${out:?}/binding"
 emcmake cmake -S "$here" -B "$out/binding" "${common[@]}" \
   -DOPENCV_CONFIG_DIR="$out/install/cmake" > "$out/binding-configure.log" 2>&1 ||
   { tail -30 "$out/binding-configure.log" >&2; exit 1; }
