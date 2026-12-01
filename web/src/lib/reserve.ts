@@ -11,44 +11,75 @@ import { MemoryError, registerError } from '../engine/errors.ts';
  */
 export type ReserveMemory = (bytes: number) => void;
 
-/** The arrays one function has reserved. A caller of release() must not use the array any more. */
+type ArrayType<T> = { new (length: number): T; readonly BYTES_PER_ELEMENT: number };
+
+/**
+ * The reserved arrays that one owner still has to release. Every array must own its whole ArrayBuffer:
+ * never register a view. To move an array to another owner: `a.keep(x); b.adopt(x)`.
+ */
 export class ReservedArrays {
   readonly #reserve: ReserveMemory | undefined;
-  readonly #sizes: number[] = [];
+  /** In the order in which they were added. */
+  readonly #arrays = new Set<ArrayBufferView>();
 
   constructor(reserve: ReserveMemory | undefined) {
     this.#reserve = reserve;
   }
 
-  /** Creates and reserves an array. `error` makes the error for an array that cannot be allocated. */
-  create<T>(type: { new (length: number): T; readonly BYTES_PER_ELEMENT: number }, length: number, error: () => Error): T {
+  /** Reserves, creates and registers an array. `error` makes the error for an array that cannot be allocated. */
+  create<T extends ArrayBufferView>(type: ArrayType<T>, length: number, error: () => Error = () => new MemoryError()): T {
     const bytes = length * type.BYTES_PER_ELEMENT;
     if (!Number.isSafeInteger(bytes)) throw error();
     if (bytes) this.#reserve?.(bytes);
-    this.#sizes.push(bytes);
+    let array: T;
     try {
-      return new type(length);
+      array = new type(length);
     } catch (e) {
-      // The caller's releaseAll() starts with this array. The length is a valid integer, so a RangeError can
-      // only mean that the engine cannot provide the array.
+      this.#quietly(() => this.#released(bytes));
+      // The length is a valid integer, so a RangeError can only mean that the engine cannot provide the array.
       throw e instanceof RangeError ? error() : e;
     }
+    this.#arrays.add(array);
+    return array;
   }
 
-  /** Releases one array. `index` counts the arrays that are still reserved, in the order of creation. */
-  release(index: number): void {
-    const [bytes] = this.#sizes.splice(index, 1);
-    if (bytes) this.#reserve?.(-bytes);
+  /**
+   * Releases a registered array and ignores others. The registry forgets it before it calls reserve(). The
+   * caller must not use it again and should drop its own references.
+   */
+  release(array: ArrayBufferView): void {
+    if (this.#arrays.delete(array)) this.#released(array.byteLength);
+  }
+
+  /** Forgets an array that stays reserved, usually because it is returned. Its new owner must release it. */
+  keep(array: ArrayBufferView): void {
+    this.#arrays.delete(array);
+  }
+
+  /** Registers an array that is already reserved and that no other registry holds. */
+  adopt(array: ArrayBufferView): void {
+    this.#arrays.add(array);
   }
 
   /** Releases everything after an error, newest first. That error must stay the one that is thrown. */
   releaseAll(): void {
-    while (this.#sizes.length) {
-      try {
-        this.release(this.#sizes.length - 1);
-      } catch {
-        // reserve() must not throw here. The error that is being handled is more useful.
-      }
+    while (this.#arrays.size) {
+      let newest!: ArrayBufferView;
+      for (const array of this.#arrays) newest = array;
+      this.#quietly(() => this.release(newest));
+    }
+  }
+
+  #released(bytes: number): void {
+    if (bytes) this.#reserve?.(-bytes);
+  }
+
+  /** reserve() must not throw when memory is released. The error that is being handled is more useful. */
+  #quietly(release: () => void): void {
+    try {
+      release();
+    } catch {
+      // See above
     }
   }
 }
