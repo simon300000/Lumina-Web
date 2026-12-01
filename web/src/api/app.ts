@@ -15,7 +15,7 @@ import { tryLock } from "../engine/db";
 import { fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { toHttpException } from "./errors";
 import { serveFile } from "./file_response";
-import { router as e2eRouter } from "./routers/e2e";
+import { createE2eRouter } from "./routers/e2e";
 import { router as healthRouter } from "./routers/health";
 import { router as sessionRouter } from "./routers/session";
 import { type LogExtra, getLogger } from "./structured_logging";
@@ -121,7 +121,7 @@ const ROUTERS: APIRouter[] = [
   healthRouter,
   sessionRouter,
   appRouter,
-  ...(__LUMINA_E2E__ ? [e2eRouter] : []),
+  ...(__LUMINA_E2E__ ? [createE2eRouter()] : []),
 ];
 
 function httpExceptionResponse(exc: HTTPException, context: LogExtra): HttpResponse {
