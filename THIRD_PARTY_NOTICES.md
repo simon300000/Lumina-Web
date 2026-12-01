@@ -19,6 +19,7 @@ Each component keeps its own license files. Notices for the original application
 | [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
 | Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
 | [OpenCV](https://github.com/opencv/opencv) `core`, `imgproc` | 4.13.0 (`third_party/opencv4`) | image to SVG | Apache-2.0 (`LICENSE`, `COPYRIGHT`) |
+| Carotene (NVIDIA, in OpenCV), ported in `native/wasm/vectorizer/carotene_magnitude.hpp` | 0.0.1, from OpenCV `fe38fc60` (`third_party/opencv4/hal/carotene`) | `cv::magnitude` in image to SVG | BSD-3-Clause, in that file. Copyright (C) 2014-2015, NVIDIA Corporation |
 | [Clipper2](https://github.com/AngusJohnson/Clipper2) | 2.0.1 (`third_party/Clipper2`, unpatched) | image to SVG | BSL-1.0 |
 | [Potrace](https://potrace.sourceforge.net/) (`potracelib`) | 1.16, archive SHA-256 `be8248a1…5eb7acc` | image to SVG | GPL-2.0-or-later, used under GPL-3.0-or-later (`COPYING`, `README`). Copyright (C) 2001-2019 Peter Selinger |
 | [Little CMS](https://github.com/mm2/Little-CMS) | 2.19, archive SHA-256 `49e7e134…f552216` | JPEG color profiles in image to SVG | MIT (`LICENSE`). Copyright (c) 2023 Marti Maria Saguer |
