@@ -178,7 +178,7 @@ async function registeredFile(fileId: string, request: Request): Promise<Respons
     return await streamStoredFile(response, path);
   } catch (error) {
     if (!(error instanceof HTTPException)) throw error;
-    return errorResponse(error.statusCode, error.detail);
+    return errorResponse(error.status_code, error.detail);
   }
 }
 

@@ -2,7 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) core/errors.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-import { registerError } from "../engine/errors";
+import { RuntimeError, ValueError, registerError } from "../engine/errors";
 
 // Core modules should raise these errors instead of API-specific errors.
 
@@ -188,6 +188,7 @@ export class CoreProcessingError extends CoreError {
 
 /** The temporary volume could not accommodate a preview cache artifact. */
 export class PreviewCacheStorageError extends CoreError {
+  readonly code: string;
   readonly field: string;
   readonly requested_bytes: number | null;
   readonly free_bytes: number | null;
@@ -203,6 +204,7 @@ export class PreviewCacheStorageError extends CoreError {
     code = "preview_cache_insufficient_storage",
   ) {
     super(message, code);
+    this.code = code;
     this.field = field;
     this.requested_bytes = requestedBytes;
     this.free_bytes = freeBytes;
@@ -252,11 +254,15 @@ export class CachedPreviewAnalysisError extends CoreError {
 }
 
 for (const [name, errorClass] of Object.entries({
-  CoreError, CoreValidationError, MaterialSyncBusyError, MaterialRegistryNetworkError,
-  MaterialRegistryTimeoutError, MaterialRegistryPackageError, CoatingLayerHeightError,
+  CoreError, CoreValidationError, MaterialRegistryTimeoutError, CoatingLayerHeightError,
   KeychainPlacementError, MaterialArchiveUnavailableError, TemplateSlotCapacityError,
   TemplateMaterialMappingError, TemplateLayoutError, NativeMaterialSelectionError,
   ExternalSpoolSelectionError, WipeTowerLayoutError, CoreDependencyError, CoreProcessingError,
   PreviewCacheStorageError, PreviewCacheShortWriteError, NativeSvgInvalidError,
   NativeSvgInternalError, CachedPreviewAnalysisError,
 })) registerError(name, errorClass);
+
+// These have a second Python base class. MaterialRegistryTimeoutError inherits it.
+registerError("MaterialSyncBusyError", MaterialSyncBusyError, RuntimeError);
+registerError("MaterialRegistryNetworkError", MaterialRegistryNetworkError, RuntimeError);
+registerError("MaterialRegistryPackageError", MaterialRegistryPackageError, ValueError);

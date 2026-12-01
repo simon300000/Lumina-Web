@@ -119,14 +119,14 @@ const ROUTERS: APIRouter[] = [
 ];
 
 function httpExceptionResponse(exc: HTTPException, context: LogExtra): HttpResponse {
-  log[exc.statusCode >= 500 ? "error" : "warning"]("API HTTP error", {
+  log[exc.status_code >= 500 ? "error" : "warning"]("API HTTP error", {
     event: "api_http_error",
     ...context,
-    status_code: exc.statusCode,
+    status_code: exc.status_code,
     error_type: exc.name,
     error_message: truncateLogMessage(formatErrorDetail(exc.detail), VALIDATION_LOG_MESSAGE_LIMIT),
   });
-  return jsonResponse({ detail: exc.detail }, { status: exc.statusCode, headers: exc.headers });
+  return jsonResponse({ detail: exc.detail }, { status: exc.status_code, headers: exc.headers });
 }
 
 async function respond(request: EngineRequest, context: LogExtra): Promise<HttpResponse> {
