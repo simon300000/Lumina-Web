@@ -14,7 +14,7 @@ set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 add_compile_options(-fwasm-exceptions
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include type_traits>"
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include algorithm>")
-add_subdirectory("${CMAKE_BINARY_DIR}/source" geos EXCLUDE_FROM_ALL)
+add_subdirectory("${GEOS_SOURCE}" geos EXCLUDE_FROM_ALL)
 
 add_executable(lumina_geos binding.cpp)
 target_compile_features(lumina_geos PRIVATE cxx_std_17)
