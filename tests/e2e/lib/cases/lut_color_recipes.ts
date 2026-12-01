@@ -23,7 +23,7 @@ export interface RecipesFixture {
   reports: {
     lut_rgb: Stored; ref_stacks: Stored; matched_rgb: Stored; material: Stored; mask: Stored;
     lut_path: string | null; model: string; mode: string;
-    /** The code points of each name, because JSON cannot pass on lone surrogates in every tool. */
+    /** The code points of each name. They can be lone surrogates. */
     palette: number[][] | null;
     time: [number, number, number, number, number, number]; result: Outcome;
   }[];
@@ -97,7 +97,6 @@ export async function run(fixture: RecipesFixture): Promise<unknown> {
     now.setFullYear(year, month - 1, time[0]);
     now.setHours(time[1]!, time[2], time[3]);
     const metadata = item.palette && new LUTMetadata({
-      // Not String.fromCodePoint() on all values: two surrogates of one name could become a pair.
       palette: item.palette.map((name) => paletteEntry({ color: name.map((c) => String.fromCodePoint(c)).join("") })),
     });
     const mask = load(item.mask) as { data: Uint8Array; shape: number[] };

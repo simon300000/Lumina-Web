@@ -22,6 +22,12 @@ export interface RecipeArray {
   shape: readonly number[];
 }
 
+export interface RecipeMask {
+  /** 0 or 1. */
+  data: Uint8Array;
+  shape: readonly number[];
+}
+
 export interface RecipeProcessor {
   lut_path?: string;
   /** (N, 3). It has the dtype of the LUT file, so it is not always uint8. */
@@ -69,7 +75,7 @@ function intRow({ data, shape }: RecipeArray, index: number): Int[] {
   return Array.from(data.subarray(index * cols, (index + 1) * cols) as ArrayLike<Int>, toPyInt);
 }
 
-/** Like `array[mask]` for a mask of the first two axes, but returns the positions of the pixels. */
+/** The error of `array[mask]` for a mask of the first two axes with another shape. */
 function checkMask({ shape }: RecipeArray, mask: RecipeArray): void {
   for (const axis of [0, 1]) {
     if (shape[axis] !== mask.shape[axis]) {
@@ -89,7 +95,7 @@ function checkMask({ shape }: RecipeArray, mask: RecipeArray): void {
  * result. Here, the rows have the smallest type that fits.
  */
 export function countUniqueColorStackCombinations(
-  matchedRgb: RecipeArray, materialMatrix: RecipeArray, maskSolid: RecipeArray & { data: Uint8Array },
+  matchedRgb: RecipeArray, materialMatrix: RecipeArray, maskSolid: RecipeMask,
 ): ColorStackCount[] {
   checkMask(matchedRgb, maskSolid);
   checkMask(materialMatrix, maskSolid);
@@ -192,7 +198,7 @@ const withCommas = (value: number) => String(value).replace(/\B(?=(\d{3})+$)/g, 
 /** `now.strftime("%Y-%m-%d %H:%M:%S")` in local time. */
 function formatTime(now: Date): string {
   const two = (value: number) => String(value).padStart(2, "0");
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())} ` +
+  return `${String(now.getFullYear()).padStart(4, "0")}-${two(now.getMonth() + 1)}-${two(now.getDate())} ` +
     `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;
 }
 
@@ -363,7 +369,7 @@ export class ColorRecipeLogger {
    */
   static async createFromProcessor(
     processor: RecipeProcessor, modelFilename: string, matchedRgb: RecipeArray, materialMatrix: RecipeArray,
-    maskSolid: RecipeArray & { data: Uint8Array }, metadata: LUTMetadata | null = null, now: Date = new Date(),
+    maskSolid: RecipeMask, metadata: LUTMetadata | null = null, now: Date = new Date(),
   ): Promise<{ path: string; filename: string }> {
     const { lut_rgb: lutRgb } = processor;
     const logger = new ColorRecipeLogger(
