@@ -95,6 +95,20 @@ test("integer sums that are not certain to be exact", () => {
   expect([...sum({ data: Uint8Array.of(255), shape: [2, 4_000_000], strides: [0, 0] }, 1)]).toEqual([1.02e9, 1.02e9]);
 });
 
+// These cases were added after the code, but had not been run with it. A sum is only checked if the number
+// of added values * 2 ** (bits of the type) is above 2**53. It throws if the absolute values add up
+// to 2**53 or more. This is not how NumPy's int64 and uint64 results behave.
+test.each([
+  ["not checked", 2 ** 32 - 1, 2 ** 21, 2 ** 53 - 2 ** 21],
+  ["just too large", 2 ** 32 - 1, 2 ** 21 + 1, undefined],
+  ["below 2**53", 2 ** 31, 2 ** 22 - 1, 2 ** 53 - 2 ** 31],
+  ["exactly 2**53", 2 ** 31, 2 ** 22, undefined],
+])("integer sum limit: %s", (_, x, n, wanted) => {
+  const view = { data: Uint32Array.of(x), shape: [n], strides: [0] };
+  if (wanted === undefined) expect(() => sum(view)).toThrow(RangeError);
+  else expect(sum(view)).toBe(wanted);
+});
+
 test("std of grey images, and std < 1.0", () => {
   const failures = cases.gray.filter(([height, width, kind, wanted, low]) => {
     const result = std({ data: gray(height * width, kind), shape: [height, width] });
