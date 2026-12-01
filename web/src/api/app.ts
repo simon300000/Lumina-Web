@@ -20,6 +20,7 @@ import { router as healthRouter } from "./routers/health";
 import { router as lutRegistryRouter } from "./routers/lut_registry";
 import { router as materialSyncRouter } from "./routers/material_sync";
 import { router as sessionRouter } from "./routers/session";
+import { router as vectorizerRouter } from "./routers/vectorizer";
 import { type LogExtra, getLogger } from "./structured_logging";
 
 const log = getLogger("api.app");
@@ -124,6 +125,7 @@ const ROUTERS: APIRouter[] = [
   lutRegistryRouter,
   materialSyncRouter,
   sessionRouter,
+  vectorizerRouter,
   appRouter,
   ...(__LUMINA_E2E__ ? [createE2eRouter()] : []),
 ];
