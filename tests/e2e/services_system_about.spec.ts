@@ -1,25 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // About window: original credit, source address, license and modification note (web/src/overrides/credits).
 // The Credits page is never opened here: it would request the real credits service.
-import { expect, openApp, test, type Page } from "./services_fixtures";
+import { closeStartupDialogs, expect, openApp, test, type Page } from "./services_fixtures";
 
 const ORIGINAL_URL = "https://github.com/lumina-layer-studio/Lumina-Layers";
 
 async function openAbout(page: Page, menuName: string) {
   await page.getByTestId("header-menu-button").click();
   await page.getByRole("menuitem", { name: menuName }).or(page.getByRole("button", { name: menuName })).first().click();
-}
-
-
-/** The welcome tutorial and the announcement cover the page on a first visit; close both with Escape. */
-async function closeStartupDialogs(page: Page) {
-  const startup = page.locator('[aria-labelledby="tutorial-welcome-title"], [aria-label="版本更新"], [aria-label="What\'s New"]');
-  for (let i = 0; i < 2; i += 1) {
-    await startup.first().waitFor({ timeout: 10_000 });
-    await page.keyboard.press("Escape");
-    await expect(startup).toHaveCount(1 - i, { timeout: 5_000 }).catch(() => undefined);
-  }
-  await expect(startup).toHaveCount(0);
 }
 
 test("About window shows the credit, license and modification note (Chinese)", async ({ page, site }) => {

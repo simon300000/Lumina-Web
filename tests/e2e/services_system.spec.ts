@@ -1,17 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // System services in the browser: settings kept after a reload and under overlapping saves from two tabs, the
 // cache cleanup, and the slicer answers of an environment without any slicer. The About window has its own file.
-import { api, apiJson, expect, openApp, test, type Page } from "./services_fixtures";
-
-async function closeStartupDialogs(page: Page) {
-  const startup = page.locator('[aria-labelledby="tutorial-welcome-title"], [aria-label="版本更新"], [aria-label="What\'s New"]');
-  for (let i = 0; i < 3; i += 1) {
-    if ((await startup.count()) === 0) await page.waitForTimeout(1500);
-    if ((await startup.count()) === 0) break;
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(200);
-  }
-}
+import { api, apiJson, closeStartupDialogs, expect, openApp, test, type Page } from "./services_fixtures";
 
 interface SettingsResponse { status: string; settings: Record<string, unknown> }
 
