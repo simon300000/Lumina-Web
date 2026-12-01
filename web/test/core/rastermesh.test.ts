@@ -54,6 +54,9 @@
 // Height maps (images.json), unchanged rules for the part that was missing: results, thumbnails,
 //   warnings and errors of both functions are E, with std() and mean() of np_reduce and the decoders.
 //   An error text of OpenCV can contain the path of its build; only that path may differ.
+//   formats.json (written before the port of loading) adds other formats, depths, damaged files,
+//   files that OpenCV rejects but Pillow reads, and targets of size 0. All of these are E, too,
+//   including lossy JPEG files. Failed files stay E failures. HEIC/HEIF is not covered (no plugin).
 //
 // Not covered until other modules are in main, and to be reported as unfinished: boundary geometry
 // (GEOS), Trimesh/Scene and export parts (threemf), source_kind (config.ts), the statistics of

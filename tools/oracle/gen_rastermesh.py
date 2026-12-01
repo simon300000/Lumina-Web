@@ -17,6 +17,7 @@ import itertools
 import json
 import os
 import sys
+from io import BytesIO
 from types import SimpleNamespace
 from unittest import mock
 
@@ -24,6 +25,7 @@ from oracle_common import DATA, FIXTURES, array_digest, deterministic, save_json
 
 import cv2
 import numpy as np
+from PIL import Image
 
 from config import LUTMetadata, ModelingMode
 from core import layered_meshing as lm
@@ -1022,13 +1024,84 @@ def validation() -> Group:
     return g
 
 
+# ---------------------------------------------------------------- formats of height maps
+
+def formats() -> Group:
+    """Files that only Pillow can read, other formats, and damaged files."""
+    g = Group("formats")
+    folder = OUT / "heightmap_formats"
+    folder.mkdir(parents=True, exist_ok=True)
+    y, x = np.indices((30, 50))
+    red, green, blue = (x * 5 % 256).astype(np.uint8), (y * 8).astype(np.uint8), (255 - x * 3).astype(np.uint8)
+    rgb = Image.fromarray(np.dstack([red, green, blue]))
+    gray = Image.fromarray(red)
+    rgba = rgb.copy()
+    rgba.putalpha(Image.fromarray(green))
+    palette = rgb.quantize(16, method=Image.Quantize.MEDIANCUT)
+    files = {}
+
+    def add(name, image, kind, **options):
+        data = BytesIO()
+        image.save(data, kind, **options)
+        files[name] = data.getvalue()
+
+    add("bit.bmp", gray.convert("1", dither=Image.Dither.NONE), "BMP")
+    add("palette.bmp", palette, "BMP")
+    add("palette.gif", palette, "GIF")
+    add("palette.png", palette, "PNG")
+    add("transparent.png", palette, "PNG", transparency=1)
+    add("bit.png", gray.convert("1", dither=Image.Dither.NONE), "PNG")
+    add("gray_alpha.png", rgba.convert("LA"), "PNG")
+    add("gray.jpg", gray, "JPEG", quality=95)
+    add("rgb.jpg", rgb, "JPEG", quality=95, subsampling=0)
+    add("cmyk.jpg", rgb.convert("CMYK"), "JPEG", quality=95)
+    add("rgb.webp", rgb, "WEBP", lossless=True)
+    add("rgba.webp", rgba, "WEBP", lossless=True)
+    for name, image in {"rgb": rgb, "rgba": rgba, "cmyk": rgb.convert("CMYK"), "palette": palette, "ycbcr": rgb.convert("YCbCr"),
+                        "bit": gray.convert("1", dither=Image.Dither.NONE), "gray_alpha": rgba.convert("LA"),
+                        "int32": Image.fromarray((x * 7).astype(np.int32)),
+                        "float32": Image.fromarray((x * 7.5).astype(np.float32))}.items():
+        add(f"{name}.tiff", image, "TIFF")
+    for name, dtype in {"rgb16.png": np.uint16, "rgb16.tiff": np.uint16}.items():
+        pixels = np.dstack([x * 1311, y * 2100, 65535 - x * 900]).astype(dtype)
+        files[name] = cv2.imencode(name[name.index("."):], pixels)[1].tobytes()
+    files["rgba16.png"] = cv2.imencode(".png", np.dstack([x * 1311, y * 2100, 65535 - x * 900, y * 2000]).astype(np.uint16))[1].tobytes()
+    for name in ("rgb.jpg", "palette.gif", "rgb.tiff", "rgb.webp", "palette.bmp", "palette.png"):
+        files[f"cut_{name}"] = files[name][:len(files[name]) * 3 // 4]
+    # Pillow ignores a missing end, but OpenCV may not. It also reads LAB and big-endian TIFF files.
+    files["no_end.png"], files["no_end.gif"] = files["bit.png"][:-12], files["palette.gif"][:-1]
+    add("lab.tiff", Image.frombytes("LAB", (50, 30), rgb.tobytes()), "TIFF")
+    add("big_endian16.tiff", Image.frombytes("I;16B", (50, 30), (x * 1311 + y).astype(">u2").tobytes()), "TIFF")
+    files["text.png"] = b"not an image"
+    g.index["files"] = []
+    for name, data in sorted(files.items()):
+        path = folder / name
+        if not path.exists():
+            path.write_bytes(data)
+        data = path.read_bytes()
+        try:
+            decoded = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_UNCHANGED)
+            opencv = None if decoded is None else [str(decoded.dtype), list(decoded.shape)]
+        except cv2.error as error:
+            opencv = str(error)
+        replace = lambda value: json.loads(json.dumps(value, ensure_ascii=False).replace(str(folder), "<heightmaps>"))  # noqa: E731
+        g.index["files"].append({
+            "file": name, "opencv": opencv,
+            "validate": replace(g.call(HeightmapLoader.load_and_validate, str(path))),
+            "process": replace(g.call(HeightmapLoader.load_and_process, str(path), 24, 20, 5.0, 1.2))})
+    zero = folder / "palette.png"
+    g.index["zero_target"] = [{"target": [w, h], **g.call(HeightmapLoader.load_and_process, str(zero), w, h, 5.0, 1.2)}
+                              for w, h in ((0, 20), (24, 0))]
+    return g
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--only", action="append")
     args = parser.parse_args()
     different = []
-    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation)}
+    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats)}
     for name in args.only or makers:
         deterministic()
         g = makers[name]()
