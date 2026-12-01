@@ -37,9 +37,10 @@ export interface ComputeJob {
 const NativeWorker = globalThis.Worker;
 
 /**
- * Start a compute Worker from the URL of `compute_entry.ts`. When several Workers start with the same URL at
- * the same time, the service worker only controls the first one in WebKit. The others would load files
- * without isolation headers, the integrity check and offline support. So every Worker gets its own URL.
+ * Start a compute Worker from the URL of `compute_entry.ts`. In tests with WebKit 27.2, when several Workers
+ * started with the same URL at the same time, the service worker controlled only one of them. The others load
+ * files without isolation headers, the integrity check and offline support. With a different URL for every
+ * Worker, it controlled all of them. The service worker ignores the query, so the cache does not grow.
  */
 export function startComputeWorker(url: string): Worker {
   const target = new URL(url, location.href);

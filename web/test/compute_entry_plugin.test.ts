@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Small builds in memory. Only dependencies.ts may use the entry of the compute Workers, and only its URL.
 import { join } from "node:path";
-import { build, type Plugin, type Rollup } from "vite";
+import { build, createServer, type Plugin, type Rollup } from "vite";
 import { describe, expect, it } from "vitest";
-import { COMPUTE_ENTRY, WEB_DIR, computeEntryPlugin } from "../vite-plugins";
+import { COMPUTE_ENTRY, REPO_DIR, WEB_DIR, computeEntryPlugin } from "../vite-plugins";
 
 /** Build one module with the given id and code. */
 async function buildModule(id: string, code: string): Promise<string[]> {
@@ -45,5 +45,37 @@ describe("computeEntryPlugin", () => {
     const code = 'import { ValueError } from "./errors"; globalThis.load = () => import("./session_lock");' +
       ' console.log(ValueError, "./compute_entry.ts");';
     expect((await buildModule(OTHER, code)).length).toBeGreaterThan(1);
+  });
+
+  it("uses the same rules in the development server, but lets the browser start the Worker", async () => {
+    const server = await createServer({
+      configFile: false,
+      logLevel: "silent",
+      root: WEB_DIR,
+      cacheDir: join(REPO_DIR, "build/vite-test"),
+      optimizeDeps: { noDiscovery: true },
+      plugins: [computeEntryPlugin()],
+      server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+    });
+    try {
+      const resolve = (source: string, importer: string) => server.pluginContainer.resolveId(source, importer);
+      const page = join(WEB_DIR, "index.html");
+      const dependencies = join(WEB_DIR, "src/api/dependencies.ts");
+      const request = `${COMPUTE_ENTRY}?worker_file&type=module`;
+      for (const [source, importer] of [
+        ["./compute_entry", OTHER],
+        ["./compute_entry?worker&url", OTHER],
+        ["./compute_entry?worker_file&type=module", OTHER],
+        ["../engine/compute_entry", dependencies],
+        [COMPUTE_ENTRY, page],
+      ]) {
+        await expect(resolve(source, importer), source).rejects.toThrow("must not import compute_entry.ts");
+      }
+      expect((await resolve(request, page))?.id).toBe(request);
+      expect((await resolve(`${request}&instance=1`, page))?.id).toBe(`${request}&instance=1`);
+      expect((await resolve("../engine/compute_entry?worker&url", dependencies))?.id).toBe(`${COMPUTE_ENTRY}?worker&url`);
+    } finally {
+      await server.close();
+    }
   });
 });

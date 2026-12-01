@@ -107,8 +107,12 @@ const COMPUTE_ENTRY_USER = join(WEB_DIR, "src/api/dependencies.ts");
  * The source check also applies to the development server.
  */
 export function computeEntryPlugin(): Plugin {
+  let devPage: string | null = null;
   return {
     name: "lumina-web-compute-entry",
+    configResolved(config) {
+      devPage = config.command === "serve" ? join(config.root, "index.html") : null;
+    },
     resolveId: {
       order: "pre",
       async handler(source, importer, options) {
@@ -117,6 +121,8 @@ export function computeEntryPlugin(): Plugin {
         const [file, query = ""] = (resolved?.id ?? "").split("?");
         if (file !== COMPUTE_ENTRY) return null;
         const params = new URLSearchParams(query);
+        // The browser starts a Worker. The development server then uses the page as the importer of the request.
+        if (params.has("worker_file") && importer === devPage) return null;
         if (!params.has("worker") || !params.has("url") || importer.split("?")[0] !== COMPUTE_ENTRY_USER) {
           this.error(`${importer} must not import compute_entry.ts. Only the worker pool may start it.`);
         }
