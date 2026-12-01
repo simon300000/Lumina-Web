@@ -18,12 +18,17 @@
 type ErrorClass = abstract new (...args: never[]) => Error;
 
 const registry = new Map<string, ErrorClass>();
+/** Error prototype → registered name. */
+const registeredNames = new Map<object, string>();
 /** Error prototype → prototype of its second Python base class. */
 const secondBases = new Map<object, object>();
 
 export function registerError(name: string, errorClass: ErrorClass, secondBase?: typeof BuiltinError): void {
+  const current = registry.get(name);
+  if (current && current !== errorClass) throw new Error(`Two error classes are registered as ${name}`);
   errorClass.prototype.name = name;
   registry.set(name, errorClass);
+  registeredNames.set(errorClass.prototype as object, name);
   if (secondBase) secondBases.set(errorClass.prototype as object, secondBase.prototype);
 }
 
@@ -41,7 +46,21 @@ export abstract class BuiltinError extends Error {
   }
 }
 
+/**
+ * The closest registered class of an error. The `name` property cannot be used for this: a JavaScript
+ * `TypeError` (usually a bug in our code) has the same name as Python's `TypeError`.
+ */
+function registeredClassName(error: Error): string | null {
+  for (let item: unknown = Object.getPrototypeOf(error); item; item = Object.getPrototypeOf(item)) {
+    const name = registeredNames.get(item);
+    if (name !== undefined) return name;
+  }
+  return null;
+}
+
 export interface SerializedError {
+  /** Registered class, or null for other errors, which become a plain `Error` with the same `name`. */
+  registered: string | null;
   name: string;
   message: string;
   stack?: string;
@@ -50,12 +69,13 @@ export interface SerializedError {
 }
 
 export function serializeError(error: unknown): SerializedError {
-  if (!(error instanceof Error)) return { name: "Error", message: String(error), fields: {} };
+  if (!(error instanceof Error)) return { registered: null, name: "Error", message: String(error), fields: {} };
   const fields: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(error)) {
     if (key !== "cause" && typeof value !== "function") fields[key] = value;
   }
   return {
+    registered: registeredClassName(error),
     name: error.name,
     message: error.message,
     stack: error.stack,
@@ -65,10 +85,12 @@ export function serializeError(error: unknown): SerializedError {
 }
 
 export function deserializeError(data: SerializedError): Error {
-  const prototype = registry.get(data.name)?.prototype as object | undefined;
   const error = new Error(data.message);
-  if (prototype) Object.setPrototypeOf(error, prototype);
-  else if (data.name !== "Error") Object.defineProperty(error, "name", { value: data.name, configurable: true });
+  const errorClass = data.registered === null ? undefined : registry.get(data.registered);
+  if (errorClass) Object.setPrototypeOf(error, errorClass.prototype as object);
+  if (error.name !== data.name) {
+    Object.defineProperty(error, "name", { value: data.name, configurable: true, writable: true });
+  }
   Object.assign(error, data.fields);
   if (data.stack) Object.defineProperty(error, "stack", { value: data.stack, configurable: true, writable: true });
   if (data.cause) {
@@ -80,6 +102,10 @@ export function deserializeError(data: SerializedError): Error {
 /** Python `ValueError`. Raised inside a schema validator, it becomes a 422 `value_error`. */
 export class ValueError extends BuiltinError {}
 registerError("ValueError", ValueError);
+
+/** Python `TypeError`. A JavaScript `TypeError` is not an instance of this class. */
+export class PyTypeError extends BuiltinError {}
+registerError("TypeError", PyTypeError);
 
 /** Python `RuntimeError`. */
 export class RuntimeError extends BuiltinError {}

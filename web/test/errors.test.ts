@@ -5,7 +5,7 @@ import { DynamicMaterialCandidateError } from "../src/core/material_dynamic_erro
 import { toHttpException } from "../src/api/errors";
 import { BrokenProcessPool } from "../src/engine/compute_client";
 import {
-  OSError, RuntimeError, ValueError, deserializeError, isMemoryError, serializeError,
+  OSError, PyTypeError, RuntimeError, ValueError, registerError, deserializeError, isMemoryError, serializeError,
 } from "../src/engine/errors";
 import { HTTPException } from "../src/engine/http";
 
@@ -63,6 +63,42 @@ describe("error types", () => {
     const cause = transfer(new RuntimeError("outer", { cause: new HTTPException(409, { code: "x" }) })).cause;
     expect(cause).toBeInstanceOf(HTTPException);
     expect(cause).toMatchObject({ status_code: 409, detail: { code: "x" } });
+  });
+
+  it("never treats a JavaScript error as a Python error", () => {
+    let native: unknown;
+    try {
+      (null as unknown as { call(): void }).call();
+    } catch (error) {
+      native = error;
+    }
+    for (const error of [native as Error, new TypeError("x"), transfer(native as Error)]) {
+      expect(error.name).toBe("TypeError");
+      expect(error instanceof PyTypeError).toBe(false);
+    }
+    const python = transfer(new PyTypeError("x"));
+    expect(python.name).toBe("TypeError");
+    expect(python instanceof PyTypeError).toBe(true);
+    expect(python instanceof TypeError).toBe(false);
+  });
+
+  it("turns an unregistered class into its closest registered class", () => {
+    class Unregistered extends errors.MaterialSyncBusyError {
+      readonly extra = 1;
+    }
+    const derived = transfer(new Unregistered("busy"));
+    expect(derived instanceof Unregistered).toBe(false);
+    expect(derived instanceof errors.MaterialSyncBusyError).toBe(true);
+    expect(derived instanceof RuntimeError).toBe(true);
+    expect(derived).toMatchObject({ name: "MaterialSyncBusyError", message: "busy", extra: 1 });
+
+    class Plain extends Error {
+      override name = "ValueError";
+    }
+    const plain = transfer(new Plain("x"));
+    expect(plain).toMatchObject({ name: "ValueError", message: "x" });
+    expect(plain instanceof ValueError).toBe(false);
+    expect(() => registerError("ValueError", Plain)).toThrow("Two error classes are registered as ValueError");
   });
 
   it.each([
