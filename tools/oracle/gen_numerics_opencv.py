@@ -10,26 +10,33 @@ TypeScript function; arrays are replaced by references:
   {"tile": name, "h": h, "w": w}      a large image made from a stored one (see ``tiled``)
   {"cube": 1}                         every RGB color, as a 4096 x 4096 image
 Results are {"a": name} (an array in outputs.npz), {"sha": digest, "shape": ...} or a plain value.
-The calls are repeated with one thread and with setUseOptimized(False); cases.json and the output
-of this script list the cases whose result changes.
+The calls are repeated with setNumThreads(0) and with setUseOptimized(False); cases.json and the
+output of this script list the cases whose result changes. The wheel uses GCD, where only 0 turns
+threads off: setNumThreads(1) has no effect (getNumThreads() stays at the number of cores).
 """
 from __future__ import annotations
 
 import hashlib
+import io
 import json
+import os
 
 import cv2
 import numpy as np
+from PIL import Image
 
-from oracle_common import FIXTURES, save_json, save_npz
+from oracle_common import DATA, FIXTURES, save_npz
+
+# The HDR codec only works through a temporary file; keep it in this run's scratch directory.
+os.environ["OPENCV_TEMP_PATH"] = str(DATA)
 
 OUT = FIXTURES / "numerics" / "opencv"
 rng = np.random.default_rng(20261202)
 inputs: dict[str, np.ndarray] = {}
 outputs: dict[str, np.ndarray] = {}
 cases: list[dict] = []
-variants: dict[str, list[str]] = {"one_thread": [], "not_optimized": []}
-LARGE = 60_000  # bytes; larger exact results are stored as a hash
+variants: dict[str, list[str]] = {"not_parallel": [], "not_optimized": []}
+LARGE = 16_000  # bytes; larger exact results are stored as a hash
 
 
 def put(name: str, array: np.ndarray) -> np.ndarray:
@@ -75,16 +82,16 @@ def case(fn: str, args: list, call, *, level: str = "E", copies: bool = False) -
 
     index = len(cases)
     results = run()
-    threads = cv2.getNumThreads()
     for name, setup, undo in (
-        ("one_thread", lambda: cv2.setNumThreads(1), lambda: cv2.setNumThreads(threads)),
+        ("not_parallel", lambda: cv2.setNumThreads(0), lambda: cv2.setNumThreads(-1)),
         ("not_optimized", lambda: cv2.setUseOptimized(False), lambda: cv2.setUseOptimized(True)),
     ):
         setup()
+        assert name != "not_parallel" or cv2.getNumThreads() == 1
         other = run()
         undo()
         same = len(other) == len(results) and all(
-            np.array_equal(a, b) and np.asarray(a).dtype == np.asarray(b).dtype
+            np.asarray(a).dtype == np.asarray(b).dtype and np.asarray(a).tobytes() == np.asarray(b).tobytes()
             for a, b in zip(results, other))
         if not same:
             variants[name].append(f"{index} {fn}")
@@ -217,13 +224,21 @@ SIZES = {
     "pixel": [(1, 1), (7, 5)],
     "row": [(14, 1), (40, 3)],
     "column": [(1, 11), (3, 50)],
-    "gray_row": [(15, 1), (62, 2)],
+    "gray_row": [(15, 1), (62, 2), (124, 4)],
     "gray_column": [(1, 13), (2, 54)],
 }
 for name, sizes in SIZES.items():
     for size in sizes:
-        for inter in (cv2.INTER_NEAREST, cv2.INTER_LINEAR, cv2.INTER_AREA):
+        # Upstream only uses INTER_LINEAR for grayscale height maps.
+        for inter in (cv2.INTER_NEAREST, cv2.INTER_AREA, *([cv2.INTER_LINEAR] if "gray" in name else [])):
             case("resize", [A(name), size, inter], resize)
+# Every branch of the wheel's INTER_LINEAR: widths around 8, 16 and 32, all scale ranges, overlapping blocks.
+for w in (3, 7, 8, 13, 15, 16, 17, 31, 32, 33, 47, 48, 49, 67, 96):
+    put(f"gray_w{w}", noise((23, w)))
+    for dw in (1, 5, 7, 8, 9, 12, 16, 17, 23, 24, 31, 32, 33, 40, 45, 48, 49, 64, 70, 97, 160):
+        case("resize", [A(f"gray_w{w}"), (dw, 11 if dw % 2 else 37), cv2.INTER_LINEAR], resize)
+for size in ((200, 171), (299, 256), (500, 429), (895, 767), (897, 770), (1500, 1286), (3000, 2571)):
+    case("resize", [T("gray_picture", 768, 896), size, cv2.INTER_LINEAR], resize)
 for size in ((512, 384), (1554, 2060), (2000, 999), (388, 515), (259, 343)):
     for inter in (cv2.INTER_NEAREST, cv2.INTER_AREA):
         case("resize", [T("base", 1030, 777), size, inter], resize)
@@ -515,11 +530,6 @@ for i, shape in enumerate(shapes):
     case("boxPoints", [cv2.minAreaRect(as_points(shape))], cv2.boxPoints, level="box")
 
 # ---- image files ----
-
-import io
-
-from PIL import Image
-
 
 def blob(name: str, data: bytes) -> str:
     put(name, np.frombuffer(data, np.uint8))

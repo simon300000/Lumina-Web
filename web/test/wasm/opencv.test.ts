@@ -115,6 +115,7 @@ function call(fn: string, args: any[]): any[] {
 const TYPES: Record<string, string> = {
   '|u1': 'Uint8Array', '|i1': 'Int8Array', '<u2': 'Uint16Array', '<i2': 'Int16Array', '<u4': 'Uint32Array',
   '<i4': 'Int32Array', '<f4': 'Float32Array', '<f8': 'Float64Array',
+  int8: 'Int8Array', int16: 'Int16Array', uint32: 'Uint32Array',
   uint8: 'Uint8Array', uint16: 'Uint16Array', int32: 'Int32Array', float32: 'Float32Array', float64: 'Float64Array',
 };
 
@@ -124,9 +125,8 @@ function compare(actual: any, expected: any, level: string): string | null {
   const near = (a: number, e: number) =>
     Object.is(a, e) || a === e || Math.abs(a - e) <= tolerance.absolute + tolerance.relative * Math.abs(e);
   if (expected === null || typeof expected !== 'object') {
-    const value = typeof actual === 'boolean' ? actual : actual;
-    if (typeof expected === 'number' && typeof value === 'number') return near(value, expected) ? null : `${value} != ${expected}`;
-    return value === expected ? null : `${JSON.stringify(value)} != ${JSON.stringify(expected)}`;
+    const same = typeof expected === 'number' && typeof actual === 'number' ? near(actual, expected) : actual === expected;
+    return same ? null : `${JSON.stringify(actual)} != ${JSON.stringify(expected)}`;
   }
   const data: NumberArray = ArrayBuffer.isView(actual) ? (actual as NumberArray) : actual?.data;
   if (!data) return `got ${JSON.stringify(actual)} instead of an array`;
@@ -164,8 +164,9 @@ function compare(actual: any, expected: any, level: string): string | null {
 }
 const report: string[] = [];
 
-const groups = Map.groupBy(cases.map((c, index) => ({ ...c, index })), (c) => c.fn);
-for (const [fn, list] of groups) {
+const numbered = cases.map((c, index) => ({ ...c, index }));
+for (const fn of new Set(cases.map((c) => c.fn))) {
+  const list = numbered.filter((c) => c.fn === fn);
   describe(fn, () => {
     it(`matches cv2 in ${list.length} cases`, () => {
       const failures: string[] = [];

@@ -16,14 +16,17 @@ if [ ! -f "$src/.complete" ]; then
   rm -rf "$src"; mkdir -p "$src"
   git -C third_party/opencv5 archive HEAD -- CMakeLists.txt LICENSE cmake include 3rdparty hal apps platforms doc docs_sphinx samples \
     modules/CMakeLists.txt modules/core modules/flann modules/geometry modules/imgproc modules/imgcodecs | tar -x -C "$src"
+  for patch in "$here"/patches/*.patch; do patch -s -p1 -d "$src" < "$patch"; done
   touch "$src/.complete"
 fi
-flags="-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1 -ffile-prefix-map=$out=."
+launcher=(-DCMAKE_C_COMPILER_LAUNCHER="$here/compile.sh" -DCMAKE_CXX_COMPILER_LAUNCHER="$here/compile.sh")
+flags="-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1 -ffile-prefix-map=$src=/Users/runner/work/opencv-python/opencv-python/opencv -ffile-prefix-map=$out=. -ffile-prefix-map=$here=."
 [ "$simd" = ON ] && flags="$flags -msimd128"
 emcmake cmake -G Ninja -S "$src" -B "$out/cv" -DCMAKE_BUILD_TYPE=Release \
   "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags" \
-  -DCMAKE_INSTALL_PREFIX="$out/install" -DOPENCV_CONFIG_INSTALL_PATH=cmake -DOPENCV_TIMESTAMP=none -DOPENCV_VCSVERSION=5.1.0 -DPNG_HARDWARE_OPTIMIZATIONS=OFF \
+  "${launcher[@]}" -DOPENCV_DISABLE_FILESYSTEM_SUPPORT=OFF -DCMAKE_INSTALL_PREFIX="$out/install" -DOPENCV_CONFIG_INSTALL_PATH=cmake -DOPENCV_TIMESTAMP=none -DOPENCV_VCSVERSION=5.1.0 -DPNG_HARDWARE_OPTIMIZATIONS=OFF \
   -DOPENCV_DOWNLOAD_PATH="$out/downloads" \
+  -DOpenCV_HAL=lumina_hal -Dlumina_hal_DIR="$here/hal" \
   -DBUILD_LIST=core,flann,geometry,imgproc,imgcodecs -DBUILD_SHARED_LIBS=OFF -DENABLE_PIC=OFF \
   -DCPU_BASELINE= -DCPU_DISPATCH= -DCV_ENABLE_INTRINSICS=$simd -DCV_TRACE=OFF \
   -DENABLE_CCACHE=OFF -DENABLE_PRECOMPILED_HEADERS=OFF \
@@ -38,7 +41,7 @@ emcmake cmake -G Ninja -S "$src" -B "$out/cv" -DCMAKE_BUILD_TYPE=Release \
 cmake --build "$out/cv" -j "$jobs" > "$out/build.log"
 cmake --install "$out/cv" > "$out/install.log"
 emcmake cmake -G Ninja -S "$here" -B "$out/binding" -DCMAKE_BUILD_TYPE=Release \
-  "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags" -DOPENCV_CONFIG_DIR="$out/install/cmake" > "$out/binding-configure.log"
+  "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags" "${launcher[@]}" -DOPENCV_CONFIG_DIR="$out/install/cmake" > "$out/binding-configure.log"
 cmake --build "$out/binding"
 cp "$out/binding/opencv.mjs" "$out/binding/opencv.wasm" "$out/"
 (cd "$out" && ls -l opencv.mjs opencv.wasm && shasum -a 256 opencv.mjs opencv.wasm)
