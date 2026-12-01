@@ -4,7 +4,8 @@
 import { type HeightmapResult, loadAndProcess } from "../core/heightmap_loader";
 import type { LabelData, VoxelContext } from "../core/pipeline/s06_voxel_building";
 import { run as runVoxels } from "../core/pipeline/s06_voxel_building";
-import { type MeshContext, run as runMeshes } from "../core/pipeline/s07_mesh_generation";
+import { rasterizeBoundaryGeometry } from "../core/mesh_generators";
+import { type MeshContext, loadBoundaryGeometry, run as runMeshes } from "../core/pipeline/s07_mesh_generation";
 import type { NumberArray } from "../lib/types";
 import { removeFile, writeFile } from "./storage";
 import type { TaskContext } from "./tasks";
@@ -23,6 +24,8 @@ export interface RasterPayload {
   noise?: [number, number, number];
   /** The bytes of a height map for a relief, or null for a missing file. */
   heightmap?: number[] | null;
+  /** The bytes of a boundary file. Without `meshes`, the result is its mask for 24 x 20 cells. */
+  boundary?: number[];
   /** Replaces the estimate, because only Chromium reports its memory. */
   availableBytes?: number;
   /** Fail in a helper Worker: a real failed allocation, or a Worker that stops. */
@@ -33,6 +36,7 @@ export interface RasterResult {
   availableBytes: number | null;
   workers: number | null;
   volume: string | null;
+  mask: number[] | null;
   heightmap: (Omit<HeightmapResult, "height_matrix"> & { heights: number[] | null }) | null;
   scene: { name: string; vertices: string; faces: string; metadata: Record<string, unknown> }[] | null;
 }
@@ -56,7 +60,7 @@ function noiseVolume([layers, height, width]: [number, number, number]): MeshCon
 export async function runRaster(payload: RasterPayload, context: TaskContext): Promise<RasterResult> {
   const availableBytes = payload.availableBytes ?? context.availableBytes;
   const result: RasterResult = {
-    availableBytes: context.availableBytes ?? null, workers: null, volume: null, heightmap: null, scene: null,
+    availableBytes: context.availableBytes ?? null, workers: null, volume: null, mask: null, heightmap: null, scene: null,
   };
   let volume: MeshContext["full_matrix"] | undefined = payload.noise && noiseVolume(payload.noise);
   let zEdges: BigInt64Array | null = null;
@@ -95,6 +99,19 @@ export async function runRaster(payload: RasterPayload, context: TaskContext): P
     zEdges = ctx.voxel_z_edges ?? null;
     // NumPy's int64, like the recorded digests
     result.volume = await digest(BigInt64Array.from(volume.data as LabelData as ArrayLike<number>, BigInt));
+  }
+  if (payload.boundary) {
+    const path = await writeFile(Uint8Array.from(payload.boundary));
+    try {
+      if (payload.meshes) {
+        const { boundary: _, ...rest } = payload;
+        return await runRaster({ ...rest, meshes: { ...payload.meshes, piece_boundary_geometry_path: path } }, context);
+      }
+      result.mask = Array.from(rasterizeBoundaryGeometry(await loadBoundaryGeometry(path), { heightPx: 20, widthPx: 24 }));
+      return result;
+    } finally {
+      await removeFile(path);
+    }
   }
   if (!payload.meshes) return result;
   const taskContext = {

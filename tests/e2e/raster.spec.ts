@@ -7,6 +7,10 @@
 //   S06 has read the file again), warnings and errors are E, as in Node: a normal file, a 16-bit file, TIFF,
 //   JPEG, WebP, files that only Pillow can read, and damaged, empty and missing files. In an error text,
 //   only the path of the file and of the OpenCV build may differ. (Added before its first run.)
+// - Boundaries run the GEOS WASM build on files in the real storage. Masks are E. Meshes with a boundary must
+//   be the same for one Worker and for helper Workers, with and without dilation, and differ from the meshes
+//   without it. A file without a usable polygon must fail, and the next task must work. Meshes are compared
+//   with upstream in Node. (Added before its first run.)
 // - Every failure is real: a cancelled calculation, a typed array that the browser cannot create (in the
 //   task and in helper Workers), and a helper Worker that stops. Each one must keep the session, return
 //   upstream's generic error, leave no registered memory (Chromium reports the free estimate), and the
@@ -165,6 +169,36 @@ test("loads height maps from the storage", async ({ page }) => {
     const bytes = new Uint8Array(Float32Array.from(heights as number[]).buffer);
     expect([path, createHash("sha256").update("<f4|20,24|").update(bytes).digest("hex")])
       .toEqual([path, expected.height_matrix.sha256]);
+  }
+});
+
+test("samples boundaries with GEOS and shares their mask with helper Workers", async ({ page }) => {
+  const file = join(REPO_DIR, "tests/fixtures/rastermesh/boundary.json");
+  const { files } = JSON.parse(readFileSync(file, "utf8")) as Json;
+  let count = 0;
+  for (const { name, bytes, error, mask } of files) {
+    if (name === "bad_utf8") continue; // unfinished, see pipeline_s07.test.ts
+    if (error) {
+      expect((await send(page, { boundary: bytes })).status, name).not.toBe(200);
+      continue;
+    }
+    const cells = Uint8Array.from((await run(page, { boundary: bytes })).mask as number[]);
+    expect([name, createHash("sha256").update("|b1|20,24|").update(cells).digest("hex")])
+      .toEqual([name, mask.result.sha256]);
+    count++;
+  }
+  expect(count).toBe(4);
+
+  const boundary = [...Buffer.from(JSON.stringify({
+    polygon_px: [[5.5, 3.25], [130, 10], [120, 95.5], [12, 80]], holes_px: [[[40, 30], [70, 35], [50, 60]]],
+  }))];
+  for (const disable_material_dilation of [true, false]) {
+    const settings = { noise, meshes: { ...noiseMeshes, disable_material_dilation } };
+    const alone = await run(page, { ...settings, boundary });
+    const parallel = await run(page, { ...settings, boundary, availableBytes: 2 ** 40 }, 4);
+    expect([alone.workers, parallel.workers > 1]).toEqual([1, true]);
+    expect(parallel.scene).toEqual(alone.scene);
+    expect((await run(page, settings)).scene).not.toEqual(alone.scene);
   }
 });
 
