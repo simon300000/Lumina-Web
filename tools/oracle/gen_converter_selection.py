@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Reference data for web/src/api/visible_region_cache.ts and selection_state.ts.
 
-    tools/oracle/run.sh python tools/oracle/gen_converter_selection.py
+    tools/oracle/run.sh python tools/oracle/gen_converter_selection.py [--data]
 
-Every input is made here from formulas. Writes tests/fixtures/converter-selection/:
+Every input is made here from formulas. Writes tests/fixtures/converter-selection/ or, with --data,
+converter-selection/ in the data directory of the run:
   arrays.npz   input arrays, and expected arrays of up to 2048 elements
   cases.json   images, caches (from upstream), and one list of cases per group
 A case has ``fn``, ``args`` and either ``value`` or ``error`` ([class, str(exc)]). In the JSON, an array
@@ -18,11 +19,12 @@ import copy
 import hashlib
 import json
 import math
+import sys
 import threading
 from typing import Any, Callable
 
 import numpy as np
-from oracle_common import FIXTURES, array_digest, deterministic, save_json, save_npz, write_manifest
+from oracle_common import DATA, FIXTURES, array_digest, deterministic, save_json, save_npz, write_manifest
 
 deterministic()
 
@@ -32,7 +34,7 @@ from api.session_store import SessionStore  # noqa: E402
 from core import color_similarity as similarity  # noqa: E402
 from core.material_color_solver import rgb_to_lab  # noqa: E402
 
-OUT = FIXTURES / "converter-selection"
+OUT = (DATA if "--data" in sys.argv[1:] else FIXTURES) / "converter-selection"
 arrays: dict[str, np.ndarray] = {}
 array_keys: dict[str, str] = {}
 groups: dict[str, list[dict[str, Any]]] = {}
@@ -394,10 +396,10 @@ add("contours", "union_mask_contours", {"cache": "zero_height", "mask": np.zeros
 
 # ----------------------------------------------------------------------------- selection tools
 
-# The first test run had 13 failures. 12 of them showed, after the results were seen, that "FF0000" is
+# The first test run had 13 failures. 12 of them showed, after the results were seen, that "FF0000" was
 # missing here although the same_color_remove cases use it. Those cases stopped before any comparison.
 PARSE_INPUTS = ["#ff0000", "0000FF", " #00Ff00\n", "#ff000", "red", "", "#12345g", "##ff0000", "#ff00000",
-                "#fefefe", "#000001", "#123456", "١١١١١١", "None", "#800000"]
+                "FF0000", "#fefefe", "#000001", "#123456", "١١١١١١", "None", "#800000"]
 PARSED = {text: outcome(lambda text=text: list(similarity.parse_hex_color(text))) for text in PARSE_INPUTS}
 for image_cache in CACHES.values():
     if len(image_cache["components"]) <= 400:
