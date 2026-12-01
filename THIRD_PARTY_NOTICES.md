@@ -3,6 +3,20 @@
 Each component keeps its own license files. Notices for the original application are in
 [upstream/THIRD_PARTY_NOTICES.md](upstream/THIRD_PARTY_NOTICES.md). Components added for the web port are listed here.
 
+## Published with the site
+
 | Component | Version | Used for | License |
 |---|---|---|---|
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
+| LunaSVG (Neroued fork) with PlutoVG, Clipper2, and code derived from FreeType, stb and ChromaPrint3D | see [native/lumina-svg-core/THIRD_PARTY_NOTICES.md](native/lumina-svg-core/THIRD_PARTY_NOTICES.md) | `svg-core.wasm`; LunaSVG and Clipper2 are built with the patches in `native/lumina-svg-core/patches/` | MIT, BSL-1.0, FTL, MIT/public domain and Apache-2.0; texts in `native/lumina-svg-core/THIRD_PARTY_LICENSES/` |
+
+## Development and testing only
+
+These packages are not part of the published site.
+
+| Package | Version | License | Source |
+|---|---|---|---|
+| `@playwright/test` | 1.65.1 | Apache-2.0 | https://github.com/microsoft/playwright |
+| `fake-indexeddb` | 6.2.5 | Apache-2.0 | https://github.com/dumbmatter/fakeIndexedDB |
+
+The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
