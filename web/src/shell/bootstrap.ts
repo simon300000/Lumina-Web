@@ -30,6 +30,7 @@ async function start(): Promise<void> {
   // Upstream `api/client.ts` puts its job and retry adapters around axios's default adapter when it is
   // loaded, so this must happen before the interface is imported.
   axios.defaults.adapter = createEngineAdapter(engine, axios.getAdapter(axios.defaults.adapter));
+  if (__LUMINA_E2E__) window.__luminaAxios = axios;
   installFetch(engine);
   installBeacon(engine);
   installServiceWorkerRequests(engine);
