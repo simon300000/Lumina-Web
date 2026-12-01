@@ -1169,6 +1169,23 @@ export function predicate(
   return isArray(a) || isArray(b) ? result : result[0]!;
 }
 
+/** `a.relate_pattern(b, pattern)`, a DE-9IM pattern such as `"**F******"`. */
+export function relatePattern(a: Geometry, b: Geometry, pattern: string): boolean {
+  return withList([a], (m, left) =>
+    withList([b], (_m, right) => {
+      const bytes = new TextEncoder().encode(pattern);
+      const text = malloc(m, bytes.length + 2);
+      try {
+        m.HEAPU8.set(bytes, text + 1);
+        m.HEAPU8[text + 1 + bytes.length] = 0;
+        checked(m, m._lg_relate_pattern!(left, right, text + 1, text));
+        return m.HEAPU8[text] === 1;
+      } finally {
+        m._free(text);
+      }
+    }));
+}
+
 /** Python `a == b` for geometries: same type and exactly the same coordinates. */
 export function equalsIdentical(a: MaybeGeometry, b: MaybeGeometry): boolean {
   if (a === b) return true;
