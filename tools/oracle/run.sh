@@ -79,7 +79,8 @@ if [ "$tree" != "$(cat "$copy.tree" 2>/dev/null || true)" ]; then
   mkdir -p "$build"
   staging="$(mktemp -d "$build/export.XXXXXX")"
   git archive "$tree" | tar -x -C "$staging"
-  rm -rf "$copy"; mv "$staging" "$copy"; echo "$tree" > "$copy.tree"
+  [ ! -L "$copy" ] || { echo "$copy must not be a symbolic link" >&2; exit 1; }
+  rm -rf "${copy:?}"; mv "$staging" "$copy"; echo "$tree" > "$copy.tree"
 fi
 mkdir -p "$data"/{home,tmp,cwd} "$build"/{pycache,numba}"$variant" tests/fixtures tests/local-data
 tmp="$(mktemp -d "$data/tmp/XXXXXX")"

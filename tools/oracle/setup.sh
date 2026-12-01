@@ -12,7 +12,15 @@ cd "$(dirname "$0")/../.."
 PYTHON=3.12.16
 V="${LUMINA_ORACLE_VENV:-$LUMINA_TOOLCHAIN_DIR/oracle}"
 command -v uv >/dev/null || { echo "run tools/setup-toolchain.sh first" >&2; exit 1; }
-[ "${1:-}" != "--force" ] || rm -rf "$V"
+# This directory is deleted (--force) or cleared (uv venv), so it must be one of ours.
+parent="$(cd "$(dirname "$V")" && pwd -P)" || exit 1
+case "$parent/$(basename "$V")" in
+  */.|*/..) echo "invalid environment path: $V" >&2; exit 1 ;;
+  "$(cd "$LUMINA_TOOLCHAIN_DIR" && pwd -P)/oracle"|"$(pwd -P)/build/"*) ;;
+  *) echo "the environment must be .toolchain/oracle or inside build/: $V" >&2; exit 1 ;;
+esac
+[ ! -L "$V" ] || { echo "$V must not be a symbolic link" >&2; exit 1; }
+[ "${1:-}" != "--force" ] || rm -rf "${V:?}"
 uv python install --no-bin "$PYTHON"
 [ "$("$V/bin/python" -c 'import platform; print(platform.python_version())' 2>/dev/null || true)" = "$PYTHON" ] || \
   uv venv --clear --managed-python --python "$PYTHON" "$V"
