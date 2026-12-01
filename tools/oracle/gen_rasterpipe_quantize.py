@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Reference data for K-Means without a LUT in processing_ops/kmeans_quantizer.py.
+"""Reference data for K-Means, with and without a LUT, in processing_ops/kmeans_quantizer.py.
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_quantize.py
 
@@ -86,6 +86,33 @@ def main() -> None:
     add((20, 24), 256, 3, mask="stripes", clear=False)
     add((20, 24), 256, 3, mask="stripes", clear=False)
 
+    # Added after the rest was ported, and before these two paths were: a mask with more than 500,000
+    # selected pixels (one random pixel from each of 500,000 strata), and K-Means limited to LUT colours.
+    add((1000, 900), 256, 8, mask="stripes")
+    add((1000, 900), 256, 8, seed=7, mask="stripes")
+
+    constrained: list[dict[str, Any]] = []
+    for size, entries, colors, seed in [
+        ((40, 56), 60, 8, 42), ((40, 56), 60, 8, 7), ((40, 56), 60, 1, 42), ((40, 56), 60, 60, 42),
+        ((40, 56), 60, 99, 42), ((40, 56), 60, 0, 42), ((40, 56), 300, 48, 42), ((3, 2), 60, 8, 42),
+        ((40, 56), 1, 4, 42), ((720, 720), 60, 8, 42), ((0, 5), 60, 4, 42),
+    ]:
+        kmeans_quantizer._kmeans_cache.clear()
+        # Every seventh colour is there twice, so some Lab values are too.
+        n = np.arange(entries)
+        n = np.where(n % 7 == 6, n - 3, n)
+        lut_rgb = np.stack([n * 37 % 256, n * 101 % 251, n * n * 13 % 241], axis=1).astype(np.uint8)
+        lut_lab = kmeans_quantizer._rgb_to_lab_quantize(lut_rgb.astype(np.float32))
+        rgb = picture(*size, 256)
+        result = kmeans_quantizer.quantize_colors(
+            rgb, colors, seed, lut_lab=lut_lab, lut_rgb=lut_rgb, lut_tree=kmeans_quantizer.KDTree(lut_lab),
+            use_lut_constrained=True)
+        constrained.append({
+            "size": list(size), "entries": entries, "colors": colors, "seed": seed, "lab": lut_lab.dtype.str,
+            "unique": len(np.unique(result.reshape(-1, 3), axis=0)), "cached": len(kmeans_quantizer._kmeans_cache),
+            "sha256": hashlib.sha256(result.tobytes()).hexdigest(),
+        })
+
     errors = []
     for shape in ((3, 4), (4, 3, 1), (4,)):
         try:
@@ -100,7 +127,8 @@ def main() -> None:
             lut_tree=kmeans_quantizer.KDTree(lab), use_lut_constrained=True)
     except ValueError as error:
         lut_mask_error = str(error)
-    save_json(OUT / "cases.json", {"cases": cases, "mask_errors": errors, "lut_mask_error": lut_mask_error})
+    save_json(OUT / "cases.json", {"cases": cases, "mask_errors": errors, "lut_mask_error": lut_mask_error,
+                                   "constrained": constrained})
     write_manifest(OUT, source="Upstream ec3df716 results for synthetic images (formulas)", license="AGPL-3.0-only")
     print(len(cases), "cases")
 
