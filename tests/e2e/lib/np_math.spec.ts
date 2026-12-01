@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// web/src/lib/np_math.ts (linspace, linspaceInt64, linspaceInt64Safe, interp, isclose, allclose) in a module
-// Worker of each browser, with every case of web/test/lib/np_math.test.ts and np_math_more.test.ts: the 1555
-// cases of tests/fixtures/numerics/math/ and the 584 of math/more/, including errors, int64, float32 and the
+// web/src/lib/np_math.ts (linspace, linspaceInt64, interp, isclose, allclose) in a module
+// Worker of each browser, with every case of web/test/lib/np_math.test.ts, np_math_more.test.ts and np_math_scalar.test.ts: the 1555
+// cases of tests/fixtures/numerics/math/, the 584 of math/more/ and the 223 of math/scalar/, including errors, int64, float32 and the
 // extreme interp cases. Expected values are the stored results of NumPy 2.5.5 (macOS arm64); nothing is
 // regenerated.
 //
 // Pass criteria, fixed before this test was run for the first time, the same as in the Node tests (class E, no
 // tolerance): linspace, linspaceInt64, interp, isclose and allclose are identical to NumPy (-0 equals 0, NaN
 // is one pattern; interp is a plain division and one fused multiply-add per value); linspaceInt64 returns a
-// BigInt64Array and linspaceInt64Safe the same integers as a Float64Array, or a RangeError when one is not a
-// safe integer; errors have the registered class ValueError and the message of NumPy. Values and errors are
+// BigInt64Array (checked for all 393 linspace_int64 cases of math/more/ as well, added after the review); isclose and
+// allclose with numpy.float64 scalars (a Float64Array of length 1) and Python floats are identical to NumPy (math/scalar/). linspaceInt64Safe was
+// removed after the review because nothing calls it. Errors have the registered class ValueError and the message of NumPy. Values and errors are
 // checked after the Worker has sent them to the page.
 import { createHash } from "node:crypto";
 import { fixtureJson, fixtureNpz } from "../../../web/test/lib/fixtures";
@@ -24,6 +25,7 @@ interface Case {
 }
 
 const first = { inputs: fixtureNpz("math/inputs.npz"), cases: (fixtureJson("math/cases.json") as { cases: Case[] }).cases };
+const scalar = { inputs: fixtureNpz("math/scalar/inputs.npz"), cases: (fixtureJson("math/scalar/cases.json") as { cases: Case[] }).cases };
 const more = { inputs: fixtureNpz("math/more/inputs.npz"), cases: (fixtureJson("math/more/cases.json") as { cases: Case[] }).cases };
 
 const fromHex = (hex: string): number => {
@@ -100,10 +102,10 @@ function describe(c: Case, value: any, isMore: boolean): Out {
 
 const label = (c: Case, i: number) => `case ${i} ${c.op} ${JSON.stringify(c.args).slice(0, 160)}`;
 
-for (const [name, data, isMore] of [["first data", first, false], ["more data", more, true]] as const) {
+for (const [name, data, isMore] of [["first data", first, false], ["more data", more, true], ["scalar data", scalar, false]] as const) {
   test(`np_math: ${name}`, async ({ run }) => {
     const cases = data.cases;
-    check(cases.length).toBe(isMore ? 584 : 1555);
+    check(cases.length).toBe(name === "scalar data" ? 223 : isMore ? 584 : 1555);
     const outcomes: Outcome[] = [];
     for (let start = 0; start < cases.length; start += 60) {
       const batch = cases.slice(start, start + 60).map((c) => callOf(c, data.inputs));
@@ -118,32 +120,10 @@ for (const [name, data, isMore] of [["first data", first, false], ["more data", 
       }
       const value = valueOf(outcomes[i], what);
       check(describe(c, value, isMore), what).toEqual(c.out);
-      if (c.op === "linspace" && c.args.dtype === "int64") check(value.constructor.name, what).toBe("BigInt64Array");
+      if ((c.op === "linspace" && c.args.dtype === "int64") || c.op === "linspace_int64") {
+        check(value.constructor.name, what).toBe("BigInt64Array");
+      }
       if (c.op === "linspace" && c.args.dtype !== "int64") check(value.constructor.name, what).toBe("Float64Array");
     });
   });
 }
-
-test("np_math: linspaceInt64Safe", async ({ run }) => {
-  const cases = more.cases.filter((c) => c.op === "linspace_int64");
-  check(cases.length).toBeGreaterThan(300);
-  const args = cases.map((c) => [end(c.args.start), end(c.args.stop), c.args.num, c.args.endpoint]);
-  const exact: Outcome[] = [];
-  const safe: Outcome[] = [];
-  for (let start = 0; start < cases.length; start += 60) {
-    const part = args.slice(start, start + 60);
-    exact.push(...(await run("np_math", "calls", part.map((a) => ["linspaceInt64", ...a]))));
-    safe.push(...(await run("np_math", "calls", part.map((a) => ["linspaceInt64Safe", ...a]))));
-  }
-  await eachCase(cases, label, (c, i) => {
-    const what = label(c, i);
-    const values: BigInt64Array = valueOf(exact[i], what);
-    if (Array.from(values).every((v) => v >= -9007199254740991n && v <= 9007199254740991n)) {
-      const numbers = valueOf(safe[i], what);
-      check(numbers.constructor.name, what).toBe("Float64Array");
-      check(Array.from(numbers, BigInt), what).toEqual(Array.from(values));
-    } else {
-      check([safe[i].error?.registered, safe[i].error?.name], what).toEqual([null, "RangeError"]);
-    }
-  });
-});

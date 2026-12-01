@@ -13,8 +13,9 @@
 //  - linspaceInt64 returns a BigInt64Array with every value identical to NumPy's (E), for every case of the data:
 //    beyond +-2**53, beyond +-2**63, NaN, +-Infinity, negative values (floor), num of 0 and 1, endpoint, equal
 //    ends, tiny and huge steps, and Python integers as ends (rounded to float64 like NumPy).
-//  - linspaceInt64Safe returns a Float64Array of the same values when all of them are safe integers (|v| <=
-//    2**53 - 1) and throws a RangeError otherwise; it never returns a rounded value.
+//  - (linspaceInt64Safe, which this file first tested, is removed after the review: nothing calls it. kmeans_quantizer.py:96
+//    can use the exact linspaceInt64: the boundaries are below the pixel count, so the caller converts them and their
+//    differences to numbers.)
 //  - interp: every value identical (E) with the slopes computed in advance (len(xp) <= len(x)) and on demand,
 //    with unordered, repeated and NaN xp, left, NaN x, int64 and float32 arrays. In both paths the reference
 //    is the single fused multiply-add form (the generator checks that the unfused sum would differ on 591
@@ -23,7 +24,7 @@
 //    floats, with the tolerances of the data (NumPy converts int64 to float64 first, rounding to nearest even).
 import { createHash } from "node:crypto";
 import { expect, test } from "vitest";
-import { allclose, interp, isclose, linspaceInt64, linspaceInt64Safe } from "../../src/lib/np_math.ts";
+import { allclose, interp, isclose, linspaceInt64 } from "../../src/lib/np_math.ts";
 import { fixtureJson, fixtureNpz } from "./fixtures.ts";
 
 type Out = string[] | number[] | { len: number; sha256: string };
@@ -93,12 +94,6 @@ test("linspaceInt64 matches NumPy exactly, also beyond 2**53 and 2**63", () => {
     const values = linspaceInt64(start, stop, a.num, a.endpoint);
     expect(values, what).toBeInstanceOf(BigInt64Array);
     expect(ints(values), what).toEqual(c.out);
-    const safe = Array.from(values).every((v) => v >= -9007199254740991n && v <= 9007199254740991n);
-    if (safe) {
-      expect(Array.from(linspaceInt64Safe(start, stop, a.num, a.endpoint), BigInt), what).toEqual(Array.from(values));
-    } else {
-      expect(() => linspaceInt64Safe(start, stop, a.num, a.endpoint), what).toThrow(RangeError);
-    }
   }
 });
 
