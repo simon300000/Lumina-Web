@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 import math
+import platform
 import struct
 import warnings
 import zipfile
@@ -103,6 +104,99 @@ def json_cases() -> list[dict[str, Any]]:
                 case[name] = {"value": typed(value)}
             if name == "reject":
                 case["calls"] = calls
+        cases.append(case)
+    return cases
+
+
+# Every text is the concatenation of [text, count] parts, so long inputs stay small in the fixture.
+def json_limit_inputs() -> dict[str, list[list[Any]]]:
+    cases: dict[str, list[list[Any]]] = {}
+    for depth in (1, 1000, 9996, 9997, 9998, 20000, 200000):
+        cases[f"{depth} arrays"] = [["[", depth], ["]", depth]]
+        cases[f"{depth} objects"] = [['{"a":', depth], ["1", 1], ["}", depth]]
+        cases[f"{depth} mixed levels, array first"] = [
+            ['[{"a":', depth // 2], ["[" if depth % 2 else "1", 1], ["]" if depth % 2 else "", 1], ["}]", depth // 2]]
+        cases[f"{depth} mixed levels, object first"] = [
+            ['{"a":[', depth // 2], ['{"a":1}' if depth % 2 else "1", 1], ["]}", depth // 2]]
+    cases.update({
+        "9998 arrays without an end": [["[", 9998]], "9997 arrays without an end": [["[", 9997]],
+        "9998 objects without an end": [['{"a":', 9998]], "9997 objects without an end": [['{"a":', 9997]],
+        "9998 arrays after a syntax error": [["[x,", 1], ["[", 9998]],
+        "9997 arrays with a syntax error inside": [["[", 9997], ["x", 1], ["]", 9997]],
+        "9998 arrays with a syntax error inside": [["[", 9998], ["x", 1], ["]", 9998]],
+        "9998 arrays after a duplicate key": [['[{"a":1,"a":2},', 1], ["[", 9998], ["]", 9998], ["]", 1]],
+        "9997 arrays next to each other": [["[", 1], ["[],", 9997], ["1]", 1]],
+        "two arrays of 9996 levels": [["[", 1], ["[", 9996], ["]", 9996], [",", 1], ["[", 9996], ["]", 9996], ["]", 1]],
+        "9997 levels in an object value": [['{"a":', 1], ["[", 9997], ["]", 9997], ["}", 1]],
+        "empty object at level 9998": [["[", 9997], ["{}", 1], ["]", 9997]],
+        "text after 9997 arrays": [["[", 9997], ["]", 9997], [" x", 1]],
+    })
+    # Python needs some of the same limited stack to create an error or to call a hook.
+    for depth in (9994, 9995, 9996, 9997):
+        for error, text in (("no value", "x"), ("bad string", '"\\x"'), ("open string", '"'), ("bad delimiter", "1 2"),
+                            ("long integer", "9" * 4301)):
+            cases[f"{error} inside {depth} arrays"] = [["[", depth], [text, 1], ["]", depth]]
+            cases[f"{error} inside {depth} objects"] = [['{"a":', depth], [text, 1], ["}", depth]]
+        cases[f"no name inside {depth} objects"] = [['{"a":', depth - 1], ["{x", 1], ["}", depth]]
+        cases[f"empty object at level {depth}"] = [["[", depth - 1], ["{}", 1], ["]", depth - 1]]
+        cases[f"duplicate keys at level {depth}"] = [["[", depth - 1], ['{"a":1,"a":2}', 1], ["]", depth - 1]]
+    for count in (4299, 4300, 4301, 10000):
+        cases[f"integer of {count} digits"] = [["9", count]]
+        cases[f"negative integer of {count} digits"] = [["-", 1], ["9", count]]
+        cases[f"integer of {count} digits in an object"] = [['{"a":[1,', 1], ["9", count], ["]}", 1]]
+        cases[f"decimal with {count} integer digits"] = [["9", count], [".5", 1]]
+        cases[f"decimal with {count} fraction digits"] = [["0.", 1], ["3", count]]
+        cases[f"exponent after {count} digits"] = [["1", 1], ["0", count - 1], ["e-", 1], [str(count - 1), 1]]
+        cases[f"exponent of {count} digits"] = [["1e", 1], ["0", count - 1], ["1", 1]]
+        cases[f"string of {count} digits"] = [['"', 1], ["9", count], ['"', 1]]
+    cases.update({
+        "long integer before a syntax error": [["[", 1], ["9", 4301], [",x]", 1]],
+        "syntax error before a long integer": [["[x,", 1], ["9", 4301], ["]", 1]],
+        "long integer before a duplicate key": [['{"a":1,"a":', 1], ["9", 4301], ["}", 1]],
+        "long integer after a duplicate key": [['[{"a":1,"a":2},', 1], ["9", 4301], ["]", 1]],
+        "leading zero before a long number": [["0", 1], ["9", 4301]],
+        "minus sign and zeros": [["-", 1], ["0", 4301]],
+    })
+    return cases
+
+
+def json_limit_cases() -> list[dict[str, Any]]:
+    def summarize(value: Any) -> dict[str, Any]:
+        """The depth, followed by the innermost value. Not recursive, because the values are very deep."""
+        depth = 0
+        while isinstance(value, (list, dict)) and len(value) == 1:
+            value = value[0] if isinstance(value, list) else value["a"]
+            depth += 1
+        if isinstance(value, int) and not isinstance(value, bool) and abs(value) >= 10**20:
+            return {"depth": depth, "int_hex": hex(value)}
+        if isinstance(value, str) and len(value) > 100:
+            return {"depth": depth, "text_length": len(value)}
+        if isinstance(value, (list, dict)):
+            return {"depth": depth, "type": type(value).__name__, "length": len(value)}
+        return {"depth": depth, "value": typed(value)}
+
+    def reject(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise DuplicateKey("a")
+        return result
+
+    cases: list[dict[str, Any]] = []
+    for name, parts in json_limit_inputs().items():
+        text = "".join(part * count for part, count in parts)
+        case: dict[str, Any] = {"name": name, "parts": parts}
+        for key, options in (("plain", {}), ("reject", {"object_pairs_hook": reject})):
+            try:
+                value = json.loads(text, **options)
+            except json.JSONDecodeError as exc:
+                # The whole message: the position is after thousands of characters.
+                case[key] = {"error": "JSONDecodeError", "message": str(exc)}
+            except (DuplicateKey, RecursionError, ValueError) as exc:
+                case[key] = {"error": type(exc).__name__, "message": str(exc)}
+            else:
+                case[key] = summarize(value)
+                # Free a very deep value here, not inside the next try.
+                del value
         cases.append(case)
     return cases
 
@@ -460,12 +554,23 @@ def main() -> None:
     deterministic()
     documents = json_cases()
     save_json(OUT / "python_json.json", documents)
+    limits = json_limit_cases()
+    save_json(OUT / "python_json_limits.json", {
+        # The nesting limit depends on the platform and build. It was measured only here.
+        "environment": f"{platform.python_implementation()} {platform.python_version()} "
+                       f"{platform.system()} {platform.machine()}",
+        "cases": limits,
+    })
     archives = zip_cases()
     save_json(OUT / "zip.json", archives)
     print(json.dumps({
         "json": len(documents),
         "json_syntax_errors": sum(case["plain"].get("error") is not None for case in documents),
         "json_duplicates": sum(case["reject"].get("error") == "DuplicateKey" for case in documents),
+        "json_limits": len(limits),
+        "json_limit_errors": {
+            key: sorted({case[key]["message"][:110] for case in limits if "error" in case[key]}) for key in ("plain",)
+        },
         "zip": len(archives),
         "zip_rejected": sum("error" in case for case in archives),
         "zip_members": sum(len(case.get("entries", ())) for case in archives),
