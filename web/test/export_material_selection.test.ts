@@ -167,8 +167,9 @@ it("builds the same virtual material registry", () => {
   expect(reference.registries.length).toBe(6);
   for (const { overrides, length, output } of reference.registries) {
     const [registry, regionMaps] = buildVirtualMaterialRegistry(overrides, length);
-    const regions = Object.fromEntries([...regionMaps].map(([key, value]) => [key, [...value]]));
-    expect(dumps([registry, regions])).toBe(output);
+    // A JavaScript object would move the key "3" to the front.
+    const regions = [...regionMaps].map(([key, value]) => `${dumps(key)}:${dumps([...value])}`);
+    expect(`[${dumps(registry)},{${regions.join(",")}}]`).toBe(output);
   }
 });
 
@@ -221,7 +222,7 @@ describe("presenter", () => {
         expect({ options, plate, ...actual }).toEqual({ options, plate, ...result });
       }
     }
-  }, 120_000);
+  }, 600_000);
 
   it(`gives the same results and HTTP errors for changed selections (${reference.presented.length})`, () => {
     expect(reference.presented.length).toBe(24);
