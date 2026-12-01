@@ -1,0 +1,2254 @@
+{
+ "generate": {
+  "error": null,
+  "steps": [
+   {
+    "step": "input",
+    "changed": {
+     "image_path": "common/images/pixel_art_palette.png",
+     "lut_path": "common/luts/max8.npy",
+     "target_width_mm": 13.6,
+     "spacer_thick": 1.2,
+     "structure_mode": "单面",
+     "color_mode": "8-Color Max",
+     "add_loop": false,
+     "loop_width": 4.0,
+     "loop_length": 8.0,
+     "loop_hole": 2.5,
+     "loop_pos": null,
+     "modeling_mode": "pixel",
+     "color_layers": null,
+     "layer_height_mm": null,
+     "model_enable": false,
+     "model_only": false,
+     "model_threshold": null,
+     "model_margin": null,
+     "quantize_colors": 48,
+     "blur_kernel": 0,
+     "smooth_sigma": 10,
+     "color_replacements": null,
+     "replacement_regions": null,
+     "recipe_overrides": null,
+     "recipe_override_masks_path": null,
+     "backing_color_id": 0,
+     "separate_backing_color_id": null,
+     "separate_backing": false,
+     "enable_relief": false,
+     "color_height_map": null,
+     "height_mode": "color",
+     "heightmap_path": null,
+     "heightmap_max_height": null,
+     "enable_cleanup": true,
+     "enable_outline": false,
+     "outline_width": 2.0,
+     "enable_cloisonne": false,
+     "wire_width_mm": 0.4,
+     "wire_height_mm": 0.4,
+     "free_color_set": null,
+     "enable_coating": true,
+     "coating_height_mm": 0.08,
+     "coating_material": null,
+     "backing_output": "same_project",
+     "hue_weight": 0.0,
+     "chroma_gate": 15.0,
+     "matched_rgb_path": null,
+     "mask_solid_path": null,
+     "backing_mask": null,
+     "quantized_image_path": null,
+     "material_matrix_path": null,
+     "reuse_preview_analysis": false,
+     "cached_raster_pixel_scale": null,
+     "preview_glb_path": null,
+     "vector_parse_clip_cache_path": null,
+     "piece_boundary_geometry_path": null,
+     "disable_material_dilation": true,
+     "loop_angle": 0.0,
+     "loop_offset_x": 0.0,
+     "loop_offset_y": 0.0,
+     "loop_position_preset": "top-center",
+     "printer_id": "bambu-h2d",
+     "slicer": "BambuStudio",
+     "nozzle_size": "0.4",
+     "device_profile_id": null,
+     "build_plate_id": null,
+     "external_spool_material": null,
+     "native_filament_profiles": {},
+     "custom_3mf_template_id": null,
+     "enable_base_layer_height_modifier": true,
+     "center_on_bed": true,
+     "relief_global_max_height": null,
+     "enable_fridge_magnet": false,
+     "fridge_magnets": null,
+     "material_source": "lut",
+     "selected_materials": null,
+     "materials_dir": null,
+     "material_layer_count": null,
+     "material_layer_height_mm": null,
+     "material_grid_resolution": null,
+     "material_backing_material_index": null,
+     "use_lut_constrained": false,
+     "auto_dynamic_range": false,
+     "high_precision_3d_preview": false,
+     "svg_pixels_per_mm": 10.0,
+     "backing_infill_density_percent": 100,
+     "enable_wipe_tower_auto_placement": true,
+     "height_identity_rgb_path": null,
+     "original_matched_rgb_path": null,
+     "original_material_matrix_path": null,
+     "edit_projection": null,
+     "final_material_matrix_is_authoritative": false,
+     "final_material_matrix_authority_mask_path": null,
+     "cover_source_path": "common/images/pixel_art_palette.png",
+     "export_transform_metadata": null,
+     "export_only_3mf_path": null,
+     "material_dynamic_layer_count_enabled": false,
+     "material_min_layer_count": 5,
+     "material_max_layer_count": 10,
+     "material_delta_e00_tolerance": 0.5,
+     "svg_hole_compensation_enabled": false,
+     "svg_hole_max_area_mm2": 0.5,
+     "svg_hole_max_width_mm": 0.1,
+     "batch_preview": false,
+     "need_2d_preview": false
+    }
+   },
+   {
+    "step": "S01",
+    "changed": {
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "separate_backing_color_id": 0,
+     "is_svg_vector": false,
+     "actual_lut_path": "common/luts/max8.npy",
+     "color_conf": {
+      "name": "8-Color Max",
+      "slots": [
+       "Slot 1 (White)",
+       "Slot 2 (Cyan)",
+       "Slot 3 (Magenta)",
+       "Slot 4 (Yellow)",
+       "Slot 5 (Black)",
+       "Slot 6 (Red)",
+       "Slot 7 (Deep Blue)",
+       "Slot 8 (Green)"
+      ],
+      "preview": {
+       "0": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "1": [
+        0,
+        134,
+        214,
+        255
+       ],
+       "2": [
+        236,
+        0,
+        140,
+        255
+       ],
+       "3": [
+        244,
+        238,
+        42,
+        255
+       ],
+       "4": [
+        0,
+        0,
+        0,
+        255
+       ],
+       "5": [
+        193,
+        46,
+        31,
+        255
+       ],
+       "6": [
+        10,
+        41,
+        137,
+        255
+       ],
+       "7": [
+        0,
+        174,
+        66,
+        255
+       ]
+      },
+      "map": {
+       "White": 0,
+       "Cyan": 1,
+       "Magenta": 2,
+       "Yellow": 3,
+       "Black": 4,
+       "Red": 5,
+       "Deep Blue": 6,
+       "Green": 7
+      },
+      "corner_labels": [
+       "TL",
+       "TR",
+       "BR",
+       "BL"
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow"
+     ],
+     "preview_colors": {
+      "0": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "1": [
+       0,
+       134,
+       214,
+       255
+      ],
+      "2": [
+       236,
+       0,
+       140,
+       255
+      ],
+      "3": [
+       244,
+       238,
+       42,
+       255
+      ],
+      "Coating": [
+       200,
+       200,
+       200,
+       255
+      ]
+     },
+     "material_types": {
+      "White": "PLA Basic",
+      "Cyan": "PLA Basic",
+      "Magenta": "PLA Basic",
+      "Yellow": "PLA Basic",
+      "Coating": "PLA"
+     },
+     "resolved_coating_material": {
+      "name": "Coating",
+      "material_type": "PLA",
+      "rgb": [
+       200,
+       200,
+       200
+      ]
+     }
+    }
+   },
+   {
+    "step": "op:_load_and_resize_image",
+    "values": {
+     "rgba": {
+      "array": "bcae832d28b4b4af",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       4
+      ],
+      "sha256": "bcae832d28b4b4af51ac1bfa2b1bb149e3fe65ceb17739c9e6064d86f83ea56a"
+     },
+     "target_w": 32,
+     "target_h": 32,
+     "pixel_scale": 0.42,
+     "blur_kernel": 0,
+     "smooth_sigma": 10
+    }
+   },
+   {
+    "step": "op:match_colors_to_lut",
+    "values": {
+     "indices": {
+      "array": "27c948992777bb30",
+      "dtype": "<i4",
+      "shape": [
+       7
+      ],
+      "sha256": "27c948992777bb30b6a86c3aac8bc72677f81be2a400f022cf85fd6dc973ae7b"
+     }
+    }
+   },
+   {
+    "step": "S02",
+    "changed": {
+     "lut_metadata": {
+      "palette": {
+       "White": {
+        "material": "PLA Basic"
+       },
+       "Cyan": {
+        "material": "PLA Basic"
+       },
+       "Magenta": {
+        "material": "PLA Basic"
+       },
+       "Yellow": {
+        "material": "PLA Basic"
+       }
+      },
+      "manufacturer": "",
+      "type": "",
+      "max_color_layers": 5,
+      "layer_height_mm": 0.08,
+      "line_width_mm": 0.42,
+      "base_layers": 10,
+      "base_channel_idx": 0,
+      "layer_order": "Top2Bottom",
+      "color_mode": "4-Color (CMYW)"
+     },
+     "matched_rgb": {
+      "array": "f0cbf97abd851141",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       3
+      ],
+      "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+     },
+     "material_matrix": {
+      "array": "f2531668446e2701",
+      "dtype": "<i8",
+      "shape": [
+       32,
+       32,
+       5
+      ],
+      "sha256": "f2531668446e2701ed247b8569eabb36ace53d85c7e8363aa780d7167e7a30ed"
+     },
+     "mask_solid": {
+      "array": "05cf9edb03f8fd24",
+      "dtype": "|b1",
+      "shape": [
+       32,
+       32
+      ],
+      "sha256": "05cf9edb03f8fd2477b5646b2901e80e0e398b02ccd2b75b7da1648ed01193cc"
+     },
+     "target_w": 32,
+     "target_h": 32,
+     "pixel_scale": 0.42,
+     "mode_info": {
+      "mode": "pixel",
+      "lut_match_mode": "legacy"
+     },
+     "debug_data": null,
+     "lut_match_info": {
+      "match_mode": "legacy",
+      "source_kind": "legacy_lookup",
+      "native_reference_source": false,
+      "predictive_modes": [],
+      "supported_modes": [],
+      "requested_color_layers": 5,
+      "requested_layer_height_mm": 0.08,
+      "warnings": [],
+      "predictive_threshold": null,
+      "predictive_margin": null,
+      "model_enable": false,
+      "model_only": false
+     }
+    }
+   },
+   {
+    "step": "S03",
+    "changed": {
+     "height_identity_rgb": {
+      "array": "f0cbf97abd851141",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       3
+      ],
+      "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+     }
+    }
+   },
+   {
+    "step": "S04",
+    "changed": {}
+   },
+   {
+    "step": "S05",
+    "changed": {
+     "preview_rgba": {
+      "array": "4c9d999ac02c204c",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       4
+      ],
+      "sha256": "4c9d999ac02c204ce10150868d75840865c644604104f65618993d9f4f041655"
+     },
+     "preview_img": {
+      "mode": "RGBA",
+      "pixels": {
+       "array": "4c9d999ac02c204c",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        4
+       ],
+       "sha256": "4c9d999ac02c204ce10150868d75840865c644604104f65618993d9f4f041655"
+      }
+     },
+     "loop_info": null
+    }
+   },
+   {
+    "step": "S06",
+    "changed": {
+     "full_matrix": {
+      "array": "eced2fddbfadc78c",
+      "dtype": "<i8",
+      "shape": [
+       6,
+       32,
+       32
+      ],
+      "sha256": "eced2fddbfadc78c1c0a2e049e1b8f5cae4b9dbadeb67f5cbdd20857aaf7ea34"
+     },
+     "voxel_z_edges": {
+      "array": "3b8a431f69c6277a",
+      "dtype": "<i8",
+      "shape": [
+       7
+      ],
+      "sha256": "3b8a431f69c6277a0995f8b3841edc9fe16676b2b76d1884976a7eb04e728ad2"
+     },
+     "backing_metadata": {
+      "backing_color_id": 0,
+      "backing_z_range": [
+       5,
+       19
+      ],
+      "backing_z_min_map": {
+       "array": "c461be8af9e35d4b",
+       "dtype": "<i8",
+       "shape": [
+        32,
+        32
+       ],
+       "sha256": "c461be8af9e35d4b120536db9fa28b49a93e583051abf50741bff3245f878ed3"
+      },
+      "backing_z_max_map": {
+       "array": "8d91b0c04e99966b",
+       "dtype": "<i8",
+       "shape": [
+        32,
+        32
+       ],
+       "sha256": "8d91b0c04e99966b85f54cf2b20f0bdc741950b610f9078029409220187f3151"
+      },
+      "voxel_z_edges": {
+       "array": "3b8a431f69c6277a",
+       "dtype": "<i8",
+       "shape": [
+        7
+       ],
+       "sha256": "3b8a431f69c6277a0995f8b3841edc9fe16676b2b76d1884976a7eb04e728ad2"
+      }
+     },
+     "total_layers": 20,
+     "heightmap_stats": null,
+     "bambu_base_height_mm": 1.2,
+     "bambu_color_height_mm": 0.48000000000000004,
+     "bambu_face_orientation": "down"
+    }
+   },
+   {
+    "step": "S07",
+    "changed": {
+     "scene": {
+      "scene": [
+       {
+        "name": "White",
+        "mesh": {
+         "vertices": {
+          "array": "da73c10ad130851a",
+          "dtype": "<f8",
+          "shape": [
+           168,
+           3
+          ],
+          "sha256": "da73c10ad130851a06d558a92b3dfee9b30e3686d6bcbd3348c54876a22cfc9c"
+         },
+         "faces": {
+          "array": "5b363fd9f37100ef",
+          "dtype": "<i8",
+          "shape": [
+           328,
+           3
+          ],
+          "sha256": "5b363fd9f37100ef2a4adc474af86c6a140391b476db88ed9ef820549da2de7f"
+         },
+         "face_color": [
+          [
+           255,
+           255,
+           255,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 9392,
+           "component_count": 2,
+           "exposed_unit_face_count": 3536,
+           "merged_patch_count": 128,
+           "component_chunk_count": 2,
+           "peak_component_patch_count": 114,
+           "vertex_count": 168,
+           "face_count": 328,
+           "lattice_float32_bytes": 5952,
+           "materialized_bytes": 11904,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "White"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Cyan",
+        "mesh": {
+         "vertices": {
+          "array": "48aad0a6a3c4e33a",
+          "dtype": "<f8",
+          "shape": [
+           16,
+           3
+          ],
+          "sha256": "48aad0a6a3c4e33ae1e7a95e1b3cd40581e20d3a4af77168274c430f969b3867"
+         },
+         "faces": {
+          "array": "fcb5baa4ef5b4880",
+          "dtype": "<i8",
+          "shape": [
+           24,
+           3
+          ],
+          "sha256": "fcb5baa4ef5b4880270a376d86254c13adee0de02e6515f56e1708c0e6b7321d"
+         },
+         "face_color": [
+          [
+           0,
+           134,
+           214,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 32,
+           "component_count": 2,
+           "exposed_unit_face_count": 104,
+           "merged_patch_count": 12,
+           "component_chunk_count": 1,
+           "peak_component_patch_count": 6,
+           "vertex_count": 16,
+           "face_count": 24,
+           "lattice_float32_bytes": 480,
+           "materialized_bytes": 960,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Cyan"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Magenta",
+        "mesh": {
+         "vertices": {
+          "array": "e4d74abb3c2a3b71",
+          "dtype": "<f8",
+          "shape": [
+           120,
+           3
+          ],
+          "sha256": "e4d74abb3c2a3b71bc5683ab2caeb3cc2cae496124090252e5f1aef095aee911"
+         },
+         "faces": {
+          "array": "d24acdc641d21e98",
+          "dtype": "<i8",
+          "shape": [
+           244,
+           3
+          ],
+          "sha256": "d24acdc641d21e9888f26829f94e7997a7be1639b415ddfdc6bfbb431ab4281e"
+         },
+         "face_color": [
+          [
+           236,
+           0,
+           140,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 520,
+           "component_count": 2,
+           "exposed_unit_face_count": 992,
+           "merged_patch_count": 86,
+           "component_chunk_count": 2,
+           "peak_component_patch_count": 48,
+           "vertex_count": 120,
+           "face_count": 244,
+           "lattice_float32_bytes": 4368,
+           "materialized_bytes": 8736,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Magenta"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Yellow",
+        "mesh": {
+         "vertices": {
+          "array": "91cc7119fc6b760a",
+          "dtype": "<f8",
+          "shape": [
+           48,
+           3
+          ],
+          "sha256": "91cc7119fc6b760ad9e7ff9cbd9c9c6ede03002fb81921cefc91d9988a2465df"
+         },
+         "faces": {
+          "array": "b5e303cdffd6df8a",
+          "dtype": "<i8",
+          "shape": [
+           96,
+           3
+          ],
+          "sha256": "b5e303cdffd6df8a9234f98f3ccbefada74c9aad7ce09ca3106a18ad5560f96e"
+         },
+         "face_color": [
+          [
+           244,
+           238,
+           42,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 408,
+           "component_count": 1,
+           "exposed_unit_face_count": 560,
+           "merged_patch_count": 36,
+           "component_chunk_count": 1,
+           "peak_component_patch_count": 36,
+           "vertex_count": 48,
+           "face_count": 96,
+           "lattice_float32_bytes": 1728,
+           "materialized_bytes": 3456,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Yellow"
+         },
+         "watertight": true
+        }
+       }
+      ]
+     },
+     "valid_slot_names": [
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow"
+     ],
+     "transform": {
+      "array": "1aba405d3faf5c0b",
+      "dtype": "<f8",
+      "shape": [
+       4,
+       4
+      ],
+      "sha256": "1aba405d3faf5c0b38d8975e625f9262a1ff21d818a63fad64fba82b92cc0575"
+     }
+    }
+   },
+   {
+    "step": "S08",
+    "changed": {
+     "scene": {
+      "scene": [
+       {
+        "name": "White",
+        "mesh": {
+         "vertices": {
+          "array": "da73c10ad130851a",
+          "dtype": "<f8",
+          "shape": [
+           168,
+           3
+          ],
+          "sha256": "da73c10ad130851a06d558a92b3dfee9b30e3686d6bcbd3348c54876a22cfc9c"
+         },
+         "faces": {
+          "array": "5b363fd9f37100ef",
+          "dtype": "<i8",
+          "shape": [
+           328,
+           3
+          ],
+          "sha256": "5b363fd9f37100ef2a4adc474af86c6a140391b476db88ed9ef820549da2de7f"
+         },
+         "face_color": [
+          [
+           255,
+           255,
+           255,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 9392,
+           "component_count": 2,
+           "exposed_unit_face_count": 3536,
+           "merged_patch_count": 128,
+           "component_chunk_count": 2,
+           "peak_component_patch_count": 114,
+           "vertex_count": 168,
+           "face_count": 328,
+           "lattice_float32_bytes": 5952,
+           "materialized_bytes": 11904,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "White"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Cyan",
+        "mesh": {
+         "vertices": {
+          "array": "48aad0a6a3c4e33a",
+          "dtype": "<f8",
+          "shape": [
+           16,
+           3
+          ],
+          "sha256": "48aad0a6a3c4e33ae1e7a95e1b3cd40581e20d3a4af77168274c430f969b3867"
+         },
+         "faces": {
+          "array": "fcb5baa4ef5b4880",
+          "dtype": "<i8",
+          "shape": [
+           24,
+           3
+          ],
+          "sha256": "fcb5baa4ef5b4880270a376d86254c13adee0de02e6515f56e1708c0e6b7321d"
+         },
+         "face_color": [
+          [
+           0,
+           134,
+           214,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 32,
+           "component_count": 2,
+           "exposed_unit_face_count": 104,
+           "merged_patch_count": 12,
+           "component_chunk_count": 1,
+           "peak_component_patch_count": 6,
+           "vertex_count": 16,
+           "face_count": 24,
+           "lattice_float32_bytes": 480,
+           "materialized_bytes": 960,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Cyan"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Magenta",
+        "mesh": {
+         "vertices": {
+          "array": "e4d74abb3c2a3b71",
+          "dtype": "<f8",
+          "shape": [
+           120,
+           3
+          ],
+          "sha256": "e4d74abb3c2a3b71bc5683ab2caeb3cc2cae496124090252e5f1aef095aee911"
+         },
+         "faces": {
+          "array": "d24acdc641d21e98",
+          "dtype": "<i8",
+          "shape": [
+           244,
+           3
+          ],
+          "sha256": "d24acdc641d21e9888f26829f94e7997a7be1639b415ddfdc6bfbb431ab4281e"
+         },
+         "face_color": [
+          [
+           236,
+           0,
+           140,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 520,
+           "component_count": 2,
+           "exposed_unit_face_count": 992,
+           "merged_patch_count": 86,
+           "component_chunk_count": 2,
+           "peak_component_patch_count": 48,
+           "vertex_count": 120,
+           "face_count": 244,
+           "lattice_float32_bytes": 4368,
+           "materialized_bytes": 8736,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Magenta"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Yellow",
+        "mesh": {
+         "vertices": {
+          "array": "91cc7119fc6b760a",
+          "dtype": "<f8",
+          "shape": [
+           48,
+           3
+          ],
+          "sha256": "91cc7119fc6b760ad9e7ff9cbd9c9c6ede03002fb81921cefc91d9988a2465df"
+         },
+         "faces": {
+          "array": "b5e303cdffd6df8a",
+          "dtype": "<i8",
+          "shape": [
+           96,
+           3
+          ],
+          "sha256": "b5e303cdffd6df8a9234f98f3ccbefada74c9aad7ce09ca3106a18ad5560f96e"
+         },
+         "face_color": [
+          [
+           244,
+           238,
+           42,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 408,
+           "component_count": 1,
+           "exposed_unit_face_count": 560,
+           "merged_patch_count": 36,
+           "component_chunk_count": 1,
+           "peak_component_patch_count": 36,
+           "vertex_count": 48,
+           "face_count": 96,
+           "lattice_float32_bytes": 1728,
+           "materialized_bytes": 3456,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Yellow"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Coating",
+        "mesh": {
+         "vertices": {
+          "array": "ab1eafe967b479ab",
+          "dtype": "<f8",
+          "shape": [
+           100,
+           3
+          ],
+          "sha256": "ab1eafe967b479aba5f7a75c817c6efb44c938a4cb541a6ca7ca3fcface87cc9"
+         },
+         "faces": {
+          "array": "0b87b65b0fcf3f60",
+          "dtype": "<i8",
+          "shape": [
+           192,
+           3
+          ],
+          "sha256": "0b87b65b0fcf3f60452a6c065d69c1fd6541bc2d73217fd6d8ebcb12d0e40c49"
+         },
+         "face_color": [
+          [
+           200,
+           200,
+           200,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 600,
+           "component_count": 2,
+           "exposed_unit_face_count": 1332,
+           "merged_patch_count": 72,
+           "component_chunk_count": 2,
+           "peak_component_patch_count": 58,
+           "vertex_count": 100,
+           "face_count": 192,
+           "lattice_float32_bytes": 3504,
+           "materialized_bytes": 7008,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Coating",
+          "bambu_material_name": "Coating"
+         },
+         "watertight": true
+        }
+       }
+      ]
+     },
+     "valid_slot_names": [
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow",
+      "Coating"
+     ],
+     "loop_added": false,
+     "outline_added": false
+    }
+   },
+   {
+    "step": "S09:writer_input",
+    "values": {
+     "scene": {
+      "scene": [
+       {
+        "name": "White",
+        "mesh": {
+         "vertices": {
+          "array": "c326b15dff6d8c96",
+          "dtype": "<f8",
+          "shape": [
+           168,
+           3
+          ],
+          "sha256": "c326b15dff6d8c9613369fbff277065edd6ffa58cc20b81b031aba3cbd1ae4d3"
+         },
+         "faces": {
+          "array": "a4f4fa0446a66b64",
+          "dtype": "<i8",
+          "shape": [
+           328,
+           3
+          ],
+          "sha256": "a4f4fa0446a66b64379d0ba32f970bb9da370941aecf94b71c83c4936eddda3d"
+         },
+         "face_color": [
+          [
+           255,
+           255,
+           255,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 9392,
+           "component_count": 2,
+           "exposed_unit_face_count": 3536,
+           "merged_patch_count": 128,
+           "component_chunk_count": 2,
+           "peak_component_patch_count": 114,
+           "vertex_count": 168,
+           "face_count": 328,
+           "lattice_float32_bytes": 5952,
+           "materialized_bytes": 11904,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "White"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Cyan",
+        "mesh": {
+         "vertices": {
+          "array": "bc28c1ab676fff14",
+          "dtype": "<f8",
+          "shape": [
+           16,
+           3
+          ],
+          "sha256": "bc28c1ab676fff1401fc18b57376c32585882cfa1f9aa4e4965923bacad8e16d"
+         },
+         "faces": {
+          "array": "c34e5a5c84492d00",
+          "dtype": "<i8",
+          "shape": [
+           24,
+           3
+          ],
+          "sha256": "c34e5a5c84492d009970a05bfd4485f11e4fea120a79884e1d32e7d0726e8842"
+         },
+         "face_color": [
+          [
+           0,
+           134,
+           214,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 32,
+           "component_count": 2,
+           "exposed_unit_face_count": 104,
+           "merged_patch_count": 12,
+           "component_chunk_count": 1,
+           "peak_component_patch_count": 6,
+           "vertex_count": 16,
+           "face_count": 24,
+           "lattice_float32_bytes": 480,
+           "materialized_bytes": 960,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Cyan"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Magenta",
+        "mesh": {
+         "vertices": {
+          "array": "c855844aab28264e",
+          "dtype": "<f8",
+          "shape": [
+           120,
+           3
+          ],
+          "sha256": "c855844aab28264e2807ff7555834d1e85b068b6bdaf4d95f478df56ce03c79d"
+         },
+         "faces": {
+          "array": "086a0695717724d1",
+          "dtype": "<i8",
+          "shape": [
+           244,
+           3
+          ],
+          "sha256": "086a0695717724d11ade6602fcc7c65726621e41f749ad9103d61e07b18df23b"
+         },
+         "face_color": [
+          [
+           236,
+           0,
+           140,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 520,
+           "component_count": 2,
+           "exposed_unit_face_count": 992,
+           "merged_patch_count": 86,
+           "component_chunk_count": 2,
+           "peak_component_patch_count": 48,
+           "vertex_count": 120,
+           "face_count": 244,
+           "lattice_float32_bytes": 4368,
+           "materialized_bytes": 8736,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Magenta"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Yellow",
+        "mesh": {
+         "vertices": {
+          "array": "3b11161f2232c8b5",
+          "dtype": "<f8",
+          "shape": [
+           48,
+           3
+          ],
+          "sha256": "3b11161f2232c8b56f59404a53419a7af702887bf87a2c30b9eb84f3dd9eed52"
+         },
+         "faces": {
+          "array": "b44b75d90d3aea28",
+          "dtype": "<i8",
+          "shape": [
+           96,
+           3
+          ],
+          "sha256": "b44b75d90d3aea28a6ef4c2041de39d7838c10e0988ea7979dc20a78db1c78a0"
+         },
+         "face_color": [
+          [
+           244,
+           238,
+           42,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 408,
+           "component_count": 1,
+           "exposed_unit_face_count": 560,
+           "merged_patch_count": 36,
+           "component_chunk_count": 1,
+           "peak_component_patch_count": 36,
+           "vertex_count": 48,
+           "face_count": 96,
+           "lattice_float32_bytes": 1728,
+           "materialized_bytes": 3456,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Yellow"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Coating",
+        "mesh": {
+         "vertices": {
+          "array": "2cb541bf2e92d7be",
+          "dtype": "<f8",
+          "shape": [
+           100,
+           3
+          ],
+          "sha256": "2cb541bf2e92d7bea991db537485ee8de9d2c2a4dccead6681e826a2ce0b7e4f"
+         },
+         "faces": {
+          "array": "2566c3a4eb85de58",
+          "dtype": "<i8",
+          "shape": [
+           192,
+           3
+          ],
+          "sha256": "2566c3a4eb85de58faa3d039e402e666350eff555fa72868dbe81c28538c431b"
+         },
+         "face_color": [
+          [
+           200,
+           200,
+           200,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 600,
+           "component_count": 2,
+           "exposed_unit_face_count": 1332,
+           "merged_patch_count": 72,
+           "component_chunk_count": 2,
+           "peak_component_patch_count": 58,
+           "vertex_count": 100,
+           "face_count": 192,
+           "lattice_float32_bytes": 3504,
+           "materialized_bytes": 7008,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "name": "Coating",
+          "bambu_material_name": "Coating"
+         },
+         "watertight": true
+        }
+       }
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow",
+      "Coating"
+     ],
+     "preview_colors": {
+      "0": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "1": [
+       0,
+       134,
+       214,
+       255
+      ],
+      "2": [
+       236,
+       0,
+       140,
+       255
+      ],
+      "3": [
+       244,
+       238,
+       42,
+       255
+      ],
+      "Coating": [
+       200,
+       200,
+       200,
+       255
+      ]
+     },
+     "project_slot_names": [
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow"
+     ],
+     "material_types": {
+      "White": "PLA Basic",
+      "Cyan": "PLA Basic",
+      "Magenta": "PLA Basic",
+      "Yellow": "PLA Basic",
+      "Coating": "PLA"
+     },
+     "backing_output": "same_project",
+     "external_spool_material": null,
+     "native_filament_profiles": {},
+     "settings": {
+      "layer_height": "0.08",
+      "initial_layer_height": "0.08"
+     },
+     "color_mode": "8-Color Max",
+     "printer_id": "bambu-h2d",
+     "slicer": "BambuStudio",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_relief": false,
+     "base_height_mm": 1.2,
+     "color_height_mm": 0.48000000000000004,
+     "face_orientation": "down",
+     "backing_infill_density_percent": 100,
+     "cover_source": "common/images/pixel_art_palette.png",
+     "coating_height_mm": 0.08,
+     "device_profile_id": null,
+     "custom_3mf_template_id": null,
+     "build_plate_id": null,
+     "preserve_template_filament_slots": null
+    }
+   }
+  ]
+ },
+ "preview": {
+  "error": null,
+  "steps": [
+   {
+    "step": "input",
+    "changed": {
+     "materials_dir": null,
+     "image_path": "common/images/pixel_art_palette.png",
+     "lut_path": "common/luts/max8.npy",
+     "target_width_mm": 13.6,
+     "color_mode": "8-Color Max",
+     "modeling_mode": "pixel",
+     "color_layers": null,
+     "layer_height_mm": null,
+     "model_enable": false,
+     "model_only": false,
+     "model_threshold": null,
+     "model_margin": null,
+     "quantize_colors": 48,
+     "backing_color_id": 0,
+     "enable_cleanup": true,
+     "enable_outline": false,
+     "outline_width": 2.0,
+     "is_dark": true,
+     "hue_weight": 0.0,
+     "chroma_gate": 15.0,
+     "material_source": "lut",
+     "selected_materials": null,
+     "material_layer_count": null,
+     "material_layer_height_mm": null,
+     "material_grid_resolution": null,
+     "use_lut_constrained": false,
+     "auto_dynamic_range": false,
+     "high_precision_3d_preview": false,
+     "svg_pixels_per_mm": 10.0,
+     "replacement_regions": null,
+     "material_backing_material_index": null,
+     "material_dynamic_layer_count_enabled": false,
+     "material_min_layer_count": 5,
+     "material_max_layer_count": 10,
+     "material_delta_e00_tolerance": 0.5,
+     "svg_hole_compensation_enabled": false,
+     "svg_hole_max_area_mm2": 0.5,
+     "svg_hole_max_width_mm": 0.1
+    }
+   },
+   {
+    "step": "P01",
+    "changed": {
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "is_svg_vector": false,
+     "actual_lut_path": "common/luts/max8.npy",
+     "preview_colors": {
+      "0": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "1": [
+       0,
+       134,
+       214,
+       255
+      ],
+      "2": [
+       236,
+       0,
+       140,
+       255
+      ],
+      "3": [
+       244,
+       238,
+       42,
+       255
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow"
+     ]
+    }
+   },
+   {
+    "step": "P02",
+    "changed": {
+     "color_conf": {
+      "name": "8-Color Max",
+      "slots": [
+       "Slot 1 (White)",
+       "Slot 2 (Cyan)",
+       "Slot 3 (Magenta)",
+       "Slot 4 (Yellow)",
+       "Slot 5 (Black)",
+       "Slot 6 (Red)",
+       "Slot 7 (Deep Blue)",
+       "Slot 8 (Green)"
+      ],
+      "preview": {
+       "0": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "1": [
+        0,
+        134,
+        214,
+        255
+       ],
+       "2": [
+        236,
+        0,
+        140,
+        255
+       ],
+       "3": [
+        244,
+        238,
+        42,
+        255
+       ],
+       "4": [
+        0,
+        0,
+        0,
+        255
+       ],
+       "5": [
+        193,
+        46,
+        31,
+        255
+       ],
+       "6": [
+        10,
+        41,
+        137,
+        255
+       ],
+       "7": [
+        0,
+        174,
+        66,
+        255
+       ]
+      },
+      "map": {
+       "White": 0,
+       "Cyan": 1,
+       "Magenta": 2,
+       "Yellow": 3,
+       "Black": 4,
+       "Red": 5,
+       "Deep Blue": 6,
+       "Green": 7
+      },
+      "corner_labels": [
+       "TL",
+       "TR",
+       "BR",
+       "BL"
+      ]
+     },
+     "lut_metadata": {
+      "palette": {
+       "White": {
+        "material": "PLA Basic"
+       },
+       "Cyan": {
+        "material": "PLA Basic"
+       },
+       "Magenta": {
+        "material": "PLA Basic"
+       },
+       "Yellow": {
+        "material": "PLA Basic"
+       }
+      },
+      "manufacturer": "",
+      "type": "",
+      "max_color_layers": 5,
+      "layer_height_mm": 0.08,
+      "line_width_mm": 0.42,
+      "base_layers": 10,
+      "base_channel_idx": 0,
+      "layer_order": "Top2Bottom",
+      "color_mode": "4-Color (CMYW)"
+     }
+    }
+   },
+   {
+    "step": "P03",
+    "changed": {
+     "matched_rgb": {
+      "array": "f0cbf97abd851141",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       3
+      ],
+      "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+     },
+     "material_matrix": {
+      "array": "f2531668446e2701",
+      "dtype": "<i8",
+      "shape": [
+       32,
+       32,
+       5
+      ],
+      "sha256": "f2531668446e2701ed247b8569eabb36ace53d85c7e8363aa780d7167e7a30ed"
+     },
+     "original_matched_rgb": {
+      "array": "f0cbf97abd851141",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       3
+      ],
+      "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+     },
+     "height_identity_rgb": {
+      "array": "f0cbf97abd851141",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       3
+      ],
+      "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+     },
+     "original_material_matrix": {
+      "array": "f2531668446e2701",
+      "dtype": "<i8",
+      "shape": [
+       32,
+       32,
+       5
+      ],
+      "sha256": "f2531668446e2701ed247b8569eabb36ace53d85c7e8363aa780d7167e7a30ed"
+     },
+     "mask_solid": {
+      "array": "05cf9edb03f8fd24",
+      "dtype": "|b1",
+      "shape": [
+       32,
+       32
+      ],
+      "sha256": "05cf9edb03f8fd2477b5646b2901e80e0e398b02ccd2b75b7da1648ed01193cc"
+     },
+     "target_w": 32,
+     "target_h": 32,
+     "pixel_scale": 0.42,
+     "debug_data": null,
+     "quantized_image": {
+      "array": "5d54435152847e52",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       3
+      ],
+      "sha256": "5d54435152847e5281f28c125dbead00f28fc7f35a170b1158c862fda9e92d49"
+     },
+     "original_quantized_image": {
+      "array": "5d54435152847e52",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       3
+      ],
+      "sha256": "5d54435152847e5281f28c125dbead00f28fc7f35a170b1158c862fda9e92d49"
+     },
+     "lut_match_info": {
+      "match_mode": "legacy",
+      "source_kind": "legacy_lookup",
+      "native_reference_source": false,
+      "predictive_modes": [],
+      "supported_modes": [],
+      "requested_color_layers": 5,
+      "requested_layer_height_mm": 0.08,
+      "warnings": [],
+      "predictive_threshold": null,
+      "predictive_margin": null,
+      "model_enable": false,
+      "model_only": false
+     }
+    }
+   },
+   {
+    "step": "P04",
+    "changed": {
+     "preview_rgba": {
+      "array": "4c9d999ac02c204c",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       4
+      ],
+      "sha256": "4c9d999ac02c204ce10150868d75840865c644604104f65618993d9f4f041655"
+     },
+     "cache": {
+      "target_w": 32,
+      "target_h": 32,
+      "target_width_mm": 13.6,
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "model_enable": false,
+      "model_only": false,
+      "model_threshold": null,
+      "model_margin": null,
+      "mask_solid": {
+       "array": "05cf9edb03f8fd24",
+       "dtype": "|b1",
+       "shape": [
+        32,
+        32
+       ],
+       "sha256": "05cf9edb03f8fd2477b5646b2901e80e0e398b02ccd2b75b7da1648ed01193cc"
+      },
+      "material_matrix": {
+       "array": "f2531668446e2701",
+       "dtype": "<i8",
+       "shape": [
+        32,
+        32,
+        5
+       ],
+       "sha256": "f2531668446e2701ed247b8569eabb36ace53d85c7e8363aa780d7167e7a30ed"
+      },
+      "matched_rgb": {
+       "array": "f0cbf97abd851141",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+      },
+      "original_matched_rgb": {
+       "array": "f0cbf97abd851141",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+      },
+      "height_identity_rgb": {
+       "array": "f0cbf97abd851141",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+      },
+      "original_material_matrix": {
+       "array": "f2531668446e2701",
+       "dtype": "<i8",
+       "shape": [
+        32,
+        32,
+        5
+       ],
+       "sha256": "f2531668446e2701ed247b8569eabb36ace53d85c7e8363aa780d7167e7a30ed"
+      },
+      "preview_rgba": {
+       "array": "4c9d999ac02c204c",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        4
+       ],
+       "sha256": "4c9d999ac02c204ce10150868d75840865c644604104f65618993d9f4f041655"
+      },
+      "color_conf": {
+       "name": "8-Color Max",
+       "slots": [
+        "Slot 1 (White)",
+        "Slot 2 (Cyan)",
+        "Slot 3 (Magenta)",
+        "Slot 4 (Yellow)",
+        "Slot 5 (Black)",
+        "Slot 6 (Red)",
+        "Slot 7 (Deep Blue)",
+        "Slot 8 (Green)"
+       ],
+       "preview": {
+        "0": [
+         255,
+         255,
+         255,
+         255
+        ],
+        "1": [
+         0,
+         134,
+         214,
+         255
+        ],
+        "2": [
+         236,
+         0,
+         140,
+         255
+        ],
+        "3": [
+         244,
+         238,
+         42,
+         255
+        ],
+        "4": [
+         0,
+         0,
+         0,
+         255
+        ],
+        "5": [
+         193,
+         46,
+         31,
+         255
+        ],
+        "6": [
+         10,
+         41,
+         137,
+         255
+        ],
+        "7": [
+         0,
+         174,
+         66,
+         255
+        ]
+       },
+       "map": {
+        "White": 0,
+        "Cyan": 1,
+        "Magenta": 2,
+        "Yellow": 3,
+        "Black": 4,
+        "Red": 5,
+        "Deep Blue": 6,
+        "Green": 7
+       },
+       "corner_labels": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+       ]
+      },
+      "color_mode": "8-Color Max",
+      "modeling_mode": "pixel",
+      "quantize_colors": 48,
+      "enable_cleanup": true,
+      "svg_pixels_per_mm": 10.0,
+      "hue_weight": 0.0,
+      "chroma_gate": 15.0,
+      "use_lut_constrained": false,
+      "auto_dynamic_range": false,
+      "material_source": "lut",
+      "backing_color_id": 0,
+      "is_dark": true,
+      "bed_label": "256×256 mm",
+      "lut_metadata": {
+       "palette": {
+        "White": {
+         "material": "PLA Basic"
+        },
+        "Cyan": {
+         "material": "PLA Basic"
+        },
+        "Magenta": {
+         "material": "PLA Basic"
+        },
+        "Yellow": {
+         "material": "PLA Basic"
+        }
+       },
+       "manufacturer": "",
+       "type": "",
+       "max_color_layers": 5,
+       "layer_height_mm": 0.08,
+       "line_width_mm": 0.42,
+       "base_layers": 10,
+       "base_channel_idx": 0,
+       "layer_order": "Top2Bottom",
+       "color_mode": "4-Color (CMYW)"
+      },
+      "lut_match_info": {
+       "match_mode": "legacy",
+       "source_kind": "legacy_lookup",
+       "native_reference_source": false,
+       "predictive_modes": [],
+       "supported_modes": [],
+       "requested_color_layers": 5,
+       "requested_layer_height_mm": 0.08,
+       "warnings": [],
+       "predictive_threshold": null,
+       "predictive_margin": null,
+       "model_enable": false,
+       "model_only": false
+      },
+      "preview_colors": {
+       "0": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "1": [
+        0,
+        134,
+        214,
+        255
+       ],
+       "2": [
+        236,
+        0,
+        140,
+        255
+       ],
+       "3": [
+        244,
+        238,
+        42,
+        255
+       ]
+      },
+      "slot_names": [
+       "White",
+       "Cyan",
+       "Magenta",
+       "Yellow"
+      ],
+      "pixel_scale": 0.42,
+      "debug_data": null,
+      "quantized_image": {
+       "array": "5d54435152847e52",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "5d54435152847e5281f28c125dbead00f28fc7f35a170b1158c862fda9e92d49"
+      },
+      "original_quantized_image": {
+       "array": "5d54435152847e52",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "5d54435152847e5281f28c125dbead00f28fc7f35a170b1158c862fda9e92d49"
+      }
+     }
+    }
+   },
+   {
+    "step": "P05",
+    "changed": {
+     "cache": {
+      "target_w": 32,
+      "target_h": 32,
+      "target_width_mm": 13.6,
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "model_enable": false,
+      "model_only": false,
+      "model_threshold": null,
+      "model_margin": null,
+      "mask_solid": {
+       "array": "05cf9edb03f8fd24",
+       "dtype": "|b1",
+       "shape": [
+        32,
+        32
+       ],
+       "sha256": "05cf9edb03f8fd2477b5646b2901e80e0e398b02ccd2b75b7da1648ed01193cc"
+      },
+      "material_matrix": {
+       "array": "f2531668446e2701",
+       "dtype": "<i8",
+       "shape": [
+        32,
+        32,
+        5
+       ],
+       "sha256": "f2531668446e2701ed247b8569eabb36ace53d85c7e8363aa780d7167e7a30ed"
+      },
+      "matched_rgb": {
+       "array": "f0cbf97abd851141",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+      },
+      "original_matched_rgb": {
+       "array": "f0cbf97abd851141",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+      },
+      "height_identity_rgb": {
+       "array": "f0cbf97abd851141",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "f0cbf97abd85114190a0274fe623156681bd56927e201daf64eaeab728f35569"
+      },
+      "original_material_matrix": {
+       "array": "f2531668446e2701",
+       "dtype": "<i8",
+       "shape": [
+        32,
+        32,
+        5
+       ],
+       "sha256": "f2531668446e2701ed247b8569eabb36ace53d85c7e8363aa780d7167e7a30ed"
+      },
+      "preview_rgba": {
+       "array": "4c9d999ac02c204c",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        4
+       ],
+       "sha256": "4c9d999ac02c204ce10150868d75840865c644604104f65618993d9f4f041655"
+      },
+      "color_conf": {
+       "name": "8-Color Max",
+       "slots": [
+        "Slot 1 (White)",
+        "Slot 2 (Cyan)",
+        "Slot 3 (Magenta)",
+        "Slot 4 (Yellow)",
+        "Slot 5 (Black)",
+        "Slot 6 (Red)",
+        "Slot 7 (Deep Blue)",
+        "Slot 8 (Green)"
+       ],
+       "preview": {
+        "0": [
+         255,
+         255,
+         255,
+         255
+        ],
+        "1": [
+         0,
+         134,
+         214,
+         255
+        ],
+        "2": [
+         236,
+         0,
+         140,
+         255
+        ],
+        "3": [
+         244,
+         238,
+         42,
+         255
+        ],
+        "4": [
+         0,
+         0,
+         0,
+         255
+        ],
+        "5": [
+         193,
+         46,
+         31,
+         255
+        ],
+        "6": [
+         10,
+         41,
+         137,
+         255
+        ],
+        "7": [
+         0,
+         174,
+         66,
+         255
+        ]
+       },
+       "map": {
+        "White": 0,
+        "Cyan": 1,
+        "Magenta": 2,
+        "Yellow": 3,
+        "Black": 4,
+        "Red": 5,
+        "Deep Blue": 6,
+        "Green": 7
+       },
+       "corner_labels": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+       ]
+      },
+      "color_mode": "8-Color Max",
+      "modeling_mode": "pixel",
+      "quantize_colors": 48,
+      "enable_cleanup": true,
+      "svg_pixels_per_mm": 10.0,
+      "hue_weight": 0.0,
+      "chroma_gate": 15.0,
+      "use_lut_constrained": false,
+      "auto_dynamic_range": false,
+      "material_source": "lut",
+      "backing_color_id": 0,
+      "is_dark": true,
+      "bed_label": "256×256 mm",
+      "lut_metadata": {
+       "palette": {
+        "White": {
+         "material": "PLA Basic"
+        },
+        "Cyan": {
+         "material": "PLA Basic"
+        },
+        "Magenta": {
+         "material": "PLA Basic"
+        },
+        "Yellow": {
+         "material": "PLA Basic"
+        }
+       },
+       "manufacturer": "",
+       "type": "",
+       "max_color_layers": 5,
+       "layer_height_mm": 0.08,
+       "line_width_mm": 0.42,
+       "base_layers": 10,
+       "base_channel_idx": 0,
+       "layer_order": "Top2Bottom",
+       "color_mode": "4-Color (CMYW)"
+      },
+      "lut_match_info": {
+       "match_mode": "legacy",
+       "source_kind": "legacy_lookup",
+       "native_reference_source": false,
+       "predictive_modes": [],
+       "supported_modes": [],
+       "requested_color_layers": 5,
+       "requested_layer_height_mm": 0.08,
+       "warnings": [],
+       "predictive_threshold": null,
+       "predictive_margin": null,
+       "model_enable": false,
+       "model_only": false
+      },
+      "preview_colors": {
+       "0": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "1": [
+        0,
+        134,
+        214,
+        255
+       ],
+       "2": [
+        236,
+        0,
+        140,
+        255
+       ],
+       "3": [
+        244,
+        238,
+        42,
+        255
+       ]
+      },
+      "slot_names": [
+       "White",
+       "Cyan",
+       "Magenta",
+       "Yellow"
+      ],
+      "pixel_scale": 0.42,
+      "debug_data": null,
+      "quantized_image": {
+       "array": "5d54435152847e52",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "5d54435152847e5281f28c125dbead00f28fc7f35a170b1158c862fda9e92d49"
+      },
+      "original_quantized_image": {
+       "array": "5d54435152847e52",
+       "dtype": "|u1",
+       "shape": [
+        32,
+        32,
+        3
+       ],
+       "sha256": "5d54435152847e5281f28c125dbead00f28fc7f35a170b1158c862fda9e92d49"
+      },
+      "color_palette": [
+       {
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "hex": "#000000",
+        "count": 208,
+        "percentage": 34.67
+       },
+       {
+        "color": [
+         200,
+         50,
+         53
+        ],
+        "hex": "#c83235",
+        "count": 176,
+        "percentage": 29.33
+       },
+       {
+        "color": [
+         244,
+         222,
+         67
+        ],
+        "hex": "#f4de43",
+        "count": 136,
+        "percentage": 22.67
+       },
+       {
+        "color": [
+         254,
+         254,
+         254
+        ],
+        "hex": "#fefefe",
+        "count": 48,
+        "percentage": 8.0
+       },
+       {
+        "color": [
+         11,
+         158,
+         67
+        ],
+        "hex": "#0b9e43",
+        "count": 16,
+        "percentage": 2.67
+       },
+       {
+        "color": [
+         65,
+         69,
+         165
+        ],
+        "hex": "#4145a5",
+        "count": 16,
+        "percentage": 2.67
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": "P06",
+    "changed": {
+     "display_image": {
+      "array": "4c9d999ac02c204c",
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       4
+      ],
+      "sha256": "4c9d999ac02c204ce10150868d75840865c644604104f65618993d9f4f041655"
+     },
+     "status_msg": "[OK] Preview (32x32px, 6 colors) | Click image to place loop"
+    }
+   }
+  ]
+ }
+}

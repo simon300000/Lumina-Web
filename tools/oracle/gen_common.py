@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import shutil
 
 from oracle_common import (
@@ -165,8 +166,9 @@ def make_luts() -> dict:
 def lut_expectations(cases: dict) -> None:
     """What upstream loads from every file (through both entry points)."""
     arrays, info = {}, {}
+    os.chdir(OUT)  # keep reported paths relative
     for name, mode in cases.items():
-        path = str(LUTS / name)
+        path = f"luts/{name}"
         entry: dict = {"color_mode": mode}
         try:
             data = load_lut(path, mode)
