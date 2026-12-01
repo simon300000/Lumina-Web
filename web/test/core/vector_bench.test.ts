@@ -3,7 +3,8 @@
  * Larger comparisons and timings. Skipped by default:
  *
  *   tools/oracle/run.sh python tools/oracle/gen_vector_bench.py
- *   VECTOR_BENCH=all pnpm --dir web exec vitest run test/core/vector_bench.test.ts
+ *   cd web && VECTOR_BENCH=all pnpm exec vitest run --disable-console-intercept \
+ *     test/core/vector_bench.test.ts
  *
  * Acceptance, fixed before the first comparison: the same normalized print regions,
  * and, from the same print regions, the same vertices and triangle indices. The
