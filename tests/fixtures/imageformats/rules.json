@@ -1,0 +1,64 @@
+{
+ "about": "Comparison rules for the image formats added after BMP, GIF, JPEG, PNG, TIFF and WebP. Written before any Web decoder for these formats existed and before any of its results were seen. They add to tests/fixtures/tolerances.json. A limit may be made stricter in a later commit, but never looser, and reference data must not be changed so that a test passes. Every test file names the rules it uses.",
+ "reference": "Pillow 13.0.0 and pillow-heif 1.9.0 in the pinned oracle (macOS arm64), run only through tools/oracle/run.sh. API modules are imported first. If the first file is opened from bytes, the plugins are tried in this order: HEIF, BMP, DIB, GIF, JPEG, PPM, PNG, AVIF, BLP, then the others in the order of PIL's list. Opening a path first loads the plugin of its extension, so the order also depends on what the process opened before. (Corrected after results had been seen. The first version said HEIF, AVIF, then the others. Only this description of the order was changed.)",
+ "E_for_every_format": {
+  "rule": "Equal, for valid, truncated and damaged files.",
+  "values": [
+   "which plugin opens a file, including wrong matches and files with another extension",
+   "format, mode, size, frame count and is_animated",
+   "info keys and values, and the palette",
+   "EXIF, orientation and the result of exif_transpose",
+   "alpha",
+   "type and message of errors, and whether they come from open, verify, load or convert",
+   "size limits, checked before pixels are allocated"
+  ],
+  "error_text_exceptions": "Only object addresses (' at 0x...') are removed before comparing. Text from a native library that differs is a difference and must be reported."
+ },
+ "AVIF": {
+  "lossless": "E: every sample.",
+  "lossy": "tolerances.json N.lossy_image_decode: max_channel_diff 1 and max_changed_channel_ratio 0.005 per image. Alpha is E. The goal is E: report how many images are not exactly equal, and find the cause of each.",
+  "must_cover": ["8, 10 and 12 bits", "4:0:0, 4:2:0, 4:2:2 and 4:4:4", "full and limited range", "alpha, also premultiplied", "ICC and CICP", "EXIF", "irot and imir", "first frame of animations, and the frame count", "grids", "damaged and truncated files", "size and memory limits"],
+  "unavailable_samples": "If a case cannot be made with the reference encoder or found with a clear license, it is listed as not verified.",
+  "shared_brands": "AVIF content whose major brand is mif1 or msf1 is opened by HEIF, and load() raises RuntimeError. AVIF is not tried afterwards."
+ },
+ "JPEG2000": {
+  "lossless": "E: every sample (reversible 5-3 transform).",
+  "lossy": "Same limits and reporting as lossy AVIF (irreversible 9-7 transform).",
+  "must_cover": ["JP2 files and raw codestreams", "lossless and lossy", "alpha", "different bit depths, including 16 bits", "different component counts and subsampling", "tiles and reduced sizes used by load()", "damaged and truncated files", "size limits"]
+ },
+ "other_formats": {
+  "pixels": "E for every format, including lossy ones stored inside a container (for example JPEG data in a BLP file): they use decoders that are already E.",
+  "samples_per_format": "At least one normal, one damaged or truncated, and one edge-case file (smallest size, odd size or unusual mode).",
+  "EPS": "As without Ghostscript: identification, size and info from the header, and the same error from load(). Ghostscript is not added.",
+  "formats_without_samples": "First find out from source and, where possible, the oracle whether the original can open them and whether the product can reach them. Otherwise they are listed as not verified. They are never dropped silently."
+ },
+ "product_entries": {
+  "rule": "Each format is tested from every entry that can reach it down to the decoder, with its own extension and a renamed one where upstream checks extensions. Status codes and error text are E."
+ },
+ "browsers": {
+  "rule": "AVIF, JPEG2000 and at least one other format run in a real Worker in Chromium, Firefox and WebKit, and give the same results as Node. HOME, CFFIXED_USER_HOME and TMPDIR point into build/. The browser's own image decoders are never used.",
+  "loading": "Opening the site must not download these decoders. The test checks the requests."
+ },
+ "random_comparison": {
+  "rule": "Only runs whose reference side ran in the oracle sandbox count. Results are stored in a separate record with the commands, exit codes, commits and module hashes. 0 differences are required, apart from lossy AVIF and JPEG2000 pixels, which use the limits above.",
+  "repeat_of_earlier_runs": {
+   "target": "Code of numerics-image at 177646c1, unchanged",
+   "note": "The first runs used the reference Python outside the sandbox and their scripts were deleted. The scripts are rewritten from the session record. The seeds, sample counts and procedure are the recorded ones, but nothing proves that the new inputs are identical to the old ones.",
+   "damaged_files": {
+    "samples": "files.npz of numerics-image. Each run uses the version that existed then: run 1 and run 2 use the fixture of commit 76218f2a, and run 3 the fixture of 177646c1. Files shorter than 20 bytes and files with 'bomb' in the name are skipped, as are canvases above 4,000,000 pixels.",
+    "changes": "1 to 3 bytes per file; with probability 0.5 in the first 64 bytes, otherwise anywhere. With probability 0.2 the file is also truncated.",
+    "compared": "size after open, pixels after load, pixels after convert('RGBA'), verify, and all errors",
+    "runs": [{"seed": 77, "per_file": 16, "recorded_cases": 5387}, {"seed": 4242, "per_file": 90, "recorded_cases": 30300}, {"seed": 909, "per_file": 60, "recorded_cases": 20989}]
+   },
+   "operations": {
+    "per_iteration": "one LANCZOS resize, one NEAREST resize, one rotation and one composed drawing",
+    "runs": [{"seed": 5, "iterations": 900, "recorded_operations": 3600}, {"seed": 31, "iterations": 500, "recorded_operations": 2000}]
+   },
+   "if_counts_differ": "Report the difference. Do not change seeds or procedure to match the recorded counts."
+  },
+  "new_formats": {"seed": 20261203, "per_file": 40, "procedure": "Same changes as damaged_files, for every committed sample of every new format. Differences found this way are fixed and added to the fixtures."}
+ },
+ "performance": {
+  "rule": "tolerances.json budgets: at most 3 times the time of the reference and 1.5 times its memory, with their floors. Early numbers are marked as preliminary. The final measurement is made when the machine is idle and records the load."
+ }
+}
