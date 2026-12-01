@@ -4,7 +4,7 @@
 // parts of src/PIL/Image.py (Exif, getexif) that find the orientation
 // (MIT-CMU, https://github.com/python-pillow/Pillow).
 
-import { PyError } from './types.ts';
+import { IndexError, OSError, PySyntaxError, StructError, ValueError } from '../engine/errors.ts';
 import { bytesRepr } from './pillow_core.ts';
 
 /** io.BytesIO for reading. */
@@ -22,7 +22,7 @@ export class ByteReader {
   }
 
   seek(position: number): void {
-    if (position < 0) throw new PyError('ValueError', `negative seek value ${position}`);
+    if (position < 0) throw new ValueError(`negative seek value ${position}`);
     this.position = position;
   }
 }
@@ -31,13 +31,12 @@ export class ByteReader {
 export function safeRead(fp: ByteReader, size: number): Uint8Array {
   if (size <= 0) return new Uint8Array(0);
   const data = fp.read(size);
-  if (data.length < size) throw new PyError('OSError', 'Truncated File Read');
+  if (data.length < size) throw new OSError('Truncated File Read');
   return data;
 }
 
 const structError = (size: number, offset: number, length: number) =>
-  new PyError(
-    'struct.error',
+  new StructError(
     `unpack_from requires a buffer of at least ${offset + size} bytes for unpacking ${size} bytes at offset ` +
       `${offset} (actual buffer size is ${length})`,
   );
@@ -56,7 +55,7 @@ export const i32le = (data: Uint8Array, offset = 0): number => unsigned(data, of
 
 /** data[index], which raises IndexError past the end. */
 export function byteAt(data: Uint8Array, index: number): number {
-  if (index >= data.length) throw new PyError('IndexError', 'index out of range');
+  if (index >= data.length) throw new IndexError('index out of range');
   return data[index];
 }
 
@@ -106,7 +105,7 @@ export class TiffDirectory {
 
   constructor(header: Uint8Array) {
     if (!isTiff(header)) {
-      throw new PyError('SyntaxError', `not a TIFF file (header ${bytesRepr(header)} not valid)`);
+      throw new PySyntaxError(`not a TIFF file (header ${bytesRepr(header)} not valid)`);
     }
     this.prefix = latin1(header.subarray(0, 2));
     this.little = this.prefix === 'II';
@@ -116,7 +115,7 @@ export class TiffDirectory {
 
   private unpackOffset(data: Uint8Array): bigint {
     const size = this.bigTiff ? 8 : 4;
-    if (data.length !== size) throw new PyError('struct.error', `unpack requires a buffer of ${size} bytes`);
+    if (data.length !== size) throw new StructError(`unpack requires a buffer of ${size} bytes`);
     const view = new DataView(data.buffer, data.byteOffset, size);
     return this.bigTiff ? view.getBigUint64(0, this.little) : BigInt(view.getUint32(0, this.little));
   }
@@ -285,10 +284,10 @@ export function bytesFromHex(text: string): Uint8Array {
     }
     for (const at of [i, i + 1]) {
       if (at >= text.length) {
-        throw new PyError('ValueError', 'fromhex() arg must contain an even number of hexadecimal digits');
+        throw new ValueError('fromhex() arg must contain an even number of hexadecimal digits');
       }
       if (!/[0-9a-fA-F]/.test(text[at])) {
-        throw new PyError('ValueError', `non-hexadecimal number found in fromhex() arg at position ${at}`);
+        throw new ValueError(`non-hexadecimal number found in fromhex() arg at position ${at}`);
       }
     }
     out.push(Number.parseInt(text.slice(i, i + 2), 16));
