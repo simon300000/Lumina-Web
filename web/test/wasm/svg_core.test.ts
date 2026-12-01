@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * Compares svg-core WebAssembly with the official 0.3.5 wheels on two native platforms, and
- * checks that the thread count never changes a result. The rules are in svg_core_compare.ts.
+ * Compares svg-core WebAssembly with the official 0.3.5 wheels for macOS arm64, macOS x86-64
+ * (run with Rosetta 2) and Linux x86-64 (run in QEMU without hardware acceleration), and checks that the thread count never changes a result. The rules are in svg_core_compare.ts.
  */
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -13,7 +13,7 @@ import {
   projectRegionsToGrid, setSvgCoreEnv, svgCoreBuildIdentity, svgCoreBuildInfo, svgCoreMemoryBytes,
 } from "../../src/wasm/svg_core";
 import {
-  type Cases, type Reference, LARGE, SMALL, exists, load, number, runAnalyze, runHoles, runRegions, svgBytes,
+  type Cases, type Reference, LARGE, MEDIUM, SMALL, exists, load, number, runAnalyze, runHoles, runRegions, svgBytes,
 } from "./svg_core_cases";
 import {
   type Comparison, type Outcome, TOLERANCE, canonicalJson, compareAnalysis, compareRegions, toReference,
@@ -57,17 +57,38 @@ function compareAll(cases: Cases, references: Record<string, Reference>) {
 /** A platform file may only store the cases that differ from macOS arm64. */
 function references(directory: URL): Record<string, Reference> {
   const mac = load<Reference>(directory, "darwin-arm64.json.gz");
-  const linux = load<Reference>(directory, "linux-x86_64.json.gz");
-  const merge = <T>(a: Record<string, T>, b: Record<string, T>) => ({ ...a, ...b });
-  return {
-    mac,
-    linux: {
-      meta: linux.meta,
-      analyze: merge(mac.analyze, linux.analyze),
-      regions: merge(mac.regions, linux.regions),
-      holes: merge(mac.holes, linux.holes),
-    },
+  const complete = (name: string): Reference => {
+    const delta = load<Reference>(directory, name);
+    return {
+      meta: delta.meta,
+      analyze: { ...mac.analyze, ...delta.analyze },
+      regions: { ...mac.regions, ...delta.regions },
+      holes: { ...mac.holes, ...delta.holes },
+    };
   };
+  return {
+    macArm64: mac,
+    macX86: complete("darwin-x86_64.json.gz"),
+    linuxX86: complete("linux-x86_64.json.gz"),
+  };
+}
+
+const COMPLETE = ["cases.json.gz", "darwin-arm64.json.gz", "darwin-x86_64.json.gz", "linux-x86_64.json.gz"];
+
+/** The x86-64 wheels have no exceptions. The arm64 exceptions must be exact for these cases. */
+function checkPlatforms(directory: URL): void {
+  const cases = load<Cases>(directory, "cases.json.gz");
+  const native = references(directory);
+  for (const [name, mantissaBits] of [["macArm64", 53], ["macX86", 64], ["linuxX86", 64]] as const) {
+    expect(native[name]!.meta).toMatchObject({
+      svg_core: "0.3.5", source_dirty: false, long_double_mantissa_bits: mantissaBits,
+    });
+  }
+  const failures = compareAll(cases, native);
+  expect(failures.linuxX86).toEqual({});
+  expect(failures.macX86).toEqual({});
+  const ids = [...cases.analyze, ...cases.regions, ...cases.holes].map((test) => test.id);
+  expect(Object.keys(failures.macArm64!).sort()).toEqual(ids.filter((id) => exceptions.has(id)).sort());
 }
 
 afterAll(disposeSvgCore);
@@ -83,20 +104,15 @@ describe("svg-core", () => {
     expect(wasmMemoryBytes()).toBe(svgCoreMemoryBytes());
   });
 
-  it("matches Linux x86-64 everywhere, and macOS arm64 except in the known cases", () => {
-    const native = references(SMALL);
-    expect(native.mac!.meta).toMatchObject({ svg_core: "0.3.5", source_dirty: false, long_double_mantissa_bits: 53 });
-    expect(native.linux!.meta).toMatchObject({ svg_core: "0.3.5", source_dirty: false, long_double_mantissa_bits: 64 });
-    const failures = compareAll(load<Cases>(SMALL, "cases.json.gz"), native);
-    expect(failures.linux).toEqual({});
-    expect(Object.keys(failures.mac!).sort()).toEqual([...exceptions].sort());
+  it("matches both x86-64 wheels everywhere, and macOS arm64 except in the known cases", () => {
+    checkPlatforms(SMALL);
   }, TIMEOUT);
 
-  it.skipIf(!exists(LARGE, "linux-x86_64.json.gz"))("matches both platforms for large inputs", () => {
-    const failures = compareAll(load<Cases>(LARGE, "cases.json.gz"), references(LARGE));
-    expect(failures.linux).toEqual({});
-    expect(failures.mac).toEqual({});
-  }, TIMEOUT);
+  for (const [name, directory] of [["medium", MEDIUM], ["large", LARGE]] as const) {
+    it.skipIf(!COMPLETE.every((file) => exists(directory, file)))(`matches all platforms for ${name} results`, () => {
+      checkPlatforms(directory);
+    }, TIMEOUT);
+  }
 
   it("gives identical results for every thread count", () => {
     const cases = load<Cases>(SMALL, "cases.json.gz").analyze;
@@ -121,7 +137,7 @@ describe("svg-core", () => {
   }, TIMEOUT);
 
   it("retries serially when a parallel task fails, with the same result", () => {
-    const test = load<Cases>(SMALL, "cases.json.gz").analyze.find((c) => c.id === "analyze:generated:size/alpha")!;
+    const test = load<Cases>(SMALL, "cases.json.gz").analyze.find((c) => c.id === "analyze:generated:alpha/stack")!;
     const run = () => toReference(analyzeSvg(svgBytes(test), 200, 0.02));
     setSvgCoreEnv("LUMINA_SVG_REPLAY_THREADS", "1");
     const serial = run();

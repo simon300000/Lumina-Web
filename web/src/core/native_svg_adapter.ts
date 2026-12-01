@@ -4,11 +4,12 @@
 
 /** Thin, fail-closed adapter for the native SVG geometry engine. */
 
-import { ValueError, isMemoryError } from "../engine/errors";
+import { ImportError, OSError, ValueError } from "../engine/errors";
 import {
   type Bounds, type Geometry, type MultiPolygon, type Polygon,
   box, geosVersionString, multipolygonsFromRaggedArray, setPrecision,
 } from "../wasm/geos";
+import * as svgCore from "../wasm/svg_core";
 import type { NativeGeometryCollection, NativeResult, NativeUnprintableFragments } from "../wasm/svg_core";
 import { NativeSvgInternalError, NativeSvgInvalidError } from "./errors";
 import { SvgCoordinateDomain } from "./svg_coordinate_domain";
@@ -33,18 +34,16 @@ export interface NativeSvgModule {
 }
 
 /**
- * Load svg-core. Returns null when it cannot be loaded, which corresponds to the ImportError or
- * OSError that makes upstream use the legacy parser. Failures after loading are never hidden.
+ * `_load_native_module()` with `except (ImportError, OSError)`: null means that svg-core itself
+ * cannot be loaded, and only then is the legacy parser used. Other errors are passed on.
  */
 export async function loadNativeModule(threads: number): Promise<NativeSvgModule | null> {
-  if (!Number.isInteger(threads) || threads < 1) throw new RangeError("threads must be a positive integer");
   try {
-    const module = await import("../wasm/svg_core");
-    await module.initSvgCore({ threads });
-    return module;
+    await svgCore.initSvgCore({ threads });
+    return svgCore;
   } catch (error) {
-    if (isMemoryError(error)) throw error;
-    return null;
+    if (error instanceof ImportError || error instanceof OSError) return null;
+    throw error;
   }
 }
 

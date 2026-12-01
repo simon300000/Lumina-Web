@@ -14,7 +14,7 @@
  * Results are copied out of WebAssembly memory and hold no native objects.
  */
 
-import { MemoryError, RuntimeError, ValueError } from "../engine/errors";
+import { ImportError, MemoryError, RuntimeError, ValueError, isMemoryError } from "../engine/errors";
 import { type EmscriptenModule, loadWasm, unloadWasm } from "./loader";
 
 export const SVG_CORE_VERSION = "0.3.5";
@@ -128,7 +128,13 @@ let instanceThreads = 0;
 let failure: unknown;
 let pending: Promise<unknown> = Promise.resolve();
 
-/** Loads the module. A different thread limit replaces the instance and its Workers. */
+/**
+ * Loads the module. A different thread limit replaces the instance and its Workers.
+ *
+ * Throws `ImportError` only when the module's own files cannot be loaded, downloaded or compiled,
+ * like a missing or broken Python extension. Running out of memory, a page without cross-origin
+ * isolation and an invalid limit throw other errors, so they never select the legacy parser.
+ */
 export function initSvgCore(options: SvgCoreOptions): Promise<void> {
   const load = async () => {
     if (!Number.isInteger(options.threads) || options.threads < 1) {
@@ -140,7 +146,12 @@ export function initSvgCore(options: SvgCoreOptions): Promise<void> {
     const threads = Math.min(options.threads, MAX_SVG_CORE_THREADS);
     if (instance && instanceThreads === threads && failure === undefined) return;
     disposeSvgCore();
-    instance = await loadWasm<SvgCoreModule>("svg-core", { fresh: true, threads });
+    try {
+      instance = await loadWasm<SvgCoreModule>("svg-core", { fresh: true, threads });
+    } catch (error) {
+      if (isMemoryError(error)) throw new MemoryError(String(error), { cause: error });
+      throw new ImportError(`svg-core could not be loaded: ${String(error)}`, { cause: error });
+    }
     instanceThreads = threads;
   };
   // One at a time, so that two callers cannot leave an unused instance behind.

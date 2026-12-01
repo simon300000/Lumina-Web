@@ -21,7 +21,9 @@ import lumina_svg_core
 from lumina_svg_core import _lumina_svg_compensation
 import numpy as np
 
-SMALL_INPUT = 60_000  # larger inputs go to tests/local-data
+# Only small cases are committed. Larger ones go to tests/local-data/svg_core/{medium,large}.
+SMALL_INPUT = 60_000  # JSON characters
+SMALL_OUTPUT = 6_000  # int64 coordinate values in the result
 
 analyze, regions, holes = {}, {}, {}
 current = ["generated"]
@@ -384,6 +386,14 @@ def generated_holes():
         find(f"random/{i}", rings, rng.choice((0.5, 2.0, 10.0)), rng.choice((0.0, 0.1, 0.6)))
 
 
+def output_size(kind, case):
+    if kind != "analyze":
+        return 0
+    data = case["svg"].encode() if "svg" in case else base64.b64decode(case["svg_b64"])
+    r = lumina_svg_core.analyze_svg_svg(data, float(case["width"]), float(case["tolerance"]), case["strokes"])
+    return r.raw.coordinates.size + r.visible.coordinates.size + r.silhouette.coordinates.size
+
+
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
@@ -398,9 +408,9 @@ def main():
     generated_regions()
     generated_holes()
     collect_tests()
-    small, large, ids = {}, {}, set()
+    small, medium, large, ids = {}, {}, {}, set()
     for kind, store in (("analyze", analyze), ("regions", regions), ("holes", holes)):
-        small[kind], large[kind] = [], []
+        small[kind], medium[kind], large[kind] = [], [], []
         counts = {}
         for value in store.values():
             origin = value["origin"]
@@ -409,9 +419,13 @@ def main():
             if value["id"] in ids:
                 value["id"] += f"#{counts[origin]}"
             ids.add(value["id"])
-            (large if len(json.dumps(value)) > SMALL_INPUT else small)[kind].append(value)
+            if len(json.dumps(value)) > SMALL_INPUT:
+                large[kind].append(value)
+            else:
+                (medium if output_size(kind, value) > SMALL_OUTPUT else small)[kind].append(value)
     write(FIXTURES / "svg_core" / "cases.json.gz", small)
-    write(LOCAL / "svg_core" / "cases.json.gz", large)
+    write(LOCAL / "svg_core" / "medium" / "cases.json.gz", medium)
+    write(LOCAL / "svg_core" / "large" / "cases.json.gz", large)
 
 
 if __name__ == "__main__":  # Lumina tests start spawned child processes

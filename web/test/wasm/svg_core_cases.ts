@@ -29,7 +29,9 @@ export interface Reference {
 }
 
 export const SMALL = new URL("../../../tests/fixtures/svg_core/", import.meta.url);
-export const LARGE = new URL("../../../tests/local-data/svg_core/", import.meta.url);
+/** Not committed: run the scripts in tools/oracle to create them. */
+export const MEDIUM = new URL("../../../tests/local-data/svg_core/medium/", import.meta.url);
+export const LARGE = new URL("../../../tests/local-data/svg_core/large/", import.meta.url);
 
 export function exists(directory: URL, name: string): boolean {
   return existsSync(new URL(name, directory));
