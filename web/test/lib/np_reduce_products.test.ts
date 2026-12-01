@@ -133,7 +133,8 @@ test.each(cases.volume)("mesh volume check, %s coordinates, %i faces", (kind, fa
     sums.push(sum(rowDots(a, cross(b, c) as Float64Array, 3)));
   }
   expect(lengths.filter((x) => x === 0).length).toBe(zeros);
-  expect(zeros).toBe(Math.ceil(faces / 50));
+  // The formula also gives other faces with an area of exactly 0.
+  expect(zeros).toBeGreaterThanOrEqual(Math.ceil(faces / 50));
   expect(matches(lengths, norms)).toBe(true);
   expect(sums).toEqual(terms.map(fromHex));
   const result = fsum(sums) / 6;
