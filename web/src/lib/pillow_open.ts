@@ -5,7 +5,7 @@
 
 import { IndexError, PySyntaxError, PyTypeError, StructError, UnidentifiedImageError } from '../engine/errors.ts';
 import { initImageCodec } from '../wasm/imagecodec.ts';
-import { decompressionBombCheck } from './pillow_core.ts';
+import { decompressionBombCheck, withBombWarningAsError } from './pillow_core.ts';
 import type { ImagePlugin } from './pillow_file.ts';
 import { bmpPlugin, gifPlugin, webpPlugin } from './pillow_formats.ts';
 import type { Image } from './pillow_image.ts';
@@ -68,6 +68,13 @@ function step<T>(run: () => T): T | undefined {
 const accepts = (plugin: ImagePlugin, prefix: Uint8Array): boolean =>
   step(() => plugin.accept === null || plugin.accept(prefix)) ?? false;
 
+const openAndCheck = (plugin: ImagePlugin, bytes: Uint8Array): Image | undefined =>
+  step(() => {
+    const image = plugin.open(bytes);
+    decompressionBombCheck(image.width, image.height);
+    return image;
+  });
+
 const isReady = (plugin: ImagePlugin, bytes: Uint8Array): boolean => !plugin.ready || plugin.ready(bytes);
 
 function unidentified(filename: string | undefined): UnidentifiedImageError {
@@ -79,8 +86,9 @@ export interface OpenOptions {
   /** Only appears in the error message. */
   filename?: string;
   /**
-   * Raises DecompressionBombWarning, as `warnings.simplefilter("error", Image.DecompressionBombWarning)` does.
-   * Do not call openImageAsync() inside withBombWarningAsError(), which ends at the first `await`.
+   * Raises DecompressionBombWarning, as `warnings.simplefilter("error", Image.DecompressionBombWarning)`
+   * does around Image.open(). Do not call openImageAsync() inside withBombWarningAsError(), which ends at the
+   * first `await`. For a later `load()`, use withBombWarningAsError() around that call.
    */
   bombWarningIsError?: boolean;
 }
@@ -97,11 +105,10 @@ export async function openImageAsync(bytes: Uint8Array, options: OpenOptions = {
     if (!accepts(plugin, prefix)) continue;
     // Not inside step(): no error of the loading says anything about the file.
     if (!isReady(plugin, bytes)) await plugin.prepare!(bytes);
-    const image = step(() => {
-      const opened = plugin.open(bytes);
-      decompressionBombCheck(opened.width, opened.height, false, bombWarningIsError);
-      return opened;
-    });
+    // There is no await in this step, so the setting cannot reach other calls.
+    const image = bombWarningIsError
+      ? withBombWarningAsError(() => openAndCheck(plugin, bytes))
+      : openAndCheck(plugin, bytes);
     if (image) return image;
   }
   throw unidentified(filename);
@@ -123,11 +130,7 @@ export function openImage(bytes: Uint8Array, filename?: string): Image {
     if (!isReady(plugin, bytes)) {
       throw new Error(`The modules of the ${plugin.format} plugin are not loaded: use openImageAsync()`);
     }
-    const image = step(() => {
-      const opened = plugin.open(bytes);
-      decompressionBombCheck(opened.width, opened.height);
-      return opened;
-    });
+    const image = openAndCheck(plugin, bytes);
     if (image) return image;
   }
   throw unidentified(filename);
