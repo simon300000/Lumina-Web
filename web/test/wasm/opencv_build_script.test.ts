@@ -2,7 +2,10 @@
 /**
  * Checks where native/wasm/opencv/build.sh writes and deletes. OpenCV is not built.
  *
- * Rules, written before the script was changed:
+ * NOT APPROVED YET: these tests only run with LUMINA_SCRIPT_TESTS=1, and must not run before the isolation in
+ * `../support/script_sandbox.ts` was reviewed. Remove this switch after that, so that `pnpm test` runs them.
+ *
+ * The rules are the same as in commit 7498e4fd:
  * - Without LUMINA_OPENCV_OUT, or if it is empty, the output directory is build/wasm/opencv.
  * - Otherwise it must be an absolute path below build/ of the same checkout. These are refused: build/ itself,
  *   relative paths, paths outside build/ (also ones that only start with the same text), paths with "." or
@@ -15,299 +18,289 @@
  *
  * Not checked by the script: hard links, and changes by other programs while it runs.
  *
- * Each test uses a new directory below build/script-tests/ with a copy of the script. Commands that could
- * write are replaced by programs that record their arguments. The replacements of rm and mv do nothing else,
- * so no test can delete a file. The others only write to absolute paths without ".." in the directory of the
- * test case. For any other path they write nothing and fail, which stops the script. The script creates its
- * output directory with mkdir before it writes anything else, so even a script without checks stops there.
+ * How it is tested:
+ * 1. Text only: `check_output_path ROOT OUT` in output_path.sh only compares text. It must not use files or
+ *    start commands. All unusual paths are tested here and nowhere else, with ROOT "/checkout", which is not a
+ *    real directory. Paths such as "/", "//" and "~" are only arguments of this function. It prints nothing
+ *    and returns 0 for an accepted path, and otherwise prints an error with LUMINA_OPENCV_OUT and returns 1.
+ * 2. Links only: `check_no_links ROOT OUT` in output_path.sh only tests paths with `[ -L ]`. It runs in the
+ *    sandbox, with links that point to other directories of the same test. It prints "refusing to use a
+ *    symbolic link: PATH" and returns 1 for the first link, and otherwise prints nothing and returns 0.
+ * 3. Complete script: only in the sandbox, only a few cases, and only with paths below the test directory. It
+ *    never gets a path outside that directory, so "outside the checkout" is another directory of the test.
+ *    Before it can start, `requireCheckedScript` checks the source: the checks must come first. The script
+ *    from before the change does not pass, so it can never run.
+ * All of them, also 1 and 2, run in the sandbox after its self-test. If the sandbox does not work, they fail.
+ *
+ * Static checks, without running anything: both scripts have valid syntax (`bash -n` in the sandbox), every rm
+ * stops if its variable is empty, and every redirection in build.sh writes to a checked name in "$out".
  */
-import { spawnSync } from "node:child_process";
 import {
-  chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync,
-  realpathSync, symlinkSync, writeFileSync,
+  copyFileSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, symlinkSync, writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
+import { ROOT, ScriptSandbox, type SandboxResult } from "../support/script_sandbox";
 
-const ROOT = realpathSync(fileURLToPath(new URL("../../../", import.meta.url)));
 const SCRIPT_DIR = "native/wasm/opencv";
+const SCRIPTS = ["build.sh", "compile.sh", "output_path.sh"];
 const DEFAULT_OUT = "build/wasm/opencv";
-const REVISION = /^OPENCV_REVISION=([0-9a-f]{40})$/m.exec(readFileSync(join(ROOT, SCRIPT_DIR, "build.sh"), "utf8"))![1];
+/** Everything in the output directory that build.sh deletes or writes. */
+const DELETED = ["binding", "cv", "downloads", "install", "opencv.stamp", "source"];
+const WRITTEN = [
+  ...DELETED, "opencv.mjs", "opencv.wasm", "configure.log", "build.log", "install.log", "binding-configure.log",
+];
+/** In `cv`, which the script has just deleted and created again. */
+const WRITTEN_IN_NEW_DIRECTORIES = ["cv/modules/core/version_string.inc"];
 
-const RECORD = 'printf "%s" "$(basename "$0")" >> "$TEST_LOG"; for arg in "$@"; do printf "\\t%s" "$arg" >> "$TEST_LOG"; done; printf "\\n" >> "$TEST_LOG"';
-/** Stop unless every path argument is in the directory of the test case. */
-const ONLY_INSIDE = `for arg in "$@"; do
-  case "$arg" in
-    -*) ;;
-    */../*|*/..) echo "test: refused $arg" >&2; exit 97 ;;
-    "$TEST_CASE"/?*) ;;
-    *) echo "test: refused $arg" >&2; exit 97 ;;
-  esac
-done`;
-const COMMANDS: Record<string, string> = {
-  rm: "", mv: "", patch: "/bin/cat > /dev/null", tar: "/bin/cat > /dev/null",
-  mkdir: `${ONLY_INSIDE}\nexec /bin/mkdir "$@"`, cp: `${ONLY_INSIDE}\nexec /bin/cp "$@"`,
-  emcc: "echo emcc-test",
-  git: `case " $* " in *" rev-parse HEAD "*) echo ${REVISION} ;; esac`,
-  cmake: "",
-  // Creates what the script expects from CMake, in the directory after -B.
-  emcmake: `while [ $# -gt 0 ]; do
-  if [ "$1" = -B ]; then
-    case "$2" in
-      */../*|*/..) exit 97 ;;
-      "$TEST_CASE"/?*) ;;
-      *) exit 97 ;;
-    esac
-    /bin/mkdir -p "$2/modules/core"
-    echo mjs > "$2/opencv.mjs"; echo wasm > "$2/opencv.wasm"
-  fi
-  shift
-done`,
-};
-/** Commands that only read. */
-const READ_ONLY = new Set(["emcc"]);
+const source = (name: string) => readFileSync(join(ROOT, SCRIPT_DIR, name), "utf8");
+const codeLines = (text: string) => text.split("\n").filter((line) => line.trim() !== "" && !line.trim().startsWith("#"));
 
-class Checkout {
-  readonly base: string;
-  readonly repo: string;
-  readonly outside: string;
-  private readonly tools: string;
+/** The only lines that may come before the checks. They only set variables and load the two functions. */
+const FIRST_LINES = [
+  "set -euo pipefail",
+  'here="$(cd "$(dirname "$0")" && pwd -P)"; root="$(cd "$here/../../.." && pwd -P)"',
+  'out="${LUMINA_OPENCV_OUT:-$root/build/wasm/opencv}"',
+  '. "$here/output_path.sh"',
+  'check_output_path "$root" "$out" || exit 1',
+  'check_no_links "$root" "$out" || exit 1',
+];
 
-  constructor() {
-    const parent = join(ROOT, "build/script-tests");
-    for (const directory of [join(ROOT, "build"), parent]) {
-      if (existsSync(directory) && lstatSync(directory).isSymbolicLink()) throw new Error(`${directory} is a link`);
-      mkdirSync(directory, { recursive: true });
+/** Throws unless the script starts with the checks, so that a script without them can never run. */
+function requireCheckedScript(): void {
+  const lines = codeLines(source("build.sh"));
+  if (JSON.stringify(lines.slice(0, FIRST_LINES.length)) !== JSON.stringify(FIRST_LINES)) {
+    throw new Error("build.sh does not start with its path checks, so it must not run");
+  }
+  // Nothing may change the checked path later.
+  if (lines.slice(FIRST_LINES.length).some((line) => /(^|[\s;&|({])(out|root)=/.test(line))) {
+    throw new Error("build.sh changes a checked path, so it must not run");
+  }
+  // output_path.sh may only define the two functions, and these may only use shell built-ins.
+  const functions = codeLines(source("output_path.sh"));
+  let inside = false;
+  for (const line of functions) {
+    if (/^(check_output_path|check_no_links)\(\) \{$/.test(line)) inside = true;
+    else if (line === "}") inside = false;
+    else if (!inside) throw new Error(`output_path.sh has code outside its functions: ${line}`);
+    if (/`|\$\(|<\(|>\(|[^>&]>(?!&2)|\b(mkdir|rm|mv|cp|touch|tee|cat|ln|cd|eval|exec|source)\b/.test(line)) {
+      throw new Error(`output_path.sh may only compare text and test for links: ${line}`);
     }
-    this.base = mkdtempSync(join(parent, "opencv-"));
-    this.repo = join(this.base, "case/repo");
-    this.outside = join(this.base, "case/outside");
-    // Not in `case`, so that the records are not part of the comparison.
-    this.tools = join(this.base, "tools");
-    for (const directory of [
-      join(this.repo, SCRIPT_DIR, "hal"), join(this.repo, SCRIPT_DIR, "patches"), join(this.repo, "tools"),
-      join(this.repo, "third_party/opencv5"), this.outside, join(this.tools, "bin"), join(this.tools, "tmp"),
-    ]) mkdirSync(directory, { recursive: true });
+  }
+}
+
+async function newSandbox(): Promise<ScriptSandbox> {
+  const sandbox = new ScriptSandbox(/^OPENCV_REVISION=([0-9a-f]{40})$/m.exec(source("build.sh"))![1]);
+  for (const name of SCRIPTS) {
+    mkdirSync(join(sandbox.caseDir, "repo", SCRIPT_DIR), { recursive: true });
+    copyFileSync(join(ROOT, SCRIPT_DIR, name), join(sandbox.caseDir, "repo", SCRIPT_DIR, name));
+  }
+  await sandbox.selfTest();
+  return sandbox;
+}
+
+/** Call one function of output_path.sh. Arguments are never part of the code. */
+function call(sandbox: ScriptSandbox, name: string, ...args: string[]): SandboxResult {
+  const file = join(sandbox.caseDir, "repo", SCRIPT_DIR, "output_path.sh");
+  return sandbox.run(["-c", '. "$0"; "$@"', file, name, ...args]);
+}
+
+/** Everything below a directory: types, contents, modification times and link targets. Links are not followed. */
+function snapshot(directory: string): Record<string, string> {
+  const result: Record<string, string> = {};
+  const visit = (path: string, name: string) => {
+    const info = lstatSync(path);
+    if (info.isSymbolicLink()) result[name] = `link ${readlinkSync(path)} ${info.mtimeMs}`;
+    else if (info.isDirectory()) {
+      result[name] = `directory ${info.mtimeMs}`;
+      for (const child of readdirSync(path).sort()) visit(join(path, child), `${name}/${child}`);
+    } else result[name] = `file ${readFileSync(path, "hex")} ${info.mtimeMs}`;
+  };
+  visit(directory, ".");
+  return result;
+}
+
+describe.runIf(process.env.LUMINA_SCRIPT_TESTS === "1")("native/wasm/opencv/build.sh", () => {
+  test("the scripts pass the static checks", async () => {
+    requireCheckedScript();
+    const sandbox = await newSandbox();
+    for (const name of SCRIPTS) {
+      const result = sandbox.run(["-n", join(sandbox.caseDir, "repo", SCRIPT_DIR, name)]);
+      expect([result.status, result.stderr, result.commands]).toEqual([0, "", []]);
+    }
     for (const name of ["build.sh", "compile.sh"]) {
-      copyFileSync(join(ROOT, SCRIPT_DIR, name), join(this.repo, SCRIPT_DIR, name));
+      const lines = codeLines(source(name)).filter((line) => /(^|[\s;&|({])rm\s/.test(line));
+      expect(lines.length).toBeGreaterThan(0);
+      for (const line of lines) {
+        const variables = line.match(/\$\{?\w+[^}\s"]*\}?/g) ?? [];
+        expect(variables.length).toBeGreaterThan(0);
+        for (const variable of variables) expect(variable).toMatch(/^\$\{\w+:\?\}$/);
+      }
     }
-    writeFileSync(join(this.repo, SCRIPT_DIR, "hal/test.hpp"), "");
-    writeFileSync(join(this.repo, SCRIPT_DIR, "patches/0001-test.patch"), "");
-    writeFileSync(join(this.repo, "tools/env.sh"), "");
-    writeFileSync(join(this.outside, "marker"), "keep");
-    for (const [name, body] of Object.entries(COMMANDS)) {
-      const path = join(this.tools, "bin", name);
-      writeFileSync(path, `#!/bin/bash\n${RECORD}\n${body}\n`);
-      chmodSync(path, 0o755);
+    const targets = codeLines(source("build.sh"))
+      .flatMap((line) => [...line.matchAll(/(?<![\d&<>-])>{1,2}\s*(?!&)("[^"]*"|\S+)/g)].map((match) => match[1]));
+    expect(targets.length).toBeGreaterThan(0);
+    for (const target of targets) {
+      const name = /^"\$out\/([\w./-]+)"$/.exec(target)?.[1];
+      expect([...WRITTEN, ...WRITTEN_IN_NEW_DIRECTORIES]).toContain(name);
     }
-    writeFileSync(join(this.tools, "log"), "");
-  }
-
-  /** Create a directory or file with its parents. */
-  create(path: string, content: string | null = null): void {
-    const target = join(this.repo, path);
-    mkdirSync(content === null ? target : dirname(target), { recursive: true });
-    if (content !== null) writeFileSync(target, content);
-  }
-
-  link(path: string, target: string): void {
-    mkdirSync(dirname(join(this.repo, path)), { recursive: true });
-    symlinkSync(target, join(this.repo, path));
-  }
-
-  /** Everything in the test directory, except modification times of files that were only read. */
-  snapshot(): Record<string, string> {
-    const result: Record<string, string> = {};
-    const visit = (path: string, name: string) => {
-      const info = lstatSync(path);
-      const time = String(info.mtimeMs);
-      if (info.isSymbolicLink()) result[name] = `link ${readlinkSync(path)} ${time}`;
-      else if (info.isDirectory()) {
-        result[name] = `directory ${time}`;
-        for (const child of readdirSync(path).sort()) visit(join(path, child), `${name}/${child}`);
-      } else result[name] = `file ${readFileSync(path, "hex")} ${time}`;
-    };
-    visit(join(this.base, "case"), "case");
-    return result;
-  }
-
-  run(out?: string, cwd = this.repo, script = join(this.repo, SCRIPT_DIR, "build.sh")) {
-    const env: Record<string, string> = {
-      PATH: `${join(this.tools, "bin")}:/usr/bin:/bin`,
-      HOME: join(this.tools, "tmp"), TMPDIR: join(this.tools, "tmp"), TEST_LOG: join(this.tools, "log"),
-      TEST_CASE: join(this.base, "case"),
-    };
-    if (out !== undefined) env.LUMINA_OPENCV_OUT = out;
-    const result = spawnSync("/bin/bash", [script], { cwd, env, encoding: "utf8" });
-    const commands = readFileSync(join(this.tools, "log"), "utf8").split("\n").filter(Boolean)
-      .map((line) => line.split("\t"))
-      .filter(([name]) => !READ_ONLY.has(name));
-    return { status: result.status, stderr: result.stderr, commands };
-  }
-}
-
-function expectRefused(checkout: Checkout, run: () => ReturnType<Checkout["run"]>, message: string): void {
-  const before = checkout.snapshot();
-  const { status, stderr, commands } = run();
-  expect(commands).toEqual([]);
-  expect(checkout.snapshot()).toEqual(before);
-  expect(status).toBe(1);
-  expect(stderr).toContain(message);
-}
-
-/** Every deleted path, and every path that the script writes to with a command. */
-function deleted(commands: string[][]): string[] {
-  return commands.filter(([name]) => name === "rm").flatMap(([, ...args]) => args.filter((arg) => !arg.startsWith("-")));
-}
-
-function expectBuilt(checkout: Checkout, result: ReturnType<Checkout["run"]>, out: string): void {
-  expect(result.stderr).toBe("");
-  expect(result.status).toBe(0);
-  const target = join(checkout.repo, out);
-  const paths = deleted(result.commands);
-  expect(paths.length).toBeGreaterThan(0);
-  for (const path of paths) {
-    expect(path.startsWith(`${target}/`)).toBe(true);
-    expect(path.slice(target.length + 1)).toMatch(/^[a-z.]+$/);
-    expect(path).not.toMatch(/\/\.{0,2}$/);
-  }
-  expect(paths.map((path) => path.slice(target.length + 1)).sort()).toEqual(
-    ["binding", "cv", "downloads", "install", "opencv.stamp", "source"],
-  );
-  expect(result.commands.filter(([name]) => name === "mv")).toEqual([]);
-  const directories = result.commands.flatMap(([name, ...args]) =>
-    name === "tar" ? [args[args.indexOf("-C") + 1]]
-      : name === "patch" ? [args[args.indexOf("-d") + 1]]
-        : name === "emcmake" ? [args[args.indexOf("-B") + 1]]
-          : name === "mkdir" ? args.filter((arg) => !arg.startsWith("-")) : []);
-  expect(directories.length).toBeGreaterThan(4);
-  for (const path of directories) expect(`${path}/`.startsWith(`${target}/`)).toBe(true);
-  expect(readFileSync(join(target, "opencv.mjs"), "utf8")).toBe("mjs\n");
-  expect(readdirSync(checkout.outside)).toEqual(["marker"]);
-}
-
-describe("accepted output directories", () => {
-  test("the default", () => {
-    const checkout = new Checkout();
-    expectBuilt(checkout, checkout.run(), DEFAULT_OUT);
   });
 
-  test("an empty LUMINA_OPENCV_OUT is the default", () => {
-    const checkout = new Checkout();
-    expectBuilt(checkout, checkout.run(""), DEFAULT_OUT);
+  describe("check_output_path only compares text", () => {
+    const root = "/checkout";
+    const accepted = [
+      "/checkout/build/wasm/opencv", "/checkout/build/opencv", "/checkout/build/a/b/c", "/checkout/build/..x",
+      "/checkout/build/a..b/.c", "/checkout/build/a b",
+    ];
+    const refused = [
+      "", "/", "//", "///", ".", "..", " ", "~", "~/opencv", "build/opencv", "./build/opencv", "../outside",
+      "/checkout", "/checkout/", "/checkout/build", "/checkout/build/", "/checkout/build//", "/checkout/build/.",
+      "/checkout/build/..", "/checkout/build/a/..", "/checkout/build/a/../b", "/checkout/build/../../outside",
+      "/checkout/build/./a", "/checkout/build/a/.", "/checkout/build//a", "/checkout/build/a//b", "/checkout/build/a/",
+      "/checkout//build/a", "//checkout/build/a", "/checkout/../checkout/build/a", "/checkout/./build/a",
+      "/checkout/build2/a", "/checkout/buil", "/checkout2/build/a", "/CHECKOUT/build/a", "/checkout/BUILD/a",
+      "/checkout/native/wasm/opencv", "/other/build/a", "/*/build/a", "/checkout/*/a", "/checkou?/build/a",
+      " /checkout/build/a", "\n/checkout/build/a", "x/checkout/build/a",
+    ];
+
+    test("accepted and refused paths", async () => {
+      requireCheckedScript();
+      const sandbox = await newSandbox();
+      const before = snapshot(join(sandbox.base, "allowed/case"));
+      for (const out of accepted) {
+        const { status, stdout, stderr, commands } = call(sandbox, "check_output_path", root, out);
+        expect({ out, status, stdout, stderr, commands }).toEqual({ out, status: 0, stdout: "", stderr: "", commands: [] });
+      }
+      for (const out of refused) {
+        const { status, stdout, stderr, commands } = call(sandbox, "check_output_path", root, out);
+        expect({ out, status, stdout, commands }).toEqual({ out, status: 1, stdout: "", commands: [] });
+        expect(stderr).toContain("LUMINA_OPENCV_OUT");
+      }
+      // A wrong root must never accept anything.
+      for (const wrong of ["", "/", "checkout", "/checkout/", "/checkout/."]) {
+        expect([wrong, call(sandbox, "check_output_path", wrong, `${wrong}/build/a`).status]).toEqual([wrong, 1]);
+      }
+      expect(snapshot(join(sandbox.base, "allowed/case"))).toEqual(before);
+    }, 120_000);
   });
 
-  test.each(["build/opencv", "build/test/opencv-off", "build/a/b/c", "build/..x", "build/a..b/.c"])("%s", (out) => {
-    const checkout = new Checkout();
-    expectBuilt(checkout, checkout.run(join(checkout.repo, out)), out);
-  });
+  describe("check_no_links only tests for links", () => {
+    const out = "build/a/b";
+    const links = ["build", "build/a", out, ...WRITTEN.map((name) => `${out}/${name}`)];
 
-  test("existing directories and files from an earlier build", () => {
-    const checkout = new Checkout();
-    for (const name of ["source/old", "cv/old", "install/old", "downloads/old", "binding/old"]) {
-      checkout.create(`${DEFAULT_OUT}/${name}`, "old");
-    }
-    checkout.create(`${DEFAULT_OUT}/opencv.stamp`, "old");
-    checkout.create(`${DEFAULT_OUT}/opencv.mjs`, "old");
-    expectBuilt(checkout, checkout.run(), DEFAULT_OUT);
-  });
+    test("links at every level, to every kind of target", async () => {
+      requireCheckedScript();
+      for (const target of ["directory", "file", "missing", "same"]) {
+        for (const link of links) {
+          const sandbox = await newSandbox();
+          const repo = join(sandbox.caseDir, "repo");
+          const other = join(sandbox.caseDir, "outside");
+          mkdirSync(other);
+          writeFileSync(join(other, "file"), "keep");
+          mkdirSync(dirname(join(repo, link)), { recursive: true });
+          symlinkSync(
+            { directory: other, file: join(other, "file"), missing: join(other, "missing"), same: "." }[target]!,
+            join(repo, link),
+          );
+          const before = snapshot(sandbox.caseDir);
+          const { status, stdout, stderr, commands } = call(sandbox, "check_no_links", repo, join(repo, out));
+          expect({ status, stdout, stderr, commands }).toEqual({
+            status: 1, stdout: "", stderr: `refusing to use a symbolic link: ${join(repo, link)}\n`, commands: [],
+          });
+          expect(snapshot(sandbox.caseDir)).toEqual(before);
+        }
+      }
+    }, 300_000);
 
-  test("the default, from another directory and through a link to the checkout", () => {
-    const checkout = new Checkout();
-    symlinkSync(checkout.repo, join(checkout.base, "case/link"));
-    const script = join(checkout.base, "case/link", SCRIPT_DIR, "build.sh");
-    expectBuilt(checkout, checkout.run(undefined, checkout.outside, script), DEFAULT_OUT);
-  });
-});
-
-describe("refused output directories", () => {
-  test.each([
-    ["build/ itself", (c: Checkout) => join(c.repo, "build")],
-    ["build/ itself with a slash", (c: Checkout) => `${c.repo}/build/`],
-    ["build/ itself with a dot", (c: Checkout) => `${c.repo}/build/.`],
-    ["the checkout", (c: Checkout) => c.repo],
-    ["a source directory", (c: Checkout) => join(c.repo, SCRIPT_DIR)],
-    ["a directory that starts with build", (c: Checkout) => join(c.repo, "build2/opencv")],
-    ["outside the checkout", (c: Checkout) => c.outside],
-    ["the root directory", () => "/"],
-    ["two slashes", () => "//"],
-    ["a relative path", () => "build/opencv"],
-    ["a relative path with a dot", () => "./build/opencv"],
-    ["a relative path with dots", () => "../outside"],
-    ["one dot", () => "."],
-    ["a tilde", () => "~/opencv"],
-    ["a space", () => " "],
-    ["dots out of build/", (c: Checkout) => `${c.repo}/build/../../outside`],
-    ["dots to build/ itself", (c: Checkout) => `${c.repo}/build/a/..`],
-    ["dots that stay in build/", (c: Checkout) => `${c.repo}/build/a/../b`],
-    ["dots before build/", (c: Checkout) => `${c.repo}/../repo/build/opencv`],
-    ["a dot in the path", (c: Checkout) => `${c.repo}/build/./opencv`],
-    ["an empty part", (c: Checkout) => `${c.repo}/build//opencv`],
-    ["a slash at the end", (c: Checkout) => `${c.repo}/build/opencv/`],
-    ["a space before the path", (c: Checkout) => ` ${c.repo}/build/opencv`],
-    ["a path in other case", (c: Checkout) => `${c.repo}/BUILD/opencv`],
-    ["a pattern", (c: Checkout) => `${c.base}/case/*/build/opencv`],
-  ] as const)("%s", (_name, path) => {
-    const checkout = new Checkout();
-    checkout.create("build/a");
-    expectRefused(checkout, () => checkout.run(path(checkout)), "LUMINA_OPENCV_OUT");
-  });
-
-  test("a path through a link to the checkout", () => {
-    const checkout = new Checkout();
-    symlinkSync(checkout.repo, join(checkout.base, "case/link"));
-    const out = join(checkout.base, "case/link/build/opencv");
-    expectRefused(checkout, () => checkout.run(out), "LUMINA_OPENCV_OUT");
-  });
-});
-
-describe("symbolic links", () => {
-  const written = [
-    "source", "cv", "install", "downloads", "binding", "opencv.stamp", "opencv.mjs", "opencv.wasm",
-    "configure.log", "build.log", "install.log", "binding-configure.log",
-  ];
-  const cases: [string, string | undefined][] = [
-    ["build", undefined], ["build/wasm", undefined], [DEFAULT_OUT, undefined],
-    ...written.map((name): [string, undefined] => [`${DEFAULT_OUT}/${name}`, undefined]),
-    ["build", "build/a/b"], ["build/a", "build/a/b"], ["build/a/b", "build/a/b"],
-    ["build/a/b/source", "build/a/b"], ["build/a/b/binding", "build/a/b"],
-  ];
-
-  describe.each([
-    ["to a directory outside", (c: Checkout) => c.outside],
-    ["to a missing target", (c: Checkout) => join(c.outside, "missing")],
-    ["to a directory in the checkout", (c: Checkout) => join(c.repo, "tools")],
-    ["to a file outside", (c: Checkout) => join(c.outside, "marker")],
-    ["with a relative target", () => "."],
-  ] as const)("%s", (_name, target) => {
-    test.each(cases)("%s (LUMINA_OPENCV_OUT: %s)", (link, out) => {
-      const checkout = new Checkout();
-      checkout.link(link, target(checkout));
-      expectRefused(
-        checkout, () => checkout.run(out && join(checkout.repo, out)),
-        `symbolic link: ${join(checkout.repo, link)}`,
-      );
+    test("no links", async () => {
+      requireCheckedScript();
+      const sandbox = await newSandbox();
+      const repo = join(sandbox.caseDir, "repo");
+      for (const create of [false, true]) {
+        if (create) for (const name of WRITTEN) mkdirSync(join(repo, out, name), { recursive: true });
+        const { status, stderr, commands } = call(sandbox, "check_no_links", repo, join(repo, out));
+        expect({ status, stderr, commands }).toEqual({ status: 0, stderr: "", commands: [] });
+      }
     });
   });
-});
 
-test("every rm in the scripts stops if its variable is empty", () => {
-  for (const name of ["build.sh", "compile.sh"]) {
-    const lines = readFileSync(join(ROOT, SCRIPT_DIR, name), "utf8").split("\n")
-      .filter((line) => /(^|[\s;&|({])rm\s/.test(line.replace(/#.*$/, "")));
-    expect(lines.length).toBeGreaterThan(0);
-    for (const line of lines) {
-      const variables = line.match(/\$\{?\w+[^}\s"]*\}?/g) ?? [];
-      expect(variables.length).toBeGreaterThan(0);
-      for (const variable of variables) expect(variable).toMatch(/^\$\{\w+:\?\}$/);
+  describe("the complete script", () => {
+    /** A checkout in the test directory. Nothing in it is a real source file except the scripts. */
+    async function newCheckout(): Promise<{ sandbox: ScriptSandbox; repo: string; run: (out?: string) => SandboxResult }> {
+      requireCheckedScript();
+      const sandbox = await newSandbox();
+      const repo = join(sandbox.caseDir, "repo");
+      for (const name of [`${SCRIPT_DIR}/hal`, `${SCRIPT_DIR}/patches`, "tools", "third_party/opencv5"]) {
+        mkdirSync(join(repo, name), { recursive: true });
+      }
+      mkdirSync(join(sandbox.caseDir, "outside"));
+      writeFileSync(join(repo, SCRIPT_DIR, "hal/test.hpp"), "");
+      writeFileSync(join(repo, SCRIPT_DIR, "patches/0001-test.patch"), "");
+      // The real file changes PATH, which must only have the replacement commands.
+      writeFileSync(join(repo, "tools/env.sh"), "");
+      return {
+        sandbox, repo,
+        run: (out) => {
+          // This function can only get paths below the test directory, or the default.
+          if (out !== undefined && out !== "" && !out.startsWith(`${sandbox.caseDir}/`)) {
+            throw new Error("The complete script only runs with paths in the test directory");
+          }
+          return sandbox.run(
+            [join(repo, SCRIPT_DIR, "build.sh")], out === undefined ? {} : { LUMINA_OPENCV_OUT: out },
+          );
+        },
+      };
     }
-  }
-});
 
-test("the scripts have valid syntax", () => {
-  for (const name of ["build.sh", "compile.sh"]) {
-    const result = spawnSync("/bin/bash", ["-n", join(ROOT, SCRIPT_DIR, name)], { encoding: "utf8" });
-    expect([result.status, result.stderr]).toEqual([0, ""]);
-  }
+    test.each([
+      ["the default", undefined, DEFAULT_OUT],
+      ["an empty LUMINA_OPENCV_OUT", "", DEFAULT_OUT],
+      ["another directory below build/", "build/test/opencv-off", "build/test/opencv-off"],
+    ] as const)("builds in %s", async (_name, value, out) => {
+      const { sandbox, repo, run } = await newCheckout();
+      const result = run(value === undefined || value === "" ? value : join(repo, value));
+      expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: "" });
+      expect(result.commands.filter(([name]) => name === "REFUSED")).toEqual([]);
+      const target = join(repo, out);
+      const deleted = result.commands.filter(([name]) => name === "rm")
+        .flatMap(([, ...args]) => args.filter((arg) => !arg.startsWith("-")));
+      expect(deleted.sort()).toEqual(DELETED.map((name) => `${target}/${name}`).sort());
+      const directories = result.commands.flatMap(([name, ...args]) => {
+        const after = (option: string) => [args[args.indexOf(option) + 1]];
+        if (name === "tar") return after("-C");
+        if (name === "patch") return after("-d");
+        if (name === "emcmake") return after("-B");
+        if (name === "cmake") return [args[1]];
+        return name === "mkdir" ? args.filter((arg) => arg !== "-p") : [];
+      });
+      expect(directories.length).toBeGreaterThan(5);
+      for (const path of directories) expect(`${path}/`.startsWith(`${target}/`)).toBe(true);
+      expect(readFileSync(join(target, "opencv.mjs"), "utf8")).toBe("mjs\n");
+      expect(readdirSync(join(sandbox.caseDir, "outside"))).toEqual([]);
+    }, 60_000);
+
+    test.each([
+      ["a directory outside the checkout", (c: string) => `${c}/outside`, null],
+      ["build/ itself", (c: string) => `${c}/repo/build`, null],
+      ["dots out of build/", (c: string) => `${c}/repo/build/../../outside`, null],
+      ["a link to the checkout", (c: string) => `${c}/link/build/opencv`, ["link", "repo"]],
+      ["a linked build directory", (c: string) => `${c}/repo/build/opencv`, ["repo/build", "../outside"]],
+      ["a linked output directory", (c: string) => `${c}/repo/build/opencv`, ["repo/build/opencv", "../../outside"]],
+      ["a linked source directory", (c: string) => `${c}/repo/build/opencv`, ["repo/build/opencv/source", "../../../outside"]],
+      ["a linked binding directory", (c: string) => `${c}/repo/build/opencv`, ["repo/build/opencv/binding", "../../../outside"]],
+    ] as const)("refuses %s before it does anything", async (_name, path, link) => {
+      const { sandbox, run } = await newCheckout();
+      if (link !== null) {
+        mkdirSync(dirname(join(sandbox.caseDir, link[0])), { recursive: true });
+        symlinkSync(link[1], join(sandbox.caseDir, link[0]));
+      }
+      const before = snapshot(sandbox.caseDir);
+      const { status, stderr, commands } = run(path(sandbox.caseDir));
+      // `dirname` is the only command before the checks. It only changes text.
+      expect(commands.filter(([name]) => name !== "dirname")).toEqual([]);
+      expect(snapshot(sandbox.caseDir)).toEqual(before);
+      expect(status).toBe(1);
+      expect(stderr).toMatch(/LUMINA_OPENCV_OUT|refusing to use a symbolic link/);
+    }, 60_000);
+  });
 });
