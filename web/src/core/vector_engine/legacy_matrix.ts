@@ -18,7 +18,7 @@
 import { LinAlgError } from "../../engine/errors.ts";
 import { fma } from "../../lib/fma.ts";
 import { pyFloatFromString, pyStrip } from "../../lib/py_builtins.ts";
-import { radians } from "../../lib/py_math.ts";
+import { numpyCos, numpySin, radians } from "../../lib/py_math.ts";
 import { GEOSException, type Geometry, Polygon, affineTransform } from "../../wasm/geos.ts";
 import { WS, splitNumbers } from "./legacy_support.ts";
 
@@ -178,8 +178,8 @@ export function parseSvgTransform(text: string | null): Matrix3 {
       m[4] = second ?? m[0];
     } else if (name === "rotate") {
       const angle = radians(first ?? 0);
-      const cos = Math.cos(angle);
-      const sin = Math.sin(angle);
+      const cos = numpyCos(angle);
+      const sin = numpySin(angle);
       m[0] = cos;
       m[1] = -sin;
       m[3] = sin;
