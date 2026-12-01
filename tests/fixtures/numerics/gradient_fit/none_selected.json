@@ -20,7 +20,7 @@
    },
    "status": 200,
    "response": {
-    "session_id": "<varies>",
+    "session_id": "<varies:session:1>",
     "status": "ok",
     "message": "Gradient card Stage A material extracted successfully",
     "stage_a_params_url": "<varies>",
@@ -447,7 +447,7 @@
    "request": {
     "call": "save-gradient-card-material",
     "form": {
-     "session_id": "<the last extraction>",
+     "session_id": "<varies:session:1>",
      "material_name": "Normal"
     }
    },
@@ -495,7 +495,7 @@
      "kind": "lumina_stage_a_material",
      "material_name": "Normal",
      "brand": null,
-     "material_profile_id": "<varies>",
+     "material_profile_id": "<varies:profile:1>",
      "created_at": "<varies>",
      "updated_at": "<varies>",
      "stage_a_params_file": "stage_A_parameters.json",
@@ -1118,7 +1118,7 @@
    },
    "status": 200,
    "response": {
-    "session_id": "<varies>",
+    "session_id": "<varies:session:2>",
     "status": "ok",
     "message": "Gradient card Stage A material extracted successfully",
     "stage_a_params_url": "<varies>",
@@ -1545,7 +1545,7 @@
    "request": {
     "call": "save-gradient-card-material",
     "form": {
-     "session_id": "<the last extraction>",
+     "session_id": "<varies:session:2>",
      "material_name": "Other"
     }
    },
@@ -1615,7 +1615,7 @@
      "kind": "lumina_stage_a_material",
      "material_name": "Normal",
      "brand": null,
-     "material_profile_id": "<varies>",
+     "material_profile_id": "<varies:profile:1>",
      "created_at": "<varies>",
      "updated_at": "<varies>",
      "stage_a_params_file": "stage_A_parameters.json",
@@ -2214,7 +2214,7 @@
      "kind": "lumina_stage_a_material",
      "material_name": "Other",
      "brand": null,
-     "material_profile_id": "<varies>",
+     "material_profile_id": "<varies:profile:2>",
      "created_at": "<varies>",
      "updated_at": "<varies>",
      "stage_a_params_file": "stage_A_parameters.json",

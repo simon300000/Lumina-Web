@@ -11,8 +11,10 @@ The choices inside the server are not visible, so the original functions run aga
 the same input. Their results must equal those of the server (asserted) and then give the trace: the
 samples of each orientation, every _fit_component() call, all scores and the run selection.
 
-Values that differ between runs (times, random ids, URLs) are replaced by "<varies>". Blocks that occur
-more than once are stored once under "shared" and referred to as {"$shared": name}.
+Times and URLs are replaced by "<varies>". Ids made by a run are numbered in the order in which they
+first appear in the case ("<varies:profile:1>", "<varies:session:1>"), so equal ids keep the same name.
+Fixed values from our own input are kept. Blocks that occur more than once are stored once under
+"shared" and referred to as {"$shared": name}.
 
 The cases were chosen after their author had seen an exploration of the original with permuted SVDs
 (which inputs change). No TypeScript of least_squares or of this workflow existed. All data is
@@ -40,8 +42,9 @@ from PIL import Image
 CASE, PORT, LIBRARY, OUT = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
 API = f"http://127.0.0.1:{PORT}/api/extractor"
 FIXED_TIME = "2026-01-01T00:00:00+00:00"
-VARIES = {"generated_at", "captured_at", "captured_at_anchor", "aggregated_at", "created_at", "updated_at", "session_id",
-          "material_profile_id"}
+FIXED_PROFILE, NO_SESSION = "profile_0", "missing"  # ids of our own input
+TIMES = {"generated_at", "captured_at", "captured_at_anchor", "aggregated_at", "created_at", "updated_at"}
+IDS = {"session_id": "session", "material_profile_id": "profile"}
 SHARED = {"fit_samples", "samples", "sample_boxes", "kit_manifest", "spec"}
 
 deterministic()
@@ -49,6 +52,7 @@ saved = np.load(FIXTURES / "numerics" / "least_squares" / "stability_inputs.npz"
 client = httpx.Client(trust_env=False, timeout=300)
 shared: dict[str, Any] = {}
 arrays: dict[str, np.ndarray] = {}
+ids: dict[str, str] = {}  # id of this run -> its name in the references
 steps: list[dict[str, Any]] = []
 cell_values: dict[bytes, np.ndarray] = {}  # the linear values behind a photo
 session: dict[str, Any] = {}  # what the server keeps for the last extraction
@@ -57,8 +61,11 @@ session: dict[str, Any] = {}  # what the server keeps for the last extraction
 
 
 def tidy(value: Any, key: str = "") -> Any:
-    if key in VARIES and isinstance(value, str) and value != FIXED_TIME:
+    if key in TIMES and isinstance(value, str) and value != FIXED_TIME:
         return "<varies>"
+    if key in IDS and isinstance(value, str) and value not in (FIXED_PROFILE, NO_SESSION):
+        kind = f"<varies:{IDS[key]}:"
+        return ids.setdefault(value, f"{kind}{sum(name.startswith(kind) for name in ids.values()) + 1}>")
     if key.endswith("_url") and isinstance(value, str):
         return "<varies>"
     if isinstance(value, float) and not np.isfinite(value):
@@ -79,15 +86,16 @@ def tidy(value: Any, key: str = "") -> Any:
 
 
 def same(a: Any, b: Any, path: str = "") -> None:
-    """Asserts that two JSON values are equal, apart from values that vary between runs."""
+    """Asserts that two JSON values are equal, apart from times and ids made by a run. Fixed ids count."""
     a, b = json.loads(json.dumps(a)), json.loads(json.dumps(b))
 
     def check(x: Any, y: Any, where: str) -> None:
         if isinstance(x, dict) and isinstance(y, dict):
             assert x.keys() == y.keys(), (where, x.keys() ^ y.keys())
             for k in x:
-                if k not in VARIES:
-                    check(x[k], y[k], f"{where}/{k}")
+                if k in TIMES or (k in IDS and not {FIXED_PROFILE, NO_SESSION} & {x[k], y[k]}):
+                    continue
+                check(x[k], y[k], f"{where}/{k}")
         elif isinstance(x, list) and isinstance(y, list):
             assert len(x) == len(y), where
             for i, (p, q) in enumerate(zip(x, y, strict=True)):
@@ -289,14 +297,13 @@ def extract(name: str, photos: tuple[bytes, bytes], *, manual: str | None = None
 
 
 def save(name: str, *, target: str | None = None, mode: str | None = None, trace: bool = True) -> None:
-    form = {"session_id": session.get("id", "missing"), "material_name": name}
+    form = {"session_id": session.get("id", NO_SESSION), "material_name": name}
     if target:
         form["target_directory_name"] = target
     if mode:
         form["save_mode"] = mode
     response = client.post(f"{API}/save-gradient-card-material", data=form)
-    request = {"call": "save-gradient-card-material",
-               "form": {**form, "session_id": "<the last extraction>" if "id" in session else "missing"}}
+    request = {"call": "save-gradient-card-material", "form": tidy(form)}
     files = library()
     if not trace:
         record(request, response, server_files=tidy(files))
@@ -338,7 +345,7 @@ def material_zip(directory: str, runs: list[dict[str, Any]], params: dict[str, A
     """A material archive in the app's own layout, with runs built by the original code."""
     archive = {
         "schema_version": "1.1", "kind": "lumina_stage_a_material", "material_name": directory, "brand": None,
-        "material_profile_id": "profile_0", "created_at": FIXED_TIME, "updated_at": FIXED_TIME,
+        "material_profile_id": FIXED_PROFILE, "created_at": FIXED_TIME, "updated_at": FIXED_TIME,
         "stage_a_params_file": "stage_A_parameters.json", "fit_summary": runs[-1]["fit_summary"],
         "material_summary": {k: v for k, v in runs[-1]["material_summary"].items() if k != "fit_samples"},
         "source": runs[-1]["source"], "verification_count": len(runs), "verification_runs": runs,
@@ -463,6 +470,7 @@ CASES = {"normal_auto": normal_auto, "history": history, "k60": k60, "uniform": 
          "none_selected": none_selected, "close_scores": close_scores, "import_merge": import_merge, "errors": errors}
 assert library() == {}, "the material library must be empty"
 CASES[CASE]()
+assert not [i for i in ids if i in json.dumps([steps, shared])], "an id is left in another field"
 save_json(OUT / f"{CASE}.json", {"case": CASE, "about": (CASES[CASE].__doc__ or "").strip(), "steps": steps, "shared": shared})
 if arrays:
     save_npz(OUT / f"{CASE}.npz", **arrays)

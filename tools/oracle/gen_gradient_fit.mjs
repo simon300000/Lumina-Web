@@ -7,8 +7,10 @@
 //
 // Each case gets its own original server (run.sh server, only 127.0.0.1) with a new, empty data
 // directory, because saved materials affect each other. gen_gradient_fit.py sends the requests.
-// The server is stopped after its case. Nothing is deleted.
-import { spawn } from 'node:child_process';
+// The server is stopped after its case. Before that, its listening address and its child processes are
+// recorded, and afterwards the run fails if the address was another one or a process is still there.
+// Only the server's own process and its descendants are looked at. Nothing is deleted.
+import { spawn, spawnSync } from 'node:child_process';
 import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,6 +42,27 @@ function start(name, data, ...command) {
   return { child, exited };
 }
 
+/** Child processes of this server, with their own children. */
+function descendants(pid) {
+  const children = spawnSync('/usr/bin/pgrep', ['-P', String(pid)], { encoding: 'utf8' }).stdout.split('\n').filter(Boolean).map(Number);
+  return children.flatMap((child) => [child, ...descendants(child)]);
+}
+
+/** Addresses on which this one process listens. */
+const listening = (pid) =>
+  spawnSync('/usr/sbin/lsof', ['-nP', '-a', '-p', String(pid), '-iTCP', '-sTCP:LISTEN', '-Fn'], { encoding: 'utf8' })
+    .stdout.split('\n').filter((line) => line.startsWith('n')).map((line) => line.slice(1));
+
+function alive(pid) {
+  try {
+    process.kill(pid, 0); // checks only, sends no signal
+    return true;
+  } catch (error) {
+    if (error.code === 'ESRCH') return false;
+    throw error;
+  }
+}
+
 const healthy = async () => {
   try {
     return (await fetch(`http://127.0.0.1:${PORT}/api/health`, { signal: AbortSignal.timeout(1000) })).ok;
@@ -53,6 +76,7 @@ for (const name of cases) {
   const data = `${run}-${name}`;
   const server = start(`${name}.server`, data, 'server', String(PORT));
   let stopped = null;
+  let children = [];
   void server.exited.then((code) => (stopped = code));
   try {
     const deadline = Date.now() + 120_000;
@@ -61,13 +85,22 @@ for (const name of cases) {
       if (Date.now() > deadline) throw new Error(`the server of ${name} did not start`);
       await new Promise((done) => setTimeout(done, 250));
     }
+    const addresses = listening(server.child.pid);
+    console.log(`${name}: server ${server.child.pid} listens on ${addresses.join(' ')}`);
+    if (addresses.join() !== `127.0.0.1:${PORT}`) throw new Error(`the server of ${name} listens elsewhere`);
     const client = start(name, run, 'python', 'tools/oracle/gen_gradient_fit.py', name, String(PORT), join(dataRoot, data, 'materials'), out);
     const code = await client.exited;
     console.log(`${name}: exit ${code}`);
     if (code !== 0) throw new Error(`${name} failed, see ${logs}`);
   } finally {
-    if (stopped === null) server.child.kill('SIGTERM');
+    if (stopped === null) {
+      children = descendants(server.child.pid);
+      server.child.kill('SIGTERM');
+    }
     console.log(`${name}: server stopped (${await server.exited})`);
+    const left = [server.child.pid, ...children].filter(alive);
+    console.log(`${name}: child processes [${children}], still running [${left}]`);
+    if (left.length) process.exitCode = 1;
   }
 }
 

@@ -33,7 +33,7 @@
      "kind": "lumina_stage_a_material",
      "material_name": "Mean",
      "brand": null,
-     "material_profile_id": "<varies>",
+     "material_profile_id": "profile_0",
      "created_at": "2026-01-01T00:00:00+00:00",
      "updated_at": "2026-01-01T00:00:00+00:00",
      "stage_a_params_file": "stage_A_parameters.json",
@@ -332,7 +332,7 @@
    },
    "status": 200,
    "response": {
-    "session_id": "<varies>",
+    "session_id": "<varies:session:1>",
     "status": "ok",
     "message": "Gradient card Stage A material extracted successfully",
     "stage_a_params_url": "<varies>",
@@ -767,7 +767,7 @@
    "request": {
     "call": "save-gradient-card-material",
     "form": {
-     "session_id": "<the last extraction>",
+     "session_id": "<varies:session:1>",
      "material_name": "Mean",
      "target_directory_name": "Mean",
      "save_mode": "merge"
@@ -833,7 +833,7 @@
      "kind": "lumina_stage_a_material",
      "material_name": "Mean",
      "brand": null,
-     "material_profile_id": "<varies>",
+     "material_profile_id": "profile_0",
      "created_at": "2026-01-01T00:00:00+00:00",
      "updated_at": "<varies>",
      "stage_a_params_file": "stage_A_parameters.json",
