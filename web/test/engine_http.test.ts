@@ -93,7 +93,7 @@ async function send(request: EngineRequest): Promise<{ status: number; allow: st
     return { status: response.status, allow: null, body: JSON.parse(response.body as string) as unknown };
   } catch (error) {
     if (error instanceof HTTPException) {
-      return { status: error.statusCode, allow: error.headers?.Allow ?? null, body: { detail: error.detail } };
+      return { status: error.status_code, allow: error.headers?.Allow ?? null, body: { detail: error.detail } };
     }
     if (error instanceof RequestValidationError) return { status: 422, allow: null, body: { detail: error.issues } };
     throw error;
@@ -134,7 +134,7 @@ describe("router", () => {
     const parent = new APIRouter("/api");
     parent.include(child);
     const request = createRequest({ method: "GET", url: "/api/child/1" });
-    await expect(dispatch(parent.routes, request)).rejects.toMatchObject({ statusCode: 403, detail: "denied" });
+    await expect(dispatch(parent.routes, request)).rejects.toMatchObject({ status_code: 403, detail: "denied" });
   });
 });
 
