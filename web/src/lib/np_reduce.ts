@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND BSD-3-Clause
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
-// numpy.sum, mean, std, average, cross, dot, matmul, linalg.norm and einsum("ij,ij->i"). Results are
-// bit-identical to NumPy 2.5.5 on macOS arm64, except for matmul() and for long vectors in dot() and
+// numpy.sum, mean, std, average, add.reduceat, cross, dot, matmul, linalg.norm and
+// einsum("ij,ij->i"). Results are bit-identical to NumPy 2.5.5 on macOS arm64, except for matmul() and for long vectors in dot() and
 // norm() without an axis.
 //
 // The order of the additions is visible in the results. It depends on the memory layout of the
 // input, not only on the axis, so pass the layout that the array has in NumPy.
 //
 // Ported from NumPy 2.5.5 (https://github.com/numpy/numpy), numpy/_core/src/:
-// umath/{loops_utils.h.src,reduction.c} and
+// umath/{loops_utils.h.src,reduction.c,ufunc_object.c} and
 // multiarray/{nditer_constr.c,nditer_api.c,einsum_sumprod.c.src};
 // numpy/_core/_methods.py, numpy/lib/_function_base_impl.py and numpy/linalg/_linalg.py:
 // Copyright (c) 2005-2025, NumPy Developers. BSD-3-Clause, see THIRD_PARTY_NOTICES.md.
@@ -486,6 +486,32 @@ export function rowDots(a: Float64Array, b: Float64Array, cols: 2 | 3): Float64A
     // NumPy adds in two lanes: values 0 and 2, and value 1.
     const first = a[p] * b[q];
     out[i] = (cols === 3 ? fma(a[p + 2], b[q + 2], first) : first) + a[p + 1] * b[q + 1];
+  }
+  return out;
+}
+
+/**
+ * numpy.add.reduceat(a, starts, axis=0) of a float64 (N, cols) array in C order. Each segment goes from its
+ * start to the next one, and the last segment to the end. The starts must increase strictly and be valid rows.
+ */
+export function addReduceat(a: Float64Array, starts: ArrayLike<number>, cols: number): Float64Array {
+  const rows = a.length / cols;
+  if (!(a instanceof Float64Array) || !Number.isInteger(rows) || starts.length === 0) {
+    throw new RangeError("addReduceat() needs float64 rows and at least one start");
+  }
+  for (let s = 0, previous = -1; s < starts.length; previous = starts[s++]) {
+    if (!(Number.isInteger(starts[s]) && starts[s] > previous && starts[s] < rows)) {
+      throw new RangeError("addReduceat() needs starts that increase strictly and are valid rows");
+    }
+  }
+  const out = new Float64Array(starts.length * cols);
+  for (let s = 0; s < starts.length; s++) {
+    const start = starts[s];
+    const others = (s + 1 < starts.length ? starts[s + 1] : rows) - start - 1;
+    for (let c = 0; c < cols; c++) {
+      // Not one pairwise sum: the first value is added last.
+      out[s * cols + c] = a[start * cols + c] + pairwiseSum(a, (start + 1) * cols + c, others, cols);
+    }
   }
   return out;
 }
