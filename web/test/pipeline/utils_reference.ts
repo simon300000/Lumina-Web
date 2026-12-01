@@ -20,7 +20,7 @@ export interface Case {
 }
 
 const url = new URL("../../../tests/fixtures/rasterpipe/utils/cases.json", import.meta.url);
-const reference = pyJsonLoads(readFileSync(url, "utf8")) as { seconds: string; cases: Case[] };
+const reference = pyJsonLoads(readFileSync(url, "utf8")) as unknown as { seconds: string; cases: Case[] };
 export const SECONDS = reference.seconds;
 export const cases = reference.cases;
 
@@ -50,7 +50,7 @@ export function expected(value: any): any {
   if (isTagged(value, "$float")) return SPECIAL[value.$float];
   if (isTagged(value, "$array")) {
     const { dtype, shape, data } = value.$array;
-    const items = dtype.endsWith("64") ? data.map((x: any) => BigInt(x)) : data.map(Number);
+    const items = dtype === "int64" || dtype === "uint64" ? data.map((x: any) => BigInt(x)) : data.map(Number);
     return new Nd(dtype, shape, TYPES[dtype].from(items));
   }
   if (isTagged(value, "$dict")) return new Map(value.$dict.map(([k, v]: [string, any]) => [k, expected(v)]));
@@ -96,7 +96,7 @@ function expectArray(actual: any, nd: Nd, path: string): void {
     const [height, width, channels = 1] = nd.shape;
     expect([actual.height, actual.width, actual.channels], `${path}: shape`).toEqual([height, width, channels]);
   } else {
-    expect([actual.length], `${path}: shape`).toEqual(nd.shape);
+    expect([(actual as any).length], `${path}: shape`).toEqual(nd.shape);
   }
   if (nd.dtype === "bool") expect(Array.from(data as ArrayLike<number>).every((x) => x === 0 || x === 1), path).toBe(true);
   expect(Array.from(data as ArrayLike<number>), `${path}: values`).toEqual(Array.from(nd.data as ArrayLike<number>));

@@ -19,7 +19,7 @@ export function isDict(value: unknown): value is Record<string, any> {
 
 /** `for item in value`; the elements of a typed array, like those of a NumPy array. */
 export function iterate(value: any): any[] {
-  return ArrayBuffer.isView(value) && !(value instanceof DataView) ? Array.from(value as ArrayLike<unknown>) : pyIterate(value);
+  return ArrayBuffer.isView(value) && !(value instanceof DataView) ? Array.from(value as unknown as ArrayLike<unknown>) : pyIterate(value);
 }
 
 /** `container[key] = value`. Python's error text for other containers. */
