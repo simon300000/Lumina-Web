@@ -23,6 +23,9 @@
 #   ORACLE_ENV   extra "NAME=value NAME=value" settings passed to the process; it cannot
 #                change the temporary directory
 #
+# No font directory can be read, listed or looked up (see font_rules.sh), so upstream's use of
+# system fonts (resvg with <text>, Pillow's truetype search) is not covered by the references.
+#
 # Each run gets its own temporary directory in <data>/tmp, used for TMPDIR, TEMP, TMP and
 # OPENCV_TEMP_PATH. (OpenCV ignores TMPDIR: its HDR encoder would use /tmp, which is not
 # writable here.) Runs never delete these directories.
@@ -54,7 +57,7 @@ data="$build/data/${ORACLE_DATA:-$mode}$variant"
 case "$mode" in
   python|server) copy="$build/upstream" ;;
   pytest) copy="$build/upstream-tests" ;;
-  *) sed -n '3,29s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+  *) sed -n '3,32s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac
 # Check names and links before creating anything: this part still runs outside the sandbox.
 name="$(basename "$data")"
@@ -104,6 +107,11 @@ profile="(version 1)(allow default)
 for port in $(scutil --proxy 2>/dev/null | awk '/Port :/ {print $3}' | sort -u); do
   profile="$profile(deny network-outbound (remote ip \"localhost:$port\"))"
 done
+
+# Added last, so that no earlier rule can allow these directories again.
+. tools/oracle/font_rules.sh
+profile="$profile$(font_rules /Library/Fonts /System/Library/Fonts /System/Library/AssetsV2 \
+  /Network/Library/Fonts "$data/home/Library/Fonts")"
 
 threads="${ORACLE_THREADS:-1}"
 settings=(
