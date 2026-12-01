@@ -234,7 +234,8 @@ test("submits a calibration and keeps the token out of all storage and logs", as
   for (const form of forms) {
     community.inject({ kind: "status", status: 429, body: JSON.stringify({ detail: form }) });
     const reply = await call(page, "GET", `${API}/history`);
-    expect(reply).toMatchObject({ status: 429, body: { detail: expect.stringContaining("***") as string } });
+    expect(reply.status).toBe(429);
+    expect(reply.body.detail).toContain("***");
     replies.push(JSON.stringify(reply));
   }
   community.materials.push({ revision_id: "echo", status: "pending", note: forms });
