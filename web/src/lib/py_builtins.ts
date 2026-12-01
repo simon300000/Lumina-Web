@@ -147,7 +147,7 @@ export function pyStr(value: unknown): string {
   return typeof value === "string" ? value : pyRepr(value);
 }
 
-function pyTypeName(value: unknown): string {
+export function pyTypeName(value: unknown): string {
   if (value === null || value === undefined) return "NoneType";
   if (typeof value === "boolean") return "bool";
   if (typeof value === "string") return "str";
@@ -338,4 +338,13 @@ export function pyGetItem(mapping: any, key: string): any {
   }
   if (!Object.prototype.hasOwnProperty.call(mapping, key)) throw pyKeyError(key);
   return mapping[key];
+}
+
+/** Python `round(x)` (half to even) for a float, as an integer-valued number. */
+export function pyRoundInt(value: number): number {
+  const floor = Math.floor(value);
+  const diff = value - floor;
+  if (diff < 0.5) return floor;
+  if (diff > 0.5) return floor + 1;
+  return floor % 2 === 0 ? floor : floor + 1;
 }
