@@ -1,0 +1,36 @@
+{
+ "about": "First of the three repeats of the phase 1 random comparisons (random_comparison.repeat_of_earlier_runs in rules.json): code of numerics-image at 177646c1, unchanged. It proves nothing about other commits. The runs after lib-common is in main and after the new formats are connected are recorded separately.",
+ "time": "2026-12-02 04:41:21 to 04:42:42 (+0800). The load was 44 at the start, so the time is not a performance result.",
+ "reference": "Pillow 13.0.0, only through tools/oracle/run.sh python at imageformats c7c98c4b, which contains main 0cfe9e1e (the stricter sandbox). As in the first runs, PIL is imported alone, so pillow-heif is not registered.",
+ "web": {
+  "commit": "177646c14ac0f68dba9dfbed4e2a8e25e07beaf0, with a clean worktree before and after the runs",
+  "imagecodec_mjs_sha256": "6c71ccd8eefd46975b50399311303cf3540a2ea7f7ae9f9f1a94b9acc5d39663",
+  "imagecodec_wasm_sha256": "0759ce3ec09cb5cc224d3bfd5694b211aeb94e9405f914c955bcf332eab16a02",
+  "module_note": "The module was not built again. The wasm file is from 02:47:19, 22 seconds before 75c80482, the last commit up to 177646c1 that changed native/wasm/imagecodec, was made. Git does not prove that it was built from the committed files."
+ },
+ "scripts": "The files had been deleted. Their full text was still in the session record of the agent that wrote them and was extracted by a script. The only change is that fuzz.ts takes the directory of files.npz as an argument. Steps, seeds and counts are unchanged. The old case files no longer exist, so nothing proves that the inputs are identical to the old ones, but all counts are equal. The scripts are not in Git.",
+ "sha256": {
+  "fuzz.py": "74e88d7bb6bf12ee92207762a6bfea476bb32fa1910d5298d4efcf69ad7afeb5",
+  "fuzz.ts": "00262d7e2b8ef0419e4f5c5232c6c6400edbb514b402530ceb92e191c61be8aa",
+  "opfuzz.py": "0f5c1aacaa5f0f866721165988b7373f528586302e3c36de2a1109753098cd29",
+  "opfuzz.ts": "325e7f5989ef209a66434b6216aa5f28bc8505c52fc88ddd9b7d385b88c2fe5f",
+  "files.npz of 76218f2a": "8d149bf2e0edb6cdf5f591ed4d54bd244727f25135a1a7bf46b4becf1374a0f5",
+  "files.npz of 177646c1": "45cb80a3edc251ed412ae1719215441ddaea4f7ed4d2a96661e1ba8258ab4345",
+  "tools/oracle/run.sh": "fb3b5c841b3e81b907ceff1c9331e6133c0afd3f07fae5767233114b4949c812"
+ },
+ "commands": {
+  "reference": ["tools/oracle/run.sh python build/repeat/fuzz.py FIXTURE OUT SEED PER_FILE", "tools/oracle/run.sh python build/repeat/opfuzz.py OUT SEED ITERATIONS"],
+  "web": ["node --experimental-transform-types --no-warnings build/repeat/fuzz.ts CASES FIXTURE", "node --experimental-transform-types --no-warnings build/repeat/opfuzz.ts CASES"],
+  "exit_codes": "Recorded for each command. The Web scripts also exit with 0 when they find differences, so their printed differences were checked too. The logs have no line with DIFFERENT, no Python traceback and no crash. Most of the other output is libtiff's messages about damaged files."
+ },
+ "damaged_files": [
+  {"seed": 77, "per_file": 16, "fixture": "76218f2a", "recorded_cases": 5387, "cases": 5387, "differences": 0, "reference_exit": 0, "web_exit": 0, "cases_sha256": "88aa2092d31f3dc14264f60c22c5a27042e1ba32c7357f502092f6e7653fea1e"},
+  {"seed": 4242, "per_file": 90, "fixture": "76218f2a", "recorded_cases": 30300, "cases": 30300, "differences": 0, "reference_exit": 0, "web_exit": 0, "cases_sha256": "30e1c281e43a9fb496276c6e07eddd75166967b70f3ac96ec71dfed4b6942caf"},
+  {"seed": 909, "per_file": 60, "fixture": "177646c1", "recorded_cases": 20989, "cases": 20989, "differences": 0, "reference_exit": 0, "web_exit": 0, "cases_sha256": "664b61a22dc24832a8b4c0a634c489ba90cd4279c8f4490654e498960c00cf08"}
+ ],
+ "operations": [
+  {"seed": 5, "iterations": 900, "recorded_operations": 3600, "operations": 3600, "resize": 1800, "rotate": 900, "draw": 900, "differences": 0, "reference_exit": 0, "web_exit": 0, "cases_sha256": "503114e7e7260b801eab39b02da4f4b31796435f6dd0cb7e0b95bcdda23f7c84"},
+  {"seed": 31, "iterations": 500, "recorded_operations": 2000, "operations": 2000, "resize": 1000, "rotate": 500, "draw": 500, "differences": 0, "reference_exit": 0, "web_exit": 0, "cases_sha256": "4acc976845d4dfdcbc1479748216fddb3e5e28e3e5b8547adbc5510622263bf9"}
+ ],
+ "first_runs": "Not acceptance evidence, because the reference ran outside the sandbox. They include earlier versions: seed 77 first had 5 differences and seed 4242 had 1. Both had 0 after fixes to the Web code."
+}
