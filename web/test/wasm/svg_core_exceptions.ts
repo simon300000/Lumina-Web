@@ -2,19 +2,18 @@
 
 /**
  * Cases where WebAssembly is outside the comparison rules for the macOS arm64 wheel. The test
- * requires this list to be exact, and requires all of these cases to pass against the Linux
- * x86-64 wheel. So the two official wheels disagree in the same cases.
+ * requires this list to be exact, and requires all of these cases to pass against the macOS
+ * x86-64 wheel (run with Rosetta 2). So the two official wheels disagree in the same cases.
  */
 
 /**
- * Cause: fused multiply-add. Clang combines a*b+c on arm64, and the macOS wheel contains 713 such
- * instructions. x86-64 wheels and WebAssembly do not use them. In a local macOS arm64 build of the
- * same source with -ffp-contract=off, all 47 cases pass against Linux x86-64.
- * - Most contain a half-circle arc whose radii are too small and are scaled up. PlutoVG computes its
- *   float32 sweep as either just below or just above 180 degrees, so ceil() gives 8 or 9 curves.
- * - A rotated document gets a bounding box that differs by one float32 rounding step (1.3e-7).
- * - The others are nearly singular or microscopic by design, or self-intersecting shapes where an
- *   extra collinear point appears.
+ * Cause: fused multiply-add. Clang combines a*b+c on arm64, and the cp312 macOS arm64 wheel
+ * contains 563 such instructions. The x86-64 wheel and WebAssembly contain none. In a local macOS
+ * arm64 build of the same source with -ffp-contract=off, all 47 cases pass against macOS x86-64.
+ * Most contain the same arc with radii that are too small and are scaled up to a half circle.
+ * PlutoVG splits arcs with ceil(sweep / 22.5 degrees) in float32, so it creates 8 curves on one
+ * architecture and 9 on the other. The others are nearly singular or microscopic shapes, one
+ * transformed document, and random shapes in which some intersection points differ.
  */
 export const FMA_CASES: readonly string[] = [
   "analyze:svg-core fixtures:cancel-plus-narrow-nonzero-1e-06/strokes",
@@ -67,10 +66,10 @@ export const FMA_CASES: readonly string[] = [
 ];
 
 /**
- * Cause: long double has 53 mantissa bits on macOS arm64, 64 on Linux x86-64 and 113 here. These
+ * Cause: long double has 53 mantissa bits on macOS arm64, 64 on macOS x86-64 and 113 here. These
  * inputs are exact ties in double arithmetic but not with more bits (for example 0.5 / 3 * 3), or
  * hole sizes that equal the threshold after rounding to double. They still fail in the macOS build
- * without FMA. WebAssembly rounds the same way as Linux x86-64.
+ * without FMA. WebAssembly rounds the same way as macOS x86-64.
  */
 export const LONG_DOUBLE_CASES: readonly string[] = [
   "regions:generated:half-scaled/0",

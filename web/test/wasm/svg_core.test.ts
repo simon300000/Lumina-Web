@@ -1,8 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * Compares svg-core WebAssembly with the official 0.3.5 wheels for macOS arm64, macOS x86-64
- * (run with Rosetta 2) and Linux x86-64 (run in QEMU without hardware acceleration), and checks that the thread count never changes a result. The rules are in svg_core_compare.ts.
+ * Compares svg-core WebAssembly with the official 0.3.5 wheels, and checks that the thread count
+ * never changes a result. The rules are in svg_core_compare.ts. Native references:
+ *
+ * - macOS arm64, and macOS x86-64 run with Rosetta 2 (tools/oracle/macos-x86_64/run.sh).
+ * - Supplement: "Linux x86_64 (QEMU TCG)", only for the small and medium cases. It comes from one
+ *   completed run on 2026-12-02 (02:01:58-02:05:55 UTC+8) and cannot be regenerated, because the
+ *   QEMU setup was removed afterwards. If a committed case changes, remove its Linux result and
+ *   list that case as not verified on Linux. Versions, checked against that run:
+ *     cases.json.gz  ff321e82, SHA-256 ffcd411a...; later only split into small and medium
+ *     scripts        svg_core_reference.py from ff321e82; QEMU run.py from aa20ba6c
+ *     full output    SHA-256 c1d37d26...; the committed file is its difference from macOS arm64
+ *     wheel          lumina_svg_core-0.3.5-cp312-cp312-manylinux_2_28_x86_64.whl,
+ *                    SHA-256 4b02437a0dc58d232e34ed74dc81027add40bbb1da24c7902baeb759fd55c179
+ *     guest          Debian 13 genericcloud amd64 20261130-2678 (SHA-512 f5bb8e84...), Linux
+ *                    6.12.118, glibc 2.41, CPython 3.12.16, NumPy 2.5.5
+ *     emulator       QEMU 11.1.4, TCG, CPU model Haswell-noTSX
+ *
+ * Not verified: other cases (including all large ones) on Linux, Windows, and real x86-64
+ * hardware. Times from Rosetta 2 or QEMU are not performance results.
  */
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -54,6 +71,8 @@ function compareAll(cases: Cases, references: Record<string, Reference>) {
   return failures;
 }
 
+const LINUX = "linux-x86_64.json.gz";
+
 /** A platform file may only store the cases that differ from macOS arm64. */
 function references(directory: URL): Record<string, Reference> {
   const mac = load<Reference>(directory, "darwin-arm64.json.gz");
@@ -69,24 +88,24 @@ function references(directory: URL): Record<string, Reference> {
   return {
     macArm64: mac,
     macX86: complete("darwin-x86_64.json.gz"),
-    linuxX86: complete("linux-x86_64.json.gz"),
+    ...(exists(directory, LINUX) ? { linuxX86: complete(LINUX) } : {}),
   };
 }
 
-const COMPLETE = ["cases.json.gz", "darwin-arm64.json.gz", "darwin-x86_64.json.gz", "linux-x86_64.json.gz"];
+const COMPLETE = ["cases.json.gz", "darwin-arm64.json.gz", "darwin-x86_64.json.gz"];
 
 /** The x86-64 wheels have no exceptions. The arm64 exceptions must be exact for these cases. */
-function checkPlatforms(directory: URL): void {
+function checkPlatforms(directory: URL, platforms: string[]): void {
   const cases = load<Cases>(directory, "cases.json.gz");
   const native = references(directory);
-  for (const [name, mantissaBits] of [["macArm64", 53], ["macX86", 64], ["linuxX86", 64]] as const) {
-    expect(native[name]!.meta).toMatchObject({
-      svg_core: "0.3.5", source_dirty: false, long_double_mantissa_bits: mantissaBits,
+  expect(Object.keys(native)).toEqual(platforms);
+  for (const [name, reference] of Object.entries(native)) {
+    expect(reference.meta).toMatchObject({
+      svg_core: "0.3.5", source_dirty: false, long_double_mantissa_bits: name === "macArm64" ? 53 : 64,
     });
   }
   const failures = compareAll(cases, native);
-  expect(failures.linuxX86).toEqual({});
-  expect(failures.macX86).toEqual({});
+  for (const name of platforms.slice(1)) expect(failures[name], name).toEqual({});
   const ids = [...cases.analyze, ...cases.regions, ...cases.holes].map((test) => test.id);
   expect(Object.keys(failures.macArm64!).sort()).toEqual(ids.filter((id) => exceptions.has(id)).sort());
 }
@@ -104,13 +123,17 @@ describe("svg-core", () => {
     expect(wasmMemoryBytes()).toBe(svgCoreMemoryBytes());
   });
 
-  it("matches both x86-64 wheels everywhere, and macOS arm64 except in the known cases", () => {
-    checkPlatforms(SMALL);
+  it("matches the x86-64 wheels everywhere, and macOS arm64 except in the known cases", () => {
+    checkPlatforms(SMALL, ["macArm64", "macX86", "linuxX86"]);
   }, TIMEOUT);
 
-  for (const [name, directory] of [["medium", MEDIUM], ["large", LARGE]] as const) {
-    it.skipIf(!COMPLETE.every((file) => exists(directory, file)))(`matches all platforms for ${name} results`, () => {
-      checkPlatforms(directory);
+  // The Linux run did not include the large cases.
+  for (const [name, directory, platforms] of [
+    ["medium", MEDIUM, ["macArm64", "macX86", "linuxX86"]],
+    ["large", LARGE, ["macArm64", "macX86"]],
+  ] as const) {
+    it.skipIf(!COMPLETE.every((file) => exists(directory, file)))(`matches ${platforms.join(", ")} for ${name} results`, () => {
+      checkPlatforms(directory, [...platforms]);
     }, TIMEOUT);
   }
 
