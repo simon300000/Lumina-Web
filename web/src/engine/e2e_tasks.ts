@@ -37,6 +37,7 @@ const tasks = {
     const results = await context.map("e2e.add", payloads, (item) => [item.a.buffer as ArrayBuffer]);
     return { threads: context.threads, values: results.map((result) => result[0]) };
   },
+  "e2e.decode": async () => (await import("./e2e_decoders")).decodeForTest,
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {
     const writer = await openFileWriter();
