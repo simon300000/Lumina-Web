@@ -172,7 +172,9 @@ describe("interrupted changes", () => {
       }
       return transaction;
     });
-    await expect(installArchive()).rejects.toThrow();
+    await expect(installArchive()).rejects.toThrow(
+      new sync.LutRegistryPackageError("LUT install failed: [Errno 28] No space left on device"),
+    );
     vi.restoreAllMocks();
     expect(await libraryFiles()).toEqual(before);
   });
@@ -245,7 +247,8 @@ describe("routes", () => {
   async function request(method: string, path: string, body?: unknown): Promise<[number, any]> {
     const url = new URL(path, "http://localhost/api/lut-registry/");
     const response: HttpResponse = await handleRequest({
-      method, path: url.pathname, query: url.searchParams, headers: new Headers(), signal: new AbortController().signal,
+      method, path: url.pathname, query: url.searchParams, signal: new AbortController().signal,
+      headers: new Headers({ "content-type": "application/json" }),
       body: body === undefined ? null : { kind: "text", text: JSON.stringify(body) },
     });
     return [response.status, JSON.parse(response.body as string)];
@@ -300,12 +303,19 @@ describe("routes", () => {
     expect(calls).toMatchObject({ invalidations: 0, downloads: [] });
   });
 
-  test.each([
-    ["GET", "catalog?limit=0"], ["GET", "catalog?offset=-1"], ["GET", "catalog?refresh=maybe"], ["GET", "previews"],
-    ["GET", `previews?${"lut_id=a&".repeat(25)}`], ["POST", "install", { lut_id: "", revision_id: "r" }],
-    ["POST", "install", { ...identity, account_id: "a".repeat(201) }], ["POST", "restore", { ...identity, lut_id: "a".repeat(501) }],
-  ])("%s %s rejects invalid values", async (method, path, body?: unknown) => {
-    expect((await request(method, path, body))[0]).toBe(422);
+  test.each<[method: string, path: string, field: string, type: string, body?: unknown]>([
+    ["GET", "catalog?limit=0", "limit", "greater_than_equal"],
+    ["GET", "catalog?offset=-1", "offset", "greater_than_equal"],
+    ["GET", "catalog?refresh=maybe", "refresh", "bool_parsing"],
+    ["GET", "previews", "lut_id", "missing"],
+    ["GET", `previews?${"lut_id=a&".repeat(25)}`, "lut_id", "too_long"],
+    ["POST", "install", "lut_id", "string_too_short", { lut_id: "", revision_id: "r" }],
+    ["POST", "install", "account_id", "string_too_long", { ...identity, account_id: "a".repeat(201) }],
+    ["POST", "restore", "lut_id", "string_too_long", { ...identity, lut_id: "a".repeat(501) }],
+  ])("%s %s rejects an invalid %s: %s", async (method, path, field, type, body) => {
+    const [status, { detail }] = await request(method, path, body);
+    expect(status).toBe(422);
+    expect(detail).toMatchObject([{ loc: [method === "GET" ? "query" : "body", field], type }]);
     expect(requests).toEqual([]);
   });
 });
