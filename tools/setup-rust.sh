@@ -16,14 +16,14 @@ esac
 [ "$RUSTUP_HOME" = "$T/rustup" ] && [ "$CARGO_HOME" = "$T/cargo" ]
 
 if [ "$("$CARGO_HOME/bin/rustup" --version 2>/dev/null | cut -d' ' -f2)" != "$RUSTUP" ]; then
-  mkdir -p "$T/dl"
-  init="$T/dl/rustup-init-$RUSTUP-$HOST"
-  [ -f "$init" ] || curl -fL --retry 3 -o "$init" "https://static.rust-lang.org/rustup/archive/$RUSTUP/$HOST/rustup-init"
-  echo "$SHA  $init" | shasum -a 256 -c - >/dev/null || { echo "checksum mismatch: $init" >&2; rm -f "$init"; exit 1; }
-  # rustup-init decides what to do from its file name.
-  run="$(mktemp -d "$T/dl/rustup.XXXXXX")"; trap 'rm -rf "$run"' EXIT
-  cp "$init" "$run/rustup-init"; chmod +x "$run/rustup-init"
-  RUSTUP_INIT_SKIP_PATH_CHECK=yes TMPDIR="$run" "$run/rustup-init" -y --no-modify-path --profile minimal --default-toolchain none
+  # rustup-init decides what to do from its file name, so it has its own fixed directory.
+  dir="$T/dl/rustup-$RUSTUP-$HOST"
+  mkdir -p "$dir/tmp"
+  [ -f "$dir/rustup-init" ] || curl -fL --retry 3 -o "$dir/rustup-init" \
+    "https://static.rust-lang.org/rustup/archive/$RUSTUP/$HOST/rustup-init"
+  echo "$SHA  $dir/rustup-init" | shasum -a 256 -c - >/dev/null || { echo "checksum mismatch: $dir/rustup-init" >&2; exit 1; }
+  chmod +x "$dir/rustup-init"
+  RUSTUP_INIT_SKIP_PATH_CHECK=yes TMPDIR="$dir/tmp" "$dir/rustup-init" -y --no-modify-path --profile minimal --default-toolchain none
 fi
 "$CARGO_HOME/bin/rustup" set auto-self-update disable
 "$CARGO_HOME/bin/rustup" toolchain install "$RUST" --profile minimal --target "$TARGET" --no-self-update

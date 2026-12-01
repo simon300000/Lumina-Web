@@ -8,7 +8,17 @@ here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
 cd "$root"; . tools/env.sh
 jobs="${JOBS:-6}"
 deps="$root/build/deps/libraw"; out="$root/build/wasm/libraw"
-mkdir -p "$deps" "$out"
+mkdir -p "$deps" "$out" "$deps/tmp"
+export TMPDIR="$deps/tmp"
+
+# Deletes a directory that this script creates again. Only paths below this module's build directory.
+clean() {
+  case "${1:?}" in
+    *..*) ;;
+    "${root:?}"/build/deps/libraw/?*) rm -rf "${1:?}"; return ;;
+  esac
+  echo "refusing to delete: $1" >&2; exit 1
+}
 
 fetch() { # name url sha256 destination
   local file="$LUMINA_TOOLCHAIN_DIR/dl/$1"
@@ -17,11 +27,12 @@ fetch() { # name url sha256 destination
     curl -fL --retry 3 -o "$file.$$" "$2" && mv "$file.$$" "$file"
   fi
   echo "$3  $file" | shasum -a 256 -c - >/dev/null || { echo "checksum mismatch: $file" >&2; exit 1; }
-  rm -rf "$4"; mkdir -p "$4"; tar -xzf "$file" -C "$4" --strip-components=1
+  clean "$4"; mkdir -p "$4"; tar -xzf "$file" -C "$4" --strip-components=1
 }
 fetch heicraw/LibRaw-b93f6e45.tar.gz \
   https://github.com/LibRaw/LibRaw/archive/b93f6e45c194f5df9b02a43b1af9a54b4f41f33f.tar.gz \
   95df0a1e14ada99595632ca4556082fe4653cf74ce21ebdfb2f1d8729cab323d "$deps/libraw"
+for patch in "$here"/patches/*.patch; do patch -s -p1 --fuzz=0 -d "$deps/libraw" < "$patch"; done
 fetch heicraw/libjpeg-turbo-3.1.3.tar.gz \
   https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.1.3/libjpeg-turbo-3.1.3.tar.gz \
   075920b826834ac4ddf97661cc73491047855859affd671d52079c6867c1c6c0 "$deps/jpeg-source"
@@ -32,7 +43,7 @@ flags="-O3 -fno-fast-math -ffile-prefix-map=$root=. -fwasm-exceptions -sWASM_LEG
 common=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS_RELEASE=-DNDEBUG -DCMAKE_CXX_FLAGS_RELEASE=-DNDEBUG
   "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags")
 
-rm -rf "$deps/jpeg" "$deps/jpeg-install" "$deps/build"
+clean "$deps/jpeg"; clean "$deps/jpeg-install"; clean "$deps/build"
 emcmake cmake -S "$deps/jpeg-source" -B "$deps/jpeg" "${common[@]}" \
   -DCMAKE_INSTALL_PREFIX="$deps/jpeg-install" -DCMAKE_INSTALL_LIBDIR=lib -DENABLE_SHARED=OFF \
   -DWITH_SIMD=OFF -DWITH_TURBOJPEG=OFF -DWITH_JPEG8=ON -DWITH_TOOLS=OFF -DWITH_TESTS=OFF \
@@ -45,6 +56,5 @@ emcmake cmake -S "$here" -B "$deps/build" "${common[@]}" \
   "-DCMAKE_C_COMPILER_LAUNCHER=$fma" "-DCMAKE_CXX_COMPILER_LAUNCHER=$fma" \
   -DLIBRAW_DIR="$deps/libraw" -DZLIB_DIR="$deps/zlib" -DJPEG_DIR="$deps/jpeg-install" > "$deps/configure.log"
 cmake --build "$deps/build" -j "$jobs"
-rm -f "$out"/libraw.*
 cp "$deps/build/libraw.js" "$deps/build/libraw.wasm" "$out/"
 (cd "$out" && ls -l && shasum -a 256 libraw.*)

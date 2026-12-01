@@ -15,7 +15,7 @@ foreach(name adler32 crc32 inffast inflate inftrees uncompr zutil)
 endforeach()
 
 add_executable(libraw binding.cpp ${SOURCES} ${ZLIB_SOURCES})
-target_include_directories(libraw PRIVATE ${LIBRAW_DIR} ${ZLIB_DIR} ${JPEG_DIR}/include)
+target_include_directories(libraw PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${LIBRAW_DIR} ${ZLIB_DIR} ${JPEG_DIR}/include)
 target_compile_definitions(libraw PRIVATE
   LIBRAW_NODLL USE_ZLIB USE_JPEG USE_JPEG8 USE_X3FTOOLS USE_6BY9RPI)
 target_compile_options(libraw PRIVATE -w)
