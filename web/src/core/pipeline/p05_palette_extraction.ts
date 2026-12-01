@@ -4,7 +4,6 @@
 
 import { getLogger } from "../../api/structured_logging";
 import { pyGetItem } from "../../lib/py_builtins";
-import { pyFloat } from "../../lib/python_json";
 import { setDefault, setItem } from "./pipeline_context";
 import { extractColorPalette } from "./pipeline_utils";
 
@@ -23,7 +22,7 @@ export function run<T extends Record<string, any>>(ctx: T): T {
 
   setItem(ctx, "cache", cache);
   const elapsed = (performance.now() - t0) / 1000;
-  setItem(setDefault(ctx, "_preview_timings", {}), "p05_s", pyFloat(elapsed));
+  setItem(setDefault(ctx, "_preview_timings", {}), "p05_s", elapsed);
   log.debug(`palette_extraction done: ${elapsed.toFixed(3)}s`, {
     event: "p05_palette_extraction_done",
     duration_ms: Math.round(elapsed * 1000 * 1000) / 1000,

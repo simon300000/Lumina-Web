@@ -6,9 +6,10 @@
 // _resolve_color_mode_from_size (they need the LUT loader and ColorMode), and detect_image_type (it needs
 // config.ModelingMode, and the only caller is a re-export in core/converter.py).
 //
-// Values follow lib/python_json.ts: an integral number is an int, a float is a PyFloat or a number that is not
-// integral. Tuples are arrays. Dicts are plain objects, except where the order of keys that look like
-// numbers matters: generate_auto_height_map returns a Map.
+// Floats are plain numbers (a PyFloat does not survive structuredClone); whoever writes JSON text decides
+// between 1 and 1.0 from the field. Tuples are arrays. Dicts are plain objects, except where the order of
+// keys that look like numbers matters: generate_auto_height_map returns a Map. An input PyFloat is accepted
+// as a number and never put in a result.
 
 import { getLogger } from "../../api/structured_logging";
 import {
@@ -19,7 +20,7 @@ import { sum } from "../../lib/np_reduce";
 import {
   pyBool, pyFloatValue, pyGet, pyGetItem, pyInt, pyLower, pyRound, pyStrip, pyTypeName,
 } from "../../lib/py_builtins";
-import { PyFloat, pyFloat } from "../../lib/python_json";
+import { PyFloat } from "../../lib/python_json";
 import type { ImageArray } from "../../lib/types";
 import { copyValue, indexMismatch, isDict, iterate, setItem } from "./pipeline_context";
 import { countVisibleRgb } from "./processing_ops/color_histogram";
@@ -84,15 +85,16 @@ function luminance(hexColor: unknown): number {
 }
 
 /** Y = 0.299 R + 0.587 G + 0.114 B of `#RRGGBB` (0 to 255). */
-export function calculateLuminance(hexColor: unknown): number | PyFloat {
-  return pyFloat(luminance(hexColor));
+export function calculateLuminance(hexColor: unknown): number {
+  return luminance(hexColor);
 }
 
 export interface PaletteEntry {
   color: [number, number, number];
   hex: string;
   count: number;
-  percentage: number | PyFloat;
+  /** A float in upstream. */
+  percentage: number;
 }
 
 /**
@@ -147,7 +149,7 @@ export function extractColorPalette(previewCache: unknown): PaletteEntry[] {
       color: [r, g, b],
       hex: `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`,
       count,
-      percentage: pyFloat(pyRound((count / totalSolid) * 100, 2)),
+      percentage: pyRound((count / totalSolid) * 100, 2),
     });
   }
   return palette;
@@ -178,7 +180,7 @@ export function generateAutoHeightMap(
   mode: unknown,
   baseThickness: number | bigint | boolean | PyFloat,
   maxReliefHeight: number | bigint | boolean | PyFloat,
-): Map<string, number | PyFloat> {
+): Map<string, number> {
   if (!pyBool(colorList)) return new Map();
   const base = asNumber(baseThickness);
   const maximum = asNumber(maxReliefHeight);
@@ -189,10 +191,10 @@ export function generateAutoHeightMap(
   const yMin = pyMin(luminances);
   const yMax = pyMax(luminances);
 
-  const heights = new Map<string, number | PyFloat>();
+  const heights = new Map<string, number>();
   if (yMax === yMin) {
     const averageHeight = (base + maximum) / 2.0;
-    for (const [color] of colorLuminance) heights.set(color, pyFloat(pyRound(averageHeight, 1)));
+    for (const [color] of colorLuminance) heights.set(color, pyRound(averageHeight, 1));
     log.info("Auto height map used average height", {
       event: "auto_height_map_average_used",
       color_count: iterate(colorList).length,
@@ -207,7 +209,7 @@ export function generateAutoHeightMap(
     const ratio = modeHas(mode, "深色凸起") || modeHas(mode, "Darker Higher") ? 1.0 - normalized : normalized;
     const raw = base + ratio * deltaZ;
     const height = raw > 0.08 ? raw : 0.08;
-    heights.set(color, pyFloat(pyRound(height, 1)));
+    heights.set(color, pyRound(height, 1));
   }
   const values = [...heights.values()].map(asNumber);
   log.info("Auto height map generated", {

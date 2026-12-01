@@ -5,7 +5,7 @@
 import { getLogger } from "../../api/structured_logging";
 import { NotImplementedError, PyTypeError, ValueError } from "../../engine/errors";
 import { pyBool, pyGet, pyGetItem, pyInt, pyStr, pyTypeName } from "../../lib/py_builtins";
-import { PyFloat, pyFloat } from "../../lib/python_json";
+import { PyFloat } from "../../lib/python_json";
 import type { ImageArray } from "../../lib/types";
 import { copyValue, indexMismatch, setDefault, setItem } from "./pipeline_context";
 import { ensureQuantizedImageInCache } from "./pipeline_utils";
@@ -21,6 +21,9 @@ const DEFAULT_GLB_MAX_MESHES = 128;
 const DEFAULT_BED = "256×256 mm";
 
 const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
+
+/** A float that was passed on as it came: a PyFloat becomes a number, so the cache has no class instances. */
+const plain = (value: unknown): any => (value instanceof PyFloat ? value.value : value);
 
 /** One dimension of `np.zeros(shape)`: an int, as NumPy takes it. */
 function dimension(value: unknown): number {
@@ -96,22 +99,22 @@ export function run<T extends Record<string, any>>(ctx: T): T {
   const maskSolid = pyGetItem(ctx, "mask_solid") as ImageArray;
   const targetW = pyGetItem(ctx, "target_w");
   const targetH = pyGetItem(ctx, "target_h");
-  const targetWidthMm = pyGetItem(ctx, "target_width_mm");
+  const targetWidthMm = plain(pyGetItem(ctx, "target_width_mm"));
   const colorLayers = pyGet(ctx, "color_layers");
-  const layerHeightMm = pyGet(ctx, "layer_height_mm");
+  const layerHeightMm = plain(pyGet(ctx, "layer_height_mm"));
   const modelEnable = pyBool(pyGet(ctx, "model_enable", false));
   const modelOnly = pyBool(pyGet(ctx, "model_only", false));
-  const modelThreshold = pyGet(ctx, "model_threshold");
-  const modelMargin = pyGet(ctx, "model_margin");
+  const modelThreshold = plain(pyGet(ctx, "model_threshold"));
+  const modelMargin = plain(pyGet(ctx, "model_margin"));
   const colorConf = pyGetItem(ctx, "color_conf");
   const colorMode = pyGetItem(ctx, "color_mode");
   const modelingMode = pyGet(ctx, "modeling_mode");
   const quantizeColors = pyGetItem(ctx, "quantize_colors");
   const enableCleanup = pyBool(pyGet(ctx, "enable_cleanup", true));
   const highPrecision3dPreview = pyBool(pyGet(ctx, "high_precision_3d_preview", false));
-  const svgPixelsPerMm = pyGet(ctx, "svg_pixels_per_mm");
-  const hueWeight = pyGet(ctx, "hue_weight", new PyFloat(0.0));
-  const chromaGate = pyGet(ctx, "chroma_gate", new PyFloat(15.0));
+  const svgPixelsPerMm = plain(pyGet(ctx, "svg_pixels_per_mm"));
+  const hueWeight = plain(pyGet(ctx, "hue_weight", 0.0));
+  const chromaGate = plain(pyGet(ctx, "chroma_gate", 15.0));
   const useLutConstrained = pyBool(pyGet(ctx, "use_lut_constrained", false));
   const autoDynamicRange = pyBool(pyGet(ctx, "auto_dynamic_range", false));
   const materialSource = pyGet(ctx, "material_source", "lut");
@@ -199,7 +202,7 @@ export function run<T extends Record<string, any>>(ctx: T): T {
   setItem(ctx, "preview_rgba", previewRgba);
   setItem(ctx, "cache", cache);
   const elapsed = (performance.now() - t0) / 1000;
-  setItem(setDefault(ctx, "_preview_timings", {}), "p04_s", pyFloat(elapsed));
+  setItem(setDefault(ctx, "_preview_timings", {}), "p04_s", elapsed);
   log.debug(`cache_building done: ${elapsed.toFixed(3)}s`, {
     event: "p04_cache_building_done",
     duration_ms: Math.round(elapsed * 1000 * 1000) / 1000,
