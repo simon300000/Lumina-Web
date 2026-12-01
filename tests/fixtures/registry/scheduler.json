@@ -1,0 +1,1055 @@
+{
+ "runs": [
+  {
+   "name": "success",
+   "base": "https://mirror.test/public/v1/success",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "{\"catalogs\": {\"luts\": {\"cached\": false, \"channels\": [\"official\", \"community\"], \"configured\": true, \"fetched_at\": \"2026-12-01T08:30:00.123000+00:00\", \"items\": [{\"channel\": \"official\", \"display\": {\"name\": \"a\"}, \"local_exists\": false, \"local_match_path\": null, \"local_state\": \"not_installed\", \"lut_id\": \"a\", \"name\": \"a\"}, {\"channel\": \"official\", \"display\": {\"name\": \"a\"}, \"local_exists\": false, \"local_match_path\": null, \"local_state\": \"not_installed\", \"lut_id\": \"a\", \"name\": \"a\"}], \"source_scope\": \"scope\", \"total\": 2}, \"materials\": {\"cached\": false, \"channels\": [\"official\", \"community\"], \"count\": 3, \"fetched_at\": \"2026-12-01T08:30:00.123000+00:00\", \"limit\": null, \"materials\": [{\"channel\": \"official\", \"material_id\": \"a\"}, {\"channel\": \"official\", \"material_id\": \"a\"}, {\"channel\": \"official\", \"material_id\": \"a\"}], \"offset\": 0, \"schema_version\": \"1.0\", \"source_scope\": \"scope\", \"total_count\": 3}}, \"checked_count\": 5, \"installed_count\": 0}",
+     "logs": [
+      {
+       "level": "info",
+       "message": "Material sync auto refresh completed",
+       "extra": {
+        "event": "material_sync_auto_refresh_done",
+        "reason": "success",
+        "channels": null,
+        "checked_count": 5,
+        "installed_count": 0,
+        "skipped_count": null,
+        "failed_count": null,
+        "catalog_not_modified": false
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/success/materials/catalog.json",
+      "https://mirror.test/public/v1/success/luts/catalog.json"
+     ],
+     "sleeps": []
+    },
+    {
+     "materials": [
+      {
+       "fail": "connect",
+       "reason": "Failed to fetch"
+      }
+     ],
+     "luts": [
+      {
+       "fail": "connect",
+       "reason": "Failed to fetch"
+      }
+     ],
+     "value": "{\"catalogs\": {\"luts\": {\"cached\": true, \"channels\": [\"official\", \"community\"], \"configured\": true, \"fetched_at\": \"2026-12-01T08:30:00.123000+00:00\", \"items\": [{\"channel\": \"official\", \"display\": {\"name\": \"a\"}, \"local_exists\": false, \"local_match_path\": null, \"local_state\": \"not_installed\", \"lut_id\": \"a\", \"name\": \"a\"}, {\"channel\": \"official\", \"display\": {\"name\": \"a\"}, \"local_exists\": false, \"local_match_path\": null, \"local_state\": \"not_installed\", \"lut_id\": \"a\", \"name\": \"a\"}], \"source_scope\": \"scope\", \"total\": 2}, \"materials\": {\"cached\": true, \"channels\": [\"official\", \"community\"], \"count\": 3, \"fetched_at\": \"2026-12-01T08:30:00.123000+00:00\", \"limit\": null, \"materials\": [{\"channel\": \"official\", \"material_id\": \"a\"}, {\"channel\": \"official\", \"material_id\": \"a\"}, {\"channel\": \"official\", \"material_id\": \"a\"}], \"offset\": 0, \"schema_version\": \"1.0\", \"source_scope\": \"scope\", \"total_count\": 3}}, \"checked_count\": 5, \"installed_count\": 0}",
+     "logs": [
+      {
+       "level": "info",
+       "message": "Material sync auto refresh completed",
+       "extra": {
+        "event": "material_sync_auto_refresh_done",
+        "reason": "success",
+        "channels": null,
+        "checked_count": 5,
+        "installed_count": 0,
+        "skipped_count": null,
+        "failed_count": null,
+        "catalog_not_modified": false
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/success/materials/catalog.json",
+      "https://mirror.test/public/v1/success/luts/catalog.json"
+     ],
+     "sleeps": []
+    },
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "x"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "success",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "LUT catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/success/materials/catalog.json",
+      "https://mirror.test/public/v1/success/luts/catalog.json"
+     ],
+     "sleeps": []
+    },
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "{\"catalogs\": {\"luts\": {\"cached\": false, \"channels\": [\"official\", \"community\"], \"configured\": true, \"fetched_at\": \"2026-12-01T08:50:00.123000+00:00\", \"items\": [{\"channel\": \"official\", \"display\": {\"name\": \"a\"}, \"local_exists\": false, \"local_match_path\": null, \"local_state\": \"not_installed\", \"lut_id\": \"a\", \"name\": \"a\"}, {\"channel\": \"official\", \"display\": {\"name\": \"a\"}, \"local_exists\": false, \"local_match_path\": null, \"local_state\": \"not_installed\", \"lut_id\": \"a\", \"name\": \"a\"}], \"source_scope\": \"scope\", \"total\": 2}, \"materials\": {\"cached\": false, \"channels\": [\"official\", \"community\"], \"count\": 3, \"fetched_at\": \"2026-12-01T08:50:00.123000+00:00\", \"limit\": null, \"materials\": [{\"channel\": \"official\", \"material_id\": \"a\"}, {\"channel\": \"official\", \"material_id\": \"a\"}, {\"channel\": \"official\", \"material_id\": \"a\"}], \"offset\": 0, \"schema_version\": \"1.0\", \"source_scope\": \"scope\", \"total_count\": 3}}, \"checked_count\": 5, \"installed_count\": 0}",
+     "logs": [
+      {
+       "level": "info",
+       "message": "Material sync auto refresh completed",
+       "extra": {
+        "event": "material_sync_auto_refresh_done",
+        "reason": "success",
+        "channels": null,
+        "checked_count": 5,
+        "installed_count": 0,
+        "skipped_count": null,
+        "failed_count": null,
+        "catalog_not_modified": false
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/success/materials/catalog.json",
+      "https://mirror.test/public/v1/success/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "already running",
+   "base": "https://mirror.test/public/v1/already-running",
+   "busy": true,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "debug",
+       "message": "Material sync auto refresh skipped because another refresh is running",
+       "extra": {
+        "event": "material_sync_auto_refresh_skipped",
+        "reason": "already running",
+        "skip_reason": "already_running"
+       }
+      }
+     ],
+     "requests": [],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "materials offline",
+   "base": "https://mirror.test/public/v1/materials-offline",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "fail": "connect",
+       "reason": "Failed to fetch"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials offline",
+        "error_type": "MaterialRegistryNetworkError",
+        "error_message": "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry."
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-offline/materials/catalog.json",
+      "https://mirror.test/public/v1/materials-offline/materials/catalog.json"
+     ],
+     "sleeps": [
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "name": "luts offline",
+   "base": "https://mirror.test/public/v1/luts-offline",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "fail": "connect",
+       "reason": "Failed to fetch"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts offline",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "Failed to fetch LUT catalog: Failed to fetch"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-offline/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-offline/luts/catalog.json",
+      "https://mirror.test/public/v1/luts-offline/luts/catalog.json"
+     ],
+     "sleeps": [
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "name": "materials slow",
+   "base": "https://mirror.test/public/v1/materials-slow",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "fail": "timeout",
+       "reason": "The read operation timed out",
+       "text": "{\"schema"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials slow",
+        "error_type": "MaterialRegistryTimeoutError",
+        "error_message": "耗材下载连接超时，请检查网络后重试。 / Material download timed out; check your network and retry."
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-slow/materials/catalog.json",
+      "https://mirror.test/public/v1/materials-slow/materials/catalog.json"
+     ],
+     "sleeps": [
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "name": "luts slow",
+   "base": "https://mirror.test/public/v1/luts-slow",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "fail": "timeout",
+       "reason": "The read operation timed out",
+       "text": "{\"schema"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts slow",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "Failed to fetch LUT catalog: The read operation timed out"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-slow/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-slow/luts/catalog.json",
+      "https://mirror.test/public/v1/luts-slow/luts/catalog.json"
+     ],
+     "sleeps": [
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "name": "materials missing",
+   "base": "https://mirror.test/public/v1/materials-missing",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "status": 404
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials missing",
+        "error_type": "MaterialRegistryNetworkError",
+        "error_message": "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry."
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-missing/materials/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "luts missing",
+   "base": "https://mirror.test/public/v1/luts-missing",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "status": 404
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts missing",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "Failed to fetch LUT catalog: Client error '404 Not Found' for url 'https://mirror.test/public/v1/luts-missing/luts/catalog.json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-missing/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-missing/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "materials denied",
+   "base": "https://mirror.test/public/v1/materials-denied",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "status": 403
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials denied",
+        "error_type": "CatalogAccessDenied",
+        "error_message": "Registry catalog request failed with status 403"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-denied/materials/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "luts denied",
+   "base": "https://mirror.test/public/v1/luts-denied",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "status": 403
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts denied",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "LUT catalog request failed with status 403"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-denied/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-denied/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "materials busy",
+   "base": "https://mirror.test/public/v1/materials-busy",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "status": 429
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials busy",
+        "error_type": "MaterialRegistryNetworkError",
+        "error_message": "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry."
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-busy/materials/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "luts busy",
+   "base": "https://mirror.test/public/v1/luts-busy",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "status": 429
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts busy",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "Failed to fetch LUT catalog: Client error '429 Too Many Requests' for url 'https://mirror.test/public/v1/luts-busy/luts/catalog.json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-busy/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-busy/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "materials server error",
+   "base": "https://mirror.test/public/v1/materials-server-error",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "status": 503
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials server error",
+        "error_type": "MaterialRegistryNetworkError",
+        "error_message": "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry."
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-server-error/materials/catalog.json",
+      "https://mirror.test/public/v1/materials-server-error/materials/catalog.json"
+     ],
+     "sleeps": [
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "name": "luts server error",
+   "base": "https://mirror.test/public/v1/luts-server-error",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "status": 503
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts server error",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "Failed to fetch LUT catalog: Server error '503 Service Unavailable' for url 'https://mirror.test/public/v1/luts-server-error/luts/catalog.json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-server-error/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-server-error/luts/catalog.json",
+      "https://mirror.test/public/v1/luts-server-error/luts/catalog.json"
+     ],
+     "sleeps": [
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "name": "materials not json",
+   "base": "https://mirror.test/public/v1/materials-not-json",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "x"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials not json",
+        "error_type": "ValueError",
+        "error_message": "Material registry catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-not-json/materials/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "luts not json",
+   "base": "https://mirror.test/public/v1/luts-not-json",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "x"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts not json",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "LUT catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-not-json/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-not-json/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "materials bad schema",
+   "base": "https://mirror.test/public/v1/materials-bad-schema",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\":2}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials bad schema",
+        "error_type": "ValueError",
+        "error_message": "Material registry catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-bad-schema/materials/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "luts bad schema",
+   "base": "https://mirror.test/public/v1/luts-bad-schema",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\":2}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts bad schema",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "LUT catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-bad-schema/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-bad-schema/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "materials bad rows",
+   "base": "https://mirror.test/public/v1/materials-bad-rows",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [1], \"items\": [1]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials bad rows",
+        "error_type": "ValueError",
+        "error_message": "Material registry catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-bad-rows/materials/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "luts bad rows",
+   "base": "https://mirror.test/public/v1/luts-bad-rows",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [1], \"items\": [1]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts bad rows",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "LUT catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-bad-rows/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-bad-rows/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "materials invalid utf8",
+   "base": "https://mirror.test/public/v1/materials-invalid-utf8",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "b64": "/w=="
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials invalid utf8",
+        "error_type": "ValueError",
+        "error_message": "Material registry catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-invalid-utf8/materials/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "luts invalid utf8",
+   "base": "https://mirror.test/public/v1/luts-invalid-utf8",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "b64": "/w=="
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts invalid utf8",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "LUT catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-invalid-utf8/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-invalid-utf8/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "materials nan",
+   "base": "https://mirror.test/public/v1/materials-nan",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\":1,\"materials\":[],\"items\":[],\"x\":NaN}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}, {\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "materials nan",
+        "error_type": "ValueError",
+        "error_message": "Material registry catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/materials-nan/materials/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  },
+  {
+   "name": "luts nan",
+   "base": "https://mirror.test/public/v1/luts-nan",
+   "busy": false,
+   "steps": [
+    {
+     "materials": [
+      {
+       "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}, {\"material_id\": \"a\", \"channel\": \"official\"}]}"
+      }
+     ],
+     "luts": [
+      {
+       "text": "{\"schema_version\":1,\"materials\":[],\"items\":[],\"x\":NaN}"
+      }
+     ],
+     "value": "null",
+     "logs": [
+      {
+       "level": "warning",
+       "message": "Material sync auto refresh failed",
+       "extra": {
+        "event": "material_sync_auto_refresh_failed",
+        "reason": "luts nan",
+        "error_type": "LutRegistryRemoteError",
+        "error_message": "LUT catalog response is invalid"
+       }
+      }
+     ],
+     "requests": [
+      "https://mirror.test/public/v1/luts-nan/materials/catalog.json",
+      "https://mirror.test/public/v1/luts-nan/luts/catalog.json"
+     ],
+     "sleeps": []
+    }
+   ]
+  }
+ ],
+ "schedule": {
+  "events": [
+   [
+    "run",
+    "startup"
+   ],
+   [
+    "sleep",
+    21600.0
+   ],
+   [
+    "run",
+    "scheduled"
+   ],
+   [
+    "sleep",
+    21600.0
+   ],
+   [
+    "run",
+    "scheduled"
+   ],
+   [
+    "sleep",
+    21600.0
+   ],
+   [
+    "run",
+    "scheduled"
+   ],
+   [
+    "sleep",
+    21600.0
+   ]
+  ],
+  "logs": [
+   {
+    "level": "info",
+    "message": "Material sync auto refresh scheduled",
+    "extra": {
+     "event": "material_sync_auto_refresh_scheduled",
+     "startup_enabled": true,
+     "interval_s": 21600.0,
+     "task_count": 2
+    }
+   }
+  ],
+  "startup": true,
+  "interval_s": 21600.0
+ }
+}

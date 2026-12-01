@@ -1,0 +1,2309 @@
+[
+ {
+  "name": "status and sources",
+  "steps": [
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": null,
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/目录",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/目录",
+       "luts": "https://mirror.test/目录"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/目录",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/目录",
+       "luts": "https://mirror.test/目录"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "mirror_url"
+       ],
+       "msg": "String should have at most 2048 characters",
+       "type": "string_too_long"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "mode"
+       ],
+       "msg": "Input should be 'default', 'github' or 'mirror'",
+       "type": "literal_error"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "mode"
+       ],
+       "msg": "Input should be 'default', 'github' or 'mirror'",
+       "type": "literal_error"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "mirror_url"
+       ],
+       "msg": "Input should be a valid string",
+       "type": "string_type"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "mirror_url"
+       ],
+       "msg": "Input should be a valid string",
+       "type": "string_type"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "mode"
+       ],
+       "msg": "Input should be 'default', 'github' or 'mirror'",
+       "type": "literal_error"
+      },
+      {
+       "loc": [
+        "body",
+        "mirror_url"
+       ],
+       "msg": "Input should be a valid string",
+       "type": "string_type"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "x"
+       ],
+       "msg": "Extra inputs are not permitted",
+       "type": "extra_forbidden"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "mode"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body"
+       ],
+       "msg": "Input should be a valid dictionary or object to extract fields from",
+       "type": "model_attributes_type"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "github",
+      "mirror_url": "",
+      "error": null,
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "github",
+      "mirror_url": "",
+      "error": null,
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": null,
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": null,
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source",
+    "body": {
+     "detail": "Method Not Allowed"
+    },
+    "status": 405,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/source",
+    "body": {
+     "detail": "Method Not Allowed"
+    },
+    "status": 405,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "name": "settings of a newer version",
+  "steps": [
+   {
+    "op": "settings",
+    "text": "{\"schema_version\": 2, \"mode\": \"mirror\", \"mirror_url\": \"https://mirror.test\"}"
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": "invalid_settings",
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "Unsupported resource source settings. Restore the settings file before changing sources."
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": "invalid_settings",
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "name": "damaged settings",
+  "steps": [
+   {
+    "op": "settings",
+    "text": "{"
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": "invalid_settings",
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
+    },
+    "status": 422,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "name": "large settings",
+  "steps": [
+   {
+    "op": "settings",
+    "text": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 "
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": "invalid_settings",
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "Resource source settings exceed the supported size."
+    },
+    "status": 422,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "name": "null mirror",
+  "steps": [
+   {
+    "op": "settings",
+    "text": "{\"schema_version\": 1, \"mode\": \"mirror\", \"mirror_url\": null}"
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": "invalid_settings",
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "'NoneType' object has no attribute 'strip'"
+    },
+    "status": 422,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "name": "list mode",
+  "steps": [
+   {
+    "op": "settings",
+    "text": "{\"schema_version\": 1, \"mode\": []}"
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": "invalid_settings",
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "detail": "unhashable type: 'list'"
+    },
+    "status": 422,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "name": "check",
+  "steps": [
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/public/v1",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/public/v1",
+       "luts": "https://mirror.test/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The resource source changed. Reload the source settings and retry."
+    },
+    "status": 409,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The resource source changed. Reload the source settings and retry."
+    },
+    "status": 409,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "kind"
+       ],
+       "msg": "Input should be 'materials' or 'luts'",
+       "type": "literal_error"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "expected_url"
+       ],
+       "msg": "Input should be a valid string",
+       "type": "string_type"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "expected_url"
+       ],
+       "msg": "String should have at most 2048 characters",
+       "type": "string_too_long"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "kind"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      },
+      {
+       "loc": [
+        "body",
+        "expected_url"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "x"
+       ],
+       "msg": "Extra inputs are not permitted",
+       "type": "extra_forbidden"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "route",
+    "path": "/materials/catalog.json",
+    "replies": [
+     {
+      "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}]}"
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/luts/catalog.json",
+    "replies": [
+     {
+      "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+     }
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "sourceUrl": "https://mirror.test/public/v1",
+     "state": "ready",
+     "fetchedAt": "2026-12-01T08:30:00.123000+00:00"
+    },
+    "status": 200,
+    "requests": [
+     "https://mirror.test/public/v1/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "sourceUrl": "https://mirror.test/public/v1",
+     "state": "ready",
+     "fetchedAt": "2026-12-01T08:30:00.123000+00:00"
+    },
+    "status": 200,
+    "requests": [
+     "https://mirror.test/public/v1/luts/catalog.json"
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 10000
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "sourceUrl": "https://mirror.test/public/v1",
+     "state": "ready",
+     "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
+    },
+    "status": 200,
+    "requests": [
+     "https://mirror.test/public/v1/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "sourceUrl": "https://mirror.test/public/v1",
+     "state": "ready",
+     "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
+    },
+    "status": 200,
+    "requests": [
+     "https://mirror.test/public/v1/luts/catalog.json"
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/materials/catalog.json",
+    "replies": [
+     {
+      "fail": "connect",
+      "reason": "Failed to fetch"
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/luts/catalog.json",
+    "replies": [
+     {
+      "fail": "connect",
+      "reason": "Failed to fetch"
+     }
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 10000
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "sourceUrl": "https://mirror.test/public/v1",
+     "state": "cached",
+     "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
+    },
+    "status": 200,
+    "requests": [
+     "https://mirror.test/public/v1/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "sourceUrl": "https://mirror.test/public/v1",
+     "state": "cached",
+     "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
+    },
+    "status": 200,
+    "requests": [
+     "https://mirror.test/public/v1/luts/catalog.json"
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/materials/catalog.json",
+    "replies": [
+     {
+      "status": 503
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/luts/catalog.json",
+    "replies": [
+     {
+      "status": 503
+     }
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "sourceUrl": "https://mirror.test/public/v1",
+     "state": "cached",
+     "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
+    },
+    "status": 200,
+    "requests": [
+     "https://mirror.test/public/v1/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "sourceUrl": "https://mirror.test/public/v1",
+     "state": "cached",
+     "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
+    },
+    "status": 200,
+    "requests": [
+     "https://mirror.test/public/v1/luts/catalog.json"
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/materials/catalog.json",
+    "replies": [
+     {
+      "status": 403
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/luts/catalog.json",
+    "replies": [
+     {
+      "status": 401
+     }
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/luts/catalog.json"
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/materials/catalog.json",
+    "replies": [
+     {
+      "text": "x"
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/luts/catalog.json",
+    "replies": [
+     {
+      "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [5]}"
+     }
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/luts/catalog.json"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "check without a saved catalog: {\"fail\": \"connect\", \"reason\": \"Failed to fetch\"}",
+  "steps": [
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/public/v1/offline",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/public/v1/offline",
+       "luts": "https://mirror.test/public/v1/offline"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "route",
+    "path": "/offline/materials/catalog.json",
+    "replies": [
+     {
+      "fail": "connect",
+      "reason": "Failed to fetch"
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/offline/luts/catalog.json",
+    "replies": [
+     {
+      "fail": "connect",
+      "reason": "Failed to fetch"
+     }
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/offline/materials/catalog.json",
+     "https://mirror.test/public/v1/offline/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/offline/luts/catalog.json",
+     "https://mirror.test/public/v1/offline/luts/catalog.json"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "check without a saved catalog: {\"fail\": \"timeout\", \"reason\": \"The read operation timed out\", \"text\": \"{\\\"schema\"}",
+  "steps": [
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/public/v1/slow",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/public/v1/slow",
+       "luts": "https://mirror.test/public/v1/slow"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "route",
+    "path": "/slow/materials/catalog.json",
+    "replies": [
+     {
+      "fail": "timeout",
+      "reason": "The read operation timed out",
+      "text": "{\"schema"
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/slow/luts/catalog.json",
+    "replies": [
+     {
+      "fail": "timeout",
+      "reason": "The read operation timed out",
+      "text": "{\"schema"
+     }
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/slow/materials/catalog.json",
+     "https://mirror.test/public/v1/slow/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/slow/luts/catalog.json",
+     "https://mirror.test/public/v1/slow/luts/catalog.json"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "check without a saved catalog: {\"status\": 404}",
+  "steps": [
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/public/v1/missing",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/public/v1/missing",
+       "luts": "https://mirror.test/public/v1/missing"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "route",
+    "path": "/missing/materials/catalog.json",
+    "replies": [
+     {
+      "status": 404
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/missing/luts/catalog.json",
+    "replies": [
+     {
+      "status": 404
+     }
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/missing/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/missing/luts/catalog.json"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "check without a saved catalog: {\"status\": 429}",
+  "steps": [
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/public/v1/busy",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/public/v1/busy",
+       "luts": "https://mirror.test/public/v1/busy"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "route",
+    "path": "/busy/materials/catalog.json",
+    "replies": [
+     {
+      "status": 429
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/busy/luts/catalog.json",
+    "replies": [
+     {
+      "status": 429
+     }
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/busy/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
+    },
+    "status": 502,
+    "requests": [
+     "https://mirror.test/public/v1/busy/luts/catalog.json"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "the source changes during the check of materials",
+  "steps": [
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/public/v1/change-materials",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/public/v1/change-materials",
+       "luts": "https://mirror.test/public/v1/change-materials"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "route",
+    "path": "/change-materials/materials/catalog.json",
+    "replies": [
+     {
+      "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}]}"
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/change-materials/luts/catalog.json",
+    "replies": [
+     {
+      "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+     }
+    ]
+   },
+   {
+    "op": "change_source",
+    "mode": "github"
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The resource source changed. Retry the check."
+    },
+    "status": 409,
+    "requests": [
+     "https://mirror.test/public/v1/change-materials/materials/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The resource source changed. Reload the source settings and retry."
+    },
+    "status": 409,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "name": "the source changes during the check of luts",
+  "steps": [
+   {
+    "op": "call",
+    "method": "PUT",
+    "path": "/source",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "state": "uninitialized",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "mirror",
+      "mirror_url": "https://mirror.test/public/v1/change-luts",
+      "error": null,
+      "urls": {
+       "materials": "https://mirror.test/public/v1/change-luts",
+       "luts": "https://mirror.test/public/v1/change-luts"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "route",
+    "path": "/change-luts/materials/catalog.json",
+    "replies": [
+     {
+      "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"materials\": [{\"material_id\": \"a\", \"channel\": \"official\"}]}"
+     }
+    ]
+   },
+   {
+    "op": "route",
+    "path": "/change-luts/luts/catalog.json",
+    "replies": [
+     {
+      "text": "{\"schema_version\": 1, \"generated_at\": \"2026-11-30T00:00:00Z\", \"items\": [{\"lut_id\": \"a\", \"channel\": \"official\"}]}"
+     }
+    ]
+   },
+   {
+    "op": "change_source",
+    "mode": "github"
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The resource source changed. Retry the check."
+    },
+    "status": 409,
+    "requests": [
+     "https://mirror.test/public/v1/change-luts/luts/catalog.json"
+    ]
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/source/check",
+    "body": {
+     "detail": "The resource source changed. Reload the source settings and retry."
+    },
+    "status": 409,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "name": "offline collection",
+  "steps": [
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/materials/catalog",
+    "body": {
+     "items": [],
+     "dataset_version": null
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/luts/catalog",
+    "body": {
+     "items": [],
+     "dataset_version": null
+    },
+    "status": 200,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/other/catalog",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "path",
+        "kind"
+       ],
+       "msg": "Input should be 'materials' or 'luts'",
+       "type": "literal_error"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/materials/install",
+    "body": {
+     "detail": "The offline material collection is unavailable"
+    },
+    "status": 404,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/materials/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "resource_id"
+       ],
+       "msg": "String should have at least 1 character",
+       "type": "string_too_short"
+      },
+      {
+       "loc": [
+        "body",
+        "revision_id"
+       ],
+       "msg": "String should have at least 1 character",
+       "type": "string_too_short"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/materials/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "revision_id"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/materials/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "resource_id"
+       ],
+       "msg": "Input should be a valid string",
+       "type": "string_type"
+      },
+      {
+       "loc": [
+        "body",
+        "x"
+       ],
+       "msg": "Extra inputs are not permitted",
+       "type": "extra_forbidden"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/materials/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body"
+       ],
+       "msg": "Input should be a valid dictionary or object to extract fields from",
+       "type": "model_attributes_type"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/luts/install",
+    "body": {
+     "detail": "The offline LUT collection is unavailable"
+    },
+    "status": 404,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/luts/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "resource_id"
+       ],
+       "msg": "String should have at least 1 character",
+       "type": "string_too_short"
+      },
+      {
+       "loc": [
+        "body",
+        "revision_id"
+       ],
+       "msg": "String should have at least 1 character",
+       "type": "string_too_short"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/luts/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "revision_id"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/luts/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "resource_id"
+       ],
+       "msg": "Input should be a valid string",
+       "type": "string_type"
+      },
+      {
+       "loc": [
+        "body",
+        "x"
+       ],
+       "msg": "Extra inputs are not permitted",
+       "type": "extra_forbidden"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/luts/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "body"
+       ],
+       "msg": "Input should be a valid dictionary or object to extract fields from",
+       "type": "model_attributes_type"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/other/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "path",
+        "kind"
+       ],
+       "msg": "Input should be 'materials' or 'luts'",
+       "type": "literal_error"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/other/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "path",
+        "kind"
+       ],
+       "msg": "Input should be 'materials' or 'luts'",
+       "type": "literal_error"
+      },
+      {
+       "loc": [
+        "body",
+        "resource_id"
+       ],
+       "msg": "String should have at least 1 character",
+       "type": "string_too_short"
+      },
+      {
+       "loc": [
+        "body",
+        "revision_id"
+       ],
+       "msg": "String should have at least 1 character",
+       "type": "string_too_short"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/other/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "path",
+        "kind"
+       ],
+       "msg": "Input should be 'materials' or 'luts'",
+       "type": "literal_error"
+      },
+      {
+       "loc": [
+        "body",
+        "revision_id"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/other/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "path",
+        "kind"
+       ],
+       "msg": "Input should be 'materials' or 'luts'",
+       "type": "literal_error"
+      },
+      {
+       "loc": [
+        "body",
+        "resource_id"
+       ],
+       "msg": "Input should be a valid string",
+       "type": "string_type"
+      },
+      {
+       "loc": [
+        "body",
+        "x"
+       ],
+       "msg": "Extra inputs are not permitted",
+       "type": "extra_forbidden"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/other/install",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "path",
+        "kind"
+       ],
+       "msg": "Input should be 'materials' or 'luts'",
+       "type": "literal_error"
+      },
+      {
+       "loc": [
+        "body"
+       ],
+       "msg": "Input should be a valid dictionary or object to extract fields from",
+       "type": "model_attributes_type"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/materials/restore",
+    "body": {
+     "detail": "No material starter resource is available"
+    },
+    "status": 404,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/luts/restore",
+    "body": {
+     "detail": "No LUT starter resource is available"
+    },
+    "status": 404,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "POST",
+    "path": "/other/restore",
+    "body": {
+     "detail": [
+      {
+       "loc": [
+        "path",
+        "kind"
+       ],
+       "msg": "Input should be 'materials' or 'luts'",
+       "type": "literal_error"
+      }
+     ]
+    },
+    "status": 422,
+    "requests": []
+   },
+   {
+    "op": "call",
+    "method": "GET",
+    "path": "/status",
+    "body": {
+     "materials": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "schema_version": 1,
+       "updated_at": "2026-12-01T08:30:00.123000+00:00",
+       "state": "ready",
+       "reason": "no_bundled_seed",
+       "available": false
+      }
+     },
+     "luts": {
+      "configured": true,
+      "provider": "github",
+      "seed": {
+       "schema_version": 1,
+       "updated_at": "2026-12-01T08:30:00.123000+00:00",
+       "state": "ready",
+       "reason": "no_bundled_seed",
+       "available": false
+      }
+     },
+     "source_repository": "https://github.com/lumina-layer-studio/Lumina-materials",
+     "source_settings": {
+      "mode": "default",
+      "mirror_url": "",
+      "error": null,
+      "urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_urls": {
+       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
+       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+      },
+      "default_provider": "github"
+     }
+    },
+    "status": 200,
+    "requests": []
+   }
+  ]
+ }
+]
