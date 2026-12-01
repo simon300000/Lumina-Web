@@ -4,13 +4,13 @@ import { registerError } from "./errors";
 
 /** FastAPI `HTTPException`. The response body is `{"detail": detail}`. */
 export class HTTPException extends Error {
-  readonly statusCode: number;
+  readonly status_code: number;
   readonly detail: unknown;
   readonly headers: Record<string, string> | undefined;
 
-  constructor(statusCode: number, detail: unknown = HTTP_PHRASES[statusCode], headers?: Record<string, string>) {
+  constructor(status_code: number, detail: unknown = HTTP_PHRASES[status_code], headers?: Record<string, string>) {
     super(typeof detail === "string" ? detail : JSON.stringify(detail));
-    this.statusCode = statusCode;
+    this.status_code = status_code;
     this.detail = detail;
     this.headers = headers;
   }

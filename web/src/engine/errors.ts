@@ -4,18 +4,41 @@
  * Named error classes that keep their type and fields when they cross a Worker boundary.
  *
  * Every custom error class must be registered with its Python name. The name must be explicit because
- * minification renames classes:
+ * minification renames classes. Fields keep their Python names, except that JavaScript's `message` is
+ * always Python's `str(error)`.
  *
  *   export class FooError extends CoreError {}
  *   registerError("FooError", FooError);
+ *
+ * JavaScript has no multiple inheritance. For `class FooError(CoreError, RuntimeError)`, extend the first
+ * class and pass the other one, so that `error instanceof RuntimeError` works like `except RuntimeError`:
+ *
+ *   registerError("FooError", FooError, RuntimeError);
  */
 type ErrorClass = abstract new (...args: never[]) => Error;
 
 const registry = new Map<string, ErrorClass>();
+/** Error prototype → prototype of its second Python base class. */
+const secondBases = new Map<object, object>();
 
-export function registerError(name: string, errorClass: ErrorClass): void {
+export function registerError(name: string, errorClass: ErrorClass, secondBase?: typeof BuiltinError): void {
   errorClass.prototype.name = name;
   registry.set(name, errorClass);
+  if (secondBase) secondBases.set(errorClass.prototype as object, secondBase.prototype);
+}
+
+/** Base of the Python built-in errors. It lets `instanceof` include second base classes. */
+export abstract class BuiltinError extends Error {
+  static [Symbol.hasInstance](value: unknown): boolean {
+    const inherits = (item: unknown) => Object.prototype.isPrototypeOf.call(this.prototype, item as object);
+    if (inherits(value)) return true;
+    if (!(value instanceof Error)) return false;
+    for (let item: unknown = Object.getPrototypeOf(value); item; item = Object.getPrototypeOf(item)) {
+      const second = secondBases.get(item);
+      if (second && (second === this.prototype || inherits(second))) return true;
+    }
+    return false;
+  }
 }
 
 export interface SerializedError {
@@ -55,19 +78,19 @@ export function deserializeError(data: SerializedError): Error {
 }
 
 /** Python `ValueError`. Raised inside a schema validator, it becomes a 422 `value_error`. */
-export class ValueError extends Error {}
+export class ValueError extends BuiltinError {}
 registerError("ValueError", ValueError);
 
 /** Python `RuntimeError`. */
-export class RuntimeError extends Error {}
+export class RuntimeError extends BuiltinError {}
 registerError("RuntimeError", RuntimeError);
 
 /** Python `OSError`, including failed or incomplete storage writes. */
-export class OSError extends Error {}
+export class OSError extends BuiltinError {}
 registerError("OSError", OSError);
 
 /** Python `MemoryError`. */
-export class MemoryError extends Error {}
+export class MemoryError extends BuiltinError {}
 registerError("MemoryError", MemoryError);
 
 /** Recognise browser errors for failed ArrayBuffer and WebAssembly memory allocation. */
