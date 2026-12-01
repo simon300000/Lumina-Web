@@ -9,7 +9,9 @@
  * its path is returned. Model XML is parsed while it is decompressed: one mesh at a time is
  * kept in typed arrays until it has been copied into the writer.
  */
-import { formatNativeNozzleSize, getPrinterProfile, listPrinterProfiles, normalizeSlicerSoftwareId } from "../config/printers.ts";
+import {
+  formatNativeNozzleSize, getPrinterProfile, listPrinterProfiles, normalizeSlicerSoftwareId,
+} from "../config/printers.ts";
 import { loadMachineRegistry, registryPrinterSlug } from "../core/machine_registry.ts";
 import { checkTaskCancelled } from "../core/task_cancellation";
 import {
@@ -24,7 +26,9 @@ import {
 } from "../lib/py_builtins.ts";
 import { compareCodePoints, pyFloat, pyJsonLoads, toNumber } from "../lib/python_json.ts";
 import { pathName } from "../lib/python_path.ts";
-import { type XmlAttributes, type XmlElement, type XmlHandler, XmlStreamParser, XmlTreeBuilder, parseXml, xmlToString } from "../lib/xml_stream.ts";
+import {
+  type XmlAttributes, type XmlElement, type XmlHandler, XmlStreamParser, XmlTreeBuilder, parseXml, xmlToString,
+} from "../lib/xml_stream.ts";
 import { type ZipFile, openZipFile } from "../lib/zip_file.ts";
 import { decodeUtf8 } from "../wasm/call.ts";
 import { loadFatcat } from "../wasm/fatcat.ts";
@@ -83,8 +87,12 @@ const NS_PROD = "http://schemas.microsoft.com/3dmanufacturing/production/2015/06
 const core = (tag: string): string => `{${NS_CORE}}${tag}`;
 const prod = (attribute: string): string => `{${NS_PROD}}${attribute}`;
 
-const [OBJECT, MESH, VERTICES, VERTEX, TRIANGLES, TRIANGLE] =
-  ["object", "mesh", "vertices", "vertex", "triangles", "triangle"].map(core) as [string, string, string, string, string, string];
+const OBJECT = core("object");
+const MESH = core("mesh");
+const VERTICES = core("vertices");
+const VERTEX = core("vertex");
+const TRIANGLES = core("triangles");
+const TRIANGLE = core("triangle");
 
 interface SourceMesh {
   /** `<object id>` of the source, or 0 if it is not a number. */
@@ -672,7 +680,10 @@ const enum Role { Other, Object, FirstMesh, Mesh, Vertices, Faces, Triangles }
 /** Collects the selected objects one at a time. */
 class MeshReader implements XmlHandler {
   private readonly roles: Role[] = [];
-  private readonly objects: { object: SourceObject | null; id: string; mesh: boolean; vertices: boolean; triangles: boolean }[] = [];
+  /** The open objects, and which of their first children were already found. */
+  private readonly objects: {
+    object: SourceObject | null; id: string; mesh: boolean; vertices: boolean; triangles: boolean;
+  }[] = [];
   private selected = false;
 
   constructor(

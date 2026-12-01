@@ -189,7 +189,9 @@ function highCharacters(label: string): string {
     const result = String.fromCharCode(...bytes.subarray(0, 32)) + decoded;
     return name === "tis620" ? result.replace(" ", "�") : result;
   }
-  const other = { koi8r: "koi8-r", koi8u: "koi8-u", macintosh: "macintosh", macroman: "macintosh", cp866: "ibm866" }[name];
+  const other = {
+    koi8r: "koi8-r", koi8u: "koi8-u", macintosh: "macintosh", macroman: "macintosh", cp866: "ibm866",
+  }[name];
   if (other) {
     const decoded = new TextDecoder(other).decode(bytes);
     // Browsers use ў and Ў in KOI8-U.
@@ -1355,7 +1357,8 @@ export class XmlStreamParser implements XmlAttributes {
       this.token = Token.CondSectOpen;
       return start + 1;
     }
-    const isLetter = (value: C, position: number): boolean => value === C.NameStart && this.text.charCodeAt(position) < 128;
+    const isLetter = (value: C, position: number): boolean =>
+      value === C.NameStart && this.text.charCodeAt(position) < 128;
     if (!isLetter(type, start)) return this.invalid(start);
     for (let position = start + 1; position < end; position += 1) {
       type = this.typeAt(position);

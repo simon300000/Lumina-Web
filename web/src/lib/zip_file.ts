@@ -15,6 +15,8 @@ import {
 import { crc32 } from "./crc32.ts";
 
 const CHUNK_BYTES = 1024 * 1024;
+// XML can expand more than 10 times, so decompress it in smaller parts.
+const INFLATE_BYTES = 64 * 1024;
 const MAX_32 = 0xffffffff;
 
 export interface ZipFileEntry {
@@ -97,20 +99,23 @@ export class ZipFile implements PackageReader {
     for (let offset = start; offset < end; offset += CHUNK_BYTES) {
       const stop = Math.min(end, offset + CHUNK_BYTES);
       const raw = new Uint8Array((await readRange(this.blob, offset, stop)).buffer);
-      pending = [];
-      if (entry.method === 0) pending.push(raw);
-      else {
-        try {
-          inflate.push(raw, stop === end);
-        } catch (error) {
-          throw new ZlibError(`Error -3 while decompressing data: ${(error as Error).message}`);
+      const step = entry.method === 0 ? raw.length : INFLATE_BYTES;
+      for (let part = 0; part < raw.length; part += step) {
+        pending = [];
+        if (entry.method === 0) pending.push(raw);
+        else {
+          try {
+            inflate.push(raw.subarray(part, part + step), stop === end && part + step >= raw.length);
+          } catch (error) {
+            throw new ZlibError(`Error -3 while decompressing data: ${(error as Error).message}`);
+          }
         }
-      }
-      for (const chunk of pending) {
-        size += chunk.length;
-        if (size > entry.size) throw new BadZipFile(`Bad CRC-32 for file '${entry.name}'`);
-        crc = crc32(chunk, crc);
-        yield chunk;
+        for (const chunk of pending) {
+          size += chunk.length;
+          if (size > entry.size) throw new BadZipFile(`Bad CRC-32 for file '${entry.name}'`);
+          crc = crc32(chunk, crc);
+          yield chunk;
+        }
       }
     }
     if (!finished && entry.size > 0) throw new EOFError("");
