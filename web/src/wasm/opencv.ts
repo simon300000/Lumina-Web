@@ -6,12 +6,17 @@
  *
  * `native/wasm/opencv/build.sh` writes the module to build/wasm/opencv/, which is not in Git: run it
  * once per worktree. Names, argument order and defaults follow cv2, and a cv2.error becomes a
- * `PyError` with pyType "cv2.error" and the same message. Results are new arrays. The drawing
+ * `Cv2Error` with the same message. Results are new arrays. The drawing
  * functions and floodFill change their image in place, like cv2; pass a `Mat` instead of an
  * `ImageArray` to keep the pixels in WebAssembly across many calls on the same image.
  */
 
-import { PyError, type ImageArray, type NumberArray } from '../lib/types.ts';
+import { BuiltinError, registerError } from '../engine/errors.ts';
+import type { ImageArray, NumberArray } from '../lib/types.ts';
+
+/** `cv2.error`. */
+export class Cv2Error extends BuiltinError {}
+registerError('cv2.error', Cv2Error);
 
 // ---- cv2 constants (OpenCV 5 values) ----
 
@@ -135,12 +140,12 @@ export class Mat {
   read() {
     const { module } = this;
     const info = module._malloc(16);
-    if (!info) throw new PyError('cv2.error', 'std::bad_alloc');
+    if (!info) throw new Cv2Error('std::bad_alloc');
     const data = module._lcv_mat_data!(this.pointer, info) >>> 0;
     const error = module._lcv_error!();
     const [height, width, depth, channels] = new Int32Array(module.HEAPU8.buffer, info, 4) as unknown as number[];
     module._free(info);
-    if (error) throw new PyError('cv2.error', module.UTF8ToString(error));
+    if (error) throw new Cv2Error(module.UTF8ToString(error));
     const bytes = height! * width! * channels! * (DEPTHS.find((d) => d[0] === depth)?.[1].prototype.BYTES_PER_ELEMENT ?? 0);
     return {
       height: height!,
@@ -166,7 +171,7 @@ class Scope {
 
   check(): void {
     const error = this.module._lcv_error!();
-    if (error) throw new PyError('cv2.error', this.module.UTF8ToString(error));
+    if (error) throw new Cv2Error(this.module.UTF8ToString(error));
   }
 
   /** Uses a Mat as it is, or copies an array into a temporary one. */
@@ -212,7 +217,7 @@ class Scope {
 
   buffer(bytes: number): number {
     const pointer = this.module._malloc(Math.max(1, bytes)) >>> 0;
-    if (!pointer) throw new PyError('cv2.error', 'std::bad_alloc');
+    if (!pointer) throw new Cv2Error('std::bad_alloc');
     this.buffers.push(pointer);
     return pointer;
   }
@@ -237,7 +242,7 @@ function createMat(module: Module, image: ImageArray<NumberArray>): Mat {
   }
   const pointer = module._lcv_mat!(height, width, depthOf(data), channels) >>> 0;
   const error = module._lcv_error!();
-  if (error) throw new PyError('cv2.error', module.UTF8ToString(error));
+  if (error) throw new Cv2Error(module.UTF8ToString(error));
   const mat = new Mat(module, pointer);
   mat.read().data.set(new Uint8Array(data.buffer, data.byteOffset, data.byteLength));
   return mat;

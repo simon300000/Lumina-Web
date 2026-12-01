@@ -2,7 +2,7 @@
 # Builds native/wasm/imagecodec into build/wasm/imagecodec (imagecodec.mjs + imagecodec.wasm).
 # Needs the third_party/opencv5 submodule, whose 3rdparty/ holds libtiff 4.7.2 and libwebp 1.6.0
 # (the versions in the Pillow 13.0.0 wheel). Its libjpeg-turbo and zlib-ng differ from the wheel,
-# so those, xz, FreeType and Pillow itself come from the official archives pinned below.
+# so those, xz, FreeType, Little CMS and Pillow itself come from the official archives pinned below.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 . tools/env.sh
@@ -49,6 +49,8 @@ fetch xz https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4
   0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9
 fetch freetype https://downloads.sourceforge.net/project/freetype/freetype2/2.14.3/freetype-2.14.3.tar.xz \
   36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f
+fetch lcms2 https://github.com/mm2/Little-CMS/releases/download/lcms2.19.1/lcms2-2.19.1.tar.gz \
+  bfc54f7bab59fbc921012014a8032e4cba4abd46db47d46b76416a8c0b2815c8
 fetch pillow https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz \
   cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510
 
@@ -71,6 +73,8 @@ extra_flags=-mfpu=neon dep libjpeg-turbo -DENABLE_SHARED=OFF -DWITH_SIMD=ON -DWI
   -DWITH_TOOLS=OFF -DWITH_TESTS=OFF -DBUILD=20261016
 dep xz -DXZ_THREADS=no -DXZ_NLS=OFF -DXZ_DOC=OFF -DXZ_TOOL_XZ=OFF -DXZ_TOOL_XZDEC=OFF -DXZ_TOOL_LZMADEC=OFF \
   -DXZ_TOOL_LZMAINFO=OFF -DXZ_TOOL_SCRIPTS=OFF -DBUILD_TESTING=OFF
+dep freetype -DFT_DISABLE_ZLIB=ON -DFT_DISABLE_BZIP2=ON -DFT_DISABLE_PNG=ON -DFT_DISABLE_HARFBUZZ=ON \
+  -DFT_DISABLE_BROTLI=ON
 
 emcmake cmake -G Ninja -S native/wasm/imagecodec -B "$out" -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_C_FLAGS="$flags" -DCMAKE_C_FLAGS_RELEASE=-DNDEBUG

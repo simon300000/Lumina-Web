@@ -745,6 +745,39 @@ def make_tiff() -> None:
         damage(name, 14)
 
 
+def make_lab() -> None:
+    cube = np.stack(np.meshgrid(*[np.arange(0, 256, 15, dtype=np.uint8)] * 3), -1).reshape(-1, 54, 3)
+    for name, data in {"lab_noise": noise((31, 29, 3)), "lab_cube": cube}.items():
+        h, w = data.shape[:2]
+        add(f"tiff_{name}", tiff(basic_tags(w, h, (8,) * 3, 8), [data.tobytes()]))
+    info = opened(files["tiff_lab_noise"].tobytes()).convert("RGB").info
+    profile = bytearray(info["icc_profile"])
+    profile[24:36] = bytes(12)  # creation time
+    ops.append({"op": "labProfile", "args": ["tiff_lab_noise"], "expected": [list(info), digest(bytes(profile))]})
+    add("tiff_lab_deflate", tiff(
+        basic_tags(17, 13, (8,) * 3, 8, compression=8), [zlib.compress(noise((13, 17, 3)).tobytes())]))
+
+
+def make_regressions() -> None:
+    """Header errors that random changes to the other files found in earlier versions of the port."""
+    data = files["jpeg_gray_prog"].tobytes()
+    at = data.index(b"\xff\xc2")
+    add("jpeg_scan_before_frame", data[:at] + data[data.index(b"\xff\xda"):], full=False)
+    # XResolution as bytes or text, which Pillow indexes
+    small = Image.fromarray(photo(9, 14))
+    for name, kind, value in [
+        ("byte1", 1, b"\x07"), ("byte2", 1, b"\x07\x02"), ("byte_zero", 1, b"\x07\0"), ("text0", 2, b"\0"),
+        ("text1", 2, b"7"), ("text2", 2, b"72"), ("text_letter", 2, b"x"), ("undefined", 7, b"\x07"),
+    ]:
+        entries = struct.pack("<HHL4s", 0x011A, kind, len(value), value) + struct.pack("<HHLHH", 0x0128, 3, 1, 3, 0)
+        exif = b"Exif\0\0II*\0" + struct.pack("<LH", 8, 2) + entries + bytes(4)
+        jpeg = encoded(small, "JPEG")
+        at = jpeg.index(b"\xff\xe0")
+        app1 = b"\xff\xe1" + struct.pack(">H", len(exif) + 2) + exif
+        add(f"jpeg_resolution_{name}", jpeg[:at] + app1 + jpeg[at + 18:], full=False)
+    add("bmp_rle8_palette", bmp(11, 5, 8, b"\5\1\0\1", compression=1, palette=noise((300, 4)).tobytes(), colors=300))
+
+
 def make_other() -> None:
     for name, data in {
         "empty": b"", "short": b"B", "text": b"this is not an image file", "zeros": bytes(64),
@@ -858,6 +891,154 @@ def make_png_writer() -> None:
         op("savePng", [key], Image.fromarray(arrays[key]))
 
 
+COLORS = {"L": 1, "RGB": 3, "RGBA": 4}
+
+
+def color(mode: str) -> Any:
+    values = noise(COLORS[mode]).tolist()
+    return values[0] if mode == "L" else values
+
+
+def drawing(mode: str, w: int, h: int, commands: list[list[Any]], background: Any = None) -> None:
+    """Draws the commands, which the test repeats, on a background color or a pixel array."""
+    if isinstance(background, str):
+        im = Image.fromarray(arrays[background]).convert(mode)
+    else:
+        background = background if background is not None else color(mode)
+        im = Image.new(mode, (w, h), background if mode == "L" else tuple(background))
+    draw = ImageDraw.Draw(im)
+
+    def ink(value: Any) -> Any:
+        return tuple(value) if isinstance(value, list) else value
+
+    for name, *args in commands:
+        if name == "line":
+            points, fill, width = args
+            draw.line([tuple(p) for p in points], fill=ink(fill), width=width)
+        elif name == "polygon":
+            points, fill = args
+            draw.polygon([tuple(p) for p in points], fill=ink(fill))
+        elif name == "text":
+            x, y, text, fill = args
+            draw.text((x, y), text, fill=ink(fill))
+        elif name == "rounded_rectangle":
+            box, radius, options = args
+            draw.rounded_rectangle(box, radius=radius, **{k: ink(v) for k, v in options.items()})
+        else:
+            box, options = args
+            getattr(draw, name)(box, **{k: ink(v) for k, v in options.items()})
+    ops.append({"op": "draw", "args": [mode, w, h, background, commands], "expected": describe(im)})
+
+
+def make_draw() -> None:
+    modes = list(COLORS)
+
+    def box(w: int, h: int, low: int = -15) -> list[int]:
+        xs = sorted(rng.integers(low, w + 15, 2).tolist())
+        ys = sorted(rng.integers(low, h + 15, 2).tolist())
+        return [xs[0], ys[0], xs[1], ys[1]]
+
+    for i in range(60):
+        mode = modes[i % 3]
+        w, h = (int(v) for v in rng.integers(1, 70, 2))
+        points = rng.uniform(-20, 90, (int(rng.integers(2, 9)), 2))
+        points = points.round(3) if i % 2 else points.round()
+        drawing(mode, w, h, [["polygon", points.tolist(), color(mode)]])
+        for width in (1, 2, 3, 4, 7, 12):
+            line = rng.uniform(-20, 90, (int(rng.integers(1, 6)), 2)).round(2)
+            drawing(mode, w, h, [["line", line.tolist(), color(mode), width]])
+    for points in [[[5, 5], [5, 5]], [[5, 5], [5, 5], [5, 5]], [[0, 5], [10, 5]], [[3, 0], [3, 12]],
+                   [[0, 5], [4, 5], [9, 5], [9, 9]], [[9, 5], [4, 5], [0, 5], [0, 0]], [[1, 1], [8, 1], [4, 1], [4, 7]],
+                   [[2, 2], [12, 2], [12, 12], [2, 12], [2, 2]], [[0, 0], [20, 10], [0, 20], [20, 0], [0, 10], [20, 20]],
+                   [[-100, -100], [300, -50], [200, 300]], [[0.9, 0.9], [-0.9, 14.5], [13.5, 7.99]],
+                   [[10, 0], [20, 20], [0, 5], [20, 5], [0, 20]]]:
+        drawing("L", 21, 22, [["polygon", points, 200]], 10)
+        for width in (1, 2, 5, 6):
+            drawing("RGBA", 21, 22, [["line", points + [points[0]], [20, 184, 166, 255], width]], [0, 0, 0, 0])
+    # Smooth outlines with a hole, as for the footprint mask and the keychain loop
+    for n in (5, 12, 40, 200):
+        angle = np.linspace(0, 2 * math.pi, n, endpoint=False)
+        ring = np.stack([60.3 + 50.7 * np.cos(angle), 48.6 + 40.2 * np.sin(angle)], -1)
+        hole = np.stack([60.3 + 12.1 * np.cos(angle), 48.6 + 14.4 * np.sin(angle)], -1)
+        for outer, inner in ((ring, hole), (np.round(ring), np.round(hole))):
+            closed = [[*outer.tolist(), outer[0].tolist()], [*inner.tolist(), inner[0].tolist()]]
+            drawing("L", 120, 95, [["polygon", closed[0], 200], ["polygon", closed[1], 0]], 0)
+
+    for i in range(90):
+        mode = modes[i % 3]
+        w, h = (int(v) for v in rng.integers(1, 60, 2))
+        same = color(mode)
+        options = [{"fill": color(mode)}, {"outline": color(mode)}, {"fill": color(mode), "outline": color(mode)},
+                   {"outline": color(mode), "width": int(rng.integers(0, 9))}, {"fill": same, "outline": same},
+                   {"fill": color(mode), "outline": color(mode), "width": int(rng.integers(2, 6))}][i % 6]
+        for name in ("rectangle", "ellipse"):
+            drawing(mode, w, h, [[name, box(w, h), options]])
+        radius = [0, 1, 2, 4, 6, 9, 30, 2.5, 7.75][i % 9]
+        rounded = box(w, h)
+        if options.get("outline") is not None and i % 2:
+            rounded = [2, 3, 2 + int(rng.integers(0, 45)), 3 + int(rng.integers(0, 45))]
+        drawing(mode, w, h, [["rounded_rectangle", rounded, radius, options]], color(mode))
+    for size in range(0, 26):
+        for radius in (1, 4, 6, 8):
+            drawing("RGB", 30, 30, [
+                ["rounded_rectangle", [1, 2, 1 + size, 2 + 25 - size // 2], radius,
+                 {"fill": [250, 10, 20], "outline": [3, 200, 100]}]], [245, 245, 245])
+        drawing("RGB", 30, 30, [
+            ["ellipse", [1, 2, 1 + size, 2 + 25 - size // 2], {"fill": [1, 2, 3], "outline": [200, 100, 50]}]],
+            [245, 245, 245])
+    for command in (
+        ["polygon", [[1, 1]], 5], ["rectangle", [9, 1, 2, 5], {"fill": 5}], ["rectangle", [1, 9, 5, 2], {"outline": 5}],
+        ["ellipse", [9, 1, 2, 5], {"fill": 5}], ["rounded_rectangle", [9, 1, 2, 5], 2, {"fill": 5}],
+        ["rounded_rectangle", [1, 9, 5, 2], 2, {"outline": 5}],
+        ["rounded_rectangle", [1, 1, 20, 12], 5, {"outline": 5, "width": 0}],
+        ["rectangle", [1, 1, 5, 5], {"fill": [1, 2, 3]}], ["line", [[1, 1], [2, 2]], [1, 2], 1],
+    ):
+        before = len(ops)
+        result = attempt(lambda command=command: drawing("L", 24, 16, [command], 0))
+        if isinstance(result, dict):
+            assert len(ops) == before
+            ops.append({"op": "drawError", "args": ["L", 24, 16, [command]], "error": result["error"]})
+    # The print bed, and one cell of the color card
+    for w, h in ((1024, 1024), (1400, 1280)):
+        commands: list[list[Any]] = []
+        for step, shade, width in ((40, [42, 42, 48], 1), (200, [90, 90, 100], 3)):
+            commands += [["line", [[x, 0], [x, h]], shade, width] for x in range(0, w, step)]
+            commands += [["line", [[0, y], [w, y]], shade, width] for y in range(0, h, step)]
+        commands.append(["rounded_rectangle", [8, 8, w - 8, h - 8], 32, {"outline": [45, 45, 52], "width": 3}])
+        drawing("RGB", w, h, commands, [58, 58, 66])
+    drawing("RGB", 224, 124, [
+        ["rounded_rectangle", [12, 12, 212, 112], 6, {"fill": [255, 255, 255], "outline": [200, 200, 200]}],
+        ["rounded_rectangle", [20, 42, 60, 82], 4, {"fill": [18, 52, 86], "outline": [180, 180, 180]}],
+        ["text", 70, 20, "[1,12]", [100, 100, 100]], ["text", 70, 40, "#A1B2C3", [60, 60, 60]],
+        ["text", 70, 56, "Cyan > Mage > Whit > Blac > Yell", [120, 120, 120]],
+        *[["ellipse", [70 + i * 14, 96, 80 + i * 14, 106],
+           {"fill": [i * 50, 90, 200 - i * 30], "outline": [180, 180, 180]}] for i in range(5)],
+    ], [245, 245, 245])
+    drawing("RGBA", 60, 40, [
+        ["rounded_rectangle", [10, 10, 40, 26], 4, {"fill": [15, 23, 42, 176]}],
+        ["text", 14, 12, "AB12", [255, 255, 255, 255]]], [0, 0, 0, 0])
+
+
+def make_text() -> None:
+    ascii_text = "".join(map(chr, range(32, 127)))
+    texts = [
+        *ascii_text, ascii_text, "", " ", "  a  ", "A1", "B12", "AA12", "Jjgpqy", "AVATAR Wa To Ty", "ffi fl",
+        "[1,1]", "#00FF7F", "Bambu > PLA > ?", "PLA Basic", "J", "_|_", "日本語 白色", "蓝色A", "café Ångström",
+        "a\u0301", "\U0001f600 x", "tab\there", "line\nsecond\n\nfourth", "\n", "\r", "\x00", "\u00a0\u2013\u2014\u2026",
+        *[chr(c) for c in range(160, 256)], *[chr(int(c)) for c in rng.integers(256, 0x3000, 20)],
+        *["".join(chr(int(c)) for c in rng.integers(32, 127, int(rng.integers(2, 40)))) for _ in range(40)],
+    ]
+    font = ImageFont.load_default()
+    probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+    for i, text in enumerate(texts):
+        x, y = [(0, 0), (3, 5), (-4, -3), (90, 20)][i % 4]
+        ops.append({"op": "textbbox", "args": [x, y, text], "expected": list(probe.textbbox((x, y), text, font=font))})
+        mode = ("RGB", "RGBA", "L")[i % 3]
+        drawing(mode, 120, 30, [["text", x, y, text, color(mode)]])
+        if i % 5 == 0:
+            drawing("RGBA", 50, 40, [["text", x, y, text, color("RGBA")]], "soft")
+
+
 def main() -> None:
     deterministic()
     warnings.simplefilter("ignore")
@@ -870,6 +1051,10 @@ def main() -> None:
     make_other()
     make_ops()
     make_png_writer()
+    make_draw()
+    make_text()
+    make_lab()
+    make_regressions()
     save_npz(OUT / "files.npz", **files)
     save_json(OUT / "decode.json", decode)
     save_npz(OUT / "arrays.npz", **arrays)

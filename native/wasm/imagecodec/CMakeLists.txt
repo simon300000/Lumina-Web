@@ -52,18 +52,27 @@ file(GLOB WEBP_SOURCES CONFIGURE_DEPENDS
 add_library(webp STATIC ${WEBP_SOURCES})
 target_include_directories(webp PUBLIC "${WEBP}" "${WEBP}/src")
 
+# --- Little CMS 2.19.1: only for LAB images ---
+set(LCMS "${CMAKE_CURRENT_BINARY_DIR}/src/lcms2")
+file(GLOB LCMS_SOURCES CONFIGURE_DEPENDS "${LCMS}/src/*.c")
+add_library(lcms2 STATIC ${LCMS_SOURCES})
+target_include_directories(lcms2 PUBLIC "${LCMS}/include")
+target_compile_definitions(lcms2 PRIVATE CMS_NO_PTHREADS)
+
 # --- Pillow codecs ---
 set(PILLOW_SOURCES)
 foreach(name Storage Palette Mode Convert ConvertYCbCr Matrix Copy Unpack UnpackYCC Pack
     RawDecode ZipDecode ZipEncode JpegDecode GifDecode PackDecode TiffDecode)
   list(APPEND PILLOW_SOURCES "${PILLOW}/libImaging/${name}.c")
 endforeach()
-add_executable(imagecodec binding.c jpeg.c ${PILLOW_SOURCES})
-target_include_directories(imagecodec PRIVATE shim "${PILLOW}/libImaging")
+add_executable(imagecodec binding.c font.c jpeg.c lab.c ${PILLOW_SOURCES})
+target_include_directories(imagecodec PRIVATE shim "${PILLOW}/libImaging" "${PREFIX}/include/freetype2")
+target_compile_options(imagecodec PRIVATE -Wno-c23-extensions)
 target_compile_definitions(imagecodec PRIVATE
   HAVE_PROTOTYPES STDC_HEADERS HAVE_UNISTD_H HAVE_LIBZ HAVE_LIBJPEG HAVE_LIBTIFF)
 target_link_libraries(imagecodec PRIVATE
-  tiff webp "${PREFIX}/lib/libjpeg.a" "${PREFIX}/lib/libz.a" "${PREFIX}/lib/liblzma.a")
+  lcms2 tiff webp "${PREFIX}/lib/libjpeg.a" "${PREFIX}/lib/libz.a" "${PREFIX}/lib/liblzma.a"
+  "${PREFIX}/lib/libfreetype.a")
 set_target_properties(imagecodec PROPERTIES SUFFIX .mjs)
 target_link_options(imagecodec PRIVATE
   -sMODULARIZE=1

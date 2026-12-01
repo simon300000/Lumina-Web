@@ -3,8 +3,10 @@
 // Ported from Image.open() in Pillow 13.0.0 src/PIL/Image.py
 // (MIT-CMU, https://github.com/python-pillow/Pillow).
 
+import {
+  EOFError, IndexError, KeyError, PySyntaxError, PyTypeError, StructError, UnidentifiedImageError,
+} from '../engine/errors.ts';
 import { initImageCodec } from '../wasm/imagecodec.ts';
-import { PyError } from './types.ts';
 import { decompressionBombCheck } from './pillow_core.ts';
 import type { ImagePlugin } from './pillow_file.ts';
 import { bmpPlugin, gifPlugin, webpPlugin } from './pillow_formats.ts';
@@ -25,7 +27,7 @@ export function registerImagePlugin(plugin: ImagePlugin): void {
 }
 
 // ImageFile.__init__() turns these into SyntaxError; Image.open() then tries the next format.
-const NOT_THIS_FORMAT = new Set(['SyntaxError', 'IndexError', 'TypeError', 'KeyError', 'EOFError', 'struct.error']);
+const NOT_THIS_FORMAT = [PySyntaxError, IndexError, PyTypeError, KeyError, EOFError, StructError];
 
 /**
  * Image.open(BytesIO(bytes)), or Image.open(filename) when `filename` is given; it only appears in the
@@ -40,14 +42,14 @@ export function openImage(bytes: Uint8Array, filename?: string): Image {
     try {
       image = plugin.open(bytes);
     } catch (error) {
-      if (error instanceof PyError && NOT_THIS_FORMAT.has(error.pyType)) continue;
+      if (NOT_THIS_FORMAT.some((errorClass) => error instanceof errorClass)) continue;
       throw error;
     }
     decompressionBombCheck(image.width, image.height);
     return image;
   }
   const name = filename === undefined ? '<_io.BytesIO object>' : pyRepr(filename);
-  throw new PyError('UnidentifiedImageError', `cannot identify image file ${name}`);
+  throw new UnidentifiedImageError(`cannot identify image file ${name}`);
 }
 
 /** repr(str) for file names */
