@@ -1,0 +1,28 @@
+{
+ "about": "Rules for opening images: prepare(bytes) of a plugin, openImageAsync(bytes) and openImage(bytes). Written before this interface was implemented, but after results of the new formats had been seen. They add to rules.json and do not change it.",
+ "source": "Pillow 13.0.0 src/PIL/Image.py (preinit, init, open) and src/PIL/ImageFile.py (ImageFile.__init__). Reference results come only from tools/oracle/run.sh.",
+ "order": {
+  "steps": "For each plugin in Pillow's order: accept, then prepare, then open and the size check. A plugin that does not accept the file is not prepared. Plugins without accept are always tried. No plugin is skipped because its decoder is not loaded, and not all decoders are loaded at once.",
+  "first_open_from_bytes": "plugin_order.json: HEIF, then the plugins of preinit(), then those of init(). Plugins that have been tried are not tried again.",
+  "history": "Opening a path first loads the plugin of its extension, so the order depends on what the process opened before. The product's entries and the processes they run in are listed first. Each order that a test covers names its entry and process. All others are not verified. HEIF is only left out where the product's process does not register it.",
+  "single_system": "There is one list of plugins and one way to register them. There is no additional cache: loadWasm() keeps the modules."
+ },
+ "errors": {
+  "inside_ImageFile": "IndexError, TypeError, KeyError, EOFError and struct.error of _open() become SyntaxError, as do an empty mode and a size that is not positive. The cause is compared.",
+  "next_plugin": "Image.open() tries the next plugin only after SyntaxError, IndexError, TypeError or struct.error. accept and the size check are in the same try block as open. Every other error, also KeyError or EOFError from accept, is raised immediately.",
+  "nothing_found": "UnidentifiedImageError with Pillow's text, only after every plugin has been tried with its decoder available.",
+  "size_check": "DecompressionBombError, and DecompressionBombWarning when warnings are errors, are raised immediately. Both modes are tested, as is the warning itself. The check comes before the pixels are allocated.",
+  "after_open": "Errors of load(), verify() and convert() stay where Pillow raises them and never lead to another plugin. AV1 content with the brand mif1 or msf1 is opened by HEIF, and load() raises RuntimeError.",
+  "files": "Which files are closed, and the errors of closed files, are compared where the product depends on them (for example FTEX, and images used after a with block)."
+ },
+ "not_prepared": "If openImage() reaches a plugin whose module is missing, it throws an ordinary JavaScript error that names the plugin. This is not a BuiltinError. Python error handling must not catch it, no other plugin is tried, and it never becomes UnidentifiedImageError. prepare() covers the modules for open() and for the later load(), including those of nested images.",
+ "loading": {
+  "failure": "An error of a download or of starting a module is thrown unchanged. It never says that the image is damaged. A failed attempt is not kept, so the next call can work.",
+  "concurrent_calls": "Calls at the same time start each module once, and their results and errors do not affect each other. Repeated calls do not load a module again.",
+  "cancel": "A cancelled task gives no result, and other calls that wait for the same module still work.",
+  "offline": "Offline, a module that is cached works. One that is not cached gives the loading error, and works after the connection is back.",
+  "new_worker": "A new Worker prepares its modules again and gives the same results."
+ },
+ "entries": "Every product entry that opens a user's image is listed with its upstream source and process, and whether it uses openImageAsync() or openImage(). openImage() is only used where the format and its modules are certain, and the reason is written down. An asynchronous entry uses openImageAsync().",
+ "tests": "Tests and reference results for each rule are committed before the implementation. Each rule has at least one test. A case that cannot be tested is listed as not verified. Failed and skipped cases are counted separately and never as passed. Real Workers in Chromium, Firefox and WebKit are tested through pnpm test:e2e, and the test checks that the first page load does not request these modules."
+}
