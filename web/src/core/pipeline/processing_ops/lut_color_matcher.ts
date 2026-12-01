@@ -81,10 +81,11 @@ export function breakNearestTiesByRgbDistance<T extends Float32Array | Float64Ar
     if (candidates.length <= 1) continue;
 
     // Float32 values stay float32, and so do their differences and norms.
-    const differences = (lutLab instanceof Float32Array ? Float32Array : Float64Array).from(
-      { length: candidates.length * 3 },
-      (_, i) => lutLab[candidates[Math.floor(i / 3)] * 3 + (i % 3)] - point[i % 3],
-    );
+    const size = candidates.length * 3;
+    const differences = lutLab instanceof Float32Array ? new Float32Array(size) : new Float64Array(size);
+    for (let i = 0; i < size; i++) {
+      differences[i] = lutLab[candidates[Math.floor(i / 3)] * 3 + (i % 3)] - point[i % 3];
+    }
     const candidateDistances = norm({ data: differences, shape: [candidates.length, 3] }, 1);
     // distances[row] is a np.float64, which unlike a Python float does not become float32. So it must
     // be an array, not a number.
