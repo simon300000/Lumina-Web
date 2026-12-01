@@ -65,7 +65,8 @@ const NUMERIC: Record<string, [NpyDType, number, (new (b: ArrayBuffer) => TypedA
   f8: ['float64', 8, Float64Array],
 };
 
-type Literal = string | number | boolean | null | { tuple: Literal[] } | { list: Literal[] } | Map<Literal, Literal>;
+/** `{ float }` is a Python float: it keeps 3.0 apart from 3, which matters for the text of an error. */
+type Literal = string | number | boolean | null | { float: number } | { tuple: Literal[] } | { list: Literal[] } | Map<Literal, Literal>;
 
 /** The subset of ast.literal_eval that can occur in .npy headers. */
 function literalEval(src: string): Literal {
@@ -129,6 +130,11 @@ function literalEval(src: string): Literal {
       i++;
       return out;
     }
+    const fm = /^[-+]?(?:(?:\d+\.\d*|\.\d+)(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)(?![\w.])/.exec(src.slice(i, i + 64));
+    if (fm) {
+      i += fm[0].length;
+      return { float: Number(fm[0]) };
+    }
     const m = /^(?:True|False|None|[-+]?\d+)(?![\w.])L?|^[-+]?\d+L(?!\w)/.exec(src.slice(i, i + 64));
     if (!m) throw fail();
     i += m[0].length;
@@ -143,6 +149,25 @@ function literalEval(src: string): Literal {
   return out;
 }
 
+/** repr() of a Python float: the shortest digits that read back the same, fixed notation for -4 < decimal point <= 16. */
+function pyFloatRepr(x: number): string {
+  if (Number.isNaN(x)) return 'nan';
+  if (!Number.isFinite(x)) return x < 0 ? '-inf' : 'inf';
+  if (x === 0) return Object.is(x, -0) ? '-0.0' : '0.0';
+  const [mantissa, exponentText] = Math.abs(x).toExponential().split('e');
+  const digits = mantissa.replace('.', '');
+  const point = Number(exponentText) + 1;
+  const sign = x < 0 ? '-' : '';
+  if (point > -4 && point <= 16) {
+    if (point <= 0) return sign + '0.' + '0'.repeat(-point) + digits;
+    if (digits.length <= point) return sign + digits + '0'.repeat(point - digits.length) + '.0';
+    return sign + digits.slice(0, point) + '.' + digits.slice(point);
+  }
+  const exponent = point - 1;
+  const body = digits.length === 1 ? digits : digits[0] + '.' + digits.slice(1);
+  return sign + body + 'e' + (exponent < 0 ? '-' : '+') + String(Math.abs(exponent)).padStart(2, '0');
+}
+
 function pyRepr(v: Literal): string {
   if (v === null) return 'None';
   if (typeof v === 'boolean') return v ? 'True' : 'False';
@@ -152,6 +177,7 @@ function pyRepr(v: Literal): string {
     const body = v.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t');
     return q + (q === "'" ? body.replace(/'/g, "\\'") : body) + q;
   }
+  if ('float' in v) return pyFloatRepr(v.float);
   if (v instanceof Map) return '{' + [...v].map(([k, x]) => pyRepr(k) + ': ' + pyRepr(x)).join(', ') + '}';
   if ('list' in v) return '[' + v.list.map(pyRepr).join(', ') + ']';
   return '(' + v.tuple.map(pyRepr).join(', ') + (v.tuple.length === 1 ? ',' : '') + ')';
@@ -249,7 +275,18 @@ export function loadNpy(bytes: Uint8Array): NpyArray {
   if (!m) throw badDescr();
   const [, order, kind, sizeText] = m;
   if (kind === 'O') throw valueError('Object arrays cannot be loaded when allow_pickle=False');
-  if (shape.some((x) => x < 0)) throw valueError('negative dimensions are not allowed');
+  if (!isKnownDescr(kind, sizeText)) throw badDescr();
+  if (shape.some((x) => x < 0)) {
+    // numpy.load of a file: the count is the int64 product of the shape; a negative count reads everything that is left
+    const wrapped = BigInt.asIntN(64, shape.reduce((a, b) => a * BigInt(b), 1n));
+    if (wrapped >= 0n) throw valueError('negative dimensions are not allowed');
+    const itemSize = kind === 'U' ? Number(sizeText || 0) * 4 : kind === 'S' ? Number(sizeText || 0) : NUMERIC[kind + sizeText]?.[1] ?? 1;
+    const left = start + headerLen <= bytes.length ? bytes.length - start - headerLen : 0;
+    throw valueError(
+      'Failed to read all data for array. Expected ' + pyRepr(shapeLit) + ' = ' + wrapped + ' elements, could only read ' +
+        (itemSize ? Math.floor(left / itemSize) : 0) + ' elements. (file seems not fully written?)',
+    );
+  }
   const count = shape.reduce((a, b) => a * b, 1);
   if (!Number.isSafeInteger(count)) throw valueError('array is too big; `arr.size * arr.dtype.itemsize` is larger than the maximum possible size.');
   const swap = order === '>';
@@ -309,6 +346,11 @@ export function loadNpy(bytes: Uint8Array): NpyArray {
     toCOrder(src as ArrayLike<number>, data as { [i: number]: number }, shape);
   }
   return { dtype, shape, data } as NpyArray;
+}
+
+/** Whether numpy.dtype() accepts this kind and size, among the dtypes that this module reads. */
+function isKnownDescr(kind: string, sizeText: string): boolean {
+  return kind === 'U' || kind === 'S' || kind + sizeText in NUMERIC || (kind === '?' && !sizeText);
 }
 
 function latin1(raw: Uint8Array): string {
