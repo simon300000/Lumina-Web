@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // web/src/lib/np_math.ts (linspace, linspaceInt64, interp, isclose, allclose) in a module
 // Worker of each browser, with every case of web/test/lib/np_math.test.ts, np_math_more.test.ts and np_math_scalar.test.ts: the 1555
-// cases of tests/fixtures/numerics/math/, the 584 of math/more/ and the 223 of math/scalar/, including errors, int64, float32 and the
+// cases of tests/fixtures/numerics/math/, the 584 of math/more/ and the 223 of math/scalar/ and the 108 of math/scalar_boundary/ (added after the first scalar data had passed), including errors, int64, float32 and the
 // extreme interp cases. Expected values are the stored results of NumPy 2.5.5 (macOS arm64); nothing is
 // regenerated.
 //
@@ -26,6 +26,7 @@ interface Case {
 
 const first = { inputs: fixtureNpz("math/inputs.npz"), cases: (fixtureJson("math/cases.json") as { cases: Case[] }).cases };
 const scalar = { inputs: fixtureNpz("math/scalar/inputs.npz"), cases: (fixtureJson("math/scalar/cases.json") as { cases: Case[] }).cases };
+const scalarBoundary = { inputs: fixtureNpz("math/scalar_boundary/inputs.npz"), cases: (fixtureJson("math/scalar_boundary/cases.json") as { cases: Case[] }).cases };
 const more = { inputs: fixtureNpz("math/more/inputs.npz"), cases: (fixtureJson("math/more/cases.json") as { cases: Case[] }).cases };
 
 const fromHex = (hex: string): number => {
@@ -103,10 +104,10 @@ function describe(c: Case, value: any, isMore: boolean, isScalar: boolean): Out 
 
 const label = (c: Case, i: number) => `case ${i} ${c.op} ${JSON.stringify(c.args).slice(0, 160)}`;
 
-for (const [name, data, isMore] of [["first data", first, false], ["more data", more, true], ["scalar data", scalar, false]] as const) {
+for (const [name, data, isMore] of [["first data", first, false], ["more data", more, true], ["scalar data", scalar, false], ["scalar boundary data", scalarBoundary, false]] as const) {
   test(`np_math: ${name}`, async ({ run }) => {
     const cases = data.cases;
-    check(cases.length).toBe(name === "scalar data" ? 223 : isMore ? 584 : 1555);
+    check(cases.length).toBe(name === "scalar data" ? 223 : name === "scalar boundary data" ? 108 : isMore ? 584 : 1555);
     const outcomes: Outcome[] = [];
     for (let start = 0; start < cases.length; start += 60) {
       const batch = cases.slice(start, start + 60).map((c) => callOf(c, data.inputs));
@@ -120,7 +121,7 @@ for (const [name, data, isMore] of [["first data", first, false], ["more data", 
         return;
       }
       const value = valueOf(outcomes[i], what);
-      check(describe(c, value, isMore, name === "scalar data"), what).toEqual(c.out);
+      check(describe(c, value, isMore, name.startsWith("scalar")), what).toEqual(c.out);
       if ((c.op === "linspace" && c.args.dtype === "int64") || c.op === "linspace_int64") {
         check(value.constructor.name, what).toBe("BigInt64Array");
       }
