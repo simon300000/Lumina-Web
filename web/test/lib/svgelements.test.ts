@@ -47,6 +47,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { runSvgelementsCheck } from "../../src/engine/e2e_svgelements.ts";
 import { parseSvgEvents } from "../../src/core/svg_arc_geometry.ts";
 import { type Element, initElementTree } from "../../src/lib/element_tree.ts";
 import { hypot, sqrt } from "../../src/lib/py_math.ts";
@@ -59,6 +60,7 @@ import { ellipeinc } from "../../src/lib/svgelements/scipy.ts";
 import {
   Comparison, FIELDS, type Json, type Row, attempt, describePath, fields, num, operand, runCase, viewbox,
 } from "./svgelements_cases.ts";
+import { coreSamples } from "./svgelements_core.ts";
 
 /** Replaces the functions of py_math.ts whose last bit depends on the library. Null keeps JavaScript's own ones. */
 const library = vi.hoisted(() => ({
@@ -187,6 +189,18 @@ describe("diagnosis with recorded function results, not an acceptance test", () 
 });
 
 describe("original rules with JavaScript's own functions: other tests", () => {
+  it("gives the same differences in the function for browser Workers", async () => {
+    const samples = coreSamples();
+    vi.stubGlobal("self", globalThis);
+    const { results } = await runSvgelementsCheck({ samples });
+    vi.unstubAllGlobals();
+    const expected = JSON.parse(samples).map(({ section, item, options }: Row) =>
+      runCase(section, item, options).differences
+    );
+    expect(results.map(({ differences }) => differences)).toEqual(expected);
+    expect(JSON.parse(samples).some(({ item }: Row) => hasText(item))).toBe(false);
+  });
+
   it("parses and resolves lengths", () => {
     const { options, cases } = load("svgelements/lengths");
     const comparison = new Comparison();

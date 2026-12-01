@@ -188,6 +188,14 @@ export interface Difference {
 
 export class Comparison {
   readonly differences: Difference[] = [];
+  /** Everything that was compared. */
+  readonly results: unknown[] = [];
+
+  /** Compares a complete result. */
+  check(actual: unknown, expected: unknown, where: string, math: boolean): void {
+    this.results.push(actual);
+    this.compare(actual, expected, where, math);
+  }
 
   private add(where: string, actual: unknown, expected: unknown, math: boolean, structure: boolean): void {
     const numbers = typeof actual === "number" && typeof expected === "number";
@@ -285,7 +293,7 @@ export function runCase(section: string, item: Row, options: Row[] = []): Compar
 }
 
 function runPath(comparison: Comparison, { d, result, conditioned }: Row): void {
-  comparison.compare(
+  comparison.check(
     attempt(() => {
       const path = new Path(d);
       return "points" in result ? describePath(path) : { segments: segments(path) };
@@ -305,7 +313,7 @@ function runPath(comparison: Comparison, { d, result, conditioned }: Row): void 
         segments: indices.map((index) => [index, rows[index] ?? null]),
       };
     });
-    comparison.compare(actual, expected, `conditioned(${tolerance})`, false);
+    comparison.check(actual, expected, `conditioned(${tolerance})`, false);
   }
 }
 
@@ -322,7 +330,7 @@ function runTransform(comparison: Comparison, { text, result }: Row, options: Ro
       point: attempt(() => point(new Point(3.25, -1.5).imul(parsed))),
     };
   });
-  comparison.compare(actual, result, "transform", usesRotation(text));
+  comparison.check(actual, result, "transform", usesRotation(text));
 }
 
 function runShape(
@@ -368,10 +376,10 @@ function runShape(
 
   const rotated = usesRotation(attributes);
   if (type !== "Circle" && type !== "Ellipse") {
-    comparison.compare(actual, result, "shape", rotated);
+    comparison.check(actual, result, "shape", rotated);
     return;
   }
-  comparison.compare(actual, result, "shape", true);
+  comparison.check(actual, result, "shape", true);
   for (const stage of ["created", "rendered", "converted", "reified"] as const) {
     if (!("transform" in result[stage])) continue;
     const names = FIELDS[stage === "converted" ? "Path" : type]!;
@@ -389,6 +397,6 @@ function runDocument(comparison: Comparison, item: Row): void {
     document: () => parseSvgDocument(data, 0.002),
   };
   for (const [name, parse] of Object.entries(parsers)) {
-    if (name in item) comparison.compare(attempt(() => dumpDocument(parse())), item[name], name, math);
+    if (name in item) comparison.check(attempt(() => dumpDocument(parse())), item[name], name, math);
   }
 }

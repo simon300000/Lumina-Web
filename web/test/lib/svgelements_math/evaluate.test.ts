@@ -20,6 +20,9 @@
  *   the functions stay as they are, and all differences stay failures. Equal results in all browsers would not
  *   change this: they are not the results of the original.
  *
+ * Result (Node 24): no candidate passes all samples of tests/fixtures/svgelements, so none was adopted. Failed samples
+ * there and in svgelements_extra: javascript 8 and 16, musl 8 and 17, correct rounding 5 and 11, repository 10 and 16.
+ *
  * Run: web/test/lib/svgelements_math/build_musl.sh
  *      SVGELEMENTS_MATH=1 pnpm exec vitest run test/lib/svgelements_math   (in web/)
  * The counts are written to build/svgelements-report/math.json.
