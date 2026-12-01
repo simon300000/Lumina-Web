@@ -21,7 +21,7 @@ These packages are not part of the published site.
 | Package | Version | License | Source |
 |---|---|---|---|
 | `@playwright/test` | 1.65.1 | Apache-2.0 | https://github.com/microsoft/playwright |
-| `@resvg/resvg-wasm` | 2.6.2 | MPL-2.0 | https://github.com/thx/resvg-js |
+| `@resvg/resvg-wasm` | 2.6.2 | MPL-2.0 | https://github.com/yisibl/resvg-js |
 | `fake-indexeddb` | 6.2.5 | Apache-2.0 | https://github.com/dumbmatter/fakeIndexedDB |
 
 The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
