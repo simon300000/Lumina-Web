@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only
 # Builds build/wasm/svg-core/svg-core.{js,wasm} from clean, patched copies of the pinned
-# submodules, then runs the upstream predicate test and our number test. Nothing is downloaded and the submodules
-# stay unmodified.
+# submodules, then runs the upstream predicate test and our destructor and number tests. Nothing is
+# downloaded and the submodules stay unmodified.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 root="$(pwd -P)"; . tools/env.sh
@@ -43,10 +43,22 @@ emcmake cmake -G Ninja -S native/wasm/svg-core -B "$work/build" -DCMAKE_BUILD_TY
   "-DCMAKE_CXX_COMPILER_LAUNCHER=python;-I;$root/native/wasm/svg-core/fma_compile.py" \
   -DDEPS_DIR="$deps" "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags"
 cmake --build "$work/build" --parallel "${LUMINA_BUILD_JOBS:-6}"
+# Every object file must come from fma_compile.py and have no float or double fmuladd left.
+objects=0; calls=0
+while IFS= read -r object; do
+  objects=$((objects + 1))
+  if [ ! -f "$object.ll" ] || grep -qE 'llvm\.fmuladd\.(f32|f64|v[0-9])' "$object.ll"; then
+    echo "not compiled with fma_compile.py: $object" >&2; exit 1
+  fi
+  calls=$((calls + $(grep -cE '(call|invoke) .*@llvm\.fma\.f(32|64)\(' "$object.ll" || true)))
+done < <(find "$work/build" -path "$work/build/CMakeFiles/[0-9]*" -prune -o -name '*.o' -print)
+echo "fma: $calls calls in $objects object files"
+[ "$objects" -gt 0 ] && [ "$calls" -gt 0 ] || { echo "fma_compile.py changed nothing" >&2; exit 1; }
 hash="$(shasum -a 256 "$work/build/svg-core.wasm" | cut -d' ' -f1)"
 grep -q '@SVG_CORE_WASM_SHA256@' "$work/build/svg-core.js"
 sed "s/@SVG_CORE_WASM_SHA256@/$hash/" "$work/build/svg-core.js" > "$out/svg-core.js"
 cp "$work/build/svg-core.wasm" "$out/"
 node "$work/build/predicates.cjs"
+node --stack-size=100 "$work/build/destructor_test.cjs"
 node "$work/build/strtod_test.cjs"
 (cd "$out" && shasum -a 256 svg-core.js svg-core.wasm)

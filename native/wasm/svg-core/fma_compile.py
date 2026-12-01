@@ -13,8 +13,10 @@ import sys
 
 command = sys.argv[1:]
 source = next((a for a in command if a.endswith((".c", ".cpp"))), None)
-if "-c" not in command or source is None:
+if "-c" not in command:  # linking
     sys.exit(subprocess.call(command))
+if source is None:
+    sys.exit(f"fma_compile.py found no .c or .cpp file: {command}")
 output = command[command.index("-o") + 1]
 ir = output + ".ll"
 compiler = command[0]
@@ -33,6 +35,18 @@ if left:
 with open(ir, "w", encoding="utf-8") as f:
     f.write(text)
 
-# Options that affect code generation. Language, include and dependency options were used above.
-keep = [a for a in command if re.match(r"-(O|pthread|fwasm-exceptions|fPIC|m|g)", a)]
+# The second step needs the options that affect code generation. The first step has used the
+# others. Stop for an unknown option, so that a new one is never ignored.
+CODE_GENERATION = re.compile(r"-O[0-3s]$|-pthread$|-fwasm-exceptions$|-fPIC$")
+FRONT_END = re.compile(r"-[DIW]|-std=|-ffile-prefix-map=|-fvisibility|-MD$|-c$")
+WITH_VALUE = ("-o", "-include", "-isystem", "-MT", "-MF")
+keep = []
+options = iter(command[1:])
+for option in options:
+    if option in WITH_VALUE:
+        next(options)
+    elif CODE_GENERATION.match(option):
+        keep.append(option)
+    elif option != source and not FRONT_END.match(option):
+        sys.exit(f"fma_compile.py does not know this option: {option}")
 sys.exit(subprocess.call([compiler, *keep, "-Wno-override-module", "-c", ir, "-o", output]))

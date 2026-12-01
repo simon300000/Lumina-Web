@@ -80,6 +80,14 @@ target_include_directories(predicates PRIVATE ${SVG_CORE}/src)
 target_link_libraries(predicates PRIVATE Clipper2)
 target_link_options(predicates PRIVATE -sENVIRONMENT=node,worker -sEXIT_RUNTIME=1 -sSTACK_SIZE=8MB)
 
+add_executable(destructor_test destructor_test.cpp)
+set_target_properties(destructor_test PROPERTIES SUFFIX .cjs)
+target_include_directories(destructor_test PRIVATE
+  ${SVG_CORE}/include ${SVG_CORE}/src ${DEPS_DIR}/lunasvg/source)
+target_link_libraries(destructor_test PRIVATE lunasvg::lunasvg Clipper2)
+target_link_options(destructor_test PRIVATE -sENVIRONMENT=node,worker -sEXIT_RUNTIME=1
+  -sALLOW_MEMORY_GROWTH=1)
+
 add_executable(strtod_test strtod.c strtod_test.c)
 set_target_properties(strtod_test PROPERTIES SUFFIX .cjs)
 target_link_options(strtod_test PRIVATE -Wl,--wrap=strtod -sENVIRONMENT=node,worker -sEXIT_RUNTIME=1)
