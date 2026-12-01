@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# Runs the pinned Python oracle against a pristine copy of upstream.
+#
+#   tools/oracle/run.sh python tools/oracle/gen_x.py [args]   reference generators
+#   tools/oracle/run.sh server [port]                         original backend on 127.0.0.1
+#   tools/oracle/run.sh pytest [args]                         upstream tests (own copy)
+#
+# Everything runs in an empty environment under sandbox-exec (macOS): writes are limited to
+# build/oracle (generators may also write tests/fixtures and tests/local-data), only loopback
+# network is reachable, and the user's home, /Applications and Spotlight cannot be read.
+#
+#   ORACLE_REV   Git tree-ish whose root is upstream (default: the imported ec3df716 commit;
+#                use e.g. HEAD:upstream for a local copy)
+#   ORACLE_DATA  name of the data directory below build/oracle/data (default: mode name)
+#   ORACLE_THREADS  native thread count (default 1, as upstream)
+#   ORACLE_ENV   extra "NAME=value NAME=value" settings passed to the process
+set -euo pipefail
+caller="$PWD"
+cd "$(dirname "$0")/../.."
+root="$(pwd -P)"
+. tools/env.sh
+tools="$(cd "$LUMINA_TOOLCHAIN_DIR" && pwd -P)"
+python="$tools/oracle/bin/python"
+[ -x "$python" ] || { echo "run tools/oracle/setup.sh first" >&2; exit 1; }
+
+mode="${1:-}"; [ $# -gt 0 ] && shift
+rev="${ORACLE_REV:-ec3df7165375732f968dbab79165ea6fe76992be}"
+tree="$(git rev-parse "$rev^{tree}")"
+build="$root/build/oracle"
+data="$build/data/${ORACLE_DATA:-$mode}"
+
+case "$mode" in
+  python|server) copy="$build/upstream" ;;
+  pytest) copy="$build/upstream-tests" ;;
+  *) sed -n '3,18s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+esac
+if [ "$tree" != "$(cat "$copy.tree" 2>/dev/null || true)" ]; then
+  mkdir -p "$build"
+  staging="$(mktemp -d "$build/export.XXXXXX")"
+  git archive "$tree" | tar -x -C "$staging"
+  rm -rf "$copy"; mv "$staging" "$copy"; echo "$tree" > "$copy.tree"
+fi
+mkdir -p "$data"/{home,tmp,cwd} "$build"/{pycache,numba} tests/fixtures tests/local-data
+
+writable="(subpath \"$build\")"
+[ "$mode" != python ] || \
+  writable="$writable (subpath \"$root/tests/fixtures\") (subpath \"$root/tests/local-data\")"
+profile="(version 1)(allow default)
+(deny file-write*)(allow file-write* $writable (subpath \"/dev\"))
+(deny network-outbound)
+(allow network-outbound (remote ip \"localhost:*\") (remote unix-socket (subpath \"$build\")))
+(deny file-read-data (subpath \"/Users\") (subpath \"/Applications\"))
+(allow file-read-data (subpath \"$root\") (subpath \"$tools\") (literal \"/Users\"))
+(deny process-exec (literal \"/usr/bin/mdfind\"))"
+
+# Python falls back to the macOS proxy settings, and that proxy may listen on loopback.
+for port in $(scutil --proxy 2>/dev/null | awk '/Port :/ {print $3}' | sort -u); do
+  profile="$profile(deny network-outbound (remote ip \"localhost:$port\"))"
+done
+
+threads="${ORACLE_THREADS:-1}"
+settings=(
+  PATH="$tools/oracle/bin:/usr/bin:/bin:/usr/sbin:/sbin" LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 TZ=UTC
+  HOME="$data/home" TMPDIR="$data/tmp" PYTHONHASHSEED=0 PYTHONUTF8=1
+  PYTHONPYCACHEPREFIX="$build/pycache" NUMBA_CACHE_DIR="$build/numba"
+)
+if [ "$mode" != pytest ]; then
+  settings+=(
+    no_proxy='*' NO_PROXY='*'
+    OMP_NUM_THREADS="$threads" OMP_THREAD_LIMIT="$threads" OPENBLAS_NUM_THREADS="$threads"
+    MKL_NUM_THREADS="$threads" VECLIB_MAXIMUM_THREADS="$threads" NUMEXPR_NUM_THREADS="$threads"
+    PYTHONPATH="$root/tools/oracle:$copy" ORACLE_ROOT="$root" ORACLE_UPSTREAM="$copy" ORACLE_DATA_DIR="$data"
+    LUMINA_ENV_LOCAL_PATH="$data/no.env.local" LUMINA_SETTINGS_PATH="$data/user_settings.json"
+    LUMINA_MATERIALS_DIR="$data/materials" LUMINA_RUNTIME_CACHE_DIR="$data/cache"
+    LUMINA_CUSTOM_LUT_DIR="$data/luts/Custom" LUMINA_CLOUD_LUT_DIR="$data/luts/Cloud"
+    LUMINA_WORKSHOP_DATA_DIR="$data/workshop" LUMINA_LOG_DIR="$data/logs"
+    LUMINA_FEEDBACK_DUMP_DIR="$data/feedback" LUMINA_FEEDBACK_SERVER_URL=off
+    LUMINA_MATERIAL_REGISTRY_URL= LUMINA_LUT_REGISTRY_URL= LUMINA_CONTRIBUTION_REGISTRY_URL=
+    LUMINA_PUBLIC_CATALOG_URL=http://127.0.0.1:9/disabled LUMINA_MATERIAL_REGISTRY_FALLBACK_URL=
+    LUMINA_MATERIAL_SYNC_STARTUP_REFRESH=0 LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S=0
+  )
+fi
+# shellcheck disable=SC2206
+[ -z "${ORACLE_ENV:-}" ] || settings+=(${ORACLE_ENV})
+
+run() { exec /usr/bin/env -i "${settings[@]}" /usr/bin/sandbox-exec -p "$profile" "$python" "$@"; }
+
+case "$mode" in
+  python)
+    # Upstream looks up some assets relative to the working directory.
+    if [ $# -gt 0 ] && [ "${1#-}" = "$1" ]; then
+      script="$(cd "$caller" && cd "$(dirname "$1")" && pwd -P)/$(basename "$1")"; shift
+      set -- "$script" "$@"
+    fi
+    cd "$copy"; run "$@" ;;
+  server)
+    settings+=(LUMINA_API_HOST=127.0.0.1 LUMINA_API_PORT="${1:-8765}")
+    cd "$copy"; run api_server.py ;;
+  pytest)
+    cd "$copy"; run -m pytest -p no:cacheprovider "$@" ;;
+esac
