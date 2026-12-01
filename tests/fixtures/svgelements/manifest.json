@@ -1,0 +1,51 @@
+{
+ "generator": "gen_svgelements.py",
+ "source": "Synthetic inputs, the SVG files in ../common/svg, and inputs of upstream tests",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "colors.json.gz": {
+   "bytes": 30131,
+   "sha256": "86b6a71f277f085b8c766344de692bb2db873620868bf18a415cbb2d547b7fa3"
+  },
+  "constructors.json.gz": {
+   "bytes": 1304,
+   "sha256": "40d9e9219d21ae5bb1433e4251fd379e98a16d16eff8dd40d9c75d10c80df4d1"
+  },
+  "documents.json.gz": {
+   "bytes": 356758,
+   "sha256": "4609aa8aab73e1a5e3c21e969e4d3eb8492c16881de988df524e4ce3689ff5f6"
+  },
+  "lengths.json.gz": {
+   "bytes": 1962,
+   "sha256": "1fa6bbc57363e4c87e52a9bad6cdf25631a8e4561977b77053c5320ab0dc5c7d"
+  },
+  "numbers.json.gz": {
+   "bytes": 75493,
+   "sha256": "d2e93d85fef3649756fdd5fe15055bcc20d6845149147a9ff40394eabc63f9b7"
+  },
+  "operations.json.gz": {
+   "bytes": 8645,
+   "sha256": "55708b4bea91efde43d498ceecd1d941627fdebfbd429692bc83ac7470c65530"
+  },
+  "paths.json.gz": {
+   "bytes": 373615,
+   "sha256": "91cb806df96fc59626350eb0fd4cba17c46193a78887e4ea6795153489d9d72e"
+  },
+  "recursion.json.gz": {
+   "bytes": 202,
+   "sha256": "7fce63f54dfba0279b702835e7a50056a95329754aecc198108c941a5a0334f3"
+  },
+  "shapes.json.gz": {
+   "bytes": 95140,
+   "sha256": "8733e5641d6bb524553ad6eaa75dacf3079e509f722230f1abc626735c0ab844"
+  },
+  "transforms.json.gz": {
+   "bytes": 56662,
+   "sha256": "a78863a259f46ea00f83e55b19f526d3c7bf819c28ff3e53843b093fca63ed39"
+  },
+  "viewboxes.json.gz": {
+   "bytes": 15899,
+   "sha256": "0d51c0c841446133cfee30497612be5606b27e17c2320f9f87f30edef572f46e"
+  }
+ }
+}
