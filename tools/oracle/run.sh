@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # Runs the pinned Python oracle against a pristine copy of upstream.
 #
 #   tools/oracle/run.sh python tools/oracle/gen_x.py [args]   reference generators
@@ -32,7 +33,7 @@ data="$build/data/${ORACLE_DATA:-$mode}"
 case "$mode" in
   python|server) copy="$build/upstream" ;;
   pytest) copy="$build/upstream-tests" ;;
-  *) sed -n '2,17s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+  *) sed -n '3,18s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac
 if [ "$tree" != "$(cat "$copy.tree" 2>/dev/null || true)" ]; then
   mkdir -p "$build"

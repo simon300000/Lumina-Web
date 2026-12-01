@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Shared helpers for gen_*.py. Run generators with ``tools/oracle/run.sh python``.
 
     from oracle_common import FIXTURES, deterministic, save_json, save_npz, write_manifest

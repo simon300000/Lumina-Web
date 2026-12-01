@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Verifies the pinned oracle versions and records the environment in <venv>/oracle-env.json."""
 import hashlib
 import importlib.metadata as md
