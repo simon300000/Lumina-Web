@@ -15,6 +15,8 @@ export type { Page };
 export const REPO_DIR = resolve(import.meta.dirname, "../..");
 /** Includes the test routes and tasks (`LUMINA_E2E=1`). */
 export const E2E_DIST = join(REPO_DIR, "build/e2e-dist");
+/** The test site with version 2 of `tests/e2e/wasm`. */
+export const NEXT_DIST = join(REPO_DIR, "build/e2e-next-dist");
 /** The normal site, without test routes and tasks. */
 export const PRODUCTION_DIST = join(REPO_DIR, "build/e2e-production-dist");
 

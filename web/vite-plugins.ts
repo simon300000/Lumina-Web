@@ -12,6 +12,8 @@ export const WEB_DIR = dirname(fileURLToPath(import.meta.url));
 export const REPO_DIR = resolve(WEB_DIR, "..");
 const UPSTREAM_DIR = join(REPO_DIR, "upstream");
 const WASM_DIR = join(REPO_DIR, "build/wasm");
+/** Small modules for the browser tests. Version 2 is used to test updates. */
+const E2E_WASM_DIR = join(REPO_DIR, "tests/e2e/wasm", process.env.LUMINA_E2E_VERSION === "2" ? "v2" : "v1");
 const WASM_EXTENSIONS = [".js", ".mjs", ".wasm", ".data"];
 
 const MIME: Record<string, string> = {
@@ -46,9 +48,10 @@ export function staticFiles(): Map<string, string> {
     }
   };
   for (const entry of STATIC_DATA) add(join(UPSTREAM_DIR, entry.from), entry.to, entry.extensions);
-  if (existsSync(WASM_DIR)) {
-    for (const entry of readdirSync(WASM_DIR, { withFileTypes: true })) {
-      if (entry.isDirectory()) add(join(WASM_DIR, entry.name), `/wasm/${entry.name}`, WASM_EXTENSIONS);
+  for (const directory of [WASM_DIR, ...(process.env.LUMINA_E2E === "1" ? [E2E_WASM_DIR] : [])]) {
+    if (!existsSync(directory)) continue;
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (entry.isDirectory()) add(join(directory, entry.name), `/wasm/${entry.name}`, WASM_EXTENSIONS);
     }
   }
   return files;

@@ -2,6 +2,8 @@
 
 /** Tasks for the browser tests. They are only included with `LUMINA_E2E=1`. */
 import { CoreValidationError } from "../core/errors";
+import { type EmscriptenModule, loadWasm } from "../wasm/loader";
+import { BuiltinError } from "./errors";
 import { checkTaskCancelled } from "../core/task_cancellation";
 import { openFileWriter } from "./storage";
 import type { TaskContext } from "./tasks";
@@ -84,6 +86,20 @@ const tasks = {
       return "done";
     }
     return new Promise(() => undefined);
+  },
+  /**
+   * Loads a small WASM module and returns the versions of its JavaScript and WASM. Like upstream code, it treats
+   * the usual Python errors as a problem with the user's file. A resource that cannot be loaded is not one.
+   */
+  "e2e.lazy": async () => async (payload: { name: string; ms?: number }): Promise<number[] | string> => {
+    try {
+      const module = await loadWasm<EmscriptenModule & { versions: number[] }>(payload.name);
+      await new Promise((resolve) => setTimeout(resolve, payload.ms ?? 0));
+      return module.versions;
+    } catch (error) {
+      if (error instanceof BuiltinError) return "the image is damaged";
+      throw error;
+    }
   },
   "e2e.geos": async () => (await import("./e2e_geos")).runGeosCheck,
   /** Leaves an unfinished file open until its Worker is stopped. */
