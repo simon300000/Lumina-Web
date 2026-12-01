@@ -36,6 +36,9 @@ const LARGE_INPUT = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10
     { length: 200 }, (_, k) => `L${(i + (k % 2)).toFixed(2)} ${k / 3}`).join("")}Z"/>`,
 ).join("")}</svg>`;
 
+// Result of the first run (the same in all three browsers); a change means that results changed.
+const LARGE_INPUT_HASH = "faf2e3f8330b5d94bf7f2b29cdfc21c85a7040568b5f590a910eda9239dadf21";
+
 test.beforeEach(async ({ page, site }) => {
   await openApp(page, site);
 });
@@ -54,7 +57,7 @@ test("uses the allowed threads, with the same result for every count", async ({ 
   expect(limited.workers).toBe(2);
   expect(limited.hash).toBe(serial.hash);
   // WebAssembly is deterministic, so all browsers must give this result.
-  expect(serial.hash).toMatchSnapshot("svg-core-hash.txt");
+  expect(serial.hash).toBe(LARGE_INPUT_HASH);
 });
 
 test("handles the same nesting depth as the original", async ({ page }) => {

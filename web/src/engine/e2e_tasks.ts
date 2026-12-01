@@ -39,14 +39,14 @@ const tasks = {
   },
   /** Analyzes an SVG with svg-core in this Worker and returns a hash of the complete result. */
   "e2e.svgCore": async () => async (
-    payload: { svg: string; replayThreads?: string },
+    payload: { svg: string; width?: number; replayThreads?: string },
     context: TaskContext,
   ) => {
     const core = await import("../wasm/svg_core");
     await core.initSvgCore({ threads: context.threads });
     core.setSvgCoreEnv("LUMINA_SVG_REPLAY_THREADS", payload.replayThreads ?? null);
     const started = performance.now();
-    const result = core.analyzeSvg(new TextEncoder().encode(payload.svg), 100, 0.02);
+    const result = core.analyzeSvg(new TextEncoder().encode(payload.svg), payload.width ?? 100, 0.02);
     const milliseconds = performance.now() - started;
     const parts: Uint8Array[] = [];
     for (const collection of [result.raw, result.visible, result.silhouette, result.unprintableFragments]) {
