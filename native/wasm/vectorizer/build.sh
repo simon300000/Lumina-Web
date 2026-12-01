@@ -24,7 +24,9 @@ deps="$root/build/deps/vectorizer-$target"; work="$root/build/deps/vectorizer-$v
 out="$root/$out"
 
 # This script deletes directories below build/. If one of them, or a parent, were a symbolic link, that
-# could delete files somewhere else. So stop before creating or deleting anything.
+# could delete files somewhere else. So stop before creating, downloading or deleting anything.
+# Limits: this does not check the shared download directory ($LUMINA_TOOLCHAIN_DIR/dl, where files are
+# only added), and it cannot notice a path that is replaced while the script runs.
 refuse_links() { # directories below $root
   local path part rest
   for path in "$@"; do
@@ -50,6 +52,7 @@ check_submodule third_party/Clipper2 "$CLIPPER2_REVISION"
 
 fetch() { # name url sha256 destination
   local file="$LUMINA_TOOLCHAIN_DIR/dl/$1"
+  refuse_links "$4"
   if [ ! -f "$file" ]; then
     mkdir -p "$(dirname "$file")"
     curl -fL --retry 3 -o "$file.$$" "$2" && mv "$file.$$" "$file"
