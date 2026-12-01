@@ -171,6 +171,9 @@ registerError("IndexError", IndexError);
 export class ArithmeticError extends BuiltinError {}
 registerError("ArithmeticError", ArithmeticError);
 
+export class ZeroDivisionError extends ArithmeticError {}
+registerError("ZeroDivisionError", ZeroDivisionError);
+
 export class OverflowError extends ArithmeticError {}
 registerError("OverflowError", OverflowError);
 
@@ -296,6 +299,16 @@ export class JSONDecodeError extends ValueError {
 }
 registerError("JSONDecodeError", JSONDecodeError);
 
+export class NameError extends BuiltinError {}
+registerError("NameError", NameError);
+
+export class UnboundLocalError extends NameError {}
+registerError("UnboundLocalError", UnboundLocalError);
+
+/** `struct.error`. */
+export class StructError extends BuiltinError {}
+registerError("struct.error", StructError);
+
 /** `binascii.Error`, such as invalid base64. */
 export class BinasciiError extends ValueError {}
 registerError("binascii.Error", BinasciiError);
@@ -311,6 +324,10 @@ registerError("ParseError", ParseError);
 /** `zipfile.BadZipFile`. */
 export class BadZipFile extends BuiltinError {}
 registerError("BadZipFile", BadZipFile);
+
+/** `zipfile.LargeZipFile`. */
+export class LargeZipFile extends BuiltinError {}
+registerError("LargeZipFile", LargeZipFile);
 
 /** `zlib.error`. */
 export class ZlibError extends BuiltinError {}
