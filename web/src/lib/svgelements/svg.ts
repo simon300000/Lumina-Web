@@ -446,16 +446,14 @@ export class SVG extends Group implements Box {
 
   /** Returns the root element, which need not be an SVG, or null when there is nothing to draw. */
   static parse(source: Uint8Array, options: ParseOptions): SVGElement | null {
-    return parseEvents(iterparse(source) as Iterable<XmlEvent>, options);
+    return parseEvents(iterparse(source), options);
   }
 }
 
 type StartNamespace = readonly [prefix: string, uri: string];
-export type XmlEvent =
-  | readonly ["start", Element]
-  | readonly ["end", Element]
-  | readonly ["start-ns", StartNamespace];
-type StructureEvent = ["start", string, Element] | ["end", string, Element] | ["start-ns", StartNamespace];
+/** An event of `iterparse`. */
+export type XmlEvent = readonly ["start" | "end", Element] | readonly ["start-ns", StartNamespace];
+type StructureEvent = ["start" | "end", string, Element] | ["start-ns", StartNamespace];
 
 /** An element with its children, or a namespace declaration before the next element. */
 interface StructureNode {
@@ -496,7 +494,9 @@ function* structureEvents(source: Iterable<XmlEvent>, callerDepth: number): Gene
   const parents: StructureItem[][] = [];
   let children: StructureItem[] = [];
   for (const event of source) {
-    if (event[0] === "start") {
+    if (event[0] === "start-ns") {
+      children.push(event[1]);
+    } else if (event[0] === "start") {
       const element = event[1];
       const node: StructureNode = { element, children: [] };
       children.push(node);
@@ -504,10 +504,8 @@ function* structureEvents(source: Iterable<XmlEvent>, callerDepth: number): Gene
       children = node.children;
       const id = element.attrib.get("id");
       if (id !== undefined) definitions.set(id, node);
-    } else if (event[0] === "end") {
-      children = parents.pop()!;
     } else {
-      children.push(event[1]);
+      children = parents.pop()!;
     }
   }
 

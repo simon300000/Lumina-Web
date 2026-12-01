@@ -15,7 +15,7 @@ import {
 } from "../lib/py_math.ts";
 import {
   Arc, ClipPath, CubicBezier, Group, Image, type Num, Path, SVG, type SVGElement, Shape, Text, Use,
-  type XmlEvent, div, max, mul, parseEvents, pyFloat, pyTypeName, registerClassNames, sub, toReal,
+  type XmlEvent, max, parseEvents, pyFloat, pyTypeName, registerClassNames, toReal,
 } from "../lib/svgelements/index.ts";
 
 const MAX_CONDITIONED_ARC_SEGMENTS = 65536;

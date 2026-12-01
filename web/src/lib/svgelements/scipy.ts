@@ -164,7 +164,7 @@ class EpsilonTable {
 
 /**
  * `scipy.integrate.quad(f, a, b, epsabs=epsabs, limit=limit)[0]` (dqagse). The original application only logs
- * the warnings that come with an inaccurate result, so the error flags are kept only where they matter here.
+ * the warnings that come with an inaccurate result, so the flags that only choose a warning are left out.
  */
 export function quad(f: (x: number) => number, a: number, b: number, epsabs: number, limit: number): number {
   const epsrel = 1.49e-8;
@@ -197,7 +197,6 @@ export function quad(f: (x: number) => number, a: number, b: number, epsabs: num
   let iroff1 = 0;
   let iroff2 = 0;
   let iroff3 = 0;
-  const ksgn = dres >= (1 - 50 * EPMACH) * defabs ? 1 : -1;
   let ier = 0;
   let ierror = 0;
   let small = 0;

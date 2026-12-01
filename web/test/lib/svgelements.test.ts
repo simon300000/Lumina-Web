@@ -42,12 +42,13 @@
 export const MATH_TOLERANCE = 1e-12;
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { describe, expect, it, vi } from "vitest";
-import { parseSvgEvents, parseSvgPath } from "../../src/core/svg_arc_geometry.ts";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { parseSvgDocument, parseSvgEvents, parseSvgPath } from "../../src/core/svg_arc_geometry.ts";
 import { BuiltinError, ParseError } from "../../src/engine/errors.ts";
+import { type Element, initElementTree } from "../../src/lib/element_tree.ts";
 import { hypot, sqrt } from "../../src/lib/py_math.ts";
 import {
-  Arc, Circle, ClipPath, Close, Color, CubicBezier, Ellipse, Group, Length, Line, Matrix, Move, type Num, Path,
+  Arc, ClipPath, Close, Color, CubicBezier, Group, Length, Line, Matrix, Move, type Num, Path,
   type PathSegment, Pattern, Point, QuadraticBezier, Rect, SVG, type SVGElement, Shape, Use, Viewbox,
   type XmlEvent, abs, add, div, eq, gt, le, lt, max, min, mul, neg,
   parseEvents, pyFloat, pyTypeName, sub, toReal,
@@ -345,24 +346,26 @@ const usesRotation = (value: unknown): boolean => /rotate|skew/i.test(JSON.strin
 const renderArguments = (options: Row): Row =>
   Object.fromEntries(Object.entries(options).map(([key, value]) => [key, operand(value)]));
 
-/** Replays recorded XML events, so that this does not depend on the XML parser. */
+/** Replays the XML events recorded in Python. */
 function* replay(events: any): Generator<XmlEvent> {
-  const open: { tag: string; attrib: Map<string, string>; text: string | null }[] = [];
+  const open: Pick<Element, "tag" | "attrib" | "text">[] = [];
   if ("error" in events) throw new ParseError(events.error[1]);
   for (const [type, first, second] of events) {
     if (type === "start") {
-      const element = { tag: first, attrib: new Map<string, string>(Object.entries(second)), text: null };
+      const element = { tag: first, attrib: new Map(Object.entries<string>(second)), text: null };
       open.push(element);
-      yield ["start", element as any];
+      yield ["start", element as Element];
     } else if (type === "end") {
       const element = open.pop()!;
       element.text = first;
-      yield ["end", element as any];
+      yield ["end", element as Element];
     } else {
       yield ["start-ns", [first, second]];
     }
   }
 }
+
+beforeAll(initElementTree);
 
 describe("svgelements 1.9.6", () => {
   it("parses path data, and replaces ill-conditioned arcs", () => {
@@ -628,6 +631,19 @@ describe("svgelements 1.9.6", () => {
       compare("plain", () => parseEvents(events(), { reify: false }));
       compare("reified", () => parseEvents(events(), { reify: true }));
       compare("document", () => parseSvgEvents(events(), 0.002));
+    });
+    comparison.check();
+  });
+
+  it("parses documents from their bytes", { timeout: 120_000 }, () => {
+    const comparison = new Comparison();
+    comparison.cases("documents", load("documents"), (expected: Row) => {
+      const data = expected.bytes ? Uint8Array.from(expected.bytes) : new TextEncoder().encode(expected.source);
+      const math = usesRotation(expected.events);
+      const plain = attempt(() => dumpDocument(SVG.parse(data, { reify: false })));
+      comparison.compare(plain, expected.plain, `${expected.name} plain`, math);
+      const document = attempt(() => dumpDocument(parseSvgDocument(data, 0.002)));
+      comparison.compare(document, expected.document, `${expected.name} document`, math);
     });
     comparison.check();
   });

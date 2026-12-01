@@ -17,6 +17,8 @@ Under AGPL section 7(b), keep this attribution in source notices and in the soft
 | `third_party/neroued_3mf/` | 0.4.2 `656f87c55caf742cef2e958a7fc5199cdba2c6f0` | AGPL-3.0-or-later (a commercial license is also offered; not used here) |
 | `third_party/lunasvg/`, `Clipper2/`, `spdlog/`, `geos/`, `earcut.hpp/`, `opencv*/`, `emsdk/` | submodule commits | See each component's license files |
 
+Files in `web/src/lib/` that are ported from other projects name their source, and the license texts are next to them.
+
 Archives (not in Git) are pinned by URL and SHA-256 in the build scripts; npm packages are pinned in the lockfiles.
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

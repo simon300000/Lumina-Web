@@ -3,7 +3,7 @@
 // https://github.com/meerk40t/svgelements
 
 import { ValueError } from "../../engine/errors.ts";
-import { pyFloatFromString, pyInt, pyLower, pyRoundInt, pyStrip } from "../py_builtins.ts";
+import { pyInt, pyLower, pyRoundInt, pyStrip } from "../py_builtins.ts";
 import { TAU, requireFinite } from "../py_math.ts";
 import { WS, angleFromDegrees } from "./geometry.ts";
 import { PATTERN_FLOAT } from "./length.ts";

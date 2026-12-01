@@ -24,6 +24,13 @@ Each component keeps its own license files. Notices for the original application
   https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
 - **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
   code. License text: `web/src/lib/LICENSE.trimesh`.
+- **svgelements 1.9.6** (https://github.com/meerk40t/svgelements) — MIT, Copyright (c) 2019 meerk40t. The files in
+  `web/src/lib/svgelements/`, except `scipy.ts`, are a TypeScript port of the parts that Lumina uses. License text:
+  `web/src/lib/svgelements/LICENSE.svgelements`.
+- **SciPy 1.18.1** (https://github.com/scipy/scipy) and **xsf** (commit `f7b85f505a94fd398024478d2e747b01dd2d7a6d`,
+  https://github.com/scipy/xsf) — BSD-3-Clause. `web/src/lib/svgelements/scipy.ts` is a TypeScript port of
+  `quad` (the C translation of QUADPACK) and `ellipeinc` (from the Cephes Math Library). License texts:
+  `web/src/lib/svgelements/LICENSE.scipy`.
 
 ## Development and testing only
 
