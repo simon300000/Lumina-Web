@@ -29,7 +29,13 @@ LOCAL = ROOT / "tests" / "local-data"  # large, not committed
 
 
 def deterministic(seed: int = 0) -> None:
-    """Resets every random source and uses one OpenCV thread (or ORACLE_CV_THREADS).
+    """Resets every random source and calls cv2.setNumThreads(1) (or ORACLE_CV_THREADS).
+
+    On macOS (GCD), 1 makes cv2.parallel_for_ run on the calling thread. getNumThreads() still
+    returns the number of cores, so OpenCV chooses the same algorithms as by default. Do not
+    change this to 0: it is also serial, but getNumThreads() becomes 1 and some single-channel
+    INTER_LINEAR resizes change. Values above 1 do not limit the threads. Thread use outside
+    parallel_for_ is not affected. See probe_cv_threads.py.
 
     Upstream itself seeds cv2 before K-Means. Call this again before each case that uses
     another random source, so cases do not depend on their order.

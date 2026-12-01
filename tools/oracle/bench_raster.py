@@ -3,6 +3,9 @@
 
 Each case runs in a fresh process, RUNS times; the fastest run of each step is kept because
 other work on the machine can only slow a run down. Prints JSON.
+
+"1" and "default" only set OpenCV's threads. S07 uses 1 worker in both: without the server's
+demand data, upstream assumes 4 tasks. See probe_cv_threads.py.
 """
 from __future__ import annotations
 
@@ -47,7 +50,7 @@ def child(name: str, threads: str) -> None:
 
     rss_before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     case = dict(shared, image_path=str(LOCAL / "common/photo_large.png"), target_width_mm=width)
-    result: dict = {}  # cv2.getNumThreads() is not recorded: on macOS it ignores setNumThreads(1)
+    result: dict = {}  # getNumThreads() stays at 18 even when setNumThreads(1) makes OpenCV serial
     for label, run, extra in (("preview", raster_capture.capture_preview, {}),
                               ("generate", raster_capture.capture_generate, base)):
         # A separate generate does not reuse the preview's K-Means cache.

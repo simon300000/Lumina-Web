@@ -1,0 +1,27 @@
+{
+ "generator": "gen_numerics_label.py",
+ "source": "Synthetic data; results from SciPy 1.18.1 (macOS arm64 wheel)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 20500,
+   "sha256": "4206bc155dda4a6fbe5727011f1f6b28b207f7efa3472b48175bb63bf55d88c6"
+  },
+  "expected.npz": {
+   "bytes": 19996,
+   "sha256": "772efc0146dbea2f0b327623d8a831164a1511622b1b38aedd6d6f4044db19f3"
+  },
+  "inputs.npz": {
+   "bytes": 92826,
+   "sha256": "34e1cbb04793963266a65a9dc942adebdcc11e7d4bb6359f40f3d552807e2c9f"
+  },
+  "topk.json": {
+   "bytes": 3967,
+   "sha256": "67eae2c0f4b70711494346f8343961e561e81b946d5faa8bfaf326e44dd9fb5b"
+  },
+  "topk.npz": {
+   "bytes": 23653,
+   "sha256": "a9450a275af2415f625a0ace6370ed937fe0e65e3f06d838c3d83a1d0a67012b"
+  }
+ }
+}
