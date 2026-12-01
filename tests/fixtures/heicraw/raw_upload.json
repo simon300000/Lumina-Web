@@ -1,0 +1,1428 @@
+{
+ "generator": "tools/oracle/gen_heicraw_upload.py",
+ "generated": {
+  "raw/active_area_masked.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    76,
+    58
+   ],
+   "info": [],
+   "sha256": "a7bbbd04d42f2edf6c371661929c4a8fcb004c12cdfa4cddf7c96fde457b1e88",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/aspect_0.1001.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    659
+   ],
+   "info": [],
+   "sha256": "a999bf86a0fc8740b8170f1150298f27500ff5f9d1b171bc90a0332df8515027",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/aspect_0.5.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    132
+   ],
+   "info": [],
+   "sha256": "648914eb960b5b820b0192ee8bf4c405f2220d60e56bfc52fadab5243bd1c388",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/aspect_0.7.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    94
+   ],
+   "info": [],
+   "sha256": "b8a2c650c852d5f45e6979b95daffa7b5bdae449da52355facc9c15cd5c12e55",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/aspect_1.37.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    123,
+    66
+   ],
+   "info": [],
+   "sha256": "3eac89d3facd429f6536a53c1276eb69f6e0996556ec3eb9acdffb44e017b2dd",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/aspect_1.5_rotated.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    66,
+    135
+   ],
+   "info": [],
+   "sha256": "85f8a289ed538498e2b6e9e93c6cc3421d3871262582a4385a99222e1910633e",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/aspect_2.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    180,
+    66
+   ],
+   "info": [],
+   "sha256": "57e5a49c44370aced6b535cab9266f753002df673cfdff1652f9cc983c133440",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/aspect_9.9.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    891,
+    66
+   ],
+   "info": [],
+   "sha256": "881631d6daa140e83d714190c575fc6f20c7333a80eab920b0b62b7f6de487bb",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/bad_claims_30000x30000.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bad_claims_60000x60000.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bad_deflate_integer.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bad_empty.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bad_garbage.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bad_header_only.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bad_png.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bad_truncated.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bad_xtrans_below_512.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "raw/bayer_black_per_channel.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    80,
+    66
+   ],
+   "info": [],
+   "sha256": "fbf106fc67ff5bdc40c392f9e260521f1d3fb8ecbea373e17ebe3f94f9cc6199",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/bayer_gbrg_large.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    700,
+    530
+   ],
+   "info": [],
+   "sha256": "f834827ded88a29d305792013f9d82db53ff5d94237d72046b82ba245038a2dc",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/bayer_rggb.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    94,
+    70
+   ],
+   "info": [],
+   "sha256": "c5fbefc0b0cc1e0221e828b85991ebaf1fd15422137dd3d8f15e7cb3957cfb1c",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/black_4x3.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "ea13383d88c09e85667093dec718c905f52dce3fae152c7d02bdc2f0dfda4cdc",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/black_above_data.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "67abf7d58e5c39b26036ea6b3e25711128b09f7c7814fba686b4b7bb68265a97",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/black_above_white.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/black_deltas.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "d055dfba96d79178999145b96b97f5bf946b89ca91ac5148298eef0bf43b6efb",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/black_negative.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "f3e965e56052eac931f5c68018c9504d95a593e76ea67bf4a24a11ceaf482128",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/cfa_bggr.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "87f0ceeea7e8392fc51189e80d5bdf674b0484b8f4fc69c7cf8a13255ebdb39b",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/cfa_four_colours.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "15e6e0fccfb77ff87133c4c48325be1295e73b75c7f4c3cd0cb56eee6646d80d",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/cfa_gbrg.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "19f5d4b3f00594404e39a4193159a678afca51d059b236dfa76d7f2c31fb7240",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/cfa_grbg.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "85190c9ec10e77e04d1b6ef627668603aabc22341e2553aaba6ce6d592260589",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/cfa_not_bayer.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "67dd61e2f7b2ff283b2cc0c34a1dfce47740d92cc237dca346d3ce5933eb6868",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/cfa_rggb.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "b3de0d2c65077adc045cc0586a0e7a484efba60de7d0bb79274e3b3ae3680d70",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/cfa_rotated.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    62,
+    93
+   ],
+   "info": [],
+   "sha256": "1653741bd0091fb67d64086d16d50db678546c37bd0f7d0112b719d9542a5456",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/cfa_xtrans.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    520,
+    514
+   ],
+   "info": [],
+   "sha256": "7d1037541b2df2614cf2be302b3eaa68c17f489dfb01d71fe2d63ac66d2987b8",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/exposure_above_adjust.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "c93b9aeafa93dd1c72352e1077e54a23dc77b680c8d5108067b0216d870c8c37",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/exposure_all_clipped.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "116a5e77a1955e6af919748c26c2f132cb7eec706d52cadc9838333768335b39",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/exposure_all_zero.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/exposure_dark.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "6a584ba632da4cd3e00782c0539b124781176623e3d7616754335e30ac04636e",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/exposure_noise.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "0d0613e05027f413a32e3f9109ced598d4b04f36bc03bf90a65d860f52282cda",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_16.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "e7550856c01feac0a627a0cd9731b72c61e93e2112fce49083472ed552a241df",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_24.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "80ee94802295e851bf28d1f58ddf248d54478a2bdd0fb2610c5ccedeb284e70b",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_32.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "6d78f95fb77819842b2b8427d4af46c51a6df9f386bd6c62a1b5d0c5ab2757f5",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_deflate.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "6d78f95fb77819842b2b8427d4af46c51a6df9f386bd6c62a1b5d0c5ab2757f5",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_infinite.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_large.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "6e3e74bc17d59662ecea98b086133effe525ed6f554596be1d2954d542353f39",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_nan_negative.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "20196ba138fbf15d429838aa9c27e3df4254373a8a44c86acbe51d7213a850a9",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_rgb.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "1b27332f307e92c10a0dae8e2451807b4614098e45ab08837d00a7e78cc8e29f",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/float_scaled.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "21b9f1826a7d83674741ce8b54165987d150b53b7a0f410f8450c92070b7a29a",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/linear_aspect.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    120,
+    66
+   ],
+   "info": [],
+   "sha256": "03547d9d923bc394ce5f73aee276371ca6d91ef9e30b78f4fda363e0110fb355",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/linear_four.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "5f07e7585b892ea0d31ebcf9619d631ff881f8972bffdc0d23b850cdef8ef331",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/linear_rgb.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    60,
+    44
+   ],
+   "info": [],
+   "sha256": "11f400f219c5eeac0dd56cfd42bbcffffbb92a822ca04cf936c93bc04b6a330d",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/linear_rgb_black.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "c3e106a4f8c35ab801acfd41192cb47279273a0cc6baa76459112d1a28964174",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/linearization_8bit.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "637b94279f1f7a7a2a679fd5dc2531d7b64f3b4e9bf8f85ec6fd4ec8edb7c84c",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/linearization_short.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "c16af255e56366e89a9a8686352e227888c2b0b27fc9f4735f77784fcf44a3a1",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossless_dct.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": [],
+   "sha256": "c1848e0011a6e31863df54ccd691dfe93a36236932cac7cadd2874e88f3d0dba",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_420.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    109,
+    75
+   ],
+   "info": [],
+   "sha256": "53198222dddf6a21d1a487e1f0c088d324728f73e3f97e838b506ad7e94456be",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_422.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    109,
+    75
+   ],
+   "info": [],
+   "sha256": "79ad557bd4b024f91b8699a0933856d70db7e180dc1554077fa6c49fd4b16bde",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_444.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    109,
+    75
+   ],
+   "info": [],
+   "sha256": "174c0a255378f159011db1cfbcc76eba9bcb3d3bb362e5c240f963236b4e83b9",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_above_one.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    256,
+    48
+   ],
+   "info": [],
+   "sha256": "cd4c1b5577d8743945f96a452fbe9dcdc0c35f8bb725cbc66cbe62b1464cb0a2",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_degree_8.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    256,
+    48
+   ],
+   "info": [],
+   "sha256": "2017ad648504406dd3787456274ad5fa6cedffdfccd7fd9b680395f0960d753b",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_negative.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    256,
+    48
+   ],
+   "info": [],
+   "sha256": "d0b3f3227ca5d69302a0946156b943d8c8e9a38ee785c27577515b55220d42d4",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_polynomial.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    256,
+    48
+   ],
+   "info": [],
+   "sha256": "4576f50828a5c35d337fc59b9fc45d2980b4a6a6849cedbcc70c092d3d3ec6de",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_pow.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    256,
+    48
+   ],
+   "info": [],
+   "sha256": "656ddfde78b6355769b745547b23ffec918db802b6be7d5f2ea48c373947ad14",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/lossy_srgb.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    256,
+    48
+   ],
+   "info": [],
+   "sha256": "f7781f14b49c0f03aeffacb65398d2033dffa83679ffcd28821e835ed3778ddc",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/matrix_calibration.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "2029486e8b8cf2cf6fe084f5c64ee336daac3123c8bf4f326198a54f2d4c7819",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/matrix_identity.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "7343d5da4672e398d9f40ccd9189f5de6ff3794a2b87fd25621edbf113a08306",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/matrix_large.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "8648c13ad5943ea50f5b6022c4d53b2387eeb83d64c27a254368b278aa932e09",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/matrix_missing.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "e5adf7a1d70f4206874570bde15e1ef90946637a07a0a31d39191cf3e86ad509",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/matrix_nan.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "e5adf7a1d70f4206874570bde15e1ef90946637a07a0a31d39191cf3e86ad509",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/matrix_negative.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "599f1e41432427d6ba58751ca63288a6d710290e5b22189f7d3aaa5c44ea7597",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/matrix_singular.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "26cb33df6888aea8f3406b54ed1bdd00fc99536d74379abb559ed8a44653f6cc",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/matrix_zero.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "e5adf7a1d70f4206874570bde15e1ef90946637a07a0a31d39191cf3e86ad509",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/monochrome.dng": {
+   "error": "TypeError",
+   "message": "Cannot handle this data type: (1, 1, 1), |u1",
+   "left": [
+    ".dng"
+   ]
+  },
+  "raw/monochrome_aspect.dng": {
+   "error": "TypeError",
+   "message": "Cannot handle this data type: (1, 1, 1), |u1",
+   "left": [
+    ".dng"
+   ]
+  },
+  "raw/orientation_2.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    94,
+    70
+   ],
+   "info": [],
+   "sha256": "7ab254e587111b37e09ebb433473daf7968a9e60bc4ba3658af3f9f49d84a9d4",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/orientation_3.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    94,
+    70
+   ],
+   "info": [],
+   "sha256": "5e568379a182be989be1efcb9d8953a8c8aca30e17b8e02a2725b5296dda633d",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/orientation_5.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    70,
+    94
+   ],
+   "info": [],
+   "sha256": "473c435fdaacb288e14aa25615b0bf3513dce21f34daf24157486490178aa32c",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/orientation_6.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    70,
+    94
+   ],
+   "info": [],
+   "sha256": "c6995e8443018c996bd1a4083d54bf687cf4cc5bc321340e4998c4f3aac07ebf",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/orientation_8.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    70,
+    94
+   ],
+   "info": [],
+   "sha256": "2654bf09c7c422ebccec8bc332887fd3f975e8ad406476dfeeafb9c35ac7b6ff",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/packed_12bit.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "2eea49cdbee1b8a0e2b7450d0d688cec96333ef984c2eff16fe78a6076b30a84",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/size_odd.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    47,
+    35
+   ],
+   "info": [],
+   "sha256": "55316b1e8457fe41ddcebcd204473d2e8c7090a90eec1a032f998cddff8b854a",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/size_smallest.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    22,
+    22
+   ],
+   "info": [],
+   "sha256": "4a9cde97eccb52dec640256c5073eb0c271547e508fcd97b7bf1425a2a2fb8b0",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/wb_blue.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "33ea7092f6181a79bab28827ea68e7273a4d4fef481565012ab1eb51d0d9e751",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/wb_missing.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "33ea7092f6181a79bab28827ea68e7273a4d4fef481565012ab1eb51d0d9e751",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/wb_red.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "33ea7092f6181a79bab28827ea68e7273a4d4fef481565012ab1eb51d0d9e751",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/wb_tiny.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "b2d805bda8c5d5bf457868afab99fe8d83e91d0563ceaecef872c02530819a66",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/wb_xy.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "85ef5701bf6f5dc3a94618b1f98249b286e4fb8a35c53b4586f49720a9f60593",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/wb_zero.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "76c6057bef5a728d479eff9ef668d9e163fec08c2c1baddc8ccff2400f807f8e",
+   "left": [
+    ".png"
+   ]
+  },
+  "raw/white_65535.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    90,
+    66
+   ],
+   "info": [],
+   "sha256": "5231b8208fe7c35022cd86e5b568f26de9534dcf09e97911a688ad623f0e68ab",
+   "left": [
+    ".png"
+   ]
+  }
+ },
+ "names": {
+  "UPPER.DNG": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    94,
+    70
+   ],
+   "info": [],
+   "sha256": "c5fbefc0b0cc1e0221e828b85991ebaf1fd15422137dd3d8f15e7cb3957cfb1c",
+   "left": [
+    ".png"
+   ]
+  },
+  "two.dots.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    94,
+    70
+   ],
+   "info": [],
+   "sha256": "c5fbefc0b0cc1e0221e828b85991ebaf1fd15422137dd3d8f15e7cb3957cfb1c",
+   "left": [
+    ".png"
+   ]
+  },
+  "no_extension": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  ".dng": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "photo.x3f": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "photo.raw": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    94,
+    70
+   ],
+   "info": [],
+   "sha256": "c5fbefc0b0cc1e0221e828b85991ebaf1fd15422137dd3d8f15e7cb3957cfb1c",
+   "left": [
+    ".png"
+   ]
+  },
+  "photo.txt": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  }
+ },
+ "samples": {
+  "blackmagic-mcc-12bit.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    1952,
+    1104
+   ],
+   "info": [],
+   "sha256": "262e8e3764118786d0e9e730dda40ec96d9f77230cf85f8c7a0023d5f74286eb",
+   "left": [
+    ".png"
+   ]
+  },
+  "samsung-sm-g973u.dng": {
+   "status": 422,
+   "detail": "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "adobe-lossy-jpeg-rgb.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    3960,
+    2640
+   ],
+   "info": [],
+   "sha256": "ff2acf4c1431daf67d3e2f1251d7f1ec91b664b836540ddd47a03590d637a786",
+   "left": [
+    ".png"
+   ]
+  },
+  "canon-5d3-24bit-deflate.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5796,
+    3870
+   ],
+   "info": [],
+   "sha256": "61d19f996d071c9a57a5ac20126ddc3eb47d482408e6e6123e61b8f4cf431543",
+   "left": [
+    ".png"
+   ]
+  },
+  "canon-40d-sraw2.cr2": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    1944,
+    1296
+   ],
+   "info": [],
+   "sha256": "ca6f957cc41cde0a37c477198f73b296e7919822d8fb88ea48b3eaab00ad7128",
+   "left": [
+    ".png"
+   ]
+  },
+  "canon-20d.cr2": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    3522,
+    2348
+   ],
+   "info": [],
+   "sha256": "a1c02123830ac6df7e882663dc07e21c814649ce3a1dfbfbd6d30c1d605a8b3b",
+   "left": [
+    ".png"
+   ]
+  },
+  "canon-r6.cr3": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    3407,
+    2271
+   ],
+   "info": [],
+   "sha256": "569259fd6ccf232165a8e30759c5aba5e0f4e5ce7cc9a857829028a158aa9de9",
+   "left": [
+    ".png"
+   ]
+  },
+  "nikon-d2h.nef": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    2482,
+    1648
+   ],
+   "info": [],
+   "sha256": "4e639bb1e7854097c275ac0e40bd222cd2d09a3ea49c4822e7142c8b7bb97ef5",
+   "left": [
+    ".png"
+   ]
+  },
+  "sony-ilce-7s.arw": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    2784,
+    1872
+   ],
+   "info": [],
+   "sha256": "595ad9dbbae24ca1af87c022499d36d242400ac9d30ec10cbfae0c63fcdb91b0",
+   "left": [
+    ".png"
+   ]
+  },
+  "olympus-e10.orf": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    2256,
+    1684
+   ],
+   "info": [],
+   "sha256": "83eb2a9abe99061dd26bed27b806b5cba9273c2029ead54202379d549b27f32f",
+   "left": [
+    ".png"
+   ]
+  },
+  "olympus-e3.orf": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    3720,
+    2800
+   ],
+   "info": [],
+   "sha256": "6ce7be6c179ca7d6eac679c73f3a2cfd126c0c6692459640f48f8d02c31843ce",
+   "left": [
+    ".png"
+   ]
+  },
+  "panasonic-lx7.rw2": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    1384,
+    1384
+   ],
+   "info": [],
+   "sha256": "103ff34dec59410f7987e21d8fb3d85e57a710806ffc8d706a20ac9064cadcf1",
+   "left": [
+    ".png"
+   ]
+  },
+  "fujifilm-s5000.raf": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    2012,
+    1521
+   ],
+   "info": [],
+   "sha256": "501097593c936b7a957fc4da25e353308762855a044cb2b26c5e131f1593e859",
+   "left": [
+    ".png"
+   ]
+  },
+  "fujifilm-x-s10-xtrans.raf": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    6246,
+    4170
+   ],
+   "info": [],
+   "sha256": "c5fb8a694a3342101b4eea881a89995efb1e04b57ae50c312f69288fb9655e5a",
+   "left": [
+    ".png"
+   ]
+  },
+  "pentax-k10d.pef": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    3896,
+    2616
+   ],
+   "info": [],
+   "sha256": "1a89905058e2654eecc4c825229e2c5c3ee00f16874b134795472522e5c7073f",
+   "left": [
+    ".png"
+   ]
+  },
+  "samsung-nx500.srw": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    6496,
+    4336
+   ],
+   "info": [],
+   "sha256": "d4e1f58d45209a386f002b637ca836d6edfc4539b28fd6d263fee019b8635464",
+   "left": [
+    ".png"
+   ]
+  },
+  "samsung-ex1.srw": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    3682,
+    2760
+   ],
+   "info": [],
+   "sha256": "adc4a66275e64fb36c57d1bdb4c57daa43ad12955bd1822261d27555e9dd6765",
+   "left": [
+    ".png"
+   ]
+  },
+  "panasonic-fz8.raw": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    3096,
+    2319
+   ],
+   "info": [],
+   "sha256": "1e00d49d02df5a81f778037e143117d23f329908dc26bcfb0c91c58526d151bb",
+   "left": [
+    ".png"
+   ]
+  },
+  "raspberrypi-ov5647.raw": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    2592,
+    1944
+   ],
+   "info": [],
+   "sha256": "1593a695a7bfbd70dec57cd5499b1eb59f1e15fa8f4b4bcefc4156987512b8b8",
+   "left": [
+    ".png"
+   ]
+  },
+  "sigma-dp1.x3f": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "sony-dsc-f828-rgbe.srf": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "nikon-d810-sraw.nef": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    3680,
+    2456
+   ],
+   "info": [],
+   "sha256": "3262bd1b2e16c5698ad00b6fdd15a960d6c0295431beac9710310f28b8cebeb9",
+   "left": [
+    ".png"
+   ]
+  },
+  "kodak-p712.kdc": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "epson-r-d1.erf": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "leica-d-lux5.rwl": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "minolta-rd175.mdc": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "sigma-fp-8bit.dng": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    1936,
+    1090
+   ],
+   "info": [],
+   "sha256": "885ad465fcb25743f5481e83c50f5ec3eb88ce40471974d93abebb05bcef0c36",
+   "left": [
+    ".png"
+   ]
+  },
+  "minolta-dimage5.mrw": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  }
+ }
+}
