@@ -42,11 +42,12 @@ def result(a: np.ndarray) -> Any:
 def integer_cases() -> list[list[Any]]:
     cases = []
     for dtype in (np.int32, np.uint32):
-        for rows, cols in ((3000, 2000), (3001, 1999), (1500, 4099), (1, 9000)):
+        for rows, cols in ((3000, 2000), (3001, 1999), (1500, 4099), (1, 9000), (1, 5_000_011), (1, 20_000_003)):
             low = np.iinfo(dtype).max - 1_000_000
             row = (low + (value(cols) * 1_000_000).astype(np.int64)).astype(dtype)
             view = np.broadcast_to(row, (rows, cols))
-            for axis in (None, 0, 1):
+            # Only long contiguous rows show the blocks: the other views need a buffer anyway.
+            for axis in (None, 0, 1) if cols < 10_000 else (None,):
                 total, mean = np.sum(view, axis=axis), np.mean(view, axis=axis)
                 exact = [str(int(x)) for x in np.ravel(total)]
                 cases.append([dtype.__name__, rows, cols, axis,

@@ -8,6 +8,8 @@
 //   read; the caller copies them. float32 input gives float32.
 // - mean() of int32 and uint32 whose sum is above 2**53. NumPy converts the values to float64 in
 //   blocks of 8192, so the order is visible in the result.
+//   The four cases with more than 10,000 columns were added later: the other views need a buffer
+//   anyway, so they did not show the blocks.
 // - sum() of integers returns a number. If it cannot be sure that the result is exact, it throws a
 //   RangeError instead of returning a rounded number. This is a programming error, not an error
 //   that upstream has; callers that can reach it need int64 or uint64 arithmetic.
@@ -131,5 +133,5 @@ test("cross with the second vector broadcast, and zero results of collinear poin
 });
 
 test("every case is covered", () => {
-  expect([cases.integer, cases.gray, cases.height, cases.cross].map((x) => x.length)).toEqual([24, 60, 108, 180]);
+  expect([cases.integer, cases.gray, cases.height, cases.cross].map((x) => x.length)).toEqual([28, 60, 108, 180]);
 });
