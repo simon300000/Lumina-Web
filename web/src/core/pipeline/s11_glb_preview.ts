@@ -2,14 +2,15 @@
 // Ported from Lumina-Layers (Lumina Studio) core/pipeline/s11_glb_preview.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Only the parts that do not need GEOS or trimesh. Meshes, generate_segmented_glb, generate_realtime_glb
-// and run are not ported yet, so S11 is not complete.
+// Only the parts that do not need trimesh. Meshes, generate_segmented_glb, generate_realtime_glb and run
+// are not ported yet, so S11 is not complete.
 
 import { PrinterConfig } from "../../config/printer_config";
 import { PyTypeError, ValueError } from "../../engine/errors";
 import { pyFloatValue } from "../../lib/py_builtins";
 import { argsort, negative, unique } from "../../lib/np_sort";
 import type { ImageArray } from "../../lib/types";
+import { type Geometry, MultiPolygon, Polygon, box, unionAll } from "../../wasm/geos";
 import { CHAIN_APPROX_SIMPLE, INTER_NEAREST, RETR_EXTERNAL, type OpenCV } from "../../wasm/opencv";
 import { checkTaskCancelled } from "../task_cancellation";
 
@@ -97,6 +98,45 @@ export function extractColorContours(
     if (contours.length) result.set(code.toString(16).padStart(6, "0"), contours);
   }
   return result;
+}
+
+/**
+ * The valid polygons of a Polygon or MultiPolygon with at least `minArea`. Other types have none. Invalid
+ * polygons are repaired with buffer(0).
+ */
+export function iterValidPolygons(geometry: Geometry | null, minArea = 1e-4): Polygon[] {
+  const result: Polygon[] = [];
+  const polygons = geometry instanceof Polygon ? [geometry] : geometry instanceof MultiPolygon ? geometry.geoms : [];
+  for (const polygon of polygons) {
+    // Upstream skips polygons whose buffer(0) raises ValueError, TypeError or RuntimeError. GEOS errors
+    // are none of these.
+    const valid: Geometry = polygon.isValid ? polygon : polygon.buffer(0);
+    if (valid.isEmpty || valid.area < minArea) continue;
+    if (valid instanceof Polygon) result.push(valid);
+    else if (valid instanceof MultiPolygon) {
+      result.push(...valid.geoms.filter((part) => !part.isEmpty && part.area >= minArea));
+    }
+  }
+  return result;
+}
+
+/**
+ * The polygons of the nonzero pixels, which the Shapely v1 kernel extrudes. They follow the edges of the
+ * pixels and include holes. `height` is the image height; Y points up. Call initGeos() first.
+ */
+export function colorRegionPolygons(mask: ImageArray, height: number): Polygon[] {
+  const boxes: Polygon[] = [];
+  for (let y = 0; y < mask.height; y++) {
+    checkTaskCancelled();
+    const row = y * mask.width;
+    for (let x = 0; x < mask.width; x++) {
+      if (!mask.data[row + x]) continue;
+      const start = x;
+      while (x < mask.width && mask.data[row + x]) x++;
+      boxes.push(box(start, height - y - 1, x, height - y));
+    }
+  }
+  return boxes.length ? iterValidPolygons(unionAll(boxes)) : [];
 }
 
 /**
