@@ -426,6 +426,12 @@ export function encodePng(image: Image, { compressLevel = -1, optimize = false }
   let colors = 1;
   let outMode: string = mode;
   if (mode === 'P') {
+    if (!image.hasPalette) {
+      throw new PyError(
+        'UnboundLocalError',
+        "cannot access local variable 'palette' where it is not associated with a value",
+      );
+    }
     colors = Math.max(1, Math.min(256, palette?.size ?? 0));
     if (colors <= 16) outMode += colors <= 2 ? ';1' : colors <= 4 ? ';2' : ';4';
   }

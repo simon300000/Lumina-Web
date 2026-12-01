@@ -135,6 +135,7 @@ class BmpImageFile extends ImageFile {
     const { rle4, offset, direction } = this.rle;
     this.fp.seek(offset);
     const data = this.expandRle(rle4);
+    if (this.mode === 'RGB') throw new PyError('ValueError', 'unknown raw mode for given image mode');
     if (!data) throw new PyError('ValueError', 'not enough image data');
     this.tiles = [
       { codec: { name: 'raw', rawMode, stride: 0, step: direction }, extents: this.tiles[0].extents, offset: 0 },

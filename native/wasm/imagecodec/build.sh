@@ -28,10 +28,16 @@ fetch() { # name url sha256
     echo "$sha  $tmp" | shasum -a 256 -c - >/dev/null || { rm -f "$tmp"; echo "checksum mismatch: $url" >&2; exit 1; }
     mv "$tmp" "$file"
   fi
-  if [ "$(cat "$src/$name/.sha256" 2>/dev/null)" != "$sha" ]; then
-    rm -rf "${src:?}/$name"; mkdir -p "$src/$name"
+  # Unpack again when the archive or one of its patches changes.
+  local patches="$root/native/wasm/imagecodec/patches" stamp p
+  stamp="$sha $({ cat "$patches/$name"-*.patch 2>/dev/null || true; } | shasum -a 256)"
+  if [ "$(cat "$src/$name/.stamp" 2>/dev/null)" != "$stamp" ]; then
+    rm -rf "${src:?}/$name" "${out:?}/$name"; mkdir -p "$src/$name"
     tar xf "$file" -C "$src/$name" --strip-components 1
-    echo "$sha" > "$src/$name/.sha256"
+    for p in "$patches/$name"-*.patch; do
+      if [ -f "$p" ]; then patch -d "$src/$name" -p1 --fuzz=0 < "$p"; fi
+    done
+    echo "$stamp" > "$src/$name/.stamp"
   fi
 }
 
@@ -52,16 +58,17 @@ flags="-O3 -msimd128 -fwasm-exceptions -sSUPPORT_LONGJMP=wasm -ffile-prefix-map=
 dep() { # name cmake-args...
   local name="$1"; shift
   emcmake cmake -G Ninja -S "$src/$name" -B "$out/$name" -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_C_FLAGS="$flags" -DCMAKE_C_FLAGS_RELEASE=-DNDEBUG -DCMAKE_INSTALL_PREFIX="$prefix" \
+    -DCMAKE_C_FLAGS="$flags ${extra_flags:-}" -DCMAKE_C_FLAGS_RELEASE=-DNDEBUG -DCMAKE_INSTALL_PREFIX="$prefix" \
     -DCMAKE_FIND_ROOT_PATH="$prefix" -DBUILD_SHARED_LIBS=OFF "$@"
   cmake --build "$out/$name" --parallel "$jobs"
   cmake --install "$out/$name" >/dev/null
 }
 
 dep zlib-ng -DZLIB_COMPAT=ON -DBUILD_TESTING=OFF -DWITH_GTEST=OFF -DWITH_OPTIM=OFF
-# BUILD identifies the release date of the 3.2.0 archive, as in the Pillow wheel.
-dep libjpeg-turbo -DENABLE_SHARED=OFF -DWITH_SIMD=OFF -DWITH_TURBOJPEG=OFF -DWITH_TOOLS=OFF -DWITH_TESTS=OFF \
-  -DBUILD=20261016
+# WITH_SIMDE compiles the Neon sources that the arm64 wheel uses, so even the overflows of damaged
+# files match; -mfpu=neon also makes the library select them at run time. BUILD is the release date, so that the build does not depend on the current date.
+extra_flags=-mfpu=neon dep libjpeg-turbo -DENABLE_SHARED=OFF -DWITH_SIMD=ON -DWITH_SIMDE=ON -DREQUIRE_SIMD=ON -DWITH_TURBOJPEG=OFF \
+  -DWITH_TOOLS=OFF -DWITH_TESTS=OFF -DBUILD=20261016
 dep xz -DXZ_THREADS=no -DXZ_NLS=OFF -DXZ_DOC=OFF -DXZ_TOOL_XZ=OFF -DXZ_TOOL_XZDEC=OFF -DXZ_TOOL_LZMADEC=OFF \
   -DXZ_TOOL_LZMAINFO=OFF -DXZ_TOOL_SCRIPTS=OFF -DBUILD_TESTING=OFF
 
