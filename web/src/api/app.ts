@@ -7,6 +7,7 @@
 import { PreviewCacheStorageError } from "../core/errors";
 import { isMemoryError } from "../engine/errors";
 import { type EngineRequest, HTTPException, HttpResponse, jsonResponse } from "../engine/http";
+import { STORAGE_PATH_HEADER } from "../engine/protocol";
 import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
 import * as t from "../engine/schema";
 import { cleanupAbandonedFiles } from "../engine/storage";
@@ -14,7 +15,7 @@ import { tryLock } from "../engine/db";
 import { fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { toHttpException } from "./errors";
 import { serveFile } from "./file_response";
-import { router as e2eRouter } from "./routers/e2e";
+import { createE2eRouter } from "./routers/e2e";
 import { router as healthRouter } from "./routers/health";
 import { router as sessionRouter } from "./routers/session";
 import { type LogExtra, getLogger } from "./structured_logging";
@@ -89,10 +90,15 @@ function sanitizeClientLogValue(value: unknown, depth = 0): unknown {
 
 const appRouter = new APIRouter();
 
-/** Serve a registered file. Browser requests for this URL are handled by the service worker. */
+/**
+ * Serve a registered file to axios requests and download links. The service worker serves the same URL to
+ * all other requests.
+ */
 appRouter.get("/api/files/{file_id}", {}, async ({ path, request }) => {
   const touch = (sessionId: string) => sessionStore.touch(sessionId);
-  return (await serveFile(fileRegistry, touch, path.file_id, request.headers)).response;
+  const file = await serveFile(fileRegistry, touch, path.file_id, request.headers);
+  file.response.headers.set(STORAGE_PATH_HEADER, file.path);
+  return file.response;
 });
 
 /** Receive frontend timing events and write them to the log. */
@@ -115,7 +121,7 @@ const ROUTERS: APIRouter[] = [
   healthRouter,
   sessionRouter,
   appRouter,
-  ...(__LUMINA_E2E__ ? [e2eRouter] : []),
+  ...(__LUMINA_E2E__ ? [createE2eRouter()] : []),
 ];
 
 function httpExceptionResponse(exc: HTTPException, context: LogExtra): HttpResponse {

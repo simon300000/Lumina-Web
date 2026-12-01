@@ -80,14 +80,20 @@ async function run(request: Extract<ComputeRequest, { type: "run" }>): Promise<v
 
 setLogSink((text, level) => post({ type: "log", text, level }));
 
+let started: Promise<void> | null = null;
+
 scope.onmessage = ({ data }: MessageEvent<ComputeRequest>) => {
   if (data.type === "run") {
-    void run(data);
+    // Hold the lock first. Otherwise, nobody would notice if the task stopped this Worker.
+    void started!.then(() => run(data));
     return;
   }
   setEngineId(data.engineId);
-  void navigator.locks.request(data.lockName, () => {
-    post({ type: "ready" });
-    return new Promise(() => undefined);
+  started = new Promise((resolve) => {
+    void navigator.locks.request(data.lockName, () => {
+      post({ type: "ready" });
+      resolve();
+      return new Promise(() => undefined);
+    });
   });
 };

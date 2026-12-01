@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import { readFileSync } from "node:fs";
 import { api, apiJson, expect, openApp, test, type Page } from "./fixtures";
 
 interface StoredFile {
@@ -58,27 +59,52 @@ test("serves stored files with upstream's GET, HEAD and Range behaviour", async 
   });
 });
 
-test("downloads a large file completely through a link", async ({ page, browserName }) => {
+test("reads a large file completely", async ({ page }) => {
   const size = 20_000_000;
   const { url } = await createFile(page, `filename=large.3mf&ttl=600&size=${size}`);
-  const digest = await page.evaluate(async (target) => {
+  const result = await page.evaluate(async (target) => {
     const bytes = new Uint8Array(await (await fetch(target)).arrayBuffer());
     return { size: bytes.length, valid: bytes.every((value, index) => value === index % 251) };
   }, url);
-  expect(digest).toEqual({ size, valid: true });
+  expect(result).toEqual({ size, valid: true });
+});
 
-  test.skip(browserName !== "chromium", "Playwright does not report service worker downloads here");
-  const [download] = await Promise.all([
-    page.waitForEvent("download"),
-    page.evaluate((target) => {
+test("saves download links with the stored content and name", async ({ page }) => {
+  const size = 5_000_000;
+  const { url } = await createFile(page, `filename=${encodeURIComponent("模型 1.3mf")}&ttl=600&size=${size}`);
+  // `SlicerSelector` clicks a link outside the document. Other panels show a link in the page.
+  for (const attached of [false, true]) {
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.evaluate(([target, inPage]) => {
+        const link = document.createElement("a");
+        link.href = target as string;
+        link.download = "";
+        const child = link.appendChild(document.createElement("span"));
+        if (!inPage) return link.click();
+        document.body.append(link);
+        child.click();
+      }, [url, attached] as const),
+    ]);
+    expect(download.suggestedFilename()).toBe("模型 1.3mf");
+    const content = readFileSync(await download.path());
+    expect(content.length).toBe(size);
+    expect(content.every((value, index) => value === index % 251)).toBe(true);
+  }
+
+  const [dialog] = await Promise.all([
+    page.waitForEvent("dialog").then(async (shown) => {
+      await shown.dismiss();
+      return shown;
+    }),
+    page.evaluate(() => {
       const link = document.createElement("a");
-      link.href = target;
+      link.href = "/api/files/none";
       link.download = "";
       link.click();
-    }, url),
+    }),
   ]);
-  expect(download.suggestedFilename()).toBe("large.3mf");
-  expect(await download.failure()).toBeNull();
+  expect(dialog.message()).toContain("HTTP 404");
 });
 
 test("session files need their session, and kept downloads stay after the tab closes", async ({ context, page, site }) => {

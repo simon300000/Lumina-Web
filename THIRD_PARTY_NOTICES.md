@@ -18,7 +18,7 @@ These packages are not part of the published site.
 
 The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
 
-## Development only (not distributed)
+The Python oracle environment is only used to generate reference data.
 
 | Component | Source and version | License |
 |---|---|---|
