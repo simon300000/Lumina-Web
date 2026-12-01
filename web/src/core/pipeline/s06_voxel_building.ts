@@ -12,7 +12,7 @@ import { rint, roundDecimals } from "../../lib/np_round.ts";
 import { searchsorted, union1d } from "../../lib/np_sort.ts";
 import { pyInt, pyRound } from "../../lib/py_builtins.ts";
 import type { ImageArray, TypedArray } from "../../lib/types.ts";
-import type { ReserveMemory } from "../allocations.ts";
+import type { ReserveMemory } from "../../lib/reserve.ts";
 import type { HeightmapStats } from "../heightmap_loader.ts";
 import { MeshArrays, type NdArray, type PyInt, equalMasks } from "../layered_meshing.ts";
 import { DEFAULT_LAYER_HEIGHT, resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";

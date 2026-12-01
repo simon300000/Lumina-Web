@@ -19,7 +19,7 @@ import {
 import { type TaskContext, transferResult } from "../../engine/tasks.ts";
 import { pyInt } from "../../lib/py_builtins.ts";
 import type { NumberArray } from "../../lib/types.ts";
-import type { ReserveMemory } from "../allocations.ts";
+import type { ReserveMemory } from "../../lib/reserve.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh } from "../layered_meshing.ts";
 import { type BaseMesher, type MesherConfig, type ModelingMode, getMesher } from "../mesh_generators.ts";
 import { resolveLayerHeightMm } from "../print_layers.ts";

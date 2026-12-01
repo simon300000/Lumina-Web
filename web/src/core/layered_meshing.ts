@@ -17,7 +17,7 @@ import { connectedComponents } from "../lib/csgraph.ts";
 import { type IntegerArray, type Shape3, findObjects, label } from "../lib/label.ts";
 import { argsort } from "../lib/np_sort.ts";
 import type { TypedArray } from "../lib/types.ts";
-import { ReservedArrays, type ReserveMemory } from "./allocations.ts";
+import { ReservedArrays, type ReserveMemory } from "../lib/reserve.ts";
 import { mapDoubledLayerZ, validateLayerZEdges } from "./layered_z.ts";
 import { checkTaskCancelled } from "./task_cancellation.ts";
 
@@ -1075,14 +1075,14 @@ function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: Mes
     logicalExposedCount = weightedExposedFaceCount(selected, shape, layerWidths);
   }
   checkTaskCancelled();
-  // To do: pass reserve() to label() and findObjects() after the shared interface is approved. Only
-  // equality of labels matters here, so their int32 or int64 type does not.
-  const { labels, count: componentCount } = label(selected, shape);
-  allocations.track(labels);
+  // Labels are only compared, so upstream's int32 or int64 type does not matter here.
+  const { labels, count: componentCount } = label(selected, shape, reserve);
+  allocations.adopt(labels);
   allocations.release(selected);
   const contacts = countSourceContacts(labels, shape, layerWidths);
   checkTaskCancelled();
-  const bounds = allocations.track(findObjects(labels, shape)); // z, y, x start and stop of each component
+  const bounds = findObjects(labels, shape, reserve); // z, y, x start and stop of each component
+  allocations.adopt(bounds);
   for (let at = 0; at < bounds.length; at += 6) {
     if (bounds[at] < 0) throw new ValueError("Layered mesh component labels are not contiguous");
   }

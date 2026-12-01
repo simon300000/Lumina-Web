@@ -51,7 +51,7 @@
 // height maps and validate_output=True (np_reduce, fsum), and the wire mask and image decoding
 // (OpenCV/codec WASM). Their references are already in the fixtures.
 import { describe, expect, it } from "vitest";
-import { ReservedArrays } from "../../src/core/allocations.ts";
+import { ReservedArrays } from "../../src/lib/reserve.ts";
 import {
   GridKeys, buildLabeledSurfaceMesh, countSourceContacts, groupIdenticalMaterialLayers, mergeBooleanRectangles,
   rectangleRingTriangleOffsets, splitPatchEdges, weightedExposedFaceCount,

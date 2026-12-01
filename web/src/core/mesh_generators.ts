@@ -16,7 +16,7 @@
  */
 
 import { getLogger } from "../api/structured_logging.ts";
-import type { ReserveMemory } from "./allocations.ts";
+import type { ReserveMemory } from "../lib/reserve.ts";
 import {
   type LayerGroup, type LayeredMeshStats, MeshArrays, type NdArray, type SurfaceMesh, buildLabeledSurfaceMesh, equalMasks,
   groupIdenticalMaterialLayers, selectMaterial,
