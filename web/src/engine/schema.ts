@@ -542,11 +542,30 @@ export interface ModelOptions {
   allowNonFinite?: boolean;
 }
 
-const fieldsSet = new WeakMap<object, ReadonlySet<string>>();
+const fieldsSet = new WeakMap<object, Set<string>>();
+/** Object created by a model → the model's fields. */
+const modelFields = new WeakMap<object, Fields>();
 
-/** Pydantic `model_fields_set`: the fields given in the input. Empty for objects not created by a model. */
+/**
+ * Pydantic `model_fields_set`: the fields given in the input or added by `markFieldsSet`. Empty for objects
+ * not created by a model, including copies such as `{ ...value }`.
+ */
 export function modelFieldsSet(value: object): ReadonlySet<string> {
   return fieldsSet.get(value) ?? new Set();
+}
+
+/**
+ * Add fields to `model_fields_set`. Call it after assigning a field where upstream uses `self.field = value`
+ * in an "after" validator. Do not call it for `object.__setattr__` or for changes inside a list or object.
+ */
+export function markFieldsSet<T extends object>(value: T, ...names: (keyof T & string)[]): void {
+  const included = fieldsSet.get(value);
+  const fields = modelFields.get(value);
+  // These are bugs in our code, so they must not become a validation error.
+  if (!included || !fields) throw new Error("markFieldsSet: the object was not created by a model");
+  const unknown = names.find((name) => !Object.hasOwn(fields, name));
+  if (unknown !== undefined) throw new Error(`markFieldsSet: the model has no field "${unknown}"`);
+  for (const name of names) included.add(name);
 }
 
 /** `model_dump(exclude_unset=True)`. */
@@ -626,6 +645,7 @@ export class ModelSchema<F extends Fields> extends Schema<ModelValue<F>> {
     }
     if (!valid) return INVALID;
     fieldsSet.set(result, included);
+    modelFields.set(result, this.fields);
     return result as ModelValue<F>;
   }
 }
