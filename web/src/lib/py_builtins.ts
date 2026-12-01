@@ -16,6 +16,9 @@ import { PyFloat, floatRepr, isPyNumber } from "./python_json.ts";
 // Characters for which Python's str.isspace() is true.
 const PY_SPACE = "\t\n\u000b\u000c\r\u001c\u001d\u001e\u001f \u0085                 　";
 
+// int() and float() keep the separators U+001C to U+001F, so they are errors there.
+const NUMBER_SPACE = PY_SPACE.replace(/[\u001c-\u001f]/g, "");
+
 export function isPySpace(char: string): boolean {
   return char.length === 1 && PY_SPACE.includes(char);
 }
@@ -158,7 +161,7 @@ const DIGITS = "0-9";
 const INT_BODY = new RegExp(`^[${DIGITS}](?:_?[${DIGITS}])*$`);
 
 function pyIntFromString(text: string, base: number, original: string): bigint {
-  let body = asciiDigits(pyStrip(text));
+  let body = asciiDigits(pyStrip(text, NUMBER_SPACE));
   let negative = false;
   if (body.startsWith("+") || body.startsWith("-")) {
     negative = body[0] === "-";
@@ -172,7 +175,7 @@ function pyIntFromString(text: string, base: number, original: string): bigint {
   const alphabet = "0123456789abcdefghijklmnopqrstuvwxyz".slice(0, base);
   const valid = body.length > 0 && !body.startsWith("_") && !body.endsWith("_") && !body.includes("__") &&
     Array.from(body.replace(/_/g, "").toLowerCase()).every((char) => alphabet.includes(char));
-  if (!valid) throw new ValueError(`invalid literal for int() with base ${base}: ${reprString(original)}`);
+  if (!valid) throw new ValueError(`invalid literal for int() with base ${base}: ${[...reprString(original)].slice(0, 200).join("")}`);
   let result = 0n;
   for (const char of body.replace(/_/g, "").toLowerCase()) result = result * BigInt(base) + BigInt(alphabet.indexOf(char));
   return negative ? -result : result;
@@ -208,7 +211,7 @@ const FLOAT_SPECIAL = /^([+-]?)(inf|infinity|nan)$/i;
 
 /** Python `float(string)`. */
 export function pyFloatFromString(text: string): number {
-  const body = asciiDigits(pyStrip(text));
+  const body = asciiDigits(pyStrip(text, NUMBER_SPACE));
   const special = FLOAT_SPECIAL.exec(body);
   if (special) {
     if (special[2]!.toLowerCase() === "nan") return NaN;
