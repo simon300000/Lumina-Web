@@ -60,6 +60,11 @@ export function loadWasm<T extends EmscriptenModule>(
   return module as Promise<T>;
 }
 
+/** Stop counting a module loaded with `fresh: true` that is no longer used, so it can be freed. */
+export function unloadWasm(module: EmscriptenModule): void {
+  loaded.delete(module);
+}
+
 /** Total memory of the modules loaded in this Worker. */
 export function wasmMemoryBytes(): number {
   let total = 0;

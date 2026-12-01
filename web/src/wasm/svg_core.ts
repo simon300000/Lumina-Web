@@ -7,15 +7,15 @@
  * Python package. Paths are replaced by file contents.
  *
  * The module uses std::thread, so the page must be cross-origin isolated. Call
- * `await initSvgCore({ threads })` once in a Worker; all other functions are synchronous and block
- * that Worker while they compute, so never call them on the page's main thread. They cannot be
+ * `await initSvgCore({ threads: context.threads })` in every compute task; all other functions are
+ * synchronous and block that Worker while they compute, so never call them on the page's main thread. They cannot be
  * cancelled: terminate the Worker instead (this also ends its pthreads and frees its memory).
  *
  * Results are copied out of WebAssembly memory and hold no native objects.
  */
 
-import createSvgCore from "../../../build/wasm/svg-core/svg_core.mjs";
-import { PyError } from "../lib/types.ts";
+import { ImportError, MemoryError, RuntimeError, ValueError, isMemoryError } from "../engine/errors";
+import { type EmscriptenModule, loadWasm, unloadWasm } from "./loader";
 
 export const SVG_CORE_VERSION = "0.3.5";
 export const RESULT_SCHEMA_VERSION = 4;
@@ -25,12 +25,11 @@ export const MAX_SVG_CORE_THREADS = 16;
 
 type Fn = (...args: number[]) => number;
 
-interface SvgCoreModule {
+interface SvgCoreModule extends EmscriptenModule {
   wasmMemory: WebAssembly.Memory;
+  buildIdentity: string;
   stringToNewUTF8(text: string): number;
   PThread: { terminateAllThreads(): void };
-  _malloc: Fn;
-  _free: Fn;
   _setenv: Fn;
   _unsetenv: Fn;
   [name: `_lsc_${string}`]: Fn;
@@ -38,14 +37,12 @@ interface SvgCoreModule {
 
 export interface SvgCoreOptions {
   /**
-   * Threads this instance may use at the same time, including the calling one (1-16).
-   * `threads - 1` Workers start here and stay idle between calls. svg-core itself decides whether
-   * an input is large enough to use them. The results do not depend on this number.
+   * Threads svg-core may use at the same time, including the calling one (`context.threads` of the
+   * task, limited to 16 here as in svg-core). `threads - 1` Workers start here and stay idle between
+   * calls. svg-core decides whether an input is large enough to use them. Results do not depend on
+   * this number.
    */
   threads: number;
-  /** Overrides where `svg_core.wasm` is loaded from. */
-  locateFile?: (path: string, prefix: string) => string;
-  wasmBinary?: ArrayBuffer | Uint8Array;
 }
 
 /** Corresponds to `lumina_svg_core.GeometryCollection`. */
@@ -127,32 +124,45 @@ const REASON_NAMES = [
 ] as const;
 
 let instance: SvgCoreModule | undefined;
-let loading: Promise<void> | undefined;
+let instanceThreads = 0;
 let failure: unknown;
+let pending: Promise<unknown> = Promise.resolve();
 
-/** Loads the module. Later calls return the same promise and ignore their options. */
+/**
+ * Loads the module. A different thread limit replaces the instance and its Workers.
+ *
+ * Throws `ImportError` only when the module's own files cannot be loaded, downloaded or compiled,
+ * like a missing or broken Python extension. Running out of memory, a page without cross-origin
+ * isolation and an invalid limit throw other errors, so they never select the legacy parser.
+ */
 export function initSvgCore(options: SvgCoreOptions): Promise<void> {
-  const { threads } = options;
-  if (!Number.isInteger(threads) || threads < 1 || threads > MAX_SVG_CORE_THREADS) {
-    return Promise.reject(new RangeError(`threads must be an integer from 1 to ${MAX_SVG_CORE_THREADS}`));
-  }
-  if (globalThis.crossOriginIsolated === false) {
-    return Promise.reject(new Error("svg-core needs a cross-origin isolated page"));
-  }
-  loading ??= (createSvgCore(options) as Promise<SvgCoreModule>).then(
-    (module) => {
-      instance = module;
-    },
-    (error: unknown) => {
-      loading = undefined;
-      throw error;
-    },
-  );
-  return loading;
+  const load = async () => {
+    if (!Number.isInteger(options.threads) || options.threads < 1) {
+      throw new RangeError("threads must be a positive integer");
+    }
+    if (globalThis.crossOriginIsolated === false) {
+      throw new Error("svg-core needs a cross-origin isolated page");
+    }
+    const threads = Math.min(options.threads, MAX_SVG_CORE_THREADS);
+    if (instance && instanceThreads === threads && failure === undefined) return;
+    disposeSvgCore();
+    try {
+      instance = await loadWasm<SvgCoreModule>("svg-core", { fresh: true, threads });
+    } catch (error) {
+      if (isMemoryError(error)) throw new MemoryError(String(error), { cause: error });
+      throw new ImportError(`svg-core could not be loaded: ${String(error)}`, { cause: error });
+    }
+    instanceThreads = threads;
+  };
+  // One at a time, so that two callers cannot leave an unused instance behind.
+  const result = pending.then(load);
+  pending = result.catch(() => undefined);
+  return result;
 }
 
-export function svgCoreLoaded(): boolean {
-  return instance !== undefined && failure === undefined;
+/** SHA-256 of the loaded `svg-core.wasm`, like `native_build_identity()` for the Python extension. */
+export function svgCoreBuildIdentity(): string {
+  return svgCore().buildIdentity;
 }
 
 /** Bytes currently reserved by the module. WebAssembly memory never shrinks. */
@@ -160,11 +170,13 @@ export function svgCoreMemoryBytes(): number {
   return instance?.wasmMemory.buffer.byteLength ?? 0;
 }
 
-/** Stops the pthreads and drops the instance. Only needed when the Worker itself keeps running. */
+/** Stops the pthreads and drops the instance. Not needed when the Worker itself is terminated. */
 export function disposeSvgCore(): void {
-  instance?.PThread.terminateAllThreads();
+  if (instance) {
+    instance.PThread.terminateAllThreads();
+    unloadWasm(instance);
+  }
   instance = undefined;
-  loading = undefined;
   failure = undefined;
 }
 
@@ -199,7 +211,7 @@ export function svgCoreBuildInfo() {
 function svgCore(): SvgCoreModule {
   if (!instance) throw new Error("svg-core is not loaded: await initSvgCore() first");
   if (failure !== undefined) {
-    throw new Error("svg-core stopped after an internal failure; restart the Worker", { cause: failure });
+    throw new Error("svg-core stopped after an internal failure; call initSvgCore() again", { cause: failure });
   }
   return instance;
 }
@@ -211,6 +223,11 @@ function call(run: () => number): number {
   } catch (error) {
     failure = error;
     throw error;
+  } finally {
+    // A pthread may have grown the memory. loader.ts reads its size from this view.
+    if (instance && instance.HEAPU8.byteLength !== instance.wasmMemory.buffer.byteLength) {
+      instance.HEAPU8 = new Uint8Array(instance.wasmMemory.buffer) as Uint8Array<ArrayBuffer>;
+    }
   }
 }
 
@@ -230,7 +247,7 @@ function copyArray<T extends { slice(): unknown }>(
 function malloc(m: SvgCoreModule, bytes: number): number {
   // Also rejects sizes that would wrap around in the 32-bit ABI.
   const pointer = bytes < 2 ** 32 ? call(() => m._malloc(Math.max(bytes, 1))) >>> 0 : 0;
-  if (pointer === 0) throw new PyError("MemoryError", "std::bad_alloc");
+  if (pointer === 0) throw new MemoryError("std::bad_alloc");
   return pointer;
 }
 
@@ -250,13 +267,13 @@ function readString(m: SvgCoreModule, pointer: number): string {
   return new TextDecoder().decode(bytes.slice(start, bytes.indexOf(0, start)));
 }
 
-const ERROR_TYPES = ["", "ValueError", "RuntimeError", "MemoryError"];
+const ERROR_TYPES = [RuntimeError, ValueError, RuntimeError, MemoryError];
 
 function checkedHandle(m: SvgCoreModule, run: () => number): number {
   const handle = call(run) >>> 0;
   if (handle === 0) {
-    const kind = ERROR_TYPES[m._lsc_error_kind!()] || "RuntimeError";
-    throw new PyError(kind, readString(m, m._lsc_error_message!()));
+    const ErrorType = ERROR_TYPES[m._lsc_error_kind!()] ?? RuntimeError;
+    throw new ErrorType(readString(m, m._lsc_error_message!()));
   }
   return handle;
 }
@@ -370,7 +387,7 @@ function readResult(m: SvgCoreModule, handle: number): NativeResult {
 function checkRings(rings: readonly NativeRing[], message: string): number {
   let points = 0;
   for (const ring of rings) {
-    if (ring.length % 2 !== 0) throw new PyError("ValueError", message);
+    if (ring.length % 2 !== 0) throw new ValueError(message);
     points += ring.length / 2;
   }
   return points;
