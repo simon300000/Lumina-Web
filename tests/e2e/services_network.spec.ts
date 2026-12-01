@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /**
- * Checks that the browsers of the service tests cannot go around `LocalProxy`. Every browser here starts with
- * the same settings as in `services_fixtures.ts`. The other hosts are reserved for tests and belong to nobody:
+ * Checks that the browsers of the tests cannot go around `LocalProxy`. Every browser here starts with
+ * the same settings as in `fixtures.ts`, and the last test uses them directly. The other hosts are reserved for tests and belong to nobody:
  * `.invalid` names, 192.0.2.1 and 2001:db8::1.
  *
  * Not checked: WebRTC in Chromium and WebKit, and DNS lookups, link hints and WebTransport in WebKit.
@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { connect, type AddressInfo } from "node:net";
 import { test as base, expect, type BrowserContext, type LaunchOptions, type Page } from "@playwright/test";
+import { openApp, test as sharedTest } from "./fixtures";
 import { LocalProxy, localTarget, withLocalProxy } from "./local_proxy";
 
 const PROBES = `
@@ -414,4 +415,16 @@ test("the proxy only accepts exact local names", async ({ localProxy: proxy, tar
   expect(proxy.forwarded).toEqual([]);
   expect(await send(`GET http://localhost:${port}/`)).toBe("HTTP/1.1 200");
   expect(await send(`CONNECT 127.0.0.1:${port}`)).toBe("HTTP/1.1 200");
+});
+
+sharedTest("the shared fixtures send requests for other hosts to the proxy", async ({ page, site, localProxy, externalRequests }) => {
+  await openApp(page, site);
+  const urls = ["http://shared-fixtures.invalid/", "http://192.0.2.1/"];
+  expect(localProxy.takeRefused()).toEqual([]);
+  expect(externalRequests).toEqual([]);
+  // Wait for each answer, so that the requests have ended when they are taken from the lists.
+  await page.evaluate((list) => Promise.all(list.map((url) =>
+    fetch(url, { mode: "no-cors" }).then(() => undefined, () => undefined))), urls);
+  expect([...new Set(localProxy.takeRefused())].sort()).toEqual(urls.map((url) => `GET ${url}`).sort());
+  expect([...new Set(externalRequests.splice(0))].sort()).toEqual([...urls].sort());
 });
