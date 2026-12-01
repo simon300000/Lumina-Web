@@ -101,6 +101,11 @@ export function describeZip(payload: Uint8Array): any {
   return result;
 }
 
+/** `neroued_3mf.has_l2_signature`, which looks for these bytes anywhere. */
+export function hasL2Signature(data: Uint8Array): boolean {
+  return Buffer.from(data.buffer, data.byteOffset, data.byteLength).includes("3N\x08\x00neroued\x00", 0, "latin1");
+}
+
 /** A ZIP with empty stored entries, as Python's `zipfile` writes it. */
 export function emptyEntriesZip(count: number): Uint8Array<ArrayBuffer> {
   const local: Buffer[] = [];

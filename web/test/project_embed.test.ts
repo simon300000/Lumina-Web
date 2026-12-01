@@ -27,7 +27,7 @@ import { ProjectError, ProjectValidationError } from "../src/core/projects/error
 import { BadZipFile, ZlibError, deserializeError, serializeError } from "../src/engine/errors.ts";
 import { readFile, readFileBytes, writeFile } from "../src/engine/storage.ts";
 import { detectWatermark } from "../src/wasm/n3mf.ts";
-import { TrackedBlob, describeZip, emptyEntriesZip } from "./support/project_embed.ts";
+import { TrackedBlob, describeZip, emptyEntriesZip, hasL2Signature } from "./support/project_embed.ts";
 import { fixtureBytes } from "./support/threemf.ts";
 import { createHash } from "node:crypto";
 
@@ -114,9 +114,8 @@ describe("embedding in one 3MF", () => {
       }
       expect({ name: item.name, ...actual }).toEqual({ name: item.name, ...expected(item) });
       if (output) {
-        expect([
-          (await detectWatermark(source)).hasL2, (await detectWatermark(output)).hasL2,
-        ], item.name).toEqual(item.l2);
+        // These small ZIPs are not 3MFs, so only look for the marker, like n3mf.has_l2_signature.
+        expect([hasL2Signature(source), hasL2Signature(output)], item.name).toEqual(item.l2);
         expect(encode((await extractEmbeddedProjectFrom3mf(output))!), item.name).toBe(item.project);
       }
     }
