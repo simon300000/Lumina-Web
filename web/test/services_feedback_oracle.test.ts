@@ -42,6 +42,7 @@ import codec from "../../tests/fixtures/services/feedback/codec.json";
 import collection from "../../tests/fixtures/services/feedback/collection.json";
 import hosted from "../../tests/fixtures/services/feedback/hosted.json";
 import index from "../../tests/fixtures/services/feedback/index.json";
+import mime from "../../tests/fixtures/services/feedback/mime.json";
 import {
   attachmentBytes, attachmentTexts, clearTickets, makeTicket, readZip, send, sendForm, sendJson, ticketDirOf,
   ticketDone,
@@ -106,8 +107,28 @@ describe("times, IDs and settings", () => {
     }
   });
 
-  it("guesses types and reads download URLs", () => {
-    expect(Object.fromEntries(Object.keys(basics.mime).map((name) => [name, guessMime(name)]))).toEqual(basics.mime);
+  it.each(mime.results.filter(({ source }) => source === "same"))("type of $group/$name", ({ name, original }) => {
+    expect(guessMime(name)).toBe(original);
+  });
+
+  // NOT CONFIRMED. These results come from a type file of the computer that made the references. The comparison
+  // of types is not complete until there is a decision about them, so do not count it as passed.
+  it.skip.each(mime.results.filter(({ source }) => source !== "same"))(
+    "NOT CONFIRMED, depends on system files: type of $group/$name",
+    ({ name, original }) => expect(guessMime(name)).toBe(original),
+  );
+
+  it("counts the types that are not confirmed", () => {
+    const names = mime.results.filter(({ source }) => source === "system").map(({ group, name }) => `${group}/${name}`);
+    expect(mime.results.length).toBe(78);
+    expect(names).toEqual([
+      "original_image/original.webp", "other_files/original.stl", "other_files/original.obj",
+      "other_files/original.log", "other_files/original.xlsx", "other_files/original.xyz", "samples/a.webp",
+      "samples/a.xyz",
+    ]);
+  });
+
+  it("reads download URLs", () => {
     for (const [url, id] of basics.download_urls) expect(extractFileIdFromDownloadUrl(url), String(url)).toBe(id);
   });
 
@@ -277,6 +298,17 @@ describe("attachment collection", () => {
     });
   });
 
+  // These types come from a type file of the computer that made the references.
+  const dependsOnSystem = (image: object) => "filename" in image && mime.results.some(
+    ({ name, source }) => name === image.filename && source === "system",
+  );
+
+  for (const { name, result } of collection.cases) {
+    if (dependsOnSystem(result.original_image)) {
+      it.todo(`NOT CONFIRMED, depends on system files: mime_type of ${name}`);
+    }
+  }
+
   it.each(collection.cases)("$name", async ({ context, direct, files, result }) => {
     const store = new SessionStore();
     for (const [session, filename] of Object.entries(collection.session_files)) {
@@ -284,7 +316,14 @@ describe("attachment collection", () => {
     }
     const directory = await makeTicket();
     const payload: PyDict = { ticket_id: "t", context, ...(direct ? { attachments: { original_image: direct } } : {}) };
-    expect(await collectSyncAttachments(directory, payload, fileRegistry, store)).toEqual(result);
+    const collected = await collectSyncAttachments(directory, payload, fileRegistry, store);
+    if (!dependsOnSystem(result.original_image)) expect(collected).toEqual(result);
+    else {
+      // Everything except `mime_type`, which is listed as a todo above.
+      const { mime_type: _expected, ...image } = result.original_image;
+      const { mime_type: _actual, ...collectedImage } = collected.original_image;
+      expect({ ...collected, original_image: collectedImage }).toEqual({ ...result, original_image: image });
+    }
     expect(await attachmentTexts(directory)).toEqual(files);
   });
 

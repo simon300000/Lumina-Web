@@ -2,8 +2,9 @@
 // Ported from Lumina-Layers (Lumina Studio) api/feedback_mime.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// This is the built-in table of Python 3.12 (`MimeTypes(filenames=())`). Python also reads the type files of the
-// operating system, and browsers have none. Of the supported image types, only `.webp` comes from those files.
+// This is the built-in table of Python 3.12 (`MimeTypes(filenames=())`). Python also reads type files of the
+// computer, or the registry on Windows. They can add and replace types, and browsers have none. Results that
+// depend on them are not confirmed. This includes `.webp`, which is not in the table that upstream uses.
 import { pathSuffix } from "./feedback_python";
 
 const FEEDBACK_EXTENSION_MIME = new Map([
@@ -18,7 +19,6 @@ const FEEDBACK_EXTENSION_MIME = new Map([
 
 /** MIME type → extensions. */
 const PYTHON_TYPES: Record<string, string> = {
-  "image/webp": ".webp",
   "text/javascript": ".js .mjs",
   "application/json": ".json",
   "application/manifest+json": ".webmanifest",
