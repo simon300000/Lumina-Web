@@ -12,7 +12,7 @@ import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
 import * as t from "../engine/schema";
 import { cleanupAbandonedFiles } from "../engine/storage";
 import { tryLock } from "../engine/db";
-import { fileRegistry, sessionStore, workerPool } from "./dependencies";
+import { activeRequests, fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { toHttpException } from "./errors";
 import { startFeedbackCleanup } from "./feedback_assembler";
 import { serveFile } from "./file_response";
@@ -191,9 +191,13 @@ export async function handleRequest(request: EngineRequest): Promise<HttpRespons
   const requestId = request.headers.get("x-request-id") || crypto.randomUUID().replaceAll("-", "");
   // Like `request.state.request_id`.
   request.headers.set("x-request-id", requestId);
-  const response = await respond(request, {
-    request_id: requestId, path: request.path, method: request.method,
-  });
+  activeRequests.add(request);
+  let response: HttpResponse;
+  try {
+    response = await respond(request, { request_id: requestId, path: request.path, method: request.method });
+  } finally {
+    activeRequests.delete(request);
+  }
   response.headers.set("X-Request-ID", requestId);
   return response;
 }

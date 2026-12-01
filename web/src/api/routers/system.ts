@@ -24,15 +24,15 @@ import { HTTPException } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import {
-  fileExists, getEngineId, listFilePaths, readFile, removeFile, runningEngineIds, writeFile,
+  deleteFile, getEngineId, listFilePaths, readFile, removeFile, runningEngineIds, writeFile,
 } from "../../engine/storage";
 import { CoreValidationError } from "../../core/errors";
 import { compareCodePoints } from "../../lib/python_json";
 import { Stats } from "../../utils/stats";
-import { fileRegistry, sessionStore, workerPool } from "../dependencies";
+import { activeRequests, fileRegistry, sessionStore, workerPool } from "../dependencies";
 import { toHttpException } from "../errors";
 import { ensurePngTempfile, uploadToTempfile } from "../file_bridge";
-import type { FileRegistry } from "../file_registry";
+import type { FileEntry, FileRegistry } from "../file_registry";
 import {
   CacheCleanupDetails,
   type ClearCacheResult,
@@ -343,46 +343,72 @@ export async function cleanupOutputDir(outputDir: OutputDir): Promise<[number, n
   return [deletedCount, freedBytes];
 }
 
-/** Does a record of `files` or `large_files` still point to the file? */
-async function isReferenced(path: string): Promise<boolean> {
+/** The registry entries that point to the file, and whether a stored large file does. */
+function getReferences(path: string): Promise<{ entries: FileEntry[]; isLargeFile: boolean }> {
   return transaction(["files", "large_files"], "readonly", async (tx) => {
     const range = IDBKeyRange.only(path);
-    const [files, large] = await Promise.all([
-      tx.getAllKeys("files", range, "path"),
+    const [entries, large] = await Promise.all([
+      tx.getAll<FileEntry>("files", range, "path"),
       tx.getAllKeys("large_files", range, "path"),
     ]);
-    return files.length + large.length > 0;
+    return { entries, isLargeFile: large.length > 0 };
   });
+}
+
+/** Does a session of this tab or any record use the file? */
+async function isReferenced(path: string): Promise<boolean> {
+  if (sessionStore.getAllTempFilePaths().includes(path)) return true;
+  const { entries, isLargeFile } = await getReferences(path);
+  return isLargeFile || entries.length > 0;
+}
+
+/** The IDs of the engines of other open tabs. */
+async function otherEngineIds(): Promise<Set<string>> {
+  const running = await runningEngineIds();
+  running.delete(getEngineId());
+  return running;
+}
+
+/** Does another open tab use the file, or is it user data such as a ticket attachment? */
+async function isProtected(path: string): Promise<boolean> {
+  const { entries, isLargeFile } = await getReferences(path);
+  if (isLargeFile) return true;
+  const others = await otherEngineIds();
+  return others.has(path.split("/")[0]) || entries.some((entry) => others.has(entry.engine_id));
 }
 
 /**
  * The file storage as the output folder: the files that no record uses (`files`, `large_files`, a session)
- * and that no other open tab can still be writing. Files of this tab are left alone while one of its tasks
- * is running (a task result is not registered yet). Nothing in storage is called `temp` or `models`.
+ * and that no other open tab can still be writing. Files of this tab are left alone while `isBusy`: a task
+ * or another request may have written a file that is not registered yet. Nothing in storage is called `temp`
+ * or `models`.
  */
-export async function storageOutputDir(
-  options: { runningTasks?: () => number } = {},
-): Promise<OutputDir> {
-  const runningTasks = options.runningTasks ?? (() => workerPool.outstandingTasks);
-  const running = await runningEngineIds();
-  running.delete(getEngineId());
-  const inSessions = new Set(sessionStore.getAllTempFilePaths());
+export async function storageOutputDir(isBusy: () => boolean): Promise<OutputDir> {
+  // List the files before the engines: an engine that starts later cannot own a listed file. A request or
+  // task that starts later cannot own one either, so it is enough to check `isBusy` here, before the records.
+  const paths = await listFilePaths();
+  const others = await otherEngineIds();
   const entries: OutputEntry[] = [];
-  for (const path of await listFilePaths()) {
+  for (const path of paths) {
     const [engine, name] = path.split("/");
-    if (running.has(engine)) continue;
-    if (engine === getEngineId() && runningTasks() > 0) continue;
-    if (inSessions.has(path) || (await isReferenced(path))) continue;
+    if (others.has(engine)) continue;
+    if (engine === getEngineId() && isBusy()) continue;
+    if (await isReferenced(path)) continue;
     entries.push({
       name,
       isFile: true,
-      size: async () => (await readFile(path))?.size ?? 0,
+      size: async () => {
+        const file = await readFile(path);
+        if (file === null) throw new FileNotFoundError(2, "No such file or directory", path);
+        return file.size;
+      },
       remove: async () => {
         // A record may have been added since the scan.
-        if (inSessions.has(path) || sessionStore.getAllTempFilePaths().includes(path) || (await isReferenced(path))) {
-          throw new OSError(`File is in use: ${path}`);
-        }
-        if (!(await removeFile(path))) throw new OSError(`File is in use: ${path}`);
+        if (await isReferenced(path)) throw new OSError(`File is in use: ${path}`);
+        const { removed, bytes } = await deleteFile(path);
+        if (!removed) throw new OSError(`File is in use: ${path}`);
+        // Something else deleted it first, so it does not count.
+        if (bytes === null) throw new FileNotFoundError(2, "No such file or directory", path);
       },
     });
   }
@@ -393,45 +419,46 @@ export async function storageOutputDir(
   };
 }
 
-/** Size of the files that exist now, by path. */
-async function measure(paths: Iterable<string>): Promise<Map<string, number>> {
-  const sizes = new Map<string, number>();
-  for (const path of new Set(paths)) {
-    const file = await readFile(path);
-    if (file !== null) sizes.set(path, file.size);
-  }
-  return sizes;
-}
-
 /**
  * Coordinate a full cache cleanup across all subsystems: the file registry, the sessions and the output
- * folder. `total_freed_bytes` is the size of every file that was deleted in the three steps (the original
- * counted only the output folder; its registry and session files were deleted before it measured them).
+ * folder. The three `*_cleaned` numbers mean the same as in the original: registry entries, sessions and
+ * output files. The totals count each file once, when it is deleted in any of the three steps. (The original
+ * adds up the three numbers, and only counts the bytes of the output folder.)
  */
 export async function performCacheCleanup(
   registry: FileRegistry,
   sessions: SessionStore,
   outputDir: OutputDir,
 ): Promise<ClearCacheResult> {
-  const known = (await registry.listClearable()).map((entry) => entry.path);
-  const before = await measure([...known, ...sessions.getAllTempFilePaths()]);
-  const registryCleaned = await registry.clearAll();
-  const sessionsCleaned = await sessions.clearAll();
+  let deletedFiles = 0;
   let freedBytes = 0;
-  for (const [path, size] of before) if (!(await fileExists(path))) freedBytes += size;
+  const remove = async (path: string): Promise<boolean> => {
+    if (await isProtected(path)) return false;
+    const { removed, bytes } = await deleteFile(path);
+    if (bytes !== null) {
+      deletedFiles += 1;
+      freedBytes += bytes;
+    }
+    return removed;
+  };
+  const registryCleaned = await registry.clearAll(remove);
+  const sessionsCleaned = await sessions.clearAll(remove);
   const [outputFilesCleaned, outputBytes] = await cleanupOutputDir(outputDir);
   return {
     registry_cleaned: registryCleaned,
     sessions_cleaned: sessionsCleaned,
     output_files_cleaned: outputFilesCleaned,
+    total_deleted_files: deletedFiles + outputFilesCleaned,
     total_freed_bytes: freedBytes + outputBytes,
   };
 }
 
 /** Clear all cached/temporary files across subsystems. 清除所有子系统中的缓存和临时文件。 */
-router.post("/clear-cache", { response: ClearCacheResponse }, async () => {
-  const result = await performCacheCleanup(fileRegistry, sessionStore, await storageOutputDir());
-  const totalDeleted = result.registry_cleaned + result.sessions_cleaned + result.output_files_cleaned;
+router.post("/clear-cache", { response: ClearCacheResponse }, async ({ request }) => {
+  const outputDir = await storageOutputDir(() =>
+    workerPool.outstandingTasks > 0 || [...activeRequests].some((other) => other !== request));
+  const result = await performCacheCleanup(fileRegistry, sessionStore, outputDir);
+  const totalDeleted = result.total_deleted_files;
   return ClearCacheResponse.create({
     status: "success",
     message: `Cache cleared: ${totalDeleted} files deleted`,

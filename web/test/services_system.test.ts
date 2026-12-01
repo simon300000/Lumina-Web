@@ -3,7 +3,8 @@
 // Level E (exact): statuses, JSON bodies, stored settings and counts must be equal. Nothing is rounded. The
 // numbers of the cache cleanup are also checked against what really left the file storage.
 import { readFileSync } from "node:fs";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { handleRequest } from "../src/api/app";
 import { fileRegistry, sessionStore } from "../src/api/dependencies";
 import { router as slicerRouter } from "../src/api/routers/slicer";
 import {
@@ -20,7 +21,7 @@ import { type EngineRequest, HTTPException, type RequestBody } from "../src/engi
 import { RequestValidationError, dispatch } from "../src/engine/router";
 import { jsonResponse } from "../src/engine/http";
 import {
-  fileExists, getEngineId, listFilePaths, readFile, setEngineId, writeFile,
+  fileExists, getEngineId, holdFile, listFilePaths, readFile, removeFile, setEngineId, writeFile,
 } from "../src/engine/storage";
 import { Stats } from "../src/utils/stats";
 
@@ -547,9 +548,11 @@ describe("cache cleanup", () => {
       };
       expect(answer.status).toBe(200);
       // Three registry files, two sessions with files (and a third without) and the four cleanable orphans.
+      // Nine files were deleted: three registry files, two session files and four orphans.
       expect(body.details).toEqual({ registry_cleaned: 3, sessions_cleaned: 3, output_files_cleaned: 4 });
-      expect(body.deleted_files).toBe(10);
-      expect(body.message).toBe("Cache cleared: 10 files deleted");
+      expect(body.deleted_files).toBe(gone.length);
+      expect(body.deleted_files).toBe(9);
+      expect(body.message).toBe("Cache cleared: 9 files deleted");
       // Every file that left the storage is counted, and only those: bytes are equal to the size of the files.
       expect(new Set(gone)).toEqual(new Set([...downloads, ...sessionFiles, ...orphans]));
       expect(body.freed_bytes).toBe(goneBytes);
@@ -602,16 +605,16 @@ describe("cache cleanup", () => {
 
     it("leaves unregistered files of this tab alone while a task is running", async () => {
       const result = await make(77, ".3mf");
-      const dir = await storageOutputDir({ runningTasks: () => 1 });
+      const dir = await storageOutputDir(() => true);
       expect(await cleanupOutputDir(dir)).toEqual([0, 0]);
       expect(await fileExists(result)).toBe(true);
-      const idle = await storageOutputDir({ runningTasks: () => 0 });
+      const idle = await storageOutputDir(() => false);
       expect(await cleanupOutputDir(idle)).toEqual([1, 77]);
     });
 
     it("does not delete a file that got a record after the scan", async () => {
       const path = await make(33, ".3mf");
-      const dir = await storageOutputDir({ runningTasks: () => 0 });
+      const dir = await storageOutputDir(() => false);
       await fileRegistry.registerPath("late", path, "late.3mf");
       expect(await cleanupOutputDir(dir)).toEqual([0, 0]);
       expect(await fileExists(path)).toBe(true);
@@ -620,8 +623,270 @@ describe("cache cleanup", () => {
     it("reports the same numbers as the sum of its parts for a direct call", async () => {
       const a = await make(21, ".3mf");
       await fileRegistry.registerPath("s", a, "a.3mf");
-      const result = await performCacheCleanup(fileRegistry, sessionStore, await storageOutputDir({ runningTasks: () => 0 }));
-      expect(result).toEqual({ registry_cleaned: 1, sessions_cleaned: 0, output_files_cleaned: 0, total_freed_bytes: 21 });
+      const result = await performCacheCleanup(fileRegistry, sessionStore, await storageOutputDir(() => false));
+      expect(result).toEqual({
+        registry_cleaned: 1, sessions_cleaned: 0, output_files_cleaned: 0, total_deleted_files: 1, total_freed_bytes: 21,
+      });
+    });
+
+    it("does not count an output file that something else deleted after the scan", async () => {
+      const [first, second, kept] = [await make(5, ".png"), await make(6, ".png"), await make(7, ".png")];
+      const dir = await storageOutputDir(() => false);
+      await removeFile(first);
+      const [, entry] = await dir.scan(null);
+      const size = await entry.size();
+      await removeFile(second);
+      expect(size).toBe(6);
+      await expect(entry.remove()).rejects.toBeInstanceOf(FileNotFoundError);
+      expect(await cleanupOutputDir(dir)).toEqual([1, 7]);
+      expect(await fileExists(kept)).toBe(false);
+    });
+
+    // ---- Complete snapshots before and after. Rules: see `gen_services_system.py` (written before this code).
+
+    /** Every file with its size, and every record of the database except the log. */
+    async function snapshot(): Promise<{ files: Map<string, number>; data: Map<string, string> }> {
+      const files = new Map<string, number>();
+      for (const path of await listFilePaths()) files.set(path, (await readFile(path))!.size);
+      const data = new Map<string, string>();
+      const stores = [
+        "kv", "user_files", "large_files", "catalog_cache", "contributions", "feedback_tickets", "workshop",
+      ] as const;
+      const rows = await transaction([...stores], "readonly", (tx) => Promise.all(stores.map((name) => tx.getAll(name))));
+      for (const [index, values] of rows.entries()) data.set(stores[index], JSON.stringify(values));
+      return { files, data };
+    }
+
+    interface CleanupBody {
+      status: string; message: string; deleted_files: number; freed_bytes: number;
+      details: { registry_cleaned: number; sessions_cleaned: number; output_files_cleaned: number };
+    }
+
+    /** The answers together report exactly the files that are missing now. */
+    function expectExact(answers: CleanupBody[], existed: Map<string, number>, after: Map<string, number>): string[] {
+      const gone = [...existed].filter(([path]) => !after.has(path));
+      expect(answers.reduce((sum, body) => sum + body.deleted_files, 0)).toBe(gone.length);
+      expect(answers.reduce((sum, body) => sum + body.freed_bytes, 0)).toBe(gone.reduce((sum, [, size]) => sum + size, 0));
+      for (const body of answers) expect(body.message).toBe(`Cache cleared: ${body.deleted_files} files deleted`);
+      return gone.map(([path]) => path);
+    }
+
+    /** Every registry entry still has its file. */
+    async function expectNoBrokenEntries(): Promise<void> {
+      const entries = await transaction("files", "readonly", (tx) => tx.getAll<{ path: string }>("files"));
+      for (const entry of entries) expect(await fileExists(entry.path)).toBe(true);
+    }
+
+    async function send(method: string, path: string, body: RequestBody = null): Promise<{ status: number; body: unknown }> {
+      const headers = new Headers(body?.kind === "text" ? { "content-type": "application/json" } : {});
+      const response = await handleRequest({
+        method, path, query: new URLSearchParams(), headers, body, signal: new AbortController().signal,
+      });
+      return { status: response.status, body: JSON.parse(response.body as string) as unknown };
+    }
+    const clearCache = async (): Promise<CleanupBody> => {
+      const answer = await send("POST", "/api/system/clear-cache");
+      expect(answer.status).toBe(200);
+      return answer.body as CleanupBody;
+    };
+
+    /** Deleting these files fails while `fn` runs. The in-memory storage keeps the files in a Map. */
+    async function withFailingDeletes<T>(paths: Iterable<string>, fn: () => Promise<T>): Promise<T> {
+      const failing = new Set(paths);
+      const attempts = new Set<unknown>();
+      // eslint-disable-next-line @typescript-eslint/unbound-method
+      const original = Map.prototype.delete;
+      const spy = vi.spyOn(Map.prototype, "delete").mockImplementation(function (this: Map<unknown, unknown>, key) {
+        if (failing.has(key as string)) {
+          attempts.add(key);
+          throw new OSError("injected failure");
+        }
+        return original.call(this, key);
+      });
+      try {
+        return await fn();
+      } finally {
+        spy.mockRestore();
+        expect(attempts).toEqual(failing);
+      }
+    }
+
+    async function withBusyFiles<T>(paths: Iterable<string>, fn: () => Promise<T>): Promise<T> {
+      const releases = await Promise.all([...paths].map(holdFile));
+      try { return await fn(); } finally { for (const release of releases) release(); }
+    }
+
+    const full = fixture<{ cases: (Answer & {
+      name: string; files: Record<string, number>; registry: string[]; sessions: string[][]; fail: string[];
+      missing: string[]; body: CleanupBody; remaining: string[]; gone_files: number; gone_bytes: number;
+    })[] }>("clear_cache_full");
+    it.each(full.cases.flatMap((c) => [
+      ["failing", c.name, c, withFailingDeletes], ["busy", c.name, c, withBusyFiles],
+    ] as const))("%s files: %s", async (_kind, _name, expected, withProblem) => {
+        const paths = new Map<string, string>();
+        for (const [name, size] of Object.entries(expected.files)) {
+          paths.set(name, await make(size, name.slice(name.indexOf("."))));
+        }
+        const at = (name: string) => paths.get(name)!;
+        for (const name of expected.registry) await fileRegistry.registerPath("s", at(name), name);
+        for (const names of expected.sessions) {
+          const id = sessionStore.create();
+          for (const name of names) sessionStore.registerTempFile(id, at(name));
+        }
+        for (const name of expected.missing) await removeFile(at(name));
+        const before = await snapshot();
+        const answer = await withProblem(expected.fail.map(at), () => call("POST", "/api/system/clear-cache"));
+        const after = await snapshot();
+        const body = answer.body as CleanupBody;
+        expect(answer.status).toBe(expected.status);
+        expect(Object.keys(body)).toEqual(Object.keys(expected.body));
+        expect(body.status).toBe(expected.body.status);
+        expect(body.details).toEqual(expected.body.details);
+        expect([...paths].filter(([, path]) => after.files.has(path)).map(([name]) => name)).toEqual(expected.remaining);
+        expect([body.deleted_files, body.freed_bytes]).toEqual([expected.gone_files, expected.gone_bytes]);
+        expectExact([body], before.files, after.files);
+        // The files can be deleted once the problem is over, and then they count.
+        const next = await clearCache();
+        const last = await snapshot();
+        expectExact([next], after.files, last.files);
+        expect([...last.files.values()]).toEqual(expected.files["d.bin"] === undefined ? [] : [40]);
+      });
+
+    it("keeps files that another tab reads or has a record of, and does not count them", async () => {
+      const [busy, shared, own] = [await make(100, ".3mf"), await make(20, ".3mf"), await make(3, ".3mf")];
+      const inOtherTab = await runOtherEngine(() => make(1000, ".3mf"));
+      for (const path of [busy, shared, own, inOtherTab]) await fileRegistry.registerPath("s", path, "x.3mf");
+      const session = sessionStore.create();
+      for (const path of [busy, shared, own, inOtherTab]) sessionStore.registerTempFile(session, path);
+      await runOtherEngine(() => fileRegistry.registerPath("other", shared, "shared.3mf"));
+      let release: () => void = () => undefined;
+      await new Promise<void>((resolve) => {
+        void navigator.locks.request("lumina-engine:other-engine", () => {
+          resolve();
+          return new Promise<void>((done) => { release = done; });
+        });
+      });
+      const before = await snapshot();
+      const body = await withBusyFiles([busy], clearCache);
+      const after = await snapshot();
+      release();
+      expect(body).toMatchObject({
+        deleted_files: 1, freed_bytes: 3, details: { registry_cleaned: 1, sessions_cleaned: 0, output_files_cleaned: 0 },
+      });
+      expect(expectExact([body], before.files, after.files)).toEqual([own]);
+      await expectNoBrokenEntries();
+    });
+
+    it("never deletes user data, even if something also registered its file", async () => {
+      const attachment = await make(50, ".png");
+      await transaction([
+        "kv", "user_files", "large_files", "catalog_cache", "contributions", "feedback_tickets", "workshop",
+      ], "readwrite", async (tx) => {
+        await tx.put("kv", { key: "user_settings.json", value: '{"language": "en"}' });
+        await tx.put("kv", { key: "output/lumina_stats.txt", value: "conversions:3\n" });
+        await tx.put("user_files", { path: "lut-preset/Custom/a.png", blob: new Blob(["1"]), size: 1, mtime: 1 });
+        await tx.put("large_files", { key: "feedback/t/a.png", path: attachment, size: 50, updated_at: 1, meta: null });
+        await tx.put("catalog_cache", { key: "catalog", value: 1 });
+        await tx.put("contributions", { key: "queue/1", value: 2 });
+        await tx.put("feedback_tickets", { key: "t", created_at: 3 });
+        await tx.put("workshop", { key: "module", value: 4 });
+      });
+      await fileRegistry.registerPath("s", attachment, "a.png");
+      sessionStore.registerTempFile(sessionStore.create(), attachment);
+      const before = await snapshot();
+      const body = await clearCache();
+      const after = await snapshot();
+      expect(body).toMatchObject({ deleted_files: 0, freed_bytes: 0 });
+      expect(after).toEqual(before);
+      await transaction(["catalog_cache", "contributions", "feedback_tickets", "workshop"], "readwrite", async (tx) => {
+        for (const name of ["catalog_cache", "contributions", "feedback_tickets", "workshop"] as const) {
+          for (const key of await tx.getAllKeys(name)) await tx.delete(name, key);
+        }
+      });
+    });
+
+    it("keeps a file that another request of this tab has not registered yet", async () => {
+      const orphan = await make(9, ".png");
+      let arrived: (path: string) => void = () => undefined;
+      let finish: () => void = () => undefined;
+      const started = new Promise<string>((resolve) => { arrived = resolve; });
+      const gate = new Promise<void>((resolve) => { finish = resolve; });
+      setSystemPorts({
+        prepareBrowserPreview: async (path: string) => {
+          arrived(path);
+          await gate;
+          return { width: 1, height: 1, converted: null };
+        },
+      } as unknown as SystemPorts);
+      const png = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], "a.png", { type: "image/png" });
+      const preview = send("POST", "/api/system/image-preview", { kind: "form", entries: [["file", png]] });
+      const path = await started;
+      const before = await snapshot();
+      const first = await clearCache();
+      const after = await snapshot();
+      expect(expectExact([first], before.files, after.files)).toEqual([]);
+      expect(after.files.has(path)).toBe(true);
+      finish();
+      const answer = await preview;
+      expect(answer.status).toBe(200);
+      const id = (answer.body as { preview_url: string }).preview_url.split("/").at(-1)!;
+      expect((await fileRegistry.resolve(id))?.path).toBe(path);
+      // The tab is idle now: the file without a record and the preview are deleted.
+      const second = await clearCache();
+      expect(second).toMatchObject({ deleted_files: 2, freed_bytes: 9 + png.size });
+      expect((await snapshot()).files.size).toBe(0);
+      expect(await fileExists(orphan)).toBe(false);
+    });
+
+    it("reports exactly what disappeared while files, settings and counts are being written", async () => {
+      for (let round = 0; round < 5; round++) {
+        await clean();
+        // Also note the files that are created and deleted between the two snapshots.
+        const existed = new Map<string, number>();
+        // eslint-disable-next-line @typescript-eslint/unbound-method
+        const set = Map.prototype.set;
+        const spy = vi.spyOn(Map.prototype, "set").mockImplementation(function (this: Map<unknown, unknown>, key, value) {
+          if (value instanceof File && typeof key === "string") set.call(existed, key, value.size);
+          return set.call(this, key, value) as Map<unknown, unknown>;
+        });
+        try {
+          for (let i = 0; i < 10; i++) {
+            await fileRegistry.registerPath("s", await make(100 + i, ".3mf"), "a.3mf");
+            sessionStore.registerTempFile(sessionStore.create(), await make(200 + i, ".npz"));
+            await make(300 + i, ".png");
+          }
+          const before = await snapshot();
+          expect(before.files).toEqual(existed);
+          setSystemPorts({
+            prepareBrowserPreview: async () => ({ width: 1, height: 1, converted: null }),
+          } as unknown as SystemPorts);
+          const pause = (i: number) => new Promise((resolve) => setTimeout(resolve, (i * 7 + round) % 23));
+          const writers = Array.from({ length: 40 }, async (_, i) => {
+            await pause(i);
+            if (i % 4 === 0) return send("POST", "/api/system/settings", { kind: "text", text: JSON.stringify({ language: "en" }) });
+            if (i % 4 === 1) return Stats.increment("conversions");
+            if (i % 4 === 2) return fileRegistry.registerPath("new", await writeFile(new Uint8Array(1000 + i), ".bin"));
+            const file = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], "a.png", { type: "image/png" });
+            return send("POST", "/api/system/image-preview", { kind: "form", entries: [["file", file]] });
+          });
+          const answers = await Promise.all([
+            clearCache(), clearCache(), ...[3, 8, 15].map(async (delay) => { await pause(delay); return clearCache(); }),
+          ]);
+          for (const result of await Promise.all(writers)) {
+            if (typeof result === "object") expect(result.status).toBe(200);
+          }
+          answers.push(await clearCache());
+          const after = await snapshot();
+          expect(existed.size).toBe(before.files.size + 20);
+          expectExact(answers, existed, after.files);
+          expect(answers.some((body) => body.deleted_files > 0)).toBe(true);
+          expect(JSON.parse((await getKv("user_settings.json"))!)).toMatchObject({ language: "en" });
+          expect((await Stats.getAll()).conversions).toBe(10);
+          await expectNoBrokenEntries();
+        } finally {
+          spy.mockRestore();
+        }
+      }
     });
   });
 });

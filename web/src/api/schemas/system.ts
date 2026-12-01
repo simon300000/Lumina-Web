@@ -64,6 +64,8 @@ export interface ClearCacheResult {
   registry_cleaned: number;
   sessions_cleaned: number;
   output_files_cleaned: number;
+  /** Not in the original: the files that were really deleted. */
+  total_deleted_files: number;
   total_freed_bytes: number;
 }
 
