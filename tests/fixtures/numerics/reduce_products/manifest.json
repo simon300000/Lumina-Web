@@ -1,0 +1,17 @@
+{
+ "generator": "gen_numerics_reduce_products.py",
+ "source": "synthetic: formulas and constants, and the colour matrices of upstream",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "system": "macOS 27.2.1 arm64",
+ "files": {
+  "cases.json": {
+   "bytes": 22810,
+   "sha256": "851a621edb0526008c258290eb4949975d331a12bdd7b1440340f1d2ba49834a"
+  },
+  "matmul.npz": {
+   "bytes": 44808,
+   "sha256": "cffe28156f002f6db1724ee5eb8a471f90361d7628edbfd44ba8477f40c55688"
+  }
+ }
+}
