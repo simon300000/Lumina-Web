@@ -13,22 +13,14 @@
  * leading slash, and "" is the top directory.
  */
 import { FileExistsError, FileNotFoundError, NotADirectoryError, OSError, IsADirectoryError } from "../../engine/errors";
-import { type UserFile, changeUserFiles, listUserFiles } from "../../engine/user_files";
+import { changeUserFiles, nextDirectoryTime, readUserDirectory } from "../../engine/user_files";
 import { compareCodePoints } from "./python_support";
 
 type Bytes = Uint8Array<ArrayBuffer>;
 
-/**
- * Upstream lists materials by the modification time of their directory. It changes when an entry is added
- * to the directory, not when a file is rewritten. The browser has no directories, so the creation time of
- * each file is kept with the file.
- */
-type StoredFile = UserFile & { birthtime?: number };
-
 class FileNode {
   constructor(
     readonly data: Blob | Bytes,
-    readonly birthtime: number,
     readonly mtime: number,
   ) {}
 
@@ -39,6 +31,8 @@ class FileNode {
 
 class DirectoryNode {
   readonly children = new Map<string, DirectoryNode | FileNode>();
+  /** Its modification time. It changes when an entry is added or removed, but not when a file is overwritten. */
+  time = nextDirectoryTime();
 }
 
 /** `path_a / path_b`, where "" is the top directory. */
@@ -74,7 +68,7 @@ export function comparePaths(left: string, right: string): number {
 
 let lastTime = 0;
 
-/** Seconds since the epoch. Each call returns a later time, so files written together keep their order. */
+/** The current time for a file. Each call returns a later time, so a changed file never keeps its time. */
 function nextTime(): number {
   lastTime = Math.max(Date.now() / 1000, lastTime + 1e-6);
   return lastTime;
@@ -84,14 +78,18 @@ export class MaterialTree {
   private readonly top = new DirectoryNode();
   /** The saved files, as they were when the tree was loaded or last committed. */
   private saved = new Map<string, FileNode>();
+  private savedTimes = new Map<string, number>();
 
   static async load(directory: string): Promise<MaterialTree> {
     const tree = new MaterialTree();
-    for (const file of (await listUserFiles(directory)) as StoredFile[]) {
-      const node = new FileNode(file.blob, file.birthtime ?? file.mtime, file.mtime);
+    const { files, directoryTimes } = await readUserDirectory(directory);
+    for (const file of files) {
+      const node = new FileNode(file.blob, file.mtime);
       tree.makeDirectories(parentPath(file.path)).children.set(baseName(file.path), node);
       tree.saved.set(file.path, node);
     }
+    for (const [path, time] of directoryTimes) tree.setDirectoryTime(path, time);
+    tree.savedTimes = tree.directoryTimes();
     return tree;
   }
 
@@ -119,6 +117,7 @@ export class MaterialTree {
       if (child === undefined) {
         child = new DirectoryNode();
         node.children.set(name, child);
+        node.time = child.time;
       }
       node = child;
     }
@@ -167,15 +166,15 @@ export class MaterialTree {
     }
   }
 
-  write(path: string, data: string | Bytes): void {
+  write(path: string, data: string | Bytes, mtime = nextTime()): void {
     const parent = this.find(parentPath(path));
     if (parent === undefined) throw new FileNotFoundError(2, "No such file or directory", path);
     if (parent instanceof FileNode) throw new NotADirectoryError(20, "Not a directory", path);
     const current = parent.children.get(baseName(path));
     if (current instanceof DirectoryNode) throw new IsADirectoryError(21, "Is a directory", path);
     const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
-    const time = nextTime();
-    parent.children.set(baseName(path), new FileNode(bytes, current?.birthtime ?? time, time));
+    parent.children.set(baseName(path), new FileNode(bytes, mtime));
+    if (current === undefined) parent.time = nextDirectoryTime();
   }
 
   /** `shutil.rmtree` or `unlink`. */
@@ -183,7 +182,9 @@ export class MaterialTree {
     if (path === "" || this.find(path) === undefined) {
       throw new FileNotFoundError(2, "No such file or directory", path);
     }
-    (this.find(parentPath(path)) as DirectoryNode).children.delete(baseName(path));
+    const parent = this.directory(parentPath(path));
+    parent.children.delete(baseName(path));
+    parent.time = nextDirectoryTime();
   }
 
   /** Sorted names of the entries of a directory. The order of a real directory is not defined. */
@@ -206,31 +207,74 @@ export class MaterialTree {
     return found.sort(comparePaths);
   }
 
-  /** The time when the last entry was added to a directory, like its `st_mtime` upstream. */
-  directoryTime(directory: string): number {
-    const created = (node: DirectoryNode | FileNode): number =>
-      node instanceof FileNode ? node.birthtime : Math.min(...[...node.children.values()].map(created));
-    const node = this.find(directory);
-    if (!(node instanceof DirectoryNode)) return 0;
-    const times = [...node.children.values()].map(created).filter(Number.isFinite);
-    return times.length === 0 ? 0 : Math.max(...times);
+  private directory(path: string): DirectoryNode {
+    const node = this.find(path);
+    if (node === undefined) throw new FileNotFoundError(2, "No such file or directory", path);
+    if (node instanceof FileNode) throw new NotADirectoryError(20, "Not a directory", path);
+    return node;
   }
 
-  /** Save every change in one transaction. If it fails, the saved files stay as they were. */
+  /** The `st_mtime` of a directory, in seconds. */
+  directoryTime(path: string): number {
+    return this.directory(path).time;
+  }
+
+  /** Like `shutil.copystat`. Later changes update the time again. */
+  setDirectoryTime(path: string, time: number): void {
+    this.directory(path).time = time;
+  }
+
+  /** The times of all directories with files. The library does not keep empty directories. */
+  private directoryTimes(): Map<string, number> {
+    const times = new Map<string, number>();
+    for (const file of this.files("")) {
+      for (let path = parentPath(file); path !== "" && !times.has(path); path = parentPath(path)) {
+        times.set(path, this.directoryTime(path));
+      }
+    }
+    return times;
+  }
+
+  /**
+   * Save every change in one transaction. If it fails, the saved files and directory times stay as they were.
+   * The directory times are those of the changes to this tree, in their order, and not the time of the commit.
+   */
   async commit(): Promise<void> {
     const current = new Map(this.files("").map((path) => [path, this.file(path)]));
+    const times = this.directoryTimes();
     const removed = [...this.saved.keys()].filter((path) => !current.has(path));
     const written = [...current].filter(([path, node]) => this.saved.get(path) !== node);
-    if (removed.length > 0 || written.length > 0) {
-      await changeUserFiles(async (files, tx) => {
+    const changedTimes = [...times].filter(([path, time]) => this.savedTimes.get(path) !== time);
+    if (removed.length > 0 || written.length > 0 || changedTimes.length > 0) {
+      await changeUserFiles(async (files) => {
         for (const path of removed) await files.remove(path);
-        for (const [path, node] of written) {
-          await files.write(path, node.data, node.mtime);
-          const stored = (await files.get(path))!;
-          await tx.put("user_files", { ...stored, birthtime: node.birthtime } satisfies StoredFile);
-        }
+        for (const [path, node] of written) await files.write(path, node.data, node.mtime);
+        for (const [path, time] of changedTimes) await files.setDirectoryTime(path, time);
       });
     }
     this.saved = current;
+    this.savedTimes = times;
+  }
+}
+
+/** `shutil.copytree(source, destination)`. It keeps the times of files and directories, but no empty directories. */
+export async function copyTree(
+  sourceTree: MaterialTree,
+  source: string,
+  targetTree: MaterialTree,
+  destination: string,
+): Promise<void> {
+  if (!sourceTree.exists(source)) throw new FileNotFoundError(2, "No such file or directory", source);
+  if (!sourceTree.isDir(source)) throw new NotADirectoryError(20, "Not a directory", source);
+  targetTree.mkdir(destination);
+  const directories = new Set([source]);
+  for (const file of sourceTree.files(source)) {
+    const target = joinPath(destination, relativeTo(file, source)!);
+    targetTree.mkdir(parentPath(target));
+    targetTree.write(target, await sourceTree.read(file), sourceTree.mtime(file));
+    for (let path = parentPath(file); !directories.has(path); path = parentPath(path)) directories.add(path);
+  }
+  for (const path of directories) {
+    targetTree.setDirectoryTime(joinPath(destination, relativeTo(path, source)!), sourceTree.directoryTime(path));
   }
 }

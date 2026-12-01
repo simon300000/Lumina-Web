@@ -9,7 +9,6 @@ import { MATERIALS_DIR } from "./material_files";
 import { withLock } from "../../engine/db";
 import {
   FileNotFoundError,
-  NotADirectoryError,
   OSError,
   OverflowError,
   ValueError,
@@ -23,7 +22,7 @@ import { filamentDisplay } from "../filament_display";
 import { materialLutSynthesisPort, materialRunsPort } from "./material_ports";
 import { applyOfficialRegistryMetadata } from "./material_registry_client";
 import * as materialSync from "./material_sync";
-import { MaterialTree, baseName, joinPath, parentPath, relativeTo } from "./material_tree";
+import { MaterialTree, baseName, copyTree, joinPath, parentPath, relativeTo } from "./material_tree";
 import {
   type Dict,
   compareCodePoints,
@@ -419,6 +418,7 @@ export async function deleteSavedStageAMaterialArchive(options: {
       }
     }
     tree.remove(materialDir);
+    materialFiles.pruneEmptyParents(tree, parentPath(materialDir), targetRoot);
     return {
       directory_name: materialFiles.relativeDirectoryName(targetRoot, materialDir),
       material_name: materialName,
@@ -608,23 +608,6 @@ export class PreparedMaterialArchive {
       selectedMaterialId ? "catalog" : "package",
     );
     return { imported_materials: importedMaterials };
-  }
-}
-
-/** `shutil.copytree(source, destination)` */
-async function copyTree(
-  sourceTree: MaterialTree,
-  source: string,
-  targetTree: MaterialTree,
-  destination: string,
-): Promise<void> {
-  if (!sourceTree.exists(source)) throw new FileNotFoundError(2, "No such file or directory", source);
-  if (!sourceTree.isDir(source)) throw new NotADirectoryError(20, "Not a directory", source);
-  targetTree.mkdir(destination);
-  for (const file of sourceTree.files(source)) {
-    const target = joinPath(destination, relativeTo(file, source)!);
-    targetTree.mkdir(parentPath(target));
-    targetTree.write(target, await sourceTree.read(file));
   }
 }
 

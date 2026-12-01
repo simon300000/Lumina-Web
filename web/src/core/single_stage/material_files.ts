@@ -6,7 +6,6 @@
 // Not ported:
 // - The saved-material list cache and its file-state snapshot. They only save time: the cache is dropped
 //   when a file changes. Here the list is always read again, so there is nothing to invalidate.
-// - `_prune_empty_parents`, because saved directories exist only through their files.
 import { withLock } from "../../engine/db";
 import {
   FileNotFoundError,
@@ -103,6 +102,15 @@ export function relativeDirectoryName(baseDir: string, materialDir: string): str
   const relative = relativeTo(materialDir, baseDir);
   if (relative === null) return baseName(materialDir);
   return relative || ".";
+}
+
+/** Remove empty directories from `startDir` up to `stopDir`, which is kept. This also sets their parent's time. */
+export function pruneEmptyParents(tree: MaterialTree, startDir: string, stopDir: string): void {
+  let current = startDir;
+  while (current !== stopDir && relativeTo(current, stopDir) !== null && tree.children(current).length === 0) {
+    tree.remove(current);
+    current = parentPath(current);
+  }
 }
 
 export async function readJson(tree: MaterialTree, path: string): Promise<unknown> {
