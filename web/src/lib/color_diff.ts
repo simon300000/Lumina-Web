@@ -16,12 +16,15 @@
 // some hues that are exactly or almost 180 degrees apart, another branch is taken, which can change Delta E by
 // more than 70. See web/test/lib/color_branches.test.ts. History: the first version used Math.atan2 and failed
 // row 7710 of delta_e (212.557 instead of 202.564). It was then changed for x < 0 (commit 9726d7c1), which
-// passed that row without showing that other inputs or engines take the right branch.
+// passed that row without showing that other inputs or engines take the right branch. With atan2.ts, WebKit
+// still took another branch in two more rows, because its Math.pow(x, 7) differs: pow7.ts replaces it. NumPy's
+// x**7 is not always correctly rounded either, see web/test/lib/pow7.test.ts.
 //
 // Copyright (c) 2014, Greg Taylor. BSD-3-Clause: licenses/colormath.txt
 
 import { OverflowError, ValueError } from '../engine/errors.ts';
 import { atan2 } from './atan2.ts';
+import { pow7 } from './pow7.ts';
 
 export type Vec3 = [number, number, number];
 
@@ -135,7 +138,7 @@ export function labToSrgb(l: number, a: number, b: number): Vec3 {
 
 const DEGREES = 180.0 / Math.PI;
 const RADIANS = Math.PI / 180.0;
-const POW25_7 = Math.pow(25.0, 7.0);
+const POW25_7 = 6103515625; // 25**7, exact
 
 /** The hue in degrees. colormath adds 360 to negative hues, and does not use a modulo. */
 function hueAngle(b: number, ap: number): number {
@@ -148,7 +151,7 @@ function adjustedA(a: number, b: number, a2: number, b2: number): [number, numbe
   const C1 = Math.sqrt(a * a + b * b);
   const C2 = Math.sqrt(a2 * a2 + b2 * b2);
   const avgC1C2 = (C1 + C2) / 2.0;
-  const G = 0.5 * (1 - Math.sqrt(Math.pow(avgC1C2, 7.0) / (Math.pow(avgC1C2, 7.0) + POW25_7)));
+  const G = 0.5 * (1 - Math.sqrt(pow7(avgC1C2) / (pow7(avgC1C2) + POW25_7)));
   return [(1.0 + G) * a, (1.0 + G) * a2];
 }
 
@@ -194,7 +197,7 @@ export function deltaE2000(color1: Readonly<Vec3>, color2: Readonly<Vec3>, Kl = 
 
   const hue = (avgHp - 275) / 25;
   const deltaRo = 30 * Math.exp(-(hue * hue));
-  const R_C = Math.sqrt(Math.pow(avgC1pC2p, 7.0) / (Math.pow(avgC1pC2p, 7.0) + POW25_7));
+  const R_C = Math.sqrt(pow7(avgC1pC2p) / (pow7(avgC1pC2p) + POW25_7));
   const R_T = -2 * R_C * Math.sin(2 * (deltaRo * RADIANS));
 
   const lightness = deltaLp / (S_L * Kl);
