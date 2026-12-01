@@ -400,7 +400,7 @@ const FUNCTIONS: Record<string, (args: any, testCase: any) => unknown> = {
     return mask;
   },
   resolve_overrides: (a, testCase) => {
-    const fallbacks: Record<string, NdArray> = {};
+    const fallbacks: Record<string, NdArray> = Object.create(null);
     const calls: string[] = [];
     const legacyFallback = (regionId: string) => {
       calls.push(regionId);
