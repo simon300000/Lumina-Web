@@ -3,7 +3,7 @@
 /** Entry of the site: prepare the service worker and the engine, then start the upstream interface. */
 import axios from "axios";
 import { createEngineAdapter } from "./axios_adapter";
-import { installBeacon, installFetch, installServiceWorkerRequests } from "./browser_requests";
+import { installBeacon, installDownloads, installFetch, installServiceWorkerRequests } from "./browser_requests";
 import { EngineClient } from "./engine_client";
 import { prepareServiceWorker } from "./service_worker";
 
@@ -33,6 +33,7 @@ async function start(): Promise<void> {
   if (__LUMINA_E2E__) window.__luminaAxios = axios;
   installFetch(engine);
   installBeacon(engine);
+  installDownloads(engine);
   installServiceWorkerRequests(engine);
 
   // This lowers the risk that the browser deletes user data, but does not prevent it.

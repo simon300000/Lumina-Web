@@ -34,6 +34,9 @@ export type TouchMessage =
   | { type: "touch"; id: string; engineId: string; sessionId: string }
   | { type: "touched"; id: string; expiresAt: number | null };
 
+/** Internal response header of the engine: the stored file that the body refers to. */
+export const STORAGE_PATH_HEADER = "x-lumina-storage-path";
+
 /** Messages to and from the service worker. */
 export type ServiceWorkerInput =
   /** Close a session's files after its page was closed. The body is the beacon data. */

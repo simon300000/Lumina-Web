@@ -2,7 +2,7 @@
 
 /** Large files in OPFS that stay after a reload, such as solver caches and ticket attachments. */
 import { prefixRange, transaction } from "./db";
-import { OSError } from "./errors";
+import { FileNotFoundError } from "./errors";
 import { readFile, removeFile } from "./storage";
 
 export interface LargeFileRecord {
@@ -20,7 +20,7 @@ export interface LargeFileRecord {
  */
 export async function publishLargeFile(key: string, path: string, meta: unknown = null): Promise<LargeFileRecord> {
   const file = await readFile(path);
-  if (file === null) throw new OSError(`No such file: ${path}`);
+  if (file === null) throw new FileNotFoundError(2, "No such file or directory", path);
   const record: LargeFileRecord = { key, path, size: file.size, updated_at: Date.now() / 1000, meta };
   const previous = await transaction("large_files", "readwrite", async (tx) => {
     const current = await tx.get<LargeFileRecord>("large_files", key);
