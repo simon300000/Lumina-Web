@@ -7,6 +7,7 @@
 import { PreviewCacheStorageError } from "../core/errors";
 import { isMemoryError } from "../engine/errors";
 import { type EngineRequest, HTTPException, HttpResponse, jsonResponse } from "../engine/http";
+import { STORAGE_PATH_HEADER } from "../engine/protocol";
 import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
 import * as t from "../engine/schema";
 import { cleanupAbandonedFiles } from "../engine/storage";
@@ -89,10 +90,15 @@ function sanitizeClientLogValue(value: unknown, depth = 0): unknown {
 
 const appRouter = new APIRouter();
 
-/** Serve a registered file. Browser requests for this URL are handled by the service worker. */
+/**
+ * Serve a registered file to axios requests and download links. The service worker serves the same URL to
+ * all other requests.
+ */
 appRouter.get("/api/files/{file_id}", {}, async ({ path, request }) => {
   const touch = (sessionId: string) => sessionStore.touch(sessionId);
-  return (await serveFile(fileRegistry, touch, path.file_id, request.headers)).response;
+  const file = await serveFile(fileRegistry, touch, path.file_id, request.headers);
+  file.response.headers.set(STORAGE_PATH_HEADER, file.path);
+  return file.response;
 });
 
 /** Receive frontend timing events and write them to the log. */
