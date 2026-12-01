@@ -268,9 +268,8 @@ test("the entry of the normal site runs once in each controlled Worker", async (
 });
 
 test("the development server controls Workers and reports failed threads in the same way", async ({ page }) => {
-  test.slow(); // The development server compiles the interface on the first visit.
   await page.goto(process.env.LUMINA_DEV_URL!);
-  await expect(page.getByRole("button").first()).toBeVisible({ timeout: 90_000 });
+  await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
   for (let round = 0; round < 3; round++) await runTogether(page);
   expect(await runTask(page, "e2e.threadFailure", { kind: "missing-late" }, 4)).toMatchObject(FAILED);
   await expectPoolWorks(page);
