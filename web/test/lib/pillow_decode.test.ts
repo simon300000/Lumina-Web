@@ -12,7 +12,7 @@ import type { Image } from '../../src/lib/pillow_image.ts';
 import { initImageCodec, openImage, registerImagePlugin } from '../../src/lib/pillow_open.ts';
 import { encodePng } from '../../src/lib/pillow_png.ts';
 import { fixtureJson, fixtureNpz } from './fixtures.ts';
-import { attempt, describeImage, infoOf, plain } from './pillow_support.ts';
+import { attempt, describeImage, digest, infoOf, plain } from './pillow_support.ts';
 
 const files = fixtureNpz('image/files.npz');
 const cases: any[] = fixtureJson('image/decode.json');
@@ -87,6 +87,15 @@ describe('truncated and damaged files', () => {
       }
     });
   }
+});
+
+describe('LAB images', () => {
+  it('get the sRGB profile, whose 12 bytes of creation time are ignored', () => {
+    const { args, expected } = fixtureJson('image/ops.json').find((o: any) => o.op === 'labProfile');
+    const { info } = openImage(bytesOf(args[0])).convert('RGB');
+    const profile: Uint8Array = info.get('icc_profile').slice().fill(0, 24, 36);
+    expect([[...info.keys()], digest(profile)]).toEqual(expected);
+  });
 });
 
 describe('openImage', () => {

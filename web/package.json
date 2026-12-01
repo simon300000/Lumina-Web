@@ -10,9 +10,6 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/overrides"
   },
-  "dependencies": {
-    "fflate": "0.8.2"
-  },
   "devDependencies": {
     "@resvg/resvg-wasm": "2.6.2",
     "@types/node": "^25.3.3",

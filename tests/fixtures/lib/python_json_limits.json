@@ -1,0 +1,3325 @@
+{
+ "environment": "CPython 3.12.16 Darwin arm64",
+ "cases": [
+  {
+   "name": "1 arrays",
+   "parts": [
+    [
+     "[",
+     1
+    ],
+    [
+     "]",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "type": "list",
+    "length": 0
+   },
+   "reject": {
+    "depth": 0,
+    "type": "list",
+    "length": 0
+   }
+  },
+  {
+   "name": "1 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     1
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "}",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 1,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "depth": 1,
+    "value": {
+     "int": "1"
+    }
+   }
+  },
+  {
+   "name": "1 mixed levels, array first",
+   "parts": [
+    [
+     "[{\"a\":",
+     0
+    ],
+    [
+     "[",
+     1
+    ],
+    [
+     "]",
+     1
+    ],
+    [
+     "}]",
+     0
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "type": "list",
+    "length": 0
+   },
+   "reject": {
+    "depth": 0,
+    "type": "list",
+    "length": 0
+   }
+  },
+  {
+   "name": "1 mixed levels, object first",
+   "parts": [
+    [
+     "{\"a\":[",
+     0
+    ],
+    [
+     "{\"a\":1}",
+     1
+    ],
+    [
+     "]}",
+     0
+    ]
+   ],
+   "plain": {
+    "depth": 1,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "depth": 1,
+    "value": {
+     "int": "1"
+    }
+   }
+  },
+  {
+   "name": "1000 arrays",
+   "parts": [
+    [
+     "[",
+     1000
+    ],
+    [
+     "]",
+     1000
+    ]
+   ],
+   "plain": {
+    "depth": 999,
+    "type": "list",
+    "length": 0
+   },
+   "reject": {
+    "depth": 999,
+    "type": "list",
+    "length": 0
+   }
+  },
+  {
+   "name": "1000 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     1000
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "}",
+     1000
+    ]
+   ],
+   "plain": {
+    "depth": 1000,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "depth": 1000,
+    "value": {
+     "int": "1"
+    }
+   }
+  },
+  {
+   "name": "1000 mixed levels, array first",
+   "parts": [
+    [
+     "[{\"a\":",
+     500
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "",
+     1
+    ],
+    [
+     "}]",
+     500
+    ]
+   ],
+   "plain": {
+    "depth": 1000,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "depth": 1000,
+    "value": {
+     "int": "1"
+    }
+   }
+  },
+  {
+   "name": "1000 mixed levels, object first",
+   "parts": [
+    [
+     "{\"a\":[",
+     500
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "]}",
+     500
+    ]
+   ],
+   "plain": {
+    "depth": 1000,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "depth": 1000,
+    "value": {
+     "int": "1"
+    }
+   }
+  },
+  {
+   "name": "9996 arrays",
+   "parts": [
+    [
+     "[",
+     9996
+    ],
+    [
+     "]",
+     9996
+    ]
+   ],
+   "plain": {
+    "depth": 9995,
+    "type": "list",
+    "length": 0
+   },
+   "reject": {
+    "depth": 9995,
+    "type": "list",
+    "length": 0
+   }
+  },
+  {
+   "name": "9996 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9996
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "}",
+     9996
+    ]
+   ],
+   "plain": {
+    "depth": 9996,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "9996 mixed levels, array first",
+   "parts": [
+    [
+     "[{\"a\":",
+     4998
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "",
+     1
+    ],
+    [
+     "}]",
+     4998
+    ]
+   ],
+   "plain": {
+    "depth": 9996,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "9996 mixed levels, object first",
+   "parts": [
+    [
+     "{\"a\":[",
+     4998
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "]}",
+     4998
+    ]
+   ],
+   "plain": {
+    "depth": 9996,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "depth": 9996,
+    "value": {
+     "int": "1"
+    }
+   }
+  },
+  {
+   "name": "9997 arrays",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "]",
+     9997
+    ]
+   ],
+   "plain": {
+    "depth": 9996,
+    "type": "list",
+    "length": 0
+   },
+   "reject": {
+    "depth": 9996,
+    "type": "list",
+    "length": 0
+   }
+  },
+  {
+   "name": "9997 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9997
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "}",
+     9997
+    ]
+   ],
+   "plain": {
+    "depth": 9997,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "9997 mixed levels, array first",
+   "parts": [
+    [
+     "[{\"a\":",
+     4998
+    ],
+    [
+     "[",
+     1
+    ],
+    [
+     "]",
+     1
+    ],
+    [
+     "}]",
+     4998
+    ]
+   ],
+   "plain": {
+    "depth": 9996,
+    "type": "list",
+    "length": 0
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "9997 mixed levels, object first",
+   "parts": [
+    [
+     "{\"a\":[",
+     4998
+    ],
+    [
+     "{\"a\":1}",
+     1
+    ],
+    [
+     "]}",
+     4998
+    ]
+   ],
+   "plain": {
+    "depth": 9997,
+    "value": {
+     "int": "1"
+    }
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "9998 arrays",
+   "parts": [
+    [
+     "[",
+     9998
+    ],
+    [
+     "]",
+     9998
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "9998 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9998
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "}",
+     9998
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   }
+  },
+  {
+   "name": "9998 mixed levels, array first",
+   "parts": [
+    [
+     "[{\"a\":",
+     4999
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "",
+     1
+    ],
+    [
+     "}]",
+     4999
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   }
+  },
+  {
+   "name": "9998 mixed levels, object first",
+   "parts": [
+    [
+     "{\"a\":[",
+     4999
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "]}",
+     4999
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "20000 arrays",
+   "parts": [
+    [
+     "[",
+     20000
+    ],
+    [
+     "]",
+     20000
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "20000 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     20000
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "}",
+     20000
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   }
+  },
+  {
+   "name": "20000 mixed levels, array first",
+   "parts": [
+    [
+     "[{\"a\":",
+     10000
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "",
+     1
+    ],
+    [
+     "}]",
+     10000
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   }
+  },
+  {
+   "name": "20000 mixed levels, object first",
+   "parts": [
+    [
+     "{\"a\":[",
+     10000
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "]}",
+     10000
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "200000 arrays",
+   "parts": [
+    [
+     "[",
+     200000
+    ],
+    [
+     "]",
+     200000
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "200000 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     200000
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "}",
+     200000
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   }
+  },
+  {
+   "name": "200000 mixed levels, array first",
+   "parts": [
+    [
+     "[{\"a\":",
+     100000
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "",
+     1
+    ],
+    [
+     "}]",
+     100000
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   }
+  },
+  {
+   "name": "200000 mixed levels, object first",
+   "parts": [
+    [
+     "{\"a\":[",
+     100000
+    ],
+    [
+     "1",
+     1
+    ],
+    [
+     "]}",
+     100000
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "9998 arrays without an end",
+   "parts": [
+    [
+     "[",
+     9998
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "9997 arrays without an end",
+   "parts": [
+    [
+     "[",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "9998 objects without an end",
+   "parts": [
+    [
+     "{\"a\":",
+     9998
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   }
+  },
+  {
+   "name": "9997 objects without an end",
+   "parts": [
+    [
+     "{\"a\":",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "9998 arrays after a syntax error",
+   "parts": [
+    [
+     "[x,",
+     1
+    ],
+    [
+     "[",
+     9998
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 2 (char 1)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 2 (char 1)"
+   }
+  },
+  {
+   "name": "9997 arrays with a syntax error inside",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "]",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "9998 arrays with a syntax error inside",
+   "parts": [
+    [
+     "[",
+     9998
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "]",
+     9998
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "9998 arrays after a duplicate key",
+   "parts": [
+    [
+     "[{\"a\":1,\"a\":2},",
+     1
+    ],
+    [
+     "[",
+     9998
+    ],
+    [
+     "]",
+     9998
+    ],
+    [
+     "]",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "DuplicateKey",
+    "message": "a"
+   }
+  },
+  {
+   "name": "9997 arrays next to each other",
+   "parts": [
+    [
+     "[",
+     1
+    ],
+    [
+     "[],",
+     9997
+    ],
+    [
+     "1]",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "type": "list",
+    "length": 9998
+   },
+   "reject": {
+    "depth": 0,
+    "type": "list",
+    "length": 9998
+   }
+  },
+  {
+   "name": "two arrays of 9996 levels",
+   "parts": [
+    [
+     "[",
+     1
+    ],
+    [
+     "[",
+     9996
+    ],
+    [
+     "]",
+     9996
+    ],
+    [
+     ",",
+     1
+    ],
+    [
+     "[",
+     9996
+    ],
+    [
+     "]",
+     9996
+    ],
+    [
+     "]",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "type": "list",
+    "length": 2
+   },
+   "reject": {
+    "depth": 0,
+    "type": "list",
+    "length": 2
+   }
+  },
+  {
+   "name": "9997 levels in an object value",
+   "parts": [
+    [
+     "{\"a\":",
+     1
+    ],
+    [
+     "[",
+     9997
+    ],
+    [
+     "]",
+     9997
+    ],
+    [
+     "}",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   }
+  },
+  {
+   "name": "empty object at level 9998",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "{}",
+     1
+    ],
+    [
+     "]",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string"
+   }
+  },
+  {
+   "name": "text after 9997 arrays",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "]",
+     9997
+    ],
+    [
+     " x",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Extra data: line 1 column 19996 (char 19995)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Extra data: line 1 column 19996 (char 19995)"
+   }
+  },
+  {
+   "name": "no value inside 9994 arrays",
+   "parts": [
+    [
+     "[",
+     9994
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "]",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 9995 (char 9994)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 9995 (char 9994)"
+   }
+  },
+  {
+   "name": "no value inside 9994 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9994
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "}",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 49971 (char 49970)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 49971 (char 49970)"
+   }
+  },
+  {
+   "name": "bad string inside 9994 arrays",
+   "parts": [
+    [
+     "[",
+     9994
+    ],
+    [
+     "\"\\x\"",
+     1
+    ],
+    [
+     "]",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "bad string inside 9994 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9994
+    ],
+    [
+     "\"\\x\"",
+     1
+    ],
+    [
+     "}",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "open string inside 9994 arrays",
+   "parts": [
+    [
+     "[",
+     9994
+    ],
+    [
+     "\"",
+     1
+    ],
+    [
+     "]",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "open string inside 9994 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9994
+    ],
+    [
+     "\"",
+     1
+    ],
+    [
+     "}",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "bad delimiter inside 9994 arrays",
+   "parts": [
+    [
+     "[",
+     9994
+    ],
+    [
+     "1 2",
+     1
+    ],
+    [
+     "]",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "bad delimiter inside 9994 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9994
+    ],
+    [
+     "1 2",
+     1
+    ],
+    [
+     "}",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "long integer inside 9994 arrays",
+   "parts": [
+    [
+     "[",
+     9994
+    ],
+    [
+     "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     1
+    ],
+    [
+     "]",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "long integer inside 9994 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9994
+    ],
+    [
+     "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     1
+    ],
+    [
+     "}",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "no name inside 9994 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9993
+    ],
+    [
+     "{x",
+     1
+    ],
+    [
+     "}",
+     9994
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "empty object at level 9994",
+   "parts": [
+    [
+     "[",
+     9993
+    ],
+    [
+     "{}",
+     1
+    ],
+    [
+     "]",
+     9993
+    ]
+   ],
+   "plain": {
+    "depth": 9993,
+    "type": "dict",
+    "length": 0
+   },
+   "reject": {
+    "depth": 9993,
+    "type": "dict",
+    "length": 0
+   }
+  },
+  {
+   "name": "duplicate keys at level 9994",
+   "parts": [
+    [
+     "[",
+     9993
+    ],
+    [
+     "{\"a\":1,\"a\":2}",
+     1
+    ],
+    [
+     "]",
+     9993
+    ]
+   ],
+   "plain": {
+    "depth": 9994,
+    "value": {
+     "int": "2"
+    }
+   },
+   "reject": {
+    "error": "DuplicateKey",
+    "message": "a"
+   }
+  },
+  {
+   "name": "no value inside 9995 arrays",
+   "parts": [
+    [
+     "[",
+     9995
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "]",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 9996 (char 9995)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 9996 (char 9995)"
+   }
+  },
+  {
+   "name": "no value inside 9995 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9995
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "}",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 49976 (char 49975)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 49976 (char 49975)"
+   }
+  },
+  {
+   "name": "bad string inside 9995 arrays",
+   "parts": [
+    [
+     "[",
+     9995
+    ],
+    [
+     "\"\\x\"",
+     1
+    ],
+    [
+     "]",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "bad string inside 9995 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9995
+    ],
+    [
+     "\"\\x\"",
+     1
+    ],
+    [
+     "}",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "open string inside 9995 arrays",
+   "parts": [
+    [
+     "[",
+     9995
+    ],
+    [
+     "\"",
+     1
+    ],
+    [
+     "]",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "open string inside 9995 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9995
+    ],
+    [
+     "\"",
+     1
+    ],
+    [
+     "}",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "bad delimiter inside 9995 arrays",
+   "parts": [
+    [
+     "[",
+     9995
+    ],
+    [
+     "1 2",
+     1
+    ],
+    [
+     "]",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "bad delimiter inside 9995 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9995
+    ],
+    [
+     "1 2",
+     1
+    ],
+    [
+     "}",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "long integer inside 9995 arrays",
+   "parts": [
+    [
+     "[",
+     9995
+    ],
+    [
+     "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     1
+    ],
+    [
+     "]",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "long integer inside 9995 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9995
+    ],
+    [
+     "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     1
+    ],
+    [
+     "}",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "no name inside 9995 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9994
+    ],
+    [
+     "{x",
+     1
+    ],
+    [
+     "}",
+     9995
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "empty object at level 9995",
+   "parts": [
+    [
+     "[",
+     9994
+    ],
+    [
+     "{}",
+     1
+    ],
+    [
+     "]",
+     9994
+    ]
+   ],
+   "plain": {
+    "depth": 9994,
+    "type": "dict",
+    "length": 0
+   },
+   "reject": {
+    "depth": 9994,
+    "type": "dict",
+    "length": 0
+   }
+  },
+  {
+   "name": "duplicate keys at level 9995",
+   "parts": [
+    [
+     "[",
+     9994
+    ],
+    [
+     "{\"a\":1,\"a\":2}",
+     1
+    ],
+    [
+     "]",
+     9994
+    ]
+   ],
+   "plain": {
+    "depth": 9995,
+    "value": {
+     "int": "2"
+    }
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "no value inside 9996 arrays",
+   "parts": [
+    [
+     "[",
+     9996
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "]",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 9997 (char 9996)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 9997 (char 9996)"
+   }
+  },
+  {
+   "name": "no value inside 9996 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9996
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "}",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 49981 (char 49980)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 49981 (char 49980)"
+   }
+  },
+  {
+   "name": "bad string inside 9996 arrays",
+   "parts": [
+    [
+     "[",
+     9996
+    ],
+    [
+     "\"\\x\"",
+     1
+    ],
+    [
+     "]",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "bad string inside 9996 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9996
+    ],
+    [
+     "\"\\x\"",
+     1
+    ],
+    [
+     "}",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "open string inside 9996 arrays",
+   "parts": [
+    [
+     "[",
+     9996
+    ],
+    [
+     "\"",
+     1
+    ],
+    [
+     "]",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "open string inside 9996 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9996
+    ],
+    [
+     "\"",
+     1
+    ],
+    [
+     "}",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "bad delimiter inside 9996 arrays",
+   "parts": [
+    [
+     "[",
+     9996
+    ],
+    [
+     "1 2",
+     1
+    ],
+    [
+     "]",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "bad delimiter inside 9996 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9996
+    ],
+    [
+     "1 2",
+     1
+    ],
+    [
+     "}",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "long integer inside 9996 arrays",
+   "parts": [
+    [
+     "[",
+     9996
+    ],
+    [
+     "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     1
+    ],
+    [
+     "]",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "long integer inside 9996 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9996
+    ],
+    [
+     "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     1
+    ],
+    [
+     "}",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "no name inside 9996 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9995
+    ],
+    [
+     "{x",
+     1
+    ],
+    [
+     "}",
+     9996
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "empty object at level 9996",
+   "parts": [
+    [
+     "[",
+     9995
+    ],
+    [
+     "{}",
+     1
+    ],
+    [
+     "]",
+     9995
+    ]
+   ],
+   "plain": {
+    "depth": 9995,
+    "type": "dict",
+    "length": 0
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "duplicate keys at level 9996",
+   "parts": [
+    [
+     "[",
+     9995
+    ],
+    [
+     "{\"a\":1,\"a\":2}",
+     1
+    ],
+    [
+     "]",
+     9995
+    ]
+   ],
+   "plain": {
+    "depth": 9996,
+    "value": {
+     "int": "2"
+    }
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "no value inside 9997 arrays",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "]",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "no value inside 9997 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9997
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "}",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "bad string inside 9997 arrays",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "\"\\x\"",
+     1
+    ],
+    [
+     "]",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "bad string inside 9997 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9997
+    ],
+    [
+     "\"\\x\"",
+     1
+    ],
+    [
+     "}",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "open string inside 9997 arrays",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "\"",
+     1
+    ],
+    [
+     "]",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "open string inside 9997 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9997
+    ],
+    [
+     "\"",
+     1
+    ],
+    [
+     "}",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "bad delimiter inside 9997 arrays",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "1 2",
+     1
+    ],
+    [
+     "]",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "bad delimiter inside 9997 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9997
+    ],
+    [
+     "1 2",
+     1
+    ],
+    [
+     "}",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "long integer inside 9997 arrays",
+   "parts": [
+    [
+     "[",
+     9997
+    ],
+    [
+     "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     1
+    ],
+    [
+     "]",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "long integer inside 9997 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9997
+    ],
+    [
+     "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     1
+    ],
+    [
+     "}",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "no name inside 9997 objects",
+   "parts": [
+    [
+     "{\"a\":",
+     9996
+    ],
+    [
+     "{x",
+     1
+    ],
+    [
+     "}",
+     9997
+    ]
+   ],
+   "plain": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded while calling a Python object"
+   }
+  },
+  {
+   "name": "empty object at level 9997",
+   "parts": [
+    [
+     "[",
+     9996
+    ],
+    [
+     "{}",
+     1
+    ],
+    [
+     "]",
+     9996
+    ]
+   ],
+   "plain": {
+    "depth": 9996,
+    "type": "dict",
+    "length": 0
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "duplicate keys at level 9997",
+   "parts": [
+    [
+     "[",
+     9996
+    ],
+    [
+     "{\"a\":1,\"a\":2}",
+     1
+    ],
+    [
+     "]",
+     9996
+    ]
+   ],
+   "plain": {
+    "depth": 9997,
+    "value": {
+     "int": "2"
+    }
+   },
+   "reject": {
+    "error": "RecursionError",
+    "message": "maximum recursion depth exceeded"
+   }
+  },
+  {
+   "name": "integer of 4299 digits",
+   "parts": [
+    [
+     "9",
+     4299
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "int_hex": "0x1f512f2d102aa6dd849cd57b91bfe6944da6678d05acbfb0a7cc1b3515250745da6a67e1b85502757edf96d3f1bec8bf59fdcd0cedaa470d567a21bee0e39d6d24650864d8aefdb0883d08ad07cfd1ca5320e7f00d764e960399d71c3df01411f7c81840b578c10d5fa4fdf2c7194370407dad7ce76194c630650090b0592aef2b60abc2365ae8541043fcce4aa22f7492c2afc5171f30850b5333f2a485fc218ac928ea9ac455d046ac7979dd7d57a9d4491cd552258898b1f78d1a696ca82c56d753759a7db78bc9df58c63fb13c1a5c2a041455564125f509f4aea6779f1d6b9c00dfbdcda9681d9b94764b23763c1a79205e8500da474521c57d6da5f510a3ae070d8bbbbc442a24e2d678b485bd5fed67a539dba2e4090636e2f248f48afdd414ebeeda26c1bae16204d632e6bdaedb3bba86b3cf0ca5d19b61a66735df7b058cf7d381875b6878d50639b53c5d190b4db863456d579344eba923274d5fe44390ddde6028a224656494268fe2f57b593f16f3a8ca48cac94c62b3b554bf66d245960aa33281cc64c2439920804fa6b01ab30bea8c06147449f104bff0044142a689da02f84a948ff5e6b8989a1c407b9e0cdf4d4a28e7bd65696fe720e2920d9541d74d4a78aa67031554453fff35b2d29a7046b723675eba868936feffd469eb3fea18f5c81a8211b118b662ddb9efaafe3fc8217901d8f57eae65f7b48989f0cded09a10c8f714f92c2f660619841ee6b3c74c0120987d26f0a63ca9c71e2b809bac797d57a1d2eb4c2ae53bfe95124b60fb3c2c2ca2c7a1830f4a5e372e22072a25d4f7cfd9c6028a1a27fb77edd32e9cb87cfc16300af046d3c93b403cdde7f6ab9e71217b133b51b6d3379e0ffb701ff155ac7e42cfe740e7603a4567c2a09dc3fa8691bca5b22c5c72e5233cb9376d8d7e2fab1e8f2c4f5aaef70e37967efd192b5c483016efb6a81f83ac53e1491edb9f84f2a287aaa769cd414dfe3048531831b8d4bf46d71d6d551414b1d4a2dadd6c213d717d1923606cfc0a5ee4e0a90d0e5002bd7392f6251ed91ab2a7ce1c61d6bc0c8eff523b73f4be26b152e37ae2de8a148ef6ff0d209975ab37a1d5eed2da2122939365b38541c1572921dedd16f149634a044c8ca6176d9f6468600f5dbf83cdaebc41567c9551b19135052a9e5b7fbd475f8ac2f8fd696224244a1b3dc16672740138c52bbcb018f0e904d97b65aedcc059fc77a428b5492efdaecf40e6cbb7b55003bedc543d626c1cb08299896d210ca8c6960d268f0c1217856913fb51510a3b99490ca1cd6eca7c80a1a3991b9bc99f1390141fb6a10076f40a0e641fff2464e15f717ed1352c6928bdfccfe5b20e1ff332119a9f673e0923a2168a8ea4d77e940bf2ee7fcd0bc86ec61dd064791c9819eb308a71f3cc52e1d786b7a77e7b58cf53d880e5190c1898aa24c221c0bbce27baa9cc3a66704c32dda41dc703ed1e10b4bb9267a14883b868e540a4ee556662be611393fc24840de4aac409d67c2edeec042bfe4c93893c557bc5c1be42843a593a129656141364e96084860b179f3ebd702259e9f59f5e213c0b1e16e13c716481122cea49ac18e8ad566a89397b862cf8f39867bb1ef1be5fee78b15499a755bf480d4a6ae30aa14f50103346e2df464ae0d117a79fd5f7a2185ec2fc5cf76a8ab3ab14cb90218a2684d4ec1e90dce51d5270c0472ad64c1816cc0f4f72998953e69757a99fc0d446fb6d20daa575d423e8bee7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   },
+   "reject": {
+    "depth": 0,
+    "int_hex": "0x1f512f2d102aa6dd849cd57b91bfe6944da6678d05acbfb0a7cc1b3515250745da6a67e1b85502757edf96d3f1bec8bf59fdcd0cedaa470d567a21bee0e39d6d24650864d8aefdb0883d08ad07cfd1ca5320e7f00d764e960399d71c3df01411f7c81840b578c10d5fa4fdf2c7194370407dad7ce76194c630650090b0592aef2b60abc2365ae8541043fcce4aa22f7492c2afc5171f30850b5333f2a485fc218ac928ea9ac455d046ac7979dd7d57a9d4491cd552258898b1f78d1a696ca82c56d753759a7db78bc9df58c63fb13c1a5c2a041455564125f509f4aea6779f1d6b9c00dfbdcda9681d9b94764b23763c1a79205e8500da474521c57d6da5f510a3ae070d8bbbbc442a24e2d678b485bd5fed67a539dba2e4090636e2f248f48afdd414ebeeda26c1bae16204d632e6bdaedb3bba86b3cf0ca5d19b61a66735df7b058cf7d381875b6878d50639b53c5d190b4db863456d579344eba923274d5fe44390ddde6028a224656494268fe2f57b593f16f3a8ca48cac94c62b3b554bf66d245960aa33281cc64c2439920804fa6b01ab30bea8c06147449f104bff0044142a689da02f84a948ff5e6b8989a1c407b9e0cdf4d4a28e7bd65696fe720e2920d9541d74d4a78aa67031554453fff35b2d29a7046b723675eba868936feffd469eb3fea18f5c81a8211b118b662ddb9efaafe3fc8217901d8f57eae65f7b48989f0cded09a10c8f714f92c2f660619841ee6b3c74c0120987d26f0a63ca9c71e2b809bac797d57a1d2eb4c2ae53bfe95124b60fb3c2c2ca2c7a1830f4a5e372e22072a25d4f7cfd9c6028a1a27fb77edd32e9cb87cfc16300af046d3c93b403cdde7f6ab9e71217b133b51b6d3379e0ffb701ff155ac7e42cfe740e7603a4567c2a09dc3fa8691bca5b22c5c72e5233cb9376d8d7e2fab1e8f2c4f5aaef70e37967efd192b5c483016efb6a81f83ac53e1491edb9f84f2a287aaa769cd414dfe3048531831b8d4bf46d71d6d551414b1d4a2dadd6c213d717d1923606cfc0a5ee4e0a90d0e5002bd7392f6251ed91ab2a7ce1c61d6bc0c8eff523b73f4be26b152e37ae2de8a148ef6ff0d209975ab37a1d5eed2da2122939365b38541c1572921dedd16f149634a044c8ca6176d9f6468600f5dbf83cdaebc41567c9551b19135052a9e5b7fbd475f8ac2f8fd696224244a1b3dc16672740138c52bbcb018f0e904d97b65aedcc059fc77a428b5492efdaecf40e6cbb7b55003bedc543d626c1cb08299896d210ca8c6960d268f0c1217856913fb51510a3b99490ca1cd6eca7c80a1a3991b9bc99f1390141fb6a10076f40a0e641fff2464e15f717ed1352c6928bdfccfe5b20e1ff332119a9f673e0923a2168a8ea4d77e940bf2ee7fcd0bc86ec61dd064791c9819eb308a71f3cc52e1d786b7a77e7b58cf53d880e5190c1898aa24c221c0bbce27baa9cc3a66704c32dda41dc703ed1e10b4bb9267a14883b868e540a4ee556662be611393fc24840de4aac409d67c2edeec042bfe4c93893c557bc5c1be42843a593a129656141364e96084860b179f3ebd702259e9f59f5e213c0b1e16e13c716481122cea49ac18e8ad566a89397b862cf8f39867bb1ef1be5fee78b15499a755bf480d4a6ae30aa14f50103346e2df464ae0d117a79fd5f7a2185ec2fc5cf76a8ab3ab14cb90218a2684d4ec1e90dce51d5270c0472ad64c1816cc0f4f72998953e69757a99fc0d446fb6d20daa575d423e8bee7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   }
+  },
+  {
+   "name": "negative integer of 4299 digits",
+   "parts": [
+    [
+     "-",
+     1
+    ],
+    [
+     "9",
+     4299
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "int_hex": "-0x1f512f2d102aa6dd849cd57b91bfe6944da6678d05acbfb0a7cc1b3515250745da6a67e1b85502757edf96d3f1bec8bf59fdcd0cedaa470d567a21bee0e39d6d24650864d8aefdb0883d08ad07cfd1ca5320e7f00d764e960399d71c3df01411f7c81840b578c10d5fa4fdf2c7194370407dad7ce76194c630650090b0592aef2b60abc2365ae8541043fcce4aa22f7492c2afc5171f30850b5333f2a485fc218ac928ea9ac455d046ac7979dd7d57a9d4491cd552258898b1f78d1a696ca82c56d753759a7db78bc9df58c63fb13c1a5c2a041455564125f509f4aea6779f1d6b9c00dfbdcda9681d9b94764b23763c1a79205e8500da474521c57d6da5f510a3ae070d8bbbbc442a24e2d678b485bd5fed67a539dba2e4090636e2f248f48afdd414ebeeda26c1bae16204d632e6bdaedb3bba86b3cf0ca5d19b61a66735df7b058cf7d381875b6878d50639b53c5d190b4db863456d579344eba923274d5fe44390ddde6028a224656494268fe2f57b593f16f3a8ca48cac94c62b3b554bf66d245960aa33281cc64c2439920804fa6b01ab30bea8c06147449f104bff0044142a689da02f84a948ff5e6b8989a1c407b9e0cdf4d4a28e7bd65696fe720e2920d9541d74d4a78aa67031554453fff35b2d29a7046b723675eba868936feffd469eb3fea18f5c81a8211b118b662ddb9efaafe3fc8217901d8f57eae65f7b48989f0cded09a10c8f714f92c2f660619841ee6b3c74c0120987d26f0a63ca9c71e2b809bac797d57a1d2eb4c2ae53bfe95124b60fb3c2c2ca2c7a1830f4a5e372e22072a25d4f7cfd9c6028a1a27fb77edd32e9cb87cfc16300af046d3c93b403cdde7f6ab9e71217b133b51b6d3379e0ffb701ff155ac7e42cfe740e7603a4567c2a09dc3fa8691bca5b22c5c72e5233cb9376d8d7e2fab1e8f2c4f5aaef70e37967efd192b5c483016efb6a81f83ac53e1491edb9f84f2a287aaa769cd414dfe3048531831b8d4bf46d71d6d551414b1d4a2dadd6c213d717d1923606cfc0a5ee4e0a90d0e5002bd7392f6251ed91ab2a7ce1c61d6bc0c8eff523b73f4be26b152e37ae2de8a148ef6ff0d209975ab37a1d5eed2da2122939365b38541c1572921dedd16f149634a044c8ca6176d9f6468600f5dbf83cdaebc41567c9551b19135052a9e5b7fbd475f8ac2f8fd696224244a1b3dc16672740138c52bbcb018f0e904d97b65aedcc059fc77a428b5492efdaecf40e6cbb7b55003bedc543d626c1cb08299896d210ca8c6960d268f0c1217856913fb51510a3b99490ca1cd6eca7c80a1a3991b9bc99f1390141fb6a10076f40a0e641fff2464e15f717ed1352c6928bdfccfe5b20e1ff332119a9f673e0923a2168a8ea4d77e940bf2ee7fcd0bc86ec61dd064791c9819eb308a71f3cc52e1d786b7a77e7b58cf53d880e5190c1898aa24c221c0bbce27baa9cc3a66704c32dda41dc703ed1e10b4bb9267a14883b868e540a4ee556662be611393fc24840de4aac409d67c2edeec042bfe4c93893c557bc5c1be42843a593a129656141364e96084860b179f3ebd702259e9f59f5e213c0b1e16e13c716481122cea49ac18e8ad566a89397b862cf8f39867bb1ef1be5fee78b15499a755bf480d4a6ae30aa14f50103346e2df464ae0d117a79fd5f7a2185ec2fc5cf76a8ab3ab14cb90218a2684d4ec1e90dce51d5270c0472ad64c1816cc0f4f72998953e69757a99fc0d446fb6d20daa575d423e8bee7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   },
+   "reject": {
+    "depth": 0,
+    "int_hex": "-0x1f512f2d102aa6dd849cd57b91bfe6944da6678d05acbfb0a7cc1b3515250745da6a67e1b85502757edf96d3f1bec8bf59fdcd0cedaa470d567a21bee0e39d6d24650864d8aefdb0883d08ad07cfd1ca5320e7f00d764e960399d71c3df01411f7c81840b578c10d5fa4fdf2c7194370407dad7ce76194c630650090b0592aef2b60abc2365ae8541043fcce4aa22f7492c2afc5171f30850b5333f2a485fc218ac928ea9ac455d046ac7979dd7d57a9d4491cd552258898b1f78d1a696ca82c56d753759a7db78bc9df58c63fb13c1a5c2a041455564125f509f4aea6779f1d6b9c00dfbdcda9681d9b94764b23763c1a79205e8500da474521c57d6da5f510a3ae070d8bbbbc442a24e2d678b485bd5fed67a539dba2e4090636e2f248f48afdd414ebeeda26c1bae16204d632e6bdaedb3bba86b3cf0ca5d19b61a66735df7b058cf7d381875b6878d50639b53c5d190b4db863456d579344eba923274d5fe44390ddde6028a224656494268fe2f57b593f16f3a8ca48cac94c62b3b554bf66d245960aa33281cc64c2439920804fa6b01ab30bea8c06147449f104bff0044142a689da02f84a948ff5e6b8989a1c407b9e0cdf4d4a28e7bd65696fe720e2920d9541d74d4a78aa67031554453fff35b2d29a7046b723675eba868936feffd469eb3fea18f5c81a8211b118b662ddb9efaafe3fc8217901d8f57eae65f7b48989f0cded09a10c8f714f92c2f660619841ee6b3c74c0120987d26f0a63ca9c71e2b809bac797d57a1d2eb4c2ae53bfe95124b60fb3c2c2ca2c7a1830f4a5e372e22072a25d4f7cfd9c6028a1a27fb77edd32e9cb87cfc16300af046d3c93b403cdde7f6ab9e71217b133b51b6d3379e0ffb701ff155ac7e42cfe740e7603a4567c2a09dc3fa8691bca5b22c5c72e5233cb9376d8d7e2fab1e8f2c4f5aaef70e37967efd192b5c483016efb6a81f83ac53e1491edb9f84f2a287aaa769cd414dfe3048531831b8d4bf46d71d6d551414b1d4a2dadd6c213d717d1923606cfc0a5ee4e0a90d0e5002bd7392f6251ed91ab2a7ce1c61d6bc0c8eff523b73f4be26b152e37ae2de8a148ef6ff0d209975ab37a1d5eed2da2122939365b38541c1572921dedd16f149634a044c8ca6176d9f6468600f5dbf83cdaebc41567c9551b19135052a9e5b7fbd475f8ac2f8fd696224244a1b3dc16672740138c52bbcb018f0e904d97b65aedcc059fc77a428b5492efdaecf40e6cbb7b55003bedc543d626c1cb08299896d210ca8c6960d268f0c1217856913fb51510a3b99490ca1cd6eca7c80a1a3991b9bc99f1390141fb6a10076f40a0e641fff2464e15f717ed1352c6928bdfccfe5b20e1ff332119a9f673e0923a2168a8ea4d77e940bf2ee7fcd0bc86ec61dd064791c9819eb308a71f3cc52e1d786b7a77e7b58cf53d880e5190c1898aa24c221c0bbce27baa9cc3a66704c32dda41dc703ed1e10b4bb9267a14883b868e540a4ee556662be611393fc24840de4aac409d67c2edeec042bfe4c93893c557bc5c1be42843a593a129656141364e96084860b179f3ebd702259e9f59f5e213c0b1e16e13c716481122cea49ac18e8ad566a89397b862cf8f39867bb1ef1be5fee78b15499a755bf480d4a6ae30aa14f50103346e2df464ae0d117a79fd5f7a2185ec2fc5cf76a8ab3ab14cb90218a2684d4ec1e90dce51d5270c0472ad64c1816cc0f4f72998953e69757a99fc0d446fb6d20daa575d423e8bee7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   }
+  },
+  {
+   "name": "integer of 4299 digits in an object",
+   "parts": [
+    [
+     "{\"a\":[1,",
+     1
+    ],
+    [
+     "9",
+     4299
+    ],
+    [
+     "]}",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 1,
+    "type": "list",
+    "length": 2
+   },
+   "reject": {
+    "depth": 1,
+    "type": "list",
+    "length": 2
+   }
+  },
+  {
+   "name": "decimal with 4299 integer digits",
+   "parts": [
+    [
+     "9",
+     4299
+    ],
+    [
+     ".5",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "inf"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "inf"
+    }
+   }
+  },
+  {
+   "name": "decimal with 4299 fraction digits",
+   "parts": [
+    [
+     "0.",
+     1
+    ],
+    [
+     "3",
+     4299
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.5555555555555p-2"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.5555555555555p-2"
+    }
+   }
+  },
+  {
+   "name": "exponent after 4299 digits",
+   "parts": [
+    [
+     "1",
+     1
+    ],
+    [
+     "0",
+     4298
+    ],
+    [
+     "e-",
+     1
+    ],
+    [
+     "4298",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.0000000000000p+0"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.0000000000000p+0"
+    }
+   }
+  },
+  {
+   "name": "exponent of 4299 digits",
+   "parts": [
+    [
+     "1e",
+     1
+    ],
+    [
+     "0",
+     4298
+    ],
+    [
+     "1",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.4000000000000p+3"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.4000000000000p+3"
+    }
+   }
+  },
+  {
+   "name": "string of 4299 digits",
+   "parts": [
+    [
+     "\"",
+     1
+    ],
+    [
+     "9",
+     4299
+    ],
+    [
+     "\"",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "text_length": 4299
+   },
+   "reject": {
+    "depth": 0,
+    "text_length": 4299
+   }
+  },
+  {
+   "name": "integer of 4300 digits",
+   "parts": [
+    [
+     "9",
+     4300
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "int_hex": "0x1392bd7c2a1aa84a72e2056d3b17f01cb08800b8238bf7ce68df91012d37248ba88280ed133521896f4bbe4477173d77983ea028148a6c68560c55174c8e426436bf253f076d5e8e5526256c24e1e31e73f490f60869f11dc2402671a6b60c8b3add0f28716b78a85bc71eb7bc6fca26284e8c6e109cfcfbde3f205a6e37bad57b1c6b5961f8d1348a2a7e00eea55da8dbb9addb2e737e5327140077a6d3bd94f6bdb992a0bab5a22c2bcbec2a6e56ca24adb2055357755f6f3ab83081e3e91bb6469429808e92b75e2b977be7cec590799a428cb555e8b7b92638ed280ac3726341808bd6a089e112813cc9eef629e5908bb43b1320886c8b351b6e6487b92a664cc468775555aa9a570dc60b70d3965bf460c7442945ce85a3e24dd76d98d6dea48d137548583914ccdd4305dfd0368d49055494306167e7a3011d080081abace3781ae430f499214b8523e41145ba2fa710933e0b6456bc0b1349b5f8905beeaa3a8aaafc196556bf5edc9819edd96d17c76e58497e6d7ebdcfbdb05154f7a0436b7dc6a5ff911fbef96a3fb45031c82e10afe7729783ccc8ae36a2f7f602a8c9a8162841db2e9cd9f9b0335f6051a84d42c80b904e5990d65f61e5f0748d9b487d4926904e8b6a8061ed54ab47ff818fc3a0862c3276209b349415c25f5fe4c23307f24f999d10914b0eaf71fdca9435cadee7dd14eba127996f2cffbad0d5f63680b42604a7d9a6d1bbb9d9fc3cff29350305c8f80b45f4e385667e5ea1c72db30614bcbee56c523d30f9acf457f1d2b6f1c9d059b9be5bcc4f1e98e7ae27cd5447a57a51ae1e81bc1965058fd2af4a3fd21f34e1d8dde06d62c445dc508260ab0fa2b4306b4ecec0513124402c2c9fd2613f6d58bcee9c1f088909c246b60d9a4629a7c941b15e78f5bb9c7cf3605f3c2a4786eddcaf3197bb198ad5a68e2be0f5e2fbb19ad1e0e55d22913b24bb46ccdb34943b317a594caa8a22048d0bede2d33ef1f1384f78c467264552c8cef24e5c8ca6394c666ee2fb61c441d867b4f0c69a828f201b6683bd9d73347b0afa8e0d1bd263587d95f93652878f6d82ed3ce2ccdcb164cd95a5f68345fe98b02c525b543c854b59c3c1f90334918d679b52b4a2e56cdde0e42afd7e7cea4839ec13c099a97b2608d35a8d60ddd530efac1233aa2f92fd64c9bb6b9db9e61dd5696ae510698e0078880c37b3b55ee0f9691a307ed1f8d49f8383dcac699714dbd5e8d4188903f52d152025749b4a65d8391ee519ff5e434a7e97c1dc83819678b4eb361ac7d12d2a6653fcda7e520653e8dd065063fb1415e036c3a0c93d224a04a588648fe93ff76bf0cdba6ef42c13bc1b976be01ef8f48d3f7ff4b00a3a086c5b6454e16992706af1c8777d50fe0275d453bd2a23ecbb1df1032fe5687385fb3cd26b432c8af0d17819467508f2fa78f5f6a56f955187560d8d4aa1fa480062f9fca86929c627432ca70f53b80c4cd5253418f486714f55ffdb6fcac3c7d96d288aeeaba86260d9d4b53829b7eefdc35c5b56d5b9916e992a477c44b9df5cc8c1f11dc52d3c6eec387366615783239839ad4c586f2ce4cc5c6ded0ab5c126e0b8f916c560295c3ed33dc1b983f40d4f35716fbf50b6ed4e00895978d084e82cde6a4d1920a200c4dcb8beecc82aec8c3e5bac54f3b39ddba1aa296b04aecff3a14f658130513931a8a0f325386782c7ac5ef8f0e3f8991a79ff5d4701e96ca03d884ac5d243488a769a496717750fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   },
+   "reject": {
+    "depth": 0,
+    "int_hex": "0x1392bd7c2a1aa84a72e2056d3b17f01cb08800b8238bf7ce68df91012d37248ba88280ed133521896f4bbe4477173d77983ea028148a6c68560c55174c8e426436bf253f076d5e8e5526256c24e1e31e73f490f60869f11dc2402671a6b60c8b3add0f28716b78a85bc71eb7bc6fca26284e8c6e109cfcfbde3f205a6e37bad57b1c6b5961f8d1348a2a7e00eea55da8dbb9addb2e737e5327140077a6d3bd94f6bdb992a0bab5a22c2bcbec2a6e56ca24adb2055357755f6f3ab83081e3e91bb6469429808e92b75e2b977be7cec590799a428cb555e8b7b92638ed280ac3726341808bd6a089e112813cc9eef629e5908bb43b1320886c8b351b6e6487b92a664cc468775555aa9a570dc60b70d3965bf460c7442945ce85a3e24dd76d98d6dea48d137548583914ccdd4305dfd0368d49055494306167e7a3011d080081abace3781ae430f499214b8523e41145ba2fa710933e0b6456bc0b1349b5f8905beeaa3a8aaafc196556bf5edc9819edd96d17c76e58497e6d7ebdcfbdb05154f7a0436b7dc6a5ff911fbef96a3fb45031c82e10afe7729783ccc8ae36a2f7f602a8c9a8162841db2e9cd9f9b0335f6051a84d42c80b904e5990d65f61e5f0748d9b487d4926904e8b6a8061ed54ab47ff818fc3a0862c3276209b349415c25f5fe4c23307f24f999d10914b0eaf71fdca9435cadee7dd14eba127996f2cffbad0d5f63680b42604a7d9a6d1bbb9d9fc3cff29350305c8f80b45f4e385667e5ea1c72db30614bcbee56c523d30f9acf457f1d2b6f1c9d059b9be5bcc4f1e98e7ae27cd5447a57a51ae1e81bc1965058fd2af4a3fd21f34e1d8dde06d62c445dc508260ab0fa2b4306b4ecec0513124402c2c9fd2613f6d58bcee9c1f088909c246b60d9a4629a7c941b15e78f5bb9c7cf3605f3c2a4786eddcaf3197bb198ad5a68e2be0f5e2fbb19ad1e0e55d22913b24bb46ccdb34943b317a594caa8a22048d0bede2d33ef1f1384f78c467264552c8cef24e5c8ca6394c666ee2fb61c441d867b4f0c69a828f201b6683bd9d73347b0afa8e0d1bd263587d95f93652878f6d82ed3ce2ccdcb164cd95a5f68345fe98b02c525b543c854b59c3c1f90334918d679b52b4a2e56cdde0e42afd7e7cea4839ec13c099a97b2608d35a8d60ddd530efac1233aa2f92fd64c9bb6b9db9e61dd5696ae510698e0078880c37b3b55ee0f9691a307ed1f8d49f8383dcac699714dbd5e8d4188903f52d152025749b4a65d8391ee519ff5e434a7e97c1dc83819678b4eb361ac7d12d2a6653fcda7e520653e8dd065063fb1415e036c3a0c93d224a04a588648fe93ff76bf0cdba6ef42c13bc1b976be01ef8f48d3f7ff4b00a3a086c5b6454e16992706af1c8777d50fe0275d453bd2a23ecbb1df1032fe5687385fb3cd26b432c8af0d17819467508f2fa78f5f6a56f955187560d8d4aa1fa480062f9fca86929c627432ca70f53b80c4cd5253418f486714f55ffdb6fcac3c7d96d288aeeaba86260d9d4b53829b7eefdc35c5b56d5b9916e992a477c44b9df5cc8c1f11dc52d3c6eec387366615783239839ad4c586f2ce4cc5c6ded0ab5c126e0b8f916c560295c3ed33dc1b983f40d4f35716fbf50b6ed4e00895978d084e82cde6a4d1920a200c4dcb8beecc82aec8c3e5bac54f3b39ddba1aa296b04aecff3a14f658130513931a8a0f325386782c7ac5ef8f0e3f8991a79ff5d4701e96ca03d884ac5d243488a769a496717750fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   }
+  },
+  {
+   "name": "negative integer of 4300 digits",
+   "parts": [
+    [
+     "-",
+     1
+    ],
+    [
+     "9",
+     4300
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "int_hex": "-0x1392bd7c2a1aa84a72e2056d3b17f01cb08800b8238bf7ce68df91012d37248ba88280ed133521896f4bbe4477173d77983ea028148a6c68560c55174c8e426436bf253f076d5e8e5526256c24e1e31e73f490f60869f11dc2402671a6b60c8b3add0f28716b78a85bc71eb7bc6fca26284e8c6e109cfcfbde3f205a6e37bad57b1c6b5961f8d1348a2a7e00eea55da8dbb9addb2e737e5327140077a6d3bd94f6bdb992a0bab5a22c2bcbec2a6e56ca24adb2055357755f6f3ab83081e3e91bb6469429808e92b75e2b977be7cec590799a428cb555e8b7b92638ed280ac3726341808bd6a089e112813cc9eef629e5908bb43b1320886c8b351b6e6487b92a664cc468775555aa9a570dc60b70d3965bf460c7442945ce85a3e24dd76d98d6dea48d137548583914ccdd4305dfd0368d49055494306167e7a3011d080081abace3781ae430f499214b8523e41145ba2fa710933e0b6456bc0b1349b5f8905beeaa3a8aaafc196556bf5edc9819edd96d17c76e58497e6d7ebdcfbdb05154f7a0436b7dc6a5ff911fbef96a3fb45031c82e10afe7729783ccc8ae36a2f7f602a8c9a8162841db2e9cd9f9b0335f6051a84d42c80b904e5990d65f61e5f0748d9b487d4926904e8b6a8061ed54ab47ff818fc3a0862c3276209b349415c25f5fe4c23307f24f999d10914b0eaf71fdca9435cadee7dd14eba127996f2cffbad0d5f63680b42604a7d9a6d1bbb9d9fc3cff29350305c8f80b45f4e385667e5ea1c72db30614bcbee56c523d30f9acf457f1d2b6f1c9d059b9be5bcc4f1e98e7ae27cd5447a57a51ae1e81bc1965058fd2af4a3fd21f34e1d8dde06d62c445dc508260ab0fa2b4306b4ecec0513124402c2c9fd2613f6d58bcee9c1f088909c246b60d9a4629a7c941b15e78f5bb9c7cf3605f3c2a4786eddcaf3197bb198ad5a68e2be0f5e2fbb19ad1e0e55d22913b24bb46ccdb34943b317a594caa8a22048d0bede2d33ef1f1384f78c467264552c8cef24e5c8ca6394c666ee2fb61c441d867b4f0c69a828f201b6683bd9d73347b0afa8e0d1bd263587d95f93652878f6d82ed3ce2ccdcb164cd95a5f68345fe98b02c525b543c854b59c3c1f90334918d679b52b4a2e56cdde0e42afd7e7cea4839ec13c099a97b2608d35a8d60ddd530efac1233aa2f92fd64c9bb6b9db9e61dd5696ae510698e0078880c37b3b55ee0f9691a307ed1f8d49f8383dcac699714dbd5e8d4188903f52d152025749b4a65d8391ee519ff5e434a7e97c1dc83819678b4eb361ac7d12d2a6653fcda7e520653e8dd065063fb1415e036c3a0c93d224a04a588648fe93ff76bf0cdba6ef42c13bc1b976be01ef8f48d3f7ff4b00a3a086c5b6454e16992706af1c8777d50fe0275d453bd2a23ecbb1df1032fe5687385fb3cd26b432c8af0d17819467508f2fa78f5f6a56f955187560d8d4aa1fa480062f9fca86929c627432ca70f53b80c4cd5253418f486714f55ffdb6fcac3c7d96d288aeeaba86260d9d4b53829b7eefdc35c5b56d5b9916e992a477c44b9df5cc8c1f11dc52d3c6eec387366615783239839ad4c586f2ce4cc5c6ded0ab5c126e0b8f916c560295c3ed33dc1b983f40d4f35716fbf50b6ed4e00895978d084e82cde6a4d1920a200c4dcb8beecc82aec8c3e5bac54f3b39ddba1aa296b04aecff3a14f658130513931a8a0f325386782c7ac5ef8f0e3f8991a79ff5d4701e96ca03d884ac5d243488a769a496717750fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   },
+   "reject": {
+    "depth": 0,
+    "int_hex": "-0x1392bd7c2a1aa84a72e2056d3b17f01cb08800b8238bf7ce68df91012d37248ba88280ed133521896f4bbe4477173d77983ea028148a6c68560c55174c8e426436bf253f076d5e8e5526256c24e1e31e73f490f60869f11dc2402671a6b60c8b3add0f28716b78a85bc71eb7bc6fca26284e8c6e109cfcfbde3f205a6e37bad57b1c6b5961f8d1348a2a7e00eea55da8dbb9addb2e737e5327140077a6d3bd94f6bdb992a0bab5a22c2bcbec2a6e56ca24adb2055357755f6f3ab83081e3e91bb6469429808e92b75e2b977be7cec590799a428cb555e8b7b92638ed280ac3726341808bd6a089e112813cc9eef629e5908bb43b1320886c8b351b6e6487b92a664cc468775555aa9a570dc60b70d3965bf460c7442945ce85a3e24dd76d98d6dea48d137548583914ccdd4305dfd0368d49055494306167e7a3011d080081abace3781ae430f499214b8523e41145ba2fa710933e0b6456bc0b1349b5f8905beeaa3a8aaafc196556bf5edc9819edd96d17c76e58497e6d7ebdcfbdb05154f7a0436b7dc6a5ff911fbef96a3fb45031c82e10afe7729783ccc8ae36a2f7f602a8c9a8162841db2e9cd9f9b0335f6051a84d42c80b904e5990d65f61e5f0748d9b487d4926904e8b6a8061ed54ab47ff818fc3a0862c3276209b349415c25f5fe4c23307f24f999d10914b0eaf71fdca9435cadee7dd14eba127996f2cffbad0d5f63680b42604a7d9a6d1bbb9d9fc3cff29350305c8f80b45f4e385667e5ea1c72db30614bcbee56c523d30f9acf457f1d2b6f1c9d059b9be5bcc4f1e98e7ae27cd5447a57a51ae1e81bc1965058fd2af4a3fd21f34e1d8dde06d62c445dc508260ab0fa2b4306b4ecec0513124402c2c9fd2613f6d58bcee9c1f088909c246b60d9a4629a7c941b15e78f5bb9c7cf3605f3c2a4786eddcaf3197bb198ad5a68e2be0f5e2fbb19ad1e0e55d22913b24bb46ccdb34943b317a594caa8a22048d0bede2d33ef1f1384f78c467264552c8cef24e5c8ca6394c666ee2fb61c441d867b4f0c69a828f201b6683bd9d73347b0afa8e0d1bd263587d95f93652878f6d82ed3ce2ccdcb164cd95a5f68345fe98b02c525b543c854b59c3c1f90334918d679b52b4a2e56cdde0e42afd7e7cea4839ec13c099a97b2608d35a8d60ddd530efac1233aa2f92fd64c9bb6b9db9e61dd5696ae510698e0078880c37b3b55ee0f9691a307ed1f8d49f8383dcac699714dbd5e8d4188903f52d152025749b4a65d8391ee519ff5e434a7e97c1dc83819678b4eb361ac7d12d2a6653fcda7e520653e8dd065063fb1415e036c3a0c93d224a04a588648fe93ff76bf0cdba6ef42c13bc1b976be01ef8f48d3f7ff4b00a3a086c5b6454e16992706af1c8777d50fe0275d453bd2a23ecbb1df1032fe5687385fb3cd26b432c8af0d17819467508f2fa78f5f6a56f955187560d8d4aa1fa480062f9fca86929c627432ca70f53b80c4cd5253418f486714f55ffdb6fcac3c7d96d288aeeaba86260d9d4b53829b7eefdc35c5b56d5b9916e992a477c44b9df5cc8c1f11dc52d3c6eec387366615783239839ad4c586f2ce4cc5c6ded0ab5c126e0b8f916c560295c3ed33dc1b983f40d4f35716fbf50b6ed4e00895978d084e82cde6a4d1920a200c4dcb8beecc82aec8c3e5bac54f3b39ddba1aa296b04aecff3a14f658130513931a8a0f325386782c7ac5ef8f0e3f8991a79ff5d4701e96ca03d884ac5d243488a769a496717750fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   }
+  },
+  {
+   "name": "integer of 4300 digits in an object",
+   "parts": [
+    [
+     "{\"a\":[1,",
+     1
+    ],
+    [
+     "9",
+     4300
+    ],
+    [
+     "]}",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 1,
+    "type": "list",
+    "length": 2
+   },
+   "reject": {
+    "depth": 1,
+    "type": "list",
+    "length": 2
+   }
+  },
+  {
+   "name": "decimal with 4300 integer digits",
+   "parts": [
+    [
+     "9",
+     4300
+    ],
+    [
+     ".5",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "inf"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "inf"
+    }
+   }
+  },
+  {
+   "name": "decimal with 4300 fraction digits",
+   "parts": [
+    [
+     "0.",
+     1
+    ],
+    [
+     "3",
+     4300
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.5555555555555p-2"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.5555555555555p-2"
+    }
+   }
+  },
+  {
+   "name": "exponent after 4300 digits",
+   "parts": [
+    [
+     "1",
+     1
+    ],
+    [
+     "0",
+     4299
+    ],
+    [
+     "e-",
+     1
+    ],
+    [
+     "4299",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.0000000000000p+0"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.0000000000000p+0"
+    }
+   }
+  },
+  {
+   "name": "exponent of 4300 digits",
+   "parts": [
+    [
+     "1e",
+     1
+    ],
+    [
+     "0",
+     4299
+    ],
+    [
+     "1",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.4000000000000p+3"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.4000000000000p+3"
+    }
+   }
+  },
+  {
+   "name": "string of 4300 digits",
+   "parts": [
+    [
+     "\"",
+     1
+    ],
+    [
+     "9",
+     4300
+    ],
+    [
+     "\"",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "text_length": 4300
+   },
+   "reject": {
+    "depth": 0,
+    "text_length": 4300
+   }
+  },
+  {
+   "name": "integer of 4301 digits",
+   "parts": [
+    [
+     "9",
+     4301
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "negative integer of 4301 digits",
+   "parts": [
+    [
+     "-",
+     1
+    ],
+    [
+     "9",
+     4301
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "integer of 4301 digits in an object",
+   "parts": [
+    [
+     "{\"a\":[1,",
+     1
+    ],
+    [
+     "9",
+     4301
+    ],
+    [
+     "]}",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "decimal with 4301 integer digits",
+   "parts": [
+    [
+     "9",
+     4301
+    ],
+    [
+     ".5",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "inf"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "inf"
+    }
+   }
+  },
+  {
+   "name": "decimal with 4301 fraction digits",
+   "parts": [
+    [
+     "0.",
+     1
+    ],
+    [
+     "3",
+     4301
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.5555555555555p-2"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.5555555555555p-2"
+    }
+   }
+  },
+  {
+   "name": "exponent after 4301 digits",
+   "parts": [
+    [
+     "1",
+     1
+    ],
+    [
+     "0",
+     4300
+    ],
+    [
+     "e-",
+     1
+    ],
+    [
+     "4300",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.0000000000000p+0"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.0000000000000p+0"
+    }
+   }
+  },
+  {
+   "name": "exponent of 4301 digits",
+   "parts": [
+    [
+     "1e",
+     1
+    ],
+    [
+     "0",
+     4300
+    ],
+    [
+     "1",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.4000000000000p+3"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.4000000000000p+3"
+    }
+   }
+  },
+  {
+   "name": "string of 4301 digits",
+   "parts": [
+    [
+     "\"",
+     1
+    ],
+    [
+     "9",
+     4301
+    ],
+    [
+     "\"",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "text_length": 4301
+   },
+   "reject": {
+    "depth": 0,
+    "text_length": 4301
+   }
+  },
+  {
+   "name": "integer of 10000 digits",
+   "parts": [
+    [
+     "9",
+     10000
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "negative integer of 10000 digits",
+   "parts": [
+    [
+     "-",
+     1
+    ],
+    [
+     "9",
+     10000
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "integer of 10000 digits in an object",
+   "parts": [
+    [
+     "{\"a\":[1,",
+     1
+    ],
+    [
+     "9",
+     10000
+    ],
+    [
+     "]}",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "decimal with 10000 integer digits",
+   "parts": [
+    [
+     "9",
+     10000
+    ],
+    [
+     ".5",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "inf"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "inf"
+    }
+   }
+  },
+  {
+   "name": "decimal with 10000 fraction digits",
+   "parts": [
+    [
+     "0.",
+     1
+    ],
+    [
+     "3",
+     10000
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.5555555555555p-2"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.5555555555555p-2"
+    }
+   }
+  },
+  {
+   "name": "exponent after 10000 digits",
+   "parts": [
+    [
+     "1",
+     1
+    ],
+    [
+     "0",
+     9999
+    ],
+    [
+     "e-",
+     1
+    ],
+    [
+     "9999",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.0000000000000p+0"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.0000000000000p+0"
+    }
+   }
+  },
+  {
+   "name": "exponent of 10000 digits",
+   "parts": [
+    [
+     "1e",
+     1
+    ],
+    [
+     "0",
+     9999
+    ],
+    [
+     "1",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.4000000000000p+3"
+    }
+   },
+   "reject": {
+    "depth": 0,
+    "value": {
+     "float": "0x1.4000000000000p+3"
+    }
+   }
+  },
+  {
+   "name": "string of 10000 digits",
+   "parts": [
+    [
+     "\"",
+     1
+    ],
+    [
+     "9",
+     10000
+    ],
+    [
+     "\"",
+     1
+    ]
+   ],
+   "plain": {
+    "depth": 0,
+    "text_length": 10000
+   },
+   "reject": {
+    "depth": 0,
+    "text_length": 10000
+   }
+  },
+  {
+   "name": "long integer before a syntax error",
+   "parts": [
+    [
+     "[",
+     1
+    ],
+    [
+     "9",
+     4301
+    ],
+    [
+     ",x]",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "syntax error before a long integer",
+   "parts": [
+    [
+     "[x,",
+     1
+    ],
+    [
+     "9",
+     4301
+    ],
+    [
+     "]",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 2 (char 1)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Expecting value: line 1 column 2 (char 1)"
+   }
+  },
+  {
+   "name": "long integer before a duplicate key",
+   "parts": [
+    [
+     "{\"a\":1,\"a\":",
+     1
+    ],
+    [
+     "9",
+     4301
+    ],
+    [
+     "}",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   }
+  },
+  {
+   "name": "long integer after a duplicate key",
+   "parts": [
+    [
+     "[{\"a\":1,\"a\":2},",
+     1
+    ],
+    [
+     "9",
+     4301
+    ],
+    [
+     "]",
+     1
+    ]
+   ],
+   "plain": {
+    "error": "ValueError",
+    "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "reject": {
+    "error": "DuplicateKey",
+    "message": "a"
+   }
+  },
+  {
+   "name": "leading zero before a long number",
+   "parts": [
+    [
+     "0",
+     1
+    ],
+    [
+     "9",
+     4301
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Extra data: line 1 column 2 (char 1)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Extra data: line 1 column 2 (char 1)"
+   }
+  },
+  {
+   "name": "minus sign and zeros",
+   "parts": [
+    [
+     "-",
+     1
+    ],
+    [
+     "0",
+     4301
+    ]
+   ],
+   "plain": {
+    "error": "JSONDecodeError",
+    "message": "Extra data: line 1 column 3 (char 2)"
+   },
+   "reject": {
+    "error": "JSONDecodeError",
+    "message": "Extra data: line 1 column 3 (char 2)"
+   }
+  }
+ ]
+}
