@@ -3,8 +3,10 @@
 //
 // Everything is level E: exactly the same names and sizes as upstream ec3df716. The local time and the
 // UUID are fixed. A lone surrogate, which Python cannot encode as UTF-8, is not covered.
-// parse_filename and generate_batch_filename are not ported: a search of core/, api/ and utils/ found no
-// call to either one. This is a search result, not proof that they are never used.
+// parse_filename and generate_batch_filename are not ported. On 2026-12-02, a search of all files in
+// upstream/ (including scripts, the files in its root and dynamic access to core.naming) only found them
+// in tests. This is a search result, not proof that they are never used. The note was extended after the
+// first run; the rules have not changed.
 // Reference data: tools/oracle/gen_rasterpipe_names.py. It must not be changed to make a test pass.
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";

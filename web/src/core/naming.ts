@@ -2,7 +2,8 @@
 // Ported from Lumina-Layers (Lumina Studio) core/naming.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// parse_filename and generate_batch_filename are not ported: nothing in core/, api/ or utils/ calls them.
+// parse_filename and generate_batch_filename are not ported. On 2026-12-02, a search of all files in upstream/
+// (including scripts, the files in its root and dynamic access to this module) only found them in tests.
 
 import { pyStrip } from "../lib/py_builtins";
 
@@ -46,8 +47,10 @@ function timestamp(): string {
   return `${date}_${two(now.getHours())}${two(now.getMinutes())}${two(now.getSeconds())}`;
 }
 
-const sanitize = (name: string): string => name.replace(/[<>:"/\\|?*]/g, "_");
-const stripTempPrefix = (name: string): string => name.replace(TEMP_PREFIX, "");
+/** Replaces characters that file names cannot contain. Also used by vector_large_format. */
+export const sanitize = (name: string): string => name.replace(/[<>:"/\\|?*]/g, "_");
+/** Removes the prefix of an uploaded temporary file. Also used by vector_large_format. */
+export const stripTempPrefix =(name: string): string => name.replace(TEMP_PREFIX, "");
 const stripEnd = (name: string): string => name.replace(/[ .]+$/, "");
 
 /** Truncates to a number of UTF-8 bytes without splitting a code point. */
