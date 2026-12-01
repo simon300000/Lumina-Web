@@ -1,5 +1,5 @@
 {
- "generator": "gen_numerics_least_squares_stability.py",
+ "generator": "gen_numerics_least_squares.py",
  "source": "Synthetic data; results from SciPy 1.18.1 and NumPy 2.5.5 (macOS arm64 wheels)",
  "license": "AGPL-3.0-only",
  "files": {
@@ -14,6 +14,14 @@
   "stability_runs.npz": {
    "bytes": 125130,
    "sha256": "e9a4616c6d6e9f556ad492cec2687ca4c762b9009365f5d5dc7ae21b67a7a421"
+  },
+  "steps.json": {
+   "bytes": 51150,
+   "sha256": "0c383a9fc0b80b4a994e337bfcaaf7d0b5ffbbcf5e6610355128f97a47fe6fe4"
+  },
+  "steps.npz": {
+   "bytes": 721784,
+   "sha256": "c5eb6b35077ff724006e3a092521e5fef4510b9f2b5aa2ea68cb8ece53fd4369"
   }
  }
 }
