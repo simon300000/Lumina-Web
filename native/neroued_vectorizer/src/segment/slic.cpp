@@ -14,6 +14,10 @@
 #include <unordered_map>
 #include <vector>
 
+#ifdef __wasm_simd128__
+#    include <opencv2/core/hal/intrin.hpp>
+#endif
+
 namespace neroued::vectorizer::detail {
 namespace {
 
@@ -179,7 +183,49 @@ void AssignLabels(const cv::Mat& target, const cv::Mat& mask, const cv::Mat& edg
             const float* edge_row       = use_edges ? edge_map.ptr<float>(r) : nullptr;
             int* label_row              = labels.ptr<int>(r);
             float* distance_row         = distance.ptr<float>(r);
-            for (int c = c0; c <= c1; ++c) {
+            int c = c0;
+#ifdef __wasm_simd128__
+            // Lumina-Web: the loop below with four pixels at a time. The fused steps are those that
+            // clang makes from the expressions below, so the results are identical.
+            if (!mask_row) {
+                const cv::v_float32x4 color0 = cv::v_setall_f32(center.color[0]);
+                const cv::v_float32x4 color1 = cv::v_setall_f32(center.color[1]);
+                const cv::v_float32x4 color2 = cv::v_setall_f32(center.color[2]);
+                const cv::v_float32x4 dr     = cv::v_setall_f32(static_cast<float>(r) - center.y);
+                const cv::v_float32x4 x      = cv::v_setall_f32(center.x);
+                const cv::v_float32x4 lambda_v    = cv::v_setall_f32(lambda);
+                const cv::v_float32x4 sensitivity = cv::v_setall_f32(-edge_sensitivity);
+                const cv::v_float32x4 one         = cv::v_setall_f32(1.0f);
+                const cv::v_float32x4 smallest    = cv::v_setall_f32(0.1f);
+                const cv::v_int32x4 label         = cv::v_setall_s32(k);
+                for (; c + 3 <= c1; c += 4) {
+                    cv::v_float32x4 d0, d1, d2;
+                    cv::v_load_deinterleave(target_row[c].val, d0, d1, d2);
+                    d0 = cv::v_sub(d0, color0);
+                    d1 = cv::v_sub(d1, color1);
+                    d2 = cv::v_sub(d2, color2);
+                    const cv::v_float32x4 dc2 =
+                        cv::v_fma(d2, d2, cv::v_fma(d0, d0, cv::v_mul(d1, d1)));
+                    const cv::v_float32x4 dc = cv::v_sub(
+                        cv::v_cvt_f32(cv::v_int32x4(c, c + 1, c + 2, c + 3)), x);
+                    const cv::v_float32x4 ds2      = cv::v_fma(dr, dr, cv::v_mul(dc, dc));
+                    cv::v_float32x4 spatial_lambda = lambda_v;
+                    if (edge_row) {
+                        const cv::v_float32x4 ef =
+                            cv::v_fma(sensitivity, cv::v_load(edge_row + c), one);
+                        spatial_lambda = cv::v_mul(
+                            lambda_v, cv::v_select(cv::v_lt(smallest, ef), ef, smallest));
+                    }
+                    const cv::v_float32x4 d    = cv::v_fma(spatial_lambda, ds2, dc2);
+                    const cv::v_float32x4 old  = cv::v_load(distance_row + c);
+                    const cv::v_float32x4 less = cv::v_lt(d, old);
+                    cv::v_store(distance_row + c, cv::v_select(less, d, old));
+                    cv::v_store(label_row + c, cv::v_select(cv::v_reinterpret_as_s32(less), label,
+                                                            cv::v_load(label_row + c)));
+                }
+            }
+#endif
+            for (; c <= c1; ++c) {
                 if (mask_row && mask_row[c] == 0) { continue; }
                 const cv::Vec3f& pixel = target_row[c];
                 const float d0         = pixel[0] - center.color[0];

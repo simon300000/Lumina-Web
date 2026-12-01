@@ -50,6 +50,8 @@ fetch lcms2-2.19.tar.gz https://github.com/mm2/Little-CMS/releases/download/lcms
 # multiply-add rounding and SIMD steps as the macOS arm64 wheel (see native/wasm/opencv).
 # Without posix_memalign, a freed image leaves a gap that the next image of that size fits into.
 opencv_wasm="$root/native/wasm/opencv"
+# 0003 is for code that only OpenCV 5 has.
+patches=("$opencv_wasm"/patches/{0001-neon-float-semantics,0002-kmeans-three-dimensions}.patch "$here"/patches/*.patch)
 flags="-fno-fast-math -ffile-prefix-map=$root=."
 launcher=()
 if [ "$target" = wasm ]; then
@@ -59,14 +61,14 @@ fi
 common=(-G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags")
 
 # OpenCV and libjpeg-turbo are built once, and again from scratch when this script changes.
-stamp="$(cat "$here/build.sh" "$opencv_wasm/compile.sh" "$opencv_wasm"/patches/*.patch "$here"/patches/*.patch | shasum -a 256 | cut -d' ' -f1)"
+stamp="$(cat "$here/build.sh" "$opencv_wasm/compile.sh" "${patches[@]}" | shasum -a 256 | cut -d' ' -f1)"
 if [ "$(cat "$deps/opencv-install/.complete" 2>/dev/null || true)" != "$stamp" ]; then
   rm -rf "$deps/opencv" "$deps/opencv-install" "$deps/opencv-source"
   mkdir -p "$deps/opencv-source"
   git -C third_party/opencv4 archive HEAD -- CMakeLists.txt LICENSE cmake include 3rdparty hal apps platforms doc data \
     samples modules/core modules/imgproc | tar -x -C "$deps/opencv-source"
   if [ "$target" = wasm ]; then
-    for patch in "$opencv_wasm"/patches/*.patch "$here"/patches/*.patch; do patch -s -p1 -d "$deps/opencv-source" < "$patch"; done
+    for patch in "${patches[@]}"; do patch -s -p1 -d "$deps/opencv-source" < "$patch"; done
   fi
   $configure -S "$deps/opencv-source" -B "$deps/opencv" "${common[@]}" ${launcher[@]+"${launcher[@]}"} \
     -DCMAKE_INSTALL_PREFIX="$deps/opencv-install" -DOPENCV_DOWNLOAD_PATH="$deps/opencv-downloads" \

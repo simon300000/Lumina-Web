@@ -8,9 +8,11 @@
 * ``complex``: noise, checkerboards and many holes, for the memory that depends on the contours.
 
 The wheel runs in a new process every time, like the macOS desktop worker. ``bench`` cases run
-3 times with one OpenCV thread and 3 times with the default, and the fastest is kept. ``threads`` is
-the count reported by the wheel's OpenCV, and cpu_s / wall_s must agree with it. ``stages`` has the
-times of the wheel's own log lines, from one more run with debug logging.
+3 times each with the default, 18 and 1 OpenCV threads, and the fastest is kept. A setting is not
+proof: cpu_s counts every thread of the process, and os_threads_* are the native threads before the
+call and their highest number during it. ``one_thread_confirmed`` is only true if the wheel started no
+threads and cpu_s is not above wall_s. ``stages`` has the times of the wheel's own log lines, from
+one more run with debug logging. Times measured while the computer is busy are only a first result.
 
 Usage: run.sh python gen_vectorizer_large.py [earlier|bench|complex]... [--case=<name>]
 """
@@ -25,8 +27,24 @@ import time
 from pathlib import Path
 
 
+def native_threads() -> int:
+    """The number of threads of this process, from Mach task_threads()."""
+    import ctypes
+
+    libc = ctypes.CDLL(None)
+    task = ctypes.c_uint.in_dll(libc, "mach_task_self_")
+    threads, count = ctypes.c_void_p(), ctypes.c_uint()
+    assert libc.task_threads(task, ctypes.byref(threads), ctypes.byref(count)) == 0
+    ports = ctypes.cast(threads, ctypes.POINTER(ctypes.c_uint))
+    for i in range(count.value):
+        libc.mach_port_deallocate(task, ports[i])
+    libc.vm_deallocate(task, threads, ctypes.c_size_t(count.value * ctypes.sizeof(ctypes.c_uint)))
+    return count.value
+
+
 def worker() -> None:
     import resource
+    import threading
     import numpy as np
     import neroued_vectorizer as nv
 
@@ -42,15 +60,29 @@ def worker() -> None:
         assert hasattr(config, key), key
         setattr(config, key, value)
     usage = lambda: resource.getrusage(resource.RUSAGE_SELF)
+    # The wheel releases the GIL while it works. The sampling thread itself is counted in both numbers.
+    done, highest = threading.Event(), [0]
+
+    def sample() -> None:
+        while not done.wait(0.02):
+            highest[0] = max(highest[0], native_threads())
+
+    sampler = threading.Thread(target=sample)
+    sampler.start()
+    threads_before = native_threads()
     before, wall = usage(), time.perf_counter()
     r = nv.vectorize(image, config)
     wall, after = time.perf_counter() - wall, usage()
+    highest[0] = max(highest[0], native_threads())
+    done.set()
+    sampler.join()
     Path(job["out"] + ".svg").write_text(r.svg_content, encoding="utf-8")
     Path(job["out"] + ".json").write_text(json.dumps({
         "width": r.width, "height": r.height, "num_shapes": r.num_shapes,
         "num_colors": r.resolved_num_colors,
         "palette": ["#%02x%02x%02x" % tuple(c.to_rgb255()) for c in r.palette],
         "threads": threads, "wall_s": wall,
+        "os_threads_before": threads_before, "os_threads_highest": highest[0],
         "cpu_s": after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
         # Bytes on macOS. The peak since the process started, minus the peak before the call.
         "peak_rss_increase": after.ru_maxrss - before.ru_maxrss,
@@ -208,7 +240,7 @@ def main() -> None:
             np.save(image, IMAGES[case["image"]]())
         timing = {}
         svgs = set()
-        for label, threads in (("single_thread", 1), ("default_threads", None)):
+        for label, threads in (("one_thread", 1), ("18_threads", 18), ("default_threads", None)):
             if case["group"] == "bench":
                 runs = [run(image, case["params"], threads) for _ in range(3)]
             elif threads is None:
@@ -220,11 +252,17 @@ def main() -> None:
             if case["group"] == "bench":
                 log = run(image, case["params"], threads, debug=True)[2]
             timing[label] = {
-                "threads": result["threads"], "wall_s": round(result["wall_s"], 3), "cpu_s": round(result["cpu_s"], 3),
+                "threads_setting": threads, "threads_reported": result["threads"],
+                "os_threads_before": result["os_threads_before"],
+                "os_threads_highest": max(r["os_threads_highest"] for r, _, _ in runs), "wall_s": round(result["wall_s"], 3), "cpu_s": round(result["cpu_s"], 3),
                 "all_wall_s": [round(r["wall_s"], 3) for r, _, _ in runs],
                 "peak_rss_increase_mib": round(max(r["peak_rss_increase"] for r, _, _ in runs) / 2**20),
                 **({"stages": stages(log)} if case["group"] == "bench" else {}),
             }
+            if threads == 1:
+                timing[label]["one_thread_confirmed"] = all(
+                    r["os_threads_highest"] == r["os_threads_before"] and r["cpu_s"] <= r["wall_s"] * 1.03
+                    for r, _, _ in runs)
         assert len(svgs) == 1, f"{case['name']}: the wheel's results differ"
         (OUT / f"{case['name']}.svg").write_text(svg, encoding="utf-8")
         (OUT / f"{case['name']}.json").write_text(json.dumps({
@@ -232,7 +270,8 @@ def main() -> None:
             "svg_sha256": hashlib.sha256(svg.encode()).hexdigest(), "upstream": timing,
         }, indent=1), encoding="utf-8")
         print(case["name"], result["num_shapes"], len(svg),
-              {k: (v["wall_s"], v["cpu_s"], v["peak_rss_increase_mib"]) for k, v in timing.items()}, flush=True)
+              {k: (v["wall_s"], v["cpu_s"], f'{v["os_threads_before"]}->{v["os_threads_highest"]}',
+                   v["peak_rss_increase_mib"], v.get("one_thread_confirmed")) for k, v in timing.items()}, flush=True)
 
 
 if __name__ == "__main__":

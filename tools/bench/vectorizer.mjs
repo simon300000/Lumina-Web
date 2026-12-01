@@ -129,13 +129,16 @@ for (const name of names) {
   for (let i = 0; i < Number(option("runs", "3")); i++) runs.push(await (args.includes("--node") ? inNode(name) : inChromium(name)));
   const best = runs.reduce((a, b) => (b.seconds < a.seconds ? b : a));
   const same = runs.every((r) => r.text === info.svg_sha256);
-  const single = info.upstream.single_thread?.wall_s;
-  const budget = single === undefined ? null : Math.max(0.5, 3 * single);
+  // Only a ratio: the rule for passing is in tolerances.json, and the computer must be idle.
+  const one = info.upstream.one_thread;
+  const oneThread = one?.one_thread_confirmed ? one.wall_s : null;
   failed ||= !same;
   const line = {
     name, where: args.includes("--node") ? "node" : "chromium", same, seconds: +best.seconds.toFixed(3),
-    all: runs.map((r) => +r.seconds.toFixed(3)), wheel_single: single, wheel_default: info.upstream.default_threads.wall_s,
-    budget, within_budget: budget === null ? null : best.seconds <= budget, peak_mib: Math.round(best.peak / 2 ** 20),
+    all: runs.map((r) => +r.seconds.toFixed(3)), wheel_one_thread: oneThread,
+    wheel_18_threads: info.upstream["18_threads"]?.wall_s ?? null,
+    wheel_default: info.upstream.default_threads.wall_s,
+    ratio_to_one_thread: oneThread ? +(best.seconds / oneThread).toFixed(2) : null, peak_mib: Math.round(best.peak / 2 ** 20),
   };
   console.log(JSON.stringify(line));
   if (option("out")) appendFileSync(option("out"), JSON.stringify(line) + "\n");

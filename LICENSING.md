@@ -34,3 +34,5 @@ Changes to subtree code are recorded in Git after each import commit:
   - `segment/color_segment.cpp`, `segment/slic.cpp`: free or reuse intermediate images; do not store the pixels
     of components that are too large to be merged.
   - `trace/coverage.cpp`: use the bounding boxes that OpenCV already calculates; keep fewer masks.
+- 2026-12-02: `native/neroued_vectorizer/src/segment/slic.cpp` — in WebAssembly builds, assign four pixels at a
+  time with the same fused steps. The output is unchanged (same test).
