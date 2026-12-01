@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /** S06 and S07 for the browser tests (tests/e2e/raster.spec.ts). */
+import { type HeightmapResult, loadAndProcess } from "../core/heightmap_loader";
 import type { LabelData, VoxelContext } from "../core/pipeline/s06_voxel_building";
 import { run as runVoxels } from "../core/pipeline/s06_voxel_building";
 import { type MeshContext, run as runMeshes } from "../core/pipeline/s07_mesh_generation";
 import type { NumberArray } from "../lib/types";
+import { removeFile, writeFile } from "./storage";
 import type { TaskContext } from "./tasks";
 
 interface JsonArray {
@@ -19,6 +21,8 @@ export interface RasterPayload {
   /** S07 settings. With `noise` [layers, height, width], S07 gets generated voxels instead. */
   meshes?: Partial<MeshContext>;
   noise?: [number, number, number];
+  /** The bytes of a height map for a relief, or null for a missing file. */
+  heightmap?: number[] | null;
   /** Replaces the estimate, because only Chromium reports its memory. */
   availableBytes?: number;
   /** Fail in a helper Worker: a real failed allocation, or a Worker that stops. */
@@ -29,6 +33,7 @@ export interface RasterResult {
   availableBytes: number | null;
   workers: number | null;
   volume: string | null;
+  heightmap: (Omit<HeightmapResult, "height_matrix"> & { heights: number[] | null }) | null;
   scene: { name: string; vertices: string; faces: string; metadata: Record<string, unknown> }[] | null;
 }
 
@@ -51,10 +56,32 @@ function noiseVolume([layers, height, width]: [number, number, number]): MeshCon
 export async function runRaster(payload: RasterPayload, context: TaskContext): Promise<RasterResult> {
   const availableBytes = payload.availableBytes ?? context.availableBytes;
   const result: RasterResult = {
-    availableBytes: context.availableBytes ?? null, workers: null, volume: null, scene: null,
+    availableBytes: context.availableBytes ?? null, workers: null, volume: null, heightmap: null, scene: null,
   };
   let volume: MeshContext["full_matrix"] | undefined = payload.noise && noiseVolume(payload.noise);
   let zEdges: BigInt64Array | null = null;
+  if (payload.heightmap !== undefined) {
+    const path = payload.heightmap === null ? "missing/height.png" : await writeFile(Uint8Array.from(payload.heightmap));
+    try {
+      const { height_matrix: heights, error, ...rest } = await loadAndProcess(
+        { heightmapPath: path, targetW: 24, targetH: 20, maxReliefHeight: 5, baseThickness: 1.2 },
+      );
+      result.heightmap = { ...rest, error: error && error.replaceAll(path, "<path>"), heights: heights && Array.from(heights) };
+      if (heights === null) return result;
+      const ctx = await runVoxels({
+        material_matrix: { data: new Int8Array(480 * 5), shape: [20, 24, 5], dtype: "int64" },
+        mask_solid: { data: new Uint8Array(480).fill(1), shape: [20, 24], dtype: "bool" },
+        matched_rgb: { data: new Uint8Array(480 * 3), height: 20, width: 24, channels: 3 },
+        pixel_scale: 0.1, spacer_thick: 1.2, enable_relief: true, height_mode: "heightmap", heightmap_path: path,
+        target_w: 24, target_h: 20,
+      } as unknown as VoxelContext, { reserve: context.reserve });
+      if (ctx.error) throw new Error(ctx.error);
+      result.heightmap.stats = ctx.heightmap_stats!;
+      return result;
+    } finally {
+      await removeFile(path);
+    }
+  }
   if (payload.voxels) {
     const { material_matrix: material, mask_solid: solid, matched_rgb: rgb } = payload.voxels;
     const ctx = await runVoxels({

@@ -3,6 +3,10 @@
 // - All values are level E: the same digests as upstream's recordings (gen_raster.py), or, for the
 //   generated volume, the same result for any number of Workers. Nothing may be loosened.
 // - Cloisonné runs the OpenCV WASM build and must be repeatable. Its mask is compared with upstream in Node.
+// - Height maps are files in the real storage, decoded by the WASM builds. Heights, statistics (also after
+//   S06 has read the file again), warnings and errors are E, as in Node: a normal file, a 16-bit file, TIFF,
+//   JPEG, WebP, files that only Pillow can read, and damaged, empty and missing files. In an error text,
+//   only the path of the file and of the OpenCV build may differ. (Added before its first run.)
 // - Every failure is real: a cancelled calculation, a typed array that the browser cannot create (in the
 //   task and in helper Workers), and a helper Worker that stops. Each one must keep the session, return
 //   upstream's generic error, leave no registered memory (Chromium reports the free estimate), and the
@@ -133,6 +137,34 @@ test("gives the same result with dilation, relief, magnets and the OpenCV wire",
     const second = await run(page, { voxels: { ...voxels, ...options }, meshes, availableBytes: 2 ** 40 }, threads);
     expect(first.volume).not.toBe(expectedVolume);
     expect([second.volume, second.scene]).toEqual([first.volume, first.scene]);
+  }
+});
+
+test("loads height maps from the storage", async ({ page }) => {
+  const folder = join(REPO_DIR, "tests/fixtures/rastermesh");
+  const read = (name: string): Json => JSON.parse(readFileSync(join(folder, `${name}.json`), "utf8"));
+  const images = Object.fromEntries(read("images").heightmaps.map((entry: Json) => [entry.file, entry.process[0].result]));
+  const formats = Object.fromEntries(read("formats").files.map((entry: Json) => [entry.file, entry.process.result]));
+  const withoutBuildPath = (text: string | null) => text && text.replace(/(OpenCV\(5\.1\.0\) )\S*(?=modules\/)/, "$1");
+  for (const [path, expected] of [
+    ...["gray.png", "gray16.png", "rgba.png", "flat.png", "broken.png", "empty.png", "absent.png"]
+      .map((file) => [`heightmaps/${file}`, images[file]] as const),
+    ...["rgb.tiff", "cmyk.jpg", "rgba.webp", "palette.gif", "no_end.png", "no_end.gif", "cut_rgb.jpg"]
+      .map((file) => [`heightmap_formats/${file}`, formats[file]] as const),
+  ]) {
+    const heightmap = path.endsWith("absent.png") ? null : [...readFileSync(join(folder, path))];
+    const { heights, ...actual } = (await run(page, { heightmap })).heightmap;
+    expect([path, { ...actual, error: withoutBuildPath(actual.error) }]).toEqual([path, {
+      success: expected.success, stats: expected.stats, warnings: expected.warnings,
+      error: withoutBuildPath(expected.error && expected.error.replaceAll(`<heightmaps>/${path.split("/")[1]}`, "<path>")),
+    }]);
+    if (!expected.success) {
+      expect(heights).toBeNull();
+      continue;
+    }
+    const bytes = new Uint8Array(Float32Array.from(heights as number[]).buffer);
+    expect([path, createHash("sha256").update("<f4|20,24|").update(bytes).digest("hex")])
+      .toEqual([path, expected.height_matrix.sha256]);
   }
 });
 
