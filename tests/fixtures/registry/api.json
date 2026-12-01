@@ -6,6 +6,8 @@
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -39,13 +41,17 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": " https://mirror.test/目录/ "
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -79,13 +85,14 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -119,33 +126,45 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "http://mirror.test"
+    },
+    "status": 422,
     "body": {
      "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "status": 422,
     "body": {
      "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -158,33 +177,45 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+    },
+    "status": 422,
     "body": {
      "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": ""
+    },
+    "status": 422,
     "body": {
      "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "other",
+     "mirror_url": ""
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -197,13 +228,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": null,
+     "mirror_url": ""
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -216,13 +251,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": null
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -235,13 +274,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": 5
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -254,13 +297,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": 1,
+     "mirror_url": []
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -281,13 +328,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "github",
+     "x": 1
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -300,13 +351,14 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {},
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -319,13 +371,14 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": [],
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -337,13 +390,16 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "github"
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -377,13 +433,14 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -417,13 +474,17 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "default",
+     "mirror_url": ""
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -457,13 +518,14 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -497,27 +559,28 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/source",
+    "request": {},
+    "status": 405,
     "body": {
      "detail": "Method Not Allowed"
     },
-    "status": 405,
     "requests": []
    },
    {
     "op": "call",
     "method": "GET",
     "path": "/source",
+    "request": null,
+    "status": 405,
     "body": {
      "detail": "Method Not Allowed"
     },
-    "status": 405,
     "requests": []
    }
   ]
@@ -533,6 +596,8 @@
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -566,23 +631,28 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "github",
+     "mirror_url": ""
+    },
+    "status": 422,
     "body": {
      "detail": "Unsupported resource source settings. Restore the settings file before changing sources."
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -616,7 +686,6 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    }
   ]
@@ -632,6 +701,8 @@
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -665,27 +736,34 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "github",
+     "mirror_url": ""
+    },
+    "status": 422,
     "body": {
      "detail": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "x"
+    },
+    "status": 422,
     "body": {
      "detail": "Use an HTTPS static catalog address without credentials, query or fragment."
     },
-    "status": 422,
     "requests": []
    }
   ]
@@ -701,6 +779,8 @@
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -734,17 +814,20 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "github",
+     "mirror_url": ""
+    },
+    "status": 422,
     "body": {
      "detail": "Resource source settings exceed the supported size."
     },
-    "status": 422,
     "requests": []
    }
   ]
@@ -760,6 +843,8 @@
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -793,17 +878,20 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "github",
+     "mirror_url": ""
+    },
+    "status": 422,
     "body": {
      "detail": "'NoneType' object has no attribute 'strip'"
     },
-    "status": 422,
     "requests": []
    }
   ]
@@ -819,6 +907,8 @@
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -852,17 +942,20 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "github",
+     "mirror_url": ""
+    },
+    "status": 422,
     "body": {
      "detail": "unhashable type: 'list'"
     },
-    "status": 422,
     "requests": []
    }
   ]
@@ -874,6 +967,11 @@
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -907,33 +1005,45 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": ""
+    },
+    "status": 409,
     "body": {
      "detail": "The resource source changed. Reload the source settings and retry."
     },
-    "status": 409,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1/"
+    },
+    "status": 409,
     "body": {
      "detail": "The resource source changed. Reload the source settings and retry."
     },
-    "status": 409,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "other",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -946,13 +1056,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": null
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -965,13 +1079,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -984,13 +1102,14 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {},
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -1011,13 +1130,18 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1",
+     "x": 1
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -1030,7 +1154,6 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
@@ -1055,12 +1178,16 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "sourceUrl": "https://mirror.test/public/v1",
      "state": "ready",
      "fetchedAt": "2026-12-01T08:30:00.123000+00:00"
     },
-    "status": 200,
     "requests": [
      "https://mirror.test/public/v1/materials/catalog.json"
     ]
@@ -1069,12 +1196,16 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "sourceUrl": "https://mirror.test/public/v1",
      "state": "ready",
      "fetchedAt": "2026-12-01T08:30:00.123000+00:00"
     },
-    "status": 200,
     "requests": [
      "https://mirror.test/public/v1/luts/catalog.json"
     ]
@@ -1087,12 +1218,16 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "sourceUrl": "https://mirror.test/public/v1",
      "state": "ready",
      "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
     },
-    "status": 200,
     "requests": [
      "https://mirror.test/public/v1/materials/catalog.json"
     ]
@@ -1101,12 +1236,16 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "sourceUrl": "https://mirror.test/public/v1",
      "state": "ready",
      "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
     },
-    "status": 200,
     "requests": [
      "https://mirror.test/public/v1/luts/catalog.json"
     ]
@@ -1139,12 +1278,16 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "sourceUrl": "https://mirror.test/public/v1",
      "state": "cached",
      "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
     },
-    "status": 200,
     "requests": [
      "https://mirror.test/public/v1/materials/catalog.json"
     ]
@@ -1153,12 +1296,16 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "sourceUrl": "https://mirror.test/public/v1",
      "state": "cached",
      "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
     },
-    "status": 200,
     "requests": [
      "https://mirror.test/public/v1/luts/catalog.json"
     ]
@@ -1185,12 +1332,16 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "sourceUrl": "https://mirror.test/public/v1",
      "state": "cached",
      "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
     },
-    "status": 200,
     "requests": [
      "https://mirror.test/public/v1/materials/catalog.json"
     ]
@@ -1199,12 +1350,16 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 200,
     "body": {
      "sourceUrl": "https://mirror.test/public/v1",
      "state": "cached",
      "fetchedAt": "2026-12-01T08:30:10.123000+00:00"
     },
-    "status": 200,
     "requests": [
      "https://mirror.test/public/v1/luts/catalog.json"
     ]
@@ -1231,10 +1386,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/materials/catalog.json"
     ]
@@ -1243,10 +1402,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/luts/catalog.json"
     ]
@@ -1273,10 +1436,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/materials/catalog.json"
     ]
@@ -1285,10 +1452,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/luts/catalog.json"
     ]
@@ -1302,6 +1473,11 @@
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "https://mirror.test/public/v1/offline"
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -1335,7 +1511,6 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
@@ -1362,10 +1537,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1/offline"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/offline/materials/catalog.json",
      "https://mirror.test/public/v1/offline/materials/catalog.json"
@@ -1375,10 +1554,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1/offline"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/offline/luts/catalog.json",
      "https://mirror.test/public/v1/offline/luts/catalog.json"
@@ -1393,6 +1576,11 @@
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "https://mirror.test/public/v1/slow"
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -1426,7 +1614,6 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
@@ -1455,10 +1642,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1/slow"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/slow/materials/catalog.json",
      "https://mirror.test/public/v1/slow/materials/catalog.json"
@@ -1468,10 +1659,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1/slow"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/slow/luts/catalog.json",
      "https://mirror.test/public/v1/slow/luts/catalog.json"
@@ -1486,6 +1681,11 @@
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "https://mirror.test/public/v1/missing"
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -1519,7 +1719,6 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
@@ -1544,10 +1743,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1/missing"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/missing/materials/catalog.json"
     ]
@@ -1556,10 +1759,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1/missing"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/missing/luts/catalog.json"
     ]
@@ -1573,6 +1780,11 @@
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "https://mirror.test/public/v1/busy"
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -1606,7 +1818,6 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
@@ -1631,10 +1842,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1/busy"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/busy/materials/catalog.json"
     ]
@@ -1643,10 +1858,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1/busy"
+    },
+    "status": 502,
     "body": {
      "detail": "The catalog could not be reached. Retry, choose another source or browse an offline pack."
     },
-    "status": 502,
     "requests": [
      "https://mirror.test/public/v1/busy/luts/catalog.json"
     ]
@@ -1660,6 +1879,11 @@
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "https://mirror.test/public/v1/change-materials"
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -1693,7 +1917,6 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
@@ -1722,10 +1945,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1/change-materials"
+    },
+    "status": 409,
     "body": {
      "detail": "The resource source changed. Retry the check."
     },
-    "status": 409,
     "requests": [
      "https://mirror.test/public/v1/change-materials/materials/catalog.json"
     ]
@@ -1734,10 +1961,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "materials",
+     "expected_url": "https://mirror.test/public/v1/change-materials"
+    },
+    "status": 409,
     "body": {
      "detail": "The resource source changed. Reload the source settings and retry."
     },
-    "status": 409,
     "requests": []
    }
   ]
@@ -1749,6 +1980,11 @@
     "op": "call",
     "method": "PUT",
     "path": "/source",
+    "request": {
+     "mode": "mirror",
+     "mirror_url": "https://mirror.test/public/v1/change-luts"
+    },
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -1782,7 +2018,6 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    },
    {
@@ -1811,10 +2046,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1/change-luts"
+    },
+    "status": 409,
     "body": {
      "detail": "The resource source changed. Retry the check."
     },
-    "status": 409,
     "requests": [
      "https://mirror.test/public/v1/change-luts/luts/catalog.json"
     ]
@@ -1823,10 +2062,14 @@
     "op": "call",
     "method": "POST",
     "path": "/source/check",
+    "request": {
+     "kind": "luts",
+     "expected_url": "https://mirror.test/public/v1/change-luts"
+    },
+    "status": 409,
     "body": {
      "detail": "The resource source changed. Reload the source settings and retry."
     },
-    "status": 409,
     "requests": []
    }
   ]
@@ -1838,28 +2081,32 @@
     "op": "call",
     "method": "GET",
     "path": "/materials/catalog",
+    "request": null,
+    "status": 200,
     "body": {
      "items": [],
      "dataset_version": null
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "GET",
     "path": "/luts/catalog",
+    "request": null,
+    "status": 200,
     "body": {
      "items": [],
      "dataset_version": null
     },
-    "status": 200,
     "requests": []
    },
    {
     "op": "call",
     "method": "GET",
     "path": "/other/catalog",
+    "request": null,
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -1872,23 +2119,31 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/materials/install",
+    "request": {
+     "resource_id": " a ",
+     "revision_id": "b"
+    },
+    "status": 404,
     "body": {
      "detail": "The offline material collection is unavailable"
     },
-    "status": 404,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/materials/install",
+    "request": {
+     "resource_id": " ",
+     "revision_id": ""
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -1909,13 +2164,16 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/materials/install",
+    "request": {
+     "resource_id": "a"
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -1928,13 +2186,18 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/materials/install",
+    "request": {
+     "resource_id": 1,
+     "revision_id": "b",
+     "x": 1
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -1955,13 +2218,14 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/materials/install",
+    "request": [],
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -1973,23 +2237,31 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/luts/install",
+    "request": {
+     "resource_id": " a ",
+     "revision_id": "b"
+    },
+    "status": 404,
     "body": {
      "detail": "The offline LUT collection is unavailable"
     },
-    "status": 404,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/luts/install",
+    "request": {
+     "resource_id": " ",
+     "revision_id": ""
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2010,13 +2282,16 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/luts/install",
+    "request": {
+     "resource_id": "a"
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2029,13 +2304,18 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/luts/install",
+    "request": {
+     "resource_id": 1,
+     "revision_id": "b",
+     "x": 1
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2056,13 +2336,14 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/luts/install",
+    "request": [],
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2074,13 +2355,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/other/install",
+    "request": {
+     "resource_id": " a ",
+     "revision_id": "b"
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2093,13 +2378,17 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/other/install",
+    "request": {
+     "resource_id": " ",
+     "revision_id": ""
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2128,13 +2417,16 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/other/install",
+    "request": {
+     "resource_id": "a"
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2155,13 +2447,18 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/other/install",
+    "request": {
+     "resource_id": 1,
+     "revision_id": "b",
+     "x": 1
+    },
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2190,13 +2487,14 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/other/install",
+    "request": [],
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2216,33 +2514,36 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/materials/restore",
+    "request": null,
+    "status": 404,
     "body": {
      "detail": "No material starter resource is available"
     },
-    "status": 404,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/luts/restore",
+    "request": null,
+    "status": 404,
     "body": {
      "detail": "No LUT starter resource is available"
     },
-    "status": 404,
     "requests": []
    },
    {
     "op": "call",
     "method": "POST",
     "path": "/other/restore",
+    "request": null,
+    "status": 422,
     "body": {
      "detail": [
       {
@@ -2255,13 +2556,14 @@
       }
      ]
     },
-    "status": 422,
     "requests": []
    },
    {
     "op": "call",
     "method": "GET",
     "path": "/status",
+    "request": null,
+    "status": 200,
     "body": {
      "materials": {
       "configured": true,
@@ -2301,7 +2603,6 @@
       "default_provider": "github"
      }
     },
-    "status": 200,
     "requests": []
    }
   ]

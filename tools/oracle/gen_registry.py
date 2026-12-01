@@ -894,7 +894,7 @@ def api_cases() -> list[dict[str, Any]]:
                 requests.clear()
                 reply = asyncio.run(call(method, path, body))
                 assert str(WORK) not in json.dumps(reply), reply
-                out.append({"op": "call", "method": method, "path": path, "body": body, **reply, "requests": list(requests)})
+                out.append({"op": "call", "method": method, "path": path, "request": body, **reply, "requests": list(requests)})
             elif "settings" in step:
                 resource_sources.sources_path().write_text(step["settings"], encoding="utf-8")
                 out.append({"op": "settings", "text": step["settings"]})

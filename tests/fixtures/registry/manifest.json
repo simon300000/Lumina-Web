@@ -4,8 +4,8 @@
  "license": "AGPL-3.0-only",
  "files": {
   "api.json": {
-   "bytes": 57013,
-   "sha256": "838ca90ae100effc4faed31e0aeef93e90be98516eab203ca9c2dedb03ebc575"
+   "bytes": 77875,
+   "sha256": "4ff08e446bcef2d437febaf60d2b10c29348a9d23faca684821a5f387d56bbe9"
   },
   "cache.json": {
    "bytes": 18550,
