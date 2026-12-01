@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# GEOS (LGPL-2.1) is built from the pinned submodule as a static library inside
-# its own WebAssembly module; nothing else is linked into this module.
+# GEOS (LGPL-2.1) is built as a static library inside its own WebAssembly module;
+# nothing else is linked into this module. build.sh prepares the source copy.
 cmake_minimum_required(VERSION 3.20)
 project(lumina_geos LANGUAGES CXX)
-
-set(LUMINA_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../..")
 
 # Same configuration as the Shapely 2.2.0 wheels (ci/install_geos.sh: Release,
 # BUILD_TESTING=OFF). GEOS itself adds -ffp-contract=off.
@@ -12,11 +10,11 @@ set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
 set(BUILD_GEOSOP OFF CACHE BOOL "" FORCE)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 # libc++ 23 dropped transitive includes that GEOS 3.14.1 relies on. Force the
-# missing standard headers instead of patching the submodule.
+# missing standard headers instead of patching the sources.
 add_compile_options(-fwasm-exceptions
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include type_traits>"
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include algorithm>")
-add_subdirectory("${LUMINA_ROOT}/third_party/geos" geos EXCLUDE_FROM_ALL)
+add_subdirectory("${CMAKE_BINARY_DIR}/source" geos EXCLUDE_FROM_ALL)
 
 add_executable(lumina_geos binding.cpp)
 target_compile_features(lumina_geos PRIVATE cxx_std_17)

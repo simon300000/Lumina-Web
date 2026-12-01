@@ -736,7 +736,7 @@ API int lg_binary_double(int op, const List* a, const List* b, double* out) {
             const Geometry* x = a->at(i);
             const Geometry* y = b->at(i);
             out[i] = std::numeric_limits<double>::quiet_NaN();
-            if (x == nullptr || y == nullptr) continue;
+            if (x == nullptr || y == nullptr || x->isEmpty() || y->isEmpty()) continue;
             if (op != 0) throw std::invalid_argument("unknown measurement");
             if (GEOSDistance_r(context(), x, y, &out[i]) == 0) throw GeosFailure{};
         }
