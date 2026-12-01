@@ -3,8 +3,9 @@
 // https://github.com/meerk40t/svgelements
 
 import { BuiltinError, PyTypeError, ValueError, ZeroDivisionError } from "../../engine/errors.ts";
+import { fma } from "../fma.ts";
 import {
-  TAU, acos, atan2, complexAbs, cos, degrees, floatDiv, floatMod, fma, log, numpyCos, numpySin, radians, sin, sqrt,
+  TAU, acos, atan2, complexAbs, cos, degrees, floatDiv, floatMod, log, numpyCos, numpySin, radians, sin, sqrt,
   tan,
 } from "../py_math.ts";
 import { Matrix, Point, type PointSource, angleFromDegrees, pointsEqual } from "./geometry.ts";
@@ -128,6 +129,12 @@ export class Move extends PathSegment {
   }
 }
 
+/** `slope * x + offset` with one rounding, if the values are not near the limits of fma(). */
+function fused(slope: number, x: number, offset: number): number {
+  const value = fma(slope, x, offset);
+  return Number.isFinite(value) ? value : slope * x + offset;
+}
+
 /** `np.interp([position], [0, 1], [first, second])`. The reference NumPy build uses fused multiply-add. */
 function interpolate(position: number, first: Num, second: Num): number {
   if (typeof first !== "number" || typeof second !== "number") {
@@ -137,9 +144,9 @@ function interpolate(position: number, first: Num, second: Num): number {
   if (position <= 0) return first;
   if (position >= 1) return second;
   const slope = second - first;
-  let value = fma(slope, position, first);
+  let value = fused(slope, position, first);
   if (Number.isNaN(value)) {
-    value = fma(slope, position - 1, second);
+    value = fused(slope, position - 1, second);
     if (Number.isNaN(value) && first === second) value = first;
   }
   return value;

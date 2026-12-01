@@ -101,53 +101,12 @@ function powerOfTwo(e: number): number {
   return bits.getFloat64(0);
 }
 
-/** The upper half of the bits of `x` (Veltkamp). */
-function upperHalf(x: number): number {
-  const t = x * 134217729;
-  return t - (t - x);
-}
-
 /** The rounding error of `x * x`, given `square = x * x` (Dekker). */
 function squareError(x: number, square: number): number {
-  const high = upperHalf(x);
+  const t = x * 134217729;
+  const high = t - (t - x);
   const low = x - high;
   return high * high - square + 2 * high * low + low * low;
-}
-
-/** The rounding error of `a + b`, given `sum = a + b` (Knuth). */
-function sumError(a: number, b: number, sum: number): number {
-  const part = sum - a;
-  return a - (sum - part) + (b - part);
-}
-
-/**
- * `a * b + c` with one rounding, as compiled C code calculates it on arm64 (Boldo and Melquiond). Results that
- * are not finite, and products that underflow or overflow, are rounded twice.
- */
-export function fma(a: number, b: number, c: number): number {
-  const product = a * b;
-  const aHigh = upperHalf(a);
-  const aLow = a - aHigh;
-  const bHigh = upperHalf(b);
-  const bLow = b - bHigh;
-  const productError = aHigh * bHigh - product + aHigh * bLow + aLow * bHigh + aLow * bLow;
-  const middle = c + productError;
-  const high = product + middle;
-  const low1 = sumError(c, productError, middle);
-  const low2 = sumError(product, middle, high);
-  let low = low1 + low2;
-  const error = sumError(low1, low2, low);
-  if (!Number.isFinite(high + low + error)) return product + c;
-  if (error !== 0) {
-    // Round the sum of the low parts to odd, so that the last addition rounds correctly.
-    bits.setFloat64(0, low);
-    const value = bits.getBigInt64(0);
-    if ((value & 1n) === 0n) {
-      bits.setBigInt64(0, value + (error > 0 === low > 0 ? 1n : -1n));
-      low = bits.getFloat64(0);
-    }
-  }
-  return high + low;
 }
 
 /** `math.hypot(x, y)`: the compensated algorithm of CPython 3.10 and later. `Math.hypot` rounds differently. */

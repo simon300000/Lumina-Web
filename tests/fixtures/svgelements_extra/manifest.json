@@ -1,0 +1,15 @@
+{
+ "generator": "gen_svgelements_extra.py",
+ "source": "Synthetic arcs and SVG files of this repository",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "documents.json.gz": {
+   "bytes": 386537,
+   "sha256": "4fab1c6964e40b06e2d4f5fcf4c8d694caced39a26c07d82e251bc6515d1e06a"
+  },
+  "paths.json.gz": {
+   "bytes": 282944,
+   "sha256": "05f1dbdb1fcb6f8f01048b489c992953d339eefce5348ab7bedbcd63cc848228"
+  }
+ }
+}

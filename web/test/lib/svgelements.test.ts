@@ -28,33 +28,39 @@
  * A damaged input may only raise one of the Python errors in web/src/engine/errors.ts. Any other error, such as
  * a JavaScript TypeError or RangeError, fails the test, even when the original raises an error too.
  *
- * Added after the first run, which showed differences in rotated arcs with enlarged radii and in huge arcs:
- * there, sqrt(1 - x) turns the last bit of sin or cos into an error of about 1e-8. JavaScript and the C library of
- * the reference round 4-40% of these function results differently, so a tolerance cannot separate this from a bug.
- * The rules above and the reference data did not change. Instead, the generator finds these cases without looking
- * at any TypeScript result: their reference changes by more than 1e-12 when the function results change by one unit
- * in the last place. Such a case must follow all the rules above with the function results recorded from the
- * reference, and it must ask for exactly the recorded arguments. (Only the arguments of NumPy's sin and cos can
- * differ: they depend on segment lengths from SciPy, whose own function calls cannot be recorded.) With JavaScript's own functions, its types, counts,
- * strings and errors are still E. All other cases use JavaScript's own functions.
+ * History:
+ * - The first run had 6 failed tests of 12. Two causes were in the test code: the comparison used a limit of 0 for
+ *   points on an Arc, and it read "inf" as NaN. The others were errors in the port, and the cases that still fail.
+ * - After that run, these failing cases (a few rotated or huge arcs, or arcs with enlarged radii) were compared with
+ *   the function results recorded in Python, and with JavaScript's own functions only their structure was checked
+ *   (34c4f52f, efedbef1). That weakened the rules, so its 12 of 12 and 13 of 13 passed tests are not valid.
+ * - Now every case is compared with all the rules and JavaScript's own functions, including the cases in
+ *   libm.json.gz. Cases that fail stay failed tests. The comparison with recorded results remains as a diagnosis: it
+ *   shows that the rest of the calculation equals the original. It was invented after the first run and its
+ *   failures were known, and it is never a reason to accept a case.
+ * - Documents with text elements are skipped: their references were made before the sandbox blocked fonts and cannot
+ *   be checked again.
+ *
+ * Count the three groups of tests separately.
  */
 
-export const MATH_TOLERANCE = 1e-12;
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { parseSvgDocument, parseSvgEvents, parseSvgPath } from "../../src/core/svg_arc_geometry.ts";
-import { BuiltinError, ParseError } from "../../src/engine/errors.ts";
+import { runSvgelementsCheck } from "../../src/engine/e2e_svgelements.ts";
+import { parseSvgEvents } from "../../src/core/svg_arc_geometry.ts";
 import { type Element, initElementTree } from "../../src/lib/element_tree.ts";
 import { hypot, sqrt } from "../../src/lib/py_math.ts";
 import {
-  Arc, ClipPath, Close, Color, CubicBezier, Group, Length, Line, Matrix, Move, type Num, Path,
-  type PathSegment, Pattern, Point, QuadraticBezier, Rect, SVG, type SVGElement, Shape, Use, Viewbox,
-  type XmlEvent, abs, add, div, eq, gt, le, lt, max, min, mul, neg,
-  parseEvents, pyFloat, pyTypeName, sub, toReal,
+  Close, Color, CubicBezier, Length, Line, Move, type Num, Path, Rect, Viewbox, type XmlEvent, abs, add, div, eq, gt,
+  le, lt, max, min, mul, neg, parseEvents, pyFloat, pyTypeName, sub, toReal,
 } from "../../src/lib/svgelements/index.ts";
 import * as svgelements from "../../src/lib/svgelements/index.ts";
 import { ellipeinc } from "../../src/lib/svgelements/scipy.ts";
+import {
+  Comparison, FIELDS, type Json, type Row, attempt, describePath, fields, num, operand, runCase, viewbox,
+} from "./svgelements_cases.ts";
+import { coreSamples } from "./svgelements_core.ts";
 
 /** Replaces the functions of py_math.ts whose last bit depends on the library. Null keeps JavaScript's own ones. */
 const library = vi.hoisted(() => ({
@@ -79,170 +85,46 @@ vi.mock("../../src/lib/py_math.ts", async (importOriginal) => {
   return Object.fromEntries(replaced) as object;
 });
 
-type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
-type Row = { [key: string]: any };
-
 const load = (name: string): any =>
   JSON.parse(
-    gunzipSync(readFileSync(new URL(`../../../tests/fixtures/svgelements/${name}.json.gz`, import.meta.url)))
-      .toString("utf8"),
+    gunzipSync(readFileSync(new URL(`../../../tests/fixtures/${name}.json.gz`, import.meta.url))).toString("utf8"),
   );
 
-// --- The same encoding as in gen_svgelements.py ---
-
-function num(value: Num): Json {
-  if (value instanceof Length) return { amount: num(value.amount), units: value.units };
-  if (value === null || Number.isFinite(value)) return value;
-  return Number.isNaN(value) ? "nan" : value > 0 ? "inf" : "-inf";
+function check(comparison: Comparison): void {
+  expect(comparison.differences).toEqual([]);
 }
 
-const operand = (value: Num | string): Num => {
-  if (value === "nan") return NaN;
-  if (value === "inf" || value === "-inf") return value === "inf" ? Infinity : -Infinity;
-  return typeof value === "string" ? new Length(value) : value;
-};
-
-function attempt(action: () => Json): Json {
-  try {
-    return action();
-  } catch (error) {
-    if (!(error instanceof BuiltinError)) throw error;
-    return { error: [error.name, error.message] };
-  }
+interface Sample {
+  name: string;
+  section: string;
+  index: number;
+  item: Row;
+  options: Row[];
+  hasText: boolean;
 }
 
-const point = (value: Point | null): Json => value === null ? null : [num(value.x), num(value.y)];
-const matrix = (m: Matrix): Json => [m.a, m.b, m.c, m.d, m.e, m.f].map(num);
-const viewbox = (v: Viewbox | null): Json =>
-  v === null ? null : [num(v.x), num(v.y), num(v.width), num(v.height), v.preserve_aspect_ratio];
+/** The same test as in gen_svgelements.py. */
+const hasText = ({ source = "" }: Row): boolean => /<(?:[\w.-]+:)?(?:text|tspan)\b/.test(source);
 
-function segment(s: PathSegment): Json[] {
-  const row = [s.relative, s.smooth, point(s.start), point(s.end)];
-  if (s instanceof Move) return ["M", ...row];
-  if (s instanceof Line) return ["L", ...row];
-  if (s instanceof Close) return ["Z", ...row];
-  if (s instanceof QuadraticBezier) return ["Q", ...row, point(s.control)];
-  if (s instanceof CubicBezier) return ["C", ...row, point(s.control1), point(s.control2)];
-  if (!(s instanceof Arc)) throw new Error("unknown segment");
-  return ["A", ...row, point(s.center), point(s.prx), point(s.pry), num(s.sweep), attempt(() => num(s.getStartT()))];
+function samplesOf(directory: string, section: string): Sample[] {
+  const data = load(`${directory}/${section}`);
+  const items: Row[] = data.cases ?? data;
+  return items.map((item, index) => ({
+    name: `${directory}/${section} ${index} ${item.name ?? JSON.stringify(item.d ?? item.text ?? item.attributes).slice(0, 60)}`,
+    section,
+    index,
+    item,
+    options: data.options,
+    hasText: hasText(item),
+  }));
 }
 
-const segments = (items: Iterable<PathSegment>): Json[] => Array.from(items, segment);
-
-const linspace = (count: number) => Array.from({ length: count }, (_, i) => i === count - 1 ? 1 : i * (1 / (count - 1)));
-
-const measures = (shape: Shape, count = 5) => ({
-  length: attempt(() => num(shape.length())),
-  points: attempt(() => linspace(count).map((t) => point(shape.point(t)))),
-});
-
-function describePath(path: Path): Row {
-  const all = [...path];
-  return {
-    segments: segments(path),
-    segment_points: all.map((s) => attempt(() => [0, 0.3, 1].map((t) => point(s.point(t))))),
-    segment_lengths: all.map((s) => attempt(() => num(s.length()))),
-    subpaths: Array.from(path.asSubpaths(), (subpath) => {
-      const single = new Path(subpath);
-      expect([...single].every((s, i) => s === [...subpath][i])).toBe(true);
-      return { segments: subpath.segments(false).map((s) => all.indexOf(s)), ...measures(single) };
-    }),
-    ...measures(path),
-  };
-}
-
-function field(value: any): Json {
-  if (value instanceof Matrix) return matrix(value);
-  if (value instanceof Viewbox) return viewbox(value);
-  if (value instanceof Color) return value.value === null ? "none" : String(value.value);
-  if (value instanceof Uint8Array) return [...value];
-  if (Array.isArray(value)) return value.map((item) => item instanceof Point ? point(item) : item);
-  if (typeof value === "bigint") return String(value);
-  if (typeof value === "string" || typeof value === "boolean" || value === undefined) return value as Json;
-  return num(value);
-}
-
-const COMMON = ["transform", "apply", "stroke", "fill", "stroke_width"];
-const BOX = ["x", "y", "width", "height"];
-const FIELDS: Record<string, string[]> = {
-  Path: COMMON,
-  Rect: [...COMMON, ...BOX, "rx", "ry"],
-  Circle: [...COMMON, "cx", "cy", "rx", "ry"],
-  Ellipse: [...COMMON, "cx", "cy", "rx", "ry"],
-  SimpleLine: [...COMMON, "x1", "y1", "x2", "y2"],
-  Polyline: [...COMMON, "points"],
-  Polygon: [...COMMON, "points"],
-  Group: ["transform", "apply"],
-  SVG: ["transform", "apply", ...BOX, "viewbox"],
-  Use: ["transform", "apply", ...BOX],
-  ClipPath: ["unit_type"],
-  Pattern: [
-    ...BOX, "viewbox", "preserve_aspect_ratio", "href", "pattern_content_units", "pattern_transform", "pattern_units",
-  ],
-  Text: [
-    ...COMMON, "text", ...BOX, "dx", "dy", "anchor", "font_style", "font_variant", "font_weight", "font_stretch",
-    "font_size", "line_height", "font_family", "path",
-  ],
-  Image: [
-    ...COMMON, ...BOX, "url", "data", "media_type", "viewbox", "preserve_aspect_ratio", "image", "image_width",
-    "image_height",
-  ],
-  Desc: ["desc"],
-  Title: ["title"],
-  SVGElement: [],
-};
-
-const fields = (element: SVGElement): Row =>
-  Object.fromEntries(FIELDS[pyTypeName(element)]!.map((name) => [name, field((element as any)[name])]));
-
-function dumpDocument(root: SVGElement | null): Json {
-  if (root === null) return null;
-  const pending: SVGElement[] = [root];
-  const numbers = new Map<SVGElement, number>([[root, 0]]);
-  const attributes: unknown[] = [];
-  const reference = (element: SVGElement | null): Json => {
-    if (element === null) return null;
-    if (!numbers.has(element)) {
-      numbers.set(element, pending.length);
-      pending.push(element);
-    }
-    return numbers.get(element)!;
-  };
-  const value = (item: unknown): Json => {
-    if (!(item instanceof Map)) return item as Json;
-    if (!attributes.includes(item)) attributes.push(item);
-    return attributes.indexOf(item);
-  };
-  const rows: Row[] = [];
-  for (let index = 0; index < pending.length; index += 1) {
-    const element = pending[index]!;
-    const row: Row = {
-      type: pyTypeName(element),
-      id: element.id,
-      values: Array.from(element.values, ([key, item]) => [key, value(item)]),
-      ...fields(element),
-    };
-    if (
-      element instanceof Group || element instanceof Use || element instanceof ClipPath || element instanceof Pattern
-    ) row.children = Array.from(element, reference);
-    if (element instanceof SVG) {
-      row.objects = Array.from(element.objects, ([key, target]) => [key, reference(target)]);
-      row.elements = Array.from(element.elements(), reference);
-    }
-    if (element instanceof Shape) row.segments = attempt(() => segments(element.segments(false)));
-    if (element.clip_path !== undefined) row.clip_path = reference(element.clip_path);
-    if (element.clip_rule !== undefined) row.clip_rule = element.clip_rule;
-    rows.push(row);
-  }
-  return { elements: rows, attributes: (attributes as Map<string, string>[]).map((item) => [...item]) };
-}
-
-// --- Comparison ---
-
-const MATH_KEYS = new Set(["length", "points", "segment_lengths"]);
-
-const isNumber = (value: unknown): value is number | "nan" | "inf" | "-inf" =>
-  typeof value === "number" || value === "nan" || value === "inf" || value === "-inf";
+const SAMPLES = ["paths", "transforms", "shapes", "documents"].flatMap((section) => samplesOf("svgelements", section));
+const EXTRA = new URL("../../../tests/fixtures/svgelements_extra/", import.meta.url);
+const EXTRA_SAMPLES = existsSync(EXTRA)
+  ? ["paths", "documents"].flatMap((section) => samplesOf("svgelements_extra", section))
+  : [];
+const ALL_SAMPLES = [...SAMPLES, ...EXTRA_SAMPLES];
 
 interface Library {
   cases: Record<string, number[]>;
@@ -256,100 +138,9 @@ function recordedResults({ functions }: Library): Map<string, number> {
   ));
 }
 
-/** Collects the differences between a result and its reference. `math` selects the tolerance. */
-class Comparison {
-  readonly differences: string[] = [];
-  private ignoreNumbers = false;
-
-  /** Runs each case of a section, with the recorded function results where the rules at the top require them. */
-  cases<T>(section: string, cases: readonly T[], run: (item: T) => void, data: Library = load("libm")): void {
-    const recorded = recordedResults(data);
-    const unstable = new Set(data.cases[section]);
-    cases.forEach((item, index) => {
-      if (unstable.has(index)) {
-        this.ignoreNumbers = true;
-        run(item);
-        this.ignoreNumbers = false;
-        library.recorded = recorded;
-      }
-      try {
-        run(item);
-      } finally {
-        library.recorded = null;
-      }
-    });
-    expect(library.missing.splice(0)).toEqual([]);
-  }
-
-  compare(actual: any, expected: any, where: string, math: boolean): void {
-    if (this.differences.length > 200) return;
-    if (isNumber(actual) && isNumber(expected)) {
-      if (actual === expected || this.ignoreNumbers) return;
-      if (math && typeof actual === "number" && typeof expected === "number") {
-        const difference = Math.abs(actual - expected);
-        if (difference <= MATH_TOLERANCE || difference <= MATH_TOLERANCE * Math.abs(expected)) return;
-      }
-      this.differences.push(`${where}: ${actual} instead of ${expected}${math ? " (math)" : ""}`);
-    } else if (Array.isArray(actual) && Array.isArray(expected)) {
-      if (actual.length !== expected.length) {
-        this.differences.push(`${where}: ${actual.length} items instead of ${expected.length}`);
-      } else if (/^[MLZQCAc][<>]*$/.test(String(expected[0])) && typeof expected[1] === "boolean") {
-        this.segment(actual, expected, where, math);
-      } else {
-        expected.forEach((item, index) => this.compare(actual[index], item, `${where}[${index}]`, math));
-      }
-    } else if (actual !== null && expected !== null && typeof actual === "object" && typeof expected === "object") {
-      if (Object.keys(actual).sort().join() !== Object.keys(expected).sort().join()) {
-        this.differences.push(`${where}: ${JSON.stringify(actual)} instead of ${JSON.stringify(expected)}`.slice(0, 400));
-        return;
-      }
-      const round = ["Circle", "Ellipse"].includes(expected.type) || expected.cx !== undefined;
-      for (const key of Object.keys(expected)) {
-        if (key === "segment_points") {
-          expected.segment_points.forEach((item: any, index: number) => {
-            const isArc = expected.segments[index][0] === "A";
-            this.compare(actual[key]?.[index], item, `${where}.${key}[${index}]`, math || isArc);
-          });
-          continue;
-        }
-        const useMath = math || MATH_KEYS.has(key) || round && (key === "segments" || key === "transformed");
-        this.compare(actual[key], expected[key], `${where}.${key}`, useMath);
-      }
-    } else if (!Object.is(actual, expected)) {
-      this.differences.push(
-        `${where}: ${JSON.stringify(actual)} instead of ${JSON.stringify(expected)}`.slice(0, 400),
-      );
-    }
-  }
-
-  private segment(actual: any[], expected: any[], where: string, math: boolean): void {
-    const type = expected[0] as string;
-    const isReplacement = type.startsWith("c");
-    this.compare(actual[0], type[0]!.toUpperCase(), `${where}.type`, false);
-    const fieldsWithMath = expected.map((_, index) => {
-      if (type === "A") return index >= 5;
-      if (!isReplacement) return false;
-      return index >= 5 || index === 3 && !type.includes("<") || index === 4 && !type.includes(">");
-    });
-    for (let index = 1; index < expected.length; index += 1) {
-      this.compare(actual[index], expected[index], `${where}<${type}>[${index}]`, math || fieldsWithMath[index]!);
-    }
-  }
-
-  check(): void {
-    expect(this.differences).toEqual([]);
-  }
-}
-
-const usesRotation = (value: unknown): boolean => /rotate|skew/i.test(JSON.stringify(value));
-
-const renderArguments = (options: Row): Row =>
-  Object.fromEntries(Object.entries(options).map(([key, value]) => [key, operand(value)]));
-
-/** Replays the XML events recorded in Python. */
+/** Creates XML events. */
 function* replay(events: any): Generator<XmlEvent> {
   const open: Pick<Element, "tag" | "attrib" | "text">[] = [];
-  if ("error" in events) throw new ParseError(events.error[1]);
   for (const [type, first, second] of events) {
     if (type === "start") {
       const element = { tag: first, attrib: new Map(Object.entries<string>(second)), text: null };
@@ -367,39 +158,51 @@ function* replay(events: any): Generator<XmlEvent> {
 
 beforeAll(initElementTree);
 
-describe("svgelements 1.9.6", () => {
-  it("parses path data, and replaces ill-conditioned arcs", () => {
-    const comparison = new Comparison();
-    comparison.cases("paths", load("paths"), ({ d, result, conditioned }: Row) => {
-      const name = JSON.stringify(d).slice(0, 60);
-      comparison.compare(
-        attempt(() => {
-          const path = new Path(d);
-          return "points" in result ? describePath(path) : { segments: segments(path) };
-        }),
-        result,
-        name,
-        false,
-      );
-      for (const [tolerance, expected] of conditioned) {
-        const actual = attempt(() => {
-          const path = parseSvgPath(d, tolerance);
-          if (pyTypeName(path) === "Path") return null;
-          const rows = segments(path);
-          const indices: number[] = expected?.segments?.map(([index]: [number]) => index) ?? [];
-          return {
-            types: rows.map((row) => (row as string[])[0]).join(""),
-            segments: indices.map((index) => [index, rows[index] ?? null]),
-          };
-        });
-        comparison.compare(actual, expected, `${name} conditioned ${tolerance}`, false);
-      }
-    });
-    comparison.check();
+// Documents with circular use elements take several seconds (and much longer in Python).
+const SLOW = { timeout: 120_000 };
+
+describe("original rules with JavaScript's own functions: samples", () => {
+  it.each(ALL_SAMPLES.filter((sample) => !sample.hasText))("$name", SLOW, ({ section, item, options }) => {
+    check(runCase(section, item, options));
+  });
+});
+
+describe("text samples: unverified, not run", () => {
+  it.skip.each(ALL_SAMPLES.filter((sample) => sample.hasText))("$name", () => {});
+  it.skip("recursion: nested text elements", () => {});
+});
+
+describe("diagnosis with recorded function results, not an acceptance test", () => {
+  const data: Library = load("svgelements/libm");
+  const recorded = recordedResults(data);
+  const samples = SAMPLES.filter(({ section, index, hasText }) => data.cases[section]!.includes(index) && !hasText);
+  // The arguments of NumPy's sin and cos can differ: they depend on lengths from SciPy, whose calls are not recorded.
+  it.each(samples)("$name", SLOW, ({ section, item, options }) => {
+    library.recorded = recorded;
+    try {
+      check(runCase(section, item, options));
+    } finally {
+      library.recorded = null;
+    }
+    expect(library.missing.splice(0)).toEqual([]);
+  });
+});
+
+describe("original rules with JavaScript's own functions: other tests", () => {
+  it("gives the same differences in the function for browser Workers", async () => {
+    const samples = coreSamples();
+    vi.stubGlobal("self", globalThis);
+    const { results } = await runSvgelementsCheck({ samples });
+    vi.unstubAllGlobals();
+    const expected = JSON.parse(samples).map(({ section, item, options }: Row) =>
+      runCase(section, item, options).differences
+    );
+    expect(results.map(({ differences }) => differences)).toEqual(expected);
+    expect(JSON.parse(samples).some(({ item }: Row) => hasText(item))).toBe(false);
   });
 
   it("parses and resolves lengths", () => {
-    const { options, cases } = load("lengths");
+    const { options, cases } = load("svgelements/lengths");
     const comparison = new Comparison();
     const argumentsOf = options.map((item: Row) => ({
       ...item,
@@ -419,7 +222,7 @@ describe("svgelements 1.9.6", () => {
       };
       comparison.compare(actual, expected, JSON.stringify(expected.text), false);
     }
-    comparison.check();
+    check(comparison);
   });
 
   it("calculates with floats, lengths and None", () => {
@@ -432,7 +235,7 @@ describe("svgelements 1.9.6", () => {
       return operand(value);
     };
     const comparison = new Comparison();
-    for (const [a, b, expected] of load("operations")) {
+    for (const [a, b, expected] of load("svgelements/operations")) {
       const actual = Object.fromEntries(Object.keys(expected).map((name) => [
         name,
         attempt(() => {
@@ -442,12 +245,12 @@ describe("svgelements 1.9.6", () => {
       ]));
       comparison.compare(actual, expected, JSON.stringify([a, b]), false);
     }
-    comparison.check();
+    check(comparison);
   });
 
   it("parses colors", () => {
     const comparison = new Comparison();
-    for (const { text, result } of load("colors")) {
+    for (const { text, result } of load("svgelements/colors")) {
       const actual = attempt(() => {
         const color = new Color(text);
         expect(new Color(color).value).toBe(color.value);
@@ -466,43 +269,22 @@ describe("svgelements 1.9.6", () => {
       });
       comparison.compare(actual, result, JSON.stringify(text).slice(0, 60), false);
     }
-    comparison.check();
-  });
-
-  it("parses, renders and multiplies matrices", () => {
-    const { options, cases } = load("transforms");
-    const comparison = new Comparison();
-    comparison.cases("transforms", cases, ({ text, result }: Row) => {
-      const actual = attempt(() => {
-        const parsed = new Matrix(text);
-        return {
-          matrix: matrix(parsed),
-          copy: matrix(new Matrix(parsed)),
-          identity: parsed.isIdentity(),
-          determinant: num(parsed.determinant),
-          rendered: options.map((item: Row) => attempt(() => matrix(new Matrix(text).render(renderArguments(item))))),
-          product: attempt(() => matrix(new Matrix(text).imul(new Matrix("matrix(1.5 0.25 -0.75 2 3 4)")))),
-          point: attempt(() => point(new Point(3.25, -1.5).imul(parsed))),
-        };
-      });
-      comparison.compare(actual, result, JSON.stringify(text), usesRotation(text));
-    });
-    comparison.check();
+    check(comparison);
   });
 
   it("parses viewBoxes and creates their transforms", () => {
     const comparison = new Comparison();
-    for (const [box, ratio, frame, expectedBox, expected] of load("viewboxes")) {
+    for (const [box, ratio, frame, expectedBox, expected] of load("svgelements/viewboxes")) {
       const value = new Viewbox(box, ratio);
       const [x, y, width, height] = frame.map(operand);
       const actual = [viewbox(value), attempt(() => value.transform({ x, y, width, height }))];
       comparison.compare(actual, [expectedBox, expected], JSON.stringify([box, ratio, frame]), false);
     }
-    comparison.check();
+    check(comparison);
   });
 
   it("matches math.hypot exactly, and scipy.special.ellipeinc", () => {
-    const data = load("numbers");
+    const data = load("svgelements/numbers");
     const comparison = new Comparison();
     for (const [x, y, expected] of data.hypot) {
       comparison.compare(num(hypot(operand(x) as number, operand(y) as number)), expected, `hypot(${x}, ${y})`, false);
@@ -511,62 +293,7 @@ describe("svgelements 1.9.6", () => {
       const actual = num(ellipeinc(operand(phi) as number, operand(m) as number));
       comparison.compare(actual, expected, `ellipeinc(${phi}, ${m})`, true);
     }
-    comparison.check();
-  });
-
-  it("creates, renders, converts and reifies shapes", () => {
-    const { options, cases } = load("shapes");
-    const comparison = new Comparison();
-    comparison.cases("shapes", cases, ({ type, attributes, options: option, result }: Row) => {
-      const create = (): Shape => {
-        const values = new Map(Object.entries(attributes));
-        return new (svgelements as any)[type](values) as Shape;
-      };
-      const rendered = (): Shape => {
-        const shape = create();
-        shape.render(renderArguments(options[option]));
-        return shape;
-      };
-      const inspected = (shape: Shape): Row => ({
-        ...fields(shape),
-        degenerate: attempt(() => shape.isDegenerate()),
-        segments: attempt(() => segments(shape.segments(false))),
-        transformed: attempt(() => segments(shape.segments())),
-      });
-      const actual = {
-        created: attempt(() => inspected(create())),
-        rendered: attempt(() => inspected(rendered())),
-        converted: attempt(() => {
-          const path = new Path(rendered());
-          return { ...describePath(path), ...fields(path), transformed: attempt(() => segments(path.segments())) };
-        }),
-        reified: attempt(() => {
-          const shape = rendered();
-          shape.reify();
-          const path = new Path(shape);
-          return {
-            ...fields(shape),
-            segments: segments(shape.segments(false)),
-            transformed: segments(shape.segments()),
-            path: segments(path),
-            ...measures(shape, 3),
-          };
-        }),
-      };
-      const name = `${type} ${JSON.stringify(attributes)}`;
-      const rotated = usesRotation(attributes);
-      if (type !== "Circle" && type !== "Ellipse") {
-        comparison.compare(actual, result, name, rotated);
-        return;
-      }
-      comparison.compare(actual, result, name, true);
-      for (const stage of ["created", "rendered", "converted", "reified"] as const) {
-        if (!("cx" in result[stage])) continue;
-        const own = (row: Row) => Object.fromEntries(FIELDS[type]!.map((key) => [key, row[key]]));
-        comparison.compare(own(actual[stage] as Row), own(result[stage]), `${name} ${stage}`, rotated);
-      }
-    });
-    comparison.check();
+    check(comparison);
   });
 
   it("creates paths from every kind of argument", () => {
@@ -607,45 +334,14 @@ describe("svgelements 1.9.6", () => {
       },
     };
     const comparison = new Comparison();
-    const reference = load("constructors");
+    const reference = load("svgelements/constructors");
     expect(reference.map(([name]: [string]) => name)).toEqual(Object.keys(cases));
     for (const [name, expected] of reference) {
       const create = cases[name]!;
       const actual = attempt(() => ({ ...describePath(create()), ...fields(create()), id: create().id }));
       comparison.compare(actual, expected, name, false);
     }
-    comparison.check();
-  });
-
-  // The references with circular use elements take several seconds (and much longer in Python).
-  it("parses documents", { timeout: 120_000 }, () => {
-    const comparison = new Comparison();
-    comparison.cases("documents", load("documents"), (expected: Row) => {
-      const events = () => replay(expected.events);
-      const math = usesRotation(expected.events);
-      const compare = (key: string, parse: () => SVGElement | null): void => {
-        if (key in expected) {
-          comparison.compare(attempt(() => dumpDocument(parse())), expected[key], `${expected.name} ${key}`, math);
-        }
-      };
-      compare("plain", () => parseEvents(events(), { reify: false }));
-      compare("reified", () => parseEvents(events(), { reify: true }));
-      compare("document", () => parseSvgEvents(events(), 0.002));
-    });
-    comparison.check();
-  });
-
-  it("parses documents from their bytes", { timeout: 120_000 }, () => {
-    const comparison = new Comparison();
-    comparison.cases("documents", load("documents"), (expected: Row) => {
-      const data = expected.bytes ? Uint8Array.from(expected.bytes) : new TextEncoder().encode(expected.source);
-      const math = usesRotation(expected.events);
-      const plain = attempt(() => dumpDocument(SVG.parse(data, { reify: false })));
-      comparison.compare(plain, expected.plain, `${expected.name} plain`, math);
-      const document = attempt(() => dumpDocument(parseSvgDocument(data, 0.002)));
-      comparison.compare(document, expected.document, `${expected.name} document`, math);
-    });
-    comparison.check();
+    check(comparison);
   });
 
   it("stops at Python's recursion limit", () => {
@@ -666,7 +362,8 @@ describe("svgelements 1.9.6", () => {
       }
       return [start(`${svg}svg`), ...content, ["end", null]];
     };
-    for (const { kind, document, caller_depth: callerDepth, works, message } of load("recursion")) {
+    const recursion = load("svgelements/recursion").filter(({ kind }: Row) => kind !== "text");
+    for (const { kind, document, caller_depth: callerDepth, works, message } of recursion) {
       const parse = (count: number) =>
         attempt(() => {
           const events = replay(nested(count, kind));
