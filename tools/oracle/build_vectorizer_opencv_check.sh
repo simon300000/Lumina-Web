@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only
-# Compiles pipeline_stages.cpp for check_vectorizer_stages.py, linked to the wheel's OpenCV ("wheel") and to our native one ("ours").
+# Compiles magnitude_check.cpp for gen_vectorizer_magnitude.py and pipeline_stages.cpp for
+# check_vectorizer_stages.py, linked to the wheel's OpenCV ("wheel") and to our native one ("ours").
 # Needs "native/wasm/vectorizer/build.sh native" first. Linking only reads the wheel's libraries.
 # Only run the programs in the oracle's sandbox.
 set -euo pipefail
@@ -17,6 +18,10 @@ out="$root/build/oracle/opencv-ops"; mkdir -p "$out"
 wasm=native/wasm/vectorizer src=native/neroued_vectorizer/src clipper=third_party/Clipper2/CPP/Clipper2Lib
 wheel_libs=("$wheel"/libopencv_{imgproc,core}.4.13.0.dylib)
 our_libs=("$opencv"/lib/libopencv_{imgproc,core}.a -lz -framework Accelerate)
+
+flags=(-std=c++20 -O2 -ffp-contract=off "-I$opencv/include/opencv4")
+clang++ "${flags[@]}" "$wasm/tests/magnitude_check.cpp" "${wheel_libs[@]}" -o "$out/magnitude-wheel"
+if [ "${1:-}" = magnitude ]; then exit; fi
 
 # The sources and definitions of native/wasm/vectorizer/CMakeLists.txt, with the options of its release build
 defs=(-O3 -DNDEBUG -DNV_HAS_LCMS2=1 -DCMS_NO_PTHREADS=1 -DCMS_NO_REGISTER_KEYWORD=1 -DNV_HAS_POTRACE=1
