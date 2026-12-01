@@ -16,6 +16,11 @@
 //    float64_math_functions of tolerances.json: |diff| <= 1e-12 or relative diff <= 1e-12. NaN and
 //    infinities must still be in the same places. The search of the position (which depends on the previous
 //    position, so it matters for unordered or repeated xp) and every special case must be identical.
+//    CHANGED after the first results (commit 189a4cfb, reviewed by the numerics lead): the group "extreme" is E too,
+//    bit for bit (-0 equals 0, NaN only has to be in the same place). Only plus, minus, times, divide and one
+//    fused multiply-add are involved, and the limits of lib/fma.ts are no reason for a tolerance; the shared fma is
+//    being fixed. The paragraph above is kept as written; it is replaced by this one. (The 4 cases already
+//    passed bit for bit with the implementation of 189a4cfb when the limit was tightened.)
 //  - isclose and allclose give booleans: every element is E, for float64, float32 (computed in float32, as
 //    NumPy does), int64 and Python-float operands, with NaN, infinities, signed zeros and subnormal numbers.
 //  - Errors are E: the registered class and the message.
@@ -96,17 +101,6 @@ function run(c: Case): Out {
   }
 }
 
-/** Within float64_math_functions: 1e-12 absolute or relative, NaN and infinities in the same places. */
-function withinMath(actual: Float64Array, wanted: Float64Array): string | null {
-  for (let i = 0; i < wanted.length; i++) {
-    const [x, y] = [actual[i], wanted[i]];
-    if (Number.isNaN(y) || !Number.isFinite(y) ? !Object.is(x, y) && !(Number.isNaN(x) && Number.isNaN(y)) : !(Math.abs(x - y) <= 1e-12 || Math.abs(x - y) <= 1e-12 * Math.abs(y))) {
-      return `index ${i}: ${x} vs ${y}`;
-    }
-  }
-  return null;
-}
-
 test("the reference data are NumPy 2.5.5 results and are not empty", () => {
   const count = (op: string) => cases.filter((c) => c.op === op).length;
   expect(count("linspace")).toBeGreaterThan(1000);
@@ -134,7 +128,7 @@ test("linspace, with and without dtype=int64, matches NumPy exactly", () => {
   }
 });
 
-test("interp matches NumPy: bit for bit, or within 1e-12 for extreme magnitudes", () => {
+test("interp matches NumPy bit for bit, also for extreme magnitudes", () => {
   for (const [index, c] of cases.entries()) {
     if (c.op !== "interp") continue;
     const what = `case ${index} ${c.args.group}`;
@@ -147,12 +141,6 @@ test("interp matches NumPy: bit for bit, or within 1e-12 for extreme magnitudes"
       }
       expect(error, what).toBeInstanceOf(Error);
       expect([serializeError(error).registered, error.message], what).toEqual(c.err);
-    } else if (c.args.group === "extreme") {
-      const left = c.args.left === undefined ? undefined : fromHex(c.args.left);
-      const actual = interp(inputs[c.args.x].data, inputs[c.args.xp].data, inputs[c.args.fp].data, left);
-      expect(Array.isArray(c.out), what).toBe(true);
-      const wanted = Float64Array.from(c.out as string[], fromHex);
-      expect(withinMath(actual, wanted), what).toBeNull();
     } else {
       expect(run(c), what).toEqual(c.out);
     }
