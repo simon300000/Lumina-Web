@@ -6,7 +6,7 @@
 import { DecompressionBombError, MemoryError, OSError, RuntimeError, isMemoryError } from "../../engine/errors";
 import { readFileBytes, removeFile, writeFile } from "../../engine/storage";
 import type { Image } from "../../lib/pillow_image";
-import { initImageCodec, openImage } from "../../lib/pillow_open";
+import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
 import { encodePng } from "../../lib/pillow_png";
 import { TiffImageFile } from "../../lib/pillow_tiff";
 import { Cv2Error, IMREAD_COLOR, IMREAD_UNCHANGED, loadOpenCV } from "../../wasm/opencv";
@@ -54,7 +54,7 @@ export async function transcodeForNativeLoader(file: Uint8Array): Promise<Uint8A
   await initImageCodec();
   let image: Image;
   try {
-    image = openImage(file);
+    image = await openImageAsync(file);
     if (image.format !== "WEBP" && image.format !== "TIFF") return null;
     image.load();
   } catch (error) {
