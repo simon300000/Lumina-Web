@@ -1,0 +1,16 @@
+{
+ "generator": "gen_numerics_math_more.py",
+ "source": "Synthetic samples made by gen_numerics_math.py and gen_numerics_math_more.py",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 114996,
+   "sha256": "3ec79ab88050e33af7e3ba55c04e06605ae74ed2b287fddf425785ac2ec276f5"
+  },
+  "inputs.npz": {
+   "bytes": 131721,
+   "sha256": "ae5c3fd5d5dd1478cb27c320c8133d4c3c9ee05dc9b640b77253348018cb858a"
+  }
+ }
+}

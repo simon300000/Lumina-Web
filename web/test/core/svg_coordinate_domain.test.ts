@@ -5,18 +5,16 @@
  * Acceptance, fixed before the first comparison:
  * - With the recorded desktop kernel results: the arguments of every kernel call, the
  *   returned geometries, the metrics and the errors are exactly the same.
- * - With the WebAssembly kernel: the same integer coordinates, precision and parts per
- *   region once ring starts and part order are normalized, and the same metrics and
- *   errors. Owned regions never overlap. No tolerance is applied.
+ *   No tolerance is applied.
+ * The tests with the WebAssembly kernel belong to svg-core and are not here.
  */
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 import {
-  type PrintGridKernel, PRINT_GRID_KEY, type PrintSlab, SvgCoordinateDomain, ownershipQueryView,
-  preparePrintSlabs, projectPrintRegions, shouldMirrorVectorExport,
+  type PrintGridKernel, PRINT_GRID_KEY, SvgCoordinateDomain, ownershipQueryView,
+  projectPrintRegions, shouldMirrorVectorExport,
 } from "../../src/core/svg_coordinate_domain.ts";
-import { PyError } from "../../src/lib/types.ts";
+import { ValueError } from "../../src/engine/errors.ts";
 import * as g from "../../src/wasm/geos.ts";
-import * as svgCore from "../../src/wasm/svg_core.ts";
 import { readJson, readNpz, readPool } from "../wasm/geos_fixtures.ts";
 
 type NativeRegions = ReturnType<PrintGridKernel["canonicalizeGridRegions"]>;
@@ -51,11 +49,7 @@ const fixture = readJson<{
 }>(`${root}cases.json`);
 const pool = readPool(readNpz(`${root}geometry.npz`), "pool");
 
-beforeAll(async () => {
-  await g.initGeos();
-  await svgCore.initSvgCore({ threads: 1 });
-});
-afterAll(() => svgCore.disposeSvgCore());
+beforeAll(() => g.initGeos());
 
 function replay(calls: readonly Call[]): { kernel: PrintGridKernel; used: () => number } {
   let next = 0;
@@ -64,7 +58,10 @@ function replay(calls: readonly Call[]): { kernel: PrintGridKernel; used: () => 
     expect([name, units, regions.map((rings) => rings.map((ring) => [...ring]))]).toEqual([
       call.name, call.units, call.input,
     ]);
-    if (call.error) throw new PyError(...call.error);
+    if (call.error) {
+      expect(call.error[0]).toBe("ValueError");
+      throw new ValueError(call.error[1]);
+    }
     return call.output!.map((region) =>
       region.map(([shell, holes]) => [Float64Array.from(shell), holes.map((hole) => Float64Array.from(hole))]));
   };
@@ -100,20 +97,6 @@ describe.each(fixture.cases)("$name ($mode)", (c) => {
     expect(used()).toBe(c.calls.length);
     expect(result.metrics).toEqual(c.metrics ?? {});
     expect(result.output && g.encodeGeometries(result.output)).toEqual(expected && g.encodeGeometries(expected));
-  });
-
-  test("WebAssembly kernel", () => {
-    const result = run(c, svgCore);
-    expect(result.error).toEqual(c.error);
-    expect(result.metrics).toEqual(c.metrics ?? {});
-    expect(result.output && g.encodeGeometries(g.normalize(result.output))).toEqual(
-      expected && g.encodeGeometries(g.normalize(expected)),
-    );
-    if (result.output && c.mode !== "overlapping") {
-      result.output.forEach((left, index) => {
-        for (const right of result.output!.slice(index + 1)) expect(left.intersection(right).area).toBe(0);
-      });
-    }
   });
 });
 
@@ -169,16 +152,4 @@ test("the ownership probe is strictly inside a one-grid-wide cell", () => {
   expect(g.getPrecision(view[0]!)).toBe(0);
   expect(g.getCoordinates(view)).toEqual(g.getCoordinates(cells));
   expect(g.predicate("within", g.pointOnSurface(view), view)).toEqual([true]);
-});
-
-test("slabs that share a geometry share one projection", () => {
-  const shared = g.box(0, 0, 2, 2);
-  const slabs: PrintSlab[] = [
-    { geometry: shared, height: 1 }, { geometry: shared, height: 2 },
-    { geometry: g.box(1, 1, 3, 3), height: 1 }, { geometry: g.box(0, 0, 9, 9), [PRINT_GRID_KEY]: 7 },
-  ];
-  preparePrintSlabs(slabs, { kernel: svgCore, mmPerUnit: 1, gridMm: 0.5 });
-  expect(slabs[0]!.geometry).toBe(slabs[1]!.geometry);
-  expect(slabs.map((slab) => slab.geometry.area)).toEqual([16, 16, 16, 81]);
-  expect(slabs.map((slab) => slab[PRINT_GRID_KEY])).toEqual([0.5, 0.5, 0.5, 7]);
 });

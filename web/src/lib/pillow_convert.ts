@@ -4,7 +4,7 @@
 // (MIT-CMU, https://github.com/python-pillow/Pillow). Only conversions from decodable
 // modes to L, LA, La, RGB, RGBA, RGBa, I and I;16 are included.
 
-import { PyError } from './types.ts';
+import { PyTypeError, ValueError } from '../engine/errors.ts';
 import { type Mode, type PixelData, type Raster, newRaster } from './pillow_core.ts';
 
 type Convert = (out: PixelData, src: PixelData, n: number) => void;
@@ -135,7 +135,7 @@ const CONVERTERS: Partial<Record<Mode, Partial<Record<Mode, Convert>>>> = {
 };
 
 const unsupported = (from: Mode, to: Mode, where = '') =>
-  new PyError('ValueError', `conversion from ${from} to ${to} not supported${where}`);
+  new ValueError(`conversion from ${from} to ${to} not supported${where}`);
 
 /** ImagingCore.convert() for images without a palette. */
 export function convertPixels(src: Raster, mode: Mode): Raster {
@@ -151,7 +151,7 @@ export function convertPixels(src: Raster, mode: Mode): Raster {
 export function convertFromPalette(src: Raster, mode: Mode, palette: Uint8Array): Raster {
   const step = src.mode === 'PA' ? 2 : 1;
   const bands = { L: 1, I: 1, LA: 2, RGB: 3, RGBA: 4 }[mode as string];
-  if (!bands) throw new PyError('ValueError', 'conversion not supported');
+  if (!bands) throw new ValueError('conversion not supported');
   const out = newRaster(mode, src.width, src.height);
   const n = src.width * src.height;
   const data = out.data;
@@ -182,7 +182,7 @@ export function convertTransparent(src: Raster, mode: Mode, color: number | numb
   const isGray = alpha && (src.mode === '1' || src.mode === 'I' || src.mode === 'I;16' || src.mode === 'L');
   if (!isRgb && !isGray) throw unsupported(src.mode, mode, ' in convert_transparent');
   if (Array.isArray(color) && color.length !== 3) {
-    throw new PyError('TypeError', `function takes exactly 3 arguments (${color.length} given)`);
+    throw new PyTypeError(`function takes exactly 3 arguments (${color.length} given)`);
   }
   // A single number fills only the first value, which matters for RGB images.
   const [r, g, b] = (isGray ? new Array<number>(3).fill(Array.isArray(color) ? color[0] : color) : Array.isArray(color) ? color : [color, 0, 0]).map((v) => v & 255);
@@ -219,7 +219,7 @@ export function convertTransparent(src: Raster, mode: Mode, color: number | numb
 
 /** ImagingGetBand() */
 export function getBand(src: Raster, band: number, bands: number): Raster {
-  if (band < 0 || band >= bands) throw new PyError('ValueError', 'band index out of range');
+  if (band < 0 || band >= bands) throw new ValueError('band index out of range');
   if (bands === 1) return { ...src, data: src.data.slice() };
   const out = newRaster('L', src.width, src.height);
   for (let i = 0, p = band; i < out.data.length; i++, p += bands) out.data[i] = src.data[p];
@@ -228,6 +228,6 @@ export function getBand(src: Raster, band: number, bands: number): Raster {
 
 /** ImagingPutBand() */
 export function putBand(dst: Raster, src: Raster, band: number, bands: number): void {
-  if (src.width !== dst.width || src.height !== dst.height) throw new PyError('ValueError', 'images do not match');
+  if (src.width !== dst.width || src.height !== dst.height) throw new ValueError('images do not match');
   for (let i = 0, p = band; i < src.data.length; i++, p += bands) dst.data[p] = src.data[i];
 }

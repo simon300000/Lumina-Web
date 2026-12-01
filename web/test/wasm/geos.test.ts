@@ -1,5 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-/** Construction rules, errors and memory. Expected values were printed by Shapely 2.2.0. */
+/**
+ * Construction rules, errors and memory. Expected values were printed by Shapely 2.2.0.
+ *
+ * Allocation failures, fixed before the binding was changed for them (2026-12-02):
+ * - A failed allocation that the binding or GEOS's C API can detect raises MemoryError,
+ *   never a ShapelyError. It must not look like None, an empty result or a shorter result.
+ * - A null result means None only when no allocation failed.
+ * - Every native buffer is freed exactly once, also when copying it fails.
+ * - Results and error texts do not change when no allocation fails.
+ * Failures cannot be caused reliably here, so the first three rules are checked by code
+ * review only. The tests check the last rule and repeated calls.
+ */
 import { beforeAll, expect, test } from "vitest";
 import {
   MemoryError, PyTypeError, RuntimeError, ValueError, deserializeError, serializeError,

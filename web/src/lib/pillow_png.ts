@@ -3,12 +3,14 @@
 // Ported from Pillow 13.0.0 src/PIL/PngImagePlugin.py and ImageFile._save()
 // (MIT-CMU, https://github.com/python-pillow/Pillow). Only the first frame of an APNG is available.
 
+import {
+  IndexError, OSError, PySyntaxError, PyTypeError, RuntimeError, StructError, UnboundLocalError, ValueError,
+} from '../engine/errors.ts';
 import { CoreImage, ImageCodec, deflate, inflate } from '../wasm/imagecodec.ts';
 import { crc32 } from './crc32.ts';
-import { PyError } from './types.ts';
 import { type Mode, bytesRepr } from './pillow_core.ts';
 import { byteAt, i16be, i32be, latin1, safeRead, startsWith } from './pillow_exif.ts';
-import { ImageFile, type ImagePlugin, codecError } from './pillow_file.ts';
+import { ImageFile, type ImagePlugin, codecError, initImageFile } from './pillow_file.ts';
 import type { Image } from './pillow_image.ts';
 
 const MAGIC = '\x89PNG\r\n\x1a\n';
@@ -44,7 +46,7 @@ function splitNull(data: Uint8Array): [Uint8Array, Uint8Array] | undefined {
 function safeInflate(data: Uint8Array): Uint8Array | undefined {
   const out = inflate(data, MAX_TEXT_CHUNK);
   if (out === 'too large') {
-    throw new PyError('ValueError', 'Decompressed data too large for PngImagePlugin.MAX_TEXT_CHUNK');
+    throw new ValueError('Decompressed data too large for PngImagePlugin.MAX_TEXT_CHUNK');
   }
   return out;
 }
@@ -73,7 +75,7 @@ class PngImageFile extends ImageFile {
   constructor(bytes: Uint8Array) {
     super(bytes);
     this.format = 'PNG';
-    if (!startsWith(this.fp.read(8), MAGIC)) throw new PyError('SyntaxError', 'not a PNG file');
+    if (!startsWith(this.fp.read(8), MAGIC)) throw new PySyntaxError('not a PNG file');
     for (;;) {
       const chunk = this.readChunk();
       let data = this.callChunk(chunk);
@@ -89,7 +91,7 @@ class PngImageFile extends ImageFile {
     this.isAnimated = this.nFrames > 1;
     this.verifyPosition = this.tiles[0]?.offset ?? -1;
     if (!this.hasMode || Math.min(this.width, this.height) <= 0) {
-      throw new PyError('SyntaxError', 'not identified by this driver');
+      throw new PySyntaxError('not identified by this driver');
     }
   }
 
@@ -103,7 +105,7 @@ class PngImageFile extends ImageFile {
       chunk = { id, name: latin1(id), position: this.fp.position, length: i32be(header) };
     }
     if (chunk.id.length < 4 || !chunk.id.every(isWordByte)) {
-      throw new PyError('SyntaxError', `broken PNG file (chunk ${bytesRepr(chunk.id)})`);
+      throw new PySyntaxError(`broken PNG file (chunk ${bytesRepr(chunk.id)})`);
     }
     return chunk;
   }
@@ -112,22 +114,22 @@ class PngImageFile extends ImageFile {
     const expected = crc32(data, crc32(chunk.id));
     const stored = this.fp.read(4);
     if (stored.length < 4) {
-      throw new PyError('SyntaxError', `broken PNG file (incomplete checksum in ${bytesRepr(chunk.id)})`);
+      throw new PySyntaxError(`broken PNG file (incomplete checksum in ${bytesRepr(chunk.id)})`);
     }
     if (expected !== i32be(stored)) {
-      throw new PyError('SyntaxError', `broken PNG file (bad header checksum in ${bytesRepr(chunk.id)})`);
+      throw new PySyntaxError(`broken PNG file (bad header checksum in ${bytesRepr(chunk.id)})`);
     }
   }
 
   private checkTextMemory(text: string): void {
     this.textMemory += pyLength(text);
     if (this.textMemory > MAX_TEXT_MEMORY) {
-      throw new PyError('ValueError', `Too much memory used in text chunks: ${this.textMemory}>MAX_TEXT_MEMORY`);
+      throw new ValueError(`Too much memory used in text chunks: ${this.textMemory}>MAX_TEXT_MEMORY`);
     }
   }
 
-  private truncated(name: string): PyError {
-    return new PyError('ValueError', `Truncated ${name} chunk`);
+  private truncated(name: string): ValueError {
+    return new ValueError(`Truncated ${name} chunk`);
   }
 
   /** Handles a chunk. Returns its data, undefined for an unknown chunk, or 'end' for EOFError. */
@@ -146,12 +148,11 @@ class PngImageFile extends ImageFile {
           this.hasMode = true;
         }
         if (s[12]) info.set('interlace', 1);
-        if (s[11]) throw new PyError('SyntaxError', 'unknown filter category');
+        if (s[11]) throw new PySyntaxError('unknown filter category');
         return s;
       }
       case 'IDAT':
-        this.startData(position);
-        return 'end';
+        return this.startData(position) ? 'end' : undefined;
       case 'IEND':
         return 'end';
       case 'PLTE': {
@@ -178,7 +179,7 @@ class PngImageFile extends ImageFile {
         const s = read();
         const i = s.indexOf(0);
         const method = byteAt(s, i + 1);
-        if (method !== 0) throw new PyError('SyntaxError', `Unknown compression method ${method} in iCCP chunk`);
+        if (method !== 0) throw new PySyntaxError(`Unknown compression method ${method} in iCCP chunk`);
         info.set('icc_profile', safeInflate(s.subarray(i + 2)) ?? null);
         return s;
       }
@@ -224,7 +225,7 @@ class PngImageFile extends ImageFile {
         const s = read();
         const [key, value] = splitNull(s) ?? [s, new Uint8Array(0)];
         const method = value.length ? value[0] : 0;
-        if (method !== 0) throw new PyError('SyntaxError', `Unknown compression method ${method} in zTXt chunk`);
+        if (method !== 0) throw new PySyntaxError(`Unknown compression method ${method} in zTXt chunk`);
         const text = latin1(safeInflate(value.subarray(1)) ?? new Uint8Array(0));
         if (key.length) {
           info.set(latin1(key), text);
@@ -268,7 +269,7 @@ class PngImageFile extends ImageFile {
       }
       case 'acTL': {
         const s = read();
-        if (length < 8) throw new PyError('ValueError', 'APNG contains truncated acTL chunk');
+        if (length < 8) throw new ValueError('APNG contains truncated acTL chunk');
         if (this.animationFrames !== undefined) {
           this.animationFrames = undefined;
           return s;
@@ -281,11 +282,11 @@ class PngImageFile extends ImageFile {
       }
       case 'fcTL': {
         const s = read();
-        if (length < 26) throw new PyError('ValueError', 'APNG contains truncated fcTL chunk');
+        if (length < 26) throw new ValueError('APNG contains truncated fcTL chunk');
         this.checkSequence(i32be(s), this.sequence === undefined ? 0 : this.sequence + 1);
         const [width, height, x, y] = [4, 8, 12, 16].map((at) => i32be(s, at));
         if (x + width > this.width || y + height > this.height) {
-          throw new PyError('SyntaxError', 'APNG contains invalid frames');
+          throw new PySyntaxError('APNG contains invalid frames');
         }
         info.set('bbox', [x, y, x + width, y + height]);
         info.set('duration', (i16be(s, 20) / (i16be(s, 22) || 100)) * 1000);
@@ -294,12 +295,12 @@ class PngImageFile extends ImageFile {
         return s;
       }
       case 'fdAT': {
-        if (length < 4) throw new PyError('ValueError', 'APNG contains truncated fDAT chunk');
+        if (length < 4) throw new ValueError('APNG contains truncated fDAT chunk');
         const number = i32be(safeRead(this.fp, 4));
-        if (this.sequence === undefined) throw new PyError('TypeError', 'unsupported operand type(s)');
+        if (this.sequence === undefined) throw new PyTypeError('unsupported operand type(s)');
         this.checkSequence(number, this.sequence + 1);
-        this.startData(position + 4);
-        return 'end';
+        // Pillow also continues after these 4 bytes if the chunk turns out to be unknown.
+        return this.startData(position + 4) ? 'end' : undefined;
       }
       default:
         return undefined;
@@ -307,16 +308,20 @@ class PngImageFile extends ImageFile {
   }
 
   private checkSequence(number: number, expected: number): void {
-    if (number !== expected) throw new PyError('SyntaxError', 'APNG contains frame sequence errors');
+    if (number !== expected) throw new PySyntaxError('APNG contains frame sequence errors');
     this.sequence = number;
   }
 
-  /** chunk_IDAT() */
-  private startData(position: number): void {
+  /**
+   * chunk_IDAT(). Returns false without a known mode: Pillow has no im_rawmode then, and its AttributeError
+   * makes the chunk an unknown one.
+   */
+  private startData(position: number): boolean {
     // Data chunks after the image only end the search, so they must not add tiles again.
-    if (this.closed || this.raster) return;
+    if (this.closed || this.raster) return true;
     const box = this.info.get('bbox') as [number, number, number, number] | undefined;
     if (!box && this.animationFrames !== undefined) this.info.set('default_image', true);
+    if (!this.rawMode) return false;
     const interlaced = this.info.get('interlace') !== undefined;
     this.tiles = [
       {
@@ -325,19 +330,20 @@ class PngImageFile extends ImageFile {
         offset: position,
       },
     ];
+    return true;
   }
 
   override verify(): void {
-    if (this.closed) throw new PyError('RuntimeError', 'verify must be called directly after open');
-    if (this.verifyPosition < 0) throw new PyError('IndexError', 'list index out of range');
+    if (this.closed) throw new RuntimeError('verify must be called directly after open');
+    if (this.verifyPosition < 0) throw new IndexError('list index out of range');
     this.fp.seek(this.verifyPosition - 8);
     for (;;) {
       let chunk: Chunk;
       try {
         chunk = this.readChunk();
       } catch (error) {
-        if (error instanceof PyError && error.pyType === 'struct.error') {
-          throw new PyError('OSError', 'truncated PNG file');
+        if (error instanceof StructError) {
+          throw new OSError('truncated PNG file');
         }
         throw error;
       }
@@ -375,7 +381,7 @@ class PngImageFile extends ImageFile {
       try {
         chunk = this.readChunk();
       } catch (error) {
-        if (error instanceof PyError && (error.pyType === 'struct.error' || error.pyType === 'SyntaxError')) break;
+        if (error instanceof StructError || error instanceof PySyntaxError) break;
         throw error;
       }
       if (chunk.name === 'IEND') break;
@@ -399,7 +405,7 @@ class PngImageFile extends ImageFile {
 export const pngPlugin: ImagePlugin = {
   format: 'PNG',
   accept: (prefix) => startsWith(prefix, MAGIC),
-  open: (bytes) => new PngImageFile(bytes),
+  open: (bytes) => initImageFile(() => new PngImageFile(bytes)),
 };
 
 // --------------------------------------------------------------------- writer
@@ -427,8 +433,7 @@ export function encodePng(image: Image, { compressLevel = -1, optimize = false }
   let outMode: string = mode;
   if (mode === 'P') {
     if (!image.hasPalette) {
-      throw new PyError(
-        'UnboundLocalError',
+      throw new UnboundLocalError(
         "cannot access local variable 'palette' where it is not associated with a value",
       );
     }
@@ -436,7 +441,7 @@ export function encodePng(image: Image, { compressLevel = -1, optimize = false }
     if (colors <= 16) outMode += colors <= 2 ? ';1' : colors <= 4 ? ';2' : ';4';
   }
   const out = OUT_MODES[outMode];
-  if (!out) throw new PyError('OSError', `cannot write mode ${mode} as PNG`);
+  if (!out) throw new OSError(`cannot write mode ${mode} as PNG`);
   const [rawMode, depth, colorType] = out;
 
   const parts: Uint8Array[] = [Uint8Array.from(MAGIC, (c) => c.charCodeAt(0))];
@@ -452,7 +457,7 @@ export function encodePng(image: Image, { compressLevel = -1, optimize = false }
   const shorts = (...values: number[]) => {
     const view = new DataView(new ArrayBuffer(values.length * 2));
     values.forEach((v, i) => {
-      if (v < 0 || v > 65535) throw new PyError('struct.error', "'H' format requires 0 <= number <= 65535");
+      if (v < 0 || v > 65535) throw new StructError("'H' format requires 0 <= number <= 65535");
       view.setUint16(i * 2, v);
     });
     return new Uint8Array(view.buffer);
@@ -493,23 +498,23 @@ export function encodePng(image: Image, { compressLevel = -1, optimize = false }
         alpha[index] = 0;
         chunk('tRNS', alpha.subarray(0, colors));
       } else {
-        throw new PyError('ValueError', 'transparency for P must be an integer or bytes');
+        throw new ValueError('transparency for P must be an integer or bytes');
       }
     } else if (mode === '1' || mode === 'L' || mode === 'I;16') {
       if (typeof transparency !== 'number') {
-        throw new PyError('ValueError', `transparency for ${mode} must be an integer`);
+        throw new ValueError(`transparency for ${mode} must be an integer`);
       }
       chunk('tRNS', shorts(Math.max(0, Math.min(65535, transparency))));
     } else if (mode === 'RGB') {
       if (!Array.isArray(transparency)) {
-        throw new PyError('ValueError', 'transparency for RGB must be list or tuple');
+        throw new ValueError('transparency for RGB must be list or tuple');
       }
-      if (transparency.length !== 3) throw new PyError('ValueError', 'transparency for RGB must have length 3');
+      if (transparency.length !== 3) throw new ValueError('transparency for RGB must have length 3');
       chunk('tRNS', shorts(...transparency));
     }
   }
 
-  if (width === 0 || height === 0) throw new PyError('ValueError', 'cannot write empty image');
+  if (width === 0 || height === 0) throw new ValueError('cannot write empty image');
   const core = CoreImage.fromRaster(raster);
   try {
     const encoder = new ImageCodec(

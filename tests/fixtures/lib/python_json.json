@@ -1,0 +1,3170 @@
+[
+ {
+  "text": "{}",
+  "plain": {
+   "value": {
+    "object": []
+   }
+  },
+  "reject": {
+   "value": {
+    "object": []
+   }
+  },
+  "calls": [
+   []
+  ]
+ },
+ {
+  "text": "[]",
+  "plain": {
+   "value": {
+    "array": []
+   }
+  },
+  "reject": {
+   "value": {
+    "array": []
+   }
+  },
+  "calls": []
+ },
+ {
+  "text": "null",
+  "plain": {
+   "value": null
+  },
+  "reject": {
+   "value": null
+  },
+  "calls": []
+ },
+ {
+  "text": "true",
+  "plain": {
+   "value": true
+  },
+  "reject": {
+   "value": true
+  },
+  "calls": []
+ },
+ {
+  "text": "\"x\"",
+  "plain": {
+   "value": "x"
+  },
+  "reject": {
+   "value": "x"
+  },
+  "calls": []
+ },
+ {
+  "text": " {} ",
+  "plain": {
+   "value": {
+    "object": []
+   }
+  },
+  "reject": {
+   "value": {
+    "object": []
+   }
+  },
+  "calls": [
+   []
+  ]
+ },
+ {
+  "text": "﻿{}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "calls": []
+ },
+ {
+  "text": "",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "calls": []
+ },
+ {
+  "text": " ",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "nul",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "calls": []
+ },
+ {
+  "text": "{",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "[",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "[1",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "calls": []
+ },
+ {
+  "text": "[1,",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "calls": []
+ },
+ {
+  "text": "[1,]",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "calls": []
+ },
+ {
+  "text": "[,]",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "{,}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\"",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ':' delimiter: line 1 column 5 (char 4)",
+   "pos": 4,
+   "lineno": 1,
+   "colno": 5
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ':' delimiter: line 1 column 5 (char 4)",
+   "pos": 4,
+   "lineno": 1,
+   "colno": 5
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":1",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":1,",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 8 (char 7)",
+   "pos": 7,
+   "lineno": 1,
+   "colno": 8
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 8 (char 7)",
+   "pos": 7,
+   "lineno": 1,
+   "colno": 8
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":1,}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 8 (char 7)",
+   "pos": 7,
+   "lineno": 1,
+   "colno": 8
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 8 (char 7)",
+   "pos": 7,
+   "lineno": 1,
+   "colno": 8
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\" 1}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ':' delimiter: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ':' delimiter: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":1 \"b\":2}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 8 (char 7)",
+   "pos": 7,
+   "lineno": 1,
+   "colno": 8
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 8 (char 7)",
+   "pos": 7,
+   "lineno": 1,
+   "colno": 8
+  },
+  "calls": []
+ },
+ {
+  "text": "{a:1}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "{'a':1}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "{} {}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Extra data: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Extra data: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "calls": [
+   []
+  ]
+ },
+ {
+  "text": "[] x",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Extra data: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Extra data: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":1,\"a\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "a",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\":1,\"b\":2,\"a\":3,\"b\":4}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "a",
+      {
+       "int": "3"
+      }
+     ],
+     [
+      "b",
+      {
+       "int": "4"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "b",
+     {
+      "int": "2"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "3"
+     }
+    ],
+    [
+     "b",
+     {
+      "int": "4"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\":1,\"\\u0061\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "a",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"\":1,\"\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": ""
+  },
+  "calls": [
+   [
+    [
+     "",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\":1,\"A\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "a",
+      {
+       "int": "1"
+      }
+     ],
+     [
+      "A",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "a",
+      {
+       "int": "1"
+      }
+     ],
+     [
+      "A",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "A",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"é\":1,\"é\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "é",
+      {
+       "int": "1"
+      }
+     ],
+     [
+      "é",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "é",
+      {
+       "int": "1"
+      }
+     ],
+     [
+      "é",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "é",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "é",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"😀\":1,\"\\ud83d\\ude00\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "😀",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "😀"
+  },
+  "calls": [
+   [
+    [
+     "😀",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "😀",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"__proto__\":1,\"__proto__\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "__proto__",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "__proto__"
+  },
+  "calls": [
+   [
+    [
+     "__proto__",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "__proto__",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"constructor\":1}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "constructor",
+      {
+       "int": "1"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "constructor",
+      {
+       "int": "1"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "constructor",
+     {
+      "int": "1"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"__proto__\":{\"x\":1},\"toString\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "__proto__",
+      {
+       "object": [
+        [
+         "x",
+         {
+          "int": "1"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      "toString",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "__proto__",
+      {
+       "object": [
+        [
+         "x",
+         {
+          "int": "1"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      "toString",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "x",
+     {
+      "int": "1"
+     }
+    ]
+   ],
+   [
+    [
+     "__proto__",
+     {
+      "object": [
+       [
+        "x",
+        {
+         "int": "1"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "toString",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"\\ud800\":1,\"\\ud800\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      {
+       "utf16": [
+        55296
+       ]
+      },
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": {
+    "utf16": [
+     55296
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     {
+      "utf16": [
+       55296
+      ]
+     },
+     {
+      "int": "1"
+     }
+    ],
+    [
+     {
+      "utf16": [
+       55296
+      ]
+     },
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a'b\":1,\"a'b\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "a'b",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a'b"
+  },
+  "calls": [
+   [
+    [
+     "a'b",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a'b",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\\n\":1,\"a\\n\":2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "a\n",
+      {
+       "int": "2"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a\n"
+  },
+  "calls": [
+   [
+    [
+     "a\n",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a\n",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"x\":{\"a\":1,\"a\":2}}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "x",
+      {
+       "object": [
+        [
+         "a",
+         {
+          "int": "2"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "[{\"a\":1},{\"a\":2}]",
+  "plain": {
+   "value": {
+    "array": [
+     {
+      "object": [
+       [
+        "a",
+        {
+         "int": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "object": [
+       [
+        "a",
+        {
+         "int": "2"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "array": [
+     {
+      "object": [
+       [
+        "a",
+        {
+         "int": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "object": [
+       [
+        "a",
+        {
+         "int": "2"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ]
+   ],
+   [
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "[[{\"a\":1,\"a\":2}]]",
+  "plain": {
+   "value": {
+    "array": [
+     {
+      "array": [
+       {
+        "object": [
+         [
+          "a",
+          {
+           "int": "2"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"x\":{},\"x\":{}}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "x",
+      {
+       "object": []
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "x"
+  },
+  "calls": [
+   [],
+   [],
+   [
+    [
+     "x",
+     {
+      "object": []
+     }
+    ],
+    [
+     "x",
+     {
+      "object": []
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"x\":[],\"y\":{\"z\":{}}}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "x",
+      {
+       "array": []
+      }
+     ],
+     [
+      "y",
+      {
+       "object": [
+        [
+         "z",
+         {
+          "object": []
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "x",
+      {
+       "array": []
+      }
+     ],
+     [
+      "y",
+      {
+       "object": [
+        [
+         "z",
+         {
+          "object": []
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [],
+   [
+    [
+     "z",
+     {
+      "object": []
+     }
+    ]
+   ],
+   [
+    [
+     "x",
+     {
+      "array": []
+     }
+    ],
+    [
+     "y",
+     {
+      "object": [
+       [
+        "z",
+        {
+         "object": []
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\":{\"b\":1,\"b\":2},\"a\":3}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "a",
+      {
+       "int": "3"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "b"
+  },
+  "calls": [
+   [
+    [
+     "b",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "b",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\":1,\"a\":{\"b\":1,\"b\":2}}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "a",
+      {
+       "object": [
+        [
+         "b",
+         {
+          "int": "2"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "b"
+  },
+  "calls": [
+   [
+    [
+     "b",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "b",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"x\":{\"a\":1,\"a\":2},\"y\":{\"b\":1,\"b\":2}}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "x",
+      {
+       "object": [
+        [
+         "a",
+         {
+          "int": "2"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      "y",
+      {
+       "object": [
+        [
+         "b",
+         {
+          "int": "2"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\":1,\"a\":2",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 13 (char 12)",
+   "pos": 12,
+   "lineno": 1,
+   "colno": 13
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 13 (char 12)",
+   "pos": 12,
+   "lineno": 1,
+   "colno": 13
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":1,\"a\":2,}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 14 (char 13)",
+   "pos": 13,
+   "lineno": 1,
+   "colno": 14
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 14 (char 13)",
+   "pos": 13,
+   "lineno": 1,
+   "colno": 14
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":1,\"a\":x}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 12 (char 11)",
+   "pos": 11,
+   "lineno": 1,
+   "colno": 12
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 12 (char 11)",
+   "pos": 11,
+   "lineno": 1,
+   "colno": 12
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"x\":{\"a\":1,\"a\":2}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 19 (char 18)",
+   "pos": 18,
+   "lineno": 1,
+   "colno": 19
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"x\":{\"a\":1,\"a\":2},x}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 20 (char 19)",
+   "pos": 19,
+   "lineno": 1,
+   "colno": 20
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\":1,\"a\":2} x",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Extra data: line 1 column 15 (char 14)",
+   "pos": 14,
+   "lineno": 1,
+   "colno": 15
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "[{\"a\":1,\"a\":2},x]",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 16 (char 15)",
+   "pos": 15,
+   "lineno": 1,
+   "colno": 16
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"a\":1,\"a\":{\"b\":1,}}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 19 (char 18)",
+   "pos": 18,
+   "lineno": 1,
+   "colno": 19
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 19 (char 18)",
+   "pos": 18,
+   "lineno": 1,
+   "colno": 19
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"x\":{\"a\":1,\"a\":2},\"y\":\u0001}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 24 (char 23)",
+   "pos": 23,
+   "lineno": 1,
+   "colno": 24
+  },
+  "reject": {
+   "error": "DuplicateKey",
+   "key": "a"
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":0}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "0"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "0"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "int": "0"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":-0}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "0"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "0"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "int": "0"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":1}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "1"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "1"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "int": "1"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":1.0}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.0000000000000p+0"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.0000000000000p+0"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "0x1.0000000000000p+0"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":-0.0}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "-0x0.0p+0"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "-0x0.0p+0"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "-0x0.0p+0"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":1e2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.9000000000000p+6"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.9000000000000p+6"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "0x1.9000000000000p+6"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":1E-2}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.47ae147ae147bp-7"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.47ae147ae147bp-7"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "0x1.47ae147ae147bp-7"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":1.50}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.8000000000000p+0"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.8000000000000p+0"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "0x1.8000000000000p+0"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":01}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":-}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":+1}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":.5}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":1.}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":1e}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":0x1}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":--1}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":9007199254740991}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "9007199254740991"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "9007199254740991"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "int": "9007199254740991"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":9007199254740992}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "9007199254740992"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "9007199254740992"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "int": "9007199254740992"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":9007199254740993}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "9007199254740993"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "9007199254740993"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "int": "9007199254740993"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":-9007199254740993}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "-9007199254740993"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "-9007199254740993"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "int": "-9007199254740993"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":123456789012345678901234567890}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "123456789012345678901234567890"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "int": "123456789012345678901234567890"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "int": "123456789012345678901234567890"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":1e400}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "inf"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "inf"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "inf"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":-1e400}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "-inf"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "-inf"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "-inf"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":1e-400}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x0.0p+0"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x0.0p+0"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "0x0.0p+0"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":0.1}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.999999999999ap-4"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x1.999999999999ap-4"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "0x1.999999999999ap-4"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":5e-324}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x0.0000000000001p-1022"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "0x0.0000000000001p-1022"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "0x0.0000000000001p-1022"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":NaN}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "nan"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "nan"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "nan"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":Infinity}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "inf"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "inf"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "inf"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":-Infinity}",
+  "plain": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "-inf"
+      }
+     ]
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "object": [
+     [
+      "n",
+      {
+       "float": "-inf"
+      }
+     ]
+    ]
+   }
+  },
+  "calls": [
+   [
+    [
+     "n",
+     {
+      "float": "-inf"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "{\"n\":-NaN}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":nan}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":Inf}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":+Infinity}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":1_000}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 7 (char 6)",
+   "pos": 6,
+   "lineno": 1,
+   "colno": 7
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"n\":١}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\b\\f\\n\\r\\t\\/\\\\\\\"\"",
+  "plain": {
+   "value": "\b\f\n\r\t/\\\""
+  },
+  "reject": {
+   "value": "\b\f\n\r\t/\\\""
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\x\"",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Invalid \\escape: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Invalid \\escape: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Unterminated string starting at: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Unterminated string starting at: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\u12\"",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Invalid \\uXXXX escape: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Invalid \\uXXXX escape: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\u12g4\"",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Invalid \\uXXXX escape: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Invalid \\uXXXX escape: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\u+123\"",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Invalid \\uXXXX escape: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Invalid \\uXXXX escape: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\ud83d\"",
+  "plain": {
+   "value": {
+    "utf16": [
+     55357
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "utf16": [
+     55357
+    ]
+   }
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\ud83dx\"",
+  "plain": {
+   "value": {
+    "utf16": [
+     55357,
+     120
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "utf16": [
+     55357,
+     120
+    ]
+   }
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\ud83d\\u0041\"",
+  "plain": {
+   "value": {
+    "utf16": [
+     55357,
+     65
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "utf16": [
+     55357,
+     65
+    ]
+   }
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\\ude00\\ud83d\"",
+  "plain": {
+   "value": {
+    "utf16": [
+     56832,
+     55357
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "utf16": [
+     56832,
+     55357
+    ]
+   }
+  },
+  "calls": []
+ },
+ {
+  "text": "\"abc",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Unterminated string starting at: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Unterminated string starting at: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "calls": []
+ },
+ {
+  "text": "\"a\nb\"",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Invalid control character at: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Invalid control character at: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "calls": []
+ },
+ {
+  "text": "\"a\tb\"",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Invalid control character at: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Invalid control character at: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\u0000\"",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Invalid control character at: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Invalid control character at: line 1 column 2 (char 1)",
+   "pos": 1,
+   "lineno": 1,
+   "colno": 2
+  },
+  "calls": []
+ },
+ {
+  "text": "\"\"",
+  "plain": {
+   "value": ""
+  },
+  "reject": {
+   "value": ""
+  },
+  "calls": []
+ },
+ {
+  "text": "\" \"",
+  "plain": {
+   "value": " "
+  },
+  "reject": {
+   "value": " "
+  },
+  "calls": []
+ },
+ {
+  "text": "'x'",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 1 (char 0)",
+   "pos": 0,
+   "lineno": 1,
+   "colno": 1
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"😀\":x}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 6 (char 5)",
+   "pos": 5,
+   "lineno": 1,
+   "colno": 6
+  },
+  "calls": []
+ },
+ {
+  "text": "[\"😀😀\", x]",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 8 (char 7)",
+   "pos": 7,
+   "lineno": 1,
+   "colno": 8
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 8 (char 7)",
+   "pos": 7,
+   "lineno": 1,
+   "colno": 8
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"😀\":1,\n\"b\":x}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 2 column 5 (char 12)",
+   "pos": 12,
+   "lineno": 2,
+   "colno": 5
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 2 column 5 (char 12)",
+   "pos": 12,
+   "lineno": 2,
+   "colno": 5
+  },
+  "calls": []
+ },
+ {
+  "text": "\n\n  {\"a\":😀}",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 3 column 8 (char 9)",
+   "pos": 9,
+   "lineno": 3,
+   "colno": 8
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 3 column 8 (char 9)",
+   "pos": 9,
+   "lineno": 3,
+   "colno": 8
+  },
+  "calls": []
+ },
+ {
+  "text": "{\"a\":1}\n😀",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Extra data: line 2 column 1 (char 8)",
+   "pos": 8,
+   "lineno": 2,
+   "colno": 1
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Extra data: line 2 column 1 (char 8)",
+   "pos": 8,
+   "lineno": 2,
+   "colno": 1
+  },
+  "calls": [
+   [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "text": "[1,\r\n\t2]",
+  "plain": {
+   "value": {
+    "array": [
+     {
+      "int": "1"
+     },
+     {
+      "int": "2"
+     }
+    ]
+   }
+  },
+  "reject": {
+   "value": {
+    "array": [
+     {
+      "int": "1"
+     },
+     {
+      "int": "2"
+     }
+    ]
+   }
+  },
+  "calls": []
+ },
+ {
+  "text": "[1, 2]",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 4 (char 3)",
+   "pos": 3,
+   "lineno": 1,
+   "colno": 4
+  },
+  "calls": []
+ },
+ {
+  "text": "[1\u000b]",
+  "plain": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "reject": {
+   "error": "JSONDecodeError",
+   "message": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+   "pos": 2,
+   "lineno": 1,
+   "colno": 3
+  },
+  "calls": []
+ }
+]

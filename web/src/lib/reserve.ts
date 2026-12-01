@@ -11,44 +11,80 @@ import { MemoryError, registerError } from '../engine/errors.ts';
  */
 export type ReserveMemory = (bytes: number) => void;
 
-/** The arrays one function has reserved. A caller of release() must not use the array any more. */
+type ArrayType<T> = { new (length: number): T; readonly BYTES_PER_ELEMENT: number };
+
+/**
+ * The reserved arrays that one owner still has to release. Every array must own its whole ArrayBuffer:
+ * never register a view. To move an array to another owner: `a.keep(x); b.adopt(x)`.
+ */
 export class ReservedArrays {
   readonly #reserve: ReserveMemory | undefined;
-  readonly #sizes: number[] = [];
+  /** Sizes in bytes, in the order in which the arrays were added. byteLength is 0 after a transfer. */
+  readonly #arrays = new Map<ArrayBufferView, number>();
 
   constructor(reserve: ReserveMemory | undefined) {
     this.#reserve = reserve;
   }
 
-  /** Creates and reserves an array. `error` makes the error for an array that cannot be allocated. */
-  create<T>(type: { new (length: number): T; readonly BYTES_PER_ELEMENT: number }, length: number, error: () => Error): T {
+  /** Reserves, creates and registers an array. `error` makes the error for an array that cannot be allocated. */
+  create<T extends ArrayBufferView>(type: ArrayType<T>, length: number, error: () => Error = () => new MemoryError()): T {
     const bytes = length * type.BYTES_PER_ELEMENT;
     if (!Number.isSafeInteger(bytes)) throw error();
     if (bytes) this.#reserve?.(bytes);
-    this.#sizes.push(bytes);
+    let array: T;
     try {
-      return new type(length);
+      array = new type(length);
     } catch (e) {
-      // The caller's releaseAll() starts with this array. The length is a valid integer, so a RangeError can
-      // only mean that the engine cannot provide the array.
+      this.#quietly(() => this.#released(bytes));
+      // The length is a valid integer, so a RangeError can only mean that the engine cannot provide the array.
       throw e instanceof RangeError ? error() : e;
     }
+    this.#arrays.set(array, bytes);
+    return array;
   }
 
-  /** Releases one array. `index` counts the arrays that are still reserved, in the order of creation. */
-  release(index: number): void {
-    const [bytes] = this.#sizes.splice(index, 1);
-    if (bytes) this.#reserve?.(-bytes);
+  /**
+   * Releases a registered array and ignores others. The registry forgets it before it calls reserve(). The
+   * caller must not use it again and should drop its own references.
+   */
+  release(array: ArrayBufferView): void {
+    const bytes = this.#arrays.get(array);
+    this.#arrays.delete(array);
+    if (bytes !== undefined) this.#released(bytes);
+  }
+
+  /** Forgets an array that stays reserved, usually because it is returned. Its new owner must release it. */
+  keep(array: ArrayBufferView): void {
+    this.#arrays.delete(array);
+  }
+
+  /**
+   * Registers an array that is already reserved and that no other registry holds. Call this before the
+   * buffer is transferred, or in the receiver for the new array. The engine keeps track across Workers.
+   */
+  adopt(array: ArrayBufferView): void {
+    if (!this.#arrays.has(array)) this.#arrays.set(array, array.byteLength);
   }
 
   /** Releases everything after an error, newest first. That error must stay the one that is thrown. */
   releaseAll(): void {
-    while (this.#sizes.length) {
-      try {
-        this.release(this.#sizes.length - 1);
-      } catch {
-        // reserve() must not throw here. The error that is being handled is more useful.
-      }
+    while (this.#arrays.size) {
+      let newest!: ArrayBufferView;
+      for (const array of this.#arrays.keys()) newest = array;
+      this.#quietly(() => this.release(newest));
+    }
+  }
+
+  #released(bytes: number): void {
+    if (bytes) this.#reserve?.(-bytes);
+  }
+
+  /** reserve() must not throw when memory is released. The error that is being handled is more useful. */
+  #quietly(release: () => void): void {
+    try {
+      release();
+    } catch {
+      // See above
     }
   }
 }

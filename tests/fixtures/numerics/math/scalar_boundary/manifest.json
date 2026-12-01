@@ -1,0 +1,16 @@
+{
+ "generator": "gen_numerics_math_scalar_boundary.py",
+ "source": "Synthetic samples made by this script with formulas and seeded random numbers",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 51618,
+   "sha256": "b737d66b0a0a17ca08cf24fda4643ea6c02c7911bf6072d24cc55498048ba331"
+  },
+  "inputs.npz": {
+   "bytes": 22867,
+   "sha256": "4f7916ab9b0735821243f8999665d03d51076b6e5b7c1ffbc9e1c1463dcde9ed"
+  }
+ }
+}

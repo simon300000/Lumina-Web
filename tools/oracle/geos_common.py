@@ -2,8 +2,8 @@
 """Flat geometry batches shared by gen_geos*.py (layout: native/wasm/geos/binding.cpp).
 
 `grids` replaces `scales`: it is shapely.get_precision(). geos.ts turns the grid of an
-input into a scale with 1 / grid, as GEOSGeom_setPrecision does. Power-of-two and
-other listed grids survive that round trip; encode() asserts it.
+input into a scale with 1 / grid, as GEOSGeom_setPrecision does. This assumes that
+every grid in the fixtures survives that round trip; nothing here checks it.
 """
 from __future__ import annotations
 
