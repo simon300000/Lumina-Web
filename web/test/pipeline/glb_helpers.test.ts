@@ -60,15 +60,18 @@ describe("contours", () => {
     const rgb = image(c.rgb);
     const mask = image(c.mask);
     const contours = extractColorContours(cv, rgb, mask, c.width_mm);
-    expect(Object.keys(contours)).toEqual(Object.keys(c.result));
-    expect(contours).toEqual(c.result);
+    // Changed after the first run, to make the check stricter. JSON.parse() moves keys such as "500000" to
+    // the front, so comparing its keys did not check the order. Upstream sorts the colours, and so does the
+    // text of helpers.json. The result is now a Map, which keeps that order.
+    expect([...contours.keys()]).toEqual(Object.keys(c.result).sort());
+    expect(Object.fromEntries(contours)).toEqual(c.result);
     expect(rgb.data).toEqual(array(c.rgb).data);
     expect(mask.data).toEqual(array(c.mask).data);
   });
   test("missing input", () => {
     const { rgb, mask } = helpers.contours[0];
-    expect(extractColorContours(cv, null, image(mask), 1)).toEqual({});
-    expect(extractColorContours(cv, image(rgb), null, 1)).toEqual({});
+    expect(extractColorContours(cv, null, image(mask), 1)).toEqual(new Map());
+    expect(extractColorContours(cv, image(rgb), null, 1)).toEqual(new Map());
   });
 });
 

@@ -54,17 +54,21 @@ function extractMaskContours(cv: OpenCV, mask: ImageArray, pixelScale: number): 
 }
 
 /**
- * The contours of each color ("#rrggbb"), in the order of the colors. They use the same downsampling, scale
+ * The contours of each color ("rrggbb"), in the order of the colors. They use the same downsampling, scale
  * and origin as the segmented GLB. Empty if the input is missing or the sizes are different.
+ *
+ * This is a Map because an object moves keys such as "500000" to the front. Use Object.fromEntries() for a
+ * response. JSON.parse() in the frontend moves these keys in upstream too.
  */
 export function extractColorContours(
   cv: OpenCV,
   matchedRgb: ImageArray | null,
   maskSolid: ImageArray | null,
   targetWidthMm: unknown,
-): Record<string, Contours> {
-  if (matchedRgb === null || maskSolid === null || matchedRgb.channels < 3) return {};
-  if (maskSolid.height !== matchedRgb.height || maskSolid.width !== matchedRgb.width) return {};
+): Map<string, Contours> {
+  const result = new Map<string, Contours>();
+  if (matchedRgb === null || maskSolid === null || matchedRgb.channels < 3) return result;
+  if (maskSolid.height !== matchedRgb.height || maskSolid.width !== matchedRgb.width) return result;
 
   let rgb = matchedRgb;
   let solid = maskSolid;
@@ -85,13 +89,12 @@ export function extractColorContours(
     if (solid.data[i]) visibleCodes[visible++] = codes[i];
   }
 
-  const result: Record<string, Contours> = {};
   for (const code of unique(visibleCodes.subarray(0, visible)).values) {
     checkTaskCancelled();
     const mask = new Uint8Array(codes.length);
     for (let i = 0; i < codes.length; i++) if (solid.data[i] && codes[i] === code) mask[i] = 255;
     const contours = extractMaskContours(cv, { data: mask, height, width, channels: 1 }, pixelScale);
-    if (contours.length) result[`#${code.toString(16).padStart(6, "0")}`] = contours;
+    if (contours.length) result.set(code.toString(16).padStart(6, "0"), contours);
   }
   return result;
 }
