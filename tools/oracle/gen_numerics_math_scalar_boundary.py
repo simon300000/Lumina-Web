@@ -1,9 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Boundary cases for np.isclose / np.allclose with numpy.float64 scalars (written after the review of np_math.ts and
-after math/scalar/ had passed; this adds to it)
-(the first version treated every scalar as a Python float). NumPy 2.5.5 (macOS arm64).
+"""Near-boundary and boundary cases for np.isclose / np.allclose with numpy.float64 scalars, added to
+math/scalar/ after it had passed. NumPy 2.5.5 (macOS arm64).
 
     tools/oracle/run.sh python tools/oracle/gen_numerics_math_scalar_boundary.py
+
+The first 108 cases (make_boundary) were written first; the cases after them (make_exact) were added after the review of
+commit f1b4e38e, which found that make_boundary is only NEAR the boundary: an offset of 1e-12 +- one float64 step added to
+an x of 0.25-4.25 is rounded to the same y, so none of those cases is exactly at the limit. Appending them did not
+change the first 108 (checked by comparison with the committed files).
 
 A Python float is "weak" and takes the type of the array it meets (float32 stays float32); a numpy.float64 scalar is
 not weak (float32 array with it is computed in float64). lut_color_matcher.py:93-95 compares a float32 array
@@ -80,7 +84,8 @@ def pair(op: str, a: Any, b: Any, rtol: Any, atol: Any) -> None:
 
 
 def make_boundary() -> None:
-    """The scalar at 0, just inside, exactly at and just outside atol = 1e-12 (rtol = 0), against float32 arrays."""
+    """Offsets of about 1e-12 added to float32 values of 0.25-4.25 (rtol = 0, atol = 1e-12). NEAR the limit only: the
+    neighbouring offsets give the same float64 y (see make_exact for cases exactly at and next to the limit)."""
     x = (rng.random(12) * 4 + 0.25).astype(np.float32)
     tolerance = 1e-12
     offsets = [0.0, tolerance * (1 - 2.0**-50), np.nextafter(tolerance, 0.0), tolerance, np.nextafter(tolerance, 1.0),
@@ -101,9 +106,75 @@ def make_boundary() -> None:
         pair("allclose", flat, ("np64", 1.5 + delta), 1e-5, 1e-8)
 
 
+def distance(x: float, y: float) -> float:
+    """abs(x - y) in float64, as NumPy computes it for a float32 x widened to float64."""
+    return abs(float(x) - float(y))
+
+
+def relation(x: float, y: float, atol: float) -> str:
+    d = distance(x, y)
+    return "lt" if d < atol else "eq" if d == atol else "gt"
+
+
+def exact_group(label: str, x: np.ndarray, ys: list[float], atol: float) -> list[str]:
+    """One pair of cases per y (numpy.float64 scalar and Python float) for float32 x, and for the float64 copy of x
+    as a control. The relation of |x[0] - y| to atol is computed in float64 and returned."""
+    assert len(set(ys)) == len(ys), f"{label}: the y values must be different"
+    kinds = []
+    for y in ys:
+        kinds.append(relation(x[0], y, atol))
+        start = len(pairs)
+        pair("isclose", x, ("np64", y), 0.0, atol)
+        pair("isclose", x.astype(np.float64), ("np64", y), 0.0, atol)
+        np64_result = cases[pairs[start][0]]["out"][0]
+        assert np64_result == int(kinds[-1] != "gt"), f"{label}: NumPy disagrees with the float64 distance for y={y!r}"
+    return kinds
+
+
+def make_exact() -> None:
+    """Added after the review of f1b4e38e. y values whose distance to x is exactly at atol, and the neighbours on both sides."""
+    up, down = np.inf, -np.inf
+    tolerance = 1e-12
+    # A: x = 0.0 in a float32 array, so that |x - y| = |y| is exact: y = +-1e-12, the two neighbours, and +-2e-12
+    zero = np.zeros(3, dtype=np.float32)
+    ys = [tolerance, np.nextafter(tolerance, 0.0), np.nextafter(tolerance, up), -tolerance, np.nextafter(-tolerance, 0.0),
+          np.nextafter(-tolerance, down), 2 * tolerance, -2 * tolerance]
+    kinds = exact_group("A", zero, [float(v) for v in ys], tolerance)
+    assert {"lt", "eq", "gt"} <= set(kinds), kinds
+    # B: x = 1.0, atol = 2**-40, y = 1 +- 2**-40 and the float64 neighbours of both: the differences are exact
+    one = np.ones(2, dtype=np.float32)
+    atol = 2.0**-40
+    ys = []
+    for centre in (1.0 + atol, 1.0 - atol):
+        ys += [centre, float(np.nextafter(centre, 0.0)), float(np.nextafter(centre, 2.0))]
+    kinds = exact_group("B", one, ys, atol)
+    assert {"lt", "eq", "gt"} <= set(kinds), kinds
+    # C: nearest representable y on each side of 1e-12 around ordinary values: the last y with |x - y| <= atol and
+    # the first one beyond it, upwards and downwards. Not "exactly 1e-12": the distances are multiples of one ulp of x.
+    for value in (0.3, 1.7, 4.1):
+        xf = float(np.float32(value))
+        x = np.array([xf], dtype=np.float32)
+        for direction in (up, down):
+            y = xf + (tolerance if direction == up else -tolerance)
+            while distance(xf, y) <= tolerance:
+                y = float(np.nextafter(y, direction))  # leave the region
+            outside = y
+            inside = float(np.nextafter(outside, -direction))
+            while distance(xf, inside) > tolerance:  # the first step may still be outside
+                outside, inside = inside, float(np.nextafter(inside, -direction))
+            assert distance(xf, inside) <= tolerance < distance(xf, outside)
+            assert float(np.nextafter(inside, direction)) == outside, "the two y values must be neighbours"
+            start = len(pairs)
+            kinds = exact_group(f"C {value} {direction}", x, [inside, outside], tolerance)
+            assert kinds == ["lt", "gt"] or kinds == ["eq", "gt"], kinds
+            first, second = (cases[pairs[start + 2 * i][0]]["out"][0] for i in range(2))
+            assert (first, second) == (1, 0), "the two neighbours must give different results"
+
+
 def main() -> None:
     deterministic()
     make_boundary()
+    make_exact()
     differing = [(a, b) for a, b in pairs if cases[a]["out"] != cases[b]["out"]]
     f32_pairs = [(a, b) for a, b in pairs if "f32" in (cases[a]["args"]["a"]["dtype"], cases[a]["args"]["b"]["dtype"])]
     f64_pairs = [p for p in pairs if p not in f32_pairs]
