@@ -1,0 +1,271 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/**
+ * The service worker. It caches the app files, serves stored files from `/api/files/<id>`, and adds the
+ * headers for cross-origin isolation. It does no calculations and never handles cross-origin requests.
+ */
+import { FileRegistry, keepSessionFiles } from "../api/file_registry";
+import { serveFile } from "../api/file_response";
+import { SessionRequest } from "../api/schemas/session";
+import { openExistingDatabase, runTransaction, type transaction } from "../engine/db";
+import { HTTPException, type HttpResponse, jsonResponse } from "../engine/http";
+import {
+  type ServiceWorkerInput, type ServiceWorkerOutput, type ServiceWorkerReply, TOUCH_CHANNEL, type TouchMessage,
+  isApiPath, toBrowserResponse,
+} from "../engine/protocol";
+import { holdFile, runningEngineIds } from "../engine/storage";
+import type { AppManifest } from "./manifest";
+
+const scope = self as unknown as ServiceWorkerGlobalScope;
+const manifest: AppManifest | null = __APP_MANIFEST__;
+const CACHE_NAME = "lumina-web-app";
+const EMBEDDER_DESTINATIONS = ["document", "iframe", "frame", "worker", "sharedworker"];
+
+// ---------------------------------------------------------------------------------------------------------
+// App files. Cache keys contain the content hash, so versions can share unchanged files and never mix.
+
+function cacheKey(path: string, integrity: string): string {
+  return `${path}?integrity=${encodeURIComponent(integrity)}`;
+}
+
+function fetchAppFile(path: string, integrity: string): Promise<Response> {
+  return fetch(new Request(path, { integrity, cache: "no-cache", credentials: "same-origin", redirect: "error" }));
+}
+
+async function installAppFiles({ files }: AppManifest): Promise<void> {
+  const cache = await caches.open(CACHE_NAME);
+  const missing = Object.entries(files).filter(([, file]) => file.precache);
+  const download = async () => {
+    for (let entry = missing.shift(); entry; entry = missing.shift()) {
+      const [path, { integrity }] = entry;
+      const key = cacheKey(path, integrity);
+      if (await cache.match(key)) continue;
+      const response = await fetchAppFile(path, integrity);
+      if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+      await cache.put(key, response);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, download));
+}
+
+async function deleteOldAppFiles({ files }: AppManifest): Promise<void> {
+  const cache = await caches.open(CACHE_NAME);
+  const current = new Set(
+    Object.entries(files).map(([path, file]) => new URL(cacheKey(path, file.integrity), location.origin).href),
+  );
+  for (const request of await cache.keys()) if (!current.has(request.url)) await cache.delete(request);
+}
+
+async function appFile(path: string, integrity: string, event: FetchEvent): Promise<Response> {
+  const cache = await caches.open(CACHE_NAME);
+  const key = cacheKey(path, integrity);
+  const cached = await cache.match(key);
+  if (cached) return cached;
+  let response: Response;
+  try {
+    response = await fetchAppFile(path, integrity);
+  } catch {
+    // A newer version may already be on the server. Use the file, but do not cache it as ours.
+    return fetch(path);
+  }
+  if (response.ok) {
+    event.waitUntil(cache.put(key, response.clone()).catch(() => undefined));
+  }
+  return response;
+}
+
+function decode(path: string): string {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
+/** Add the isolation headers to a same-origin response. */
+function withIsolation(response: Response, request: Request): Response {
+  if (response.type === "opaque" || response.type === "opaqueredirect" || response.type === "error") return response;
+  const headers = new Headers(response.headers);
+  headers.set("Cross-Origin-Resource-Policy", "same-origin");
+  if (request.mode === "navigate" || EMBEDDER_DESTINATIONS.includes(request.destination)) {
+    headers.set("Cross-Origin-Opener-Policy", "same-origin");
+    headers.set("Cross-Origin-Embedder-Policy", "require-corp");
+  }
+  const body = [204, 205, 304].includes(response.status) ? null : response.body;
+  return new Response(body, { status: response.status, statusText: response.statusText, headers });
+}
+
+async function site(event: FetchEvent, url: URL): Promise<Response> {
+  const { request } = event;
+  if (!manifest || request.method !== "GET") return fetch(request);
+  const path = decode(url.pathname);
+  const file = Object.hasOwn(manifest.files, path) ? manifest.files[path] : null;
+  if (file) return appFile(url.pathname, file.integrity, event);
+  if (request.mode === "navigate") return appFile("/", manifest.files["/"].integrity, event);
+  if (path.startsWith("/data/") || path.startsWith("/wasm/")) return new Response("Not Found", { status: 404 });
+  return fetch(request);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// API resources
+
+/** Ask the engine that owns the session to renew it. Null means that the engine or session is gone. */
+async function touchSession(sessionId: string, engineId: string): Promise<number | null> {
+  const channel = new BroadcastChannel(TOUCH_CHANNEL);
+  const id = crypto.randomUUID();
+  let checkTimer: ReturnType<typeof setInterval> | undefined;
+  try {
+    return await new Promise<number | null>((resolve) => {
+      channel.onmessage = ({ data }: MessageEvent<TouchMessage>) => {
+        if (data.type === "touched" && data.id === id) resolve(data.expiresAt);
+      };
+      const message: TouchMessage = { type: "touch", id, engineId, sessionId };
+      channel.postMessage(message);
+      // The engine may be busy, so only give up when it is no longer running.
+      const check = () => void runningEngineIds().then((ids) => !ids.has(engineId) && resolve(null));
+      check();
+      checkTimer = setInterval(check, 1000);
+    });
+  } finally {
+    clearInterval(checkTimer);
+    channel.close();
+  }
+}
+
+/** Run `fn` with a registry that uses an existing database. */
+async function withRegistry<T>(fn: (registry: FileRegistry) => Promise<T>): Promise<T> {
+  const database = await openExistingDatabase();
+  if (database === null) throw new HTTPException(404, "File not found or expired");
+  const run: typeof transaction = (stores, mode, callback) => runTransaction(database, stores, mode, callback);
+  try {
+    return await fn(new FileRegistry(run));
+  } finally {
+    database.close();
+  }
+}
+
+/** Keep the stored file until the response was read completely or cancelled. */
+async function streamStoredFile(response: HttpResponse, path: string): Promise<Response> {
+  const body = response.body;
+  if (!(body instanceof Blob) || body.size === 0) {
+    return toBrowserResponse({ status: response.status, headers: [...response.headers], body });
+  }
+  const release = await holdFile(path);
+  const reader = body.stream().getReader();
+  const stream = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const { done, value } = await reader.read();
+        if (!done) return controller.enqueue(value);
+        controller.close();
+      } catch (error) {
+        controller.error(error);
+      }
+      release();
+    },
+    async cancel(reason) {
+      release();
+      await reader.cancel(reason);
+    },
+  });
+  return new Response(stream, { status: response.status, headers: response.headers });
+}
+
+async function registeredFile(fileId: string, request: Request): Promise<Response> {
+  try {
+    const { response, path } = await withRegistry((registry) =>
+      serveFile(registry, touchSession, fileId, request.headers));
+    return await streamStoredFile(response, path);
+  } catch (error) {
+    if (!(error instanceof HTTPException)) throw error;
+    return errorResponse(error.statusCode, error.detail);
+  }
+}
+
+function errorResponse(status: number, detail: unknown, headers: Record<string, string> = {}): Response {
+  const response = jsonResponse({ detail }, { status, headers });
+  return toBrowserResponse({ status, headers: [...response.headers], body: response.body });
+}
+
+/** Let the engine of the requesting page answer. A request without a page cannot use any session. */
+async function askEngine(event: FetchEvent, url: URL): Promise<Response> {
+  const { request } = event;
+  const client = event.clientId ? await scope.clients.get(event.clientId) : undefined;
+  const page = client?.type === "window" ? client : (await scope.clients.matchAll({ type: "window" }))[0];
+  if (!page) return errorResponse(503, "Lumina Studio is not open in any tab.");
+  const hasBody = !["GET", "HEAD"].includes(request.method);
+  const message: ServiceWorkerOutput = {
+    type: "api-request",
+    request: {
+      method: request.method,
+      url: url.pathname + url.search,
+      headers: [...request.headers],
+      body: hasBody ? { kind: "blob", blob: await request.blob() } : null,
+    },
+  };
+  const { port1, port2 } = new MessageChannel();
+  const reply = new Promise<ServiceWorkerReply>((resolve) => {
+    port1.onmessage = ({ data }: MessageEvent<ServiceWorkerReply>) => resolve(data);
+  });
+  page.postMessage(message, [port2]);
+  const result = await reply;
+  port1.close();
+  return "error" in result ? errorResponse(503, result.error) : toBrowserResponse(result.response);
+}
+
+async function api(event: FetchEvent, url: URL): Promise<Response> {
+  const { request } = event;
+  const path = decode(url.pathname);
+  const fileId = /^\/api\/files\/([^/]+)$/.exec(path)?.[1];
+  if (fileId !== undefined) {
+    // As in upstream, the file route only accepts GET.
+    if (request.method !== "GET") return errorResponse(405, "Method Not Allowed", { Allow: "GET" });
+    return registeredFile(fileId, request);
+  }
+  if (path.startsWith("/api/system/machine-registry/assets/")) {
+    if (request.method !== "GET") return errorResponse(405, "Method Not Allowed", { Allow: "GET" });
+    if (manifest && Object.hasOwn(manifest.files, path)) return site(event, url);
+    if (!manifest) return fetch(request);
+    return errorResponse(404, "Machine registry asset not found");
+  }
+  return askEngine(event, url);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Events
+
+scope.addEventListener("install", (event) => {
+  // Do not call `skipWaiting()`: a new version starts after all tabs with the old version were closed.
+  if (manifest) event.waitUntil(installAppFiles(manifest));
+});
+
+scope.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    if (manifest) await deleteOldAppFiles(manifest);
+    await scope.clients.claim();
+  })());
+});
+
+scope.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+  if (url.origin !== location.origin) return;
+  event.respondWith((async () => {
+    const response = isApiPath(url.pathname) ? await api(event, url) : await site(event, url);
+    return withIsolation(response, event.request);
+  })());
+});
+
+scope.addEventListener("message", (event: ExtendableMessageEvent) => {
+  const message = event.data as ServiceWorkerInput;
+  if (message?.type !== "close-session") return;
+  event.waitUntil((async () => {
+    const text = typeof message.body === "string" ? message.body : await message.body.text();
+    const request = SessionRequest.safeParse(JSON.parse(text));
+    if (request.issues !== null) return;
+    const { session_id: sessionId, keep_file_ids: keepFileIds } = request.value;
+    await withRegistry(async (registry) => {
+      const kept = await keepSessionFiles(registry, sessionId, keepFileIds);
+      await registry.cleanupSessionExcept(sessionId, new Set(kept.map((entry) => entry.file_id)));
+    });
+  })().catch(() => undefined));
+});

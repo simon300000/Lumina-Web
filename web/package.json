@@ -5,12 +5,17 @@
   "version": "2.0.1",
   "type": "module",
   "scripts": {
+    "dev": "pnpm --dir ../upstream/frontend exec vite --config ../../web/vite.config.ts",
+    "build": "pnpm --dir ../upstream/frontend exec vite build --config ../../web/vite.config.ts",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@resvg/resvg-wasm": "2.6.2",
     "@types/node": "^25.3.3",
+    "fake-indexeddb": "6.2.5",
     "typescript": "~5.8.3",
     "vite": "~6.4.6",
     "vitest": "^4.1.12"
