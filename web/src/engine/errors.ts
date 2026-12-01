@@ -184,6 +184,13 @@ registerError("InvalidOperation", InvalidOperation);
 export class RuntimeError extends BuiltinError {}
 registerError("RuntimeError", RuntimeError);
 
+export class SystemError extends BuiltinError {}
+registerError("SystemError", SystemError);
+
+/** Python's UserWarning, for filters that turn warnings into errors. */
+export class UserWarning extends BuiltinError {}
+registerError("UserWarning", UserWarning);
+
 export class NotImplementedError extends RuntimeError {}
 registerError("NotImplementedError", NotImplementedError);
 

@@ -1,16 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND BSD-3-Clause
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
-// numpy.sum, mean, std, average, dot and linalg.norm. Results are bit-identical to NumPy 2.5.5 on
-// macOS arm64, except for long vectors in dot() and norm() without an axis.
+// numpy.sum, mean, std, average, add.reduceat, cross, dot, matmul, linalg.norm and
+// einsum("ij,ij->i"). Results are bit-identical to NumPy 2.5.5 on macOS arm64, except for matmul() and for long vectors in dot() and
+// norm() without an axis.
 //
 // The order of the additions is visible in the results. It depends on the memory layout of the
 // input, not only on the axis, so pass the layout that the array has in NumPy.
 //
 // Ported from NumPy 2.5.5 (https://github.com/numpy/numpy), numpy/_core/src/:
-// umath/{loops_utils.h.src,reduction.c} and multiarray/{nditer_constr.c,nditer_api.c};
+// umath/{loops_utils.h.src,reduction.c,ufunc_object.c} and
+// multiarray/{nditer_constr.c,nditer_api.c,einsum_sumprod.c.src};
 // numpy/_core/_methods.py, numpy/lib/_function_base_impl.py and numpy/linalg/_linalg.py:
 // Copyright (c) 2005-2025, NumPy Developers. BSD-3-Clause, see THIRD_PARTY_NOTICES.md.
 
+import { fma } from "./fma.ts";
 import type { NumberArray } from "./types.ts";
 
 /** Strides and the offset count elements, not bytes. Without strides the array is in C order. */
@@ -148,14 +151,15 @@ function coalesceAxes(axes: readonly Axis[]): Axis[] {
 
 /**
  * npyiter_find_buffering_setup, for an output that never needs a buffer. `outer` is the axis that
- * the inner loops are repeated along, and `core` is the number of elements below it.
+ * the inner loops are repeated along, and `core` is the number of elements below it. With `cast`, NumPy
+ * converts the input in its buffer.
  */
-function planLoops(axes: readonly Axis[]) {
-  let cost = 1;
+function planLoops(axes: readonly Axis[], cast: boolean) {
+  let cost = cast ? 2 : 1;
   let size = axes[0].size;
   let outer = 0;
   let core = 1;
-  let bestCost = 1;
+  let bestCost = cost;
   let bestSize = size;
   let reduceAxis = 0;
   let outSingle = 1; // the number of axes that one stride can cover
@@ -171,7 +175,7 @@ function planLoops(axes: readonly Axis[]) {
     }
     if (inputSingle === d) {
       if (previous.input * previous.size === axis.input) inputSingle++;
-      else cost++;
+      else if (!cast) cost++;
     }
     const below = size;
     size *= axis.size;
@@ -185,8 +189,8 @@ function planLoops(axes: readonly Axis[]) {
   }
   const usesReduce = reduceAxis !== 0 && outer === reduceAxis;
   const inputRepeats = usesReduce
-    && (inputSingle === outer || (axes[outer].input === 0 && inputSingle <= outer));
-  const buffered = inputSingle + (inputRepeats ? 1 : 0) <= outer;
+    && ((inputSingle === outer && !cast) || (axes[outer].input === 0 && inputSingle <= outer));
+  const buffered = cast || inputSingle + (inputRepeats ? 1 : 0) <= outer;
   if (buffered && bestSize > BUFFER_SIZE) bestSize = core * Math.floor(BUFFER_SIZE / core);
   return { core, outer, usesReduce, buffered, loopSize: bestSize };
 }
@@ -221,7 +225,7 @@ function addReduce(a: NdArray, reduced: readonly boolean[]): FloatArray {
   const kept = axes.filter((axis) => axis.out !== 0);
 
   axes = coalesceAxes(axes);
-  const { core, outer, usesReduce, buffered, loopSize } = planLoops(axes);
+  const { core, outer, usesReduce, buffered, loopSize } = planLoops(axes, !(data instanceof Float32Array || data instanceof Float64Array));
   const [inner] = axes;
   const origin = a.offset ?? 0;
   const inputAt = (index: number) => {
@@ -343,16 +347,29 @@ function squares(a: NdArray, reduced: readonly boolean[], means?: FloatArray): N
   return { data: out, shape, strides };
 }
 
+/** Throws if the numbers added for a result can exceed 2**53, so that it might not be exact. */
+function checkExact(a: NdArray, reduced: readonly boolean[]): void {
+  const { data, shape } = a;
+  if (data instanceof Float32Array || data instanceof Float64Array) return;
+  const count = shape.reduce((product, n, i) => (reduced[i] ? product * n : product), 1);
+  if (count * 2 ** (8 * data.BYTES_PER_ELEMENT) <= 2 ** 53) return;
+  if (addReduce({ ...a, data: Float64Array.from(data, Math.abs) }, reduced).some((x) => x >= 2 ** 53)) {
+    throw new RangeError("the integer sum may be too large for a number");
+  }
+}
+
 const toResult = <A extends Axes>(out: FloatArray, axis: A) => (axis === undefined ? out[0] : out) as Result<A>;
 
 /**
  * numpy.sum(a, axis). A flat array is contiguous and one-dimensional. Without an axis the result is
  * a number. Otherwise it is in C order: Float32Array for float32 input, Float64Array for the rest.
- * Integer and bool (0 or 1) sums must stay below 2**53.
+ * Integer and bool (0 or 1) sums that might not be exact as a number throw a RangeError.
  */
 export function sum<A extends Axes = undefined>(a: NumberArray | NdArray, axis?: A): Result<A> {
   const array = asArray(a);
-  return toResult(addReduce(array, reducedAxes(array, axis)), axis as A);
+  const reduced = reducedAxes(array, axis);
+  checkExact(array, reduced);
+  return toResult(addReduce(array, reduced), axis as A);
 }
 
 /** numpy.mean(a, axis), with the same arguments and result types as sum(). Empty input gives NaN. */
@@ -407,5 +424,94 @@ export function norm(a: NumberArray | NdArray, axis?: number): number | FloatArr
   const reduced = reducedAxes(a, axis);
   const out = addReduce(squares(a, reduced), reduced);
   for (let i = 0; i < out.length; i++) out[i] = Math.sqrt(out[i]);
+  return out;
+}
+
+/**
+ * numpy.cross(a, b) of contiguous rows of 3 values. One vector of 3 values is used for all rows of the
+ * other array. Float32Array if both are, as in NumPy.
+ */
+export function cross(a: FloatArray, b: FloatArray): FloatArray {
+  const length = Math.max(a.length, b.length);
+  const single = a instanceof Float32Array && b instanceof Float32Array;
+  const out = single ? new Float32Array(length) : new Float64Array(length);
+  const round = single ? Math.fround : (x: number) => x;
+  const stepA = a.length === 3 ? 0 : 3;
+  const stepB = b.length === 3 ? 0 : 3;
+  for (let i = 0, p = 0, q = 0; i < length; i += 3, p += stepA, q += stepB) {
+    out[i] = round(a[p + 1] * b[q + 2]) - round(a[p + 2] * b[q + 1]);
+    out[i + 1] = round(a[p + 2] * b[q]) - round(a[p] * b[q + 2]);
+    out[i + 2] = round(a[p] * b[q + 1]) - round(a[p + 1] * b[q]);
+  }
+  return out;
+}
+
+/**
+ * a @ b, where `inner` is the last size of `a` and the first size of `b`. Both are flat and in C order,
+ * and so is the result: Float32Array if both are, as in NumPy. A vector counts as one row of `a` or
+ * one column of `b`. Only the last digits can differ from Apple's Accelerate, which NumPy uses: its order
+ * depends on the shape. This is its usual one, with fused products. Integers are not supported.
+ */
+export function matmul(a: FloatArray, b: FloatArray, inner: number): FloatArray {
+  const rows = a.length / inner;
+  const cols = b.length / inner;
+  const single = a instanceof Float32Array && b instanceof Float32Array;
+  const out = single ? new Float32Array(rows * cols) : new Float64Array(rows * cols);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      let total = a[r * inner] * b[c];
+      if (single) total = Math.fround(total);
+      for (let k = 1; k < inner; k++) {
+        const x = a[r * inner + k];
+        const y = b[k * cols + c];
+        // A product of two float32 values is exact in float64.
+        total = single ? Math.fround(x * y + total) : fma(x, y, total);
+      }
+      out[r * cols + c] = total;
+    }
+  }
+  return out;
+}
+
+/**
+ * numpy.einsum("ij,ij->i", a, b) of contiguous float64 rows of 2 or 3 values. One row is used for all rows
+ * of the other array. For "ijk,ijk->ij", pass the flat rows. Other sizes and types are not supported.
+ */
+export function rowDots(a: Float64Array, b: Float64Array, cols: 2 | 3): Float64Array {
+  if (cols !== 2 && cols !== 3) throw new RangeError("rowDots() only supports rows of 2 or 3 values");
+  const out = new Float64Array(Math.max(a.length, b.length) / cols);
+  const stepA = a.length === cols ? 0 : cols;
+  const stepB = b.length === cols ? 0 : cols;
+  for (let i = 0, p = 0, q = 0; i < out.length; i++, p += stepA, q += stepB) {
+    // NumPy adds in two lanes: values 0 and 2, and value 1.
+    const first = a[p] * b[q];
+    out[i] = (cols === 3 ? fma(a[p + 2], b[q + 2], first) : first) + a[p + 1] * b[q + 1];
+  }
+  return out;
+}
+
+/**
+ * numpy.add.reduceat(a, starts, axis=0) of a float64 (N, cols) array in C order. Each segment goes from its
+ * start to the next one, and the last segment to the end. The starts must increase strictly and be valid rows.
+ */
+export function addReduceat(a: Float64Array, starts: ArrayLike<number>, cols: number): Float64Array {
+  const rows = a.length / cols;
+  if (!(a instanceof Float64Array) || !Number.isInteger(rows) || starts.length === 0) {
+    throw new RangeError("addReduceat() needs float64 rows and at least one start");
+  }
+  for (let s = 0, previous = -1; s < starts.length; previous = starts[s++]) {
+    if (!(Number.isInteger(starts[s]) && starts[s] > previous && starts[s] < rows)) {
+      throw new RangeError("addReduceat() needs starts that increase strictly and are valid rows");
+    }
+  }
+  const out = new Float64Array(starts.length * cols);
+  for (let s = 0; s < starts.length; s++) {
+    const start = starts[s];
+    const others = (s + 1 < starts.length ? starts[s + 1] : rows) - start - 1;
+    for (let c = 0; c < cols; c++) {
+      // Not one pairwise sum: the first value is added last.
+      out[s * cols + c] = a[start * cols + c] + pairwiseSum(a, (start + 1) * cols + c, others, cols);
+    }
+  }
   return out;
 }

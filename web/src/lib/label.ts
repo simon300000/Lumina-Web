@@ -4,7 +4,6 @@
 // ni_measure.c (find_objects) and ni_morphology.c (Euclidean feature transform). Only what upstream uses.
 // OpenCV's connectedComponents numbers components differently; use web/src/wasm/opencv.ts for that.
 
-import { MemoryError } from '../engine/errors.ts';
 import { NARROW_MAX, NarrowArray, WideArray } from './label_limits.ts';
 import { ArrayMemoryError, ReservedArrays, type ReserveMemory } from './reserve.ts';
 
@@ -49,7 +48,7 @@ export function label(
   try {
     labels = arrays.create(type, mask.length, () => new ArrayMemoryError(shape, dtype));
     const count = assignLabels(mask, shape, labels, type, maxLabel, arrays);
-    arrays.release(1); // merge, which nothing refers to any more
+    arrays.keep(labels);
     return { labels, count, dtype };
   } catch (e) {
     labels = undefined;
@@ -58,7 +57,7 @@ export function label(
   }
 }
 
-/** Fills labels, which is the first of the reserved arrays, and leaves merge as the second one. */
+/** Fills labels and returns the number of components. */
 function assignLabels(
   mask: ArrayLike<number>,
   [depth, height, width]: Shape3,
@@ -69,7 +68,7 @@ function assignLabels(
 ): number {
   const plane = height * width;
   // Working labels; merge[i] <= i, and equal labels have the same root.
-  let merge = arrays.create(type, Math.min(1024, maxLabel + 1), () => new MemoryError());
+  let merge = arrays.create(type, Math.min(1024, maxLabel + 1));
   let next = 1;
 
   const union = (a: number, b: number): number => {
@@ -102,8 +101,11 @@ function assignLabels(
         if (west) current = current && current !== west ? union(current, west) : west;
         if (!current) {
           if (next === merge.length) {
-            merge = enlarge(merge, type, Math.min(merge.length * 2, maxLabel + 1), arrays);
-            arrays.release(1); // the old merge
+            // SciPy does not check whether this allocation failed.
+            const old = merge;
+            merge = arrays.create(type, Math.min(old.length * 2, maxLabel + 1));
+            merge.set(old);
+            arrays.release(old);
           }
           current = next++;
           merge[current] = current;
@@ -116,14 +118,8 @@ function assignLabels(
   let count = 0;
   for (let l = 1; l < next; l++) merge[l] = merge[l] === l ? ++count : merge[merge[l]];
   for (let k = 0; k < labels.length; k++) labels[k] = merge[labels[k]];
+  arrays.release(merge);
   return count;
-}
-
-function enlarge(merge: IntegerArray, type: IntegerArrayType, length: number, arrays: ReservedArrays): IntegerArray {
-  // SciPy does not check whether this allocation failed.
-  const larger = arrays.create(type, length, () => new MemoryError());
-  larger.set(merge);
-  return larger;
 }
 
 /**
@@ -137,15 +133,17 @@ export function findObjects(labels: IntegerArray, shape: Shape3, reserve?: Reser
   for (let k = 0; k < labels.length; k++) if (labels[k] > count) count = labels[k];
   const arrays = new ReservedArrays(reserve);
   try {
-    const bounds = arrays.create(integerType(Math.max(...shape)), count * 6, () => new MemoryError());
-    return fillBounds(bounds.fill(-1), labels, depth, height, width);
+    const bounds = arrays.create(integerType(Math.max(...shape)), count * 6);
+    fillBounds(bounds.fill(-1), labels, depth, height, width);
+    arrays.keep(bounds);
+    return bounds;
   } catch (e) {
     arrays.releaseAll();
     throw e;
   }
 }
 
-function fillBounds(bounds: IntegerArray, labels: IntegerArray, depth: number, height: number, width: number): IntegerArray {
+function fillBounds(bounds: IntegerArray, labels: IntegerArray, depth: number, height: number, width: number): void {
   let i = 0;
   for (let z = 0; z < depth; z++) {
     for (let y = 0; y < height; y++) {
@@ -170,7 +168,6 @@ function fillBounds(bounds: IntegerArray, labels: IntegerArray, depth: number, h
       }
     }
   }
-  return bounds;
 }
 
 /**
