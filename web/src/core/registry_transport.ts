@@ -10,8 +10,10 @@
  * cookies, auth or `If-None-Match`; every request is anonymous), and `fetch_catalog` for a live Registry (ETag,
  * paging, backup origin, tokens). The static branch of `fetch_catalog` is `public_catalog.fetchStaticCatalog`.
  */
-import { RuntimeError, ValueError, registerError } from "../engine/errors";
-import { ConnectError, HTTPStatusError, ReadError, RemoteProtocolError, TimeoutException } from "./http_client";
+import { RuntimeError, TimeoutError, ValueError, registerError } from "../engine/errors";
+import {
+  ConnectError, ConnectTimeout, HTTPStatusError, ReadError, ReadTimeout, RemoteProtocolError,
+} from "./http_client";
 import { urljoin } from "./python_url";
 import { urlsplit } from "./url_netloc";
 
@@ -23,7 +25,7 @@ type Origin = [scheme: string, hostname: string | null, port: number | null];
 
 function origin(url: string): Origin {
   const parsed = urlsplit(url);
-  return [parsed.scheme, parsed.hostname, parsed.port ?? (parsed.scheme === "https" ? 443 : 80)];
+  return [parsed.scheme, parsed.hostname, parsed.port || (parsed.scheme === "https" ? 443 : 80)];
 }
 
 export function validBase(url: string): boolean {
@@ -77,8 +79,10 @@ export function retryable(error: unknown): boolean {
       return status === 408 || status === 429 || (status >= 500 && status <= 599);
     }
     if (
-      cause instanceof TimeoutException ||
+      cause instanceof TimeoutError ||
       cause instanceof ConnectError ||
+      cause instanceof ConnectTimeout ||
+      cause instanceof ReadTimeout ||
       cause instanceof ReadError ||
       cause instanceof RemoteProtocolError
     ) {
@@ -101,8 +105,16 @@ export async function readWithFallback<T>(options: {
   action: (base: string) => Promise<T>;
   retryPrimary?: boolean;
 }): Promise<T> {
+  const read = async (): Promise<T> => {
+    try {
+      return await options.action(options.primary);
+    } catch (error) {
+      if (error instanceof TimeoutError) throw new ReadTimeout(error.message, { cause: error });
+      throw error;
+    }
+  };
   try {
-    return await options.action(options.primary);
+    return await read();
   } catch (error) {
     if (!retryable(error)) throw error;
     if (!options.retryPrimary) throw error;
@@ -111,6 +123,6 @@ export async function readWithFallback<T>(options: {
       throw error;
     }
     await sleep(250);
-    return options.action(options.primary);
+    return read();
   }
 }

@@ -8,7 +8,7 @@
  * newer schema stay as they were. Account endpoints stay independent.
  */
 import { getValue, setValue } from "../engine/db";
-import { AttributeError, ValueError } from "../engine/errors";
+import { AttributeError, OSError, PyTypeError, ValueError } from "../engine/errors";
 import { isPySpace, pyStrip, pyTypeName } from "../lib/py_builtins";
 import { type JsonValue, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
 import { urlsplit } from "./url_netloc";
@@ -24,6 +24,9 @@ export interface SourcePreferences {
 const textBytes = (text: string) => new TextEncoder().encode(text).length;
 
 export function normalizeSource(mode: unknown, mirrorUrl: unknown = ""): SourcePreferences {
+  // Python: `mode not in {…}` needs a hashable value.
+  const type = pyTypeName(mode);
+  if (type === "list" || type === "dict") throw new PyTypeError(`unhashable type: '${type}'`);
   if (typeof mode !== "string" || !["default", "github", "mirror"].includes(mode)) {
     throw new ValueError("Choose the default source, GitHub or a static mirror.");
   }
@@ -58,12 +61,22 @@ export function normalizeSource(mode: unknown, mirrorUrl: unknown = ""): SourceP
   return { mode, mirror_url: value };
 }
 
-async function readText(): Promise<string | undefined> {
-  return getValue<string>(SOURCES_KEY);
+/** IndexedDB reports most failures as a `DOMException`. File access of upstream raises `OSError`. */
+async function storage<T>(operation: Promise<T>): Promise<T> {
+  try {
+    return await operation;
+  } catch (error) {
+    if (error instanceof DOMException) throw new OSError(error.message, { cause: error });
+    throw error;
+  }
 }
 
+/** `except (OSError, ValueError, TypeError, AttributeError)` */
+const isSettingsError = (error: unknown) =>
+  error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError || error instanceof AttributeError;
+
 export async function sourcePreferences(): Promise<SourcePreferences> {
-  const text = await readText();
+  const text = await storage(getValue<string>(SOURCES_KEY));
   if (text === undefined) return normalizeSource("default");
   if (textBytes(text) > MAX_BYTES) throw new ValueError("Resource source settings exceed the supported size.");
   const data = pyJsonLoads(text) as JsonValue;
@@ -84,7 +97,7 @@ export async function effectivePreferences(): Promise<SourcePreferences> {
   try {
     return await sourcePreferences();
   } catch (error) {
-    if (error instanceof ValueError || error instanceof AttributeError) return normalizeSource("default");
+    if (isSettingsError(error)) return normalizeSource("default");
     throw error;
   }
 }
@@ -92,7 +105,7 @@ export async function effectivePreferences(): Promise<SourcePreferences> {
 export async function saveSourcePreferences(mode: string, mirrorUrl = ""): Promise<SourcePreferences> {
   const value = normalizeSource(mode, mirrorUrl);
   await sourcePreferences(); // Preserve unknown/newer schemas rather than overwrite them.
-  await setValue(SOURCES_KEY, pyJsonDumps({ schema_version: 1, ...value }));
+  await storage(setValue(SOURCES_KEY, pyJsonDumps({ schema_version: 1, ...value })));
   return value;
 }
 
@@ -100,7 +113,7 @@ export async function sourceSettingsStatus(): Promise<SourcePreferences & { erro
   try {
     return { ...(await sourcePreferences()), error: null };
   } catch (error) {
-    if (error instanceof ValueError || error instanceof AttributeError) {
+    if (isSettingsError(error)) {
       return { ...normalizeSource("default"), error: "invalid_settings" };
     }
     throw error;

@@ -11,15 +11,15 @@
  * browser checks the document itself with `cache: "no-cache"`. A document is read with `pyJsonLoads`, so floats
  * such as `1.0` keep their type, and the cache keeps the JSON text.
  */
-import { UnicodeDecodeError, ValueError } from "../engine/errors";
-import { isPySpace, pyCasefold, pyInt } from "../lib/py_builtins";
+import { JSONDecodeError, PyTypeError, UnicodeDecodeError, ValueError } from "../engine/errors";
+import { isPySpace, pyCasefold, pyInt, pyTypeName } from "../lib/py_builtins";
 import { type JsonValue, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
 import { sha256Hex } from "./download";
 import { ResponseTooLargeError, publicGet, type HTTPError } from "./http_client";
 import { PUBLIC_CHANNELS } from "./public_resources";
-import { type CatalogResponse, CatalogSnapshot, parseIso } from "./registry_catalog_cache";
+import { type CatalogResponse, CatalogSnapshot, encodeUtf8, jsonResponseBody, parseIso } from "./registry_catalog_cache";
 import { retryable, readWithFallback, validBase } from "./registry_transport";
-import { decodeUtf8 } from "./single_stage/python_support";
+import { toInt } from "./single_stage/python_support";
 
 export const MAX_JSON_BYTES = 8 * 1024 * 1024;
 const CACHE_SECONDS = 300;
@@ -30,40 +30,75 @@ export interface DocumentResponse {
   headers: { cached: boolean; fetchedAt: string | null };
 }
 
-/** `json.loads(bytes)`: UTF-8 (with or without BOM), UTF-16 and UTF-32 are detected like `json.detect_encoding`. */
+/** `bytes.decode("utf-8", "surrogatepass")`, with the same error as CPython. */
+function decodeUtf8(bytes: Uint8Array): string {
+  try {
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+  } catch {
+    // Find the surrogates or the bad bytes below.
+  }
+  let text = "";
+  let done = 0;
+  const decodeUntil = (end: number) => new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes.subarray(done, end));
+  for (let start = 0; start < bytes.length; ) {
+    const lead = bytes[start];
+    const size = lead < 0x80 ? 1 : lead < 0xc2 ? 0 : lead < 0xe0 ? 2 : lead < 0xf0 ? 3 : lead < 0xf5 ? 4 : 0;
+    if (size === 0) throw new UnicodeDecodeError("utf-8", bytes, start, start + 1, "invalid start byte");
+    const [second, third] = [bytes[start + 1], bytes[start + 2]];
+    if (lead === 0xed && second >= 0xa0 && second <= 0xbf && third >= 0x80 && third <= 0xbf) {
+      text += decodeUntil(start) + String.fromCharCode(0xd000 | ((second & 0x3f) << 6) | (third & 0x3f));
+      start += 3;
+      done = start;
+      continue;
+    }
+    for (let offset = 1; offset < size; offset++) {
+      const position = start + offset;
+      if (position >= bytes.length) {
+        throw new UnicodeDecodeError("utf-8", bytes, start, bytes.length, "unexpected end of data");
+      }
+      // The second byte also rules out overlong forms, surrogates and values above U+10FFFF.
+      const low = offset > 1 ? 0x80 : lead === 0xe0 ? 0xa0 : lead === 0xf0 ? 0x90 : 0x80;
+      const high = offset > 1 ? 0xbf : lead === 0xed ? 0x9f : lead === 0xf4 ? 0x8f : 0xbf;
+      if (bytes[position] < low || bytes[position] > high) {
+        throw new UnicodeDecodeError("utf-8", bytes, start, position, "invalid continuation byte");
+      }
+    }
+    start += size;
+  }
+  return text + decodeUntil(bytes.length);
+}
+
+/** `bytes.decode("utf-16" or "utf-32", "surrogatepass")` from `from`, after the byte order mark. */
+function decodeUnits(bytes: Uint8Array, size: 2 | 4, littleEndian: boolean, from: number): string {
+  const encoding = `utf-${size * 8}-${littleEndian ? "le" : "be"}`;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const end = bytes.length - ((bytes.length - from) % size);
+  const parts: string[] = [];
+  for (let at = from; at < end; at += size) {
+    const code = size === 2 ? view.getUint16(at, littleEndian) : view.getUint32(at, littleEndian);
+    if (code > 0x10ffff) {
+      throw new UnicodeDecodeError(encoding, bytes, at, at + 4, "code point not in range(0x110000)");
+    }
+    parts.push(size === 2 ? String.fromCharCode(code) : String.fromCodePoint(code));
+  }
+  if (end < bytes.length) throw new UnicodeDecodeError(encoding, bytes, end, bytes.length, "truncated data");
+  return parts.join("");
+}
+
+/** The text that `json.loads(bytes)` reads. The encoding is found like in `json.detect_encoding`. */
 export function decodeJsonBytes(b: Uint8Array): string {
   const startsWith = (...bytes: number[]) => bytes.every((value, index) => b[index] === value);
-  const utf32 = (littleEndian: boolean, from: number) => {
-    if ((b.length - from) % 4 !== 0) throw new UnicodeDecodeError("utf-32", b, b.length - ((b.length - from) % 4), b.length, "truncated data");
-    const view = new DataView(b.buffer, b.byteOffset, b.byteLength);
-    let text = "";
-    for (let at = from; at < b.length; at += 4) {
-      const code = view.getUint32(at, littleEndian);
-      if (code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)) {
-        throw new UnicodeDecodeError("utf-32", b, at, at + 4, "code point not in range(0x110000)");
-      }
-      text += String.fromCodePoint(code);
-    }
-    return text;
-  };
-  const utf16 = (label: "utf-16le" | "utf-16be", from: number) => {
-    try {
-      return new TextDecoder(label, { fatal: true, ignoreBOM: true }).decode(b.subarray(from));
-    } catch {
-      throw new UnicodeDecodeError("utf-16", b, from, b.length, "illegal encoding");
-    }
-  };
-  if (startsWith(0xff, 0xfe, 0, 0)) return utf32(true, 4);
-  if (startsWith(0, 0, 0xfe, 0xff)) return utf32(false, 4);
-  if (startsWith(0xff, 0xfe)) return utf16("utf-16le", 2);
-  if (startsWith(0xfe, 0xff)) return utf16("utf-16be", 2);
+  if (startsWith(0xff, 0xfe, 0, 0)) return decodeUnits(b, 4, true, 4);
+  if (startsWith(0, 0, 0xfe, 0xff)) return decodeUnits(b, 4, false, 4);
+  if (startsWith(0xff, 0xfe)) return decodeUnits(b, 2, true, 2);
+  if (startsWith(0xfe, 0xff)) return decodeUnits(b, 2, false, 2);
   if (startsWith(0xef, 0xbb, 0xbf)) return decodeUtf8(b.subarray(3));
   if (b.length >= 4) {
-    if (!b[0]) return b[1] ? utf16("utf-16be", 0) : utf32(false, 0);
-    if (!b[1]) return b[2] || b[3] ? utf16("utf-16le", 0) : utf32(true, 0);
+    if (!b[0]) return b[1] ? decodeUnits(b, 2, false, 0) : decodeUnits(b, 4, false, 0);
+    if (!b[1]) return b[2] || b[3] ? decodeUnits(b, 2, true, 0) : decodeUnits(b, 4, true, 0);
   } else if (b.length === 2) {
-    if (!b[0]) return utf16("utf-16be", 0);
-    if (!b[1]) return utf16("utf-16le", 0);
+    if (!b[0]) return decodeUnits(b, 2, false, 0);
+    if (!b[1]) return decodeUnits(b, 2, true, 0);
   }
   return decodeUtf8(b);
 }
@@ -101,7 +136,7 @@ async function validateDocument(body: unknown, suffix: string, expectedSha256: s
   }
   if (expectedSha256) {
     const canonical = pyJsonDumps(body, { ensureAscii: false, sortKeys: true, separators: [",", ":"] });
-    if ((await sha256Hex(new TextEncoder().encode(canonical))) !== expectedSha256) {
+    if ((await sha256Hex(encodeUtf8(canonical))) !== expectedSha256) {
       throw new ValueError("Public LUT preview checksum mismatch");
     }
   }
@@ -140,11 +175,8 @@ export async function readDocument(options: {
 
   const request = async (source: string): Promise<DocumentResponse> => {
     let bytes: Uint8Array<ArrayBuffer>;
-    let etag: string | null = null;
     try {
-      const got = await publicGet(source + suffix, { maxBytes: MAX_JSON_BYTES, timeoutMs: 20_000 });
-      bytes = got.body;
-      etag = got.headers.get("etag");
+      bytes = (await publicGet(source + suffix, { maxBytes: MAX_JSON_BYTES, timeoutMs: 20_000 })).body;
     } catch (error) {
       if (error instanceof ResponseTooLargeError) {
         throw new ValueError("Public catalog document exceeds maximum size", { cause: error });
@@ -152,11 +184,13 @@ export async function readDocument(options: {
       throw error;
     }
     const text = decodeJsonBytes(bytes);
+    // `json.loads(bytes)` does not look for a second byte order mark like `json.loads(str)`.
+    if (text.startsWith("\ufeff")) throw new JSONDecodeError("Expecting value", text, 0);
     const body = pyJsonLoads(text);
     await validateDocument(body, suffix, expectedSha256);
     const result: DocumentResponse = { body, headers: { cached: false, fetchedAt: null } };
-    if (snapshot && (await snapshot.store(text, etag))) return snapshot.response(false) ?? result;
-    return result;
+    await snapshot?.store(text);
+    return snapshot?.response(false) ?? result;
   };
 
   try {
@@ -245,7 +279,12 @@ export async function fetchStaticCatalog(options: {
       }
       return artwork;
     };
-    const visible = entries.filter((row) => previewIds.has(row.lut_id));
+    const visible = entries.filter((row) => {
+      // Python: `row.get("lut_id") in preview_ids` needs a hashable value.
+      const type = pyTypeName(row.lut_id);
+      if (type === "list" || type === "dict") throw new PyTypeError(`unhashable type: '${type}'`);
+      return previewIds.has(row.lut_id);
+    });
     // At most four requests at once, started in catalog order, like ThreadPoolExecutor(max_workers=4).map.
     const settled: PromiseSettledResult<Dict | null>[] = new Array(visible.length);
     let next = 0;
@@ -268,9 +307,10 @@ export async function fetchStaticCatalog(options: {
     payload = { previews };
   } else {
     const offsetText = first("offset") ?? "0";
-    const start = Math.max(0, Number(pyInt(offsetText)));
-    const limit = first("limit") !== undefined ? Number(pyInt(first("limit")!)) : null;
-    const page = limit === null ? entries.slice(start) : entries.slice(start, start + limit);
+    const offset = pyInt(offsetText);
+    const start = offset > 0n ? toInt(offset) : 0;
+    const limit = first("limit") !== undefined ? toInt(pyInt(first("limit")!)) : null;
+    const page = limit === null ? entries.slice(Number(start)) : entries.slice(Number(start), Number(start) + Number(limit));
     payload = {
       [key]: page, total: entries.length, total_count: entries.length, count: page.length, offset: start, limit,
       schema_version: "1.0", channels: [...channels],
@@ -278,17 +318,17 @@ export async function fetchStaticCatalog(options: {
   }
   payload.provider = "github";
   payload.snapshot_at = body.generated_at ?? null;
-  return { body: payload, headers: response.headers };
+  return { body: jsonResponseBody(payload), headers: response.headers };
 }
 
 /** Python `a != b` for JSON values (1 == 1.0 == True). */
 function sameValue(a: unknown, b: unknown): boolean {
   if (a instanceof PyFloat) a = a.value;
   if (b instanceof PyFloat) b = b.value;
-  if (typeof a === "bigint") a = Number(a);
-  if (typeof b === "bigint") b = Number(b);
   if (typeof a === "boolean") a = Number(a);
   if (typeof b === "boolean") b = Number(b);
+  // `==` compares a bigint and a number exactly, like Python.
+  if (typeof a === "bigint" || typeof b === "bigint") return typeof a !== "string" && typeof b !== "string" && a == b;
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => sameValue(v, b[i]));
   if (isDict(a) && isDict(b)) {
     const keys = Object.keys(a);

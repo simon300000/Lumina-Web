@@ -12,8 +12,9 @@
  * listings with a generation counter in SQLite) and the `group` argument.
  */
 import { prefixRange, transaction } from "../engine/db";
-import { RuntimeError, registerError } from "../engine/errors";
-import { type JsonValue, pyJsonLoads } from "../lib/python_json";
+import { RuntimeError, UnicodeEncodeError, registerError } from "../engine/errors";
+import { pyStr } from "../lib/py_builtins";
+import { type JsonValue, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
 import { isoformatUtc } from "./single_stage/python_support";
 
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -23,7 +24,6 @@ export interface CatalogRow {
   key: string;
   dir: string;
   url: string;
-  etag: string | null;
   body_text: string;
   fetched_at: string;
   params: unknown;
@@ -46,9 +46,50 @@ export async function catalogSourceScope(source: string, channels: readonly stri
   return Array.from(signature, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** `datetime.fromisoformat(...)` of what `isoformatUtc` writes, in milliseconds. NaN when it is not valid. */
+const ISO_DATE = "(\\d{4})(?:(-?)(\\d\\d)\\2(\\d\\d)|(-?)W(\\d\\d)(?:\\5([1-7]))?)";
+const ISO_TIME = "([01]\\d|2[0-3])(?:(:?)([0-5]\\d)(?:\\9([0-5]\\d)(?:[.,](\\d+))?)?)?";
+const ISO_ZONE = "(?:Z|([+-])([01]\\d|2[0-3])(?::?([0-5]\\d)(?::?([0-5]\\d))?)?)";
+const ISO = new RegExp(`^${ISO_DATE}.${ISO_TIME}${ISO_ZONE}$`, "su");
+
+/**
+ * `datetime.fromisoformat(value)` in milliseconds, with microseconds as a fraction. NaN when it is not valid or has
+ * no time zone, which upstream cannot compare with the current time.
+ */
 export function parseIso(value: unknown): number {
-  return typeof value === "string" ? Date.parse(value) : Number.NaN;
+  const match = typeof value === "string" ? ISO.exec(value) : null;
+  if (!match) return Number.NaN;
+  const number = (index: number) => Number(match[index] ?? 0);
+  let date: number;
+  if (match[6] === undefined) {
+    date = Date.UTC(number(1), number(3) - 1, number(4));
+    if (new Date(date).getUTCMonth() !== number(3) - 1) return Number.NaN;
+  } else {
+    // Week 1 has January 4. The Thursday of every week is in the week's year.
+    const january4 = Date.UTC(number(1), 0, 4);
+    const monday = january4 - ((new Date(january4).getUTCDay() + 6) % 7) * 86_400_000 + (number(6) - 1) * 7 * 86_400_000;
+    if (new Date(monday + 3 * 86_400_000).getUTCFullYear() !== number(1)) return Number.NaN;
+    date = monday + (Number(match[7] ?? 1) - 1) * 86_400_000;
+  }
+  const seconds = (hours: number, minutes: number, rest: number) => number(hours) * 3600 + number(minutes) * 60 + number(rest);
+  const offset = seconds(14, 15, 16) * (match[13] === "-" ? -1 : 1);
+  const microseconds = Number((match[12] ?? "").slice(0, 6).padEnd(6, "0"));
+  return date + (seconds(8, 10, 11) - offset) * 1000 + microseconds / 1000;
+}
+
+/** `text.encode("utf-8")` */
+export function encodeUtf8(text: string): Uint8Array<ArrayBuffer> {
+  const surrogates = /\p{Surrogate}+/u.exec(text);
+  if (surrogates) {
+    const start = [...text.slice(0, surrogates.index)].length;
+    throw new UnicodeEncodeError("utf-8", text, start, start + surrogates[0].length, "surrogates not allowed");
+  }
+  return new TextEncoder().encode(text);
+}
+
+/** `httpx.Response(json=value).json()`: the value, or an error when it has NaN, an infinity or a lone surrogate. */
+export function jsonResponseBody<T>(value: T): T {
+  encodeUtf8(pyJsonDumps(value, { ensureAscii: false, separators: [",", ":"], allowNan: false }));
+  return value;
 }
 
 export function snapshotIsRecent(payload: { fetched_at?: unknown }, maxAgeSeconds: number): boolean {
@@ -100,38 +141,37 @@ export class CatalogSnapshot {
       const row = await transaction("catalog_cache", "readonly", (tx) => tx.get<CatalogRow>("catalog_cache", this.key));
       if (!row || row.url !== this.url || new TextEncoder().encode(row.body_text).length > MAX_BYTES) return null;
       const body = pyJsonLoads(row.body_text);
-      return body !== null && typeof body === "object" ? row : null;
+      return body !== null && typeof body === "object" && !(body instanceof PyFloat) ? row : null;
     } catch {
       return null;
     }
   }
 
-  get etag(): string | null {
-    const value = this.payload?.etag;
-    return typeof value === "string" && value.length <= 1024 && !value.includes("\r") && !value.includes("\n") ? value : null;
-  }
-
   response(offline: boolean): CatalogResponse | null {
     if (this.payload === null) return null;
     return {
-      body: pyJsonLoads(this.payload.body_text),
-      headers: { cached: offline, fetchedAt: String(this.payload.fetched_at ?? "") },
+      body: jsonResponseBody(pyJsonLoads(this.payload.body_text)),
+      headers: { cached: offline, fetchedAt: pyStr(this.payload.fetched_at) },
     };
   }
 
-  /** Keep the last good row when the new body is malformed or too large. Returns true when a row was written. */
-  async store(bodyText: string, etag: string | null): Promise<boolean> {
+  /** Keep the last good row when the new body is malformed or too large, or when it cannot be saved. */
+  async store(bodyText: string): Promise<void> {
     // A malformed live response must reach the caller. Keep the last good row for a later interrupted request.
     this.payload = null;
     try {
-      if (new TextEncoder().encode(bodyText).length > MAX_BYTES) return false;
+      if (new TextEncoder().encode(bodyText).length > MAX_BYTES) return;
       const body = pyJsonLoads(bodyText);
-      if (body === null || typeof body !== "object") return false;
+      if (body === null || typeof body !== "object" || body instanceof PyFloat) return;
       const row: CatalogRow = {
-        key: this.key, dir: this.dir, url: this.url, etag, body_text: bodyText,
+        key: this.key, dir: this.dir, url: this.url, body_text: bodyText,
         fetched_at: isoformatUtc(), params: this.params, stored_at: Date.now(),
       };
-      if (new TextEncoder().encode(JSON.stringify(row)).length > MAX_BYTES) return false;
+      // The size of the file that upstream writes.
+      const file = { url: this.url, etag: null, body, fetched_at: row.fetched_at };
+      if (encodeUtf8(pyJsonDumps(file, { ensureAscii: false })).length > MAX_BYTES) return;
+      // Upstream also keeps the new document in memory when it cannot be saved.
+      this.payload = row;
       await transaction("catalog_cache", "readwrite", async (tx) => {
         await tx.put("catalog_cache", row);
         const rows = (await tx.getAll<CatalogRow>("catalog_cache", prefixRange(`${this.dir}/`))).filter(
@@ -140,11 +180,8 @@ export class CatalogSnapshot {
         rows.sort((a, b) => b.stored_at - a.stored_at);
         for (const expired of rows.slice(MAX_ENTRIES)) await tx.delete("catalog_cache", expired.key);
       });
-      this.payload = row;
-      return true;
     } catch {
       // Cache persistence cannot turn a usable response into a failure.
-      return false;
     }
   }
 

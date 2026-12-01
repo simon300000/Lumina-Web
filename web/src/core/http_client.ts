@@ -48,7 +48,7 @@ registerError("httpx.RemoteProtocolError", RemoteProtocolError);
 export class ResponseTooLargeError extends ValueError {}
 registerError("ResponseTooLargeError", ResponseTooLargeError);
 
-// `http.HTTPStatus` phrases, which httpx puts into the error text.
+// `httpx.codes` phrases, which httpx puts into the error text. Some differ from `http.HTTPStatus`.
 const PHRASES: Record<number, string> = {
   100: "Continue", 101: "Switching Protocols", 102: "Processing", 103: "Early Hints", 200: "OK", 201: "Created",
   202: "Accepted", 203: "Non-Authoritative Information", 204: "No Content", 205: "Reset Content",
@@ -57,15 +57,22 @@ const PHRASES: Record<number, string> = {
   307: "Temporary Redirect", 308: "Permanent Redirect", 400: "Bad Request", 401: "Unauthorized",
   402: "Payment Required", 403: "Forbidden", 404: "Not Found", 405: "Method Not Allowed", 406: "Not Acceptable",
   407: "Proxy Authentication Required", 408: "Request Timeout", 409: "Conflict", 410: "Gone",
-  411: "Length Required", 412: "Precondition Failed", 413: "Content Too Large", 414: "URI Too Long",
-  415: "Unsupported Media Type", 416: "Range Not Satisfiable", 417: "Expectation Failed", 418: "I'm a Teapot",
-  421: "Misdirected Request", 422: "Unprocessable Content", 423: "Locked", 424: "Failed Dependency",
+  411: "Length Required", 412: "Precondition Failed", 413: "Request Entity Too Large", 414: "Request-URI Too Long",
+  415: "Unsupported Media Type", 416: "Requested Range Not Satisfiable", 417: "Expectation Failed",
+  418: "I'm a teapot", 421: "Misdirected Request", 422: "Unprocessable Entity", 423: "Locked", 424: "Failed Dependency",
   425: "Too Early", 426: "Upgrade Required", 428: "Precondition Required", 429: "Too Many Requests",
   431: "Request Header Fields Too Large", 451: "Unavailable For Legal Reasons", 500: "Internal Server Error",
   501: "Not Implemented", 502: "Bad Gateway", 503: "Service Unavailable", 504: "Gateway Timeout",
   505: "HTTP Version Not Supported", 506: "Variant Also Negotiates", 507: "Insufficient Storage",
   508: "Loop Detected", 510: "Not Extended", 511: "Network Authentication Required",
 };
+
+/** `str(httpx.URL(url))`. Unlike `URL.href`, it keeps an empty path and `^`. */
+function httpxUrl(url: string): string {
+  const { protocol, host } = new URL(url);
+  const path = url.replace(/^[^:]*:\/\/[^/?#]*/, "");
+  return `${protocol}//${host}${path.replace(/[^!-~]|["<>`{}]|%(?![0-9A-Fa-f]{2})/gu, encodeURIComponent)}`;
+}
 
 /** The error `httpx.Response.raise_for_status()` raises, or null for a 2xx status. */
 export function statusError(status: number, headers: Headers, url: string): HTTPStatusError | null {
@@ -81,7 +88,7 @@ export function statusError(status: number, headers: Headers, url: string): HTTP
             ? "Server error"
             : "Invalid status code";
   const message =
-    `${kind} '${status} ${PHRASES[status] ?? ""}' for url '${url}'\n` +
+    `${kind} '${status} ${PHRASES[status] ?? ""}' for url '${httpxUrl(url)}'\n` +
     `For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/${status}`;
   return new HTTPStatusError(message, { status_code: status, headers, url });
 }
