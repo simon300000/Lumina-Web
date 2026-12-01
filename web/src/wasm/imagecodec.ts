@@ -358,3 +358,43 @@ export class WebPFile {
     });
   }
 }
+
+function withText<T>(text: string, body: (pointer: number, count: number) => T): T {
+  // Python strings hold code points, including unpaired surrogates.
+  const points = Uint32Array.from(text, (c) => c.codePointAt(0)!);
+  const pointer = copyIn(new Uint8Array(points.buffer));
+  try {
+    return body(pointer, points.length);
+  } finally {
+    codec()._free(pointer);
+  }
+}
+
+function checkFreeType(error: number): void {
+  if (error) throw new PyError('OSError', `FreeType error ${error}`);
+}
+
+/** FreeTypeFont.getbbox() of ImageFont.load_default() as offsets and a size. */
+export function textSize(text: string): { width: number; height: number; left: number; top: number } {
+  const out = malloc(16);
+  try {
+    checkFreeType(withText(text, (pointer, count) => codec()._ic_text_size(pointer, count, out)));
+    const [width, height, left, top] = new Int32Array(codec().HEAPU8.slice(out, out + 16).buffer);
+    return { width, height, left, top };
+  } finally {
+    codec()._free(out);
+  }
+}
+
+/** The mask from FreeTypeFont.getmask2() of ImageFont.load_default(), for a size from `textSize()`. */
+export function renderText(text: string, width: number, height: number): Uint8Array {
+  const size = width * height;
+  const mask = malloc(size);
+  try {
+    codec().HEAPU8.fill(0, mask, mask + size);
+    checkFreeType(withText(text, (p, count) => codec()._ic_text_render(p, count, mask, width, height)));
+    return codec().HEAPU8.slice(mask, mask + size);
+  } finally {
+    codec()._free(mask);
+  }
+}

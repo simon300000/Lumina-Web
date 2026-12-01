@@ -58,12 +58,14 @@ foreach(name Storage Palette Mode Convert ConvertYCbCr Matrix Copy Unpack Unpack
     RawDecode ZipDecode ZipEncode JpegDecode GifDecode PackDecode TiffDecode)
   list(APPEND PILLOW_SOURCES "${PILLOW}/libImaging/${name}.c")
 endforeach()
-add_executable(imagecodec binding.c jpeg.c ${PILLOW_SOURCES})
-target_include_directories(imagecodec PRIVATE shim "${PILLOW}/libImaging")
+add_executable(imagecodec binding.c font.c jpeg.c ${PILLOW_SOURCES})
+target_include_directories(imagecodec PRIVATE shim "${PILLOW}/libImaging" "${PREFIX}/include/freetype2")
+target_compile_options(imagecodec PRIVATE -Wno-c23-extensions)
 target_compile_definitions(imagecodec PRIVATE
   HAVE_PROTOTYPES STDC_HEADERS HAVE_UNISTD_H HAVE_LIBZ HAVE_LIBJPEG HAVE_LIBTIFF)
 target_link_libraries(imagecodec PRIVATE
-  tiff webp "${PREFIX}/lib/libjpeg.a" "${PREFIX}/lib/libz.a" "${PREFIX}/lib/liblzma.a")
+  tiff webp "${PREFIX}/lib/libjpeg.a" "${PREFIX}/lib/libz.a" "${PREFIX}/lib/liblzma.a"
+  "${PREFIX}/lib/libfreetype.a")
 set_target_properties(imagecodec PROPERTIES SUFFIX .mjs)
 target_link_options(imagecodec PRIVATE
   -sMODULARIZE=1

@@ -12,6 +12,8 @@ Each component keeps its own license files. Notices for the original application
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4 (release archive, SHA-256 in build.sh) | TIFF LZMA decoding in `imagecodec.wasm` | 0BSD ([text](native/wasm/imagecodec/licenses/xz-0BSD.txt)) |
 | [libtiff](https://libtiff.gitlab.io/libtiff/) | 4.7.2, from `third_party/opencv5/3rdparty/libtiff` | TIFF decoding in `imagecodec.wasm` | libtiff (`third_party/opencv5/3rdparty/libtiff/LICENSE.md`) |
 | [libwebp](https://chromium.googlesource.com/webm/libwebp) | 1.6.0, from `third_party/opencv5/3rdparty/libwebp` | WebP decoding in `imagecodec.wasm` | BSD-3-Clause (`third_party/opencv5/3rdparty/libwebp/COPYING`) |
+| [FreeType](https://freetype.org) | 2.14.3 (release archive, SHA-256 in build.sh; module list reduced by [this patch](native/wasm/imagecodec/patches/freetype-modules.patch)) | Text drawing in `imagecodec.wasm`. Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved. | FTL ([text](native/wasm/imagecodec/licenses/freetype-FTL.txt)) |
+| [Aileron Regular](https://dotcolon.net/fonts/aileron/) | 1.102, the subset embedded in Pillow 13.0.0 ([file](native/wasm/imagecodec/fonts/Aileron-Regular-Pillow.ttf), SHA-256 `69853909b940023570964e29cffe30da95aea8de3627736b5cd15ab30143169f`) | Default text font, as in `ImageFont.load_default()` | CC0 1.0 ("No Rights Reserved" in the font and on its page) |
 
 ## Development only (not distributed)
 
