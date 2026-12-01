@@ -8,18 +8,24 @@ the tested standard library call is inside ``try``, so an error in this script i
 from __future__ import annotations
 
 import base64
+import bz2
 import hashlib
 import io
 import json
+import lzma
 import math
 import platform
 import struct
 import warnings
 import zipfile
 import zlib
+from collections import Counter
 from typing import Any
 
 from oracle_common import FIXTURES, deterministic, save_json
+from zip_streams import (
+    LzmaWriter, bzip2_block, bzip2_stream, lzma_member, random_mask, run_symbols, set_randomised, undo_runs, xor,
+)
 
 OUT = FIXTURES / "lib"
 
@@ -509,13 +515,13 @@ def zip_inputs() -> dict[str, bytes]:
 def describe_error(exc: Exception) -> dict[str, Any]:
     module = type(exc).__module__
     name = type(exc).__name__
-    return {"error": f"{module}.{name}" if module == "zlib" else name, "message": str(exc),
+    return {"error": f"{module}.{name}" if module in ("zlib", "_lzma") else name, "message": str(exc),
             "bases": [base.__name__ for base in type(exc).__mro__[1:-2]]}
 
 
-def zip_cases() -> list[dict[str, Any]]:
+def zip_cases(inputs: dict[str, bytes]) -> list[dict[str, Any]]:
     cases: list[dict[str, Any]] = []
-    for name, data in zip_inputs().items():
+    for name, data in inputs.items():
         case: dict[str, Any] = {"name": name, "data": base64.b64encode(zlib.compress(data, 9)).decode()}
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -550,6 +556,446 @@ def zip_cases() -> list[dict[str, Any]]:
     return cases
 
 
+# bzip2 and LZMA members -------------------------------------------------------------------------------------
+
+LARGE = 1_000_000
+GIB = 1 << 30
+TEXT = b"".join(b"%d green bottles hanging on wall %d, \n" % (n, n * n % 97) for n in range(99, 0, -1))
+# No two bytes next to each other are equal, even after a randomised block changes their lowest bits.
+EVEN = bytes(range(0, 60, 2))
+
+
+def noise(length: int, symbols: int = 256) -> bytes:
+    """Pseudo-random bytes that do not depend on Python's random module."""
+    out = bytearray()
+    value = 12345
+    for _ in range(length):
+        value = (value * 1103515245 + 12345) & 0x7FFFFFFF
+        out.append((value >> 16) % symbols)
+    return bytes(out)
+
+
+def repeat_to(data: bytes, length: int) -> bytes:
+    return (data * (length // len(data) + 1))[:length]
+
+
+class Streams:
+    """Streams with one or more cases each.
+
+    A case is one line: change, two numbers, declared size, declared CRC, CRC of the whole archive, and the
+    index of its result. The changes are "keep", "cut" (new length), "xor" (position, value) and "add" (a
+    number of bytes 0x55).
+    """
+
+    def __init__(self) -> None:
+        self.streams: list[dict[str, Any]] = []
+        self.results: list[dict[str, Any]] = []
+        self.indexes: dict[str, int] = {}
+
+    def add(self, name: str, method: int, data: bytes, *cases: tuple[Any, ...], size: int = LARGE) -> None:
+        """Each case is (change, number, number) with an optional declared size and CRC."""
+        lines = []
+        for case in cases or (("keep", 0, 0),):
+            change, first, second, declared, crc, *_ = (*case, *(None,) * (5 - len(case)))
+            raw = data
+            if change == "cut":
+                raw = data[:first]
+            elif change == "xor":
+                raw = data[:first] + bytes([data[first] ^ second]) + data[first + 1:]
+            elif change == "add":
+                raw = data + b"\x55" * first
+            declared = size if declared is None else declared
+            if crc is None:
+                crc = output_crc(method, raw, declared)
+            archive = build([Member(b"a", b"", method=method, raw=raw, size=declared, crc=crc)])
+            result = read_first(archive)
+            key = json.dumps(result)
+            if key not in self.indexes:
+                self.indexes[key] = len(self.results)
+                self.results.append(result)
+            lines.append(f"{change} {first} {second} {declared} {crc} {zlib.crc32(archive)} {self.indexes[key]}")
+        self.streams.append({
+            "name": name, "method": method, "data": base64.b64encode(zlib.compress(data, 9)).decode(), "cases": lines,
+        })
+
+    def add_all(self, name: str, method: int, data: bytes, *, size: int = LARGE) -> None:
+        """Every shorter length, and three changes of every byte."""
+        self.add(name, method, data, ("keep", 0, 0), ("add", 5, 0), *(("cut", length, 0) for length in range(len(data))),
+                 *(("xor", position, value) for position in range(len(data)) for value in (0x01, 0x80, 0xFF)), size=size)
+
+
+def output_crc(method: int, raw: bytes, size: int) -> int:
+    """The CRC of the bytes that zipfile returns, so that its CRC check passes. 0 if it reports an error."""
+    info_crc = 0
+    archive = zipfile.ZipFile(io.BytesIO(build([Member(b"a", b"", method=method, raw=raw, size=size, crc=0)])))
+    with archive.open("a") as file:
+        file._expected_crc = None
+        try:
+            info_crc = zlib.crc32(file.read())
+        except (OSError, EOFError, MemoryError, lzma.LZMAError):
+            pass  # The error is recorded by `read_first`.
+    return info_crc
+
+
+def read_first(data: bytes) -> dict[str, Any]:
+    archive = zipfile.ZipFile(io.BytesIO(data))
+    info = archive.infolist()[0]
+    try:
+        content = archive.read(info)
+    except Exception as exc:  # noqa: BLE001 - the type is the result
+        return describe_error(exc)
+    return {"length": len(content), "sha256": hashlib.sha256(content).hexdigest()}
+
+
+def bzip2_cases(streams: Streams) -> None:
+    def add(name: str, data: bytes, *cases: tuple[Any, ...], size: int = LARGE) -> None:
+        streams.add(f"bzip2: {name}", 12, data, *cases, size=size)
+
+    def block(name: str, data: bytes, *cases: tuple[Any, ...], level: bytes = b"9", **options: Any) -> None:
+        add(name, bzip2_stream(bzip2_block(data, **options), level=level), *cases)
+
+    # Normal data
+    for length in (0, 1, 2, 3, 4, 5, 6, 8, 9, 254, 255, 256, 257, 258, 259, 260, 300, 518, 519, 100_000):
+        add(f"{length} equal bytes", bz2.compress(b"a" * length))
+    for name, data in (("all bytes", bytes(range(256))), ("noise", noise(3000)), ("text", TEXT),
+                       ("two values", noise(5000, 2)), ("zero bytes", bytes(5000)), ("long noise", noise(30_000, 40))):
+        add(name, bz2.compress(data))
+    several = repeat_to(TEXT, 1_050_000)
+    for level in range(1, 10):
+        add(f"level {level}", bz2.compress(several, level), size=2_000_000)
+    add("several blocks of noise", bz2.compress(noise(120_000), 1))
+    add("more than two blocks of level 9", bz2.compress(repeat_to(TEXT, 2_000_000), 9), size=3_000_000)
+    add("highly compressed", bz2.compress(bytes(30_000_000)), ("keep", 0, 0), ("keep", 0, 0, 100),
+        ("keep", 0, 0, 100, 1), ("keep", 0, 0, 0), ("keep", 0, 0, 0xFFFFFFFE), size=40_000_000)
+    first, second = bz2.compress(b"first"), bz2.compress(b"second")
+    add("two streams", first + second)
+    add("two streams after an empty one", bz2.compress(b"") + first)
+    add("zero bytes after the end", first + bytes(20))
+    add("declared sizes", bz2.compress(TEXT), *(
+        ("keep", 0, 0, size) for size in (0, 1, len(TEXT) - 1, len(TEXT), len(TEXT) + 1, 0xFFFFFFFE)))
+    add("wrong declared CRC", bz2.compress(TEXT), ("keep", 0, 0, len(TEXT), 1), ("keep", 0, 0, 0, 1),
+        ("keep", 0, 0, 0, 0), ("keep", 0, 0, LARGE, 0))
+    add("empty input", b"", ("keep", 0, 0, 0, 0), ("keep", 0, 0, 0, 1), ("keep", 0, 0, 10, 0))
+
+    # Every truncation and damaged byte
+    streams.add_all("bzip2: damaged, empty", 12, bz2.compress(b""))
+    streams.add_all("bzip2: damaged, short", 12, bz2.compress(b"hello, hello!"))
+    streams.add_all("bzip2: damaged, declared size 3", 12, bz2.compress(b"hello, hello!"), size=3)
+    streams.add_all("bzip2: damaged, two blocks", 12, bz2.compress(repeat_to(b"bzip2 block ", 150_000), 1))
+    streams.add_all("bzip2: damaged, two streams", 12, first + second)
+    text = bz2.compress(TEXT)
+    add("damaged, text", text, *(("xor", (index * 37) % len(text), 1 << index % 8) for index in range(250)),
+        *(("cut", (index * 41) % len(text), 0) for index in range(60)))
+
+    # When all input was used, Python returns only the output that fits in its current buffers.
+    for length in (32_767, 32_768, 32_769, 98_303, 98_304, 98_305, 360_448, 360_449, 1_409_024, 1_409_025, 1_500_000):
+        for kind, data in (("periodic", repeat_to(b"0123456789", length)), ("zero bytes", bytes(length))):
+            stream = bz2.compress(data)
+            add(f"last bytes missing, {length} {kind}", stream,
+                *(("cut", len(stream) - missing, 0) for missing in range(16)),
+                ("cut", len(stream) - 10, 0, 100), ("cut", len(stream) - 10, 0, length),
+                ("cut", len(stream) - 10, 0, length, zlib.crc32(data)), size=2_000_000)
+    stream = bz2.compress(repeat_to(b"0123456789", 230_000), 1)
+    add("every length of three blocks", stream, *(("cut", length, 0) for length in range(len(stream))))
+    add("many output buffers", bz2.compress(bytes(200_000_000)), *(("cut", length, 0, 0xFFFFFFFE) for length in (
+        len(bz2.compress(bytes(200_000_000))) - missing for missing in (8, 9, 10, 11, 12, 30, 60, 100))))
+
+    # Randomised blocks. The first changed byte is at 617, and the table starts again after 512 values.
+    for length in (1, 617, 618, 619, 1336, 1337, 1338, 1339, 5000, 32_768, 98_305, 290_000, 600_000):
+        data = repeat_to(EVEN, length)
+        output = xor(data, random_mask(length))
+        stream = set_randomised(bz2.compress(data), output)
+        add(f"randomised, {length} bytes", stream, *(("cut", len(stream) - missing, 0) for missing in (0, 9, 10, 11)))
+    for name, result in (
+        ("runs", repeat_to(b"aaaa\x03bbb\x00aaaa\x00cc\x01", 3000)), ("one run", b"aaaa\xff" * 400),
+        ("no last count", repeat_to(b"ab", 1500) + b"cccc"),
+    ):
+        data = xor(result, random_mask(len(result)))
+        block(f"randomised with {name}", data, output=undo_runs(result), randomised=True, key=4000)
+    # The output is exactly one buffer, followed by an error. Only a randomised block reports it later.
+    for randomised in (False, True):
+        for length in (32_767, 32_768, 32_769):
+            count = length - 101
+            result = _without_runs(b"a" + noise(count - 1, 20)) + b"cccc"
+            data = xor(result, random_mask(len(result))) if randomised else result
+            stream = bzip2_stream(bzip2_block(data, b"", randomised=randomised))
+            add(f"error after {length} bytes, randomised={randomised}", stream,
+                *(("cut", len(stream) - missing, 0) for missing in range(13)))
+
+    # Blocks that the compressor never writes
+    for length in range(1, 13):
+        block(f"block of {length} equal bytes", b"a" * length)
+    for tail in (b"", b"\x00", b"\x00a", b"\x05", b"\x05a", b"\xff", b"\xffaaaa", b"\xffaaaa\x01"):
+        block(f"four equal bytes and {tail!r}", b"aaaa" + tail)
+    data = b"abracadabra" * 3
+    mixed = noise(330, 5)
+    last = len(data)
+    for level in (b"0", b"1", b"9", b":", b"\x00"):
+        add(f"level byte {level!r}", bzip2_stream(bzip2_block(data), level=level))
+    block("wrong block CRC", data, crc=1)
+    add("wrong stream CRC", bzip2_stream(bzip2_block(data), combined=1))
+    add("wrong stream CRC, small declared size", bzip2_stream(bzip2_block(data), combined=1), ("keep", 0, 0, 3))
+    add("wrong CRC in the second block", bzip2_stream(bzip2_block(data), bzip2_block(data, crc=1)), ("keep", 0, 0),
+        ("keep", 0, 0, 3))
+    add("three blocks", bzip2_stream(bzip2_block(data), bzip2_block(b"x"), bzip2_block(data * 2)))
+    add("no block and wrong stream CRC", bzip2_stream(combined=1))
+    add("unknown block", bzip2_stream(bzip2_block(data), end="0" * 80))
+    for origin in (0, 1, last - 1, last, last + 1, 100_000, 100_010, 100_011, 900_010, 900_011, 0xFFFFFF):
+        block(f"origin {origin}", data, origin=origin)
+    block("origin too large without data", data, origin=900_011, data_bits="")
+    block("origin too large for level 1 without data", data, origin=100_011, data_bits="", level=b"1")
+    block("no used bytes", b"", used=[], lengths=[[1, 1]] * 2, symbols=[1], crc=0)
+    block("empty block", data, symbols=[6], origin=0, crc=0)
+    for groups in (0, 1, 7):
+        block(f"{groups} groups", data, groups=groups)
+    for groups in (2, 3, 4, 5, 6):
+        block(f"{groups} tables", mixed, lengths=[[3 + table] * 7 for table in range(groups)],
+              selectors=[(index * 5) % groups for index in range(7)])
+    block("no selectors", data, selectors=[])
+    block("selector too large", data, selectors=[2])
+    block("second selector too large", data, selectors=[0, 2])
+    block("too few selectors", mixed, selectors=[0] * 3)
+    block("unused selectors", data, selectors=[0, 1, 0, 1, 1])
+    block("18002 selectors", data, selectors=[0] * 18_002)
+    block("18003 selectors", data, selectors=[0] * 18_003)
+    block("32767 selectors", data, selectors=[0] * 18_002 + [1] * 14_765)
+    block("error in an ignored selector", data, selectors=[0] * 18_010 + [2])
+    for length in (0, 1, 2, 19, 20, 21, 31):
+        block(f"code lengths {length}", data, lengths=[[length] * 7] * 2, data_bits="0" * 200)
+    for length in (3, 4, 19, 20):
+        block(f"all codes have {length} bits", data, lengths=[[length] * 7] * 2)
+    block("too many codes, only the first ones are used", b"a" * 7, used=b"abcdr", lengths=[[2] * 6 + [1]] * 2,
+          symbols=[*run_symbols(7), 6])
+    block("code lengths of 1 to 20 bits", noise(2000, 18), lengths=[[*range(1, 20), 20]] * 2)
+    block("code length changes to 21 and back", data, length_bits="10100" + "10" + "11" + "0" + "0" * 6)
+    block("code length changes to 0", data, length_bits="00001" + "11" + "10" + "0" + "0" * 6)
+    block("code that is not used, all ones", data, data_bits="1" * 40, lengths=[[4] * 7] * 2)
+    block("code that is not used, 20 bits", data, data_bits="1" * 20, lengths=[[4] * 7] * 2)
+    block("too many short codes", data, data_bits="0110" * 20, lengths=[[1] * 7] * 2, selectors=[0, 0])
+    block("too many short codes and long codes", data, data_bits="0110" * 20, lengths=[[1, 1, 1, 5, 6, 7, 8]] * 2,
+          selectors=[0, 0])
+    # A block of level 1 has at most 100,000 bytes.
+    for length in (99_998, 99_999, 100_000, 100_001):
+        block(f"run of {length} bytes", b"a", output=undo_runs(b"a" * length), level=b"1", used=[97],
+              symbols=[*run_symbols(length), 2])
+    for count in (16, 17, 18, 19, 20, 21, 22, 23, 40):
+        for symbol in (0, 1):
+            length = min((symbol + 1) * (2**count - 1), LARGE)
+            block(f"run with {count} symbols {symbol}", b"a", output=undo_runs(b"a" * length), used=[97],
+                  symbols=[*[symbol] * count, 2])
+
+
+def _without_runs(data: bytes) -> bytes:
+    """Change equal bytes next to each other. The result has no runs, also after random bits."""
+    out = bytearray(data)
+    for position in range(1, len(out)):
+        # Two neighbours always differ in bit 1.
+        out[position] = (out[position] | 2) if position % 2 else (out[position] & ~2)
+    return bytes(out)
+
+
+def lzma_cases(streams: Streams) -> None:
+    def add(name: str, data: bytes, *cases: tuple[Any, ...], size: int = LARGE) -> None:
+        streams.add(f"LZMA: {name}", 14, data, *cases, size=size)
+
+    def compress(data: bytes, **options: Any) -> bytes:
+        options = {"id": lzma.FILTER_LZMA1, "dict_size": 1 << 16, **options}
+        return lzma_member(lzma.compress(data, lzma.FORMAT_RAW, filters=[options]),
+                           lzma._encode_filter_properties(options))
+
+    def writer(name: str, item: LzmaWriter, *cases: tuple[Any, ...], dict_size: int = 1 << 16, size: int = LARGE) -> None:
+        add(name, lzma_member(item.finish(), item.properties(dict_size)), *cases, size=size)
+
+    # Normal data
+    for name, data in (
+        ("empty", b""), ("one byte", b"a"), ("two bytes", b"ab"), ("equal bytes", b"a" * 5000), ("all bytes", bytes(range(256))),
+        ("noise", noise(3000)), ("text", TEXT), ("two values", noise(5000, 2)), ("long text", repeat_to(TEXT, 900_000)),
+        ("long noise", noise(30_000, 40)),
+    ):
+        add(name, compress(data))
+    for lc in range(5):
+        for lp in range(5 - lc):
+            for pb in range(5):
+                add(f"lc={lc} lp={lp} pb={pb}", compress(TEXT[:1500] + noise(200), lc=lc, lp=lp, pb=pb))
+    distant = noise(20_000, 30)
+    for dict_size in (4096, 4097, 5000, 1 << 16, 100_000, 1 << 20, 1 << 23):
+        add(f"dictionary of {dict_size} bytes", compress(distant + TEXT + distant + TEXT + distant, dict_size=dict_size),
+            ("keep", 0, 0), ("keep", 0, 0, 100), ("keep", 0, 0, 30_000))
+    for options in ({"mode": lzma.MODE_FAST, "mf": lzma.MF_HC3}, {"nice_len": 5}, {"nice_len": 273},
+                    {"preset": 9 | lzma.PRESET_EXTREME}):
+        add(f"encoder options {sorted(options.items())}", compress(distant + TEXT + distant, **options))
+    add("highly compressed", compress(bytes(30_000_000)), ("keep", 0, 0), ("keep", 0, 0, 100), ("keep", 0, 0, 100, 1),
+        ("keep", 0, 0, 0), ("keep", 0, 0, 0xFFFFFFFE), size=40_000_000)
+    add("declared sizes", compress(TEXT), *(
+        ("keep", 0, 0, size) for size in (0, 1, len(TEXT) - 1, len(TEXT), len(TEXT) + 1, 0xFFFFFFFE)))
+    add("wrong declared CRC", compress(TEXT), ("keep", 0, 0, len(TEXT), 1), ("keep", 0, 0, 0, 1), ("keep", 0, 0, 0, 0),
+        ("keep", 0, 0, LARGE, 0))
+    add("two streams", compress(b"first") + compress(b"second"))
+
+    # Header. Up to 9 bytes with 5 property bytes are never checked.
+    add("empty input", b"", ("keep", 0, 0, 0, 0), ("keep", 0, 0, 0, 1), ("keep", 0, 0, 10, 0))
+    short = compress(b"hello, hello!")
+    raw = short[9:]
+    properties = short[4:9]
+    add("invalid properties without data", lzma_member(b"", b"\xff" * 5))
+    add("invalid properties with one byte", lzma_member(b"\0", b"\xff" * 5))
+    for version in (b"\0\0", b"\x09\x14", b"\xff\xff"):
+        add(f"version {version!r}", lzma_member(raw, properties, version=version))
+    for size in (0, 1, 4, 5, 6, 10, len(short) - 5, len(short) - 4, len(short) - 3, 0xFFFF):
+        add(f"property size {size}", lzma_member(raw, properties, size=size))
+    for size in (0, 1, 4, 6, 10):
+        add(f"{size} property bytes", lzma_member(raw, (properties + bytes(5))[:size]))
+    for value in (*range(0, 225, 9), *(value + 8 for value in range(0, 225, 9)), 4, 5, 13, 14, 224, 225, 226, 255):
+        add(f"property byte {value}", lzma_member(raw, bytes([value]) + properties[1:]))
+    for dict_size in (0, 1, 4095, 4096, 0x7FFFFFFF, 0x80000000, 0xFFFFFFF0, 0xFFFFFFFE, 0xFFFFFFFF):
+        add(f"declared dictionary of {dict_size} bytes", lzma_member(raw, properties[:1] + dict_size.to_bytes(4, "little")),
+            ("keep", 0, 0), ("keep", 0, 0, 13), ("keep", 0, 0, 0xFFFFFFFE))
+    large = compress(bytes(3_000_000))
+    add("small declared size and large dictionary", large[:5] + b"\xff" * 4 + large[9:], ("keep", 0, 0, 100))
+
+    # Every truncation and damaged byte
+    streams.add_all("LZMA: damaged, empty", 14, compress(b""))
+    streams.add_all("LZMA: damaged, short", 14, short)
+    streams.add_all("LZMA: damaged, declared size 3", 14, short, size=3)
+    streams.add_all("LZMA: damaged, long matches", 14, compress(repeat_to(b"0123456789", 50_000) + bytes(50_000)))
+    streams.add_all("LZMA: damaged, lc=0 lp=4 pb=4", 14, compress(b"a-b-c-" * 9 + TEXT[:60], lc=0, lp=4, pb=4))
+    text = compress(TEXT)
+    add("damaged, text", text, *(("xor", (index * 37) % len(text), 1 << index % 8) for index in range(250)),
+        *(("cut", (index * 41) % len(text), 0) for index in range(60)))
+
+    # All symbols, with and without an end marker
+    def symbols(lc: int = 3, lp: int = 0, pb: int = 2) -> LzmaWriter:
+        item = LzmaWriter(lc, lp, pb).text(b"abcdefgh").match(3, 2).literal(120).short_rep().short_rep().literal(121)
+        item.rep(0, 2).literal(122).match(5, 9).match(0, 17).rep(1, 18).rep(2, 10).rep(3, 273).short_rep().text(b"zz")
+        item.rep(0, 273).rep(1, 3).match(1, 4).literal(1).match(7, 5).match(40, 6).match(127, 7).match(128, 8)
+        for distance in (4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 100, 129, 191, 192, 255, 256, 400, 600):
+            item.match(distance, 2 + distance % 20).literal(distance & 255)
+        return item
+
+    for parameters in ((3, 0, 2), (0, 0, 0), (4, 0, 0), (0, 4, 0), (0, 0, 4), (2, 2, 3), (1, 3, 1)):
+        writer(f"all symbols {parameters}", symbols(*parameters).end(), ("keep", 0, 0), ("keep", 0, 0, 50))
+        size = len(symbols(*parameters).data)
+        writer(f"all symbols without an end marker {parameters}", symbols(*parameters), ("keep", 0, 0),
+               ("keep", 0, 0, size), ("keep", 0, 0, size + 1), ("keep", 0, 0, 50))
+    for name, item in (
+        ("nothing", LzmaWriter()), ("one byte", LzmaWriter().literal(65)), ("zero bytes", LzmaWriter().text(bytes(40))),
+        ("text", LzmaWriter().text(TEXT[:300])), ("a match", LzmaWriter().literal(65).match(0, 273)),
+        ("many matches", LzmaWriter().literal(65).match(0, 273).rep(0, 273).rep(0, 273).rep(0, 273).rep(0, 273)),
+        ("a short rep", LzmaWriter().literal(65).match(0, 2).short_rep()),
+    ):
+        size = len(item.data)
+        stream = lzma_member(item.finish(), item.properties(1 << 16))
+        add(f"no end marker, {name}", stream, ("keep", 0, 0), ("keep", 0, 0, size), ("keep", 0, 0, size + 1),
+            ("add", 1, 0), ("add", 40, 0), ("add", 40, 0, size), *(("cut", len(stream) - missing, 0) for missing in range(1, 8)))
+    for length in (2, 3, 5, 10, 18, 273):
+        writer(f"end marker with length {length}", LzmaWriter().text(b"abc").end(length))
+    item = LzmaWriter().text(b"abc").end()
+    item.text(b"def")
+    writer("symbols after the end marker", item)
+    writer("end marker first", LzmaWriter().end())
+    add("only zero bytes", lzma_member(bytes(40), properties))
+    add("first byte is not zero", lzma_member(b"\x01" + raw[1:], properties))
+    add("first byte is not zero, nothing else", lzma_member(b"\x01", properties))
+
+    # Invalid distances
+    writer("match without data", LzmaWriter().match(0, 2).end())
+    writer("rep without data", LzmaWriter().rep(0, 2).end())
+    writer("rep 3 without data", LzmaWriter().rep(3, 2).end())
+    writer("short rep without data", LzmaWriter().short_rep().end())
+    writer("rep 1 without a match", LzmaWriter().text(b"ab").rep(1, 5).rep(3, 6).end())
+    writer("short rep without a match", LzmaWriter().text(b"ab").short_rep().end())
+    for distance in (2, 3, 4, 127, 128, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFE):
+        writer(f"distance {distance} after three bytes", LzmaWriter().text(b"abc").match(distance, 4).end(),
+               ("keep", 0, 0), ("keep", 0, 0, 2))
+    # The dictionary has at least 4096 bytes, and its size is rounded up to a multiple of 16.
+    for dict_size, limit in ((0, 4096), (1, 4096), (4096, 4096), (4097, 4112), (4112, 4112), (4113, 4128)):
+        for distance in (4095, 4096, limit - 1, limit, limit + 1, limit + 400, limit + 576):
+            for filler in (4, 5, 8, 40):
+                item = LzmaWriter().text(b"abcdefgh" + noise(10)).match(0, 100)
+                for number in range(filler):
+                    item.literal(number).match(16 + number, 273).rep(1, 273 - number).rep(0, 273)
+                writer(f"dictionary of {dict_size}, distance {distance}, {filler} parts",
+                       item.match(distance, 30).end(), ("keep", 0, 0), ("keep", 0, 0, 10), ("keep", 0, 0, 4500),
+                       dict_size=dict_size)
+
+
+def limit_cases(streams: Streams) -> None:
+    """One decompress() call returns at most 1 GiB. If that is enough, the rest is not checked."""
+    data = bytes(1 << 24)
+    options = {"id": lzma.FILTER_LZMA1, "dict_size": 1 << 16}
+    for extra in (0, 1):
+        bzip2 = bz2.BZ2Compressor()
+        xz = lzma.LZMACompressor(lzma.FORMAT_RAW, filters=[options])
+        parts = [(bzip2.compress(data), xz.compress(data)) for _ in range(GIB // len(data))]
+        parts += [(bzip2.compress(data[:extra]), xz.compress(data[:extra])), (bzip2.flush(), xz.flush())]
+        raw = b"".join(part[0] for part in parts)
+        streams.add(f"bzip2: 1 GiB and {extra} bytes", 12, raw, ("xor", len(raw) - 2, 0xFF, 100))
+        raw = lzma_member(b"".join(part[1] for part in parts), lzma._encode_filter_properties(options))
+        streams.add(f"LZMA: 1 GiB and {extra} bytes", 14, raw, ("xor", len(raw) - 1, 0xFF, 100))
+
+
+def method_archives() -> dict[str, bytes]:
+    """Complete archives, to test what does not depend on the stream."""
+    archives = {}
+    for name, method in (("bzip2", zipfile.ZIP_BZIP2), ("LZMA", zipfile.ZIP_LZMA)):
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w", method) as archive:
+            for member, data in (("text", TEXT), ("empty", b""), ("zero", bytes(100_000)), ("noise", noise(500))):
+                archive.writestr(zipfile.ZipInfo(member), data, compress_type=method)
+        archives[f"{name}: written by zipfile"] = output.getvalue()
+
+        data = b"hello hello hello\n" * 10
+        with zipfile.ZipFile(io.BytesIO(output.getvalue())) as archive:
+            info = archive.getinfo("text")
+        start = info.header_offset + 30 + len("text")
+        text = output.getvalue()[start:start + info.compress_size]
+        options: dict[str, Any] = {"method": method, "raw": text}
+
+        def member(**changes: Any) -> Member:
+            return Member(b"it's", TEXT, **{**options, **changes})
+
+        archives.update({f"{name}: {case}": value for case, value in {
+            "normal": build([member()]), "data descriptor and end marker flags": build([member(flags=0xA)]),
+            "encrypted": build([member(flags=1)]), "wrong CRC": build([member(crc=1)]),
+            "patched data": build([member(flags=0x20)]),
+            "local method differs": build([member(local_extra=b"xxxx"), Member(b"b", data)]),
+            "compressed size too small": build([member(compressed=len(text) - 3)]),
+            "compressed size 5": build([member(compressed=5)]),
+            "compressed size 0": build([member(compressed=0)]),
+            "compressed size 0, empty": build([member(compressed=0, size=0, crc=0)]),
+            "compressed size too large": build([member(compressed=len(text) + 1)]),
+            "compressed size covers the next member": build([member(compressed=len(text) + 20), Member(b"b", data)]),
+        }.items()})
+
+        def at_end(stream: bytes, size: int) -> bytes:
+            """The data ends at the end of the file, before its compressed size.
+
+            The member is in the archive comment. A second member at the same position turns off the overlap
+            check of the first one.
+            """
+            changes: dict[str, Any] = {"raw": b"", "size": size, "crc": zlib.crc32(TEXT[:size])}
+            local = build([member(raw=stream)])[:30 + len(b"it's") + len(stream)]
+            offset = len(build([member(**changes)] * 2))
+            return build([member(**changes, offset=offset, compressed=10**6), member(**changes, offset=offset)],
+                         comment=local)
+
+        archives.update({f"{name}: file ends early, {case}": value for case, value in {
+            "complete stream": at_end(text, LARGE), "no data": at_end(b"", LARGE), "no data and size 0": at_end(b"", 0),
+            "incomplete stream": at_end(text[:-30], LARGE), "incomplete stream, size 5": at_end(text[:-30], 5),
+            "last 8 bytes missing": at_end(text[:-8], LARGE), "last 8 bytes missing, real size": at_end(text[:-8], len(TEXT)),
+            "7 bytes": at_end(text[:7], LARGE), "damaged": at_end(text[:20] + b"\xff" * 300, LARGE),
+        }.items()})
+    return archives
+
+
+def zip_method_cases() -> dict[str, Any]:
+    streams = Streams()
+    bzip2_cases(streams)
+    lzma_cases(streams)
+    limit_cases(streams)
+    return {"streams": streams.streams, "results": streams.results, "archives": zip_cases(method_archives())}
+
+
 def main() -> None:
     deterministic()
     documents = json_cases()
@@ -561,8 +1007,10 @@ def main() -> None:
                        f"{platform.system()} {platform.machine()}",
         "cases": limits,
     })
-    archives = zip_cases()
+    archives = zip_cases(zip_inputs())
     save_json(OUT / "zip.json", archives)
+    methods = zip_method_cases()
+    save_json(OUT / "zip_methods.json", methods)
     print(json.dumps({
         "json": len(documents),
         "json_syntax_errors": sum(case["plain"].get("error") is not None for case in documents),
@@ -579,6 +1027,14 @@ def main() -> None:
             entry["read"]["message"] for case in archives for entry in case.get("entries", ())
             if entry["read"].get("error") == "zlib.error"
         }),
+        "zip_method_streams": len(methods["streams"]),
+        "zip_method_cases": sum(len(stream["cases"]) for stream in methods["streams"]),
+        "zip_method_archives": len(methods["archives"]),
+        "zip_method_errors": dict(sorted(Counter(
+            f"{result['error']}: {result['message']}" if "error" in result else "data"
+            for stream in methods["streams"] for case in stream["cases"]
+            for result in [methods["results"][int(case.split()[-1])]]
+        ).items())),
     }, indent=1))
 
 

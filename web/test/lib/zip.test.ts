@@ -8,7 +8,7 @@
  * - Reading each member gives the same bytes. This includes results that are shorter than the declared size.
  * - Every error has the same Python class, base classes and text. JavaScript errors are never accepted.
  * - Reading never allocates much more memory than the declared size.
- * Python can also read bzip2 and LZMA members. No upstream format uses them, so they are not supported.
+ * Members that use bzip2 or LZMA are tested in `zip_methods.test.ts`.
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";

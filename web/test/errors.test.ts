@@ -27,7 +27,7 @@ const reference = JSON.parse(
 type AnyErrorClass = new (...args: never[]) => Error;
 const TYPESCRIPT_NAMES: Record<string, string> = {
   TypeError: "PyTypeError", SyntaxError: "PySyntaxError", "binascii.Error": "BinasciiError", "struct.error": "StructError",
-  "zlib.error": "ZlibError",
+  "zlib.error": "ZlibError", "_lzma.LZMAError": "LZMAError",
 };
 
 function builtin(name: string): AnyErrorClass {
