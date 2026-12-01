@@ -6,18 +6,12 @@
 
 import { MemoryError, registerError } from '../engine/errors.ts';
 import { NARROW_MAX, NarrowArray, WideArray } from './label_limits.ts';
+import { ReservedArrays, type ReserveMemory } from './reserve.ts';
 
 export type Shape3 = readonly [number, number, number];
 
 /** Float64Array only if the values might not fit in int32. This says nothing about SciPy's type. */
 export type IntegerArray = Int32Array | Float64Array;
-
-/**
- * Called with the size in bytes before each new large array, and throws if the caller has no room for it.
- * A larger copy of an array counts in full, because the old one still exists. The caller keeps the total,
- * which also includes the input and whatever it allocates itself.
- */
-export type ReserveMemory = (bytes: number) => void;
 
 /**
  * numpy._core._exceptions._ArrayMemoryError. NumPy gives the class the name of its base class, so in
@@ -53,25 +47,6 @@ function sizeToString(bytes: bigint): string {
 
 type IntegerArrayType = { new (length: number): IntegerArray; readonly BYTES_PER_ELEMENT: number };
 
-/** Creates an array. `error` makes the error for an array that cannot be allocated. */
-function allocate(
-  type: IntegerArrayType,
-  length: number,
-  reserve: ReserveMemory | undefined,
-  error: () => MemoryError,
-): IntegerArray {
-  const bytes = length * type.BYTES_PER_ELEMENT;
-  if (!Number.isSafeInteger(bytes)) throw error();
-  reserve?.(bytes);
-  try {
-    return new type(length);
-  } catch (e) {
-    // The length is a valid integer, so this can only mean that the engine cannot provide the array.
-    if (e instanceof RangeError) throw error();
-    throw e;
-  }
-}
-
 /** The type that ndimage.label() chooses for its result. */
 export function labelDtype(size: number): 'int32' | 'int64' {
   return size >= 2 ** 31 - 2 ? 'int64' : 'int32';
@@ -96,16 +71,37 @@ export function label(
   reserve?: ReserveMemory,
 ): { labels: IntegerArray; count: number; dtype: 'int32' | 'int64' } {
   checkSize(mask.length, shape);
-  const [depth, height, width] = shape;
-  const plane = height * width;
   const dtype = labelDtype(mask.length);
   // A new working label is given to elements without a selected neighbor before them. Two of those are
   // never neighbors, so at most every second element gets one. Final labels are never larger.
   const maxLabel = Math.ceil(mask.length / 2);
   const type = integerType(maxLabel);
-  const labels = allocate(type, mask.length, reserve, () => new ArrayMemoryError(shape, dtype));
+  const arrays = new ReservedArrays(reserve);
+  let labels: IntegerArray | undefined;
+  try {
+    labels = arrays.create(type, mask.length, () => new ArrayMemoryError(shape, dtype));
+    const count = assignLabels(mask, shape, labels, type, maxLabel, arrays);
+    arrays.release(1); // merge, which nothing refers to any more
+    return { labels, count, dtype };
+  } catch (e) {
+    labels = undefined;
+    arrays.releaseAll();
+    throw e;
+  }
+}
+
+/** Fills labels, which is the first of the reserved arrays, and leaves merge as the second one. */
+function assignLabels(
+  mask: ArrayLike<number>,
+  [depth, height, width]: Shape3,
+  labels: IntegerArray,
+  type: IntegerArrayType,
+  maxLabel: number,
+  arrays: ReservedArrays,
+): number {
+  const plane = height * width;
   // Working labels; merge[i] <= i, and equal labels have the same root.
-  let merge = allocate(type, Math.min(1024, maxLabel + 1), reserve, () => new MemoryError());
+  let merge = arrays.create(type, Math.min(1024, maxLabel + 1), () => new MemoryError());
   let next = 1;
 
   const union = (a: number, b: number): number => {
@@ -138,11 +134,8 @@ export function label(
         if (west) current = current && current !== west ? union(current, west) : west;
         if (!current) {
           if (next === merge.length) {
-            const length = Math.min(merge.length * 2, maxLabel + 1);
-            // SciPy does not check whether this allocation failed.
-            const larger = allocate(type, length, reserve, () => new MemoryError());
-            larger.set(merge);
-            merge = larger;
+            merge = enlarge(merge, type, Math.min(merge.length * 2, maxLabel + 1), arrays);
+            arrays.release(1); // the old merge
           }
           current = next++;
           merge[current] = current;
@@ -155,7 +148,14 @@ export function label(
   let count = 0;
   for (let l = 1; l < next; l++) merge[l] = merge[l] === l ? ++count : merge[merge[l]];
   for (let k = 0; k < labels.length; k++) labels[k] = merge[labels[k]];
-  return { labels, count, dtype };
+  return count;
+}
+
+function enlarge(merge: IntegerArray, type: IntegerArrayType, length: number, arrays: ReservedArrays): IntegerArray {
+  // SciPy does not check whether this allocation failed.
+  const larger = arrays.create(type, length, () => new MemoryError());
+  larger.set(merge);
+  return larger;
 }
 
 /**
@@ -167,7 +167,17 @@ export function findObjects(labels: IntegerArray, shape: Shape3, reserve?: Reser
   const [depth, height, width] = shape;
   let count = 0;
   for (let k = 0; k < labels.length; k++) if (labels[k] > count) count = labels[k];
-  const bounds = allocate(integerType(Math.max(...shape)), count * 6, reserve, () => new MemoryError()).fill(-1);
+  const arrays = new ReservedArrays(reserve);
+  try {
+    const bounds = arrays.create(integerType(Math.max(...shape)), count * 6, () => new MemoryError());
+    return fillBounds(bounds.fill(-1), labels, depth, height, width);
+  } catch (e) {
+    arrays.releaseAll();
+    throw e;
+  }
+}
+
+function fillBounds(bounds: IntegerArray, labels: IntegerArray, depth: number, height: number, width: number): IntegerArray {
   let i = 0;
   for (let z = 0; z < depth; z++) {
     for (let y = 0; y < height; y++) {

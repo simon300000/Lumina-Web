@@ -53,6 +53,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { deserializeError, isMemoryError, MemoryError, serializeError } from '../../src/engine/errors.ts';
 import { ArrayMemoryError, findObjects, label, labelDtype, type Shape3 } from '../../src/lib/label.ts';
+import type { ReserveMemory } from '../../src/lib/reserve.ts';
 import { fixtureJson, fixtureNpz } from './fixtures.ts';
 
 const real = { NarrowArray: Int32Array as unknown, NARROW_MAX: 2 ** 31 - 1, WideArray: Float64Array as unknown };
@@ -105,6 +106,25 @@ function arrayType(base: typeof Int32Array | typeof Float64Array, fails: (length
   };
   return { lengths, type: Object.assign(type, { BYTES_PER_ELEMENT: base.BYTES_PER_ELEMENT }) };
 }
+/** Records reserve() calls. At most one call for a new array, counted from 1, throws `error`. */
+function budget(refuse = 0, error?: Error) {
+  const calls: number[] = [];
+  let created = 0;
+  const reserve: ReserveMemory = (bytes) => {
+    if (!Number.isSafeInteger(bytes) || bytes === 0) throw new Error('bad size ' + bytes);
+    if (bytes > 0 && ++created === refuse) throw error;
+    calls.push(bytes);
+    expect(total()).toBeGreaterThanOrEqual(0);
+  };
+  const total = () => calls.reduce((a, b) => a + b, 0);
+  return { calls, reserve, total };
+}
+/** Every size that was reserved is released once, apart from `returned`. */
+function expectReleased(calls: number[], returned: number[]) {
+  const sorted = (a: number[]) => a.slice().sort((x, y) => x - y);
+  const released = calls.filter((b) => b < 0).map((b) => -b);
+  expect(sorted([...released, ...returned])).toEqual(sorted(calls.filter((b) => b > 0)));
+}
 const noMemory = () => new RangeError('Array buffer allocation failed');
 
 describe('type of the result', () => {
@@ -156,26 +176,39 @@ it('has cases on both sides of every limit', () => {
 });
 
 describe('reserve', () => {
-  it('is called with the full size of each array', () => {
-    const c = labelings.find((item) => item.name === 'random_2')!;
+  it.each(['random_2', 'checkerboard_1_1_5000', 'joined_chain', 'full'])('reserves and releases in order: %s', (name) => {
+    const c = labelings.find((item) => item.name === name)!;
     const size = sizeOf(c.shape);
-    const sizes: number[] = [];
-    const { labels, count } = label(inputs.random_2.data, c.shape, (bytes) => sizes.push(bytes));
-    const merges: number[] = [];
-    for (let n = 1024; ; n *= 2) {
-      merges.push(n * 4);
-      if (n >= c.provisional + 1) break;
-    }
-    expect(sizes).toEqual([size * 4, ...merges]);
-    sizes.length = 0;
-    findObjects(labels, c.shape, (bytes) => sizes.push(bytes));
-    expect(sizes).toEqual([count * 6 * 4]);
+    const most = Math.ceil(size / 2) + 1;
+    const merges = [Math.min(1024, most)];
+    while (merges.at(-1)! < c.provisional + 1) merges.push(Math.min(merges.at(-1)! * 2, most));
+    const calls = [size * 4, merges[0] * 4];
+    for (let k = 1; k < merges.length; k++) calls.push(merges[k] * 4, -merges[k - 1] * 4);
+    calls.push(-merges.at(-1)! * 4);
+
+    const b = budget();
+    const { labels, count } = label(inputs[name].data, c.shape, b.reserve);
+    expect(b.calls).toEqual(calls);
+    expect(b.total()).toBe(labels.byteLength);
+    expectReleased(b.calls, [labels.byteLength]);
+    const o = budget();
+    expect(findObjects(labels, c.shape, o.reserve).byteLength).toBe(count * 6 * 4);
+    expect(o.calls).toEqual([count * 6 * 4]);
   });
 
   it('never asks for more merge elements than working labels can use', () => {
-    const sizes: number[] = [];
-    label(inputs.checkerboard_1_1_5000.data, [1, 1, 5000], (bytes) => sizes.push(bytes));
-    expect(sizes).toEqual([5000 * 4, 1024 * 4, 2048 * 4, 2501 * 4]);
+    const b = budget();
+    label(inputs.checkerboard_1_1_5000.data, [1, 1, 5000], b.reserve);
+    expect(b.calls.filter((bytes) => bytes > 0)).toEqual([5000 * 4, 1024 * 4, 2048 * 4, 2501 * 4]);
+  });
+
+  it('does not report empty arrays', () => {
+    const b = budget();
+    const { labels, count } = label(new Uint8Array(0), [0, 3, 3], b.reserve);
+    expect([labels.length, count, b.calls]).toEqual([0, 0, [4, -4]]); // only merge has an element
+    const o = budget();
+    expect(findObjects(new Int32Array(8), [2, 2, 2], o.reserve).length).toBe(0);
+    expect(o.calls).toEqual([]);
   });
 
   it.each([
@@ -188,23 +221,64 @@ describe('reserve', () => {
     expect(sizes).toEqual([size * bytes]);
   });
 
-  it('passes its error on and nothing more is allocated', () => {
+  it.each([1, 2, 3, 4])('passes on its error for new array %i, after releasing the others', (refuse) => {
     const mask = inputs.checkerboard_1_1_5000.data;
     const before = mask.slice();
     const stop = new TypeError('stop');
-    for (let failing = 1; failing <= 4; failing++) {
-      const { lengths, type } = arrayType(Int32Array, () => undefined);
-      limits.NarrowArray = type;
-      let calls = 0;
-      const error = thrown(() => label(mask, [1, 1, 5000], () => { if (++calls === failing) throw stop; }));
-      expect(error).toBe(stop);
-      expect([calls, lengths.length]).toEqual([failing, failing - 1]);
-    }
     const { lengths, type } = arrayType(Int32Array, () => undefined);
     limits.NarrowArray = type;
-    expect(thrown(() => findObjects(Int32Array.of(1), [1, 1, 1], () => { throw stop; }))).toBe(stop);
-    expect(lengths).toEqual([]);
+    const b = budget(refuse, stop);
+    expect(thrown(() => label(mask, [1, 1, 5000], b.reserve))).toBe(stop);
+    expect(lengths.length).toBe(refuse - 1);
+    expect([b.calls.filter((bytes) => bytes > 0).length, b.total()]).toEqual([refuse - 1, 0]);
+    expectReleased(b.calls, []);
     expect(mask).toEqual(before);
+  });
+
+  it('passes on its error for the bounds', () => {
+    const stop = new TypeError('stop');
+    const { lengths, type } = arrayType(Int32Array, () => undefined);
+    limits.NarrowArray = type;
+    const b = budget(1, stop);
+    expect(thrown(() => findObjects(Int32Array.of(1), [1, 1, 1], b.reserve))).toBe(stop);
+    expect([lengths, b.calls]).toEqual([[], []]);
+  });
+
+  it('releases everything after an error in the algorithm', () => {
+    const bug = new TypeError('bug');
+    const data: ArrayLike<number> = inputs.checkerboard_1_1_5000.data;
+    const mask = new Proxy({ length: 5000 } as ArrayLike<number>, {
+      get: (target, key) => {
+        if (key === 'length') return target.length;
+        if (key === '4500') throw bug;
+        return data[Number(key)];
+      },
+    });
+    const b = budget();
+    expect(thrown(() => label(mask, [1, 1, 5000], b.reserve))).toBe(bug);
+    expect([b.calls.length, b.total()]).toEqual([8, 0]);
+    expectReleased(b.calls, []);
+  });
+
+  it('keeps the first error when releasing fails as well, and still releases the rest', () => {
+    const released: number[] = [];
+    let created = 0;
+    const stop = new TypeError('stop');
+    const reserve = (bytes: number) => {
+      if (bytes > 0 && ++created === 3) throw stop;
+      if (bytes < 0) {
+        released.push(bytes);
+        throw new Error('release failed');
+      }
+    };
+    expect(thrown(() => label(inputs.checkerboard_1_1_5000.data, [1, 1, 5000], reserve))).toBe(stop);
+    expect(released.sort((x, y) => x - y)).toEqual([-5000 * 4, -1024 * 4]);
+
+    released.length = 0;
+    limits.NarrowArray = arrayType(Int32Array, noMemory).type;
+    created = 10;
+    const error = thrown(() => label(Uint8Array.of(1), [1, 1, 1], reserve));
+    expect([error.constructor, released]).toEqual([ArrayMemoryError, [-4]]);
   });
 
   it('is not called for sizes that are not exact', () => {
@@ -242,8 +316,10 @@ describe('failed allocations', () => {
   it('labels: the same error when creating the wide array fails', () => {
     const { lengths, type } = arrayType(Float64Array, noMemory);
     limits.WideArray = type;
-    const error = thrown(() => label(imaginary(99990 * 99990), [1, 99990, 99990]));
+    const b = budget();
+    const error = thrown(() => label(imaginary(99990 * 99990), [1, 99990, 99990], b.reserve));
     expect(lengths).toEqual([99990 * 99990]); // no merge array
+    expect(b.calls).toEqual([99990 * 99990 * 8, -99990 * 99990 * 8]);
     expect(error).toBeInstanceOf(ArrayMemoryError);
     expect(error.message).toBe(messages.find((m) => m.shape[1] === 99990 && m.dtype === 'int64')!.message);
   });
@@ -260,8 +336,14 @@ describe('failed allocations', () => {
   it.each([2, 3, 4])('merge: MemoryError without a message when allocation %i fails', (failing) => {
     const { lengths, type } = arrayType(Int32Array, (_length, call) => (call === failing ? noMemory() : undefined));
     limits.NarrowArray = type;
-    const error = thrown(() => label(inputs.checkerboard_1_1_5000.data, [1, 1, 5000]));
+    const b = budget();
+    const error = thrown(() => label(inputs.checkerboard_1_1_5000.data, [1, 1, 5000], b.reserve));
     expect(lengths.length).toBe(failing);
+    // The size of the failed array is released first
+    const failed = b.calls.filter((bytes) => bytes > 0)[failing - 1];
+    expect(b.calls[b.calls.indexOf(failed) + 1]).toBe(-failed);
+    expect(b.total()).toBe(0);
+    expectReleased(b.calls, []);
     for (const e of [error, deserializeError(structuredClone(serializeError(error)))]) {
       expect([e.constructor, e.name, e.message, isMemoryError(e)]).toEqual([MemoryError, 'MemoryError', '', true]);
     }
@@ -269,14 +351,18 @@ describe('failed allocations', () => {
 
   it('bounds: MemoryError without a message', () => {
     limits.NarrowArray = arrayType(Int32Array, noMemory).type;
-    const error = thrown(() => findObjects(Int32Array.of(1, 0, 2), [1, 1, 3]));
+    const b = budget();
+    const error = thrown(() => findObjects(Int32Array.of(1, 0, 2), [1, 1, 3], b.reserve));
     expect([error.constructor, error.message]).toEqual([MemoryError, '']);
+    expect(b.calls).toEqual([48, -48]);
   });
 
   it('other errors are passed on', () => {
     const bug = new TypeError('bug');
     limits.NarrowArray = arrayType(Int32Array, () => bug).type;
-    expect(thrown(() => label(Uint8Array.of(1), [1, 1, 1]))).toBe(bug);
+    const b = budget();
+    expect(thrown(() => label(Uint8Array.of(1), [1, 1, 1], b.reserve))).toBe(bug);
+    expect(b.calls).toEqual([4, -4]);
     Object.assign(limits, real);
     // A RangeError outside the allocation, here from reading the mask
     const read = new RangeError('Array buffer allocation failed');
