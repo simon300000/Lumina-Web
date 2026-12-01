@@ -42,17 +42,19 @@ const tasks = {
     const response = await fetch(`/data/machine_registry/registry.json?id=${payload.id}`);
     await response.arrayBuffer();
     await new Promise((resolve) => setTimeout(resolve, payload.ms));
-    return { ok: response.ok, isolated: crossOriginIsolated };
+    // Only the service worker adds this header. Without it, the request did not go through the service worker.
+    const controlled = response.headers.get("cross-origin-resource-policy") === "same-origin";
+    return { ok: response.ok, isolated: crossOriginIsolated, controlled };
   },
   "e2e.fetchMap": async () => async (
     payload: { ids: string[]; ms: number },
     context: TaskContext,
-  ): Promise<{ ok: boolean; isolated: boolean }[]> =>
+  ): Promise<{ ok: boolean; isolated: boolean; controlled: boolean }[]> =>
     context.map("e2e.fetch", payload.ids.map((id) => ({ id, ms: payload.ms }))),
   /** Like Emscripten when a thread cannot start: it throws again in `onerror` and never finishes loading. */
   "e2e.threadFailure": async () => async (
-    payload: { kind: "missing" | "missing-late" | "throw" | "messageerror" },
-  ): Promise<null> => {
+    payload: { kind: "missing" | "missing-late" | "throw" | "messageerror" | "repeated" | "silent" | "terminated" },
+  ): Promise<string> => {
     const url = payload.kind.startsWith("missing") ? "/wasm/missing/missing.js"
       : URL.createObjectURL(new Blob(
         [payload.kind === "throw" ? 'throw new Error("thread failed")' : ""], { type: "text/javascript" },
@@ -65,6 +67,21 @@ const tasks = {
     };
     if (payload.kind === "messageerror") {
       setTimeout(() => worker.dispatchEvent(new MessageEvent("messageerror")), 100);
+    }
+    if (payload.kind === "repeated") {
+      for (const delay of [100, 100, 150, 400]) {
+        setTimeout(() => worker.dispatchEvent(new MessageEvent("messageerror")), delay);
+      }
+    }
+    if (payload.kind === "terminated") {
+      // The module stopped this thread itself, so a late event must not affect this or a later task.
+      worker.onerror = null;
+      worker.terminate();
+      for (const delay of [50, 600]) {
+        setTimeout(() => worker.dispatchEvent(new MessageEvent("messageerror")), delay);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return "done";
     }
     return new Promise(() => undefined);
   },
