@@ -478,7 +478,7 @@ function oppositeVertex(faces: ArrayLike<number>, face: number, first: number, s
 }
 
 /** Split cap triangles at collinear ring nodes omitted by triangulators. */
-function restoreNodedCapBoundary(
+export function restoreNodedCapBoundary(
   vertices: CapVertices, capFaces: Uint32Array, ringEnds: readonly number[],
 ): Uint32Array {
   let faces = expandWriterDegenerateCapFaces(vertices, capFaces);
@@ -520,7 +520,7 @@ function restoreNodedCapBoundary(
  * existing coincident ring indices to separate those fans without moving a
  * coordinate or changing coverage.
  */
-function splitCoincidentCapFans(
+export function splitCoincidentCapFans(
   vertices: CapVertices, capFaces: Uint32Array, expectedAliasCount: number,
 ): Uint32Array {
   const faces = capFaces.slice();
