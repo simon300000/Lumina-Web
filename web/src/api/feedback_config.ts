@@ -22,10 +22,10 @@ function truncateRaw(value: string): string {
 }
 
 /** Invalid and negative values use the default and log a warning. Zero is valid. */
-function parseNonnegativeInt(envName: string, defaultValue: number, purpose: string): number {
+function parseNonnegativeInt(envName: string, defaultValue: number, purpose: string): number | bigint {
   const raw = getEnv(envName);
   if (raw === undefined) return defaultValue;
-  let parsed: number;
+  let parsed: number | bigint;
   try {
     parsed = parseInteger(raw);
   } catch (error) {
@@ -57,16 +57,16 @@ function parseNonnegativeInt(envName: string, defaultValue: number, purpose: str
 }
 
 /** Time limit for packing materials, in seconds. Zero means no limit. */
-export function materialsBundleTimeoutS(): number {
+export function materialsBundleTimeoutS(): number | bigint {
   return parseNonnegativeInt(
     ENV_MATERIALS_BUNDLE_TIMEOUT_S, DEFAULT_MATERIALS_BUNDLE_TIMEOUT_S, "materials bundle timeout (s)",
   );
 }
 
 /**
- * How many days large attachments are kept. Zero disables the cleanup. The ticket JSON, index and summary are
- * always kept.
+ * How many days large attachments are kept. The ticket JSON, index and summary are always kept. Upstream's
+ * comment says that zero disables the cleanup, but its code then removes the attachments of all earlier tickets.
  */
-export function ticketAttachmentTtlDays(): number {
+export function ticketAttachmentTtlDays(): number | bigint {
   return parseNonnegativeInt(ENV_TICKET_TTL_DAYS, DEFAULT_TICKET_TTL_DAYS, "ticket bulky attachment TTL (days)");
 }

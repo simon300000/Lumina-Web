@@ -7,7 +7,9 @@
 // closed, assembly and upload stop, like when the upstream server stops. Several tabs can be open, so the
 // startup cleanup skips tickets that another tab is working on.
 import { tryLock } from "../engine/db";
-import { AttributeError, FileNotFoundError, JSONDecodeError, OSError, PyTypeError } from "../engine/errors";
+import {
+  AttributeError, FileNotFoundError, JSONDecodeError, OSError, OverflowError, PyTypeError,
+} from "../engine/errors";
 import { readFile } from "../engine/storage";
 import { getUserFile, listUserFiles } from "../engine/user_files";
 import { pyJsonLoads } from "../lib/python_json";
@@ -788,7 +790,7 @@ async function assembleTicket(ticketDir: TicketDir, signal?: AbortSignal): Promi
   ])] as string[];
   if (materialDirs.length > 0) {
     try {
-      const bundle = await packMaterials(materialDirs, ticketDir, "materials.zip", materialsBundleTimeoutS());
+      const bundle = await packMaterials(materialDirs, ticketDir, "materials.zip", Number(materialsBundleTimeoutS()));
       const missingDirs = materialDirs.filter((name) => !bundle.included_dirs.includes(name));
       attachments.materials_bundle = { ...bundle, missing_dirs: missingDirs };
       if (missingDirs.length > 0) partial = true;
@@ -885,6 +887,18 @@ function parseReceivedCst(value: unknown): number | null {
   return parsed;
 }
 
+/** `now - timedelta(days=days)` in milliseconds, for a `now` in Beijing time. */
+function subtractDays(now: Date, days: number | bigint): number {
+  if (days > 0x7fffffff) throw new OverflowError("Python int too large to convert to C int");
+  if (days > 999_999_999) throw new OverflowError(`days=${days}; must have magnitude <= 999999999`);
+  const cutoff = now.getTime() - Number(days) * 24 * 60 * 60 * 1000;
+  // Python has no local time before the year 1.
+  if (cutoff + 8 * 60 * 60 * 1000 < Date.parse("0001-01-01T00:00:00Z")) {
+    throw new OverflowError("date value out of range");
+  }
+  return cutoff;
+}
+
 /**
  * Remove large attachments of old tickets, and mark tickets whose assembly or upload was interrupted. Returns
  * how many tickets were marked as interrupted, and how many lost attachments.
@@ -892,12 +906,12 @@ function parseReceivedCst(value: unknown): number | null {
 export async function runStartupCleanup(now = new Date()): Promise<{ interrupted: number; pruned: number }> {
   const counters = { interrupted: 0, pruned: 0 };
   if ((getEnv("LUMINA_FEEDBACK_STARTUP_CLEANUP") ?? "").toLowerCase() === "false") return counters;
-  const ttlDays = ticketAttachmentTtlDays();
+  const ticketDirs = await listTicketDirs();
+  if (ticketDirs.length === 0) return counters; // upstream: the directory does not exist
   // Same as the original code: with zero days the cutoff is "now", so every earlier ticket loses its attachments.
-  const attachmentCutoff = now.getTime() - ttlDays * 24 * 60 * 60 * 1000;
+  const attachmentCutoff = subtractDays(now, ticketAttachmentTtlDays());
   const interruptedCutoff = now.getTime() - STARTUP_INTERRUPTED_AFTER_MINUTES * 60 * 1000;
 
-  const ticketDirs = await listTicketDirs();
   const active = await activeTicketIds();
   for (const ticketDir of ticketDirs) {
     if (active.has(ticketDir.name)) continue;

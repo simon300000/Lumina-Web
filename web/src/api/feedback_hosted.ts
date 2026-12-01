@@ -9,8 +9,7 @@
 //   added, and these variables are not read.
 // - `fetch` reports every network error, including a failed CORS check, as `ConnectError`, and every timeout as
 //   `TimeoutException`. httpx has more specific names.
-// - httpx limits the time of each read or write, so an upload can take any time while data is sent. `fetch` does
-//   not report upload progress, so the limit is extended by the time that the upload takes at 16 KiB/s.
+// - Time limits are NOT the same as upstream's: see `timeLimits`.
 import { KeyError, OSError, OverflowError, PyTypeError, ValueError } from "../engine/errors";
 import { PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
 import { workerPool } from "./dependencies";
@@ -18,7 +17,7 @@ import { getEnv } from "./environ";
 import { HostedSubmissionError } from "./feedback_errors";
 import { multipartBody } from "./feedback_files";
 import {
-  type PyDict, asOSError, comparePaths, dictGet, isDict, parseInteger, pathStem, pyStr, strip, truthy,
+  type PyDict, asOSError, comparePaths, dictGet, isDict, parseFloatText, parseInteger, pathStem, pyStr, strip, truthy,
 } from "./feedback_python";
 import { sha256Hex } from "./feedback_sha256";
 import type { TicketDir } from "./feedback_ticket_store";
@@ -71,19 +70,40 @@ export function feedbackServerUrl(): string | null {
   return value.replace(/\/+$/, "");
 }
 
+/** The read, write and pool timeout of upstream. Its connect timeout is this value, but at most 15 seconds. */
 export function serverTimeoutS(): number {
-  const raw = strip(getEnv(ENV_FEEDBACK_SERVER_TIMEOUT_S) ?? "180");
-  // Python's `float()` also accepts "inf" (no limit).
-  const infinite = /^\+?inf(inity)?$/i.test(raw);
-  const decimal = /^[+-]?([0-9]+(_[0-9]+)*\.?([0-9]+(_[0-9]+)*)?|\.[0-9]+(_[0-9]+)*)(e[+-]?[0-9]+(_[0-9]+)*)?$/i;
-  const seconds = infinite ? Infinity : decimal.test(raw) ? Number(raw.replaceAll("_", "")) : 180;
+  let seconds: number;
+  try {
+    seconds = parseFloatText(getEnv(ENV_FEEDBACK_SERVER_TIMEOUT_S) ?? "180");
+  } catch (error) {
+    if (!(error instanceof ValueError)) throw error;
+    seconds = 180;
+  }
   return seconds > 0 ? seconds : 180;
 }
 
 /** Longer browser timers would end at once. This is 24 days, so there is no limit in practice. */
 const MAX_TIMER_MS = 0x3fffffff;
-/** Extra time for sending the body: this many bytes per millisecond (16 KiB/s). */
+/** Extra time for sending the body: this many bytes per millisecond (16 KiB/s). This is not a value of upstream. */
 const UPLOAD_BYTES_PER_MS = (16 * 1024) / 1000;
+
+/**
+ * The time limits of one request. They are NOT the same as upstream's. Upstream separately limits connecting (15
+ * seconds at most), each write, and each wait for response data. An upload can take any time while data is sent.
+ *
+ * - After the response headers, `idleTimeoutMs` limits each wait for data. This is upstream's read timeout.
+ * - Until the headers, `fetch` shows neither the connection nor the upload progress. One timer covers connecting,
+ *   the CORS preflight, sending and waiting. Without a body it is exactly the setting. With a body, the time for
+ *   sending it at 16 KiB/s is added. This is an approximation and can stop earlier or later than upstream:
+ *   earlier if the steps together take longer (for example a slower upload), and later if the connection, the
+ *   upload or the server stops. In particular, the 15 second limit for connecting has no equivalent.
+ */
+export function timeLimits(bodySize: number): { idleTimeoutMs: number; uploadMs: number } {
+  return {
+    idleTimeoutMs: Math.min(serverTimeoutS() * 1000, MAX_TIMER_MS),
+    uploadMs: Math.min(bodySize / UPLOAD_BYTES_PER_MS, MAX_TIMER_MS),
+  };
+}
 
 function attachmentKind(name: string): string {
   const stem = pathStem(name);
@@ -158,7 +178,7 @@ function responseJson(response: HttpxResponse): unknown {
 
 /** `int(value)`. */
 function toInteger(value: unknown): number {
-  if (typeof value === "string") return parseInteger(value);
+  if (typeof value === "string") return Number(parseInteger(value));
   if (typeof value === "boolean") return Number(value);
   if (typeof value !== "number" && typeof value !== "bigint" && !(value instanceof PyFloat)) {
     throw new PyTypeError("int() argument must be a string, a bytes-like object or a real number");
@@ -188,8 +208,7 @@ function post(
     method: "POST",
     url,
     ...options,
-    idleTimeoutMs: Math.min(serverTimeoutS() * 1000, MAX_TIMER_MS),
-    uploadMs: Math.min((options.body?.size ?? 0) / UPLOAD_BYTES_PER_MS, MAX_TIMER_MS),
+    ...timeLimits(options.body?.size ?? 0),
     redirect: "manual",
     // Responses to POST are not cached. The default adds no request headers.
     cache: "default",

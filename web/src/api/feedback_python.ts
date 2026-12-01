@@ -65,6 +65,9 @@ export function pyStr(value: unknown): string {
 /** Characters matched by `str.isspace()`, `str.strip()` and `\s` in Python. JavaScript's `\s` differs slightly. */
 export const PY_SPACE = "\\t-\\r\\x1c-\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
 const STRIP = new RegExp(`^[${PY_SPACE}]+|[${PY_SPACE}]+$`, "g");
+/** `sys.get_int_max_str_digits()`. */
+const MAX_INTEGER_DIGITS = 4300;
+const NOT_NUMBER_SPACE = /[^\t-\r \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/;
 const SPACES = new RegExp(`[${PY_SPACE}]`, "g");
 
 export function strip(value: string): string {
@@ -79,13 +82,51 @@ export function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && strip(value) !== "";
 }
 
-/** `int(text)`. */
-export function parseInteger(text: string): number {
-  const stripped = strip(text);
-  if (!/^[+-]?[0-9]+(_[0-9]+)*$/.test(stripped)) {
-    throw new ValueError(`invalid literal for int() with base 10: ${reprString(text)}`);
+/**
+ * Text for `int()` and `float()`: ASCII digits, without spaces at the ends. Here, unlike in `str.strip()`,
+ * `\x1c` to `\x1f` are not spaces.
+ */
+function numberText(text: string): string {
+  const digits = text.replace(/[^\x00-\x7f]/gu, (character) => {
+    if (!/\p{Nd}/u.test(character)) return character;
+    // The digits 0 to 9 of each script follow each other, sometimes directly after those of another one.
+    const code = character.codePointAt(0)!;
+    let first = code;
+    while (/\p{Nd}/u.test(String.fromCodePoint(first - 1))) first -= 1;
+    return String((code - first) % 10);
+  });
+  const start = digits.search(NOT_NUMBER_SPACE);
+  if (start < 0) return "";
+  let end = digits.length;
+  while (!NOT_NUMBER_SPACE.test(digits[end - 1])) end -= 1;
+  return digits.slice(start, end);
+}
+
+/** `int(text)`. Like in `python_json.ts`, only integers that are not safe as numbers are BigInts. */
+export function parseInteger(text: string): number | bigint {
+  const match = /^([+-]?)([0-9]+(?:_[0-9]+)*)$/.exec(numberText(text));
+  if (!match) throw new ValueError(`invalid literal for int() with base 10: ${reprString(text)}`);
+  const digits = match[2].replaceAll("_", "");
+  if (digits.length > MAX_INTEGER_DIGITS) {
+    throw new ValueError(
+      `Exceeds the limit (${MAX_INTEGER_DIGITS} digits) for integer string conversion: value has `
+      + `${digits.length} digits; use sys.set_int_max_str_digits() to increase the limit`,
+    );
   }
-  return Number(stripped.replaceAll("_", "")) + 0;
+  const value = match[1] === "-" ? -BigInt(digits) : BigInt(digits);
+  return Number.isSafeInteger(Number(value)) ? Number(value) : value;
+}
+
+/** `float(text)`. */
+export function parseFloatText(text: string): number {
+  const number = numberText(text);
+  const special = /^([+-]?)(?:(inf|infinity)|nan)$/i.exec(number);
+  if (special) return special[2] === undefined ? NaN : special[1] === "-" ? -Infinity : Infinity;
+  const digits = "[0-9]+(?:_[0-9]+)*";
+  if (!new RegExp(`^[+-]?(?:${digits}\\.?(?:${digits})?|\\.${digits})(?:e[+-]?${digits})?$`, "i").test(number)) {
+    throw new ValueError(`could not convert string to float: ${reprString(text)}`);
+  }
+  return Number(number.replaceAll("_", ""));
 }
 
 /** Parts of a POSIX path as in `PurePosixPath.parts`, without the root. */
