@@ -61,9 +61,9 @@ target_link_options(svg_core PRIVATE
   -sSTACK_SIZE=8MB
   -sALLOW_MEMORY_GROWTH=1
   -sMAXIMUM_MEMORY=4GB
-  -sINCOMING_MODULE_JS_API=wasmMemory,locateFile,wasmBinary,mainScriptUrlOrBlob
+  -sINCOMING_MODULE_JS_API=locateFile,wasmBinary,mainScriptUrlOrBlob
   "-sEXPORTED_FUNCTIONS=['_malloc','_free','_setenv','_unsetenv']"
-  "-sEXPORTED_RUNTIME_METHODS=['HEAPU8','UTF8ToString','stringToNewUTF8','PThread']"
+  "-sEXPORTED_RUNTIME_METHODS=['HEAPU8','wasmMemory','stringToNewUTF8','PThread']"
   --no-entry)
 
 # The upstream C++ regression test for the integer predicates, run with Node.
