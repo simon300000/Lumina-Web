@@ -49,7 +49,7 @@ const DENIED_TEXT = "this must not be readable";
 
 /** A path as a string in a sandbox profile. Our directories never need escapes, so anything else is an error. */
 function quoted(path: string): string {
-  if (!/^\/[\w./ -]+$/.test(path)) throw new Error(`Unexpected characters in a path: ${path}`);
+  if (!/^\/[\w./ -]*$/.test(path)) throw new Error(`Unexpected characters in a path: ${path}`);
   return JSON.stringify(path);
 }
 
@@ -230,8 +230,9 @@ export class ScriptSandbox {
    * `self-test.json` in the test directory, where the sandbox cannot write.
    */
   async selfTest(): Promise<void> {
-    const record: Record<string, unknown> = { started: new Date().toISOString(), profile: profile(this.base) };
+    const record: Record<string, unknown> = { started: new Date().toISOString() };
     try {
+      record.profile = profile(this.base);
       await this.runSelfTest(record);
       record.passed = true;
     } catch (error) {
