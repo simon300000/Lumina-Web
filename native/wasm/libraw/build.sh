@@ -8,6 +8,9 @@ here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
 cd "$root"; . tools/env.sh
 jobs="${JOBS:-6}"
 deps="$root/build/deps/libraw"; out="$root/build/wasm/libraw"
+for dir in "$root/build" "$root/build/deps" "$root/build/wasm" "$deps" "$out"; do
+  [ ! -L "$dir" ] || { echo "must not be a link: $dir" >&2; exit 1; }
+done
 mkdir -p "$deps" "$out" "$deps/tmp"
 export TMPDIR="$deps/tmp"
 
@@ -15,7 +18,7 @@ export TMPDIR="$deps/tmp"
 clean() {
   case "${1:?}" in
     *..*) ;;
-    "${root:?}"/build/deps/libraw/?*) rm -rf "${1:?}"; return ;;
+    "${root:?}"/build/deps/libraw/?*) [ -L "${1:?}" ] || { rm -rf "${1:?}"; return; } ;;
   esac
   echo "refusing to delete: $1" >&2; exit 1
 }

@@ -6,6 +6,9 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
 cd "$root"; . tools/env.sh
 out="$root/build/wasm/resvg"; deps="$root/build/deps/resvg"
+for dir in "$root/build" "$root/build/deps" "$root/build/wasm" "$deps" "$out"; do
+  [ ! -L "$dir" ] || { echo "must not be a link: $dir" >&2; exit 1; }
+done
 mkdir -p "$out" "$deps/tmp"
 export TMPDIR="$deps/tmp" CARGO_TARGET_DIR="$deps/target" CARGO_INCREMENTAL=0
 [ -x "$CARGO_HOME/bin/cargo" ] || { echo "run tools/setup-rust.sh first" >&2; exit 1; }
