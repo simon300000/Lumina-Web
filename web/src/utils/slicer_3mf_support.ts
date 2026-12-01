@@ -1,0 +1,361 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) utils/slicer_3mf_support.py @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+
+/**
+ * Shared device and layout facts for single, batch and puzzle 3MF exports.
+ *
+ * 单件、批量与拼图 3MF 导出共用的设备和布局事实。
+ */
+
+import { formatNativeNozzleSize, getPrinterProfile, normalizeNozzleSize } from "../config/printers.ts";
+import {
+  type BuildPlateProfile,
+  type DeviceProfile,
+  MachineRegistrySelectionError,
+  loadMachineRegistry,
+  resolveMachineRegistryRoot,
+  validateDeviceProfileSelection,
+} from "../core/machine_registry.ts";
+import {
+  type Rect,
+  WIPE_TOWER_MANUAL_WARNING_CODE,
+  type WipeTowerPlacementRequest,
+  type WipeTowerPlacementResult,
+  createWipeTowerPlacementRequest,
+} from "../core/wipe_tower_placement.ts";
+import {
+  PyException,
+  pyBool,
+  pyFloatValue,
+  pyInt,
+  pyStrip,
+  pyValueError,
+} from "../lib/py_builtins.ts";
+import { toNumber } from "../lib/python_json.ts";
+
+/** The part of the structured logger this module uses. */
+export interface WarningLogger {
+  warning(message: string, options: { extra: Record<string, unknown> }): void;
+}
+
+// Preserve the established logger name for the existing placement event contract
+// ("utils.bambu_3mf_writer"); the engine may replace the default console logger.
+let log: WarningLogger = {
+  warning(message, { extra }) {
+    console.warn(message, extra);
+  },
+};
+
+export function setSlicer3mfSupportLogger(logger: WarningLogger): void {
+  log = logger;
+}
+
+export const DEFAULT_EXPORT_SETTINGS: Readonly<Record<string, string>> = {
+  layer_height: "0.08",
+  initial_layer_height: "0.08",
+  wall_loops: "1",
+  top_shell_layers: "0",
+  bottom_shell_layers: "1",
+  bottom_surface_pattern: "monotonicline",
+  elefant_foot_compensation: "0",
+  sparse_infill_density: "100%",
+  sparse_infill_pattern: "zig-zag",
+  travel_speed: "150",
+  enable_support: "0",
+  brim_width: "5",
+  brim_type: "auto_brim",
+};
+
+const ANYCUBIC_TOWER_MIN_FOOTPRINT_WIDTH_MM = 50.0;
+const ANYCUBIC_TOWER_MIN_DEPTH_MM = 57.5;
+const ELEGOO_CC2_PREFERRED_TOP_EDGE_CLEARANCE_MM = 32.0;
+
+/** Python `max(a, b)`: the first argument wins unless the second is greater. */
+const pyMax2 = (first: number, second: number): number => (second > first ? second : first);
+/** Python `min(a, b)`: the first argument wins unless the second is smaller. */
+const pyMin2 = (first: number, second: number): number => (second < first ? second : first);
+
+type Layout = Readonly<Record<string, any>>;
+
+/** Load and validate a generated registry device profile. */
+function validateRegistryDeviceProfile(options: {
+  deviceProfileId: string;
+  printerId: string;
+  slicer: string;
+  nozzleSize: string;
+}): DeviceProfile {
+  const registry = loadMachineRegistry();
+  try {
+    const [profile] = validateDeviceProfileSelection(registry, options);
+    return profile;
+  } catch (error) {
+    if (error instanceof MachineRegistrySelectionError) throw pyValueError(error.message);
+    throw error;
+  }
+}
+
+/**
+ * Return a validated registry device profile when registry data exists.
+ * Without an injected registry source this returns null, like a missing default
+ * `machine_registry` directory.
+ */
+function loadRegistryDeviceProfileIfAvailable(options: {
+  deviceProfileId: string;
+  printerId: string;
+  slicer: string;
+  nozzleSize: string;
+}): DeviceProfile | null {
+  if (resolveMachineRegistryRoot() === null) return null;
+  return validateRegistryDeviceProfile(options);
+}
+
+/** Resolve the nozzle and validate selected registry hardware. */
+export function resolveExportDevice(options: {
+  printerId: string;
+  slicer: string;
+  nozzleSize: unknown;
+  deviceProfileId: string | null | undefined;
+  buildPlateId: string | null | undefined;
+}): [string, DeviceProfile | null, BuildPlateProfile | null] {
+  const { printerId, slicer, nozzleSize, deviceProfileId, buildPlateId } = options;
+  const legacyNozzleSize = normalizeNozzleSize(nozzleSize) || "0.4";
+  const nativeNozzleSize = formatNativeNozzleSize(nozzleSize) || legacyNozzleSize;
+  const configuredNozzleSizes = getPrinterProfile(printerId).supportedNozzleSizes;
+  const resolvedNozzleSize =
+    deviceProfileId || configuredNozzleSizes.includes(nativeNozzleSize) ? nativeNozzleSize : legacyNozzleSize;
+  const deviceProfile = deviceProfileId
+    ? loadRegistryDeviceProfileIfAvailable({
+        deviceProfileId,
+        printerId,
+        slicer,
+        nozzleSize: resolvedNozzleSize,
+      })
+    : null;
+  let buildPlate: BuildPlateProfile | null = null;
+  if (buildPlateId) {
+    if (deviceProfile === null || !deviceProfileId) {
+      throw pyValueError("Build plate selection requires a machine registry device profile");
+    }
+    try {
+      buildPlate = loadMachineRegistry().resolveBuildPlate(deviceProfileId, buildPlateId);
+    } catch (error) {
+      if (error instanceof PyException && error.pyType === "KeyError") {
+        throw pyValueError(pyStrip(error.message, "'"));
+      }
+      throw error;
+    }
+  }
+  return [resolvedNozzleSize, deviceProfile, buildPlate];
+}
+
+function point(value: any): [number, number] {
+  return [toNumber(value[0]), toNumber(value[1])];
+}
+
+function polygon(value: any[]): [number, number][] {
+  return Array.from(value, point);
+}
+
+/**
+ * Build placement input from decoded layout and geometry facts.
+ * Returns null without a usable printable area.
+ */
+export function buildWipeTowerPlacementRequest(
+  layout: Layout,
+  options: {
+    modelBounds: Rect;
+    modelHeight: number;
+    materialCount: number;
+    printerId: string;
+    slicer: string;
+    nozzleSize: string;
+    processLayout?: Layout | null;
+    coatingLayerHeightMm?: number | null;
+  },
+): WipeTowerPlacementRequest | null {
+  const { modelBounds, modelHeight, materialCount, printerId, slicer, nozzleSize } = options;
+  const process = options.processLayout ?? layout;
+  const printableArea = polygon(layout["printable_area"]);
+  if (printableArea.length < 3) return null;
+
+  const usesAnycubicTowerInterface = slicer === "AnycubicSlicerNext";
+  const usesNativeTowerEnvelope = usesAnycubicTowerInterface;
+  const usesRibWall = layout["uses_rib_wall"];
+  const towerBrim = pyBool(layout["tower_brim_auto"])
+    ? pyMin2(8.0, (pyMax2(0.0, modelHeight) / 100.0) * 8.0)
+    : toNumber(layout["tower_brim_width"]);
+  let layerHeight = toNumber(process["layer_height"]);
+  const firstLayerValue = Object.prototype.hasOwnProperty.call(process, "initial_layer_height")
+    ? process["initial_layer_height"]
+    : null;
+  if (slicer === "BambuStudio" && pyBool(firstLayerValue) && toNumber(firstLayerValue) > 0) {
+    // The tower footprint must also hold the purge on its first layer.
+    layerHeight = pyMin2(layerHeight, toNumber(firstLayerValue));
+  }
+  if (options.coatingLayerHeightMm !== null && options.coatingLayerHeightMm !== undefined) {
+    layerHeight = pyMin2(layerHeight, options.coatingLayerHeightMm);
+  }
+  const optional = (key: string, fallback: any): any =>
+    Object.prototype.hasOwnProperty.call(layout, key) ? layout[key] : fallback;
+  const squareRibBodyValue = optional("tower_square_rib_body", null);
+  return createWipeTowerPlacementRequest({
+    printableArea,
+    bedExclusions: Array.from(layout["bed_exclusions"], (item: any) => polygon(item)),
+    extruderPrintableAreas: Array.from(layout["extruder_printable_areas"], (item: any) => polygon(item)),
+    modelBounds,
+    modelHeight: pyMax2(0.0, pyFloatValue(modelHeight)),
+    modelBrim: toNumber(process["model_brim"]),
+    materialCount: pyMax2(1, Number(pyInt(materialCount))),
+    layerHeight,
+    nozzleDiameter: pyMax2(0.1, pyFloatValue(nozzleSize)),
+    purgeVolume: toNumber(layout["purge_volume"]),
+    toolPurgeVolumes: Array.from(optional("tower_tool_purge_volumes", []), (value: any) => toNumber(value)),
+    towerX: toNumber(layout["tower_x"]),
+    towerY: toNumber(layout["tower_y"]),
+    towerWidth: toNumber(layout["tower_width"]),
+    towerRotation: toNumber(layout["tower_rotation"]),
+    towerBrim: usesNativeTowerEnvelope ? 0.0 : towerBrim,
+    towerInfillSpacingRatio: toNumber(layout["tower_infill_spacing_ratio"]),
+    cyclicToolchanges: pyBool(optional("tower_cyclic_toolchanges", false)),
+    towerWallTypes: Array.from(optional("tower_wall_types", [])),
+    towerRibWidth:
+      pyBool(usesRibWall) && !usesNativeTowerEnvelope ? toNumber(layout["tower_rib_width"]) : 0.0,
+    towerExtraRibLength: toNumber(layout["tower_extra_rib_length"]),
+    // `uses_rib_wall and (...)` keeps a falsy uses_rib_wall value as is.
+    towerSquareRibBody: (pyBool(usesRibWall)
+      ? squareRibBodyValue !== null
+        ? squareRibBodyValue
+        : printerId.startsWith("bambu-") && (slicer === "BambuStudio" || slicer === "OrcaSlicer")
+      : usesRibWall) as boolean,
+    towerPreviewXGuardEnabled: pyBool(optional("tower_preview_x_guard_enabled", false)),
+    towerPreviewXGuardMargin: pyMax2(
+      0.0,
+      pyFloatValue(pyBool(optional("tower_preview_x_guard_margin", null)) ? layout["tower_preview_x_guard_margin"] : 0.0),
+    ),
+    extruderCount: Number(pyInt(layout["extruder_count"])),
+    nozzleChangeVolume: toNumber(optional("nozzle_change_volume", 0.0)),
+    separateMaterialBands: slicer === "BambuStudio",
+    filamentChangeVolume: toNumber(layout["filament_change_volume"]),
+    modelTowerClearance: 8.0,
+    edgeClearance: usesNativeTowerEnvelope ? 0.0 : 2.0,
+    preferredEdgeClearance: 4.0,
+    preferredTopEdgeClearance: printerId === "elegoo-cc2" ? ELEGOO_CC2_PREFERRED_TOP_EDGE_CLEARANCE_MM : 0.0,
+    preferVerticalStrip: printerId === "bambu-a1-mini",
+    minimumTowerFootprintWidth: usesAnycubicTowerInterface ? ANYCUBIC_TOWER_MIN_FOOTPRINT_WIDTH_MM : 0.0,
+    minimumTowerDepth: usesAnycubicTowerInterface ? ANYCUBIC_TOWER_MIN_DEPTH_MM : 0.0,
+  });
+}
+
+/**
+ * Translate a usable body placement into FatCat's native tower request.
+ * Returns no changes without a usable body layout.
+ */
+export function buildWipeTowerPatchSettings(placement: WipeTowerPlacementResult | null): Record<string, any> {
+  if (placement === null || !placement.placementAvailable) return {};
+  const settings: Record<string, any> = {
+    enabled: true,
+    width_mm: placement.towerWidth,
+    rotation_deg: placement.towerRotation,
+    positions: [{ plate_index: 0, x_mm: placement.towerX, y_mm: placement.towerY }],
+  };
+  if (placement.towerWallType !== null) settings["wall_type"] = placement.towerWallType;
+  return settings;
+}
+
+/** Describe Lumina's computed placement for Fat Cat to serialize. */
+export function buildWipeTowerPlacementMetadataPayload(
+  placement: WipeTowerPlacementResult | null,
+  options: { enabled: boolean; outputPath: string; printerId: string; slicer: string },
+): Record<string, any> {
+  const { enabled, outputPath, printerId, slicer } = options;
+  if (!enabled) {
+    return {
+      schema_version: 1,
+      enabled: false,
+      available: false,
+      adapted: false,
+      requires_manual_adjustment: false,
+      warning_code: null,
+      reason: "disabled_by_user",
+    };
+  }
+  if (placement === null) {
+    log.warning("Printable area unavailable for wipe-tower validation", {
+      extra: {
+        event: "wipe_tower_manual_adjustment_required",
+        error_type: "PrintableAreaUnavailable",
+        error_message:
+          "Generated without scaling the model or disabling the wipe tower; " +
+          "manual slicer validation is required.",
+        path: outputPath,
+        printer_id: printerId,
+        slicer,
+      },
+    });
+    return {
+      schema_version: 1,
+      enabled: true,
+      available: false,
+      adapted: false,
+      requires_manual_adjustment: true,
+      warning_code: WIPE_TOWER_MANUAL_WARNING_CODE,
+      reason: "printable_area_unavailable",
+    };
+  }
+  if (!placement.placementAvailable) {
+    // Report the conservative search result without presenting an unsafe
+    // candidate's translation or tower changes as an applied placement.
+    return {
+      schema_version: 1,
+      enabled: true,
+      available: true,
+      adapted: false,
+      placement_applied: false,
+      requires_manual_adjustment: true,
+      warning_code: WIPE_TOWER_MANUAL_WARNING_CODE,
+      reason: placement.reason,
+      model_size_mm: [placement.modelBounds.width, placement.modelBounds.height],
+      reserved_envelope_mm: [placement.modelOuterBounds.width, placement.modelOuterBounds.height],
+      envelope_policy: "axis_aligned_bounds_with_full_brim_allowance",
+      printable_bounds_mm: placement.bedBounds ? [placement.bedBounds.width, placement.bedBounds.height] : null,
+    };
+  }
+  return {
+    schema_version: 1,
+    enabled: true,
+    available: true,
+    adapted: placement.adapted,
+    placement_applied: true,
+    model_brim_requires_review: placement.modelBrimRequiresReview,
+    requires_manual_adjustment: placement.requiresManualAdjustment,
+    warning_code: placement.warningCode,
+    reason: placement.reason,
+    model_translation_mm: [...placement.modelTranslation],
+    model_bounds_mm: [
+      placement.modelBounds.left,
+      placement.modelBounds.bottom,
+      placement.modelBounds.right,
+      placement.modelBounds.top,
+    ],
+    model_outer_bounds_mm: [
+      placement.modelOuterBounds.left,
+      placement.modelOuterBounds.bottom,
+      placement.modelOuterBounds.right,
+      placement.modelOuterBounds.top,
+    ],
+    tower: {
+      x_mm: placement.towerX,
+      y_mm: placement.towerY,
+      width_mm: placement.towerWidth,
+      estimated_depth_mm: placement.towerDepth,
+      rotation_deg: placement.towerRotation,
+      outer_bounds_mm: [
+        placement.towerOuterBounds.left,
+        placement.towerOuterBounds.bottom,
+        placement.towerOuterBounds.right,
+        placement.towerOuterBounds.top,
+      ],
+    },
+  };
+}
