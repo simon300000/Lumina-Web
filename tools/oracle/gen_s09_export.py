@@ -134,7 +134,7 @@ def describe_scene(scene: trimesh.Scene) -> list[Any]:
     for name, mesh in scene.geometry.items():
         ranges = get_mesh_export_part_ranges(mesh)
         result.append({
-            "name": name, "vertices": b64(mesh.vertices, "<f8"), "faces": b64(mesh.faces, "<i4"),
+            "name": name, "vertices": b64(np.where(np.isnan(mesh.vertices), np.nan, mesh.vertices), "<f8"), "faces": b64(mesh.faces, "<i4"),
             "metadata": {key: value for key, value in mesh.metadata.items()
                          if isinstance(value, (str, int, float, bool))},
             "parts": [[item.vertex_start, item.vertex_stop, item.face_start, item.face_stop] for item in ranges],
@@ -277,6 +277,12 @@ for label, scene in (("random", RANDOM), ("zeros", ZERO), ("unused vertex", EXTR
             for width, scale in ((100, 0.42), (238, 0.1), (1417, 0.07055555555555555)):
                 run(f"transform {label} {structure} {centre} {width}", scene, **X1C, **SIZE, structure_mode=structure,
                     center_on_bed=centre, target_w=width, pixel_scale=scale)
+for axis in range(3):
+    for value in (np.inf, -np.inf, np.nan):
+        points = np.array([[0, 0, 0], [10, 0, 0], [0, 10, 0], [0, 0, 1], [5, 5, 5]], float)
+        points[4, axis] = value
+        run(f"not finite {axis} {value}", [{"name": "a", "vertices": b64(points, "<f8"), "faces": b64(tetra, "<i4")}],
+            **X1C, **SIZE)
 for delta in (0.0, 1e-9, 1e-8, 1.0000001e-8, 2e-8, 1e-6, 5e-7, -1.5e-6):
     run(f"almost centred {delta}", [{"name": "a", "boxes": [[118 + delta, 118, 0, 138 + delta, 138, 1]]}],
         **X1C, **SIZE, structure_mode="双面")

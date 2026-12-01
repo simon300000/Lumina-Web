@@ -25,7 +25,8 @@ export function buildScene(spec: any[]): Scene {
   return scene;
 }
 
-/** `describe_scene` of tools/oracle/gen_s09_export.py: the exact float64 bytes, so -0 and 0 differ. */
+/** `describe_scene` of tools/oracle/gen_s09_export.py: the exact float64 bytes, so -0 and 0 differ.
+ * Every NaN has the same bytes. */
 export function describeScene(scene: Scene): any[] {
   return [...scene.geometry].map(([name, mesh]) => ({
     name,

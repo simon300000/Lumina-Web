@@ -4,7 +4,7 @@
 //
 // Rules, committed before the first Web run (mesh_vertices_mm allows 1e-9 mm; these are stricter):
 // - the meshes in the scene after S09, also after an error: names, order, float64 coordinates (identical
-//   bytes, so even -0 and 0 differ), faces and their order, metadata, part ranges: exact;
+//   bytes, so even -0 and 0 differ; NaN is at the same places), faces and their order, metadata, part ranges: exact;
 // - 3MF files: the rules of bambu_3mf_writer.test.ts (all content except PNG bytes is identical, so the
 //   float32 coordinates are too), the projects in an outer ZIP and their compression method, warnings;
 // - the context: the new keys, the error text, timing keys and transform metadata are exact. Web also
@@ -178,7 +178,7 @@ describe("S09", () => {
     groups.set(group, [...(groups.get(group) ?? []), item]);
   }
   it("has all cases", () => {
-    expect(reference.cases.length).toBe(228);
+    expect(reference.cases.length).toBe(237);
     const slicers = new Set(reference.cases.filter((item: any) => item.name.startsWith("slicer ")
       && item.expected.output).map((item: any) => item.ctx.slicer));
     expect(slicers.size).toBe(8);
