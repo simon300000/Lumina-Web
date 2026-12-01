@@ -82,6 +82,10 @@ def match_case(name: str, unique: np.ndarray, lut_rgb: np.ndarray, runtime_lab: 
         "encoding": None if runtime_lab is None else detect_opencv_lab_encoding(runtime_lab),
         "args": {"unique": ref(unique), "lut_rgb": ref(lut_rgb), "stacks": ref(stacks),
                  "runtime_lab": None if runtime_lab is None else ref(runtime_lab)},
+        # The float32 Lab values of the predictive path. predictive_lut.py makes them, and it is another port.
+        "lab": None if runtime_lab is None else {
+            "unique": ref(matcher._rgb_to_runtime_opencv_lab(unique, runtime_lab)),
+            "lut": ref(matcher._rgb_to_runtime_opencv_lab(lut_rgb, runtime_lab))},
         "lut_lab_dtype": lab.dtype.str, "isclose": types,
         "result": {"indices": ref(indices), "distances": ref(distances), "rgb": ref(rgb), "recipes": ref(recipes)},
         "weak_differs": int(np.count_nonzero(weak != indices)),
@@ -139,6 +143,18 @@ def main() -> None:
     offsets = [0.0, 5e-13, ATOL, 1.5e-12, 2e-12, 1e-11, 1e-7, 5e-7]
     tie_case("float64", offsets + [-o for o in offsets[1:]], np.float64)
     tie_case("float32", offsets + [-o for o in offsets[1:]], np.float32)
+
+    # Added before lut_color_matcher.ts existed: .npy and .npz files can hold int64 colours. Lab only uses the
+    # lowest 8 bits, so colours that differ by multiples of 256 are tied. Their RGB distance uses int32,
+    # where large squares wrap, and is then added as int64.
+    rng = np.random.default_rng(107)
+    for name, high in [("int64 colours", 1), ("int64 colours with wrapping squares", 400)]:
+        base = rng.integers(0, 60, (60, 3))
+        copies = [base + 256 * rng.integers(1 - high, high, base.shape) for _ in range(5)]
+        unique = np.unique(base.astype(np.uint8), axis=0)
+        wide = np.concatenate([base, *copies]).astype(np.int64)
+        match_case(f"{name}, database", unique, rng.permutation(wide), None)
+        match_case(f"{name}, integer encoding", unique, rng.permutation(wide), integer_lab)
 
     save_npz(OUT / "arrays.npz", **arrays)
     save_json(OUT / "cases.json", {"atol": ATOL, "cases": cases})
