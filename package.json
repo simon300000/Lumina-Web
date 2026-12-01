@@ -13,7 +13,7 @@
     "dev": "pnpm install:frontend && pnpm --dir web dev",
     "build": "pnpm install:frontend && pnpm --dir web build",
     "test": "pnpm --dir web test",
-    "test:e2e": "pnpm install:frontend && playwright test",
+    "test:e2e": "tools/e2e.sh",
     "test:frontend": "pnpm install:frontend && pnpm --dir upstream/frontend exec vitest run",
     "typecheck": "pnpm --dir web typecheck"
   },
