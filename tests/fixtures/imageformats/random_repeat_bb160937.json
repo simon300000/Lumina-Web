@@ -1,0 +1,36 @@
+{
+ "about": "Second of the three repeats of the phase 1 random comparisons (random_comparison.repeat_of_earlier_runs in rules.json): imageformats at bb160937, whose image code is that of main 7b6a5bbd (lib-common), before the new formats are connected. It proves nothing about other commits. The first repeat is in random_repeat_177646c1.json. The third follows after the new formats are connected.",
+ "time": "2026-12-02 04:52:24 to 04:53:39 (+0800). The load was 14 at the start (33 and 52 in the last 5 and 15 minutes), so the time is not a performance result.",
+ "started_in": "<worktrees>/imageformats (checked with pwd -P)",
+ "reference": "Pillow 13.0.0, only through tools/oracle/run.sh python. As before, PIL is imported alone, so pillow-heif is not registered. All reference files were made again and are byte-identical to those of the first repeat (cmp exit code 0 for all five).",
+ "web": {
+  "commit": "bb160937a1ec1512d82f08411fcc768be8834c5e, with a clean worktree before and after the runs",
+  "imagecodec_mjs_sha256": "6c71ccd8eefd46975b50399311303cf3540a2ea7f7ae9f9f1a94b9acc5d39663",
+  "imagecodec_wasm_sha256": "0759ce3ec09cb5cc224d3bfd5694b211aeb94e9405f914c955bcf332eab16a02",
+  "module_note": "Copied from the lib-common worktree, with the same full SHA-256 values before and after the copy and before and after the runs. They are the values that the project's rules list for main 7b6a5bbd. native/ and third_party/ are equal to 7b6a5bbd. This was not a new build: a clean build is still needed."
+ },
+ "scripts": "fuzz.py and opfuzz.py are unchanged. fuzz2.ts and opfuzz2.ts were made from fuzz.ts and opfuzz.ts, which are kept. Only these parts were changed: both use the imageformats checkout, and fuzz2.ts uses BuiltinError and the registered error name of web/src/engine/errors.ts, because main no longer has PyError. Steps, seeds, counts, fixtures and comparisons are unchanged. The scripts are kept in build/repeat and are not in Git.",
+ "sha256": {
+  "fuzz.py": "74e88d7bb6bf12ee92207762a6bfea476bb32fa1910d5298d4efcf69ad7afeb5",
+  "fuzz2.ts": "eea30991ab9776c1f09c13d59bad3982ad90c8a48bf5f99f88ade7f625929c22",
+  "opfuzz.py": "0f5c1aacaa5f0f866721165988b7373f528586302e3c36de2a1109753098cd29",
+  "opfuzz2.ts": "f1021dae6f3b8992aa7f611685f8731fa8561e0a5b587df86c2c05aa1cae8731",
+  "files.npz of 76218f2a": "8d149bf2e0edb6cdf5f591ed4d54bd244727f25135a1a7bf46b4becf1374a0f5",
+  "files.npz of 177646c1": "45cb80a3edc251ed412ae1719215441ddaea4f7ed4d2a96661e1ba8258ab4345",
+  "tools/oracle/run.sh": "fb3b5c841b3e81b907ceff1c9331e6133c0afd3f07fae5767233114b4949c812"
+ },
+ "commands": {
+  "reference": ["tools/oracle/run.sh python build/repeat/fuzz.py FIXTURE OUT SEED PER_FILE", "tools/oracle/run.sh python build/repeat/opfuzz.py OUT SEED ITERATIONS"],
+  "web": ["node --experimental-transform-types --no-warnings build/repeat/fuzz2.ts CASES FIXTURE", "node --experimental-transform-types --no-warnings build/repeat/opfuzz2.ts CASES"],
+  "exit_codes": "Recorded for each command. The Web scripts also exit with 0 when they find differences, so their printed differences were checked too. No log has a line with DIFFERENT, a Python traceback, or a Web error or crash."
+ },
+ "damaged_files": [
+  {"seed": 77, "per_file": 16, "fixture": "76218f2a", "cases": 5387, "differences": 0, "reference_exit": 0, "web_exit": 0},
+  {"seed": 4242, "per_file": 90, "fixture": "76218f2a", "cases": 30300, "differences": 0, "reference_exit": 0, "web_exit": 0},
+  {"seed": 909, "per_file": 60, "fixture": "177646c1", "cases": 20989, "differences": 0, "reference_exit": 0, "web_exit": 0}
+ ],
+ "operations": [
+  {"seed": 5, "iterations": 900, "operations": 3600, "resize": 1800, "rotate": 900, "draw": 900, "differences": 0, "reference_exit": 0, "web_exit": 0},
+  {"seed": 31, "iterations": 500, "operations": 2000, "resize": 1000, "rotate": 500, "draw": 500, "differences": 0, "reference_exit": 0, "web_exit": 0}
+ ]
+}
