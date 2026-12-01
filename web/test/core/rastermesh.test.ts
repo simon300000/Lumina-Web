@@ -57,6 +57,8 @@ import {
   rectangleRingTriangleOffsets, splitPatchEdges, weightedExposedFaceCount,
 } from "../../src/core/layered_meshing.ts";
 import { mapDoubledLayerZ, validateLayerZEdges } from "../../src/core/layered_z.ts";
+import { buildReliefVoxelMatrix } from "../../src/core/pipeline/s06_voxel_building.ts";
+import { uniqueName } from "../../src/core/pipeline/s07_mesh_generation.ts";
 import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../../src/core/print_layers.ts";
 import { MemoryError } from "../../src/engine/errors.ts";
 import { label } from "../../src/lib/label.ts";
@@ -66,6 +68,7 @@ import { Fixture, type Json, MemoryTracker, digest, expectClosed, expectResult }
 const kernels = new Fixture("kernels");
 const layers = new Fixture("layers");
 const meshes = new Fixture("mesh");
+const text = new Fixture("text");
 
 describe("kernels", () => {
   it("merges rectangles", () => {
@@ -204,24 +207,56 @@ describe("layer heights", () => {
     }
   });
 
-  // Text needs the shared Python number parser (lib/py_builtins.ts), which is not in main yet.
   it("resolves layer and coating heights", () => {
     for (const entry of layers.index.layer_height) {
-      const ctx = layers.value(entry.ctx);
-      const run = () => resolveLayerHeightMm(ctx);
-      if (typeof ctx.layer_height_mm === "string" || typeof ctx.material_layer_height_mm === "string") {
-        expect(run).toThrow("not supported yet");
-      } else {
-        expect(run()).toBe(entry.result);
-      }
+      expect(resolveLayerHeightMm(layers.value(entry.ctx))).toBe(entry.result);
     }
     for (const entry of layers.index.coating_height) {
-      const value = layers.value(entry.value);
-      if (typeof value === "string") expect(() => resolveCoatingHeightMm(value)).toThrow("not supported yet");
-      else expect(resolveCoatingHeightMm(value)).toBe(entry.result);
+      expect(resolveCoatingHeightMm(layers.value(entry.value))).toBe(entry.result);
     }
   });
-  it.todo("resolves heights given as text");
+
+  it("reads heights from text", () => {
+    for (const { value, result } of text.index.layer_height) {
+      expect([value, resolveLayerHeightMm({ layer_height_mm: value })]).toEqual([value, result]);
+    }
+    for (const { value, result } of text.index.coating_height) {
+      expect([value, resolveCoatingHeightMm(value)]).toEqual([value, result]);
+    }
+    for (const { value, result } of text.index.archive_height) {
+      const ctx = { layer_height_mm: "x", material_source: "material_archive", material_layer_height_mm: value };
+      expect([value, resolveLayerHeightMm(ctx)]).toEqual([value, result]);
+    }
+  });
+});
+
+describe("numbers as text", () => {
+  it("reads relief colors", () => {
+    const rgb = text.array(text.index.colors.rgb);
+    const [height, width] = rgb.shape;
+    for (const entry of text.index.colors.cases) {
+      expectResult(entry, () => buildReliefVoxelMatrix({
+        matchedRgb: { data: rgb.data as Uint8Array, height, width, channels: 3 },
+        material: { data: new Int8Array(width * 2), shape: [height, width, 2], dtype: "int64" },
+        solid: { data: new Uint8Array(width).fill(1), shape: [height, width], dtype: "bool" },
+        colorHeightMap: { [entry.color]: 0.8 },
+        defaultHeight: 0.4,
+        backingColorId: 1,
+      }), ({ volume, metadata }) => {
+        text.expectArray(volume.data, volume.shape, entry.result[0], volume.dtype);
+        text.expectArray(metadata.backing_z_max_map.data, [height, width], entry.result[1].backing_z_max_map);
+        expect(metadata.max_height_mm).toBe(entry.result[1].max_height_mm);
+      });
+    }
+  });
+
+  it("reads the numbers of repeated scene names", () => {
+    for (const entry of text.index.unique_names) {
+      expectResult(entry, () => uniqueName(entry.start, new Set(entry.contains)), (name) => {
+        expect(name === entry.result, JSON.stringify(entry.start.slice(0, 40))).toBe(true);
+      });
+    }
+  });
 });
 
 function surfaceOptions(entry: Json) {

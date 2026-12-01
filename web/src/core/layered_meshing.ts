@@ -14,7 +14,7 @@
 
 import { OverflowError, ValueError, registerError } from "../engine/errors.ts";
 import { connectedComponents } from "../lib/csgraph.ts";
-import { type Shape3, findObjects, label } from "../lib/label.ts";
+import { type IntegerArray, type Shape3, findObjects, label } from "../lib/label.ts";
 import { argsort } from "../lib/np_sort.ts";
 import type { TypedArray } from "../lib/types.ts";
 import { ReservedArrays, type ReserveMemory } from "./allocations.ts";
@@ -96,7 +96,7 @@ const NORMALS = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0
 export class DiagonalContactNormalizationRequired extends ValueError {}
 registerError("_DiagonalContactNormalizationRequired", DiagonalContactNormalizationRequired);
 
-type Labels = Int32Array | Uint8Array;
+type Labels = IntegerArray | Uint8Array;
 
 /** The reserved arrays of one calculation. Call `releaseAll` in a `finally`. */
 export class MeshArrays extends ReservedArrays {
@@ -1075,7 +1075,8 @@ function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: Mes
     logicalExposedCount = weightedExposedFaceCount(selected, shape, layerWidths);
   }
   checkTaskCancelled();
-  // To do: use dtype, the wide labels and reserve() of the new label() once it is in main.
+  // To do: pass reserve() to label() and findObjects() after the shared interface is approved. Only
+  // equality of labels matters here, so their int32 or int64 type does not.
   const { labels, count: componentCount } = label(selected, shape);
   allocations.track(labels);
   allocations.release(selected);

@@ -17,6 +17,7 @@ import {
   OSError, PyTypeError, RuntimeError, type SerializedError, ValueError, deserializeError, serializeError,
 } from "../../engine/errors.ts";
 import { type TaskContext, transferResult } from "../../engine/tasks.ts";
+import { pyInt } from "../../lib/py_builtins.ts";
 import type { NumberArray } from "../../lib/types.ts";
 import type { ReserveMemory } from "../allocations.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh } from "../layered_meshing.ts";
@@ -245,18 +246,19 @@ function shareVolume(volume: NdArray<NumberArray>, arrays: MeshArrays): NdArray<
 /** `trimesh.util.unique_name()`. */
 export function uniqueName(start: string, contains: ReadonlySet<string>): string {
   if (start !== "" && !contains.has(start)) return start;
-  let increment = 0;
-  let prefix = "geometry";
-  if (start !== "") {
-    prefix = start;
-    const split = start.lastIndexOf("_");
-    const suffix = split < 0 ? null : /^\s*[+-]?\d+\s*$/.exec(start.slice(split + 1));
-    if (suffix) {
-      increment = Number(suffix[0]);
+  let increment = 0n;
+  let prefix = start === "" ? "geometry" : start;
+  const split = start.lastIndexOf("_");
+  if (split >= 0) {
+    try {
+      increment = pyInt(start.slice(split + 1), 10);
       prefix = start.slice(0, split);
+    } catch (error) {
+      // trimesh ignores every error here. Text can only raise this one.
+      if (!(error instanceof ValueError)) throw error;
     }
   }
-  for (let index = increment + 1; index < 2 + increment + contains.size; index++) {
+  for (let index = increment + 1n; index < 2n + increment + BigInt(contains.size); index++) {
     const name = `${prefix}_${index}`;
     if (!contains.has(name)) return name;
   }

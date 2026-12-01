@@ -10,6 +10,7 @@ import {
 } from "../../engine/errors.ts";
 import { rint, roundDecimals } from "../../lib/np_round.ts";
 import { searchsorted, union1d } from "../../lib/np_sort.ts";
+import { pyInt, pyRound } from "../../lib/py_builtins.ts";
 import type { ImageArray, TypedArray } from "../../lib/types.ts";
 import type { ReserveMemory } from "../allocations.ts";
 import type { HeightmapStats } from "../heightmap_loader.ts";
@@ -557,13 +558,6 @@ export function buildVoxelMatrixFaceup(
   return { volume, metadata };
 }
 
-/** Python's `int(text, 16)` for up to two characters. */
-function parseHex(text: string): number {
-  const match = /^\s*([+-]?)([0-9a-f]+)\s*$/i.exec(text);
-  if (!match) throw new ValueError(`invalid literal for int() with base 16: '${text}'`);
-  return Number(`0x${match[2]}`) * (match[1] === "-" ? -1 : 1);
-}
-
 export interface ReliefOptions {
   matchedRgb: ImageArray;
   material: NdArray;
@@ -618,7 +612,7 @@ export function buildReliefVoxelMatrix(options: ReliefOptions): VoxelResult {
     for (const [color, colorHeight] of colorHeightMap) {
       checkTaskCancelled();
       const hex = [...color.replace(/^#+/, "")];
-      const [r, g, b] = [0, 2, 4].map((at) => parseHex(hex.slice(at, at + 2).join("")));
+      const [r, g, b] = [0, 2, 4].map((at) => Number(pyInt(hex.slice(at, at + 2).join(""), 16)));
       const code = r * 65536 + g * 256 + b;
       for (let index = 0; index < size; index++) {
         if (solid.data[index] === 0) continue;
@@ -645,9 +639,7 @@ export function buildReliefVoxelMatrix(options: ReliefOptions): VoxelResult {
   const layerHeight32 = Math.fround(layerHeightMm);
   const maxLayers = isFloat32
     ? roundDecimals(Float32Array.of(maxHeightMm / layerHeight32), 12)[0]
-    // Number.toFixed() and Python's round() can only differ in exact ties. A tie is never within half a
-    // unit of the 12th decimal of an integer, so ceil() gives the same result.
-    : Number((maxHeightMm / layerHeightMm).toFixed(12));
+    : pyRound(maxHeightMm / layerHeightMm, 12);
   let maxZLayers = Math.max(opticalLayers + 1, toInt(Math.ceil(maxLayers)));
 
   // Painted columns reserve space for the optical recipe above their backing. A backing-only column has

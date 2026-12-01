@@ -4,16 +4,20 @@
 
 /** Physical layer heights shared by conversion, preview, and 3MF export. */
 
+import { PyTypeError, ValueError } from "../engine/errors.ts";
+import { pyFloatValue } from "../lib/py_builtins.ts";
+
 /** `PrinterConfig.LAYER_HEIGHT`. */
 export const DEFAULT_LAYER_HEIGHT = 0.08;
 
-/** Python's `float(value)`, or null where it raises TypeError. */
+/** Python's `float(value)`, or null where it raises TypeError or ValueError. */
 function toFloat(value: unknown): number | null {
-  if (typeof value === "number") return value;
-  if (typeof value === "boolean" || typeof value === "bigint") return Number(value);
-  // Python parses numeric text. The shared parser (lib/py_builtins.ts) is not in main yet.
-  if (typeof value === "string") throw new Error("Layer heights as text are not supported yet");
-  return null;
+  try {
+    return pyFloatValue(value);
+  } catch (error) {
+    if (error instanceof PyTypeError || error instanceof ValueError) return null;
+    throw error;
+  }
 }
 
 export interface LayerHeightContext {
