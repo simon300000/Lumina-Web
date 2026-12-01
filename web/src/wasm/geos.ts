@@ -18,7 +18,7 @@
  * `x, y`. Never modify the arrays that a geometry exposes.
  */
 
-import { MemoryError, ValueError, registerError } from "../engine/errors.ts";
+import { MemoryError, PyTypeError, ValueError, registerError } from "../engine/errors.ts";
 import { type EmscriptenModule, loadWasm } from "./loader.ts";
 
 // --------------------------------------------------------------------- errors
@@ -1226,7 +1226,7 @@ export function points(xy: ArrayLike<number>): Point[] {
 
 function collect<T extends Geometry>(typeId: number, partTypes: readonly number[], parts: GeometryArray): T {
   const kept = parts.filter((part) => part !== null) as Geometry[];
-  if (kept.some((part) => !partTypes.includes(part.typeId))) throw new TypeError(TYPE_ERROR);
+  if (kept.some((part) => !partTypes.includes(part.typeId))) throw new PyTypeError(TYPE_ERROR);
   return makeCollection(typeId, kept, 0, 0) as T;
 }
 

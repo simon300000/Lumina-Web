@@ -2,7 +2,7 @@
 /** Construction rules, errors and memory. Expected values were printed by Shapely 2.2.0. */
 import { beforeAll, expect, test } from "vitest";
 import {
-  MemoryError, RuntimeError, ValueError, deserializeError, serializeError,
+  MemoryError, PyTypeError, RuntimeError, ValueError, deserializeError, serializeError,
 } from "../../src/engine/errors.ts";
 import * as g from "../../src/wasm/geos.ts";
 
@@ -196,14 +196,21 @@ test("except clauses also work after an error crossed a Worker boundary", () => 
     [caught(() => g.shape({ type: "X", coordinates: [[1]] })), g.GeometryTypeError],
     [caught(() => new g.LinearRing(new g.LineString([[0, 0], [0, 0]]))), g.TopologicalError],
     [caught(() => bowtie.buffer(Infinity)), ValueError],
+    [caught(() => g.multipolygons([bowtie, new g.Point(0, 0)])), PyTypeError],
+    [caught(() => g.multipoints([bowtie])), PyTypeError],
+    // A bug: an argument that is not a geometry.
+    [caught(() => g.unionAll([{} as g.Geometry])), TypeError],
+    [caught(() => (null as unknown as g.Point).x), TypeError],
   ] as const;
   for (const [error, type] of cases) {
     for (const item of [error, deserializeError(structuredClone(serializeError(error)))]) {
       expect([item.name, item.message]).toEqual([error.name, error.message]);
       for (const other of shapely) expect(item instanceof other).toBe(other === type);
-      expect(item instanceof g.ShapelyError).toBe(type !== ValueError);
+      expect(item instanceof g.ShapelyError).toBe((shapely as readonly unknown[]).includes(type));
       expect(item instanceof ValueError).toBe(type === ValueError);
-      expect(item instanceof RuntimeError || item instanceof MemoryError || item instanceof TypeError).toBe(false);
+      expect(item instanceof PyTypeError).toBe(type === PyTypeError);
+      expect(item instanceof RuntimeError || item instanceof MemoryError).toBe(false);
+      if (type !== TypeError) expect(item instanceof TypeError).toBe(false);
     }
   }
 });
