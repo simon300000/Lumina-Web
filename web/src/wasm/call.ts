@@ -79,6 +79,27 @@ export function decodeUtf8(bytes: Uint8Array): string {
   try {
     return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
   } catch {
-    throw new UnicodeDecodeError("utf-8", bytes, 0, 1, "invalid start byte");
+    throw utf8Error(bytes);
+  }
+}
+
+/** The error of Python's `bytes.decode("utf-8")` for invalid data. */
+function utf8Error(bytes: Uint8Array): UnicodeDecodeError {
+  for (let start = 0; ;) {
+    const lead = bytes[start]!;
+    const length = lead < 0x80 ? 1 : lead < 0xe0 ? 2 : lead < 0xf0 ? 3 : 4;
+    if ((lead >= 0x80 && lead < 0xc2) || lead > 0xf4) {
+      return new UnicodeDecodeError("utf-8", bytes, start, start + 1, "invalid start byte");
+    }
+    for (let end = start + 1; end < start + length; end += 1) {
+      if (end >= bytes.length) return new UnicodeDecodeError("utf-8", bytes, start, end, "unexpected end of data");
+      const first = end === start + 1;
+      const low = first && lead === 0xe0 ? 0xa0 : first && lead === 0xf0 ? 0x90 : 0x80;
+      const high = first && lead === 0xed ? 0x9f : first && lead === 0xf4 ? 0x8f : 0xbf;
+      if (bytes[end]! < low || bytes[end]! > high) {
+        return new UnicodeDecodeError("utf-8", bytes, start, end, "invalid continuation byte");
+      }
+    }
+    start += length;
   }
 }

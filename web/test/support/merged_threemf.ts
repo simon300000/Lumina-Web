@@ -2,7 +2,7 @@
 // Inputs and results of tests/fixtures/merged_threemf/cases.json.gz (tools/oracle/gen_merged_threemf.py).
 import { gunzipSync, unzipSync, zipSync } from "fflate";
 import { expect } from "vitest";
-import { readFile, readFileBytes, writeFile } from "../../src/engine/storage";
+import { newTempPath, readFile, readFileBytes, writeFile } from "../../src/engine/storage";
 import { pyJsonDumps, pyJsonLoads } from "../../src/lib/python_json.ts";
 import {
   type MetadataTarget, selectMetadataTarget, selectUserTemplateMetadataTarget,
@@ -40,12 +40,16 @@ function sourceMembers(name: string): Record<string, Uint8Array> {
 
 const paths = new Map<string, string>();
 
-/** The storage path of a source; a missing source keeps the path in its error message. */
+/** The storage path of a source. A source that does not exist gets an unused path. */
 export async function sourcePath(name: string): Promise<string> {
   const known = paths.get(name);
   if (known !== undefined) return known;
   const spec = reference.sources[name];
-  if (!spec) return `<work>/${name}.3mf`;
+  if (!spec) {
+    const path = newTempPath(".3mf");
+    paths.set(name, path);
+    return path;
+  }
   const bytes = spec.raw !== undefined ? decode(spec.raw)
     : spec.file ? fixtureBytes(`merged_threemf/sources/${spec.file}`)
     : zipSync(sourceMembers(name));
@@ -78,7 +82,9 @@ export const toSlot = (value: any): any =>
 const ERROR_FIELDS = ["error_type", "layout", "material_selection", "required_slots", "available_slots"];
 
 export function describeError(error: any): any {
-  const result: any = { type: error.name, message: error.message };
+  let message: string = error.message;
+  for (const [name, path] of paths) message = message.replace(path, () => `<work>/${name}.3mf`);
+  const result: any = { type: error.name, message };
   for (const field of ERROR_FIELDS) if (error[field] !== undefined) result[field] = error[field];
   return result;
 }

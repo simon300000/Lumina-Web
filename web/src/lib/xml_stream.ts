@@ -1959,6 +1959,15 @@ export class XmlTreeBuilder implements XmlHandler {
     this.tail = false;
   }
 
+  /**
+   * Call this instead of `start` for an element that is not kept, and do not call `end` for it.
+   * As after `parent.remove(element)`, its tail is lost too.
+   */
+  skip(): void {
+    this.flush();
+    this.last = null;
+  }
+
   end(): void {
     this.flush();
     this.last = this.stack.pop()!;

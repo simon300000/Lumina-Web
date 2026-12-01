@@ -14,6 +14,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { OSError, RuntimeError, ValueError } from "../src/engine/errors.ts";
 import { readFile, readFileBytes } from "../src/engine/storage";
+import { pyFloat } from "../src/lib/python_json.ts";
 import { openZipFile } from "../src/lib/zip_file.ts";
 import { MergedWriteError, readMergeSourceInfo } from "../src/utils/merged_bambu_3mf_writer.ts";
 import { MergedSlicer3MFWriter, type MergedItem } from "../src/utils/slicer_3mf_writer.ts";
@@ -57,10 +58,13 @@ describe("merged 3MF writer", () => {
             overviewPngBytes: item.overview === null ? null : new Uint8Array(Buffer.from(item.overview, "base64")),
             ...toOptions(item.options),
           });
-        default:
-          return readMergeSourceInfo(await sourcePath(item.source), {
+        default: {
+          const [footprint, slots] = await readMergeSourceInfo(await sourcePath(item.source), {
             metadataTarget: makeTarget(item.target), useBaseMaterialNames: item.names,
           });
+          // Python returns floats. Here they are plain numbers, so `31` stands for `31.0`.
+          return [footprint.map(pyFloat), slots];
+        }
       }
     })), 600_000);
   }
