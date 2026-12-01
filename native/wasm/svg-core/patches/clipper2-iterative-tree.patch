@@ -1,23 +1,27 @@
 diff --git a/CPP/Clipper2Lib/include/clipper2/clipper.engine.h b/CPP/Clipper2Lib/include/clipper2/clipper.engine.h
-index f4e1e18..25f99c8 100644
+index f4e1e18..7c24663 100644
 --- a/CPP/Clipper2Lib/include/clipper2/clipper.engine.h
 +++ b/CPP/Clipper2Lib/include/clipper2/clipper.engine.h
-@@ -335,12 +335,26 @@ namespace Clipper2Lib {
+@@ -335,12 +335,30 @@ namespace Clipper2Lib {
  	private:
  		PolyPath64List childs_;
  		Path64 polygon_;
 +
-+		// Takes deeper children out before it frees their parent, so destructors don't recurse
++		// Frees the deepest nodes first, so destructors don't recurse. It must not allocate
++		// memory, because it also runs after an allocation failed.
 +		void ClearChilds()
 +		{
-+			PolyPath64List pending = std::move(childs_);
-+			childs_.clear();
-+			while (!pending.empty())
++			PolyPath64* node = this;
++			while (true)
 +			{
-+				std::unique_ptr<PolyPath64> node = std::move(pending.back());
-+				pending.pop_back();
-+				for (auto& child : node->childs_) pending.emplace_back(std::move(child));
-+				node->childs_.clear();
++				if (!node->childs_.empty())
++				{
++					node = node->childs_.back().get();
++					continue;
++				}
++				if (node == this) break;
++				node = static_cast<PolyPath64*>(node->parent_);
++				node->childs_.pop_back();
 +			}
 +		}
  	public:
@@ -30,7 +34,7 @@ index f4e1e18..25f99c8 100644
  		}
  
  		PolyPath64* operator [] (size_t index) const
-@@ -363,7 +377,7 @@ namespace Clipper2Lib {
+@@ -363,7 +381,7 @@ namespace Clipper2Lib {
  
  		void Clear() override
  		{

@@ -1291,7 +1291,7 @@ index fa568f4..75a70c3 100644
    const Path &path() const { return m_path; }
    const SVGPaintServer &fillPaintServer() const { return m_fill; }
 diff --git a/source/svgparser.cpp b/source/svgparser.cpp
-index 1b811ce..5d3f7be 100644
+index 1b811ce..28c4b87 100644
 --- a/source/svgparser.cpp
 +++ b/source/svgparser.cpp
 @@ -132,6 +132,13 @@ struct PseudoClassSelector {
@@ -1308,27 +1308,36 @@ index 1b811ce..5d3f7be 100644
      Type type{Type::Unknown};
      SelectorList subSelectors;
  };
-@@ -153,6 +160,27 @@ struct SimpleSelector {
+@@ -153,6 +160,36 @@ struct SimpleSelector {
      std::vector<PseudoClassSelector> pseudoClassSelectors;
  };
  
-+// Take deeper selectors out first, so that destructors do not recurse.
++// Frees the deepest lists first, so that destructors do not recurse. It must not allocate memory,
++// because it also runs after an allocation failed. While a list is being freed, its former place
++// holds the parent of the list that had it.
 +inline PseudoClassSelector::~PseudoClassSelector()
 +{
-+    std::vector<SelectorList> pending;
-+    if(!subSelectors.empty())
-+        pending.push_back(std::move(subSelectors));
-+    while(!pending.empty()) {
-+        auto list = std::move(pending.back());
-+        pending.pop_back();
-+        for(auto& selector : list) {
-+            for(auto& simple : selector) {
-+                for(auto& pseudo : simple.pseudoClassSelectors) {
-+                    if(!pseudo.subSelectors.empty())
-+                        pending.push_back(std::move(pseudo.subSelectors));
-+                    pseudo.subSelectors.clear();
-+                }
-+            }
++    SelectorList list = std::move(subSelectors);
++    SelectorList parent;
++    while(true) {
++        if(list.empty()) {
++            if(parent.empty())
++                break;
++            list = std::move(parent);
++            auto& pseudoClassSelectors = list.back().back().pseudoClassSelectors;
++            parent = std::move(pseudoClassSelectors.back().subSelectors);
++            pseudoClassSelectors.pop_back();
++        } else if(list.back().empty()) {
++            list.pop_back();
++        } else if(list.back().back().pseudoClassSelectors.empty()) {
++            list.back().pop_back();
++        } else if(auto& pseudo = list.back().back().pseudoClassSelectors.back(); pseudo.subSelectors.empty()) {
++            list.back().back().pseudoClassSelectors.pop_back();
++        } else {
++            SelectorList child = std::move(pseudo.subSelectors);
++            pseudo.subSelectors = std::move(parent);
++            parent = std::move(list);
++            list = std::move(child);
 +        }
 +    }
 +}
@@ -1336,7 +1345,7 @@ index 1b811ce..5d3f7be 100644
  struct Declaration {
      int specificity;
      PropertyID id;
-@@ -362,47 +390,16 @@ static bool matchAttributeSelector(const AttributeSelector& selector, const SVGE
+@@ -362,47 +399,16 @@ static bool matchAttributeSelector(const AttributeSelector& selector, const SVGE
      return false;
  }
  
@@ -1385,7 +1394,7 @@ index 1b811ce..5d3f7be 100644
      if(selector.type == PseudoClassSelector::Type::FirstChild)
          return !element->previousElement();
      if(selector.type == PseudoClassSelector::Type::LastChild)
-@@ -458,9 +455,9 @@ static bool matchPseudoClassSelector(const PseudoClassSelector& selector,
+@@ -458,9 +464,9 @@ static bool matchPseudoClassSelector(const PseudoClassSelector& selector,
      return false;
  }
  
@@ -1398,7 +1407,7 @@ index 1b811ce..5d3f7be 100644
  {
      if(budget != nullptr && !budget->consume())
          return false;
-@@ -477,14 +474,95 @@ static bool matchSimpleSelector(const SimpleSelector& selector,
+@@ -477,14 +483,95 @@ static bool matchSimpleSelector(const SimpleSelector& selector,
              return false;
          }
      }
@@ -1499,7 +1508,7 @@ index 1b811ce..5d3f7be 100644
  }
  
  static bool matchSelector(const Selector& selector, const SVGElement* element,
-@@ -629,20 +707,12 @@ static bool parseAttributeSelector(std::string_view& input, SimpleSelector& simp
+@@ -629,20 +716,12 @@ static bool parseAttributeSelector(std::string_view& input, SimpleSelector& simp
      return true;
  }
  
@@ -1522,7 +1531,7 @@ index 1b811ce..5d3f7be 100644
      if(name.compare("empty") == 0)
          selector.type = PseudoClassSelector::Type::Empty;
      else if(name.compare("root") == 0)
-@@ -663,49 +733,9 @@ static bool parsePseudoClassSelector(std::string_view& input,
+@@ -663,49 +742,9 @@ static bool parsePseudoClassSelector(std::string_view& input,
          selector.type = PseudoClassSelector::Type::LastOfType;
      else if(name.compare("only-of-type") == 0)
          selector.type = PseudoClassSelector::Type::OnlyOfType;
@@ -1572,7 +1581,7 @@ index 1b811ce..5d3f7be 100644
  static bool parseCombinator(std::string_view& input, SimpleSelector::Combinator& combinator)
  {
      combinator = SimpleSelector::Combinator::None;
-@@ -723,34 +753,106 @@ static bool parseCombinator(std::string_view& input, SimpleSelector::Combinator&
+@@ -723,34 +762,106 @@ static bool parseCombinator(std::string_view& input, SimpleSelector::Combinator&
      return combinator != SimpleSelector::Combinator::None;
  }
  
@@ -1702,7 +1711,7 @@ index 1b811ce..5d3f7be 100644
  }
  
  static bool parseDeclarations(std::string_view& input,
-@@ -813,41 +915,41 @@ static bool parseRule(std::string_view& input, Rule& rule, Document* document,
+@@ -813,41 +924,41 @@ static bool parseRule(std::string_view& input, Rule& rule, Document* document,
      return parseDeclarations(input, rule.declarations, document, budget);
  }
  
@@ -1769,7 +1778,7 @@ index 1b811ce..5d3f7be 100644
  static bool specificityLess(const CssSpecificity& left,
                              const CssSpecificity& right)
  {
-@@ -855,43 +957,71 @@ static bool specificityLess(const CssSpecificity& left,
+@@ -855,43 +966,71 @@ static bool specificityLess(const CssSpecificity& left,
          < std::tie(right.idCount, right.classCount, right.typeCount);
  }
  

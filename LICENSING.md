@@ -46,5 +46,8 @@ Changes to subtree code are recorded in Git after each import commit:
 Submodules are not changed. Build scripts apply patches only to copies in `build/`:
 
 - `svg-core`: the two patches in `native/lumina-svg-core/patches/`, then
-  `native/wasm/svg-core/patches/lunasvg-iterative-tree.patch` (2026-12-02; MIT, like LunaSVG), which replaces
-  recursion over the element tree with heap stacks.
+  `lunasvg-iterative-tree.patch` and `clipper2-iterative-tree.patch` in `native/wasm/svg-core/patches/`
+  (2026-12-02). The LunaSVG patch (MIT, like LunaSVG) replaces recursion over elements, `use`, clip, mask and
+  marker references, text and CSS selectors with heap stacks, and shares the ancestor lists of the `use` check.
+  The Clipper2 patch (BSL-1.0, like Clipper2) does the same for the ring-owner checks and for freeing
+  `PolyPath64` trees. These two are not used by native builds.

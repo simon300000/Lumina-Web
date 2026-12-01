@@ -989,14 +989,27 @@ struct CanonicalNode {
   CanonicalNode() = default;
   CanonicalNode(CanonicalNode&&) = default;
   CanonicalNode& operator=(CanonicalNode&&) = default;
-  // Take deeper children out first, so that destructors do not recurse.
+  // Frees the deepest nodes first, so that destructors do not recurse. It must not allocate
+  // memory, because it also runs after an allocation failed. While a child is being freed, its
+  // former slot holds the parent of the node that had it.
   ~CanonicalNode() {
-    std::vector<std::unique_ptr<CanonicalNode>> pending = std::move(children);
-    while (!pending.empty()) {
-      const auto node = std::move(pending.back());
-      pending.pop_back();
-      for (auto& child : node->children) pending.push_back(std::move(child));
-      node->children.clear();
+    for (auto& top : children) {
+      std::unique_ptr<CanonicalNode> node = std::move(top);
+      std::unique_ptr<CanonicalNode> parent;
+      while (true) {
+        if (node && !node->children.empty()) {
+          auto child = std::move(node->children.back());
+          node->children.back() = std::move(parent);
+          parent = std::move(node);
+          node = std::move(child);
+        } else if (parent) {
+          node = std::move(parent);
+          parent = std::move(node->children.back());
+          node->children.pop_back();
+        } else {
+          break;
+        }
+      }
     }
   }
 };
