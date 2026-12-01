@@ -1,0 +1,158 @@
+{
+ "source": "https://raw.pixls.us/ (list: https://raw.pixls.us/json/getrepository.php?set=all, read 2026-12-02)",
+ "license": "CC0-1.0. Each file below is marked CC0 in that list; the uploader declared that they own all rights to it. The files are not stored in Git. Download them with: node tools/fetch-raw-samples.mjs",
+ "samples": [
+  {
+   "file": "blackmagic-mcc-12bit.dng",
+   "camera": "Blackmagic Micro Cinema Camera",
+   "mode": "12bit (16:9)",
+   "url": "https://raw.pixls.us/getfile.php/7317/nice/Blackmagic%20-%20Micro%20Cinema%20Camera%20-%2012bit%20%2816%3A9%29.dng",
+   "sha256": "4c65b8cda205087cfb94d8931811e53e15eb4df538ad67c1b4a3e76c1185b277",
+   "uploaded": "2024-03-07"
+  },
+  {
+   "file": "samsung-sm-g973u.dng",
+   "camera": "Samsung SM-G973U",
+   "mode": "16bit 16bit (2.1132075471698)",
+   "url": "https://raw.pixls.us/getfile.php/3839/nice/Samsung%20-%20SM-G973U%20-%2016bit%2016bit%20%282.1132075471698%29.dng",
+   "sha256": "6492b7e0ac8e012524c0c83606a104cc9bf3b68f30fa60c7b73ffbe4dc584ab1",
+   "uploaded": "2020-04-02"
+  },
+  {
+   "file": "adobe-lossy-jpeg-rgb.dng",
+   "camera": "Adobe DNG Converter Canon EOS 5D Mark III",
+   "mode": "Lossy JPEG compression, rgb (3:2)",
+   "url": "https://raw.pixls.us/getfile.php/1033/nice/Adobe%20DNG%20Converter%20-%20Canon%20EOS%205D%20Mark%20III%20-%20Lossy%20JPEG%20compression%2C%20rgb%20%283%3A2%29.DNG",
+   "sha256": "b22f1e36331f679abb8b13e433b9bbde3988723adf10fee7aa0dda6381016a98",
+   "uploaded": "2017-02-01"
+  },
+  {
+   "file": "canon-5d3-24bit-deflate.dng",
+   "camera": "Canon EOS 5D Mark III",
+   "mode": "24bit 24bit RAW",
+   "url": "https://raw.pixls.us/getfile.php/884/nice/Canon%20-%20EOS%205D%20Mark%20III%20-%2024bit%2024bit%20RAW.dng",
+   "sha256": "664874abe16f79a224a713ed6d786a1d9614ec8a4231fae8dfd653c747d77641",
+   "uploaded": "2017-01-15"
+  },
+  {
+   "file": "canon-40d-sraw2.cr2",
+   "camera": "Canon EOS 40D",
+   "mode": "sRAW2 (sRAW) (3:2)",
+   "url": "https://raw.pixls.us/getfile.php/2102/nice/Canon%20-%20EOS%2040D%20-%20sRAW2%20%28sRAW%29%20%283%3A2%29.CR2",
+   "sha256": "ba644e7dd2abe74eca260e67f0206ff113bf0f62e710f8130611e964d6be5bf1",
+   "uploaded": "2017-12-18"
+  },
+  {
+   "file": "canon-20d.cr2",
+   "camera": "Canon EOS 20D",
+   "mode": "RAW (3:2)",
+   "url": "https://raw.pixls.us/getfile.php/1018/nice/Canon%20-%20EOS%2020D%20-%20RAW%20%283%3A2%29.CR2",
+   "sha256": "db78660d48589130d99e0bc621424851eb0f84df052634fb5bc89c7a02fe7033",
+   "uploaded": "2017-01-31"
+  },
+  {
+   "file": "canon-r6.cr3",
+   "camera": "Canon EOS R6",
+   "mode": "3:2",
+   "url": "https://raw.pixls.us/getfile.php/4659/nice/Canon%20-%20EOS%20R6%20-%203%3A2.CR3",
+   "sha256": "74abb0a113d075ad9887a058082f40dd2a938c4813a08474d82356f11a027778",
+   "uploaded": "2021-05-14"
+  },
+  {
+   "file": "nikon-d2h.nef",
+   "camera": "Nikon D2H",
+   "mode": "12bit 12bit compressed (Lossy (type 1)) (3:2)",
+   "url": "https://raw.pixls.us/getfile.php/5227/nice/Nikon%20-%20D2H%20-%2012bit%2012bit%20compressed%20%28Lossy%20%28type%201%29%29%20%283%3A2%29.NEF",
+   "sha256": "155edb938f884ea7372ce98d4ff5f965c3e413b43b95bc9923da6e92082cf914",
+   "uploaded": "2022-02-18"
+  },
+  {
+   "file": "sony-ilce-7s.arw",
+   "camera": "Sony ILCE-7S",
+   "mode": "14bit 14bit compressed (3:2)",
+   "url": "https://raw.pixls.us/getfile.php/1582/nice/Sony%20-%20ILCE-7S%20-%2014bit%2014bit%20compressed%20%283%3A2%29.ARW",
+   "sha256": "a35ebb2fbec929daa5beb20d1ce5c15a8aac7b1a7a231455387f3df8a7442e07",
+   "uploaded": "2017-07-13"
+  },
+  {
+   "file": "olympus-e10.orf",
+   "camera": "Olympus E-10",
+   "mode": "16bit (4:3)",
+   "url": "https://raw.pixls.us/getfile.php/5424/nice/Olympus%20-%20E-10%20-%2016bit%20%284%3A3%29.ORF",
+   "sha256": "2bfdade72439017a60a47aad1e5bbcb1aca36f2be7a21e94a4257a678fb6f4da",
+   "uploaded": "2022-04-14"
+  },
+  {
+   "file": "olympus-e3.orf",
+   "camera": "Olympus E-3",
+   "mode": "16bit (4:3)",
+   "url": "https://raw.pixls.us/getfile.php/1803/nice/Olympus%20-%20E-3%20-%2016bit%20%284%3A3%29.ORF",
+   "sha256": "ba4605bbd9fe9b77971da444bcdb1698904c0ad4ebdf9dd42dd45ab255f3f6d4",
+   "uploaded": "2017-10-10"
+  },
+  {
+   "file": "panasonic-lx7.rw2",
+   "camera": "Panasonic DMC-LX7",
+   "mode": "1:1",
+   "url": "https://raw.pixls.us/getfile.php/7008/nice/Panasonic%20-%20DMC-LX7%20-%201%3A1.RW2",
+   "sha256": "d142a23aca836053ed53e9ce3cb3ed2d434541d734d71a94a6eefadcd08bd31b",
+   "uploaded": "2023-11-18"
+  },
+  {
+   "file": "fujifilm-s5000.raf",
+   "camera": "Fujifilm FinePix S5000",
+   "mode": "4:3",
+   "url": "https://raw.pixls.us/getfile.php/2726/nice/Fujifilm%20-%20FinePix%20S5000%20-%204%3A3.RAF",
+   "sha256": "dabd5e74521a6980156be9fd4b88d0c37b0fe4d0e0e6f5c12db8cffff1b76297",
+   "uploaded": "2018-08-20"
+  },
+  {
+   "file": "fujifilm-x-s10-xtrans.raf",
+   "camera": "Fujifilm X-S10",
+   "mode": "14bit 14bit compressed (3:2)",
+   "url": "https://raw.pixls.us/getfile.php/4190/nice/Fujifilm%20-%20X-S10%20-%2014bit%2014bit%20compressed%20%283%3A2%29.RAF",
+   "sha256": "9419d1408ebf850395e5dd563beb96309466546252caf541466034c9cb7e9724",
+   "uploaded": "2020-11-28"
+  },
+  {
+   "file": "pentax-k10d.pef",
+   "camera": "Pentax K10D",
+   "mode": "12bit 12bit compressed (3:2)",
+   "url": "https://raw.pixls.us/getfile.php/2239/nice/Pentax%20-%20K10D%20-%2012bit%2012bit%20compressed%20%283%3A2%29.PEF",
+   "sha256": "e35ae4154a468be3154f5f462e884ba5941f010d3e8f23d347fbec14809f44d3",
+   "uploaded": "2018-01-15"
+  },
+  {
+   "file": "samsung-nx500.srw",
+   "camera": "Samsung NX500",
+   "mode": "12bit 12bit normal compression (3:2)",
+   "url": "https://raw.pixls.us/getfile.php/3668/nice/Samsung%20-%20NX500%20-%2012bit%2012bit%20normal%20compression%20%283%3A2%29.SRW",
+   "sha256": "156e43118811bcecb6fcc600b5f41ee1773c4f00b6a5b2dd72e177e35f6596ab",
+   "uploaded": "2020-01-04"
+  },
+  {
+   "file": "samsung-ex1.srw",
+   "camera": "Samsung EX1",
+   "mode": "14bit (4:3)",
+   "url": "https://raw.pixls.us/getfile.php/1204/nice/Samsung%20-%20EX1%20-%2014bit%20%284%3A3%29.SRW",
+   "sha256": "a084890fd9d7995ceb746c18ecf5be48c95baf14286d5c0c480cc3daa25f3e37",
+   "uploaded": "2017-03-23"
+  },
+  {
+   "file": "panasonic-fz8.raw",
+   "camera": "Panasonic DMC-FZ8",
+   "mode": "4:3",
+   "url": "https://raw.pixls.us/getfile.php/2282/nice/Panasonic%20-%20DMC-FZ8%20-%204%3A3.RAW",
+   "sha256": "a11f1534f3092a4d5f2b57d182f6b06f8d26cf766eb463c3e02b26a338b63b8b",
+   "uploaded": "2018-01-26"
+  },
+  {
+   "file": "raspberrypi-ov5647.raw",
+   "camera": "RaspberryPi RP_ov5647",
+   "mode": "3:2",
+   "url": "https://raw.pixls.us/getfile.php/4199/nice/RaspberryPi%20-%20RP_ov5647%20-%203%3A2.raw",
+   "sha256": "12b4ff3a7f61abc5dd023235f9ea434270a8b111bc16b786696e063e64dd376d",
+   "uploaded": "2020-12-01"
+  }
+ ]
+}
