@@ -1,0 +1,252 @@
+name: Layered Mesh Geometry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [dev-refactor, main]
+  workflow_dispatch:
+
+# PR runs share one group per workflow and cancel older runs; non-PR runs use a
+# unique run_id in the group so a pending push/manual run is not replaced.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('{0}-{1}', github.event_name, github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  source-install:
+    name: PyPI source install (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      PIP_EXTRA_INDEX_URL: ""
+      PIP_FIND_LINKS: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10.33.2
+          run_install: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Install README runtime requirements in a fresh virtual environment
+        shell: python
+        run: |
+          import os, pathlib, subprocess, sys
+          subprocess.run([sys.executable, '-m', 'venv', '.venv'], check=True)
+          python = pathlib.Path('.venv') / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+          subprocess.run([str(python), '-m', 'pip', 'install', '--index-url',
+                          'https://pypi.org/simple', '-r', 'requirements.txt'], check=True)
+      - name: Install the README frontend dependencies
+        run: pnpm --dir frontend install --frozen-lockfile
+      - name: Check startup and download a real 3MF after session closure
+        shell: python
+        run: |
+          import os, pathlib, subprocess
+          python = pathlib.Path('.venv') / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+          subprocess.run([str(python), 'scripts/verify_source_install.py',
+                          '--report-dir', 'source-install-report'], check=True)
+      - name: Verify desktop loopback routing and generated file saves
+        run: node --test electron/__tests__/backend-endpoint.test.cjs electron/__tests__/generated-file-save.test.cjs
+      - name: Verify material, preview and vectorizer UI
+        if: runner.os == 'Linux'
+        run: |
+          python scripts/run_vitest.py run \
+            src/__tests__/material-solver-cache-status-card.test.tsx \
+            src/__tests__/material-cloud-sync-panel.test.tsx \
+            src/__tests__/material-sync-api.test.ts \
+            src/__tests__/material-cache-api.test.ts \
+            src/__tests__/vectorPreviewRenderer.test.ts \
+            src/__tests__/glb-async-polling.test.ts \
+            src/__tests__/project-converter-adapter.test.ts \
+            src/__tests__/vectorizer.test.ts \
+            src/__tests__/dev-resource-proxy.test.ts \
+            src/__tests__/saveGeneratedFile.test.ts \
+            src/__tests__/five-color-query-panel.test.tsx \
+            src/__tests__/material-recipe-query-panel.test.tsx \
+            src/api/__tests__/client.test.ts \
+            src/utils/__tests__/bugReportContext.test.ts
+          python scripts/run_vitest.py run src/__tests__/lut-cloud-sync-panel.test.tsx
+          pnpm --dir frontend exec tsc --noEmit -p tsconfig.app.json
+      - name: Exercise OpenMP isolation in the macOS source environment
+        if: runner.os == 'macOS'
+        run: |
+          .venv/bin/python -m pip install --index-url https://pypi.org/simple -r requirements-dev.txt
+          .venv/bin/python -m pytest -q \
+            tests/test_material_native_runtime_integration.py \
+            tests/test_runtime_limits_unit.py \
+            tests/test_worker_pool_isolation_integration.py
+      - name: Retain source-install diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: source-install-${{ matrix.runner }}
+          path: source-install-report/
+          if-no-files-found: ignore
+
+  windows-geometry:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            core/requirements-glb-v2.txt
+
+      - name: Install published native 3MF wheels
+        uses: ./.github/actions/prepare-3mf-native-wheels
+
+      - name: Install geometry dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Verify worker coordination recovers after temp cleanup
+        run: >-
+          python -m pytest
+          tests/test_task_parallelism_runtime_unit.py
+          tests/test_converter_parallelism_recovery_integration.py -q
+
+      - name: Verify bounded material memory and crash-safe synchronization
+        run: >-
+          python -m pytest
+          tests/test_material_memory_bounds_unit.py
+          tests/test_material_cache_unit.py
+          tests/test_material_solver_optimal_unit.py
+          tests/test_material_sync_concurrency_unit.py
+          tests/test_material_seed_unit.py
+          tests/test_resource_initialization_unit.py
+          tests/test_material_sync_api_unit.py
+          tests/test_material_sync_history_unit.py
+          tests/test_material_sync_scheduler_unit.py
+          tests/test_registry_failover_unit.py
+          tests/test_lut_registry_sync_unit.py
+          tests/test_public_catalog_unit.py
+          tests/test_registry_catalog_errors_unit.py
+          tests/test_async_glb_unit.py
+          tests/test_glb_cancellation_unit.py
+          tests/test_preview_cache_artifacts_unit.py
+          tests/test_async_jobs.py::test_preview_storage_error_survives_worker_transport_and_async_poll
+          tests/test_preview_mesh_cache_unit.py -q
+
+      - name: Exercise layered geometry and 3MF writer contracts
+        run: >-
+          python -m pytest
+          tests/test_fridge_cavity_intervals_unit.py
+          tests/test_vector_glb_v2_kernel_unit.py
+          tests/test_layered_surface_mesh_unit.py
+          tests/test_layered_surface_mesh_properties.py
+          tests/test_unified_layered_meshing_integration.py
+          tests/test_vector_layer_geometry_unit.py
+          tests/test_vector_engine_mesh_weld_unit.py
+          tests/test_bambu_3mf_writer_unit.py
+          tests/test_bambu_3mf_wipe_tower_placement_unit.py
+          tests/test_wipe_tower_placement_unit.py
+          tests/test_flash_multitool_process_integration.py
+          tests/test_template_material_mapping_integration.py
+          tests/test_template_layout_adoption_integration.py
+          tests/test_template_slot_exports_integration.py
+          tests/test_material_library_validation_unit.py
+          tests/test_svg_viewport_dimensions_unit.py
+          tests/test_3mf_native_dependency_unit.py
+          tests/test_source_dependencies_unit.py
+          tests/test_start_all_dependencies_unit.py
+          tests/test_source_install_verifier_unit.py -q
+
+  ubuntu-geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js for source release checks
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Verify source nightly publication rules
+        run: node --test .github/scripts/source-nightly.test.cjs
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            core/requirements-glb-v2.txt
+
+      - name: Install published native 3MF wheels
+        uses: ./.github/actions/prepare-3mf-native-wheels
+
+      - name: Install geometry dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Verify worker coordination recovers after temp cleanup
+        run: >-
+          python -m pytest
+          tests/test_task_parallelism_runtime_unit.py
+          tests/test_converter_parallelism_recovery_integration.py -q
+
+      - name: Verify bounded material memory and crash-safe synchronization
+        run: >-
+          python -m pytest
+          tests/test_material_memory_bounds_unit.py
+          tests/test_material_cache_unit.py
+          tests/test_material_solver_optimal_unit.py
+          tests/test_material_sync_concurrency_unit.py
+          tests/test_material_seed_unit.py
+          tests/test_resource_initialization_unit.py
+          tests/test_material_sync_api_unit.py
+          tests/test_material_sync_history_unit.py
+          tests/test_material_sync_scheduler_unit.py
+          tests/test_registry_failover_unit.py
+          tests/test_lut_registry_sync_unit.py
+          tests/test_public_catalog_unit.py
+          tests/test_registry_catalog_errors_unit.py
+          tests/test_async_glb_unit.py
+          tests/test_glb_cancellation_unit.py
+          tests/test_preview_cache_artifacts_unit.py
+          tests/test_async_jobs.py::test_preview_storage_error_survives_worker_transport_and_async_poll
+          tests/test_preview_mesh_cache_unit.py -q
+
+      - name: Exercise production geometry and writer contracts
+        run: >-
+          python -m pytest
+          tests/test_fridge_cavity_intervals_unit.py
+          tests/test_vector_glb_v2_kernel_unit.py
+          tests/test_geos_buffer_fast_unit.py
+          tests/test_vector_engine_fixes_unit.py
+          tests/test_layered_surface_mesh_unit.py
+          tests/test_unified_layered_meshing_integration.py
+          tests/test_vector_layer_geometry_unit.py
+          tests/test_vector_engine_mesh_weld_unit.py
+          tests/test_bambu_3mf_writer_unit.py
+          tests/test_bambu_3mf_wipe_tower_placement_unit.py
+          tests/test_wipe_tower_placement_unit.py
+          tests/test_flash_multitool_process_integration.py
+          tests/test_template_material_mapping_integration.py
+          tests/test_template_layout_adoption_integration.py
+          tests/test_template_slot_exports_integration.py
+          tests/test_material_library_validation_unit.py
+          tests/test_svg_viewport_dimensions_unit.py
+          tests/test_3mf_native_dependency_unit.py
+          tests/test_source_dependencies_unit.py
+          tests/test_start_all_dependencies_unit.py
+          tests/test_source_install_verifier_unit.py -q

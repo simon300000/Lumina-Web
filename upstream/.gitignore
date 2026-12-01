@@ -1,0 +1,381 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+wheelhouse/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Debug and test files
+run_debug.bat
+test.png
+
+# Release packages
+*.rar
+*.zip
+*.7z
+/.pnpm-store/
+/workshop-sdk/dist-package/
+
+# Material Registry package collections live in the sibling Lumina-materials repo.
+material-registry-packages/
+
+# Old version folders
+Lumina-Layers-*/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py.cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+docs/private/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# UV
+#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#uv.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+#poetry.lock
+#poetry.toml
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
+#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
+#pdm.lock
+#pdm.toml
+.pdm-python
+.pdm-build/
+
+# pixi
+#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
+#pixi.lock
+#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
+#   in the .venv directory. It is recommended not to include this directory in version control.
+.pixi
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.env.local
+.envrc
+dev/machine_registry.sources.local.json
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#  and can be added to the global gitignore or merged into this file.  For a more nuclear
+#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
+#.idea/
+
+# Abstra
+# Abstra is an AI-powered process automation framework.
+# Ignore directories containing user credentials, local state, and settings.
+# Learn more at https://abstra.io/docs
+.abstra/
+
+# Visual Studio Code
+#  Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
+#  that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
+#  and can be added to the global gitignore or merged into this file. However, if you prefer, 
+#  you could uncomment the following to ignore the entire vscode folder
+.vscode/
+.vs/
+
+# Ruff stuff:
+.ruff_cache/
+
+# PyPI configuration file
+.pypirc
+
+# Cursor
+#  Cursor is an AI-powered code editor. `.cursorignore` specifies files/directories to
+#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
+#  refer to https://docs.cursor.com/context/ignore-files
+.cursorignore
+.cursorindexingignore
+
+# Marimo
+marimo/_static/
+marimo/_lsp/
+__marimo__/
+
+# Lumina Studio output files
+output/*.3mf
+output/*.glb
+output/*.npy
+output/lumina_stats.txt
+output/*
+output/temp/
+output/models/
+
+# ==========================================
+# Lumina Studio Specific
+# ==========================================
+
+# 本地个人设置 (包含上次选择的 LUT 路径)
+user_settings.json
+resource-sources.json
+/data/*.sqlite3
+/data/*.sqlite3-*
+
+# 批量生成产生的压缩包
+outputs/*.zip
+
+# 核心输出目录 (保留目录结构，忽略具体文件)
+outputs/*.3mf
+outputs/*.glb
+outputs/*.npy
+outputs/batch_*/
+
+# 指标统计文件
+lumina_stats.txt
+lut-npy预设/Custom/*.npy
+.venv312/
+.venv*/
+
+
+# Kiro hooks
+.kiro/hooks/
+
+# Kiro documentation and internal files (personal use only)
+.kiro/
+
+# Reference projects (for development reference only)
+LD_ColorLayering-main/
+ChromaStack-main/
+reference/*
+!reference/fatcat-patches/
+!reference/neroued-patches/
+
+# 3MF metadata analysis files (local testing only)
+元数据分析/
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-mls/
+
+# Tampermonkey / browser userscripts (local or shelved experiments, not core product)
+scripts/userscripts/
+
+# Performance profiling (ephemeral, machine-specific)
+artifacts/perf_latest.json
+artifacts/
+
+# Local test images at project root (not part of repo)
+/TCT.jpg
+/Giant_Pumpkin.png
+
+# ESLint report (generated)
+frontend/.eslint-report.json
+
+# Temporary assets
+assets/temp_*.npy
+assets/temp_*.json
+assets/temp_*.svg
+assets/workshop-seed/*.lumina-workshop
+assets/workshop-seed/*.lumina-workshop.sha256
+
+# Application runtime logs (machine-local, regenerated each run)
+logs/
+
+# Writable material library (installed, imported, and generated locally)
+/materials/
+# Local backup dirs (never commit these — restore from git history instead)
+materials_*_ago/
+materials_backup*/
+**/_backup/
+# AI IDE local config
+.claude/
+.codex/
+.scratch/
+.idea/
+*.3mf
+output/temp/*.svg
+.cursor/
+.windsurf/
+.trae/
+.worktrees/
+
+# Cascade browser tool traces and console captures
+.playwright-cli/
+
+# log_quality_check.py transient outputs
+# (only the *_reviewer.json baselines are kept under version control)
+progress/log_audit_fast_*.json
+progress/log_audit_full_*.json
+!progress/log_audit_fast_reviewer.json
+!progress/log_audit_full_reviewer.json
+
+# Bug-report payload dumps
+feedback/
+
+# Ad-hoc gate side-effects in lut-preset/Custom (lut_merge, lut_upload runners)
+lut-preset/Custom/Merged_*.npz
+lut-preset/Custom/synthetic_lut*.json
+
+# Cloud LUT registry local install/runtime sync outputs
+lut-preset/Cloud/
+lut-preset/_sync/luts/
+
+# Writable resource libraries and reproducible offline downloads
+/lut-preset/*
+!/lut-preset/README.md
+/resources/materials/
+/resources/luts/
+/resources/resource-release.json
+
+# Cascade per-round working files (historical prompts / PR bodies / patches)
+# Tracked: progress/governance-roadmap.md, progress/round-17-onwards-master-plan.md
+# Ignored: per-round drafting artifacts, archive directory
+progress/round-*-prompt.md
+progress/round-*-pr-body.md
+progress/round-*-patches/
+progress/archive/
+
+# reproducible-bug-reports: local reproduction bundles rebuilt from tickets
+repro_sessions/
+
+# ==========================================
+# Electron development dependencies
+# ==========================================
+electron/node_modules/
+
+# ==========================================
+# 本地参考工程(BambuStudio / OrcaSlicer / ChromaPrint3D 等),不入库
+# ==========================================
+reference-projects/
+
+# macOS Finder metadata
+.DS_Store
+
+
+# MLS — write-password config is committed (default value). Treat the
+# default as a deployment-time placeholder; rotate via env var
+# ``MLS_WRITE_PASSWORD`` or by editing the file directly.
+# MLS — 写入密码配置入库（默认值）。把默认值视作部署期占位，正式环境通过环境变量
+# ``MLS_WRITE_PASSWORD`` 或直接修改文件来轮换。
