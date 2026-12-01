@@ -1,0 +1,6352 @@
+{
+ "cases": [
+  {
+   "name": "box",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 0,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "6d7672d1e747e1e6d6ea90ceafdb6c83985cd50051aa849a9de6b14f083acf1b",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "396f96edc6484ae8e7bfbd7e6a0bdf2eea23e56205439b23ded3ba9bcfce1962",
+    "watertight": true,
+    "winding": true,
+    "volume": 2.4000000000000004,
+    "area": 26.799999999999997,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "hole",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 1,
+     "height": 0.2,
+     "z_offset": 0.4
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 32,
+    "vertices": "c5143968617137850d5dc5656061623ace3dcd494246e2ba90ab12fc9c2731d0",
+    "faces": "dd565e974ba7fed7887251a4b927f9755d77727a5c2160d30bc5fadb8da04d57",
+    "sorted_vertices": "06cea0164629d8e27ddf5b16a7ce88104dae5ed2da8af1cf233f741e6c7380da",
+    "watertight": true,
+    "winding": true,
+    "volume": 59.99999999999998,
+    "area": 624.0,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 32
+    }
+   }
+  },
+  {
+   "name": "scaled",
+   "scale": 0.1,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 2,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "799737832fc950266fefbb52927d3772498a469ccac59f1e867226f0c5cb6517",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "5fcb38dc3d772f55f5cc02ffef1fa71dcc29f13b5ae4230243a6118e70418797",
+    "watertight": true,
+    "winding": true,
+    "volume": 1.2,
+    "area": 14.0,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "folded_runs",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 3,
+     "height": 0.08,
+     "z_offset": 0.08
+    },
+    {
+     "geometry": 4,
+     "height": 0.08,
+     "z_offset": 0.0
+    },
+    {
+     "geometry": 5,
+     "height": 0.08,
+     "z_offset": 0.4
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 24,
+    "vertices": "3c51e62968a1ca486de714b44858a8ccb8fabbe314e23d1d3eafcdfb560d07ce",
+    "faces": "22563d2e3f2e361a970f498c75c3aa38e68c851ed5e6a2321c70c97ebf95302f",
+    "sorted_vertices": "3e6cdced06848ed98398464b601b17f194d84ea0e56b452a45426367e23ac874",
+    "watertight": true,
+    "winding": true,
+    "volume": 2.8799999999999994,
+    "area": 51.36,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 2,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 24
+    }
+   }
+  },
+  {
+   "name": "fragments",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 6,
+     "height": 0.2,
+     "z_offset": 0.0
+    },
+    {
+     "geometry": 7,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 24,
+    "vertices": "d6d3d196e5ad04def80a87a69e36fc84f14ab2b1912fad7e5f61c4b452780788",
+    "faces": "22563d2e3f2e361a970f498c75c3aa38e68c851ed5e6a2321c70c97ebf95302f",
+    "sorted_vertices": "6100bedbf671d916b68a8aedcabb9278ad705008d325b6e5b34257fc49479dce",
+    "watertight": true,
+    "winding": true,
+    "volume": 1.6000000000000003,
+    "area": 19.200000000000003,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 2,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 24
+    }
+   }
+  },
+  {
+   "name": "remote_island",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 8,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 24,
+    "vertices": "aed39eebe0d85edbaa0937e819e5a5496920393cdf61cbd9251798c630c7a9bb",
+    "faces": "22563d2e3f2e361a970f498c75c3aa38e68c851ed5e6a2321c70c97ebf95302f",
+    "sorted_vertices": "9a66d0678545c1b4923afa1b02153df3a93ae4ee22bfd35bf2e15ff327f2d4a6",
+    "watertight": true,
+    "winding": true,
+    "volume": 8005.0,
+    "area": 80214.0,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 24
+    }
+   }
+  },
+  {
+   "name": "corner_contact",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 9,
+     "height": 1.0,
+     "z_offset": 0.0
+    },
+    {
+     "geometry": 10,
+     "height": 1.8,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 24,
+    "vertices": "208344f391a5ad3911d6dc19bb7f9af16a70e6c0112465095e19fbcb05c9ab0d",
+    "faces": "22563d2e3f2e361a970f498c75c3aa38e68c851ed5e6a2321c70c97ebf95302f",
+    "sorted_vertices": "9f32a308ef378dca054cf0360b5adfdd19112e78e6cf5cf9ebbddb69573762ee",
+    "watertight": true,
+    "winding": true,
+    "volume": 2.8000000000000003,
+    "area": 15.2,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 2,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 24
+    }
+   }
+  },
+  {
+   "name": "corner_contact_multi",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 11,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 24,
+    "vertices": "c2b9318a089d7029bcb9e5a0f60fad1ef8a1fb7b3fabe08208eeeb1b092bc2e3",
+    "faces": "22563d2e3f2e361a970f498c75c3aa38e68c851ed5e6a2321c70c97ebf95302f",
+    "sorted_vertices": "7f5bec5e10183c81deb21a5d27aa487418848ba961a79c10eabb0eed74ad114a",
+    "watertight": true,
+    "winding": true,
+    "volume": 0.4000000000000001,
+    "area": 5.6,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 24
+    }
+   }
+  },
+  {
+   "name": "island_in_hole",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 12,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 24,
+    "face_count": 44,
+    "vertices": "b5a745455f9da3e598e886eccb7bff1368a2c4066baff94fb3dc4b68d6df67e9",
+    "faces": "2a9575e7fbe3756ff30ae75dce4137ebbbb6dfcf0765dfdd9d87ca4c89e91f20",
+    "sorted_vertices": "053e192e2d981d0cae875a9634d6c81e63d1f02fcd5fa2a5422a12ec55739500",
+    "watertight": true,
+    "winding": true,
+    "volume": 7.199999999999999,
+    "area": 86.4,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 24,
+     "mesh_face_count": 44
+    }
+   }
+  },
+  {
+   "name": "hole_touches_shell",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 13,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 28,
+    "vertices": "15296d899431544af0d6b8626810927554595bde8951e2a49213c0d32565bdbb",
+    "faces": "f2ff6ac605b6c4af480413c97daee2766dd76d76bf4ad0d301a06a2d47b4532c",
+    "sorted_vertices": "c8e46c7404c0917872faeea7e77a0e00c8ac1790d4b064402f783804337598e8",
+    "watertight": true,
+    "winding": true,
+    "volume": 18.0,
+    "area": 190.9540659228538,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 28
+    }
+   }
+  },
+  {
+   "name": "holes_touch",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 14,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 20,
+    "face_count": 40,
+    "vertices": "16d2155f4a41f20d20f065af78c29b2473c74adaa00541f1749e971b6626092e",
+    "faces": "9a777ca619f00cd5e9822050d5e027fd8e71c8314d18b1302aa067bf8ae11ceb",
+    "sorted_vertices": "b28d8670ebadf2d27ff4ea696672bd431b9ff26e52cfba43840d38f1dc7bca13",
+    "watertight": true,
+    "winding": true,
+    "volume": 16.400000000000002,
+    "area": 177.79411254969543,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 20,
+     "mesh_face_count": 40
+    }
+   }
+  },
+  {
+   "name": "hole_two_contacts",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 15,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 18,
+    "face_count": 28,
+    "vertices": "0c55946a4cafec87078ffb47fd17858f9e019106515d2bd481d9de359bf21e14",
+    "faces": "9ab16ad6043d5a6f488390115382a724397804e2150eb907d9ca7f312543c58b",
+    "sorted_vertices": "718702776603ff4e59d2662ced2d0a1089c3fb6712dcfc29fffdc20f22b5c598",
+    "watertight": true,
+    "winding": true,
+    "volume": 16.5,
+    "area": 176.8473185744924,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 18,
+     "mesh_face_count": 28
+    }
+   }
+  },
+  {
+   "name": "touching_holes_wkt",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 16,
+     "height": 0.08,
+     "z_offset": 0.4
+    }
+   ],
+   "mesh": {
+    "vertex_count": 166,
+    "face_count": 340,
+    "vertices": "a2eb160484c3f436c305666c34e1d2e9dd3ac2d75669b96d3aeb5401ebf1c921",
+    "faces": "5ebe95c088be3f5b51c0a5e0114c5819231de4d802aadab93ff413c8c68eef9d",
+    "sorted_vertices": "1dfb1380953e4f4600c640abe284337c0e28aa21a7c3e0d90b35cba2bf2bc259",
+    "watertight": true,
+    "winding": true,
+    "volume": 59.12000000000008,
+    "area": 1525.4712660798625,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 166,
+     "mesh_face_count": 340
+    }
+   }
+  },
+  {
+   "name": "touching_holes_wkt_integer",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 17,
+     "height": 0.08,
+     "z_offset": 0.4,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 166,
+    "face_count": 340,
+    "vertices": "42af7f1fd507c22b33b248aa6ac759d434467f1399135dfa09dc64c4f8590849",
+    "faces": "309b65b44a9a6a592d5ac69864d91f854ffa9303cf2fa3c494fafec3adeb70ba",
+    "sorted_vertices": "a29b0a2471d14ef8ff9d929d00d10e48f4efff27ef62c1624cf915d31b5bc7ca",
+    "watertight": true,
+    "winding": true,
+    "volume": 59.11999999999997,
+    "area": 1525.4712660798625,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 166,
+     "mesh_face_count": 340
+    }
+   }
+  },
+  {
+   "name": "ring_contact_wkt",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 18,
+     "height": 0.08,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 28,
+    "face_count": 52,
+    "vertices": "72390e55e5c8b18485059e9819456dffe5fff69370af4d79134997b4ca06ff1e",
+    "faces": "d454944ccab6b0278ea48598da473f44eb46b13e237b679dbcf89be388f697d4",
+    "sorted_vertices": "345cb3dc307b229d824a975079ef0c7e0282683cd3a42b1ddb02b8986e22c8f6",
+    "watertight": true,
+    "winding": true,
+    "volume": 3.9535496950148783,
+    "area": 102.85213887917347,
+    "metadata": {
+     "grid_mm": 0.000244140625,
+     "component_count": 1,
+     "mesh_vertex_count": 28,
+     "mesh_face_count": 52
+    }
+   }
+  },
+  {
+   "name": "collinear",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 19,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 12,
+    "face_count": 20,
+    "vertices": "5b56db4af6f837eb21de456ceb7993e98331cd573b7869eaa5528e6954772459",
+    "faces": "981bf068eeee3e132ad7f229eb073a8d9dccda59c8e1a0bda525036994d04742",
+    "sorted_vertices": "8bdfdd5223816002c8174f52013b1ca8c3368c15e831dce0df83a8c523cd59cc",
+    "watertight": true,
+    "winding": true,
+    "volume": 19.999902343749998,
+    "area": 207.99902343920297,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 12,
+     "mesh_face_count": 20
+    }
+   }
+  },
+  {
+   "name": "one_grid_strip",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 20,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "833550a2f346b4da1590063f782dc389c5f2509e108c9d557d0a3872dc958ace",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "47805ea0419579d73d65004e396379e5768a892fdeb47f6b2d555a64bc989441",
+    "watertight": true,
+    "winding": true,
+    "volume": 0.00244140625,
+    "area": 40.024462890625,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "thin_triangle",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 21,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": null
+  },
+  {
+   "name": "invalid_bowtie",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 22,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Vector run group requires polygonal geometry"
+   ]
+  },
+  {
+   "name": "collection_residue",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 23,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "8f5d9d063377caa3add2ad34b97c211daa215cfdecfb49e104af71b9398e425b",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "978a20eef46784c46be21590bb75d79babceef5b52656cb523d36153999397ce",
+    "watertight": true,
+    "winding": true,
+    "volume": 5.0,
+    "area": 54.0,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "subgrid_island",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 24,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "427944a6c58a4582483c8cb69204f723c375b3f2d6e1c2ca86738f896ec2d50f",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "00de6634e48f2dab2b4176fe09ce88617b8c76dedcd724164097557a2bbc2527",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.0,
+    "area": 208.0,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "only_subgrid",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 25,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": null
+  },
+  {
+   "name": "negative_coordinates",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 26,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 50,
+    "face_count": 96,
+    "vertices": "40af949a3bc4c2fb456399e3b5cbc3af233a55642774f8e4cbce5e857f557ae7",
+    "faces": "44049438491fa19822b5992f90bec7e9de35ccaeb8d320e90e043a58bba8ac81",
+    "sorted_vertices": "aec6ceff74239d21f019300ee04da558e2ad603ed42aa0c46b8d6d5eff740916",
+    "watertight": true,
+    "winding": true,
+    "volume": 299.79412292540076,
+    "area": 3043.822090494984,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 50,
+     "mesh_face_count": 96
+    }
+   }
+  },
+  {
+   "name": "large_model",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 27,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 120,
+    "face_count": 236,
+    "vertices": "424201e649e062ec96f1eaf9a2aaff805b89099dae94f3e49ad4981357c970d2",
+    "faces": "9ac1232e518cd8bd6718cc767c162c32b340e6ff65d2182208b0b22d99e6e0e3",
+    "sorted_vertices": "b119ea488177ee2acd14503492887b33a25894acc3aa2f9e943eff55f97e6c5a",
+    "watertight": true,
+    "winding": true,
+    "volume": 27573794.70163269,
+    "area": 275761026.0311844,
+    "metadata": {
+     "grid_mm": 0.00390625,
+     "component_count": 1,
+     "mesh_vertex_count": 120,
+     "mesh_face_count": 236
+    }
+   }
+  },
+  {
+   "name": "coarse_policy",
+   "scale": 1.0,
+   "grid": 0.25,
+   "slabs": [
+    {
+     "geometry": 28,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 50,
+    "face_count": 96,
+    "vertices": "cf186c2adefe1e750fffbb86c832c2cf2fadefdf044fd37fffca6af51401eaa6",
+    "faces": "257adc351fa672d4d7257f8f1d936fea3c95c078c06613559fde431ea9ec1421",
+    "sorted_vertices": "457a8c61c500fb0a60916dc80aba9ea73497bbe3afc91cfa6b8f872b93e23d7b",
+    "watertight": true,
+    "winding": true,
+    "volume": 317.25,
+    "area": 3213.9048561762725,
+    "metadata": {
+     "grid_mm": 0.25,
+     "component_count": 1,
+     "mesh_vertex_count": 50,
+     "mesh_face_count": 96
+    }
+   }
+  },
+  {
+   "name": "rounded_z",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 29,
+     "height": 0.30000000000000004,
+     "z_offset": 0.0009765625
+    },
+    {
+     "geometry": 30,
+     "height": 0.08,
+     "z_offset": 0.30097656250000004
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "b66287d3934b6eda6610787a577a0ba0b0f46ad177eb811a8d84f579e0fd6bec",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "ec38fb746405fbc2f916b91640cbbe1b51a2c0760d9cba2761d8532c84777018",
+    "watertight": true,
+    "winding": true,
+    "volume": 0.380000001,
+    "area": 3.520000004,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "collapsed_z",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 31,
+     "height": 1e-08,
+     "z_offset": 1000.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Vector prism height collapses in float32 writer space"
+   ]
+  },
+  {
+   "name": "integer",
+   "scale": 1.0,
+   "grid": 0.0001220703125,
+   "slabs": [
+    {
+     "geometry": 32,
+     "height": 0.2,
+     "z_offset": 0.1,
+     "svg_print_grid_mm": 0.0001220703125
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "303ca5650ff1821db614f21c96812c08c039339a42ad7b2079a674ba70bf851c",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "18d81959e35b5611a4948bd742e3f5edbf9324856d4989e73b1bdf79741ba18f",
+    "watertight": true,
+    "winding": true,
+    "volume": 3.576278686523438e-06,
+    "area": 0.003453731536865235,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "integer_contact",
+   "scale": 1.0,
+   "grid": 0.5,
+   "slabs": [
+    {
+     "geometry": 33,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 0.5
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 28,
+    "vertices": "a72644bc4ae4f10aa29902c8a4c1c3923711f553f282d030079f1a3d404c8f71",
+    "faces": "f2ff6ac605b6c4af480413c97daee2766dd76d76bf4ad0d301a06a2d47b4532c",
+    "sorted_vertices": "49d60e8158d19b9241bf5f1c461b88c64ebfd3479b1a286220959ab140cc6fdf",
+    "watertight": true,
+    "winding": true,
+    "volume": 2.9000000000000004,
+    "area": 33.32111025509281,
+    "metadata": {
+     "grid_mm": 0.5,
+     "component_count": 1,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 28
+    }
+   }
+  },
+  {
+   "name": "integer_one_wide",
+   "scale": 1.0,
+   "grid": 0.0001220703125,
+   "slabs": [
+    {
+     "geometry": 34,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 0.0001220703125
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "e73b7de839d5849ac518da3bb56cc16fca2c6b7508e0cf6702fb96d542b910b8",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "e7a468ce9e59fc73dfab36f82357e801d4e47e70a9399fc4bf37d296e2d21a88",
+    "watertight": true,
+    "winding": true,
+    "volume": 0.00026824176311492917,
+    "area": 4.397604292631149,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "integer_huge",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 35,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "b37a6c05fd02bc3c3943b2626c19aba4df12cf46a98b6794261bf7351d147d9f",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "ff0062613b861ed521b93f4cb72248a0347106f7717b71a0565d1426e313295a",
+    "watertight": true,
+    "winding": true,
+    "volume": 4.611686003395003e+17,
+    "area": 4.611686004683492e+18,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "mixed",
+   "scale": 1.0,
+   "grid": 0.0001220703125,
+   "slabs": [
+    {
+     "geometry": 36,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 0.0001220703125
+    },
+    {
+     "geometry": 37,
+     "height": 0.4,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 24,
+    "vertices": "3934920f4a849ecb35fcc012a5692c6d8d228982019904ed23418ee1b6bf03fd",
+    "faces": "22563d2e3f2e361a970f498c75c3aa38e68c851ed5e6a2321c70c97ebf95302f",
+    "sorted_vertices": "30577c32ad6439d217e6c768ddae7c66a205ef626892e58a08c813729d91b461",
+    "watertight": true,
+    "winding": true,
+    "volume": 0.4000000476837157,
+    "area": 3.600391101837158,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 2,
+     "mesh_vertex_count": 16,
+     "mesh_face_count": 24
+    }
+   }
+  },
+  {
+   "name": "mixed_grids",
+   "scale": 1.0,
+   "grid": 0.3,
+   "slabs": [
+    {
+     "geometry": 38,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 0.3
+    },
+    {
+     "geometry": 39,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Mixed slab domains require the same declared print grid"
+   ]
+  },
+  {
+   "name": "wrong_grid",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 40,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 0.5
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Material slabs do not share the declared print grid"
+   ]
+  },
+  {
+   "name": "not_integer",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 41,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Prepared print slab must contain valid integer topology"
+   ]
+  },
+  {
+   "name": "integer_interval",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 42,
+     "height": 0.0,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Prepared print slab has an invalid layer interval"
+   ]
+  },
+  {
+   "name": "empty",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 43,
+     "height": 0.2,
+     "z_offset": 0.0
+    },
+    {
+     "geometry": 44,
+     "height": 0.0,
+     "z_offset": 0.0
+    },
+    {
+     "geometry": 45,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": null
+  },
+  {
+   "name": "bad_scale",
+   "scale": 0.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 46,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Vector layered-volume scale must be positive finite"
+   ]
+  },
+  {
+   "name": "bad_height",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 47,
+     "height": "bad",
+     "z_offset": 0.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Vector layered-volume slab has invalid height"
+   ]
+  },
+  {
+   "name": "text_height",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 48,
+     "height": "0.25",
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "8247ed3f41a8642e61d3fd8156be7a32c7525027f96e75865244a73252b898f2",
+    "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+    "sorted_vertices": "de05254b2d5a87f1568b238329244fdb30cedd7fa54bcd5069ab5aaf5ee6d504",
+    "watertight": true,
+    "winding": true,
+    "volume": 0.25,
+    "area": 3.0,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 8,
+     "mesh_face_count": 12
+    }
+   }
+  },
+  {
+   "name": "infinite_height",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 49,
+     "height": "inf",
+     "z_offset": 0.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Vector layered-volume Z range must be finite"
+   ]
+  },
+  {
+   "name": "nan_text_height",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 50,
+     "height": "nan",
+     "z_offset": 0.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Vector layered-volume Z range must be finite"
+   ]
+  },
+  {
+   "name": "line_only",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 51,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Vector run group requires polygonal geometry"
+   ]
+  },
+  {
+   "name": "nothing",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [],
+   "mesh": null
+  },
+  {
+   "name": "star0",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 52,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 36,
+    "face_count": 68,
+    "vertices": "a8edb27f1268fda59c221b1fc3caa5b3920e7229b1f12c4a6b35ff4fb4ce49e7",
+    "faces": "e0bc863340fe502158917bf4c799fdd89666e915ff23ccb45ae8b7f66ab415d2",
+    "sorted_vertices": "771fd3fa7c4cb4bd7e1bc6b331827d69dddbd0de8b44b49925e91c1793be247f",
+    "watertight": true,
+    "winding": true,
+    "volume": 552.4894367188216,
+    "area": 5577.840176794802,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 36,
+     "mesh_face_count": 68
+    }
+   }
+  },
+  {
+   "name": "star1",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 53,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 106,
+    "face_count": 208,
+    "vertices": "e577acc181fec9664a0c34405a6666aa09443d70c6bc28039ce09991203212a4",
+    "faces": "00795511ba81e70b025d305bb5ad6590aee37c1ee6a26811b2dbc327eff0c275",
+    "sorted_vertices": "f4a8fc16253e4c430874940c99fe9b01742e7f3792d30ae4f8e50947809ab680",
+    "watertight": true,
+    "winding": true,
+    "volume": 89.96260728538037,
+    "area": 935.8239756423653,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 106,
+     "mesh_face_count": 208
+    }
+   }
+  },
+  {
+   "name": "star2",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 54,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 36,
+    "face_count": 68,
+    "vertices": "0c9c35ef2928f2e032a355b0afbe2ba79ac3e7a6e5d24995407d387b1a42994f",
+    "faces": "cddc81394089eb74cb4971a410b4c389aaae8e73a89b522cf32859dfa55a212b",
+    "sorted_vertices": "edbc3929918d5468f023ff9b6adaca1656aaffbebd33c2b0694a62710c37e78c",
+    "watertight": true,
+    "winding": true,
+    "volume": 446.0390570536256,
+    "area": 4504.44958053011,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 36,
+     "mesh_face_count": 68
+    }
+   }
+  },
+  {
+   "name": "star3",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 55,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 186,
+    "face_count": 368,
+    "vertices": "26872069ae4237f6f760fa110b3f0abed0be836e17b75744512d167285084620",
+    "faces": "e8a632134520493d5d89537c827c93462f438555c6e8776861548ca98cee0ae6",
+    "sorted_vertices": "1acc29adb17a3c3719b5e5ac7d67f53963c467d6eb8e8b914441ee41e1fa601a",
+    "watertight": true,
+    "winding": true,
+    "volume": 1897.6182623341683,
+    "area": 19227.543287998094,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 186,
+     "mesh_face_count": 368
+    }
+   }
+  },
+  {
+   "name": "star4",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 56,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 46,
+    "face_count": 88,
+    "vertices": "6f1ee1d24639250fc2cec629b80f9112bc9700d8f266645bfc116448af478196",
+    "faces": "49006e87d6f4c3c3d233fffe3d3696ee54bcc15bd0f55918fd046cdb448da5b4",
+    "sorted_vertices": "3fdd732e8426b78a1936f570323c97e776d8cbb24296f1d59edc7f79042fb067",
+    "watertight": true,
+    "winding": true,
+    "volume": 1266.658731429279,
+    "area": 12760.189590833164,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 46,
+     "mesh_face_count": 88
+    }
+   }
+  },
+  {
+   "name": "star5",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 57,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 214,
+    "face_count": 424,
+    "vertices": "867b1472cee658d441230fa8c76e6d9a916d250cb9c6bdbfd9267500f712778f",
+    "faces": "a231059411da50d2abf57d721fec17f33352a7d4d2607a894040e34a8a4f9a23",
+    "sorted_vertices": "7aadf2bf56c0860860e795c87b36f7c0bf994118745031a41e104240133fc275",
+    "watertight": true,
+    "winding": true,
+    "volume": 171.94269703477622,
+    "area": 1799.4470045952055,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 214,
+     "mesh_face_count": 424
+    }
+   }
+  },
+  {
+   "name": "star6",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 58,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 104,
+    "face_count": 204,
+    "vertices": "24a61f430630010e2a7f3e31d0dc5733384225a5fe31578a0d99d46ab878791d",
+    "faces": "1a14d45a8931d3047f366c427726aab65e9adad7d6bf339030cd470ec203989a",
+    "sorted_vertices": "7cc822621231b7b900c0e07d3f1c2ddbd598279f6cc6486161bdf42a81094524",
+    "watertight": true,
+    "winding": true,
+    "volume": 3144.2148616209633,
+    "area": 31676.850201824724,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 104,
+     "mesh_face_count": 204
+    }
+   }
+  },
+  {
+   "name": "star7",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 59,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 64,
+    "face_count": 124,
+    "vertices": "ed995c69bb5399de67592a8b188dc5cd3014be66d36d909cdb8e78fecb87a451",
+    "faces": "ac1bec671755ca748992b97a69dd0eb056f01f667b7bf5c750b67e4cd07d4dc8",
+    "sorted_vertices": "9f5851f1e25d7a65cc3858de93646192206345a86d20808421be4b7f77860428",
+    "watertight": true,
+    "winding": true,
+    "volume": 1809.9079442337159,
+    "area": 18215.81954268404,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 64,
+     "mesh_face_count": 124
+    }
+   }
+  },
+  {
+   "name": "star8",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 60,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 80,
+    "face_count": 156,
+    "vertices": "d4d31dab573a3de6d9f9a4f6662077fd0a717d62e8da710f425de4129c1fd4da",
+    "faces": "7344716fb94723e83b5f250653a98206cfdd21bcbfdcd49cc411a07ba5b7a718",
+    "sorted_vertices": "e52eb137547b2cf6831c7652659a31d8c9baa0a7bf69b768adaa2d1fed7b6369",
+    "watertight": true,
+    "winding": true,
+    "volume": 486.1270677208901,
+    "area": 4929.089768971661,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 80,
+     "mesh_face_count": 156
+    }
+   }
+  },
+  {
+   "name": "star9",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 61,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 220,
+    "face_count": 436,
+    "vertices": "4011f4815fd69379293fb16f7965cfb8df71a49a8cf0d0e4401002939238187a",
+    "faces": "1f297e4fad0bcbf062aefc9500c730293dcc160fc00acb07270c89466a36f69c",
+    "sorted_vertices": "2fa98839d1dd0d1c19e188e3d2224b3c4995874979f1d5e14293664f6e8e11f7",
+    "watertight": true,
+    "winding": true,
+    "volume": 750.2475367367268,
+    "area": 7674.125651641708,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 220,
+     "mesh_face_count": 436
+    }
+   }
+  },
+  {
+   "name": "star10",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 62,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 28,
+    "face_count": 52,
+    "vertices": "ce70585bec8615f7d2967173160eb92724df0999de11d0535a1a5f24f5dfdaae",
+    "faces": "3c4e975d220a8f2f905b90ee1bc951c91b9e09f876f03ad98f5fe55fe679763d",
+    "sorted_vertices": "4be6cd51eeb66b9faae28d1db2c46b1a715be0d1d607c9a9b762936b1fe6df15",
+    "watertight": true,
+    "winding": true,
+    "volume": 221.0819932341576,
+    "area": 2239.683878237268,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 28,
+     "mesh_face_count": 52
+    }
+   }
+  },
+  {
+   "name": "star11",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 63,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 26,
+    "face_count": 48,
+    "vertices": "ec857f54b786c1e967046cb964051ea60eee9d5435d04ba560ca4da30d4f72a9",
+    "faces": "c6c189738fb2c0f8c3b649be0ceca04a57e34dca1d9a830705f61da2d729dad3",
+    "sorted_vertices": "c0ad63eec8e71907a98d1e0e8f1598e70916ba51e89107fe9a01cf86082e3403",
+    "watertight": true,
+    "winding": true,
+    "volume": 1415.8611589938403,
+    "area": 14238.517457445076,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 26,
+     "mesh_face_count": 48
+    }
+   }
+  },
+  {
+   "name": "star12",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 64,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 18,
+    "face_count": 32,
+    "vertices": "eaae603e69ee988478e898dcf0391b8d965a437fb23d0988bf14574058d8fc90",
+    "faces": "e5eac876c41be76ff1d389e17f24710ad08bf9516688ac116fdb8722887bbf5c",
+    "sorted_vertices": "77588b0d6ab3fa00ddfa4d96dcfe592492a7e1eaccaeae8611e9beec2a4c7dce",
+    "watertight": true,
+    "winding": true,
+    "volume": 1766.902541227639,
+    "area": 17742.841191514395,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 18,
+     "mesh_face_count": 32
+    }
+   }
+  },
+  {
+   "name": "star13",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 65,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 52,
+    "face_count": 100,
+    "vertices": "67f84dbeaff39c475cbef665db7d39fb738abde6a5d0fb977fa3fd6bdea2275b",
+    "faces": "b3495ed574f4d2ff79cb21ff050b33799f317b99f0674316e1c8d9228de097a7",
+    "sorted_vertices": "76a8675d5d0a4d11b7973797394bfcef910fe0c00eea17a8c5a3994574f6a0fb",
+    "watertight": true,
+    "winding": true,
+    "volume": 887.3441660210491,
+    "area": 8943.479459667513,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 52,
+     "mesh_face_count": 100
+    }
+   }
+  },
+  {
+   "name": "star14",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 66,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 74,
+    "face_count": 144,
+    "vertices": "d5d1b478ae4e0ff45b85a449138a3cf3f044e7fdc3f90b23d5005e3fb0bfda75",
+    "faces": "ce0c576f1c08931becfd20e45725dcbe4b2851084e316f08d83c9d35a08b3684",
+    "sorted_vertices": "00ef683d682e37231e07a2c0fdeddae61cd189b36c31be856fe35db8b95e28d4",
+    "watertight": true,
+    "winding": true,
+    "volume": 94.56043165475131,
+    "area": 972.8351565218112,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 74,
+     "mesh_face_count": 144
+    }
+   }
+  },
+  {
+   "name": "star15",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 67,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 228,
+    "face_count": 452,
+    "vertices": "aa42f570781ec0939fbbec1a20592d38679d3aa1e50d3f5477f409f30c5cdc96",
+    "faces": "0c9e5d47eb27bc4c91b90618d54805b726cd0f3a4c9174e44376ad566fa2a5e2",
+    "sorted_vertices": "fe5a445403bdd6eefdb5f67d7bd7f7b2addb1a5b12482e71bedc78c8fc7bb0f1",
+    "watertight": true,
+    "winding": true,
+    "volume": 3025.1150474324822,
+    "area": 30674.439615728606,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 228,
+     "mesh_face_count": 452
+    }
+   }
+  },
+  {
+   "name": "star16",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 68,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 218,
+    "face_count": 432,
+    "vertices": "aa1a6c83251db0a63dce302bbc9d53abfc259816e9e4d48e9e0ef1bb2938cb26",
+    "faces": "026142725794a02e510f97fda61e93206958306064159cb98ab9c3fab6b9efe4",
+    "sorted_vertices": "b9774136ebc0060489d222713b1d41eebf59bc1fa407c9195c63386e1d530f15",
+    "watertight": true,
+    "winding": true,
+    "volume": 2110.966986423731,
+    "area": 21388.45117764387,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 218,
+     "mesh_face_count": 432
+    }
+   }
+  },
+  {
+   "name": "star17",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 69,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 114,
+    "face_count": 224,
+    "vertices": "3b476080173ba2d0644249e1f0d98473b298ac7d7fd00256703f31d72fc47add",
+    "faces": "fd503b7606c86fea3a919324b1974b95c20201904480cb37c3c3e0b2f9fdb784",
+    "sorted_vertices": "718309563735b38c692cc544cc62dc921047ae0341e1416259c5ab9c0ecc8959",
+    "watertight": true,
+    "winding": true,
+    "volume": 2656.341558167339,
+    "area": 26798.530590517483,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 114,
+     "mesh_face_count": 224
+    }
+   }
+  },
+  {
+   "name": "star18",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 70,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 188,
+    "face_count": 372,
+    "vertices": "71b39f3d97fe51dccf6685c40e036e088beb6ad92b6dcb1fed0fa1a754904e90",
+    "faces": "a723e6e6aedf0cddb10e7e39f08551c9ffbee4560943deac9be3ebb9d055a9af",
+    "sorted_vertices": "bebce85d60232bf8776b931f08692abb8279d9a522bc0757f84be615e6ce3997",
+    "watertight": true,
+    "winding": true,
+    "volume": 1442.645651292801,
+    "area": 14630.177460054774,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 188,
+     "mesh_face_count": 372
+    }
+   }
+  },
+  {
+   "name": "star19",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 71,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 230,
+    "face_count": 456,
+    "vertices": "7b1975bebf5d00f7dd8ed58d4913884d84439f6594c8fb3c825cd4b6314360a5",
+    "faces": "9d5f663e98d8a779bb3d02c5e67fd8e66739cc39a3051ac4f94d667cf4c614e0",
+    "sorted_vertices": "39ae9b249ac1e091377b034713fa0b04fcea530a3056f4f51e7cea2b454a0451",
+    "watertight": true,
+    "winding": true,
+    "volume": 793.0431222900748,
+    "area": 8127.055400111537,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 230,
+     "mesh_face_count": 456
+    }
+   }
+  },
+  {
+   "name": "star20",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 72,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 56,
+    "face_count": 108,
+    "vertices": "7d723a28159640d66f879139fadf8ab250d0afc97203475921613af4c818dc50",
+    "faces": "6b2777eb5eb46696c181c21cb13dfebfd59aed9b565f8b089dca7cb59535eacc",
+    "sorted_vertices": "fb597217e9e0e944821690777dbf10ce1d8696d1ac807fcbbe93a411547fdaad",
+    "watertight": true,
+    "winding": true,
+    "volume": 1969.7526188299062,
+    "area": 19807.602972528846,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 56,
+     "mesh_face_count": 108
+    }
+   }
+  },
+  {
+   "name": "star21",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 73,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 106,
+    "face_count": 208,
+    "vertices": "3532cb6d453692dd2c6a982ebf9ec133ce8b791752e4c5df58c04b0c33e1df77",
+    "faces": "d47584d4d090babd1d9f470de5550dbe260b38d9cfb9d1b47bc067ed67bb214a",
+    "sorted_vertices": "49816804c35b2bc9edb0f90e083d5df5e68c1ca850c24c410c006f38ad7382c6",
+    "watertight": true,
+    "winding": true,
+    "volume": 2782.826628108323,
+    "area": 28018.52635047197,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 106,
+     "mesh_face_count": 208
+    }
+   }
+  },
+  {
+   "name": "star22",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 74,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 94,
+    "face_count": 184,
+    "vertices": "b7e238c84f120fc5d4d906e54105a79b113009286dc0c31e68f2d91dcf5c95f0",
+    "faces": "3aa227c08a49e6f2b420db74daabf772b85b11a251a3949b1be55e0d50e5cb88",
+    "sorted_vertices": "fdf691dbf156b200d5b16dfa38b5afe895a5e6f194176490eea6cd08a2908ebf",
+    "watertight": true,
+    "winding": true,
+    "volume": 3080.0162036061283,
+    "area": 30998.426505288513,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 94,
+     "mesh_face_count": 184
+    }
+   }
+  },
+  {
+   "name": "star23",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 75,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 72,
+    "face_count": 140,
+    "vertices": "42b79e904f5e9bad25c6dea8d24aa731adefb03aba5c42e64ae432cc122634d9",
+    "faces": "db935c084fb5d787eeb67c7265f5fd48bb9fcb415695deef0a5ef199faf0e35d",
+    "sorted_vertices": "a45c55d911d1826c327396bee94366d616270604d55aa1464accc9a314c23012",
+    "watertight": true,
+    "winding": true,
+    "volume": 422.5871751442551,
+    "area": 4283.8335452149695,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 72,
+     "mesh_face_count": 140
+    }
+   }
+  },
+  {
+   "name": "star24",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 76,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 158,
+    "face_count": 312,
+    "vertices": "4c6962bb0c000dde4903b4e3583c8b7bb71cb915d8bb3302a5d7188b1e502daa",
+    "faces": "2431f4f5120e0de46d71b97667136ec80887650921884099f04a3ab9b0b3aa6a",
+    "sorted_vertices": "7c1f6a778fc1820b6515477385162db44ec4b526b378f5914f86814b6a4d8a4c",
+    "watertight": true,
+    "winding": true,
+    "volume": 118.43534898906948,
+    "area": 1237.0393348364807,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 158,
+     "mesh_face_count": 312
+    }
+   }
+  },
+  {
+   "name": "star25",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 77,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 46,
+    "face_count": 88,
+    "vertices": "dd89db419a2d976061dec3ffb8147ec2ef07259f2c56b9471ffab9b166962967",
+    "faces": "c7bc82e6dfe7d8bb2431f8432c6cdc70ecc33d23c962b22fd61025d9fab55709",
+    "sorted_vertices": "a79b7c030daec6c701801a5eadb120192dcd4e8f7a70fed6bc5a21337137cc54",
+    "watertight": true,
+    "winding": true,
+    "volume": 1755.0634666010737,
+    "area": 17648.876231704293,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 46,
+     "mesh_face_count": 88
+    }
+   }
+  },
+  {
+   "name": "star26",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 78,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 116,
+    "face_count": 228,
+    "vertices": "5dc03ceb9d65f3b8895d988f2eadad35ba15f02acf2429ebeeef017ff26bddde",
+    "faces": "9b28cb5b50dbfe4ebdbee73d07383123e59a127044e8c30d41b6c163b316a586",
+    "sorted_vertices": "a4eff529b82f58a3a8d6884959717c2cd9030e20265afe49fe0a00f46a331a5a",
+    "watertight": true,
+    "winding": true,
+    "volume": 2.0447185114026074,
+    "area": 26.54765422903941,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 116,
+     "mesh_face_count": 228
+    }
+   }
+  },
+  {
+   "name": "star27",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 79,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 214,
+    "face_count": 424,
+    "vertices": "64c7093aafdffe90a74708f7745f26d9c7655126541cd3571e409d899257dc87",
+    "faces": "1f1d35219a77ff678ab813e7fa57551795c1c01aba2c30d34dac82688ddcb3ff",
+    "sorted_vertices": "03cf1e1dce3cec8fdd09fc748e3293703b1b809685c25cb9b7f999af6f2fe000",
+    "watertight": true,
+    "winding": true,
+    "volume": 3362.0822666242725,
+    "area": 33940.1685933614,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 214,
+     "mesh_face_count": 424
+    }
+   }
+  },
+  {
+   "name": "star28",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 80,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 140,
+    "face_count": 276,
+    "vertices": "bbb597df17a42605d70a5bea27dfc752d08554b5146a191a08198eaccbd3f1da",
+    "faces": "5f6707682ccdcef6e42a29789bd31ee0b5f5be71e2f61c4f8166e7b42e357085",
+    "sorted_vertices": "fb364fb18305bdb3a42320fab8e95a86693e5489d1fda6c2f770ae0b1360360e",
+    "watertight": true,
+    "winding": true,
+    "volume": 930.2614622697234,
+    "area": 9455.69803628134,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 140,
+     "mesh_face_count": 276
+    }
+   }
+  },
+  {
+   "name": "star29",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 81,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 112,
+    "face_count": 220,
+    "vertices": "ec839f5937fee9bf9857eb5c6ad9c416f30766c047e497ab19831e6ae40856fe",
+    "faces": "ada1ca2a10ec85654d1cbe1540c7415bd31c2c0f6bf0758b8b9c4a05a6ac0fcb",
+    "sorted_vertices": "ed375100aa39f508f98b585362fc1f9f7059ea8552de2154014fc8ae840b96f1",
+    "watertight": true,
+    "winding": true,
+    "volume": 297.44612470716237,
+    "area": 3038.12600929019,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 112,
+     "mesh_face_count": 220
+    }
+   }
+  },
+  {
+   "name": "holed0",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 82,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 92,
+    "face_count": 200,
+    "vertices": "022c42566234d59e71499814ac6943b54e99e9d0210161f5826b4d12eba82808",
+    "faces": "90d6b2f04c5f35e7da5d221d1f82aee86a3bf8c4fb8ed27657593dce26a7b92e",
+    "sorted_vertices": "35786b37c214bdf999aace36e81034171f2d90362fa062ca32d41d74467f397e",
+    "watertight": true,
+    "winding": true,
+    "volume": 313.8067399471998,
+    "area": 3181.096474559079,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 92,
+     "mesh_face_count": 200
+    }
+   }
+  },
+  {
+   "name": "holed1",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 83,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 148,
+    "face_count": 312,
+    "vertices": "1228f4b646c2ed349a892e2fd4a834a59975d8d3ffe6849596928babdcfa63c0",
+    "faces": "cdd62f10125455f63cf6d4e51ce8a063a60860b5acefd7db1c859b01b5b924b2",
+    "sorted_vertices": "7effdda837dd30b2e29f15596f96744245043122288054c770bd3121cb0ae0a5",
+    "watertight": true,
+    "winding": true,
+    "volume": 879.8049251988531,
+    "area": 8859.325435020814,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 148,
+     "mesh_face_count": 312
+    }
+   }
+  },
+  {
+   "name": "holed2",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 84,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 80,
+    "face_count": 176,
+    "vertices": "f5f210312da5c48b28dc597095804448e730efa212d5e8329198b5986c53c8cf",
+    "faces": "526ac18bf8a66fce9ce02337748c5d995fab28a929ce394f533e35d12dade61f",
+    "sorted_vertices": "47be43bf696767bcc3ed0d508f10cf1d3c5ae86b84b8d305efd6b30dd6b14363",
+    "watertight": true,
+    "winding": true,
+    "volume": 313.28521798998116,
+    "area": 3175.762977631673,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 80,
+     "mesh_face_count": 176
+    }
+   }
+  },
+  {
+   "name": "holed3",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 85,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 166,
+    "face_count": 348,
+    "vertices": "0b81465e0c405783e4daacdb106d16739af6acab30b841fe7b49bf5c0a9c48af",
+    "faces": "b385b9c1743dca2128a634ee518f07c3679d1ec011a8368afec4e4cf6c5f2755",
+    "sorted_vertices": "bf0afd13df154fc474f9f44b16c757aa691b4e2ea053bcd74c6cd955a540abc5",
+    "watertight": true,
+    "winding": true,
+    "volume": 876.4633532181383,
+    "area": 8827.496532248766,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 166,
+     "mesh_face_count": 348
+    }
+   }
+  },
+  {
+   "name": "holed4",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 86,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 64,
+    "face_count": 144,
+    "vertices": "7bd2e4d81fbb24b9a232e1a927bd6e164ef945dde72e63bca3ebbe8caa46f803",
+    "faces": "8f983888add04dcbdf3f35bcb6f00db528691e375e8c8517135dc806b2258fdf",
+    "sorted_vertices": "432e78f2fcafcb3ca4d8459a48bfb8aedac00625240b0486656554f566030e08",
+    "watertight": true,
+    "winding": true,
+    "volume": 314.89987947046757,
+    "area": 3191.5573433706404,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 64,
+     "mesh_face_count": 144
+    }
+   }
+  },
+  {
+   "name": "holed5",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 87,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 144,
+    "face_count": 304,
+    "vertices": "b64ebfe07201e550cc9a6f373dc5b2d9c6dbbc1e8c038c183810a8f3edd0ae40",
+    "faces": "bf1d82cc30bb37b545bac0a764b37c2d7022adae1196a49e3131ebe0ccb62cc3",
+    "sorted_vertices": "8e15dba2ba8bca82acff2adee822a69f4c1a26bf1e4b50ad211bd6d96aaf3b6d",
+    "watertight": true,
+    "winding": true,
+    "volume": 885.3742451265456,
+    "area": 8916.195278837276,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 144,
+     "mesh_face_count": 304
+    }
+   }
+  },
+  {
+   "name": "holed6",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 88,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 94,
+    "face_count": 204,
+    "vertices": "85e776364048dda604c72760f5674946d1986f97fb6725dea3ab7dc239763a14",
+    "faces": "6ee3dcd85a00c296e8dafcdaf74c60a3707c2a0ba68ee07cfed51c141e76711a",
+    "sorted_vertices": "337383d62d7181d73ce302bcce1bd5a55694801c2b0bee66ca824e83b0efda4d",
+    "watertight": true,
+    "winding": true,
+    "volume": 312.9163013100624,
+    "area": 3172.963733815013,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 94,
+     "mesh_face_count": 204
+    }
+   }
+  },
+  {
+   "name": "holed7",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 89,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 150,
+    "face_count": 316,
+    "vertices": "aa19c08c5efd18196a2bc17f7b6e2e99fb55f8d79d66e84d2d8afaca14c1046b",
+    "faces": "5d44dabc58367acc3be2ed5358498bacf05d0984fea62bf30dc4b3958c6190eb",
+    "sorted_vertices": "cac8d303b69914fef02cda4abce0b56201f11dace68a49941cf3dc3703f05182",
+    "watertight": true,
+    "winding": true,
+    "volume": 878.6080816805364,
+    "area": 8849.79541700005,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 150,
+     "mesh_face_count": 316
+    }
+   }
+  },
+  {
+   "name": "holed8",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 90,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 86,
+    "face_count": 188,
+    "vertices": "9788c0aff807e1cce60fce3fc48eeaee53ff988bb4b005c0d0e2535497b8aa9f",
+    "faces": "c0ef2e99566779afa33f45a29762a5498c98782857f8ed6efbb4f85431d18596",
+    "sorted_vertices": "c75970fed9068cbeaee7655525a21d3a5c66c1d1689daf6383f8f350d92cf139",
+    "watertight": true,
+    "winding": true,
+    "volume": 312.7354735657573,
+    "area": 3170.7261460995464,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 86,
+     "mesh_face_count": 188
+    }
+   }
+  },
+  {
+   "name": "holed9",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 91,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 160,
+    "face_count": 336,
+    "vertices": "77a1cfa540cd4fe005afc82452ddc01dc0bd1c71885706e6aa57b625fa4bb39d",
+    "faces": "0692f9df51cfb1a18dd40970ce1688ad60afdc969e1285dbd06ea760e05076f5",
+    "sorted_vertices": "1e4f55ecab97d430188f2b746f517c04fb5013c0a97877b6939768fd46987c1e",
+    "watertight": true,
+    "winding": true,
+    "volume": 891.1863065332176,
+    "area": 8972.838182295129,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 160,
+     "mesh_face_count": 336
+    }
+   }
+  },
+  {
+   "name": "holed10",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 92,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 100,
+    "face_count": 216,
+    "vertices": "0bff1638e4c4addbe295c2bec0ad609078f22c48310967d2d7b1ab3b6ccfd82f",
+    "faces": "fe6a4672e9d2c8111382b9e84262a24258abfc9845c4fdb9540f22a2260c74f8",
+    "sorted_vertices": "7e6df0563b8f500288145c82c825cd4a5d4b6f9eed843b704d8b084981417dbe",
+    "watertight": true,
+    "winding": true,
+    "volume": 312.22011248320337,
+    "area": 3166.241506295782,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 100,
+     "mesh_face_count": 216
+    }
+   }
+  },
+  {
+   "name": "holed11",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 93,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 172,
+    "face_count": 360,
+    "vertices": "4071e8029680d526cc30e53bc766de9a4c1fcbc94c8a96b0f9802b80571dec12",
+    "faces": "e2024d4fb0d962f3a1669959b8ce0d5cddd374e2990afad3156addf3bdf17f11",
+    "sorted_vertices": "cb23967531a801defb7a1ef5585730ff9afaaddd4242224c4ae5d449ce0c666a",
+    "watertight": true,
+    "winding": true,
+    "volume": 850.3310556948186,
+    "area": 8565.156127270226,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 172,
+     "mesh_face_count": 360
+    }
+   }
+  },
+  {
+   "name": "holed12",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 94,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 100,
+    "face_count": 216,
+    "vertices": "5f1f1786242510eff0c345bb091e26d0a14e6ec6277bbe93a6446741809687ac",
+    "faces": "5c52bde0f557238e607db97614dcc4517a21e216c6fed4eca9e6a243a344df5f",
+    "sorted_vertices": "42dc4f55c0fed46619a13fff6e3be31082e9ac6f01aada884f8d280f3108a268",
+    "watertight": true,
+    "winding": true,
+    "volume": 312.9467312783003,
+    "area": 3173.088925095347,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 100,
+     "mesh_face_count": 216
+    }
+   }
+  },
+  {
+   "name": "holed13",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 95,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 152,
+    "face_count": 320,
+    "vertices": "39c0b9914e0e1baadd5fb4035c1540b8e8f244950e3529ca4c0a52adfce453b8",
+    "faces": "142bcc90e8ac7cbc843805c4ee7bfba83b84f8544a4b2c573cf3afc6d9a6d72b",
+    "sorted_vertices": "d413c57bf73076cae6e92456cb89cae885b08aab7e8c1c47e2c197890cc33efd",
+    "watertight": true,
+    "winding": true,
+    "volume": 870.3645536839962,
+    "area": 8765.595932904649,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 152,
+     "mesh_face_count": 320
+    }
+   }
+  },
+  {
+   "name": "holed14",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 96,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 78,
+    "face_count": 172,
+    "vertices": "8efc2bcd33c103405983646bdcd94ede37599099b0850eee483ecd9ef1d62c57",
+    "faces": "fda729986064437f1ea3dc04d1b72e67fe1600c1ec07d4ce89ff20b9eac7afcd",
+    "sorted_vertices": "ef8ed8816359c3593793b34000829835e8b801498c2d6882c4a5e34656374513",
+    "watertight": true,
+    "winding": true,
+    "volume": 313.8426324293017,
+    "area": 3180.5633354710244,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 78,
+     "mesh_face_count": 172
+    }
+   }
+  },
+  {
+   "name": "holed15",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 97,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 138,
+    "face_count": 292,
+    "vertices": "832d8dc7e9caa1ccebddc8a6be58cfc58436991f2e637c1ce856a3da14721f63",
+    "faces": "360a569c1e29729f326f35cee5ce070729c6d11111b22c89f98a5add5890a519",
+    "sorted_vertices": "682dfb03fb5d66edf2fc4a654d4d40721c2809418b24e5988c79f9b17408b393",
+    "watertight": true,
+    "winding": true,
+    "volume": 888.0284031003713,
+    "area": 8942.007933759458,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 138,
+     "mesh_face_count": 292
+    }
+   }
+  },
+  {
+   "name": "holed16",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 98,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 76,
+    "face_count": 168,
+    "vertices": "c494348b5ff6c3c9964259b30dc1030df0e05fe8f1df8079ea3ee5088a3932f7",
+    "faces": "d2bf1d74ca2aa9738051cec2ca06e01ace15dd76db569716dd5c5e0ca74ee170",
+    "sorted_vertices": "bda3efa3a1c1d89ce1c4920e5eb2af19a0ef157e6a5fec913fd4dd50bce0b58d",
+    "watertight": true,
+    "winding": true,
+    "volume": 313.4714395955205,
+    "area": 3177.4414239002485,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 76,
+     "mesh_face_count": 168
+    }
+   }
+  },
+  {
+   "name": "holed17",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 99,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 158,
+    "face_count": 332,
+    "vertices": "5d02fac1d3eef29c9a1fba03cf33221a3a065e2cea1676b56cb8b8360fe5cee6",
+    "faces": "233c2138359ae21846c4509052798a206d7e8daa299f9f431468fb51a975cca4",
+    "sorted_vertices": "1a35533584f4bf559f339888252772b15254513b175522edb7670367385d4b26",
+    "watertight": true,
+    "winding": true,
+    "volume": 848.5401597857476,
+    "area": 8547.196674664285,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 158,
+     "mesh_face_count": 332
+    }
+   }
+  },
+  {
+   "name": "holed18",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 100,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 92,
+    "face_count": 200,
+    "vertices": "e63999b29822941ce04409d652f09b9fbb5ce289980dcc7f34da89b63bca3991",
+    "faces": "37c503b31cf63a898f8ddcd20de6304927f799ab16e89dbdaff86f8e4a7963bf",
+    "sorted_vertices": "c924d944e4be889ecb1f445fe85728d607fe4dfc2be01dc17e469555b62ed5dd",
+    "watertight": true,
+    "winding": true,
+    "volume": 312.69656534343954,
+    "area": 3170.802776305524,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 92,
+     "mesh_face_count": 200
+    }
+   }
+  },
+  {
+   "name": "holed19",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 101,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 168,
+    "face_count": 352,
+    "vertices": "665875bc242165e35a3d4228bcc2d50247f8d00cbadc97fb56ae3bb5edb9236b",
+    "faces": "a08d105d4817d1414c1e6f52bff485c1c534250258b747701bf5510ebbb4126b",
+    "sorted_vertices": "b595b96ff16979fefd3e75ef7ececa3341ea4768e443c0e6965f3177a2388542",
+    "watertight": true,
+    "winding": true,
+    "volume": 875.7910675883294,
+    "area": 8821.023900611708,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 168,
+     "mesh_face_count": 352
+    }
+   }
+  },
+  {
+   "name": "holed20",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 102,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 92,
+    "face_count": 200,
+    "vertices": "eed7409b47b4fb58058437f22a924df084c2fa2659f965d700fef79be8f0a063",
+    "faces": "23ab9131a27dcb21b2c80b4f6443b83be05a312cd5bcf8861333ca7fe8789bfe",
+    "sorted_vertices": "d6bcd0f9465e4d2261913b16d416549602564b0911128414d6ed5fafc2ad36bf",
+    "watertight": true,
+    "winding": true,
+    "volume": 312.3364215821028,
+    "area": 3166.6414182332715,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 92,
+     "mesh_face_count": 200
+    }
+   }
+  },
+  {
+   "name": "holed21",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 103,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 182,
+    "face_count": 380,
+    "vertices": "efa55d471450c0eda66f4460dba5ee5057a62fa29250b71b104be8eafa806ff0",
+    "faces": "0fe950933a741ee4a30ccfb8dfe5548193f37b54766326753427cd96d41941a4",
+    "sorted_vertices": "73894a5ae01f6e0806a6be100627b1bc885ad3e5da340be5a9dc47c7f774524e",
+    "watertight": true,
+    "winding": true,
+    "volume": 895.1526873648169,
+    "area": 9015.767638808587,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 182,
+     "mesh_face_count": 380
+    }
+   }
+  },
+  {
+   "name": "holed22",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 104,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 78,
+    "face_count": 172,
+    "vertices": "7c88444330814288a138f41004fe8c94df4e3061e18d38c6b686127f5c509006",
+    "faces": "2c5041f4124def43e7e6d535077b95d6504123a44dfe3c854383e47880934b32",
+    "sorted_vertices": "926efdd0fd97e816f130fcc55e2d3067b62e13325086cad16b34ba60d9471105",
+    "watertight": true,
+    "winding": true,
+    "volume": 314.1513419762254,
+    "area": 3184.4119019475293,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 78,
+     "mesh_face_count": 172
+    }
+   }
+  },
+  {
+   "name": "holed23",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 105,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 148,
+    "face_count": 312,
+    "vertices": "e8db4e30d23415a1131f0768858d7768327a09507610803b66b0a0770134e6cd",
+    "faces": "bd8c2af3d4c9a9ab739fb57e2d94a71fa868070191c67cbe3530f0cc7971805a",
+    "sorted_vertices": "9c7fc616c2597733dc956724875d72ac4e879ab562fe3bf880536f6a25186e48",
+    "watertight": true,
+    "winding": true,
+    "volume": 862.8809882730246,
+    "area": 8690.380242577,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 148,
+     "mesh_face_count": 312
+    }
+   }
+  },
+  {
+   "name": "holed24",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 106,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 80,
+    "face_count": 176,
+    "vertices": "35c2f8a30d8f075a53f511b023dfc1025c124561ee718969ecca78b980727d63",
+    "faces": "cdc2fce5e5fbb8f861d1d503bd4b10bd20a3f4c39e6d9e72d3ca545cac1fa91d",
+    "sorted_vertices": "62a4a17cbc8ff30badd8c28071164fa9f184735e13f142768e8f7b98399d243a",
+    "watertight": true,
+    "winding": true,
+    "volume": 312.78014030754565,
+    "area": 3171.1865329648467,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 80,
+     "mesh_face_count": 176
+    }
+   }
+  },
+  {
+   "name": "holed25",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 107,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 170,
+    "face_count": 356,
+    "vertices": "179314eb1b53b824ba45ba9586866cd758ac9a03022c34a11e32ced58e9adba3",
+    "faces": "371c2a32923d9b4fd849ab34473714ddf7da1cdb69bcf759bd046890bb0affe0",
+    "sorted_vertices": "40aaaf633388a083f6ddf0f0bccc9be573f6d0ffb5baea101a2668ff4c902c8f",
+    "watertight": true,
+    "winding": true,
+    "volume": 891.0298904195428,
+    "area": 8972.65248375533,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 170,
+     "mesh_face_count": 356
+    }
+   }
+  },
+  {
+   "name": "holed26",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 108,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 84,
+    "face_count": 184,
+    "vertices": "f48965cbf508dea529624062836002d33ab6bd7411602716160e75e4535856a5",
+    "faces": "61109c32d6628ff878fb79db5cc8c88bb51812a004bcf657d5326e450dadfe37",
+    "sorted_vertices": "1a5ba17b0b5e1ea2a5d12bc10271f930db8a6c4bce629782171ae839fd89f975",
+    "watertight": true,
+    "winding": true,
+    "volume": 314.39503594338896,
+    "area": 3185.775590978932,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 84,
+     "mesh_face_count": 184
+    }
+   }
+  },
+  {
+   "name": "holed27",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 109,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 156,
+    "face_count": 328,
+    "vertices": "8ccb2730d97be6a0e53b3ee43cd5fc1928c5709d8cdc1bcc3949a349c8b29645",
+    "faces": "02ac0c13d1fb4edf8622c1615c7fb91367862c70f8e89518eac14ae7db0cd1c3",
+    "sorted_vertices": "38db51271cdaff4ad403aec06ba7f3c28f21ba8744b8a3489e78c301eec4ca68",
+    "watertight": true,
+    "winding": true,
+    "volume": 894.8584749668836,
+    "area": 9010.747748587744,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 156,
+     "mesh_face_count": 328
+    }
+   }
+  },
+  {
+   "name": "holed28",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 110,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 64,
+    "face_count": 144,
+    "vertices": "7d176fd377f743e0b3145ea8c83cf7d78228787d9910b6149bb50e9ee03b1806",
+    "faces": "c508b6f296eddac2fffb9de5967d1769c1578980854224f48bffa2c7f71d0831",
+    "sorted_vertices": "2ee99548ee0232da7f99bcc07f41285df9d712e87def3f3a52e453cd18ea0f30",
+    "watertight": true,
+    "winding": true,
+    "volume": 314.85978464633223,
+    "area": 3190.8260212307096,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 64,
+     "mesh_face_count": 144
+    }
+   }
+  },
+  {
+   "name": "holed29",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 111,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 152,
+    "face_count": 320,
+    "vertices": "148d3aaa14a454f0afdc848118e650b1b8051a748c4ef2aefbbf5ba65422e7db",
+    "faces": "4c9e1e959ed031c318b94f406805cda0f9d072e9e55861a398e449c4c62e5f88",
+    "sorted_vertices": "168f1d4ccad8d157db13ddf33438867c9d7c1925930157ed7360004cf16c3604",
+    "watertight": true,
+    "winding": true,
+    "volume": 884.4209554716945,
+    "area": 8907.02237740465,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 152,
+     "mesh_face_count": 320
+    }
+   }
+  },
+  {
+   "name": "lattice0",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 112,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 80,
+    "face_count": 128,
+    "vertices": "106f3d5427554c671042422b84dfe7bebda957dc8f380c9c1a2aac07af3912c2",
+    "faces": "4f391f166e364d45b9b4cf846e8e425364457b8bca1fc47a202e48ae5bfe6cba",
+    "sorted_vertices": "7e1bb31ff115cd5c5f45bb71f81553a47378efb098078475dab5e6a07ceb4320",
+    "watertight": true,
+    "winding": true,
+    "volume": 16.8,
+    "area": 187.99999999999994,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 80,
+     "mesh_face_count": 128
+    }
+   }
+  },
+  {
+   "name": "lattice1",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 113,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 46,
+    "face_count": 80,
+    "vertices": "f1c3510d71a7254eef8ebe1218976f8841b003a395a1885e2ac14ce0e14af1b5",
+    "faces": "f2fd792586de6fd7452b403844dadefcc699c6d22e6aae3c448db36ddbf1df78",
+    "sorted_vertices": "2df290352064ce40ba6d6a3e5acbc2dad83c8c71e08a0e0d808da12a42007ab3",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.6,
+    "area": 457.85096679918786,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 46,
+     "mesh_face_count": 80
+    }
+   }
+  },
+  {
+   "name": "lattice2",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 114,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 84,
+    "face_count": 148,
+    "vertices": "4c645a8bc043e45287f067cc2b1f72c587e09d2e8649c6c54ea43305a1f9c9ab",
+    "faces": "51a9c9eea30b51b841efad218e0c00d416e4ce3b1629996b2d49c022a329eb4f",
+    "sorted_vertices": "c4e0988cbf0546bf8b9bf59fdd2246d8ca777333149c70504ea87fc659d9f579",
+    "watertight": true,
+    "winding": true,
+    "volume": 19.200000000000003,
+    "area": 214.4,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 84,
+     "mesh_face_count": 148
+    }
+   }
+  },
+  {
+   "name": "lattice3",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 115,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 46,
+    "face_count": 88,
+    "vertices": "7f948d0d918fd81ce792f7076fd98d1cf0de7b003a6720a25eb781b62aac62bd",
+    "faces": "092ebd83bb4898556281012b309cf89def2356226f9312bd39d41b3fcd597da2",
+    "sorted_vertices": "d0fe75e50ec89ad59a13ed69b3f3e5f65275f8213d376c173f7cd670e9f5b92c",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.6,
+    "area": 457.8509667991878,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 46,
+     "mesh_face_count": 88
+    }
+   }
+  },
+  {
+   "name": "lattice4",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 116,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 84,
+    "face_count": 152,
+    "vertices": "e4d87ccd077bd0ca2559977ec01be78f9809a1ac019a56a54d8d2a8fc151f2c4",
+    "faces": "d77d9f937aafc3078b9bc9004734c826e4f3b254328303df8eb187fb01b01b6b",
+    "sorted_vertices": "bdb400a957b88ca41f3692770859304e06f02ad70e5754fb5df849519b55e1eb",
+    "watertight": true,
+    "winding": true,
+    "volume": 21.599999999999998,
+    "area": 238.4,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 84,
+     "mesh_face_count": 152
+    }
+   }
+  },
+  {
+   "name": "lattice5",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 117,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 42,
+    "face_count": 92,
+    "vertices": "a19f5d4155a7c0009578f7aaf1673f202eaa23f5dddfae8bd4d657300d37441d",
+    "faces": "8868698341aad8c847cb00f3fe5d651a864695117a65a1f37c64c8d4a2adb588",
+    "sorted_vertices": "c7142d450a13d382e3617ea93d45ee8d5a0451848cb747ad78768bf9f5694d0c",
+    "watertight": true,
+    "winding": true,
+    "volume": 44.80000000000001,
+    "area": 469.8509667991878,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 42,
+     "mesh_face_count": 92
+    }
+   }
+  },
+  {
+   "name": "lattice6",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 118,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 80,
+    "face_count": 140,
+    "vertices": "6d562ce5ded2de294172f5353c5685778682cdbeca75d1c2e5b6b9a62c0b59bc",
+    "faces": "fb74cad558a35c20efeb4396b52480e1c727a7d3ce9170ecae0e2ef59fceccee",
+    "sorted_vertices": "bb5236ed2e6923a2317276aed473a4483c06484814287f4d1665130f0157f566",
+    "watertight": true,
+    "winding": true,
+    "volume": 21.600000000000005,
+    "area": 239.2,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 80,
+     "mesh_face_count": 140
+    }
+   }
+  },
+  {
+   "name": "lattice7",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 119,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 62,
+    "face_count": 124,
+    "vertices": "fea04c14e1ed77be41b6ae1865c300fcf91c7623abd9a920a278baa05bf1cce9",
+    "faces": "3ae53cce3b95b551018417e389ef88c8820624e7b4b42f7e84556419b6f2d30d",
+    "sorted_vertices": "e0d614f2926e148c26243329dd0497cc292a410abbd30db3355f86758adf1cf5",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.000000000000014,
+    "area": 445.24507934888317,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 62,
+     "mesh_face_count": 124
+    }
+   }
+  },
+  {
+   "name": "lattice8",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 120,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 100,
+    "face_count": 160,
+    "vertices": "04c87e36b248a4aea9ce11c5c4989962e597c10e78cb0e1ad24817aa479c00e6",
+    "faces": "211ab11b93fae161718f46e8bef40b1cf27d264f1b0b2bb58b3aafa22fad5a9f",
+    "sorted_vertices": "df5ae8622f562e1e6ba3f16f20749a74ad46833d262636de25443939a0f6d5f8",
+    "watertight": true,
+    "winding": true,
+    "volume": 16.0,
+    "area": 183.2,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 100,
+     "mesh_face_count": 160
+    }
+   }
+  },
+  {
+   "name": "lattice9",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 121,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 52,
+    "face_count": 108,
+    "vertices": "8be37eaad3e7a22f218e1f78ce10a389e9fc9d374ac701196e16d51c03b0d55d",
+    "faces": "7b4f3e9913d298c5aa4e6f21b13cc5624834189ffb01de6b6874375a59e99ae4",
+    "sorted_vertices": "16c55ebee74aafb86559f12857080e95e3a94548b5c234109af0a6ac1416b2a9",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.60000000000002,
+    "area": 458.98233764908633,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 52,
+     "mesh_face_count": 108
+    }
+   }
+  },
+  {
+   "name": "lattice10",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 122,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 72,
+    "face_count": 136,
+    "vertices": "da29bfe335e0d0faf06ad2bbed045be6d5234b3ddf854c373f3f091d9154cdf3",
+    "faces": "ec45135d1069f4d15339f999428b09f7b4d8e57e516294822b66bd8b34d8324f",
+    "sorted_vertices": "91ade4eba8dc60921018ce4336d64744a3da5c717b60aac7352206c010252bc2",
+    "watertight": true,
+    "winding": true,
+    "volume": 24.0,
+    "area": 261.59999999999997,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 72,
+     "mesh_face_count": 136
+    }
+   }
+  },
+  {
+   "name": "lattice11",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 123,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 54,
+    "face_count": 108,
+    "vertices": "522d81eec2b5d1792671f781bec468a3b0fbfa67e282c99e07b57db0a275be9f",
+    "faces": "6d59ab92bb36b9d3791e3a4f54bbef92226ca01be888540c6d313c5d219492f6",
+    "sorted_vertices": "9e6ec19ff9ab5e06f7cca5c3972af87920685e03e317a9521ef8cee44a6001bf",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.000000000000014,
+    "area": 444.11370849898475,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 54,
+     "mesh_face_count": 108
+    }
+   }
+  },
+  {
+   "name": "lattice12",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 124,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 92,
+    "face_count": 152,
+    "vertices": "a3a74cd3e36b46a9e7c5a5f3ae6dbd7cdf9c309f88a5478218f8ebee7963926a",
+    "faces": "a5884c85309d837cb453668672c7f119af0427f2d32763f69fbcced1e50e5b65",
+    "sorted_vertices": "9abd2c469457a094833df0b076874b954d9df8a305ad17d91343d91e54836501",
+    "watertight": true,
+    "winding": true,
+    "volume": 17.600000000000005,
+    "area": 199.2,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 92,
+     "mesh_face_count": 152
+    }
+   }
+  },
+  {
+   "name": "lattice13",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 125,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 40,
+    "face_count": 80,
+    "vertices": "a4771a9586100be9b82a14630d0983d6c2768272e9688498de7a886539fc02ba",
+    "faces": "ad3b5839caf1a32999cfbbc66e2defd4c5d483b5cdd0f6b7595ba85afad8905d",
+    "sorted_vertices": "b7d418a70ba760b8a11d8a39eefb22c43d6cd0c755c757434a240288c216b09a",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.20000000000001,
+    "area": 453.8509667991878,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 40,
+     "mesh_face_count": 80
+    }
+   }
+  },
+  {
+   "name": "lattice14",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 126,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 76,
+    "face_count": 136,
+    "vertices": "1dc33e037373bf9cf8a6175af0e9db33c9c92bcb83a770ed9d49df7e5e2ba3c6",
+    "faces": "6ac7e2de89a5e3bdedf30ba7294ff8fa17c45b7a2fa6277f813c825c0847ea7a",
+    "sorted_vertices": "fc752913d18ec982c66be884f1d452150783836b05ce90d33d157f703b437264",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.799999999999997,
+    "area": 229.59999999999997,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 76,
+     "mesh_face_count": 136
+    }
+   }
+  },
+  {
+   "name": "lattice15",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 127,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 40,
+    "face_count": 88,
+    "vertices": "99c4afbaddd65902e6da852bf11bba8a7d82809567f0093faf5ad77f3b97541e",
+    "faces": "c7ceaed585b3d9b5a8c25e8709fa44a28197593724617c99a301a6c2bef709c5",
+    "sorted_vertices": "74fb1cf6ac90cfb9e0fe5ca732cb36e95bc45cd80ff2117b03a3a579109c1d6b",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.20000000000001,
+    "area": 454.9823376490863,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 40,
+     "mesh_face_count": 88
+    }
+   }
+  },
+  {
+   "name": "lattice16",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 128,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 96,
+    "face_count": 164,
+    "vertices": "6c328dbb55da6574cab39657126cb4b0c4acaee7d25f579c2d5c61307cd03a73",
+    "faces": "b1134317bc528665f60eb889f394ccfe64f9c48882ee919df220168d721967a9",
+    "sorted_vertices": "373de7131eb0dce56b6eedadc14f6c2d07e9c1927d42b8a054ccf6b9f531049a",
+    "watertight": true,
+    "winding": true,
+    "volume": 18.400000000000002,
+    "area": 208.0,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 96,
+     "mesh_face_count": 164
+    }
+   }
+  },
+  {
+   "name": "lattice17",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 129,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 52,
+    "face_count": 104,
+    "vertices": "161fec09d1cde94b40b7762959987eb25f50af15b513a91a632d83578af92ff2",
+    "faces": "48755f236af7f45d0cc49d285cd00da2a495ab59dcb0d976721ce6253cd17132",
+    "sorted_vertices": "eea91362fa1b42a274da703f000e3389075b3d7346f82bd94784da9d066e7257",
+    "watertight": true,
+    "winding": true,
+    "volume": 44.00000000000001,
+    "area": 461.85096679918786,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 52,
+     "mesh_face_count": 104
+    }
+   }
+  },
+  {
+   "name": "lattice18",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 130,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 76,
+    "face_count": 140,
+    "vertices": "4569e1485b277579c14eb76400422b6ccd0b6d6930cb3af1cd8bbf199e68091b",
+    "faces": "11f831abbf2f5386102a760c54e6d2c0545b0b66e83ff5630768356aedb1256c",
+    "sorted_vertices": "162c5b523b57684b1bfc9f82687e4f38647b6ce35f9dc417b240f76da9c20dbb",
+    "watertight": true,
+    "winding": true,
+    "volume": 22.400000000000006,
+    "area": 245.6,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 76,
+     "mesh_face_count": 140
+    }
+   }
+  },
+  {
+   "name": "lattice19",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 131,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 46,
+    "face_count": 88,
+    "vertices": "8271b681da60c5f8d32531470d7a5ef4b3b7be8931a3e9169ac5c98b294ff75d",
+    "faces": "068120f15a34d500f0c2ba2dc437b1c7477d9229b6dd51d52e092e0f88039faf",
+    "sorted_vertices": "114f63fd66faa3f285df9f07324b38ce786b65a965e80418e316c9c27cc8fa38",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.80000000000001,
+    "area": 449.85096679918786,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 46,
+     "mesh_face_count": 88
+    }
+   }
+  },
+  {
+   "name": "lattice20",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 132,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 104,
+    "face_count": 168,
+    "vertices": "475ec545683648e14d99993a12b5b83a4764f56e884200bf4754fe32208f959a",
+    "faces": "03d6735c7bce786f04e1e183f7d061fa4eee0e50ebb8d5ed1a7629afca20acf9",
+    "sorted_vertices": "f283b1fdda580fc7fce1440a73b84af677c553c8d4082b04e9864db2c26588df",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.799999999999997,
+    "area": 236.0,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 104,
+     "mesh_face_count": 168
+    }
+   }
+  },
+  {
+   "name": "lattice21",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 133,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 60,
+    "face_count": 112,
+    "vertices": "6fc04ddf5fbacb01f1922a751e97834b4108833ac3b85ec429da7a073641f639",
+    "faces": "8736555241d5807de6c5e67b9950cdf905c285f8634724cc84203f98d8146b46",
+    "sorted_vertices": "bc67ff5387d5aed9fad9a211a96ee6b4aadbc6049c9684f2026318b41279b3c8",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.00000000000001,
+    "area": 445.2450793488832,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 60,
+     "mesh_face_count": 112
+    }
+   }
+  },
+  {
+   "name": "lattice22",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 134,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 64,
+    "face_count": 120,
+    "vertices": "7b3d2eb4f81fbf147daaf9eac154b861866e05f20832c51208d759faa998943a",
+    "faces": "0bc751c989cb1e78e918f194d7d3da74f8b8b67816d60c50a798abcb29282c14",
+    "sorted_vertices": "aa9a32effb4427bd4a1c30282d91f87e270a781016c16b69a1fb21602752facc",
+    "watertight": true,
+    "winding": true,
+    "volume": 23.200000000000003,
+    "area": 254.39999999999998,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 64,
+     "mesh_face_count": 120
+    }
+   }
+  },
+  {
+   "name": "lattice23",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 135,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 58,
+    "face_count": 124,
+    "vertices": "4bcb7709d7d4e8dc3612b07691e74d572699d788f09515ed33ff2e9b92cc2eef",
+    "faces": "b1d0299ea604007b8d6fc18d74ab843b2ad430ffdd81480c44d594a4ccff2582",
+    "sorted_vertices": "39d7a7a51e3ff5c79135c1e0e791d56779294860ce8d4f0fd03b7dba8de650c1",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.40000000000001,
+    "area": 448.11370849898486,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 58,
+     "mesh_face_count": 124
+    }
+   }
+  },
+  {
+   "name": "lattice24",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 136,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 88,
+    "face_count": 152,
+    "vertices": "3e1cd9703ef7351b0b5a8fc678427e8dc03aad4d3859a2170bb8cd00c0c1decc",
+    "faces": "7e55bfa33d7291b117d185e6fae2c67dd0bda37a4b8e4017e7273a4379a719cc",
+    "sorted_vertices": "f2b94bf2d0cca5efc717bcc1182229aad3f8412079685b86aeac61052c5486ff",
+    "watertight": true,
+    "winding": true,
+    "volume": 22.400000000000006,
+    "area": 247.19999999999996,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 88,
+     "mesh_face_count": 152
+    }
+   }
+  },
+  {
+   "name": "lattice25",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 137,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 60,
+    "face_count": 120,
+    "vertices": "3b6581b7c582eef7865960e053d1be34c6632475840b6b774e8426633a880f26",
+    "faces": "2b5e3aa2afaed9e5ba4cd5a0b8b3eb474bce978a4eb57d7ca96c2cae9a3a19b6",
+    "sorted_vertices": "eb99ba9aee3b5a40ade324b5b08a7c54491b5e12f96d09a70edf36831806e1de",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.80000000000001,
+    "area": 450.98233764908633,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 60,
+     "mesh_face_count": 120
+    }
+   }
+  },
+  {
+   "name": "lattice26",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 138,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 72,
+    "face_count": 128,
+    "vertices": "799fd0cd93442bfa62cfa254b615f2a56414f14e29e52e450cee3fc95bd5ce0b",
+    "faces": "b6e11224b39b2225d125c82e3331579b9ddc046379376200e15656c65064ab98",
+    "sorted_vertices": "d4d13c6b6cf82a2eb067c028459c69c6272f3ac63dfb6b71373c50b1b0b970ef",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.8,
+    "area": 226.4,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 72,
+     "mesh_face_count": 128
+    }
+   }
+  },
+  {
+   "name": "lattice27",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 139,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 44,
+    "face_count": 84,
+    "vertices": "706b01ab00d57d8a0fa48f465b9a78c7efb21c4b0014a6a4d9ff6eeb2ca8be11",
+    "faces": "9cca0da55fc1a19617f68997e5528db4d2380e6deacd11c384c8e4bd2dfa8f35",
+    "sorted_vertices": "4cd44d14c8a909e4b2cecd3b5acff2e6d7618bff42b7701fd8074dacfa23ca62",
+    "watertight": true,
+    "winding": true,
+    "volume": 45.20000000000002,
+    "area": 472.7195959492893,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 44,
+     "mesh_face_count": 84
+    }
+   }
+  },
+  {
+   "name": "lattice28",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 140,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 92,
+    "face_count": 148,
+    "vertices": "02bde5b21026702acb3e192f41fb81c008b5f32893ac8dc036b675d925521e26",
+    "faces": "b0ccd000a15e23ab9ea0d9610b4f21798cabce59989a493b159ad93b851061e1",
+    "sorted_vertices": "d414131e97d768c14583bd2ae87e2c97de5ebf4189b0476652fe8c1d14108ed0",
+    "watertight": true,
+    "winding": true,
+    "volume": 16.000000000000004,
+    "area": 182.4,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 92,
+     "mesh_face_count": 148
+    }
+   }
+  },
+  {
+   "name": "lattice29",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 141,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 50,
+    "face_count": 108,
+    "vertices": "6e0b5b3cd15abae19b5cb6c49537c9d1cf193975ad51d4a2178a3188f359e298",
+    "faces": "8b248bc0407d8a277f0875c615a408e650511b72371355cb5bff7ac6036336b5",
+    "sorted_vertices": "aeb9e9114e6b0182104113eacd2a452bdf7e13e5dfe175274851071906013261",
+    "watertight": true,
+    "winding": true,
+    "volume": 41.60000000000001,
+    "area": 441.2450793488832,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 50,
+     "mesh_face_count": 108
+    }
+   }
+  },
+  {
+   "name": "lattice30",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 142,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 68,
+    "face_count": 116,
+    "vertices": "bd08edc291050753d0e6d4e0760326a813405496ce20d1abf15bff624bdf343a",
+    "faces": "f69743a6e3f009357f91a49575d592cd9163dd0b9fe356ee400f1fb13bf9ca04",
+    "sorted_vertices": "4401ea13cda0109b8145101266877c8c2615a32e5d3d051883e0ce5baaeac813",
+    "watertight": true,
+    "winding": true,
+    "volume": 19.200000000000006,
+    "area": 212.79999999999995,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 68,
+     "mesh_face_count": 116
+    }
+   }
+  },
+  {
+   "name": "lattice31",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 143,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 52,
+    "face_count": 108,
+    "vertices": "7165fb97126091b561e16ce83c2b491f9b76798c3664caab5e64969926f5f3df",
+    "faces": "fd3b24dfa0e37a846b21ce2ea74fcc71266a4cf2ada0e8a43e59eb09f693aa3d",
+    "sorted_vertices": "9354a33efe4e425f3522e83c041d5752f22fb8ca7ec74eeb6c392970cfdb7f9f",
+    "watertight": true,
+    "winding": true,
+    "volume": 41.599999999999994,
+    "area": 441.2450793488833,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 52,
+     "mesh_face_count": 108
+    }
+   }
+  },
+  {
+   "name": "lattice32",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 144,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 72,
+    "face_count": 128,
+    "vertices": "b3233ac8a7ae9914b2199619ef75a43b492f3bd1701c4bac1f5721127f0ac428",
+    "faces": "a91bb7339cda143b3562cb2906837bec5e03bfb1e36d60f3a1c8e1da20a579f5",
+    "sorted_vertices": "6efb1f63821e452fbf8ea3d4825efe0797f9bc547568d4a1b560ab18a8ea5d7d",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.0,
+    "area": 219.99999999999994,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 72,
+     "mesh_face_count": 128
+    }
+   }
+  },
+  {
+   "name": "lattice33",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 145,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 54,
+    "face_count": 100,
+    "vertices": "745c4b2f04f61f618babede0338c34525f27057111dbf0268e6a287e946dac26",
+    "faces": "e11b1b0c48009ce829090ff41041141f0fa26d447484599ca3510b911aa81fc6",
+    "sorted_vertices": "4b455491e649e67888e240a4e16653cea8519f1d0cb7edce4d84cbb9b03b938c",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.000000000000014,
+    "area": 444.1137084989848,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 54,
+     "mesh_face_count": 100
+    }
+   }
+  },
+  {
+   "name": "lattice34",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 146,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 92,
+    "face_count": 160,
+    "vertices": "bf5129547b6a8ec6bcb75e3261ac22222469c71068317fa42368c39265ea5e83",
+    "faces": "56c2550d3202a3c72ed1f920e37ad72c5034662b363016c971402da48ef78d5d",
+    "sorted_vertices": "64494b8204b3a932e3510a847f942ed21c39e4d8e6d1ecae117e825951066395",
+    "watertight": true,
+    "winding": true,
+    "volume": 18.400000000000002,
+    "area": 207.20000000000002,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 92,
+     "mesh_face_count": 160
+    }
+   }
+  },
+  {
+   "name": "lattice35",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 147,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 54,
+    "face_count": 96,
+    "vertices": "51ca7957ea4d7af920de3ed9bf4060dba6da3b11c5d11470c1490e00d45a2363",
+    "faces": "c871fc59d2131ab8336b5ddd112cc218fbf48baa70d6aadb63dd2b0a28009b57",
+    "sorted_vertices": "b96881cc3588fcd343576edca22cd8e11c19bd6f02be37c5e95d0435412a985a",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.00000000000001,
+    "area": 444.1137084989847,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 54,
+     "mesh_face_count": 96
+    }
+   }
+  },
+  {
+   "name": "lattice36",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 148,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 100,
+    "face_count": 172,
+    "vertices": "d3e2f437d8332d353bf1ecdd7e8b31a96ed9d98e60f42fb5c2cfdc0ca668b2bd",
+    "faces": "5f98d52b3ff71fb361612d3c5dd41443014a62d2b124304e66a5e1a3430befdc",
+    "sorted_vertices": "9d02e6be4bdd68972e71d56a5a04c01a33873ed188ce59508eb292bdffd2bc59",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.0,
+    "area": 224.79999999999998,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 100,
+     "mesh_face_count": 172
+    }
+   }
+  },
+  {
+   "name": "lattice37",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 149,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 40,
+    "face_count": 84,
+    "vertices": "a3d484d148a736a89ae19c26e1b7fb586277c4189b22ca971d7df14d11ea6afc",
+    "faces": "7a395cf237c22e690096facdb6cdc01d9d35d226a0364a096561b5d7278dc2ff",
+    "sorted_vertices": "9dcaed3b05ee5cbd77f0a94370b6a9b9f6504a247c8f0d6511633c39d1dfc6b2",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.59999999999999,
+    "area": 457.85096679918774,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 40,
+     "mesh_face_count": 84
+    }
+   }
+  },
+  {
+   "name": "lattice38",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 150,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 80,
+    "face_count": 128,
+    "vertices": "213015001266de0b16ad731e52f2ede5b9fdfc3f9312a4edf7984b69e3552e71",
+    "faces": "fe5c2bc20df028ddcd2a34b74d90c46c04259f4316e0bb2fce3ec8e85961c4c9",
+    "sorted_vertices": "2fd6df3ec887d1ebd9d757c6ea5482885c4e493f32ad62764e7f8ab2472eb637",
+    "watertight": true,
+    "winding": true,
+    "volume": 13.599999999999996,
+    "area": 155.19999999999993,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 80,
+     "mesh_face_count": 128
+    }
+   }
+  },
+  {
+   "name": "lattice39",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 151,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 42,
+    "face_count": 88,
+    "vertices": "fe17fb706307dfe62fca4be42b0f99f54e10de8bd84c61b4d2cbf7fba734b635",
+    "faces": "30e8b79ca737184eec2b0a0c4bda632fa3be18ca3b40b33973bd0d6af3e776e4",
+    "sorted_vertices": "7aa19727e65037b640e8887c4f5c67b57cd6a7135384565bda01b45483096948",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.6,
+    "area": 457.85096679918774,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 42,
+     "mesh_face_count": 88
+    }
+   }
+  },
+  {
+   "name": "lattice40",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 152,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 116,
+    "face_count": 192,
+    "vertices": "e032c8ad46710828d11032e0a0fe9fc00d3aac9b376be7a325d1c8eea4ecd44b",
+    "faces": "ba52230f3c1b233ff5a6a3662d784768299af0f618b512efa757abff1c485bc2",
+    "sorted_vertices": "fba5081756dba37d3e01ccfabd90163b6242a70415a9a42b2514289364e0be20",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.000000000000004,
+    "area": 227.19999999999996,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 116,
+     "mesh_face_count": 192
+    }
+   }
+  },
+  {
+   "name": "lattice41",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 153,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 50,
+    "face_count": 104,
+    "vertices": "fd0ef771890719b4c7cbfdff6cb7b3947445dcda70cf0f4029c279c7ab586631",
+    "faces": "d3958da3562388421f5501b939107919336db2bd670d8310273b7bb773c9eaa9",
+    "sorted_vertices": "6c95e009d1160f009a0dae9ea8b1bd9018e886412ba875784744d32519645478",
+    "watertight": true,
+    "winding": true,
+    "volume": 44.00000000000001,
+    "area": 461.85096679918786,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 50,
+     "mesh_face_count": 104
+    }
+   }
+  },
+  {
+   "name": "lattice42",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 154,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 96,
+    "face_count": 164,
+    "vertices": "d6067f3cc6820e189d567e328d799bcd32b1dae1d8671dbecb220840ecd944d8",
+    "faces": "bc389820af81df2f2805db4c9bc121e212fd1ec628d33d731ce27f2a5372b843",
+    "sorted_vertices": "04cbb83768eaca7cfc2eb19d9102fdfd114fbdb72405a99313e74d28f9e1bbc0",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.0,
+    "area": 224.0,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 96,
+     "mesh_face_count": 164
+    }
+   }
+  },
+  {
+   "name": "lattice43",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 155,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 46,
+    "face_count": 88,
+    "vertices": "d88c471cf5495ace406de7bf6befc229e1634b4a2441cbce32357a33d0570736",
+    "faces": "3eff06f8e6dfd7d07f5a1cd1b3b140ffb69f4e218d48455361b5743b819a52b8",
+    "sorted_vertices": "540946d5ee22f10b637e6993c5009c58e4db26e9228d739e5c406ecb17826a3e",
+    "watertight": true,
+    "winding": true,
+    "volume": 41.6,
+    "area": 440.1137084989847,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 46,
+     "mesh_face_count": 88
+    }
+   }
+  },
+  {
+   "name": "lattice44",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 156,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 76,
+    "face_count": 128,
+    "vertices": "8fcef8121e21a9bf92f843e5a02887a6b0bf65c4af4caa5132b67cf2796af82c",
+    "faces": "823407a342ce54150e5b9682cd0b55cf7c693f59607bb5bc163c8c2d1ce39354",
+    "sorted_vertices": "1e5e2660d91147e1579d8ba3490e0c091802c6af871ccd7340bca6f81ea160bd",
+    "watertight": true,
+    "winding": true,
+    "volume": 19.200000000000003,
+    "area": 213.59999999999997,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 76,
+     "mesh_face_count": 128
+    }
+   }
+  },
+  {
+   "name": "lattice45",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 157,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 56,
+    "face_count": 100,
+    "vertices": "c72772762bf6b71b2b3df03fff0bc8ab39a1a1b1f487e7f6883bd28b9021b07c",
+    "faces": "dd466f7dc293cca521869843e3295a84517b70a1d5f2312fdd76532f95bc713d",
+    "sorted_vertices": "bf7c39a3875759684d195249bb5ad079299a75bf33a9e9be0cc7fc71904fa42f",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.00000000000001,
+    "area": 444.1137084989848,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 56,
+     "mesh_face_count": 100
+    }
+   }
+  },
+  {
+   "name": "lattice46",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 158,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 84,
+    "face_count": 136,
+    "vertices": "d255393e982ebc5ce531f6b89b63a3020082ed190b9b800218d2e03c70c9d842",
+    "faces": "a1f8f145e385ae229910f46df824e05c56043d7118549dda1daa92d487bfd76d",
+    "sorted_vertices": "c4197f5eb09df6df460ef075a6cdee6f10666b1c435e41cf25860cef37d0f09a",
+    "watertight": true,
+    "winding": true,
+    "volume": 15.999999999999995,
+    "area": 181.59999999999997,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 84,
+     "mesh_face_count": 136
+    }
+   }
+  },
+  {
+   "name": "lattice47",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 159,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 54,
+    "face_count": 108,
+    "vertices": "19e669d1ec11b6a78e56160283d500d77ba49a18ff198fa70a02ec30c4ed6ecf",
+    "faces": "4a8b83d0856c38cd57e50924ee441358ecd036f5d6bd4ce85ce33bd3600ea1f5",
+    "sorted_vertices": "396e0a3583a14e04e78b423fae3b5ab0facca770c82b749a34274151dd8e8747",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.200000000000024,
+    "area": 456.1137084989848,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 54,
+     "mesh_face_count": 108
+    }
+   }
+  },
+  {
+   "name": "lattice48",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 160,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 88,
+    "face_count": 144,
+    "vertices": "124715db916c4962a198817af979fece9e91960215bb7e150a25c893236d1794",
+    "faces": "96a1b8e7bbf50a2c92d4311587dbd5f2713c330a3e02cea57970de7e8c9a5953",
+    "sorted_vertices": "1f61944a2d5537aefe615e5106391278432cba84a9ec3d632ec89d46fd2bff11",
+    "watertight": true,
+    "winding": true,
+    "volume": 15.200000000000001,
+    "area": 173.6,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 88,
+     "mesh_face_count": 144
+    }
+   }
+  },
+  {
+   "name": "lattice49",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 161,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 62,
+    "face_count": 116,
+    "vertices": "e1895308975bb89555c57172fa9bca22e43ae295bfbd30e673145920b19b7d58",
+    "faces": "7cc4c2410e3fc66ec4e518c6817a14bcfa3df439181dde2089be2a8f739e25bf",
+    "sorted_vertices": "64ede5d7d5a42ebc7360d64a49e4796950fd9fa475c8d1762c54dd630f574151",
+    "watertight": true,
+    "winding": true,
+    "volume": 42.40000000000001,
+    "area": 448.11370849898475,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 62,
+     "mesh_face_count": 116
+    }
+   }
+  },
+  {
+   "name": "lattice50",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 162,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 84,
+    "face_count": 144,
+    "vertices": "5b0508e6680acd0d57151f8e83d788c817f7cc36af76770072481b2bfef32d42",
+    "faces": "83f87bf510c37e6d0754dbd5216c24ee0232602b864b5c12e205292bfb382cae",
+    "sorted_vertices": "2892e779cd019668d644caa1af5aac378611097f3864ffb03c8ae7dbd93ac751",
+    "watertight": true,
+    "winding": true,
+    "volume": 22.400000000000002,
+    "area": 247.99999999999997,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 84,
+     "mesh_face_count": 144
+    }
+   }
+  },
+  {
+   "name": "lattice51",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 163,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 48,
+    "face_count": 104,
+    "vertices": "6291cb0aad2ab831c1d5302ee14c1c35151843a0dd093571c05177a3dd53038c",
+    "faces": "0453c0d5ebb89cd0eb9cc948dbfec9907a34c97cadab663aafbaae4b087df97d",
+    "sorted_vertices": "a887589e79fa14bec79c3e1dbab23a7e1dfcb7c81d45dd9e8cfe2619e13b2985",
+    "watertight": true,
+    "winding": true,
+    "volume": 44.00000000000001,
+    "area": 461.8509667991878,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 48,
+     "mesh_face_count": 104
+    }
+   }
+  },
+  {
+   "name": "lattice52",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 164,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 88,
+    "face_count": 148,
+    "vertices": "d5e84cd1db4b00276b8252dff7b128d032eb40f7bd44cde175c2984fe77afd76",
+    "faces": "a9f204a489c4d1f6ba73ab69d22ef621740792032816e9c3faacfdd20dff287c",
+    "sorted_vertices": "473889fab51c838d5083622bb249421f56f70ad6404825bca4ea888813f4c3d4",
+    "watertight": true,
+    "winding": true,
+    "volume": 20.8,
+    "area": 231.99999999999997,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 88,
+     "mesh_face_count": 148
+    }
+   }
+  },
+  {
+   "name": "lattice53",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 165,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 50,
+    "face_count": 100,
+    "vertices": "ba8f0306786531249a3c5e71e70d1fc39358d08e56d24577eff35a96013b177a",
+    "faces": "686e623aab413f8dd9692fe93ceca12b4d7765abfc2fd91e60692f86b25e9a64",
+    "sorted_vertices": "53f517b2b67fb9feb77f0117a4323c7bd1750a944de0b753ba9c3f0927618125",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.20000000000001,
+    "area": 453.2852813742386,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 50,
+     "mesh_face_count": 100
+    }
+   }
+  },
+  {
+   "name": "lattice54",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 166,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 84,
+    "face_count": 148,
+    "vertices": "a1d4b23351a6bfa60c19f941fb677496955edbbba49aee0e9f29fe905ebf9f25",
+    "faces": "23c169ea58e8f620c11b72e801f42ec0c7979a8b3b12ed6c1cd7b895d63d11f6",
+    "sorted_vertices": "6d6da207be05d1d30f9a259e9eb1ede8382253fff3de194b53bfd39187e50ac4",
+    "watertight": true,
+    "winding": true,
+    "volume": 22.400000000000006,
+    "area": 247.2,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 84,
+     "mesh_face_count": 148
+    }
+   }
+  },
+  {
+   "name": "lattice55",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 167,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 32,
+    "face_count": 68,
+    "vertices": "d42dc1641126ac2381d33bd5cb9b4d78cc70731b96769c7a40c233c88c456aab",
+    "faces": "b3875a4f0f1ee33c2923688e7c4bb4d319a6ccf17e227a0f57bcc2885c8ed0ca",
+    "sorted_vertices": "0e0dcd1e2393632ea68f6d312cc30cf0e6a80a209cab6b133e83d7b8e75fae51",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.6,
+    "area": 456.7195959492894,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 32,
+     "mesh_face_count": 68
+    }
+   }
+  },
+  {
+   "name": "lattice56",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 168,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 72,
+    "face_count": 116,
+    "vertices": "bc6fd989b1f79339ac561b4998a3eee4a9a3a90e16d22b7682386435e111d767",
+    "faces": "08d78dd9360c6b24d39489321edfd5376ad9eacb075649400fa0b6527c25699f",
+    "sorted_vertices": "745c719f8afd9c5b8f9735965b9031183802b02cc1cbede91c9956cd6aee6a32",
+    "watertight": true,
+    "winding": true,
+    "volume": 17.599999999999994,
+    "area": 197.59999999999994,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 72,
+     "mesh_face_count": 116
+    }
+   }
+  },
+  {
+   "name": "lattice57",
+   "scale": 1.0,
+   "grid": null,
+   "slabs": [
+    {
+     "geometry": 169,
+     "height": 0.2,
+     "z_offset": 0.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 38,
+    "face_count": 68,
+    "vertices": "64113cd79a372e7cdb8c1dab3d60c9f93aa18d7ef0d2dc364596552f30e9c062",
+    "faces": "fac302fd4597e72ccce1beb31026d2f27faf23713eb0917f0f804954eb332d04",
+    "sorted_vertices": "679930924401ef6f50170df930abdac91aeb2dd06491af9ef5ca2087bd479599",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.20000000000002,
+    "area": 453.8509667991878,
+    "metadata": {
+     "grid_mm": 0.0001220703125,
+     "component_count": 1,
+     "mesh_vertex_count": 38,
+     "mesh_face_count": 68
+    }
+   }
+  },
+  {
+   "name": "lattice58",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 170,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 80,
+    "face_count": 136,
+    "vertices": "639e35bf95b5f4331df18722307c28984cd6588fedf37907193e6fd9136098e1",
+    "faces": "b03d39eb059272af228eaa93b3f44790e9a1a42e6abf92d28bd9dd19ce1be259",
+    "sorted_vertices": "3b7861604d4c2beb28444ca4e293520e7dbbe4126ee63d2ad33963c526c48e77",
+    "watertight": true,
+    "winding": true,
+    "volume": 16.0,
+    "area": 180.0,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 80,
+     "mesh_face_count": 136
+    }
+   }
+  },
+  {
+   "name": "lattice59",
+   "scale": 1.0,
+   "grid": 1.0,
+   "slabs": [
+    {
+     "geometry": 171,
+     "height": 0.2,
+     "z_offset": 0.0,
+     "svg_print_grid_mm": 1.0
+    }
+   ],
+   "mesh": {
+    "vertex_count": 38,
+    "face_count": 76,
+    "vertices": "53882abdb483c4fbc26693688bdbb99687ae38d279e448aa6e53492161f0a38c",
+    "faces": "fb7bb5dfd44c6a2d8f424206f8cfde8250f7973fa4b58a344cce13de6234b26a",
+    "sorted_vertices": "65c9bbe374b3dc37488a8b5d89b371d13f8d2e06fe267a181aacae286f8edfb3",
+    "watertight": true,
+    "winding": true,
+    "volume": 43.6,
+    "area": 456.71959594928944,
+    "metadata": {
+     "grid_mm": 1.0,
+     "component_count": 1,
+     "mesh_vertex_count": 38,
+     "mesh_face_count": 76
+    }
+   }
+  }
+ ],
+ "chain": [
+  {
+   "name": "tiles",
+   "grid": 0.0001220703125,
+   "input": [
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180
+   ],
+   "projected": [
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189
+   ],
+   "materials": [
+    {
+     "area_mm2": 8.909970700740814,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "ec9eaaf199cefa18f5a23837836816eeb91d90e4b4155fdad072196e014fcee8",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "1745d5ed5fb9c529facd37882658d881e93c9e75e1882fdfa7950c2de9ea415e",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7127976560592652,
+      "area": 18.779941401481626,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.910373538732529,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "0e6b758833e9c68ef2557c6507396884a523cc19e7d4ffdf0f2d533c7f4b1c01",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "4ed2c861b671b5b26e20d27d270b043473e2bd7aaeb8a5eb006b9aba7ecb0354",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7128298830986023,
+      "area": 18.780766608715055,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.909970700740814,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "7ef18e57d7990ce69b1016e02a0671fc413e83f800c14363e0ff1a97f941e16e",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "8bca882a8967ed6174b34cd77c6cd3ad31bbbc18cd7322a4e0c907cad296b525",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7127976560592652,
+      "area": 18.779941401481626,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.909641116857529,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "80ebac156ff4a97add9f283ce71ec73f6163f86a2d3a9315c49fe471bf36f4f2",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "fcce4e197c4e10492beb4d807d43aa53f0eb5e7acd64d8e43e8a066293a2e430",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7127712893486025,
+      "area": 18.779262702465058,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.910043939948082,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "8dcfad4d7e2732dd6432b5d655711c67a4a3c7483338bd02e36df000e1e40400",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "ea0c11ca9785a57c1526cdd233499a2d7073edd488fb620a35eb006e415a4be5",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.712803515195847,
+      "area": 18.78008787989617,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.909641116857529,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "0a48acd56a4dfa3f7d3fa7ef9fe84469e8b011a8eb8a8ab92fea925d2905b9a1",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "4fc6b0e32afbf78cae4e38ea81814ba6622b1a8b294cdf9333e2a605051658fd",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7127712893486025,
+      "area": 18.779262702465058,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.909970700740814,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "d614caa83a6f0b0e1574b1a7793980d1279fea620e2a93b1ac3efea52c3bbb02",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "22676c4bcc67efa3aaa86e2be165da08d415fc9797aa121c604392d3263679b6",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7127976560592648,
+      "area": 18.779941401481626,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.910373538732529,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "cc5c98b57e31d62801d6ed995b7cbf0be502b84278c830d5d382d77d29051acb",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "040daf03a6944d734c5413676a57213c8571ac21978d7e96eb6b9af4d71ea53f",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7128298830986018,
+      "area": 18.780766608715055,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.909970700740814,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "22a6a2a160c1b9b43ed0694cb95636e7d02b989b27e8af17d7bba793bbd31b4c",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "27df42781606e800a4541c347f98c25a48ae1b4ee76108e611df37fd615df88f",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7127976560592648,
+      "area": 18.779941401481626,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "tiles_coarse",
+   "grid": 0.5,
+   "input": [
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198
+   ],
+   "projected": [
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207
+   ],
+   "materials": [
+    {
+     "area_mm2": 8.75,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "52d9de00d9cc7f60ee5d58fe94d97aa3712a66e6445cb6025b493290446f9049",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "c75805717b54908fec313cef7a2ecc041ede275ae0a7959aa109ead8d1c57710",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7000000000000001,
+      "area": 18.460000000000004,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 10.5,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "9fbac739a915b6b2d0a7ca1c899a16b13d9b22b2f2b17d678924ee08b6c1b0eb",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "206427233342608e2fe3c7de03223640397ed6ad33abe2d82840f4b647ef13fa",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.84,
+      "area": 22.040000000000003,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.75,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "ff20965eee5c7896a6d0860cbe9a10b2b8ce3017f6b3f43403f46b1590deaeca",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "cb152396a748ac8abe530f3f3664dc0ae1f7cfa182f91a3ef46ad43dc7affd7b",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.6999999999999998,
+      "area": 18.460000000000004,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 7.5,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "e8b3822019cfb05bd20a1ecac72d30361f89a8230fa0aa6ed37a2a86c574cfca",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "219c4f044b9fa5cf8b82ab117e12fd2a7dcf560e7fa017ed87d7307d3e89dbf6",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.6000000000000001,
+      "area": 15.879999999999997,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 9.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "defbab0a97fa749fdfae7e7fd1ce099aa1b25e657457664ec1d852deba6ed845",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "740f3202f83e8dbfde35513759ceed4593e6c63aa70fe139a5f8813b494fbc7a",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7200000000000001,
+      "area": 18.960000000000004,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 7.5,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "0b0ba8fcb726f2b70a046c42d9050ecd3d86474307c329fc138eac381a7d5d30",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "c33c75ca0d9f78b89f88f96fb1c7f43ba0326d23b4ec094806ca4923e6176448",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.6000000000000001,
+      "area": 15.879999999999997,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.75,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "22c5c81ee08222863ee172c663919d8f8b257b99c5a152da9f611d2ea161d5bb",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "1d3c0c7c446fb9aaa1d6f1afecb2bc5059a1f00f3344e52c52cd7c9489f60e40",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.6999999999999997,
+      "area": 18.460000000000004,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 10.5,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "5110fd10e6ac3d381db19ccf5e8eb956c1bf3e69016f82ae1d8251b02e22ee0f",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "dcc56b92b5118d5ab69769a48a4044bdf41a7b569132ebd89692bde1f8d665b8",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.8399999999999995,
+      "area": 22.040000000000003,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 8.75,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "4787fd410a8eca223b21833966982de6217a6e792b7a0a3fb7d2dda17b26ece3",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "97aef21f45dfeb70087a0c6eacd1ba467ff1522d73815ece93cc248d942480d8",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.6999999999999997,
+      "area": 18.460000000000004,
+      "metadata": {
+       "grid_mm": 0.5,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "overlap",
+   "grid": 0.0001220703125,
+   "input": [
+    208,
+    209
+   ],
+   "projected": [
+    210,
+    211
+   ],
+   "materials": [
+    {
+     "area_mm2": 8.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "051bc4cc25a8fcb389fc6ee135cd8d92c6865ca99d7cacb7b7fb3b67127172eb",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "5369f6fa627abc4b9a9d53d72949b9a48d86eecc6d8fdf9306dcca6b35551c0f",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.64,
+      "area": 16.959999999999997,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 16.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "dcbe7be4b9ffc8b3abee465562d8c2268bc12319e81aff32e746280517a5d9a6",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "e57e212396e89344265730b43e3ef9f1b67ff6c99a82faa2d3a0ae9657e71d40",
+      "watertight": true,
+      "winding": true,
+      "volume": 1.28,
+      "area": 33.27999999999999,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "frame_island",
+   "grid": 0.0001220703125,
+   "input": [
+    212,
+    213
+   ],
+   "projected": [
+    214,
+    215
+   ],
+   "materials": [
+    {
+     "area_mm2": 256.0,
+     "holes": 1,
+     "mesh": {
+      "vertex_count": 16,
+      "face_count": 32,
+      "vertices": "2eef0d23ff1430ac188de248aac0e5172623ab0f47cf83f0fac583ae0dca26a8",
+      "faces": "dd565e974ba7fed7887251a4b927f9755d77727a5c2160d30bc5fadb8da04d57",
+      "sorted_vertices": "4552c81e67bd20c81fda84ad7b1bbbcf773f4bfc213748e35b25f6227d6ecbd4",
+      "watertight": true,
+      "winding": true,
+      "volume": 20.48,
+      "area": 522.24,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 16,
+       "mesh_face_count": 32
+      }
+     }
+    },
+    {
+     "area_mm2": 16.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "a4e11c925a41bab5f45c0b49c466fc65c957f6c9f899341f628907351eebee1b",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "ffb64164fb847715e1267ff12014683a8089164dba96f6b422cb9dc0d6a5f210",
+      "watertight": true,
+      "winding": true,
+      "volume": 1.28,
+      "area": 33.27999999999999,
+      "metadata": {
+       "grid_mm": 0.0001220703125,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "contacts",
+   "grid": 1.0,
+   "input": [
+    216,
+    217
+   ],
+   "projected": [
+    218,
+    219
+   ],
+   "materials": [
+    {
+     "area_mm2": 50.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 16,
+      "face_count": 24,
+      "vertices": "c3ef8488672504093577eb98658ac55fb89fecb31148a6b9115319d40f11c1de",
+      "faces": "22563d2e3f2e361a970f498c75c3aa38e68c851ed5e6a2321c70c97ebf95302f",
+      "sorted_vertices": "c3a5a8f756afebf3577afd39a1ffb2b838887d51fde0aa5fc079be7b7bf87396",
+      "watertight": true,
+      "winding": true,
+      "volume": 4.0,
+      "area": 103.19999999999999,
+      "metadata": {
+       "grid_mm": 1.0,
+       "component_count": 1,
+       "mesh_vertex_count": 16,
+       "mesh_face_count": 24
+      }
+     }
+    },
+    {
+     "area_mm2": 25.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "179c4851289f97ebb32484f30c42e6d9eaf7157f3393b95ac3997e426d46e6e6",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "864b7a20ecc00a9cf9d2897bffe8ae795f7ad41106676fc1b9062d52f3e2fef2",
+      "watertight": true,
+      "winding": true,
+      "volume": 2.0,
+      "area": 51.60000000000001,
+      "metadata": {
+       "grid_mm": 1.0,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "contact_hole",
+   "grid": 1.0,
+   "input": [
+    220,
+    221
+   ],
+   "projected": [
+    222,
+    223
+   ],
+   "materials": [
+    {
+     "area_mm2": 58.0,
+     "holes": 1,
+     "mesh": {
+      "vertex_count": 16,
+      "face_count": 28,
+      "vertices": "27d6cd372c0aeb2734188393c78981a4e1c57234f93b3d15a36f059f5d0c0967",
+      "faces": "f2ff6ac605b6c4af480413c97daee2766dd76d76bf4ad0d301a06a2d47b4532c",
+      "sorted_vertices": "f274a9ef2ac1795f60d1816951531a94709f16d00b4aad6392d10f86b4f0db6f",
+      "watertight": true,
+      "winding": true,
+      "volume": 4.64,
+      "area": 119.45688820407423,
+      "metadata": {
+       "grid_mm": 1.0,
+       "component_count": 1,
+       "mesh_vertex_count": 16,
+       "mesh_face_count": 28
+      }
+     }
+    },
+    {
+     "area_mm2": 6.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 6,
+      "face_count": 8,
+      "vertices": "7e21fab4690f86747c35e32d056d372e6d53b5827f4f2ff979041033d2565571",
+      "faces": "f6ffad5f22cd67c4c68b050826bd345f472b89de1f44e196f4896c1270b30446",
+      "sorted_vertices": "43e987304e8c19815d603cb64472229e164d8f8a9ef59aa1a3af941f3cfb3343",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.48,
+      "area": 12.896888204074239,
+      "metadata": {
+       "grid_mm": 1.0,
+       "component_count": 1,
+       "mesh_vertex_count": 6,
+       "mesh_face_count": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "one_wide",
+   "grid": 1.0,
+   "input": [
+    224,
+    225
+   ],
+   "projected": [
+    226,
+    227
+   ],
+   "materials": [
+    {
+     "area_mm2": 3.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "98ea5a28ac632c5b8889f78b0d001190f7b41dc24f4adceb633e37065fb045bb",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "7cf186ebae4b78a4e80584e6f46a55c0135766645c641bcbb51f87168d73e3e6",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.2400000000000002,
+      "area": 6.640000000000001,
+      "metadata": {
+       "grid_mm": 1.0,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    },
+    {
+     "area_mm2": 16.0,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 8,
+      "face_count": 12,
+      "vertices": "1dd615e867931dd080b277b7772330a24c530a86b6bb64d01849e62dc9ac6fd6",
+      "faces": "882568c33045e9579b927c5f97d81b628fdace9aa68ce6b1fd5b8aa941569fdb",
+      "sorted_vertices": "49cdd0d511a11dc8ad2f73343b1dbc5bd0f09938351190bb5575a4b0fdb5ac8d",
+      "watertight": true,
+      "winding": true,
+      "volume": 1.28,
+      "area": 34.72,
+      "metadata": {
+       "grid_mm": 1.0,
+       "component_count": 1,
+       "mesh_vertex_count": 8,
+       "mesh_face_count": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "stars",
+   "grid": 0.0009765625,
+   "input": [
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235
+   ],
+   "projected": [
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243
+   ],
+   "materials": [
+    {
+     "area_mm2": 8.773718357086182,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 40,
+      "face_count": 76,
+      "vertices": "a723acd3831db76dde94ba90875e4eab920435c9f7fe52ece8012f1a033a9052",
+      "faces": "ef531154545c0266c4140d8a0a04b91cfb46005667d1c3b7690d96ba55f999e1",
+      "sorted_vertices": "4ee8782ef6bee51b810e9e03943a6cdffb5426099d069c74dfb7afc5c071e8dc",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.7018974685668941,
+      "area": 18.77629193765722,
+      "metadata": {
+       "grid_mm": 0.0009765625,
+       "component_count": 1,
+       "mesh_vertex_count": 40,
+       "mesh_face_count": 76
+      }
+     }
+    },
+    {
+     "area_mm2": 12.220037460327148,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 70,
+      "face_count": 128,
+      "vertices": "53d4f532ac0ff35b9557bd2d3c36a4c2554fb5fe49a7b313a8d33ba747c8a71d",
+      "faces": "6f795a0e60185ba964d9cb8f85fc3d00446b3d3216cb27a75d8a55b1c85b0d9f",
+      "sorted_vertices": "f0e2dec6a9f315c9a9d81c8f3207c7bdeb4d05dce1496b3db1d9a4199946b659",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.9776029968261716,
+      "area": 27.136713617073475,
+      "metadata": {
+       "grid_mm": 0.0009765625,
+       "component_count": 1,
+       "mesh_vertex_count": 70,
+       "mesh_face_count": 128
+      }
+     }
+    },
+    {
+     "area_mm2": 0.0,
+     "holes": 0,
+     "mesh": null
+    },
+    {
+     "area_mm2": 42.52271747589111,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 40,
+      "face_count": 76,
+      "vertices": "8007ffdc573ea32e09979fba48364a59480832a060170b12185b51a09ab724ad",
+      "faces": "bd08d65c691bfa7039b333e5c7599a652baec9ce072eccf27bde4330cc8013ca",
+      "sorted_vertices": "c3c6fa7af8ad150ffbfea79568b3e50c27c9b4b30c1e5e65425ce48d60720909",
+      "watertight": true,
+      "winding": true,
+      "volume": 3.4018173980712905,
+      "area": 87.61555657502265,
+      "metadata": {
+       "grid_mm": 0.0009765625,
+       "component_count": 1,
+       "mesh_vertex_count": 40,
+       "mesh_face_count": 76
+      }
+     }
+    },
+    {
+     "area_mm2": 8.408177852630615,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 74,
+      "face_count": 136,
+      "vertices": "ac2fa2d9f2cdab5ea9acd212868002f7b002c183733484cb42f88766b9da9d49",
+      "faces": "b1430fbe1920a830c715ef22e81f0ebb8a5d02845c05729f922aa716156745af",
+      "sorted_vertices": "3ee1bcfec4ae3a1376b043b6d97ca0e8ae3740a65437f9290348a8ba60e125f4",
+      "watertight": true,
+      "winding": true,
+      "volume": 0.6726542282104492,
+      "area": 18.87488916815346,
+      "metadata": {
+       "grid_mm": 0.0009765625,
+       "component_count": 1,
+       "mesh_vertex_count": 74,
+       "mesh_face_count": 136
+      }
+     }
+    },
+    {
+     "area_mm2": 24.63325309753418,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 66,
+      "face_count": 128,
+      "vertices": "ef358a145e83732c1923be48d3b8b1d403900c1765e59d5f27bdc14facc853a8",
+      "faces": "7e125359a73b07695fe3cf230ce2a7aa57163e81feb85350e5d138fcdb666f7c",
+      "sorted_vertices": "a76a01a63756e14ba13f89ecb42886555c72653cded9f883db26b79306abfc8e",
+      "watertight": true,
+      "winding": true,
+      "volume": 1.9706602478027346,
+      "area": 51.398148667931366,
+      "metadata": {
+       "grid_mm": 0.0009765625,
+       "component_count": 1,
+       "mesh_vertex_count": 66,
+       "mesh_face_count": 128
+      }
+     }
+    },
+    {
+     "area_mm2": 55.30887508392334,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 104,
+      "face_count": 204,
+      "vertices": "4b43c2399d1c4665f68ce2705175db186c6eaa21501aef4dbc76bdd4eed891e9",
+      "faces": "394160a4279e47d49bd33326895ca3c16b0435e253fdb4699f2251a3eff69494",
+      "sorted_vertices": "3e815376b3f3ec6b9e25536781d6ceb7e2f83e1d5485942a2a0fddc5c0ea2dd8",
+      "watertight": true,
+      "winding": true,
+      "volume": 4.424710006713864,
+      "area": 114.77633615737608,
+      "metadata": {
+       "grid_mm": 0.0009765625,
+       "component_count": 1,
+       "mesh_vertex_count": 104,
+       "mesh_face_count": 204
+      }
+     }
+    },
+    {
+     "area_mm2": 29.813498973846436,
+     "holes": 0,
+     "mesh": {
+      "vertex_count": 56,
+      "face_count": 108,
+      "vertices": "e67f0678c4ff30096de96c369a6997e60279654a605f3e7acfe593b5ef5fafd6",
+      "faces": "d4cb5dbaf32b78c15401eda2ed8790dda5b4a2a74045d4988086d4b7605d2071",
+      "sorted_vertices": "a268bc5cf596a39b4920d5b763e8f549bb4c42636585b5813c1133f62b262afb",
+      "watertight": true,
+      "winding": true,
+      "volume": 2.3850799179077136,
+      "area": 61.52638315284089,
+      "metadata": {
+       "grid_mm": 0.0009765625,
+       "component_count": 1,
+       "mesh_vertex_count": 56,
+       "mesh_face_count": 108
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "repairs": [
+  {
+   "units": [
+    0,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1
+   ],
+   "faces": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    4,
+    2,
+    3,
+    4
+   ],
+   "grid": 1.0,
+   "result": [
+    0,
+    1,
+    4,
+    1,
+    2,
+    4,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "units": [
+    462519,
+    209568,
+    462442,
+    209645,
+    462201,
+    209886,
+    462153,
+    209934,
+    461034,
+    208843
+   ],
+   "faces": [
+    1,
+    2,
+    3,
+    0,
+    1,
+    3,
+    0,
+    3,
+    4
+   ],
+   "grid": 1.0,
+   "result": [
+    1,
+    2,
+    4,
+    0,
+    1,
+    4,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "units": [
+    816468,
+    368506,
+    816497,
+    368531,
+    819780,
+    371812,
+    817579,
+    369615
+   ],
+   "faces": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    3
+   ],
+   "grid": 0.0001,
+   "result": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "units": [
+    0,
+    0,
+    2000000,
+    1999999,
+    1999999,
+    1999998
+   ],
+   "faces": [
+    0,
+    1,
+    2
+   ],
+   "grid": 0.0001220703125,
+   "result": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "units": [
+    0,
+    0,
+    1,
+    0,
+    2,
+    0
+   ],
+   "faces": [
+    0,
+    1,
+    2
+   ],
+   "grid": 1.0,
+   "error": "Vector canonical cap contains no positive-area triangles"
+  },
+  {
+   "units": [
+    0,
+    0,
+    1,
+    0,
+    2,
+    0,
+    9,
+    9,
+    9,
+    8,
+    8,
+    9
+   ],
+   "faces": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "grid": 1.0,
+   "result": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "units": [
+    0,
+    0,
+    1,
+    0,
+    2,
+    0
+   ],
+   "faces": [
+    0,
+    1,
+    1
+   ],
+   "grid": 1.0,
+   "error": "Vector canonical cap has an index-degenerate ear"
+  }
+ ],
+ "grids": [
+  [
+   0.0,
+   0.0001,
+   0.0001220703125
+  ],
+  [
+   1.0,
+   0.0001,
+   0.0001220703125
+  ],
+  [
+   200.0,
+   0.0001,
+   0.0001220703125
+  ],
+  [
+   230.0,
+   0.0001,
+   0.0001220703125
+  ],
+  [
+   256.0,
+   0.0001,
+   0.0001220703125
+  ],
+  [
+   1024.0,
+   0.0001,
+   0.00048828125
+  ],
+  [
+   10000.0,
+   0.0001,
+   0.00390625
+  ],
+  [
+   1.0,
+   0.25,
+   0.25
+  ],
+  [
+   1.0,
+   0.3,
+   0.5
+  ],
+  [
+   0.0,
+   1e-300,
+   5.605193857299268e-45
+  ],
+  [
+   1e+39,
+   0.0001,
+   "Vector physical coordinates exceed float32 writer range"
+  ],
+  [
+   -1.0,
+   0.0001,
+   "Vector writer grid inputs must be finite and positive"
+  ],
+  [
+   1.0,
+   0.0,
+   "Vector writer grid inputs must be finite and positive"
+  ]
+ ],
+ "snaps": [
+  [
+   -1.5,
+   1.0,
+   -1.0
+  ],
+  [
+   -1.5,
+   0.1,
+   -1.5
+  ],
+  [
+   -1.5,
+   0.0001220703125,
+   -1.5
+  ],
+  [
+   -0.5,
+   1.0,
+   0.0
+  ],
+  [
+   -0.5,
+   0.1,
+   -0.5
+  ],
+  [
+   -0.5,
+   0.0001220703125,
+   -0.5
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.1,
+   0.0
+  ],
+  [
+   0.0,
+   0.0001220703125,
+   0.0
+  ],
+  [
+   0.5,
+   1.0,
+   1.0
+  ],
+  [
+   0.5,
+   0.1,
+   0.5
+  ],
+  [
+   0.5,
+   0.0001220703125,
+   0.5
+  ],
+  [
+   1.5,
+   1.0,
+   2.0
+  ],
+  [
+   1.5,
+   0.1,
+   1.5
+  ],
+  [
+   1.5,
+   0.0001220703125,
+   1.5
+  ],
+  [
+   1.23456,
+   1.0,
+   1.0
+  ],
+  [
+   1.23456,
+   0.1,
+   1.2000000000000002
+  ],
+  [
+   1.23456,
+   0.0001220703125,
+   1.234619140625
+  ]
+ ],
+ "extrusions": [
+  {
+   "geometry": 244,
+   "height": 1.5,
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "eca7891cd2eed2e08ccbee3cba541dcc510f392994bf52b7d8d1bd283d0641f3",
+    "faces": "08a388289165e7e5780b49c7b0985f341dc6a0726e78312f54fcaae054909910",
+    "sorted_vertices": "1f8d7acf63e5f354e283e3c0b39014b9f312b13fb345e6404bd1f80fe9d12140",
+    "watertight": true,
+    "winding": true,
+    "volume": 9.0,
+    "area": 27.0,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 245,
+   "height": -0.5,
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "4663a4a94812c58a29335c931fa036337401bfcffc12b2ada915e79dd5381228",
+    "faces": "4d4f21c31936291f39b390ec145c90ed12740e3ff0498655d5fbe02b16b5caed",
+    "sorted_vertices": "f8e4211bd6535b4e2624df271822926ab9853cef072fe832c34fcb02356225fe",
+    "watertight": true,
+    "winding": true,
+    "volume": 3.0,
+    "area": 17.0,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 246,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Height must be nonzero!"
+   ]
+  },
+  {
+   "geometry": 247,
+   "height": 1.5,
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 32,
+    "vertices": "15cb2741f7658e886d6a96e230c80db6e7b5b1727e4c27dbad8f06c06c3e5d64",
+    "faces": "c31ef69e5e7aec83e0b2165490b21eb710c3b1b53be6386c63e4c04b896e854c",
+    "sorted_vertices": "d2433f090e2f5b24615df257e6c39245fde9b19719ebd7fa7ee88eb0ca0feb43",
+    "watertight": true,
+    "winding": true,
+    "volume": 144.0,
+    "area": 264.0,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 248,
+   "height": -0.5,
+   "mesh": {
+    "vertex_count": 16,
+    "face_count": 32,
+    "vertices": "63dbe9d7fca457b8d55c48ec149864b727644b94464d68f26996ab41a96431cd",
+    "faces": "f559110289d09be312d77f8b9633dd38468ba5c795cff6b360da63baadc6bf4b",
+    "sorted_vertices": "7fdde363d21a3eaec9873f68a702538479e92d4b71ec374ddcf42fa26757a3b4",
+    "watertight": true,
+    "winding": true,
+    "volume": 48.0,
+    "area": 216.0,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 249,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Height must be nonzero!"
+   ]
+  },
+  {
+   "geometry": 250,
+   "height": 1.5,
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "2dfec9173b320a90fb7bf46bf684677e7fa7c7d5361740a17f7a90d3313b157f",
+    "faces": "d6a4d921c6b2af3e85f262c52b945d5507c58dbc93a078ad7cc1f1d9c9f04305",
+    "sorted_vertices": "20af0b4109cd446e17af541a0600bbc4436683f1fca1e4d3b4d7977eb0cf82df",
+    "watertight": true,
+    "winding": true,
+    "volume": 150.0,
+    "area": 260.0,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 251,
+   "height": -0.5,
+   "mesh": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "vertices": "53cab482e4e62fd35098bb4fd6d76cbe3cb94f587ccc4f5315e1129da6fac41c",
+    "faces": "af571d490f3d07a3088d34773a502b816bfae6a84eaa0fbf0e15b712dcd1465a",
+    "sorted_vertices": "52cb18f052a8f1d464d2610820c60fe49b1d8aecd4dc28336b67f11d1b7e30f0",
+    "watertight": true,
+    "winding": true,
+    "volume": 50.0,
+    "area": 220.0,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 252,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Height must be nonzero!"
+   ]
+  },
+  {
+   "geometry": 253,
+   "height": 1.5,
+   "mesh": {
+    "vertex_count": 10,
+    "face_count": 16,
+    "vertices": "cfbeb4e9a791142052d3029a74105d3c471c8dccd4128876a689a799511b9e5e",
+    "faces": "bb1c64f0e1cd1bc427f1c9726fd8e2a28bbfe4fe909f7a2509de719b2a88b3b8",
+    "sorted_vertices": "a7fc3c85a56885336edb51d10bddcf7d265e70f4db826070a72ea13e8fdb9fec",
+    "watertight": true,
+    "winding": true,
+    "volume": 638.3930184608026,
+    "area": 972.0572524639895,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 254,
+   "height": -0.5,
+   "mesh": {
+    "vertex_count": 10,
+    "face_count": 16,
+    "vertices": "079b867cffea53a81fb956e445070c6b17f3cdead8fab577b0197aed39823850",
+    "faces": "dae0771994c0ba3125fc95915c5bcdf30073ca3e952b0c1abe4475e2eee0d562",
+    "sorted_vertices": "09281cc643ba34de26e0b385464218e58ceb1394aafeb7930759ce2b8f223d3d",
+    "watertight": true,
+    "winding": true,
+    "volume": 212.7976728202675,
+    "area": 891.4795450087099,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 255,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Height must be nonzero!"
+   ]
+  },
+  {
+   "geometry": 256,
+   "height": 1.5,
+   "mesh": {
+    "vertex_count": 60,
+    "face_count": 116,
+    "vertices": "fe306da8e2f242b6ec487a94b963e8fa3057b7cce533dbe17bf1b5094dd54cf5",
+    "faces": "6c89183f54a76dc55447ba5e2235ca1bac422a4e108bbb26912197f346e78da4",
+    "sorted_vertices": "38dabd67815e3e223269d7227fe4e0ec846f7a31f7b42fde1856f6fcc1eb6e9b",
+    "watertight": true,
+    "winding": true,
+    "volume": 1065.9902734470008,
+    "area": 1673.0683665874517,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 257,
+   "height": -0.5,
+   "mesh": {
+    "vertex_count": 60,
+    "face_count": 116,
+    "vertices": "61dae056e702045944514887bbb85178a53d3b56a54dc86de386d97ea7461bd4",
+    "faces": "ca534b5818310dd2e10b9a10b43268a702ab3e33af65030e790b05b6d596da15",
+    "sorted_vertices": "cdc4ee6df60e66d75ceb1a49b88f26506f4c8f69804f42fd03d147b97c222a2c",
+    "watertight": true,
+    "winding": true,
+    "volume": 355.3300911490002,
+    "area": 1505.2363652598178,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 258,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Height must be nonzero!"
+   ]
+  },
+  {
+   "geometry": 259,
+   "height": 1.5,
+   "mesh": {
+    "vertex_count": 240,
+    "face_count": 476,
+    "vertices": "42cc5a32990b9ff84955cae35321236cdc01441f85145bef5809e167eec539ee",
+    "faces": "c1a9903b6864b52ce1ef862ac988c0e2fef4c56c28c53f015c8b41d900f2f2c5",
+    "sorted_vertices": "dfd5e749bbaef97e807068145683a2295ae5f02ea5a53b46b09a75845b189a4b",
+    "watertight": true,
+    "winding": true,
+    "volume": 1001.1924782842792,
+    "area": 1995.6058466333914,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 260,
+   "height": -0.5,
+   "mesh": {
+    "vertex_count": 240,
+    "face_count": 476,
+    "vertices": "f3627ba09ebeaf469ee73d747ff466d18c27476f1b42061f104ca17c3885df97",
+    "faces": "4d7c29ac081061d34eeb225a816c697708ac41b431d929672c1d2e704f1dad8c",
+    "sorted_vertices": "0e506c218ab06976b0c68f960e92752aa84a34d7ec462cd7be8850a88b025d08",
+    "watertight": true,
+    "winding": true,
+    "volume": 333.7308260947596,
+    "area": 1555.1508184638233,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 261,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Height must be nonzero!"
+   ]
+  },
+  {
+   "geometry": 262,
+   "height": 1.5,
+   "mesh": {
+    "vertex_count": 158,
+    "face_count": 340,
+    "vertices": "97bfd05c6730b92f95c4a9557ac9d3bb22cccdfd2d36449508e691d451692931",
+    "faces": "258ecb2094ef3911fca22c2cc2149984459ab0093fbcf7db94292a8d7ca74343",
+    "sorted_vertices": "7a82a9bab24ce4d83e8a74abd8faa49679300de1127e9143353b5e77ce974e57",
+    "watertight": false,
+    "winding": true,
+    "volume": 1108.5,
+    "area": 2400.5362004765984,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 263,
+   "height": -0.5,
+   "mesh": {
+    "vertex_count": 158,
+    "face_count": 340,
+    "vertices": "f77f7893b4b3268e1ca558080a965b2a978b8fac0e474d177bc620947793040f",
+    "faces": "52bb8d1da6be3800652c0c5397f6db8b67eb087242fbef8833b1840d0d6232d1",
+    "sorted_vertices": "84ebe2ad53b56c876985e8a625d47a20c9f73e98a3f73d4edc90bf84197aeb71",
+    "watertight": false,
+    "winding": true,
+    "volume": 369.5,
+    "area": 1785.5120668255327,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 264,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Height must be nonzero!"
+   ]
+  },
+  {
+   "geometry": 265,
+   "height": 1.5,
+   "mesh": {
+    "vertex_count": 14,
+    "face_count": 28,
+    "vertices": "8285849d4a431377c419ba599e9da3cb25fb9b14e8390df2742357ba7591448b",
+    "faces": "057bd503a9654fd5912f4093f37ea5868e073d3e3439b21009eb5a72aecd7e04",
+    "sorted_vertices": "cd0293d1e070ecc7dc072930ef21dabc02a6de8b122158ec98fda94b53ac7f01",
+    "watertight": false,
+    "winding": true,
+    "volume": 135.0,
+    "area": 262.15549442140355,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 266,
+   "height": -0.5,
+   "mesh": {
+    "vertex_count": 14,
+    "face_count": 28,
+    "vertices": "f32b9c0605310dee6e884938aeab51bb4f9ef646a739ca77e94ce8c54c63450b",
+    "faces": "ef13453c37dc51203400762cdf7a61921ce417530eb7cd4b7fe7b2f4117f6785",
+    "sorted_vertices": "ca214ba87b67da13856e01e6b1fb63ba0f819c42c9e664caace17a70c00db168",
+    "watertight": false,
+    "winding": true,
+    "volume": 45.0,
+    "area": 207.38516480713452,
+    "metadata": null
+   }
+  },
+  {
+   "geometry": 267,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Height must be nonzero!"
+   ]
+  },
+  {
+   "geometry": 268,
+   "height": 1.5,
+   "error": [
+    "ValueError",
+    "Vertices must be (n,2)"
+   ]
+  },
+  {
+   "geometry": 269,
+   "height": -0.5,
+   "error": [
+    "ValueError",
+    "Vertices must be (n,2)"
+   ]
+  },
+  {
+   "geometry": 270,
+   "height": 1e-09,
+   "error": [
+    "ValueError",
+    "Vertices must be (n,2)"
+   ]
+  }
+ ],
+ "helpers": {
+  "soup": {
+   "vertex_count": 60,
+   "face_count": 80,
+   "vertices": "4585b69b324306db85920c50e0704055d5562caccae2de714a6b76c770535e76",
+   "faces": "f6dffa6eb4ac04f5bfcec169cd75540332acddbe17b52882591fc10c5f12f242",
+   "sorted_vertices": "2f4a7886e49c300ffc23e73ea80974394b15f32897f6e694f5751db8c4709ecf",
+   "watertight": false,
+   "winding": false,
+   "volume": -16.0000016920001,
+   "area": 160.27323335849474,
+   "metadata": null
+  },
+  "merged": {
+   "vertex_count": 50,
+   "face_count": 80,
+   "vertices": "7325f59cbae485dded4df68d8ff7071fe39f30ed03f04b08f2c76e3d8d00f7be",
+   "faces": "d51b3c6d00412d8426c483911dd1ccf0bbafb1d4ee6ed21fb0c8cd634c4f44a6",
+   "sorted_vertices": "b07afc3becc0f9d2175ac3583bc0084e5324583187a48910121e40c3f87868b4",
+   "watertight": false,
+   "winding": false,
+   "volume": -16.000001693333434,
+   "area": 160.27323336702455,
+   "metadata": null
+  },
+  "unique": {
+   "vertex_count": 60,
+   "face_count": 60,
+   "vertices": "4585b69b324306db85920c50e0704055d5562caccae2de714a6b76c770535e76",
+   "faces": "7b47c52eec62c3045a986125bacdc920ee3bf7f6da0fc44e31d959cd49a52aa6",
+   "sorted_vertices": "2f4a7886e49c300ffc23e73ea80974394b15f32897f6e694f5751db8c4709ecf",
+   "watertight": false,
+   "winding": false,
+   "volume": -2.1666677813334054,
+   "area": 115.55911783347705,
+   "metadata": null
+  },
+  "used": {
+   "vertex_count": 30,
+   "face_count": 12,
+   "vertices": "6bf34f58973744043a3f68dd5eb022d43b2aa160156b1776aac01e4bb33071b9",
+   "faces": "00ff79ac8575e971c28b1d4ba2d3da944d847c63b6c3b5549d972309dec6c6a5",
+   "sorted_vertices": "9832e8ae1ff26bc0042a5779b49cfbc537b227fe63df9c0e76b80518dc09c0ee",
+   "watertight": false,
+   "winding": true,
+   "volume": -5.000000738666674,
+   "area": 24.514103509376252,
+   "metadata": null
+  },
+  "moved": {
+   "vertex_count": 60,
+   "face_count": 80,
+   "vertices": "1a5cab2ae67c00ef078a5b61c7187e6bd2a3cf69db78e1b2e79a10dd661881e9",
+   "faces": "19316539ec7a5e0226d38b991db7593fca8db3e415a9d57f55d354aaf698f17d",
+   "sorted_vertices": "86ae29fb3d9a27d7054e3942ebd275da9d94438de263c470318f459b836a9646",
+   "watertight": false,
+   "winding": false,
+   "volume": -30.99999952999974,
+   "area": 607.7245231906402,
+   "metadata": null
+  },
+  "shifted": {
+   "vertex_count": 60,
+   "face_count": 80,
+   "vertices": "f003c16802a978f8ba555b5e98f8273e51fea5d7ab65cbd5740a89e9de2de019",
+   "faces": "f6dffa6eb4ac04f5bfcec169cd75540332acddbe17b52882591fc10c5f12f242",
+   "sorted_vertices": "680170142c38a0f744d209a5293589562165d02c399bb0164ab7476ba27916e7",
+   "watertight": false,
+   "winding": false,
+   "volume": -25.75000276600015,
+   "area": 160.27323335849468,
+   "metadata": null
+  },
+  "joined": {
+   "vertex_count": 110,
+   "face_count": 160,
+   "vertices": "dca0b16af959e6641068e06da98f42aad8d7c188f09e872ffc5a0b14c4e5740f",
+   "faces": "eafb7015559c481b52a070f48221bd3ecabd8bbcd591cbbd1c85ca59ba28b4c9",
+   "sorted_vertices": "2f4a7886e49c300ffc23e73ea80974394b15f32897f6e694f5751db8c4709ecf",
+   "watertight": false,
+   "winding": false,
+   "volume": -32.000003385333535,
+   "area": 320.5464667255193,
+   "metadata": null
+  },
+  "reflected": {
+   "vertex_count": 8,
+   "face_count": 12,
+   "vertices": "4aa7aa6d2c72245bff93ac139126ae63838cee55aafa6036a1413230f7285145",
+   "faces": "58a759e1b55011f84135a14d0fa788aa5facc47a9b3ad0523405a7f45f5f7e3f",
+   "sorted_vertices": "ccc83ab72bc19d0bb4c1279120bbb5155f5ad60712a409df5f9b6f3d4d4157b3",
+   "watertight": true,
+   "winding": true,
+   "volume": 2.4000000000000004,
+   "area": 26.799999999999997,
+   "metadata": {
+    "grid_mm": 0.0001220703125,
+    "component_count": 1,
+    "mesh_vertex_count": 8,
+    "mesh_face_count": 12
+   }
+  }
+ },
+ "matrix": [
+  0.0,
+  -2.0,
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  0.5,
+  2.0,
+  0.0,
+  0.0,
+  -3.0,
+  3.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0
+ ]
+}
