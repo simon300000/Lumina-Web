@@ -13,7 +13,7 @@ import { handleRequest, startApp } from "../../src/api/app";
 import { workerPool } from "../../src/api/dependencies";
 import { VectorizeParams } from "../../src/api/schemas/vectorizer";
 import { vectorizeFile, workerVectorize } from "../../src/api/workers/vectorizer_workers";
-import { OSError, RuntimeError, ValueError } from "../../src/engine/errors";
+import { KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../src/engine/errors";
 import type { HttpResponse } from "../../src/engine/http";
 import { fileExists, readFileBytes, writeFile } from "../../src/engine/storage";
 import { DEFAULTS } from "./helpers";
@@ -72,12 +72,18 @@ describe("routes", () => {
   });
 
   test("worker errors", async () => {
-    const keyError = Object.assign(new Error("k"), { name: "KeyError" });
-    for (const error of [new ValueError("v"), new TypeError("t"), keyError, new OSError("o"), new RuntimeError("r")]) {
+    for (const error of [new ValueError("v"), new PyTypeError("t"), new KeyError("k"), new OSError("o"), new RuntimeError("r")]) {
       vi.spyOn(workerPool, "submit").mockRejectedValue(error);
       const response = await post("{}", new File(["x"], "a.png"));
       expect([response.status, json(response)]).toEqual([api.worker_errors[error.name].status, api.worker_errors[error.name].body]);
     }
+  });
+
+  test("a JavaScript TypeError is a bug, not a worker error", async () => {
+    vi.spyOn(workerPool, "submit").mockRejectedValue(new TypeError("bug"));
+    const response = await post("{}", new File(["x"], "a.png"));
+    expect(response.status).toBe(500);
+    expect(json(response)).not.toEqual(api.worker_errors.TypeError.body);
   });
 
   test("a picture becomes a downloadable SVG", async () => {

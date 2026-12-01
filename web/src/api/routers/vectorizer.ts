@@ -2,7 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) api/routers/vectorizer.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-import { OSError, RuntimeError, ValueError } from "../../engine/errors";
+import { KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
 import { HTTPException } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
@@ -26,8 +26,8 @@ const log = getLogger("api.routers.vectorizer");
 /** `_VECTORIZER_BOUNDARY_ERRORS` */
 function isBoundaryError(error: unknown): error is Error {
   return (
-    error instanceof ValueError || error instanceof TypeError || error instanceof OSError ||
-    error instanceof RuntimeError || (error instanceof Error && error.name === "KeyError")
+    error instanceof ValueError || error instanceof PyTypeError || error instanceof KeyError ||
+    error instanceof OSError || error instanceof RuntimeError
   );
 }
 

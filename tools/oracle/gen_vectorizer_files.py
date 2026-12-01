@@ -28,6 +28,8 @@ def worker() -> None:
     try:
         result = worker_vectorize(path, job["params"])
         result["svg"] = Path(result.pop("svg_path")).read_text(encoding="utf-8")
+        # These two wheels cannot be used in the same process.
+        assert not any(name.split(".")[0] == "neroued_3mf" for name in sys.modules)
     except Exception as exc:  # noqa: BLE001 - recorded as the expected result
         result = {"error": type(exc).__name__, "message": str(exc)}
     result["input_removed"] = not os.path.exists(path)
@@ -156,8 +158,9 @@ def files() -> dict[str, bytes]:
     save("rgb_420_progressive.jfif", image, "JPEG", quality=85, subsampling=2, progressive=True)
     save("gray.jpg", gray, "JPEG", quality=92)
     save("orientation.jpg", image, "JPEG", quality=92, exif=orientation)
-    save("srgb_profile.jpg", image, "JPEG", quality=92,
-         icc_profile=ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes())
+    srgb = bytearray(ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes())
+    srgb[24:36] = struct.pack(">6H", 2026, 1, 1, 0, 0, 0)  # lcms2 writes the current time
+    save("srgb_profile.jpg", image, "JPEG", quality=92, icc_profile=bytes(srgb))
     save("wide_gamut.jpg", image, "JPEG", quality=92, icc_profile=wide_gamut_profile())
     save("wide_gamut_orientation.jpg", image, "JPEG", quality=92, exif=orientation,
          icc_profile=wide_gamut_profile())

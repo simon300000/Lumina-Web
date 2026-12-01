@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // The vectorizer WebAssembly module: comparison with the desktop wheel, repeatability and memory.
-// The comparison limits are in metrics.ts; they were fixed before the first Web result. Since the build
-// uses the arm64 wheel's rounding, every case has even become identical to the wheel, so that is
-// required too. The limits still show how large a new difference is.
+// The fixed limits and the rule "or the spread between desktop runs" are in metrics.ts, committed in
+// cb4de66e, before the commits with the WebAssembly build and the reference data. The spread itself was
+// measured later and is part of the reference data. Since the build uses the arm64 wheel's rounding, every
+// case is identical to the wheel, and the tests require that. The limits show how large a new difference is.
 
 import { appendFileSync } from "node:fs";
 import { beforeAll, describe, expect, test, vi } from "vitest";
