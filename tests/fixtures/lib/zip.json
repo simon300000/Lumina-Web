@@ -1,0 +1,4787 @@
+[
+ {
+  "name": "empty file",
+  "data": "eNoDAAAAAAE=",
+  "error": "BadZipFile",
+  "message": "File is not a zip file",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "short file",
+  "data": "eNoL8GZlAwACNQCn",
+  "error": "BadZipFile",
+  "message": "File is not a zip file",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "21 bytes",
+  "data": "eNoL8GZlY0AHAA1MAKc=",
+  "error": "BadZipFile",
+  "message": "File is not a zip file",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "empty archive",
+  "data": "eNoL8GZlY8AAAA3zAKc=",
+  "entries": [],
+  "last": {},
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "not a ZIP",
+  "data": "eNqrqKA9AABAGy7h",
+  "error": "BadZipFile",
+  "message": "File is not a zip file",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "normal",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgbQRWAEAI98VrQ==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "stored",
+  "data": "eNoL8GZmEWGAAEWGtYtL/mwBskCYEYgTM1JzcvIVkEiuwS8S4M3IJMKM21MwsKQRRCYGeLOyMYClGBn0gfRlsCQAmmlO4Q==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 0,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 180,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "empty member",
+  "data": "eNoL8GZmEWFgYOAAYkUGEGBigABGIE5kZgjwZmQSYcatBAaWNILIxABvVjaIFCODPlwDAOxPBLo=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 2,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "empty stored member",
+  "data": "eNoL8GZmEWGAAEUGZMAIxIkB3oxMIsy4FcDAkkYGiHJWNogUI4M+kJYHSwIA4ygEoQ==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 0,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 0,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "several",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAKgOBrAOZMAExEn6ASgm1k4VvFIEZC1oY2RgBssnvz1oyAhkHVrw1T+Xl38BA41BQzgzqpOKe1g1WUEuYAQjhhRGBsb//xgYmZhZWNnYOTi5uHl4+fgFBIWERUTFxCUkpaRlZOXkFRSVlFVU1dQ1NLW0dXT19A0MjYxNTM3MLSytrG1s7ewdHJ2cXVzd3D08vbx9fP38AwKDgkNCw8IjIqOiY2Lj4hMSk5JTUtPSMzKzsnNy8/ILCouKS0rLyisqq6prauvqGxqbmlta29o7Oru6e3r7+idMnDR5ytRp02fMnDV7ztx58xcsXLR4ydJly1esXLV6zdp16zds3LR5y9Zt23fs3LV7z959+w8cPHT4yNFjx0+cPHX6zNlz5y9cvHT5ytVr12/cvHX7zt179x88fPT4ydNnz1+8fPX6zdt37z98/PT5y9dv33/8/PX7z99//wO8GZlEmHEnBRhY0sgASxgILdjTAkKLETRloFqBnjYQ6oMgKQVdA3rMITQ8BcVjgDcrG4jLAoSHgTQn2BEAZRa1xQ==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   },
+   {
+    "name": "b/",
+    "origName": "b/",
+    "createSystem": 3,
+    "method": 0,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 0,
+    "size": 0,
+    "headerOffset": 50,
+    "externalAttr": 2175008768,
+    "isDir": true,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   },
+   {
+    "name": "b/c",
+    "origName": "b/c",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 3557922173,
+    "compressedSize": 114,
+    "size": 100000,
+    "headerOffset": 82,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 100000,
+     "sha256": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+    }
+   },
+   {
+    "name": "d",
+    "origName": "d",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 688229491,
+    "compressedSize": 261,
+    "size": 256,
+    "headerOffset": 229,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 256,
+     "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0,
+   "b/": 1,
+   "b/c": 2,
+   "d": 3
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "comment",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgbQRELMzJOfn5qbmlQAAx3wYpw==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "comment with end record",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgbQREIMMYmUDAHzcFlc=",
+  "error": "BadZipFile",
+  "message": "File is not a zip file",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "comment with complete end record",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgbQREIsxwERRAQAQyBZp",
+  "entries": [],
+  "last": {},
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "longest comment",
+  "data": "eNrtzKENwlAQBuBX2hIcpgbJAghYAElSU4chJOxQ8SxhAXYAi+sQNISNSMpDVLLB913+3J24a+q8qEIIs5RleNzazzxNXUqZclq1sX3t3n2/f26vh8XlWISmziZV/v9mdD+H8UNTl9PfkqXapL5OGYYIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMX4Bo30eOw==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "wrong comment length",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgbQRWEEFADoEFiU=",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "long data after the archive",
+  "data": "eNrtzCEOwkAQBdAtbQkOU4PkAgi4AJJkTR2GkHCHilrCBbgDWFwPQUO4EYKFpBKHfG/yMzPJztYxL6oQwiRlHm6X5jVNU5dSphwWTds8Ns++397X593stC9CHbNRlf++GVyPYfihjuX4s2SpVqkvvw9aAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODv3pKQSa0=",
+  "error": "BadZipFile",
+  "message": "File is not a zip file",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "data before the archive",
+  "data": "eNorKEpNy6woIJEM8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgbQRWAEAqOwsqw==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 54,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "truncated by 1",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgbQRiAMADjIVrQ==",
+  "error": "BadZipFile",
+  "message": "File is not a zip file",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "truncated end record",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG8AdwsVOw==",
+  "error": "BadZipFile",
+  "message": "File is not a zip file",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "missing first byte",
+  "data": "eNrzZmYRYWBg4ABiRYa1i0v+8ANZW4CYFYgT9UoqSk57nD15MvyEw4QYyeY4FoYAb0YmEWbcemBgSSMDzIQAb1Y2EIcRCI2BtBFYAQD9XxVd",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": -1,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "ValueError",
+     "message": "negative seek value -1",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "directory offset too large",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgbSDE0gDACW5Fgw=",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": -999950,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "ValueError",
+     "message": "negative seek value -999950",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "directory offset too small",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiN4QoAIrMVew==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 50,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad magic number for file header",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "directory size too large",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQgdnPgZjMAKACcrFgs=",
+  "error": "BadZipFile",
+  "message": "Bad offset for central directory",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "directory size too small",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQi5gLQRWAEAIkUVhA==",
+  "error": "BadZipFile",
+  "message": "Truncated central directory",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "directory size zero",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQhBwAhMAgAh4RV6",
+  "entries": [],
+  "last": {},
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "directory size one less",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG9WNhCHEQiNgLQRWAEAI9UVrA==",
+  "error": "BadZipFile",
+  "message": "Bad magic number for central directory",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "bad directory magic",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0ZmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAAWohKC",
+  "error": "BadZipFile",
+  "message": "Bad magic number for central directory",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "bad local magic",
+  "data": "eNoL8GZmFWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAAW0BKC",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad magic number for file header",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "local header in the directory",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSaOAOlB3gDcrGwNYipFBH0jrgSUBHAYSuA==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 10000,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Truncated file header",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "local header past the end",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSaODEz9DYoA3KxsDWIqRQR9I64ElASVLExI=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 1000000,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Truncated file header",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "local name differs",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIk057nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAAWtRKC",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "File name in directory 'a' and header b'b' differ.",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "local name is longer",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBmIE/UrTnucPXky/ITDhBjJ5jgWhgBvRiYRZuw6GBkQYEkjiEwM8GZlYwBLMTLoA2kDsCQAWE4TLA==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "File name in directory 'a' and header b'a/x' differ.",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "local name with quotes",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBuIM0vUixWUKpRiuP6f9jh78mT4CYcJMZLNcSwMAd6MTCLM2HUyMiDAkkYQmRjgzcrGAJZiZNAH0hZgSQBzURXs",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "File name in directory 'a' and header b'it\\'s \"x\"\\\\\\n\\xff' differ.",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "local extra field",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmJGBhSGxAghOe5w9eTL8hMOEGMnmOBaGAG9GJhFmXHoQYEkjiEwM8GZlYwBLMTLoA2kjsCQAzSgUaQ==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "UTF-8 name",
+  "data": "eNoL8GZmEWFg4OBgYGBQZFi7uOQPP5C1BYjZgfjJjrV6JRUlpz3OnjwZfsJhQoxkcxwLQ4A3I5MIM25dMLCkkQFhRoA3KxuIywiEpkDaBKwEAEbIGZU=",
+  "entries": [
+   {
+    "name": "中.txt",
+    "origName": "中.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 2048,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "中.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "UTF-8 name without the flag",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmB2In+xYq1dSUXLa4+zJk+EnHCbESDbHsTAEeDMyiTDj1gUDSxoZEGYEeLOygbiMQGgKpE3ASgBA+BmF",
+  "entries": [
+   {
+    "name": "Σ╕¡.txt",
+    "origName": "Σ╕¡.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "Σ╕¡.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "UTF-8 flag only in the directory",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmB2In+xYq1dSUXLa4+zJk+EnHCbESDbHsTAEeDMyiTADdXFg1wUDSxoZEGYEeLOygbiMQGgKpE3ASgBDCBmN",
+  "entries": [
+   {
+    "name": "中.txt",
+    "origName": "中.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 2048,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "File name in directory '中.txt' and header b'\\xe4\\xb8\\xad.txt' differ.",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "中.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "UTF-8 flag only in the header",
+  "data": "eNoL8GZmEWFg4OBgYGBQZFi7uOQPP5C1BYjZgfjJjrV6JRUlpz3OnjwZfsJhQoxkcxwLQ4A3I5MIM1AXA3ZdMLCkkQFhRoA3KxuIywiEpkDaBKwEAES4GY0=",
+  "entries": [
+   {
+    "name": "Σ╕¡.txt",
+    "origName": "Σ╕¡.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "File name in directory 'Σ╕¡.txt' and header b'\\xe4\\xb8\\xad.txt' differ.",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "Σ╕¡.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "invalid UTF-8 name",
+  "data": "eNoL8GZmEWFg4OBgYGBQZFi7uOQPP5C1BYiZgDjx/2mPsydPhp9wmBAj2RzHwhDgzcgkwoxbAwwsaWQAaw/wZmUDsRiB0ABI64NlAZ8hFJM=",
+  "error": "UnicodeDecodeError",
+  "message": "'utf-8' codec can't decode byte 0xff in position 1: invalid start byte",
+  "bases": [
+   "UnicodeError",
+   "ValueError",
+   "Exception"
+  ]
+ },
+ {
+  "name": "invalid UTF-8 local name",
+  "data": "eNoL8GZmEWFg4OBgYGBQZFi7uOQPP5C1BYiZgDjx/2mPsydPhp9wmBAj2RzHwhDgzcgkwgzUwIBdAwwsaWQAaw/wZmUDsRiB0ABI64NlAZ05FIs=",
+  "entries": [
+   {
+    "name": "a ",
+    "origName": "a ",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "UnicodeDecodeError",
+     "message": "'utf-8' codec can't decode byte 0xff in position 1: invalid start byte",
+     "bases": [
+      "UnicodeError",
+      "ValueError",
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a ": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "incomplete UTF-8 name",
+  "data": "eNoL8GZmEWFg4OBgYGBQZFi7uOQPP5C1BYiZgTjxyY7THmdPngw/4TAhRrI5joUhwJuRSYQZtw4YWNLIANEf4M3KBmIyAqEhkDYASwMA/FIV0Q==",
+  "error": "UnicodeDecodeError",
+  "message": "'utf-8' codec can't decode bytes in position 1-2: unexpected end of data",
+  "bases": [
+   "UnicodeError",
+   "ValueError",
+   "Exception"
+  ]
+ },
+ {
+  "name": "surrogate in UTF-8 name",
+  "data": "eNoL8GZmEWFg4OBgYGBQZFi7uOQPP5C1BYiZgfjtgobTHmdPngw/4TAhRrI5joUhwJuRSYQZtw4YWNLIANEf4M3KBmIyAqEhkDYASwMABOkV8Q==",
+  "error": "UnicodeDecodeError",
+  "message": "'utf-8' codec can't decode byte 0xed in position 0: invalid continuation byte",
+  "bases": [
+   "UnicodeError",
+   "ValueError",
+   "Exception"
+  ]
+ },
+ {
+  "name": "BOM in UTF-8 name",
+  "data": "eNoL8GZmEWFg4OBgYGBQZFi7uOQPP5C1BYhZgPj97v2Jpz3OnjwZfsJhQoxkcxwLQ4A3I5MIM24tMLCkkQFqQIA3KxuIzQiERkDaECwPAHPQF28=",
+  "entries": [
+   {
+    "name": "﻿a",
+    "origName": "﻿a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 2048,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "﻿a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "all cp437 bytes",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuA+D8QMzIxs7CysXNwcnHz8PLxCwgKCYuIiolLSEpJy8jKySsoKimrqKqpa2hqaevo6ukbGBoZm5iamVtYWlnb2NrZOzg6Obu4url7eHp5+/j6+QcEBgWHhIaFR0RGRcfExsUnJCYlp6SmpWdkZmXn5OblFxQWFZeUlpVXVFZV19TW1Tc0NjW3tLa1d3R2dff09vVPmDhp8pSp06bPmDlr9py58+YvWLho8ZKly5avWLlq9Zq169Zv2Lhp85at27bv2Llr9569+/YfOHjo8JGjx46fOHnq9Jmz585fuHjp8pWr167fuHnr9p279+4/ePjo8ZOnz56/ePnq9Zu3795/+Pjp85ev377/+Pnr95+///6f9jh78mT4CYcJMZLNcSwMAd6MTCLMuEMLBpY0MoyGXYA3Kxs4GIBQl5GBQYcRxAMACB0SyA==",
+  "entries": [
+   {
+    "name": "\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",
+    "origName": "\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "NUL in name",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBmIExmSTnucPXky/ITDhBjJ5jgWhgBvRiYRZtw6YGBJIwNEf4A3KxuIyQiEhkDaACwNAG4uE00=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a\u0000b",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "name is NUL",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIGU57nD15MvyEw4QYyeY4FoYAb0YmEWY86qFgSSOYCvBmZWMASzEy6ANpPbAoAO1lEb8=",
+  "entries": [
+   {
+    "name": "",
+    "origName": "\u0000",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "NUL in the local name only",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBmIExmSTnucPXky/ITDhBjJ5jgWhgBvRiYRZuw6GBkQYEkjiEwM8GZlYwBLMTLoA2kDsCQAQTYS5w==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "File name in directory 'a' and header b'a\\x00b' differ.",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "backslash in name",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBmIE2OSTnucPXky/ITDhBjJ5jgWhgBvRiYRZtw6YGBJIwNEf4A3KxuIyQiEhkDaACwNAJZuFAU=",
+  "entries": [
+   {
+    "name": "a\\b",
+    "origName": "a\\b",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a\\b": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "empty name",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVsYIOC0x9mTJ8NPOEyIkWyOY2EI8GZkEmHGrRwGljSCyABvVjYQzQiEekBaFywHANe4Ebs=",
+  "entries": [
+   {
+    "name": "",
+    "origName": "",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "path traversal",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmAWI9fT0E097nD15MvyEw4QYyeY4FoYAnBqYgJgE5SDzna1iMDUwMokw49YCA0saGaAOxKeDCUWHIdiFxNuQAHVigDcrG0iEGQinAOmJYHkA8J86CA==",
+  "entries": [
+   {
+    "name": "../a",
+    "origName": "../a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   },
+   {
+    "name": "/a",
+    "origName": "/a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 49,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   },
+   {
+    "name": "C:\\a",
+    "origName": "C:\\a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 96,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "../a": 0,
+   "/a": 1,
+   "C:\\a": 2
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "same name twice",
+  "data": "eNoL8GZmEWFgYOAAYkWG8HeFk9iBLFYgZgTiRO/TOlp6jAwBKKrsLDev4gSy2GGqtP18z533DmQBqmNkEmHGbR4MLGkEkYnoytENRihXgyhnZQNxmYAwDkj7gSUBVdwV/w==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2456940119,
+    "compressedSize": 7,
+    "size": 5,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 5,
+     "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e"
+    }
+   },
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2863872318,
+    "compressedSize": 9,
+    "size": 7,
+    "headerOffset": 38,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 7,
+     "sha256": "d8470465f9e7614921a043dd05deb31e1f8926c516afc00432359aa2ebb07d30"
+    }
+   }
+  ],
+  "last": {
+   "a": 1
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "same name after NUL",
+  "data": "eNoL8GZmEWFgYOAAYkWG8HeFk9iBLFYgZgTiRO/TOlp6jAwBKKrsLDev4gSyQCqZQaoYkrT9fM+d9w5kAapkZBJhxm0iDCxpBJGJ6MrRjUYoV4NYFODNygYSYALCBCAdAJYGAMsqFss=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2456940119,
+    "compressedSize": 7,
+    "size": 5,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 5,
+     "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e"
+    }
+   },
+   {
+    "name": "a",
+    "origName": "a\u0000b",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2863872318,
+    "compressedSize": 9,
+    "size": 7,
+    "headerOffset": 38,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 7,
+     "sha256": "d8470465f9e7614921a043dd05deb31e1f8926c516afc00432359aa2ebb07d30"
+    }
+   }
+  ],
+  "last": {
+   "a": 1
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "systems",
+  "data": "eNoL8GZmEWFgYOAAYkWGZrE7PcxAFiMUG6xmYAjAq8IYrwomIDY0IKzEEq8SEG1kagpWw8gkwoDbNTCwpBFEGoCVMxOjXAnkFbByLtzORCh3AfsLrF6YGPXpYE+C1f/H7UeE+i6IjwO8WdlAAqxA+B5IrwNLAwDJRy6y",
+  "entries": [
+   {
+    "name": "0",
+    "origName": "0",
+    "createSystem": 0,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   },
+   {
+    "name": "3",
+    "origName": "3",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 34,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   },
+   {
+    "name": "10",
+    "origName": "10",
+    "createSystem": 10,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 68,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   },
+   {
+    "name": "19",
+    "origName": "19",
+    "createSystem": 19,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 103,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   },
+   {
+    "name": "255",
+    "origName": "255",
+    "createSystem": 255,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 138,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   }
+  ],
+  "last": {
+   "0": 0,
+   "3": 1,
+   "10": 2,
+   "19": 3,
+   "255": 4
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "symbolic link",
+  "data": "eNoL8GZmEWFgYOAAYkWGGWt3yLMBWSxQnJOZl3358uX1DAwB3oxMIsy4VcLA/4UMUH0B3qwgBQyMQGgEpDXA8gDOPA9M",
+  "entries": [
+   {
+    "name": "link",
+    "origName": "link",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 532196760,
+    "compressedSize": 6,
+    "size": 4,
+    "headerOffset": 0,
+    "externalAttr": 2717843456,
+    "isDir": false,
+    "read": {
+     "length": 4,
+     "sha256": "d6b96a97d147daaae49eb87a5ca7bfbc280e79551016df8aa5edc5920d21c274"
+    }
+   }
+  ],
+  "last": {
+   "link": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "largest attributes",
+  "data": "eNoL8GZmEWFgYOAAYkWGZrE7PcxAFiMUJ65mYAjwZmQSYcatBgL+AwGITgzwZmVjAEsxMugDaSWwNACIggxA",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 4294967295,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "unicode path",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6gUYYGBJI4hMLC3gYWB03rf9xZMda/VKKkoCvFnZGMBKGRnsgbQeWDEADUkaCg==",
+  "entries": [
+   {
+    "name": "中.txt",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "中.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "unicode path with NUL",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6nkYYGBJI4hMLC3gYGB03rf9RQVDZYA3KxsDWBkjgzWQ1gMrBABoBhcY",
+  "entries": [
+   {
+    "name": "x",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "x": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "unicode path with wrong CRC",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6gUYYGBJI4hMLC3gYWD8+X5f4ZMda/VKKkoCvFnZGMBKGRnsgbQeWDEAHcYagQ==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "unicode path version 2",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6gUYYGBJI4hMLC3gYWBy3rf9xZMda/VKKkoCvFnZGMBKGRnsgbQeWDEADWsaCw==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "empty unicode path",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6jkZYGBJI4hMLC1gZWB03rf9RYA3KxsDWA0jgwWQ1gOrAgARKBYe",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "invalid unicode path",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6rkYYGBJI4hMLC1gY2B03rf9xf8Ab1Y2BrAiRgZLIK0HVgYAPXoXIA==",
+  "error": "BadZipFile",
+  "message": "Corrupt unicode path extra field (0x7075): invalid utf-8 bytes",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "short unicode path",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6tkZYGBJI4hMLC1gZkhMSg7wZmVjAKtgZDAD0npgNQDHrBSd",
+  "error": "BadZipFile",
+  "message": "Corrupt unicode path extra field (0x7075)",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "other extra field",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6jkZYGBJI4hMDA1hYkhMqqisCvBmZWMAq2FksADSemBVAABnFWw=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "extra field too long",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6tkYYGBJI4hMDA3hZEhMCvBmBcswAqEpkNYDKwEApYoUAg==",
+  "error": "BadZipFile",
+  "message": "Corrupt extra field 5455 (size=9)",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "version 63",
+  "data": "eNoL8GZmsWdgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAAzmhLX",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "version 64",
+  "data": "eNoL8GZmcWBgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAA0SBLZ",
+  "error": "NotImplementedError",
+  "message": "zip file version 6.4",
+  "bases": [
+   "RuntimeError",
+   "Exception"
+  ]
+ },
+ {
+  "name": "version 255",
+  "data": "eNoL8GZm+c/AwMABxIoMaxeX/OEHsrYAMSMQJ572OHvyZPgJhwkxks1xLAwB3oxMIsy41cPAkkYQmRjgzcrGAJZiZNAH0npgSQC2GhRX",
+  "error": "NotImplementedError",
+  "message": "zip file version 25.5",
+  "bases": [
+   "RuntimeError",
+   "Exception"
+  ]
+ },
+ {
+  "name": "encrypted",
+  "data": "eNoL8GZmEWFgZOBgYGBQZFi7uOQPP5C1BYhZgDizRL34tMfZkyfDTzhMiJFsjmNhCPBmZBJhxq0FBpY0MkANCPBmZQOxGYHQCEgbguUB1n8Uuw==",
+  "entries": [
+   {
+    "name": "it's",
+    "origName": "it's",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 1,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "RuntimeError",
+     "message": "File <ZipInfo filename=\"it's\" compress_type=deflate filemode='-rw-r--r--' file_size=180 compress_size=15> is encrypted, password required for extraction",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "it's": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "patched data",
+  "data": "eNoL8GZmEWFQYOBgYGBQZFi7uOQPP5C1BYgZgTjxtMfZkyfDTzhMiJFsjmNhCPBmZBJhxq0eBpY0gsjEAG9WNgawFCODPpDWA0sCACugEsE=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 32,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "NotImplementedError",
+     "message": "compressed patched data (flag bit 5)",
+     "bases": [
+      "RuntimeError",
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "strong encryption",
+  "data": "eNoL8GZmEWFwYOBgYGBQZFi7uOQPP5C1BYgZgTjxtMfZkyfDTzhMiJFsjmNhCPBmZBJhxq0eBpY0gsjEAG9WNgawFCODPpDWA0sCAEDgEwE=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 64,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "NotImplementedError",
+     "message": "strong encryption (flag bit 6)",
+     "bases": [
+      "RuntimeError",
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "patched and encrypted",
+  "data": "eNoL8GZmEWFIZOBgYGBQZFi7uOQPP5C1BYgZgTjxtMfZkyfDTzhMiJFsjmNhCPBmZBJhxq0eBpY0gsjEAG9WNgawFCODPpDWA0sCAFbKE0M=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 97,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "NotImplementedError",
+     "message": "compressed patched data (flag bit 5)",
+     "bases": [
+      "RuntimeError",
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "encrypted with another local name",
+  "data": "eNoL8GZmEWFwZOBgYGBQZFi7uOQPP5C1BYgZgTjptMfZkyfDTzhMiJFsjmNhCPBmZBJhxq0eBpY0gsjEAG9WNgawFCODPpDWA0sCAEHfEwQ=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 65,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "NotImplementedError",
+     "message": "strong encryption (flag bit 6)",
+     "bases": [
+      "RuntimeError",
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "data descriptor flag",
+  "data": "eNoL8GZmEWHgAEIGBkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAAbsBKR",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 8,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "method 1",
+  "data": "eNoL8GZmEWFgYGAEYkWGtYtL/mwBsrZARRIzUnNy8hWQSK7BLxLgzcgkwozbUzCwpBFEJgZ4s7IxgKUYGfSB9GWwJACbtE7j",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 1,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 180,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "NotImplementedError",
+     "message": "That compression method is not supported",
+     "bases": [
+      "RuntimeError",
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "method 99",
+  "data": "eNoL8GZmEWFgYEgGYkWGtYtL/mwBskCYEYgTM1JzcvIVkEiuwS8S4M3IJMKM21MwsKQRRCYGeLOyMYClGBn0gfRlsCQAGnlPpw==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 99,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 180,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "NotImplementedError",
+     "message": "That compression method is not supported",
+     "bases": [
+      "RuntimeError",
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "encrypted method 99",
+  "data": "eNoL8GZmEWFgZEhmYGBQZFi7uOTPFiALhBmBODEjNScnXwGJ5Br8IgHejEwizLg9BQNLGkFkYoA3KxsDWIqRQR9IXwZLAgAbyE+p",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 99,
+    "flags": 1,
+    "crc": 4235502509,
+    "compressedSize": 180,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "RuntimeError",
+     "message": "File <ZipInfo filename='a' compress_type=99 filemode='-rw-r--r--' file_size=180 compress_size=180> is encrypted, password required for extraction",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "wrong CRC",
+  "data": "eNoL8GZmEWFgYOAAYkUGRiDJD8RbgJgFiDNL1ItPe5w9eTL8hMOEGMnmOBaGAG9GJhFm3FpgYEkjA9SAAG9WNhCbEQiNgLQhWB4AHx4POw==",
+  "entries": [
+   {
+    "name": "it's",
+    "origName": "it's",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 1,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file \"it's\"",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "it's": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "wrong CRC of empty member",
+  "data": "eNoL8GZmEWFgYOAAYkUGRiDJxAABIHYiM0OANyOTCDNuJTCwpBFEJgZ4s7JBpBgZ9MEaQAAA7NwEvA==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 1,
+    "compressedSize": 2,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a'",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "wrong stored CRC",
+  "data": "eNoL8GZmEWGAAEUGRiC5BYpB7MSM1JycfAUkkmvwiwR4MzKJMOP2FAwsaQSRiQHerGwMYClGBn0gfRksCQA3OUlj",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 0,
+    "flags": 0,
+    "crc": 1,
+    "compressedSize": 180,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a'",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "size too small",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVxAzAjEiac9zp48GX7CYUKMZHMcC0OANyOTCDNu9TCwpBFEJgZ4s7IxgKUYGfSBtB5YEgC6rREt",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 10,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a'",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "size too large",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWS+YGRgYgXTiaY+zJ0+Gn3CYECPZHMfCEODNyCTCjFs9DCxpBJGJAd6sbCAGIxDqA2k9sCQANAAS7w==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 1000,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "size zero",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vAzQAAjECee9jh78mT4CYcJMZLNcSwMAd6MTCLMuNXDwJJGEJkY4M3KBpFiZNAH0npgSQC1SREZ",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a'",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "size zero with CRC 0",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOBngABGIE487XH25MnwEw4TYiSb41gYArwZmUSYcauHgSWNIDIxwJuVDSLFyKAPpPXAkgAWuAuZ",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 15,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "size too small with matching CRC",
+  "data": "eNoL8GZmEWFgYOAAYkUGDrO9P/mBLC4gZgTixNMeZ0+eDD/hMCFGsjmOhSHAm5FJhBm3ehhY0ggiEwO8WdkYwFKMDPpAWg8sCQA/vQ+V",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4189926920,
+    "compressedSize": 15,
+    "size": 10,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 10,
+     "sha256": "9e4e6ded2d447c5aaeccf90e46f7b1323ff830a29d3cbc4f5f8f46959b96d7e6"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "stored size too small",
+  "data": "eNoL8GZmEWGAAEWGtYtL/mwBsriAmBGIEzNSc3LyFZBIrsEvEuDNyCTCjNtTMLCkEUQmBnizsjGApRgZ9IH0ZbAkANEkTY0=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 0,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 180,
+    "size": 10,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a'",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "stored size too small with matching CRC",
+  "data": "eNoL8GZmEWGAAEUGDrO9P7cAWVxAzAjEiRmpOTn5Ckgk1+AXCfBmZBJhxu0pGFjSCCITA7xZ2RjAUowM+kD6MlgSANKpS/U=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 0,
+    "flags": 0,
+    "crc": 4189926920,
+    "compressedSize": 180,
+    "size": 10,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 10,
+     "sha256": "9e4e6ded2d447c5aaeccf90e46f7b1323ff830a29d3cbc4f5f8f46959b96d7e6"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "stored size too large",
+  "data": "eNoL8GZmEWGAAEWGtYtL/mwBsl4wMzAwAunEjNScnHwFJJJr8IsEeDMyiTDj9hQMLGkEkYkB3qxsIAYjEOoD6ctgSQDbfE9P",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 0,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 180,
+    "size": 1000,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "compressed size too small",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vAAWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAAUqhJ7",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 12,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a'",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "compressed size too small with matching CRC",
+  "data": "eNoL8GZmEWFgYOAAYkUGGGAFYkYgTjztcfbkyfATDhNiJJvjWBgCvBmZRJhxq4eBJY0gMjHAm5WNASzFyKAPpPXAkgAQ3AuF",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 0,
+    "size": 5,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "compressed size zero",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/gAZDFuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAAN0hJj",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 0,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a'",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "compressed size too large",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/ggAWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWbc6mFgSSOITAzwZmVjAEsxMugDaT2wJAAW8hKD",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 16,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Overlapped entries: 'a' (possible zip bomb)",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "compressed size covers the next member",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/igDWVuAmBGIE097nD15MvyEw4QYyeY4FoYADNX8UNVsQJxZol6skIShhZFJhBm3FTCwpBFEJmJTjmwHQrke3MYAb1awFBMQJoMMAasAAKltJ/U=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 35,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Overlapped entries: 'a' (possible zip bomb)",
+     "bases": [
+      "Exception"
+     ]
+    }
+   },
+   {
+    "name": "it's b",
+    "origName": "it's b",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 46,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0,
+   "it's b": 1
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "both point to the first member",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAElUzMokw41YPA0saQWQiycpZ2UAMJiCMA9IxYEkAge4kWw==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   },
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 1
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "second starts inside the first",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAElUzMokw41YPA0saQWQi8cpZIcpZ2UBcJiCMA9IxYEkAgnUkYA==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Overlapped entries: 'a' (possible zip bomb)",
+     "bases": [
+      "Exception"
+     ]
+    }
+   },
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 5,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad magic number for file header",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 1
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "three point to the same member",
+  "data": "eNoL8GZmEWFgYOAAYkWGZrE7PcxAFiMUJ65mYAigigpGJhFm3GpgYEkjiEyktXJWNhCDGQh7gXQaWBIA4nAa7Q==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   },
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   },
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2363233923,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   }
+  ],
+  "last": {
+   "a": 2
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "members in another order",
+  "data": "eNoL8GZmEWFgYOAAYkWG7e/vNDMDWYxQnGjMwhBAhApGJhFm3GpgYEmjAkgH8coZIMpZ2UAMJiCMA9IuYEkAgmcVcw==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2212294583,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 32,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad magic number for file header",
+     "bases": [
+      "Exception"
+     ]
+    }
+   },
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2212294583,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Overlapped entries: 'a' (possible zip bomb)",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 1
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "highly compressed",
+  "data": "eNoL8GZmEWFgYOAAYkWG1EWMvtncDAwHjukyMAJFEt8eZATRTQr/1+d5OICYo2AUjIJRMApGwSgYBaNgFIwCioE+W4A3I5MIM+62OAwsaQSRiQHerGwgBiMQ6gPpLm4QDwDjmRFP",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 1291952741,
+    "compressedSize": 2923,
+    "size": 3000000,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 3000000,
+     "sha256": "35bce4eae54ec8e6cc2868baa8d157914d6ae2858811b4cc0c078c94460fa26f"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "declared smaller than the real size",
+  "data": "eNoL8GZmEWFgYOAAYkWG1EWMvtncDAwpQB4jECe+PcgIopsU/q/P83AAMUfBKBgFo2AUjIJRMApGwSgYBRQDfbYAb0YmEWbcbXEYWNIIIhMDvFnZGMBSjAz6QLqLG8QDAFL+DrE=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 1291952741,
+    "compressedSize": 2923,
+    "size": 100,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a'",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 sizes",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vyHAkagSOJpj7MnT4afcJgQI9kcx8IQ4M3IJMKMSz1IHAKWNILIREYGAYYtUCF+KB3gzcoGohmB0BlI64FFAaNMIec=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 size only",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWf+BgBFIJ572OHvyZPgJhwkxks1xLAwB3oxMIsy41PMwwMCSRhCZyAhUtgUqFODNygaiGYHQGkjrgUUBCQ8Z5g==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 offset",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6nkYYGBJ438gSGQEK4OAAG9WNgawMkYGayCtBxYFAIGnFp4=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 field not needed",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6mUYYGBJI4hMZGSQABsDAkxQmhlKB3izsjGAtTEyeANpPbAoAA4AEtg=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 without size",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWf+BgBFIJ572OHvyZPgJhwkxks1xLAwB3oxMIsy41LMwwMCSRhCZCDIiwJuVDcRhBEJjIK0HVgAAMHgZGg==",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 extra field. File size not found.",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 without compressed size",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vyHAkagSOJpj7MnT4afcJgQI9kcx8IQ4M3IJMKMSz0PAwwsaQSRiYxAZVugQgHerGwgmhEIrYG0HlgUAJibIcA=",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 extra field. Compress size not found.",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 without offset",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBGIE097nD15MvyEw4QYyeY4FoYAb0YmEWZc6kFiELCk8T8QJDIysDAkJiWnBHizsjGAlTAymANpPbAiAE/PGBw=",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 extra field. Header offset not found.",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 end record",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGm0MpY2gNFAfO4hORVIX4M3KBmEzgtVD1AIA784YTw==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 end record with prefix",
+  "data": "eNorKEpNy6wI8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGm0MpY2gNFAfO4hORVIX4M3KBmEzgtVD1AIA9T4a3Q==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 6,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 end record with data",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82NjOosC4QwgAjGm0MpY2gdGpFSWpecWZSTirQBHawCJKOAG9WNgibEawTogsAmckcjA==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 wrong disk",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGm0MpY2gNFAfO0guFUldgDcrG4TNCFYPUQsA7/QYUA==",
+  "error": "BadZipFile",
+  "message": "zipfiles that span multiple disks are not supported",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 two disks",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGm0MpY2gNFAfO4hOhfKZwGKsbBA9jGD1ELUA7+gYUA==",
+  "error": "BadZipFile",
+  "message": "zipfiles that span multiple disks are not supported",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 no disks",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGm0MpY2gNFAfO4hORTI2wJuVDaKHEaweohYA77QYTg==",
+  "entries": [
+   {
+    "name": "a.txt",
+    "origName": "a.txt",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 4235502509,
+    "compressedSize": 15,
+    "size": 180,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 180,
+     "sha256": "dd20f0cda2c98827e2a4dc126040329087fef8106e5b0edb609b97f763517eee"
+    }
+   }
+  ],
+  "last": {
+   "a.txt": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "ZIP64 record after the locator",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGm0MpY2gNFAfO4h2cOKHqwvwZmWDsBnB6iFqAfVGGHs=",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 end of central directory locator",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 record at 0",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGm0MpY2gNFAfO5KJYHUB3qxsEDYjWD1ELQDiZBfq",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 end of central directory record",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 wrong signature",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8wEEEMHKqwLhDDAiEYbQ2kjKB3gzcYOolOR1AV4s7JB2Ixg9RC1ALBJF6g=",
+  "error": "BadZipFile",
+  "message": "Zip64 end of central directory record not found",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 wrong record size",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nl2osC6DLlwJIxptDKWNoDRQHzuITkVSF+DNygZhM4LVQ9QCAPAsGFA=",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 end of central directory record",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 wrong directory size",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGs0FpY2gNFAfO4hORVIX4M3KBmEzMhjD1QIA5oQYJg==",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 end of central directory record",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 wrong directory offset",
+  "data": "eNoL8GZmEWFgYOAAYkWGtYtL/vADWVuAmBWIE/VKKkpOe5w9eTL8hMOEGMnmOBaGAG9GJhFm3HpgYEkjA8yEAG82Nh2osC4QwgAjGm0MpZmhNFAfO4hORVIX4M3KBmEzgtUbgWUA5qAYIA==",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 end of central directory record",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "ZIP64 locator only",
+  "data": "eNoL8GZjZ0ADAd6sbAwYAAApKwFP",
+  "error": "BadZipFile",
+  "message": "Corrupt zip64 end of central directory locator",
+  "bases": [
+   "Exception"
+  ]
+ },
+ {
+  "name": "deflate: empty input",
+  "data": "eNoL8GZmEWFgYOAAYkUGZMAIxIkB3oxMIsy4FcDAkkYGiHJWNogUI4M+kJYHSwIA5+AEsQ==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 0,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: fixed block",
+  "data": "eNoL8GZmEWFgYOAAYkWG7nk3LzMDWYxQnFjMwhDgzcgkwoxbDQwsaQSRiQHerGwMYClGBn0grQSWBACX7grd",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 3554254475,
+    "compressedSize": 3,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: stored block",
+  "data": "eNoL8GZmEWFgYOAAYkWGQ44qpiAWMxAzAnEiIzPDn/+JSckB3oxMIsy4FcLAkkYQmRjgzcrGAJZiZNAH0upgSQCh6wqs",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 891568578,
+    "compressedSize": 8,
+    "size": 3,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 3,
+     "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: empty stored block",
+  "data": "eNoL8GZmEWFgYOAAYkUGEGBlgABGIE4EEv//B3gzMokw41YFA0saQWRigDcrG0SKkUEfSKuAJQF9vAa/",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 5,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: bytes after the end",
+  "data": "eNoL8GZmEWFgYOAAYkWGQ44qptxAFjMQMwJxIiMzw5//iUnJEZFRAd6MTCLMuNXCwJJGEJkY4M3KxgCWYmTQB9JaYEkA/xwLwA==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 891568578,
+    "compressedSize": 11,
+    "size": 3,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 3,
+     "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: invalid block type",
+  "data": "eNoL8GZmEWFgYOAAYkUGEGBkYIDTiewB3oxMIsy4VcDAkkYQmRjgzcoGkWJk0AfSCmBJAOuWBLs=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 1,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid block type",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: invalid stored lengths",
+  "data": "eNoL8GZmEWFgYOAAYkWGQ44qpiAWMxAzAnEiIzPDn3+JSckB3oxMIsy4FcLAkkYQmRjgzcrGAJZiZNAH0upgSQChogqr",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 891568578,
+    "compressedSize": 8,
+    "size": 3,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid stored block lengths",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: short stored header",
+  "data": "eNoL8GZmEWFgYOAAYkUGEGBmgABGIE5kZGYI8GZkEmHGrQYGljSCyMQAb1Y2iBQjgz6QVgJLAgDuZwS+",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 3,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: short stored data",
+  "data": "eNoL8GZmEWFgYOAAYkWGXI/meexAFhMQMwJxIiMzw5//iUkB3oxMIsy41cHAkkYQmRjgzcrGAJZiZNAH0mpgSQDB8As4",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2659403885,
+    "compressedSize": 7,
+    "size": 2,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 2,
+     "sha256": "fb8e20fc2e4c3f248c60c39bd652f3c1347298bb977b8b4d5903b85055620603"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: missing end of fixed block",
+  "data": "eNoL8GZmEWFgYOAAYkWG7nk3LzMBWYxQnFjMEuDNyCTCjFsJDCxpBJGJAd6sbAxgKUYGfbAGEAAAktEK2g==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 3554254475,
+    "compressedSize": 2,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 1,
+     "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: invalid fixed literal 286",
+  "data": "eNoL8GZmEWFgYOAAYkUGEGBmgABGIE6UZmYI8GZkEmHGrQYGljSCyMQAb1Y2iBQjgz6QVgJLAgD1twTY",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 3,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid literal/length code",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: invalid fixed distance 30",
+  "data": "eNoL8GZmEWFgYOAAYkWG7nk3L7MCWYxQnFjMYsfAEODNyCTCjFsVDCxpBJGJAd6sbAxgKUYGfSCtApYEALOeCyE=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 3554254475,
+    "compressedSize": 5,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid distance code",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: distance too far",
+  "data": "eNoL8GZmEWFgYOAAYkWG7nk3L7MAWYxQnFjM4sQQ4M3IJMKMWxEMLGkEkYkB3qxsDGApRgZ9IK0MlgQAr1sLIg==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 3554254475,
+    "compressedSize": 4,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid distance too far back",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: overlapping match",
+  "data": "eNoL8GZmEWFgYOAAYkWGjxy8s1mALBBmBOLEYhYmhgBvRiYRZtyKYGBJI4hMDPBmZWMASzEy6ANpZbAkAPipCIA=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2601322737,
+    "compressedSize": 4,
+    "size": 4,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 4,
+     "sha256": "63c1dd951ffedf6f7fd968ad4efa39b8ed584f162f46e715114ee184f8de9201"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: length 258 as symbol 285",
+  "data": "eNoL8GZmEWFgYOAAYkWG/eue+LMAWcyMDAxAxJBYLMPKEODNyCTCjFsRDCxpBJGJAd6sbCAGIxDqA2llsCQAi9wKmQ==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 1340387007,
+    "compressedSize": 4,
+    "size": 259,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 259,
+     "sha256": "bd29f5b5043ba9d48f0cd6fda241bb24d8c274987ed0c1697008dc73c0f37dc2"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: length 258 as symbol 284",
+  "data": "eNoL8GZmEWFgYOAAYkWG/eue+LMCWcyMDAxAxJBYLPOTgSHAm5FJhBm3KhhY0ggiEwO8WdlADEYg1AfSKmBJANWIC5A=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 1340387007,
+    "compressedSize": 5,
+    "size": 259,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 259,
+     "sha256": "bd29f5b5043ba9d48f0cd6fda241bb24d8c274987ed0c1697008dc73c0f37dc2"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: too many literal codes",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOBigABGIE78ygADAd6MTCLMuJXCwJJGEJkY4M3KBpFiZNAH0ppgSQBF3AXE",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 10,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: too many length or distance symbols",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: too many distance codes",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOBigABGIE5klYPyGAK8GZlEmHErhYEljSAyMcCblQ0ixcigD6Q1wZIABPAE8g==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 10,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: too many length or distance symbols",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: no code lengths",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOBngABGIE5kfcDIgAQCvBmZRJhxq4eBJY0gMjHAm5UNIsXIoA+k9cCSAE5LBcQ=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 15,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: too many code lengths of 1 bit",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOBngABGIE5kfcDIAqQdBCBiAd6MTCLMuNXDwJJGEJkY4M3KBpFiZNAH0npgSQBnjwYY",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 15,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid code lengths set",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: incomplete code lengths",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOBngABGIE5kfcAIkmFQgIgFeDMyiTDjVg8DSxpBZGKANysbRIqRQR9I64ElAVpTBew=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 15,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid code lengths set",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: repeat without a length",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOBngABGIE5kfcDMAuZByABvRiYRZtzqYWBJI4hMDPBmZYNIMTLoA2k9sCQAUV8Fzg==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 15,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid bit length repeat",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: repeat past the end",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOBlgABGIE5kfcDICuIo/PlvzxDgzcgkwoxbNQwsaQSRiQHerGwQKUYGfSCtA5YEAPSJCB0=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 13,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid bit length repeat",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: missing end-of-block code",
+  "data": "eNoL8GZmEWFgYOAAYkUGEBBggABGIE5kfcDICuIofPlvCqIDvBmZRJhxa4CBJY0gMjHAm5UNIsXIoA+k9cGSAP7MCBQ=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 16,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid code -- missing end-of-block",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: one literal code and no distance code",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOhmgABGIE5kfcA4QcVzkoonE8PAAgWGAG9GJhFm3G6FgSWNIDIxwJuVDSLFyKAPpFeBJQGDnQlW",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 139,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: unused code of a one-code table",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOhngABGIE5kfcA4QcVzkoonE8PAAgUWEBngzcgkwozbvTCwpBFEJgZ4s7JBpBgZ9IH0OrAkAJxpCWY=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 143,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid literal/length code",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: two literal codes",
+  "data": "eNoL8GZmEWFgYOAAYkWGvbIJK7uBLCYgZgTiRNYHjBNUPCepeIJE8AKCCigDCgIB3oxMIsy43QoDSxpBZGKANysbA1iKkUEfSK8CSwIAkkUNMg==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 2841648573,
+    "compressedSize": 139,
+    "size": 2,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 2,
+     "sha256": "58bb119c35513a451d24dc20ef0e9031ec85b35bfc919d263e7e5d9868909cb5"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: oversubscribed literal codes",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOhngABGIE5kfcA4QcVzkoonEwMBoMRAU6AAJgO8GZlEmHG7FwaWNILIxABvVjaIFCODPpBeB5YEALHVCYQ=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 143,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid literal/lengths set",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: incomplete literal codes",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOhngABGIE5kfcA4QcVzkoonEwMBwMhAUyAAJgO8GZlEmHG7FwaWNILIxABvVjaIFCODPpBeB5YEAJc7CVM=",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 143,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid literal/lengths set",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: oversubscribed distance codes",
+  "data": "eNoL8GZmEWFgYOAAYkUGEJjAAAGMQJzI+ohxgornJBVPJgYCgKACyoCCEtiCAG9GJhFm3A6GgSWNIDIxwJuVDSLFyKAPpNeDJQGutwmN",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 144,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid distances set",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: incomplete distance codes",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOhngABGIE5kfcg4QcVzkoonEwMBQFABZUBBEEQGeDMyiTDjdi8MLGkEkYkB3qxsEClGBn0gvQ4sCQCiUgl2",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 143,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid distances set",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: one distance code",
+  "data": "eNoL8GZmEWFgYOAAYkUGEOhmgABGIE5kfcA4QcVzkoonEwMBQFABZUCBLcCbkUmEGbdbYWBJI4hMDPBmZYNIMTLoA+lVYEkAho0JXg==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 0,
+    "compressedSize": 139,
+    "size": 0,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: codes of 15 bits",
+  "data": "eNoL8GZmEWFgYOAAYkWGnXxV+/uBLCYgZgTiRNYHjBNUPCepeCptXFGZ8vWNLcMAAZsv/3//Zw7wZmQSYcbtXhhY0ggiEwO8WdkYwFKMDPpAeh1YEgBn2hXm",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 3212447417,
+    "compressedSize": 143,
+    "size": 2,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "length": 2,
+     "sha256": "653b3bb3e18ef84d5b1e8ff9884aecf1950c7a1c98715411c22b987663b86dda"
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ },
+ {
+  "name": "deflate: invalid distance in a dynamic block",
+  "data": "eNoL8GZmEWFgYOAAYkWG7nk3L08BshihOJH3AeMEFc9JKp5MDAQAQQWUAYGFzDBmgDcjkwgzbkfDwJJGEJkY4M3KxgCWYmTQB9KbwZIAEz4Puw==",
+  "entries": [
+   {
+    "name": "a",
+    "origName": "a",
+    "createSystem": 3,
+    "method": 8,
+    "flags": 0,
+    "crc": 3554254475,
+    "compressedSize": 148,
+    "size": 1,
+    "headerOffset": 0,
+    "externalAttr": 2175008768,
+    "isDir": false,
+    "read": {
+     "error": "zlib.error",
+     "message": "Error -3 while decompressing data: invalid distance code",
+     "bases": [
+      "Exception"
+     ]
+    }
+   }
+  ],
+  "last": {
+   "a": 0
+  },
+  "missing": {
+   "error": "KeyError",
+   "message": "'There is no item named \"missing \\'x\\'\" in the archive'",
+   "bases": [
+    "LookupError",
+    "Exception"
+   ]
+  }
+ }
+]

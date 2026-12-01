@@ -22,14 +22,3 @@ export interface ImageArray<T extends NumberArray = Uint8Array> {
   width: number;
   channels: number;
 }
-
-/** Mirrors a Python exception whose type and message are part of the behavior. */
-export class PyError extends Error {
-  constructor(
-    readonly pyType: string,
-    message: string,
-  ) {
-    super(message);
-    this.name = pyType;
-  }
-}

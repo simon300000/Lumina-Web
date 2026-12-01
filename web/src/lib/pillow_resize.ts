@@ -3,7 +3,7 @@
 // Ported from Pillow 13.0.0 src/libImaging/{Resample,Geometry}.c and _resize() in src/_imaging.c
 // (MIT-CMU, https://github.com/python-pillow/Pillow). Upstream only uses NEAREST and LANCZOS.
 
-import { PyError } from './types.ts';
+import { MemoryError, ValueError } from '../engine/errors.ts';
 import { type PixelData, type Raster, bandNames, newRaster } from './pillow_core.ts';
 
 const PRECISION_BITS = 32 - 8 - 2;
@@ -27,7 +27,7 @@ function precomputeCoefficients(inSize: number, outSize: number): Coefficients {
   const filterScale = Math.max(1, scale);
   const support = 3 * filterScale;
   const ksize = Math.ceil(support) * 2 + 1;
-  if (outSize > Math.floor(0x7fffffff / (ksize * 8))) throw new PyError('MemoryError', '');
+  if (outSize > Math.floor(0x7fffffff / (ksize * 8))) throw new MemoryError();
   const bounds = new Int32Array(outSize * 2);
   const weights = new Int32Array(outSize * ksize);
   const k = new Float64Array(ksize);
@@ -130,9 +130,9 @@ function verticalPass(src: Raster, height: number, coeff: Coefficients): Raster 
 
 /** ImagingResample() with LANCZOS and no box, for 8-bit bands. */
 export function resizeLanczos(src: Raster, width: number, height: number): Raster {
-  if (src.mode === 'P' || src.mode === '1') throw new PyError('ValueError', 'image has wrong mode');
+  if (src.mode === 'P' || src.mode === '1') throw new ValueError('image has wrong mode');
   if (!(src.data instanceof Uint8Array)) {
-    throw new PyError('ValueError', `LANCZOS is not supported for mode ${src.mode}`);
+    throw new ValueError(`LANCZOS is not supported for mode ${src.mode}`);
   }
   const horizontal = width !== src.width;
   const vertical = height !== src.height;
@@ -170,7 +170,7 @@ function nearestPositions(outSize: number, inSize: number): Int32Array {
 /** _resize() with NEAREST (ImagingScaleAffine); out-of-range positions are filled with zero. */
 export function resizeNearest(src: Raster, width: number, height: number): Raster {
   if (src.data instanceof Uint16Array) {
-    throw new PyError('ValueError', `NEAREST is not supported for mode ${src.mode}`);
+    throw new ValueError(`NEAREST is not supported for mode ${src.mode}`);
   }
   const bands = bandNames(src.mode).length;
   const out = newRaster(src.mode, width, height);

@@ -3,8 +3,8 @@
 // Ported from Pillow 13.0.0 src/PIL/{BmpImagePlugin,GifImagePlugin,WebPImagePlugin}.py
 // (MIT-CMU, https://github.com/python-pillow/Pillow). Only the first frame of an animation is available.
 
+import { EOFError, OSError, PySyntaxError, ValueError } from '../engine/errors.ts';
 import { type CoreImage, WebPFile } from '../wasm/imagecodec.ts';
-import { PyError } from './types.ts';
 import { type Mode, type Raster, decompressionBombCheck, newRaster } from './pillow_core.ts';
 import { byteAt, i16le, i32le, latin1, safeRead, startsWith } from './pillow_exif.ts';
 import { ImageFile, type ImagePlugin } from './pillow_file.ts';
@@ -39,7 +39,7 @@ class BmpImageFile extends ImageFile {
     this.format = 'BMP';
     const { fp } = this;
     const head = fp.read(14);
-    if (!startsWith(head, 'BM')) throw new PyError('SyntaxError', 'Not a BMP file');
+    if (!startsWith(head, 'BM')) throw new PySyntaxError('Not a BMP file');
     let offset = i32le(head, 10);
     const headerSize = i32le(fp.read(4));
     const header = safeRead(fp, headerSize - 4);
@@ -74,30 +74,30 @@ class BmpImageFile extends ImageFile {
         if (masks.length === 3) masks.push(0);
       }
     } else {
-      throw new PyError('OSError', `Unsupported BMP header type (${headerSize})`);
+      throw new OSError(`Unsupported BMP header type (${headerSize})`);
     }
 
     if (!colors) colors = 2 ** bits;
     if (offset === 14 + headerSize && bits <= 8) offset += padding * colors;
     const known = BMP_MODES[bits];
-    if (!known) throw new PyError('OSError', `Unsupported BMP pixel depth (${bits})`);
+    if (!known) throw new OSError(`Unsupported BMP pixel depth (${bits})`);
     let rawMode: string;
     [this.mode, rawMode] = known;
     let isRle = false;
     if (compression === Compression.Bitfields) {
       const used = bits === 32 ? masks : masks.slice(0, 3);
       const masked = BMP_MASKS[`${bits}:${used.map((m) => m.toString(16)).join(',')}`];
-      if (!masked) throw new PyError('OSError', 'Unsupported BMP bitfields layout');
+      if (!masked) throw new OSError('Unsupported BMP bitfields layout');
       rawMode = masked;
       if (rawMode.includes('A')) this.mode = 'RGBA';
     } else if (compression === Compression.Rle8 || compression === Compression.Rle4) {
       isRle = true;
     } else if (compression !== Compression.Raw) {
-      throw new PyError('OSError', `Unsupported BMP compression (${compression})`);
+      throw new OSError(`Unsupported BMP compression (${compression})`);
     }
 
     if (this.mode === 'P') {
-      if (!(colors > 0 && colors <= 65536)) throw new PyError('OSError', `Unsupported BMP Palette size (${colors})`);
+      if (!(colors > 0 && colors <= 65536)) throw new OSError(`Unsupported BMP Palette size (${colors})`);
       const palette = fp.read(padding * colors);
       let isGray = true;
       for (let i = 0; i < colors && isGray; i++) {
@@ -124,19 +124,19 @@ class BmpImageFile extends ImageFile {
       },
     ];
     if (Math.min(this.width, this.height) <= 0) {
-      throw new PyError('SyntaxError', 'not identified by this driver');
+      throw new PySyntaxError('not identified by this driver');
     }
   }
 
-  protected override loadPrepare(): void {
+  protected override initPixels(): void {
     if (!this.rle) return;
     // BmpRleDecoder is written in Python: it expands the file and passes the pixels to the raw decoder.
     const rawMode = this.mode === '1' || this.mode === 'L' ? 'L' : 'P';
     const { rle4, offset, direction } = this.rle;
     this.fp.seek(offset);
     const data = this.expandRle(rle4);
-    if (this.mode === 'RGB') throw new PyError('ValueError', 'unknown raw mode for given image mode');
-    if (!data) throw new PyError('ValueError', 'not enough image data');
+    if (this.mode === 'RGB') throw new ValueError('unknown raw mode for given image mode');
+    if (!data) throw new ValueError('not enough image data');
     this.tiles = [
       { codec: { name: 'raw', rawMode, stride: 0, step: direction }, extents: this.tiles[0].extents, offset: 0 },
     ];
@@ -227,7 +227,7 @@ class GifImageFile extends ImageFile {
     this.format = 'GIF';
     const { fp, info } = this;
     const header = fp.read(13);
-    if (!gifPlugin.accept(header)) throw new PyError('SyntaxError', 'not a GIF file');
+    if (!gifPlugin.accept(header)) throw new PySyntaxError('not a GIF file');
     info.set('version', header.slice(0, 6));
     this.width = i16le(header, 6);
     this.height = i16le(header, 8);
@@ -248,7 +248,7 @@ class GifImageFile extends ImageFile {
     let extension: [Uint8Array, number] | undefined;
     for (;;) {
       const s = fp.read(1);
-      if (!s.length || s[0] === 0x3b) throw new PyError('EOFError', 'image not found in GIF frame');
+      if (!s.length || s[0] === 0x3b) throw new EOFError('image not found in GIF frame');
       if (s[0] === 0x21) {
         const type = fp.read(1);
         let data = block();
@@ -310,7 +310,7 @@ class GifImageFile extends ImageFile {
     if (duration !== undefined) info.set('duration', duration);
     if (extension) info.set('extension', extension);
     if (Math.min(this.width, this.height) <= 0) {
-      throw new PyError('SyntaxError', 'not identified by this driver');
+      throw new PySyntaxError('not identified by this driver');
     }
   }
 
@@ -356,7 +356,7 @@ class WebPImageFile extends ImageFile {
     super(bytes);
     this.format = 'WEBP';
     const header = bytes.subarray(0, 30);
-    if (!webpPlugin.accept(header)) throw new PyError('SyntaxError', 'not a WEBP file');
+    if (!webpPlugin.accept(header)) throw new PySyntaxError('not a WEBP file');
     const size = webpSize(header);
     if (size) decompressionBombCheck(size[0], size[1], true);
     this.webp = new WebPFile(bytes);
@@ -373,7 +373,7 @@ class WebPImageFile extends ImageFile {
       if (chunk?.length) this.info.set(key, chunk);
     }
     if (Math.min(this.width, this.height) <= 0) {
-      throw new PyError('SyntaxError', 'not identified by this driver');
+      throw new PySyntaxError('not identified by this driver');
     }
   }
 
