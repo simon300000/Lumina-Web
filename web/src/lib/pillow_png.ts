@@ -152,8 +152,7 @@ class PngImageFile extends ImageFile {
         return s;
       }
       case 'IDAT':
-        this.startData(position);
-        return 'end';
+        return this.startData(position) ? 'end' : undefined;
       case 'IEND':
         return 'end';
       case 'PLTE': {
@@ -300,8 +299,8 @@ class PngImageFile extends ImageFile {
         const number = i32be(safeRead(this.fp, 4));
         if (this.sequence === undefined) throw new PyTypeError('unsupported operand type(s)');
         this.checkSequence(number, this.sequence + 1);
-        this.startData(position + 4);
-        return 'end';
+        // Pillow also continues after these 4 bytes if the chunk turns out to be unknown.
+        return this.startData(position + 4) ? 'end' : undefined;
       }
       default:
         return undefined;
@@ -313,12 +312,16 @@ class PngImageFile extends ImageFile {
     this.sequence = number;
   }
 
-  /** chunk_IDAT() */
-  private startData(position: number): void {
+  /**
+   * chunk_IDAT(). Returns false without a known mode: Pillow has no im_rawmode then, and its AttributeError
+   * makes the chunk an unknown one.
+   */
+  private startData(position: number): boolean {
     // Data chunks after the image only end the search, so they must not add tiles again.
-    if (this.closed || this.raster) return;
+    if (this.closed || this.raster) return true;
     const box = this.info.get('bbox') as [number, number, number, number] | undefined;
     if (!box && this.animationFrames !== undefined) this.info.set('default_image', true);
+    if (!this.rawMode) return false;
     const interlaced = this.info.get('interlace') !== undefined;
     this.tiles = [
       {
@@ -327,6 +330,7 @@ class PngImageFile extends ImageFile {
         offset: position,
       },
     ];
+    return true;
   }
 
   override verify(): void {
