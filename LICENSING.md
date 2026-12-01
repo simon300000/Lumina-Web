@@ -29,3 +29,13 @@ Changes to subtree code are recorded in Git after each import commit:
 - 2026-12-02: `native/lumina-svg-core` — moved the projection and hole-compensation algorithms out of the
   pybind11 bindings (`src/coordinate_projection*`, `src/hole_compensation*`, `CMakeLists.txt`) so that the
   WebAssembly binding can share them. The algorithms are unchanged.
+- 2026-12-02: `native/lumina-svg-core` — added `src/rounding_real.h`, which lets the WebAssembly build limit
+  three rounding and threshold steps to double (native builds still use long double). Replaced recursion over
+  paint groups and nested rings with heap stacks in `src/geometry_kernel.cpp`, `src/coordinate_projection.cpp`
+  and `src/canonical_boundary.h`, with the same order of work, because browser call stacks are small.
+
+Submodules are not changed. Build scripts apply patches only to copies in `build/`:
+
+- `svg-core`: the two patches in `native/lumina-svg-core/patches/`, then
+  `native/wasm/svg-core/patches/lunasvg-iterative-tree.patch` (2026-12-02; MIT, like LunaSVG), which replaces
+  recursion over the element tree with heap stacks.

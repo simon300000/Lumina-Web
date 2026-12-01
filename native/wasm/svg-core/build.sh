@@ -19,6 +19,8 @@ prepare() { # submodule revision patch
 }
 rm -rf "$out" "$work"; mkdir -p "$out"
 prepare lunasvg 59690a23981489acc3f73b8db229ef57bb69c544 lunasvg-paint-recorder.patch
+(cd "$deps/lunasvg" && GIT_CEILING_DIRECTORIES="$deps" \
+  git apply "$root/native/wasm/svg-core/patches/lunasvg-iterative-tree.patch")
 prepare Clipper2 21ebba05db8894f0c7217ad35ea518080f324946 clipper2-svg-miter-fallback.patch
 
 flags="-ffile-prefix-map=$root=."

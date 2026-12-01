@@ -38,17 +38,26 @@ void appendRing(
     parsed.paths.push_back(std::move(path));
 }
 
-void appendPolygons(const Node& node, std::vector<PolygonRings>& output) {
-    for (const auto& child : node.children) {
-        if (!child->is_hole && !child->path.empty()) {
+void appendPolygons(const Node& root, std::vector<PolygonRings>& output) {
+    // Depth first in child order, without recursion.
+    std::vector<const Node*> pending;
+    const auto addChildren = [&pending](const Node& node) {
+        for (auto child = node.children.rbegin(); child != node.children.rend(); ++child)
+            pending.push_back(child->get());
+    };
+    addChildren(root);
+    while (!pending.empty()) {
+        const auto& node = *pending.back();
+        pending.pop_back();
+        if (!node.is_hole && !node.path.empty()) {
             std::vector<const Path*> holes;
-            for (const auto& hole : child->children) {
+            for (const auto& hole : node.children) {
                 if (hole->is_hole && !hole->path.empty())
                     holes.push_back(&hole->path);
             }
-            output.push_back({&child->path, std::move(holes)});
+            output.push_back({&node.path, std::move(holes)});
         }
-        appendPolygons(*child, output);
+        addChildren(node);
     }
 }
 

@@ -985,6 +985,20 @@ struct CanonicalNode {
   PathOf<Coord> path;
   bool is_hole = false;
   std::vector<std::unique_ptr<CanonicalNode>> children;
+
+  CanonicalNode() = default;
+  CanonicalNode(CanonicalNode&&) = default;
+  CanonicalNode& operator=(CanonicalNode&&) = default;
+  // Take deeper children out first, so that destructors do not recurse.
+  ~CanonicalNode() {
+    std::vector<std::unique_ptr<CanonicalNode>> pending = std::move(children);
+    while (!pending.empty()) {
+      const auto node = std::move(pending.back());
+      pending.pop_back();
+      for (auto& child : node->children) pending.push_back(std::move(child));
+      node->children.clear();
+    }
+  }
 };
 
 // Rebuild shell/hole nesting from containment and parity: a ring directly

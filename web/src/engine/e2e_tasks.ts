@@ -37,6 +37,35 @@ const tasks = {
     const results = await context.map("e2e.add", payloads, (item) => [item.a.buffer as ArrayBuffer]);
     return { threads: context.threads, values: results.map((result) => result[0]) };
   },
+  /** Analyzes an SVG with svg-core in this Worker and returns a hash of the complete result. */
+  "e2e.svgCore": async () => async (
+    payload: { svg: string; replayThreads?: string },
+    context: TaskContext,
+  ) => {
+    const core = await import("../wasm/svg_core");
+    await core.initSvgCore({ threads: context.threads });
+    core.setSvgCoreEnv("LUMINA_SVG_REPLAY_THREADS", payload.replayThreads ?? null);
+    const started = performance.now();
+    const result = core.analyzeSvg(new TextEncoder().encode(payload.svg), 100, 0.02);
+    const milliseconds = performance.now() - started;
+    const parts: Uint8Array[] = [];
+    for (const collection of [result.raw, result.visible, result.silhouette, result.unprintableFragments]) {
+      for (const value of Object.values(collection)) {
+        if (ArrayBuffer.isView(value)) parts.push(new Uint8Array(value.buffer, value.byteOffset, value.byteLength));
+      }
+    }
+    const digest = await crypto.subtle.digest("SHA-256", await new Blob(parts as BlobPart[]).arrayBuffer());
+    return {
+      status: result.status,
+      reason: result.reasonCode,
+      workers: result.replayWorkerCount,
+      threads: context.threads,
+      isolated: crossOriginIsolated,
+      milliseconds,
+      memoryBytes: core.svgCoreMemoryBytes(),
+      hash: Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join(""),
+    };
+  },
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {
     const writer = await openFileWriter();
