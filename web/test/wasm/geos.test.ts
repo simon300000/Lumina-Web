@@ -198,10 +198,12 @@ test("except clauses also work after an error crossed a Worker boundary", () => 
     [caught(() => bowtie.buffer(Infinity)), ValueError],
     [caught(() => g.multipolygons([bowtie, new g.Point(0, 0)])), PyTypeError],
     [caught(() => g.multipoints([bowtie])), PyTypeError],
-    // A bug: an argument that is not a geometry.
-    [caught(() => g.unionAll([{} as g.Geometry])), TypeError],
-    [caught(() => (null as unknown as g.Point).x), TypeError],
+    [caught(() => g.unionAll([{} as g.Geometry])), PyTypeError],
+    [caught(() => (null as unknown as g.Point).x), TypeError], // a bug
   ] as const;
+  expect(caught(() => g.unionAll([{} as g.Geometry])).message).toBe(
+    "One of the arguments is of incorrect type. Please provide only Geometry objects.",
+  );
   for (const [error, type] of cases) {
     for (const item of [error, deserializeError(structuredClone(serializeError(error)))]) {
       expect([item.name, item.message]).toEqual([error.name, error.message]);

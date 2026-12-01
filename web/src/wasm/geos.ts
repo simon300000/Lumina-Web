@@ -701,7 +701,7 @@ function measure(geometry: MaybeGeometry, size: Cursor): void {
   } else if (geometry instanceof CoordinateGeometry) {
     size.coords += geometry.xy.length;
   } else {
-    throw new TypeError("One of the arguments is of incorrect type. Please provide only Geometry objects.");
+    throw new PyTypeError("One of the arguments is of incorrect type. Please provide only Geometry objects.");
   }
 }
 
