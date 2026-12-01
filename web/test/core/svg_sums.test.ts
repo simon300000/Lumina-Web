@@ -11,6 +11,7 @@ import { NativeSvgInternalError, NativeSvgInvalidError } from "../../src/core/er
 import { type NativeSvgModule, analyzeNativeSvg } from "../../src/core/native_svg_adapter";
 import { type HoleCompensationKernel, compensateSvgRegions } from "../../src/core/svg_hole_compensation";
 import { ValueError } from "../../src/engine/errors";
+import { addReduceat } from "../../src/lib/np_reduce";
 import { Polygon, initGeos } from "../../src/wasm/geos";
 import { SMALL, load } from "../wasm/svg_core_cases";
 import type { ReferenceAnalysis, ReferenceCollection } from "../wasm/svg_core_compare";
@@ -23,6 +24,7 @@ type StoredCollection = Omit<ReferenceCollection, "rgba_f64" | "contributor_weig
 
 const fixture = load<{
   numpy: string;
+  reduceat: { name: string; shape: [number, number]; starts: number[]; values: string[]; result: string[] }[];
   decisions: { name: string; raw: StoredCollection; visible: StoredCollection; error: [string, string, string | null] | null }[];
   rings: { points: number; scale: number; order_depends_on_sum: boolean; ring: string[]; output: string[] }[];
 }>(SMALL, "sums.json.gz");
@@ -75,6 +77,15 @@ function decide(raw: StoredCollection, visible: StoredCollection): [string, stri
 }
 
 describe("NumPy sums", () => {
+  // Added after the port used addReduceat(). It compares the references above with all bits.
+  it("gives the same bits for add.reduceat", () => {
+    const results = fixture.reduceat.map((test) => [test.name, Array.from(
+      addReduceat(Float64Array.from(test.values, number), test.starts, test.shape[1]), hex)]);
+    expect(results.length).toBe(51);
+    expect(results.flatMap(([, values]) => values).length).toBe(453);
+    expect(results).toEqual(fixture.reduceat.map((test) => [test.name, test.result]));
+  });
+
   it.each(["weights", "rgb", "special", "several"])("makes the same %s decisions", (group) => {
     const cases = fixture.decisions.filter((test) => test.name.startsWith(`${group}/`));
     expect(cases.length).toBeGreaterThan(4);
