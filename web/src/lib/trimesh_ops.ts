@@ -282,7 +282,13 @@ export function extrudePolygon(polygon: Polygon | null, height: number): Trimesh
     cursor += ring.length;
     ringEnds.push(cursor / 2);
   }
-  const faces = triangulateFloat64(flat, ringEnds);
+  const prism = extrudeTriangulation(flat, triangulateFloat64(flat, ringEnds), height);
+  // Trimesh(process=True) merges vertices and records it in the metadata.
+  return mergeVertices(new Trimesh(prism.vertices, prism.faces, { processed: true }));
+}
+
+/** `trimesh.creation.extrude_triangulation` with `process=False`. Can reverse `faces` in place. */
+export function extrudeTriangulation(flat: Float64Array, faces: Uint32Array, height: number): Trimesh {
   if (Math.abs(height) < 1e-8) throw new ValueError("Height must be nonzero!");
 
   // Make the first faces agree with the extrusion direction.
@@ -324,6 +330,5 @@ export function extrudePolygon(polygon: Polygon | null, height: number): Trimesh
     ], 3 * base);
     allFaces.set([3, 1, 2, 2, 1, 0].map((corner) => base + corner), 2 * faces.length + 6 * index);
   });
-  // Trimesh(process=True) merges vertices and records it in the metadata.
-  return mergeVertices(new Trimesh(vertices, allFaces, { processed: true }));
+  return new Trimesh(vertices, allFaces);
 }

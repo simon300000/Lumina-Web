@@ -127,19 +127,22 @@ interface PhysicalLayerSlab {
 
 // ---------------------------------------------------------- integer arithmetic
 
+type Int = number | bigint;
+
 /**
  * NumPy int64 `a * b + c * d`. Print-grid coordinates normally stay below
  * 2^24, so doubles are exact. Larger products use BigInt with int64 wrapping.
  */
-function sumOfProducts(a: number, b: number, c: number, d: number): number {
-  const first = a * b;
-  const second = c * d;
+function sumOfProducts(a: Int, b: Int, c: Int, d: Int): number {
+  const first = Number(a) * Number(b);
+  const second = Number(c) * Number(d);
   if (Math.abs(first) <= 2 ** 52 && Math.abs(second) <= 2 ** 52) return first + second;
   return Number(BigInt.asIntN(64, BigInt(a) * BigInt(b) + BigInt(c) * BigInt(d)));
 }
 
-const cross = (ax: number, ay: number, bx: number, by: number): number => sumOfProducts(ax, by, -ay, bx);
-const dot = (ax: number, ay: number, bx: number, by: number): number => sumOfProducts(ax, bx, ay, by);
+export const int64Cross = (ax: Int, ay: Int, bx: Int, by: Int): number => sumOfProducts(ax, by, -ay, bx);
+export const int64Dot = (ax: Int, ay: Int, bx: Int, by: Int): number => sumOfProducts(ax, bx, ay, by);
+export const int64Abs = (value: Int): number => Math.abs(Number(value));
 
 /** `np.rint`. */
 function rint(value: number): number {
@@ -150,17 +153,17 @@ function rint(value: number): number {
   return floor % 2 === 0 ? floor : floor + 1;
 }
 
-function signedTwiceTriangle(units: Float64Array, faces: ArrayLike<number>, face: number): number {
+export function signedTwiceTriangle(units: Float64Array, faces: ArrayLike<number>, face: number): number {
   const a = faces[3 * face]! * 2;
   const b = faces[3 * face + 1]! * 2;
   const c = faces[3 * face + 2]! * 2;
-  return cross(
+  return int64Cross(
     units[b]! - units[a]!, units[b + 1]! - units[a + 1]!,
     units[c]! - units[a]!, units[c + 1]! - units[a + 1]!,
   );
 }
 
-function signedTwiceRingArea(ring: Float64Array): number {
+export function signedTwiceRingArea(ring: Float64Array): number {
   let total = 0;
   for (let i = 0; i < ring.length; i += 2) {
     const next = (i + 2) % ring.length;
@@ -201,7 +204,7 @@ function coordinateIds(units: Float64Array): { ids: Uint32Array; order: Uint32Ar
 // ------------------------------------------------------- contacts between rings
 
 /** Insert exact point contacts into every ring segment they lie on. */
-function ringWithContactNodes(ring: Float64Array, contacts: ReadonlyMap<string, readonly [number, number]>): Float64Array {
+export function ringWithContactNodes(ring: Float64Array, contacts: ReadonlyMap<string, readonly [number, number]>): Float64Array {
   if (contacts.size === 0) return ring;
   const output: number[] = [];
   for (let i = 0; i < ring.length; i += 2) {
@@ -216,8 +219,8 @@ function ringWithContactNodes(ring: Float64Array, contacts: ReadonlyMap<string, 
     for (const point of contacts.values()) {
       const relativeX = point[0] - startX;
       const relativeY = point[1] - startY;
-      const projection = dot(relativeX, relativeY, deltaX, deltaY);
-      if (cross(relativeX, relativeY, deltaX, deltaY) === 0 && projection > 0 && projection < squaredLength) {
+      const projection = int64Dot(relativeX, relativeY, deltaX, deltaY);
+      if (int64Cross(relativeX, relativeY, deltaX, deltaY) === 0 && projection > 0 && projection < squaredLength) {
         interior.push({ projection, point });
       }
     }
@@ -280,7 +283,7 @@ function polygonParts(geometry: Geometry): Polygon[] {
   return parts;
 }
 
-function indexedPolygonAreaMm2(polygon: IndexedPolygon, gridMm: number): number {
+export function indexedPolygonAreaMm2(polygon: IndexedPolygon, gridMm: number): number {
   let twiceAreaUnits = Math.abs(signedTwiceRingArea(polygon.exteriorUnits));
   twiceAreaUnits -= polygon.holeUnits.reduce((total, ring) => total + Math.abs(signedTwiceRingArea(ring)), 0);
   if (!Number.isFinite(twiceAreaUnits) || twiceAreaUnits <= 0) {
@@ -307,7 +310,7 @@ function reversedRing(ring: Float64Array): Float64Array {
   return out;
 }
 
-function orientedPolygonRings(polygon: IndexedPolygon): Float64Array[] {
+export function orientedPolygonRings(polygon: IndexedPolygon): Float64Array[] {
   return [polygon.exteriorUnits, ...polygon.holeUnits].map((ring, index) => {
     const signedArea = signedTwiceRingArea(ring);
     if (signedArea === 0 || !Number.isFinite(signedArea)) {
@@ -374,7 +377,7 @@ function expectedBoundaryKeys(vertices: CapVertices, ringEnds: readonly number[]
 }
 
 /** Return the noded ring arc represented by one triangulator edge. */
-function straightRingChain(
+export function straightRingChain(
   vertices: CapVertices, ringEnds: readonly number[], startIndex: number, endIndex: number,
 ): number[] | null {
   const { units, ids } = vertices;
@@ -382,7 +385,7 @@ function straightRingChain(
   const startY = units[2 * startIndex + 1]!;
   const deltaX = units[2 * endIndex]! - startX;
   const deltaY = units[2 * endIndex + 1]! - startY;
-  const squaredLength = dot(deltaX, deltaY, deltaX, deltaY);
+  const squaredLength = int64Dot(deltaX, deltaY, deltaX, deltaY);
   let ringStart = 0;
   for (const ringEnd of ringEnds) {
     const size = ringEnd - ringStart;
@@ -404,9 +407,9 @@ function straightRingChain(
             const vertex = ringStart + ((((first + i * step) % size) + size) % size);
             const relativeX = units[2 * vertex]! - startX;
             const relativeY = units[2 * vertex + 1]! - startY;
-            const projection = dot(relativeX, relativeY, deltaX, deltaY);
+            const projection = int64Dot(relativeX, relativeY, deltaX, deltaY);
             if (
-              cross(relativeX, relativeY, deltaX, deltaY) !== 0
+              int64Cross(relativeX, relativeY, deltaX, deltaY) !== 0
               || projection < 0 || projection > squaredLength || projection <= previous
             ) {
               break;
@@ -576,7 +579,7 @@ function orientedCapBoundaryEdges(faces: Uint32Array, vertexCount: number): Uint
 }
 
 /** Orient and validate one cap without building a 3D fallback. */
-function validateCapIndices(
+export function validateCapIndices(
   vertices: CapVertices, capFaces: Uint32Array, ringEnds: readonly number[],
   expectedAreaMm2: number, coordinateAliasCount: number,
 ): ValidatedCap {
@@ -655,7 +658,7 @@ export function expandWriterDegenerateCapFaces(vertices: CapVertices, capFaces: 
       const [first, second] = corners.filter((_, index) => index !== position) as [number, number];
       const middleX = units[2 * middle]!;
       const middleY = units[2 * middle + 1]!;
-      if (dot(
+      if (int64Dot(
         middleX - units[2 * first]!, middleY - units[2 * first + 1]!,
         middleX - units[2 * second]!, middleY - units[2 * second + 1]!,
       ) > 0) continue;
@@ -664,10 +667,10 @@ export function expandWriterDegenerateCapFaces(vertices: CapVertices, capFaces: 
         const opposite = oppositeVertex(output, adjacent, first, second);
         const replacement = [first, middle, opposite, middle, second, opposite];
         if (isDegenerate(replacement, 0) || isDegenerate(replacement, 1)) continue;
-        const before = Math.abs(signedTwiceTriangle(units, output, adjacent))
-          + Math.abs(signedTwiceTriangle(units, output, zeroFace));
-        const after = Math.abs(signedTwiceTriangle(units, replacement, 0))
-          + Math.abs(signedTwiceTriangle(units, replacement, 1));
+        const before = int64Abs(signedTwiceTriangle(units, output, adjacent))
+          + int64Abs(signedTwiceTriangle(units, output, zeroFace));
+        const after = int64Abs(signedTwiceTriangle(units, replacement, 0))
+          + int64Abs(signedTwiceTriangle(units, replacement, 1));
         if (before === after) return { adjacent, replacement };
       }
     }
@@ -883,8 +886,8 @@ export function removeRedundantRingUnits(units: Float64Array): Float64Array {
       const incomingY = y - output[previous + 1]!;
       const outgoingX = output[following]! - x;
       const outgoingY = output[following + 1]! - y;
-      const removable = cross(incomingX, incomingY, outgoingX, outgoingY) === 0
-        && dot(incomingX, incomingY, -outgoingX, -outgoingY) <= 0;
+      const removable = int64Cross(incomingX, incomingY, outgoingX, outgoingY) === 0
+        && int64Dot(incomingX, incomingY, -outgoingX, -outgoingY) <= 0;
       if (!removable) kept.push(x, y);
     }
     if (kept.length === output.length || kept.length < 6) break;
