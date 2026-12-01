@@ -8,6 +8,12 @@ is the result of the same function with only the table in Python. Both were save
 - `same`: both are equal on this computer. Another computer can still replace a type;
 - `system`: the type comes from a file of this computer, so it is not a reference for other computers.
 
+Comparison rule: for every extension that the product uses, the web version must return `original`, from the fixed
+macOS environment and its /etc/apache2/mime.types. The project lead chose macOS as the reference platform after
+the first web results were known. This data was not changed for that. The other names are kept but not compared;
+they are listed in web/test/services_feedback_oracle.test.ts. Windows, Linux and a macOS without this file are
+not confirmed.
+
 The whole list of affected extensions is written to build/oracle and not committed.
 """
 from __future__ import annotations

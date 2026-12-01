@@ -19,6 +19,7 @@ import {
 import { generateIndexMarkdown, generateSummaryText } from "../src/api/feedback_index";
 import { packMaterials } from "../src/api/feedback_materials_bundle";
 import { guessMime } from "../src/api/feedback_mime";
+import { SUPPORTED_UPLOAD_IMAGE_EXTENSIONS } from "../src/api/file_bridge";
 import { setFeedbackLutPathResolver } from "../src/api/feedback_ports";
 import { type PyDict, dumpIndented } from "../src/api/feedback_python";
 import { reserveTicketId, ticketDirFor, ticketDirFromId } from "../src/api/feedback_ticket";
@@ -107,25 +108,43 @@ describe("times, IDs and settings", () => {
     }
   });
 
-  it.each(mime.results.filter(({ source }) => source === "same"))("type of $group/$name", ({ name, original }) => {
-    expect(guessMime(name)).toBe(original);
-  });
+  // Rule for MIME types, written before the table of the web version was changed:
+  // - The reference is the fixed macOS environment of this project, including the /etc/apache2/mime.types that it
+  //   reads (`mime.json`, made without any changes to `mimetypes`). macOS was chosen as the reference platform
+  //   by the project lead AFTER the first web results and their differences were known. It is a decision, and not
+  //   something that the comparison shows. The reference data was not changed for it.
+  // - Every name with an extension that the product can give to an attachment must have the type in `original`,
+  //   whether it comes from Python or from the system file. That is every name that is not listed below.
+  // - These names are outside the product, so the web version has no types for them. They stay in the data and are
+  //   shown as skipped. They are not compared, so they do not count as passed. The .pdf, .tgz and .tar.gz names
+  //   were compared before the table was limited to the product; the others were already skipped.
+  // Windows, Linux and a macOS without this file are not confirmed.
+  const OUTSIDE_PRODUCT = [
+    "other_files/original.stl", "other_files/original.obj", "other_files/original.log", "other_files/original.pdf",
+    "other_files/original.xlsx", "other_files/original.xyz", "samples/a.tar.gz", "samples/a.tgz", "samples/a.xyz",
+    "samples/文件.pdf",
+  ];
+  const isOutside = ({ group, name }: { group: string; name: string }) => OUTSIDE_PRODUCT.includes(`${group}/${name}`);
 
-  // NOT CONFIRMED. These results come from a type file of the computer that made the references. The comparison
-  // of types is not complete until there is a decision about them, so do not count it as passed.
-  it.skip.each(mime.results.filter(({ source }) => source !== "same"))(
-    "NOT CONFIRMED, depends on system files: type of $group/$name",
+  it.each(mime.results.filter((item) => !isOutside(item)))(
+    "type of $group/$name is $original",
     ({ name, original }) => expect(guessMime(name)).toBe(original),
   );
 
-  it("counts the types that are not confirmed", () => {
-    const names = mime.results.filter(({ source }) => source === "system").map(({ group, name }) => `${group}/${name}`);
+  it.skip.each(mime.results.filter(isOutside))(
+    "NOT COMPARED, outside the product: type of $group/$name",
+    ({ name, original }) => expect(guessMime(name)).toBe(original),
+  );
+
+  it("compares the type of every extension that the product uses", () => {
+    expect(mime.results.filter(isOutside).map(({ group, name }) => `${group}/${name}`)).toEqual(OUTSIDE_PRODUCT);
     expect(mime.results.length).toBe(78);
-    expect(names).toEqual([
-      "original_image/original.webp", "other_files/original.stl", "other_files/original.obj",
-      "other_files/original.log", "other_files/original.xlsx", "other_files/original.xyz", "samples/a.webp",
-      "samples/a.xyz",
-    ]);
+    expect(mime.results.length - OUTSIDE_PRODUCT.length).toBe(68);
+    const images = mime.results.filter(({ group }) => group === "original_image").map(({ name }) => name);
+    expect(images).toEqual([...SUPPORTED_UPLOAD_IMAGE_EXTENSIONS].sort().map((item) => `original${item}`));
+    // The only product type that comes from the system file.
+    expect(mime.results.filter((item) => item.source === "system" && !isOutside(item)).map(({ name }) => name))
+      .toEqual(["original.webp", "a.webp"]);
   });
 
   it("reads download URLs", () => {
@@ -298,17 +317,6 @@ describe("attachment collection", () => {
     });
   });
 
-  // These types come from a type file of the computer that made the references.
-  const dependsOnSystem = (image: object) => "filename" in image && mime.results.some(
-    ({ name, source }) => name === image.filename && source === "system",
-  );
-
-  for (const { name, result } of collection.cases) {
-    if (dependsOnSystem(result.original_image)) {
-      it.todo(`NOT CONFIRMED, depends on system files: mime_type of ${name}`);
-    }
-  }
-
   it.each(collection.cases)("$name", async ({ context, direct, files, result }) => {
     const store = new SessionStore();
     for (const [session, filename] of Object.entries(collection.session_files)) {
@@ -317,13 +325,7 @@ describe("attachment collection", () => {
     const directory = await makeTicket();
     const payload: PyDict = { ticket_id: "t", context, ...(direct ? { attachments: { original_image: direct } } : {}) };
     const collected = await collectSyncAttachments(directory, payload, fileRegistry, store);
-    if (!dependsOnSystem(result.original_image)) expect(collected).toEqual(result);
-    else {
-      // Everything except `mime_type`, which is listed as a todo above.
-      const { mime_type: _expected, ...image } = result.original_image;
-      const { mime_type: _actual, ...collectedImage } = collected.original_image;
-      expect({ ...collected, original_image: collectedImage }).toEqual({ ...result, original_image: image });
-    }
+    expect(collected).toEqual(result);
     expect(await attachmentTexts(directory)).toEqual(files);
   });
 
