@@ -101,19 +101,87 @@
 // Interface: a determinant for 3x3 matrices only, det3(m) with 9 values in row order, in
 // web/src/lib/det3.ts. There is no general det, slogdet or LU. geos's flipsWinding() passes
 // matrix[:3, :3] to it and keeps its own checks before that.
-import { describe, expect, it } from 'vitest';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { det3 } from '../../src/lib/det3.ts';
 import { fixtureJson } from './fixtures.ts';
+
+const saved = fixtureJson('det.json');
+
+interface Case {
+  matrix: string[];
+  det: string;
+  flips: boolean;
+  cofactor_differs: boolean;
+}
+
+/** "f64:" and 16 hex digits */
+const f64 = (text: string): number => Buffer.from(text.slice(4), 'hex').readDoubleBE();
+
+const all: [group: string, name: string, c: Case][] = [
+  ...saved.geos_120.cases.map((c: Case, i: number) => ['geos_120', String(i), c]),
+  ['inf_twice', 'inf_twice', saved.inf_twice],
+  ...saved.product.flatMap((p: any) => p.calls.map((c: Case, i: number) => ['product', `${p.name}${i ? ` (${i})` : ''}`, c])),
+];
 
 describe('numpy.linalg.det references', () => {
   it('contain all geos cases and the known differences of the cofactor formula', () => {
-    const { geos_120: geos, inf_twice: infTwice, product } = fixtureJson('det.json');
+    const { geos_120: geos, inf_twice: infTwice, product } = saved;
     expect(geos.cases).toHaveLength(120);
     expect(geos.cases.filter((c: any) => c.cofactor_differs)).toHaveLength(44);
     expect(infTwice).toMatchObject({ flips: true, cofactor_differs: true });
     expect(new Set(product.flatMap((p: any) => p.calls.map((c: any) => JSON.stringify(c.seen)))).size).toBe(1);
+    expect(all.length).toBe(121 + product.reduce((n: number, p: any) => n + p.calls.length, 0));
   });
 });
 
+/** Everything is also written to the file DET_REPORT, with the largest differences. */
+const results: Record<string, any>[] = [];
+
 describe('det3', () => {
-  it.todo('matches numpy.linalg.det and flips_winding');
+  it.each(all)('%s %s', (group, name, c) => {
+    const matrix = c.matrix.map(f64);
+    const before = [...matrix];
+    const reference = f64(c.det);
+    const det = det3(matrix);
+    const abs = Math.abs(det - reference);
+    const failures: string[] = [];
+    if (det < 0 !== c.flips) failures.push(`det < 0 is ${det < 0} instead of ${c.flips}`);
+    const same = det === reference || (Number.isNaN(det) && Number.isNaN(reference));
+    const within = Number.isFinite(det) && Number.isFinite(reference) && (abs <= 1e-12 || abs <= 1e-12 * Math.abs(reference));
+    if (!same && !within) failures.push(`det is ${det} instead of ${reference}`);
+    if (!matrix.every((v, i) => Object.is(v, before[i]))) failures.push('the input was changed');
+    // JSON has no NaN, infinities or -0
+    const text = (v: number) => (Object.is(v, -0) ? '-0' : String(v));
+    results.push({
+      group, name, failures, port: text(det), reference: text(reference), identical: Object.is(det, reference),
+      abs: text(abs), rel: reference === 0 ? null : text(abs / Math.abs(reference)), flips: c.flips,
+      port_is_zero: det === 0, reference_is_zero: reference === 0, cofactor_differs: c.cofactor_differs,
+    });
+    expect(failures).toEqual([]);
+  });
+});
+
+afterAll(() => {
+  const path = process.env.DET_REPORT;
+  if (!path) return;
+  const summary = Object.fromEntries(['geos_120', 'inf_twice', 'product'].map((group) => {
+    const entries = results.filter((r) => r.group === group);
+    const count = (test: (r: any) => boolean) => entries.filter(test).length;
+    const largest = (key: string) => entries.filter((r) => r[key] !== null && Number.isFinite(Number(r[key])))
+      .reduce((best: any, r) => (best && Number(best[key]) >= Number(r[key]) ? best : r), undefined);
+    const brief = (r: any, key: string) => r && { name: r.name, [key]: r[key], port: r.port, reference: r.reference };
+    return [group, {
+      total: entries.length, failed: count((r) => r.failures.length > 0),
+      wrong_sign: count((r) => r.failures.some((f: string) => f.startsWith('det < 0'))),
+      wrong_value: count((r) => r.failures.some((f: string) => f.startsWith('det is'))),
+      identical: count((r) => r.identical),
+      zero_in_one_result_only: count((r) => r.port_is_zero !== r.reference_is_zero),
+      largest_abs: brief(largest('abs'), 'abs'), largest_rel: brief(largest('rel'), 'rel'),
+    }];
+  }));
+  mkdirSync(dirname(path), { recursive: true });
+  // "wx": never overwrites an earlier report
+  writeFileSync(path, JSON.stringify({ summary, results }, null, 1), { flag: 'wx' });
 });
