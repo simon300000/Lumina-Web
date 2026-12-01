@@ -18,6 +18,8 @@ Under AGPL section 7(b), keep this attribution in source notices and in the soft
 | `third_party/lunasvg/`, `Clipper2/`, `spdlog/`, `geos/`, `earcut.hpp/`, `expat/`, `opencv*/`, `emsdk/` | submodule commits | See each component's license files |
 | `native/wasm/expat/binding.c`, `native/wasm/expat/python_codecs.h`, `web/src/lib/element_tree.ts` | partly from CPython `v3.12.16` | AGPL-3.0-only AND PSF-2.0 (`native/wasm/expat/LICENSE.cpython`) |
 
+Files in `web/src/lib/` that are ported from other projects name their source, and the license texts are next to them.
+
 Archives (not in Git) are pinned by URL and SHA-256 in the build scripts; npm packages are pinned in the lockfiles.
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
