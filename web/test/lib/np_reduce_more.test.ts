@@ -126,7 +126,7 @@ test.each(["float64", "float32"])("cross of %s vectors", (type) => {
 
 test("cross with the second vector broadcast, and zero results of collinear points", () => {
   const a = Float64Array.of(1, 0, 0, 0, 1, 0);
-  expect([...cross(a, Float64Array.of(0, 0, 1))]).map((x) => x + 0)).toEqual([0, -1, 0, 1, 0, 0]);
+  expect([...cross(a, Float64Array.of(0, 0, 1))].map((x) => x + 0)).toEqual([0, -1, 0, 1, 0, 0]);
   expect([...cross(Float64Array.of(0.1, 0.2, 0.3), Float64Array.of(0.2, 0.4, 0.6))].every((x) => x === 0)).toBe(true);
 });
 
