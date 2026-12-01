@@ -4,7 +4,82 @@
 // ni_measure.c (find_objects) and ni_morphology.c (Euclidean feature transform). Only what upstream uses.
 // OpenCV's connectedComponents numbers components differently; use web/src/wasm/opencv.ts for that.
 
+import { MemoryError, registerError } from '../engine/errors.ts';
+import { NARROW_MAX, NarrowArray, WideArray } from './label_limits.ts';
+
 export type Shape3 = readonly [number, number, number];
+
+/** Float64Array only if the values might not fit in int32. This says nothing about SciPy's type. */
+export type IntegerArray = Int32Array | Float64Array;
+
+/**
+ * Called with the size in bytes before each new large array, and throws if the caller has no room for it.
+ * A larger copy of an array counts in full, because the old one still exists. The caller keeps the total,
+ * which also includes the input and whatever it allocates itself.
+ */
+export type ReserveMemory = (bytes: number) => void;
+
+/**
+ * numpy._core._exceptions._ArrayMemoryError. NumPy gives the class the name of its base class, so in
+ * Python its name is "MemoryError" too.
+ */
+export class ArrayMemoryError extends MemoryError {
+  constructor(shape: readonly number[], dtype: 'int32' | 'int64') {
+    const bytes = shape.reduce((a, b) => a * BigInt(b), dtype === 'int32' ? 4n : 8n);
+    super(`Unable to allocate ${sizeToString(bytes)} for an array with shape (${shape.join(', ')}) and data type ${dtype}`);
+  }
+}
+registerError('numpy._core._exceptions.MemoryError', ArrayMemoryError);
+
+/** _ArrayMemoryError._size_to_string: three digits, rounded half to even. */
+function sizeToString(bytes: bigint): string {
+  const round = (a: bigint, b: bigint): bigint => {
+    const q = a / b;
+    const twice = 2n * (a - q * b);
+    return twice > b || (twice === b && q % 2n === 1n) ? q + 1n : q;
+  };
+  let unit = Math.floor(Math.max(bytes.toString(2).length - 1, 1) / 10);
+  // Python divides as float64
+  const value = BigInt(Number(bytes));
+  if (unit > 0 && round(value, 1n << BigInt(10 * unit)) === 1024n) unit++;
+  if (unit === 0) return bytes + ' bytes';
+  const divisor = 1n << BigInt(10 * unit);
+  let decimals = 2;
+  while (decimals > 0 && round(value * 10n ** BigInt(decimals), divisor) >= 1000n) decimals--;
+  const digits = String(round(value * 10n ** BigInt(decimals), divisor));
+  const point = digits.length - decimals;
+  return `${digits.slice(0, point)}.${digits.slice(point)} ${['bytes', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB'][unit]}`;
+}
+
+type IntegerArrayType = { new (length: number): IntegerArray; readonly BYTES_PER_ELEMENT: number };
+
+/** Creates an array. `error` makes the error for an array that cannot be allocated. */
+function allocate(
+  type: IntegerArrayType,
+  length: number,
+  reserve: ReserveMemory | undefined,
+  error: () => MemoryError,
+): IntegerArray {
+  const bytes = length * type.BYTES_PER_ELEMENT;
+  if (!Number.isSafeInteger(bytes)) throw error();
+  reserve?.(bytes);
+  try {
+    return new type(length);
+  } catch (e) {
+    // The length is a valid integer, so this can only mean that the engine cannot provide the array.
+    if (e instanceof RangeError) throw error();
+    throw e;
+  }
+}
+
+/** The type that ndimage.label() chooses for its result. */
+export function labelDtype(size: number): 'int32' | 'int64' {
+  return size >= 2 ** 31 - 2 ? 'int64' : 'int32';
+}
+
+function integerType(max: number): IntegerArrayType {
+  return max <= NARROW_MAX ? NarrowArray : WideArray;
+}
 
 function checkSize(length: number, shape: readonly number[]): void {
   if (length !== shape.reduce((a, b) => a * b, 1)) throw new Error('data does not match shape ' + shape.join('x'));
@@ -12,15 +87,25 @@ function checkSize(length: number, shape: readonly number[]): void {
 
 /**
  * ndimage.label() of a 3-D mask with 6-connectivity (generate_binary_structure(3, 1)). Components are
- * numbered from 1 in the C order of their first elements.
+ * numbered from 1 in the C order of their first elements. `dtype` is the type of SciPy's result, whatever
+ * the type of `labels` is.
  */
-export function label(mask: ArrayLike<number>, shape: Shape3): { labels: Int32Array; count: number } {
+export function label(
+  mask: ArrayLike<number>,
+  shape: Shape3,
+  reserve?: ReserveMemory,
+): { labels: IntegerArray; count: number; dtype: 'int32' | 'int64' } {
   checkSize(mask.length, shape);
   const [depth, height, width] = shape;
   const plane = height * width;
-  const labels = new Int32Array(mask.length);
+  const dtype = labelDtype(mask.length);
+  // A new working label is given to elements without a selected neighbor before them. Two of those are
+  // never neighbors, so at most every second element gets one. Final labels are never larger.
+  const maxLabel = Math.ceil(mask.length / 2);
+  const type = integerType(maxLabel);
+  const labels = allocate(type, mask.length, reserve, () => new ArrayMemoryError(shape, dtype));
   // Working labels; merge[i] <= i, and equal labels have the same root.
-  let merge = new Int32Array(1024);
+  let merge = allocate(type, Math.min(1024, maxLabel + 1), reserve, () => new MemoryError());
   let next = 1;
 
   const union = (a: number, b: number): number => {
@@ -53,7 +138,9 @@ export function label(mask: ArrayLike<number>, shape: Shape3): { labels: Int32Ar
         if (west) current = current && current !== west ? union(current, west) : west;
         if (!current) {
           if (next === merge.length) {
-            const larger = new Int32Array(merge.length * 2);
+            const length = Math.min(merge.length * 2, maxLabel + 1);
+            // SciPy does not check whether this allocation failed.
+            const larger = allocate(type, length, reserve, () => new MemoryError());
             larger.set(merge);
             merge = larger;
           }
@@ -68,19 +155,19 @@ export function label(mask: ArrayLike<number>, shape: Shape3): { labels: Int32Ar
   let count = 0;
   for (let l = 1; l < next; l++) merge[l] = merge[l] === l ? ++count : merge[merge[l]];
   for (let k = 0; k < labels.length; k++) labels[k] = merge[labels[k]];
-  return { labels, count };
+  return { labels, count, dtype };
 }
 
 /**
  * ndimage.find_objects() of 3-D labels: six values per label from 1 to the largest label, the start
  * (z, y, x) and the stop (z, y, x). They are all -1 where SciPy returns None.
  */
-export function findObjects(labels: Int32Array, shape: Shape3): Int32Array {
+export function findObjects(labels: IntegerArray, shape: Shape3, reserve?: ReserveMemory): IntegerArray {
   checkSize(labels.length, shape);
   const [depth, height, width] = shape;
   let count = 0;
   for (let k = 0; k < labels.length; k++) if (labels[k] > count) count = labels[k];
-  const bounds = new Int32Array(count * 6).fill(-1);
+  const bounds = allocate(integerType(Math.max(...shape)), count * 6, reserve, () => new MemoryError()).fill(-1);
   let i = 0;
   for (let z = 0; z < depth; z++) {
     for (let y = 0; y < height; y++) {
