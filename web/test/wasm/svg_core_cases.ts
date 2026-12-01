@@ -31,6 +31,8 @@ export interface Reference {
 export const SMALL = new URL("../../../tests/fixtures/svg_core/", import.meta.url);
 /** Created by tools/oracle/gen_svg_core_boundary.py. */
 export const BOUNDARY = new URL("boundary/", SMALL);
+/** Deep and memory-heavy cases, created by tools/oracle/gen_svg_core_stress.py. */
+export const STRESS = new URL("stress/", SMALL);
 /** Not committed: run the scripts in tools/oracle to create them. */
 export const MEDIUM = new URL("../../../tests/local-data/svg_core/medium/", import.meta.url);
 export const LARGE = new URL("../../../tests/local-data/svg_core/large/", import.meta.url);

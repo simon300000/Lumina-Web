@@ -1,5 +1,5 @@
 diff --git a/source/svgelement.cpp b/source/svgelement.cpp
-index b3f6059..6a81dec 100644
+index b3f6059..c742b08 100644
 --- a/source/svgelement.cpp
 +++ b/source/svgelement.cpp
 @@ -13,6 +13,8 @@
@@ -11,7 +11,7 @@ index b3f6059..6a81dec 100644
  #include <utility>
  #include <vector>
  
-@@ -395,43 +397,108 @@ SVGNode* SVGElement::lastChild() const
+@@ -395,43 +397,149 @@ SVGNode* SVGElement::lastChild() const
      return &*m_children.back();
  }
  
@@ -46,38 +46,61 @@ index b3f6059..6a81dec 100644
 +            }
 +            continue;
          }
-+
+-    }
+ 
+-    if(!fillBoundingBox.isValid())
+-        fillBoundingBox = Rect::Empty;
+-    return fillBoundingBox;
 +        const auto element = frame.element;
 +        const Rect box = frame.box.isValid() ? frame.box : Rect::Empty;
 +        stack.pop_back();
 +        if(stack.empty())
 +            return box;
 +        stack.back().box.unite(element->localTransform().mapRect(box));
-     }
-+}
- 
--    if(!fillBoundingBox.isValid())
--        fillBoundingBox = Rect::Empty;
--    return fillBoundingBox;
-+Rect SVGElement::fillBoundingBox() const
-+{
-+    return combineChildBoundingBoxes(this, [](const SVGElement* element) {
-+        return element->fillBoundingBox();
-+    });
++    }
  }
  
- Rect SVGElement::strokeBoundingBox() const
+-Rect SVGElement::strokeBoundingBox() const
++void SVGElement::appendMarkers(std::vector<const SVGElement*>& markers) const
  {
 -    auto strokeBoundingBox = Rect::Invalid;
 -    for(const auto& child : m_children) {
 -        if(auto element = toSVGElement(child); element && !element->isHiddenElement()) {
 -            strokeBoundingBox.unite(element->localTransform().mapRect(element->strokeBoundingBox()));
--        }
--    }
--
++    if(!combinesChildBoundingBoxes())
++        return;
++    // Same elements and order as combineChildBoundingBoxes().
++    std::vector<std::pair<const SVGElement*, SVGNodeList::const_iterator>> stack;
++    stack.emplace_back(this, m_children.begin());
++    while(!stack.empty()) {
++        auto& [current, next] = stack.back();
++        if(next == current->m_children.end()) {
++            stack.pop_back();
++            continue;
+         }
++
++        auto element = toSVGElement(*next++);
++        if(element == nullptr || element->isHiddenElement())
++            continue;
++        if(element->combinesChildBoundingBoxes())
++            stack.emplace_back(element, element->m_children.begin());
++        else
++            element->appendMarkers(markers);
+     }
++}
+ 
 -    if(!strokeBoundingBox.isValid())
 -        strokeBoundingBox = Rect::Empty;
 -    return strokeBoundingBox;
++Rect SVGElement::fillBoundingBox() const
++{
++    return combineChildBoundingBoxes(this, [](const SVGElement* element) {
++        return element->fillBoundingBox();
++    });
++}
++
++Rect SVGElement::strokeBoundingBox() const
++{
 +    return combineChildBoundingBoxes(this, [](const SVGElement* element) {
 +        return element->strokeBoundingBox();
 +    });
@@ -95,18 +118,22 @@ index b3f6059..6a81dec 100644
 +
 +    // Follows chains of clip paths and masks with a heap stack. The cached boxes have the same
 +    // values at each step as with recursion, so reference cycles end in the same way.
-+    enum Step { FindClipper, ApplyClipper, FindMasker, ApplyMasker, Finished };
++    // Markers come first, in the order in which the stroke box uses them. A marker that is already
++    // being computed further down the stack does not change until this box is complete, so the
++    // stroke box reads the same values as when it computed its markers itself.
++    enum Step { FindMarkers, ApplyStroke, FindClipper, ApplyClipper, FindMasker, ApplyMasker, Finished };
 +    struct Frame {
 +        const SVGElement* element;
 +        int step;
++        std::vector<const SVGElement*> markers;
++        size_t nextMarker;
 +    };
 +
 +    std::vector<Frame> stack;
 +    const auto begin = [&stack](const SVGElement* element) {
 +        element->m_paintBoundingBox = Rect::Empty;
-+        element->m_paintBoundingBox = element->strokeBoundingBox();
-+        assert(element->m_paintBoundingBox.isValid());
-+        stack.push_back({element, FindClipper});
++        stack.push_back({element, FindMarkers, {}, 0});
++        element->appendMarkers(stack.back().markers);
 +    };
 +
 +    begin(this);
@@ -115,7 +142,20 @@ index b3f6059..6a81dec 100644
 +        const auto element = frame.element;
 +        const SVGElement* clipper = element->m_clipper;
 +        const SVGElement* masker = element->m_masker;
++        if(frame.step == FindMarkers && frame.nextMarker < frame.markers.size()) {
++            const auto marker = frame.markers[frame.nextMarker++];
++            if(!marker->m_paintBoundingBox.isValid())
++                begin(marker);
++            continue;
++        }
++
 +        switch(frame.step++) {
++        case FindMarkers:
++            break;
++        case ApplyStroke:
++            element->m_paintBoundingBox = element->strokeBoundingBox();
++            assert(element->m_paintBoundingBox.isValid());
++            break;
 +        case FindClipper:
 +            if(clipper && !clipper->m_paintBoundingBox.isValid())
 +                begin(clipper);
@@ -143,7 +183,7 @@ index b3f6059..6a81dec 100644
      return m_paintBoundingBox;
  }
  
-@@ -511,27 +578,30 @@ SVGProperty* SVGElement::getProperty(PropertyID id) const
+@@ -511,27 +619,30 @@ SVGProperty* SVGElement::getProperty(PropertyID id) const
  
  Size SVGElement::currentViewportSize() const
  {
@@ -193,7 +233,7 @@ index b3f6059..6a81dec 100644
  }
  
  void SVGElement::cloneChildren(SVGElement* parentElement) const
-@@ -542,7 +612,7 @@ void SVGElement::cloneChildren(SVGElement* parentElement) const
+@@ -542,7 +653,7 @@ void SVGElement::cloneChildren(SVGElement* parentElement) const
                      ->isGeneratedChild(child.get())) {
              continue;
          }
@@ -202,7 +242,7 @@ index b3f6059..6a81dec 100644
      }
  }
  
-@@ -567,12 +637,88 @@ std::unique_ptr<SVGNode> SVGElement::clone(bool deep) const
+@@ -567,12 +678,88 @@ std::unique_ptr<SVGNode> SVGElement::clone(bool deep) const
      return element;
  }
  
@@ -294,7 +334,7 @@ index b3f6059..6a81dec 100644
      }
  }
  
-@@ -599,10 +745,36 @@ void SVGElement::layoutElement(const SVGLayoutState& state)
+@@ -599,10 +786,36 @@ void SVGElement::layoutElement(const SVGLayoutState& state)
  
  void SVGElement::layoutChildren(SVGLayoutState& state)
  {
@@ -334,41 +374,73 @@ index b3f6059..6a81dec 100644
      }
  }
  
-@@ -615,13 +787,47 @@ void SVGElement::layout(SVGLayoutState& state)
+@@ -613,15 +826,78 @@ void SVGElement::layout(SVGLayoutState& state)
+     layoutChildren(newState);
+ }
  
- void SVGElement::renderChildren(SVGRenderState& state) const
+-void SVGElement::renderChildren(SVGRenderState& state) const
++namespace {
++
++struct SVGRenderStackEntry {
++    std::unique_ptr<SVGRenderFrame> frame;
++    SVGRenderState* state;
++    SVGNodeList::const_iterator next;
++    SVGNodeList::const_iterator end;
++};
++
++// Draws elements and markers in document order with a heap stack. A frame is finished after its
++// children, or its markers, have been drawn.
++void renderStack(std::vector<SVGRenderStackEntry> stack)
  {
 -    for(const auto& child : m_children) {
 -        if(auto element = toSVGElement(child)) {
 -            element->render(state);
-+    struct Frame {
-+        std::unique_ptr<SVGRenderFrame> ownFrame;
-+        SVGRenderState* state;
-+        SVGNodeList::const_iterator next;
-+        SVGNodeList::const_iterator end;
++    const auto push = [&stack](std::unique_ptr<SVGRenderFrame> frame) {
++        const auto state = &frame->state;
++        const auto& children = state->element()->children();
++        stack.push_back({std::move(frame), state, children.begin(), children.end()});
 +    };
 +
-+    std::vector<Frame> stack;
-+    stack.push_back({nullptr, &state, m_children.begin(), m_children.end()});
 +    while(!stack.empty()) {
-+        auto& frame = stack.back();
-+        if(frame.next == frame.end) {
-+            if(frame.ownFrame)
-+                frame.ownFrame->finish();
-+            stack.pop_back();
++        auto& entry = stack.back();
++        if(entry.frame && entry.frame->geometry) {
++            if(auto marker = entry.frame->geometry->beginNextMarker(*entry.frame)) {
++                push(std::move(marker));
++                continue;
++            }
++        } else if(entry.next != entry.end) {
++            auto element = toSVGElement(*entry.next++);
++            if(element == nullptr)
++                continue;
++            if(auto frame = element->beginRender(*entry.state))
++                push(std::move(frame));
 +            continue;
-+        }
-+
-+        auto element = toSVGElement(*frame.next++);
-+        if(element == nullptr)
-+            continue;
-+        if(auto child = element->beginRender(*frame.state)) {
-+            const auto childState = &child->state;
-+            stack.push_back({std::move(child), childState, element->m_children.begin(), element->m_children.end()});
          }
++
++        if(entry.frame)
++            entry.frame->finish();
++        stack.pop_back();
      }
  }
  
++} // namespace
++
++void SVGElement::renderChildren(SVGRenderState& state) const
++{
++    std::vector<SVGRenderStackEntry> stack;
++    stack.push_back({nullptr, &state, m_children.begin(), m_children.end()});
++    renderStack(std::move(stack));
++}
++
++void SVGElement::renderFrames(std::unique_ptr<SVGRenderFrame> frame)
++{
++    const auto state = &frame->state;
++    const auto& children = state->element()->children();
++    std::vector<SVGRenderStackEntry> stack;
++    stack.push_back({std::move(frame), state, children.begin(), children.end()});
++    renderStack(std::move(stack));
++}
++
 +std::unique_ptr<SVGRenderFrame> SVGElement::beginRender(SVGRenderState& state) const
 +{
 +    render(state);
@@ -385,15 +457,13 @@ index b3f6059..6a81dec 100644
  void SVGElement::render(SVGRenderState& state) const
  {
  }
-@@ -819,9 +1025,17 @@ Transform SVGSVGElement::localTransform() const
+@@ -819,9 +1095,15 @@ Transform SVGSVGElement::localTransform() const
  }
  
  void SVGSVGElement::render(SVGRenderState& state) const
 +{
-+    if(auto frame = beginRender(state)) {
-+        renderChildren(frame->state);
-+        frame->finish();
-+    }
++    if(auto frame = beginRender(state))
++        renderFrames(std::move(frame));
 +}
 +
 +std::unique_ptr<SVGRenderFrame> SVGSVGElement::beginRender(SVGRenderState& state) const
@@ -404,7 +474,7 @@ index b3f6059..6a81dec 100644
      LengthContext lengthContext(this);
      const Size viewportSize = {
          lengthContext.valueForLength(m_width),
-@@ -829,11 +1043,10 @@ void SVGSVGElement::render(SVGRenderState& state) const
+@@ -829,11 +1111,10 @@ void SVGSVGElement::render(SVGRenderState& state) const
      };
  
      if(viewportSize.isEmpty())
@@ -420,7 +490,7 @@ index b3f6059..6a81dec 100644
      if(isOverflowHidden()) {
          const auto clipRect = getClipRect(viewportSize);
          if(newState.recorder() && !newState.recordingSuppressed()) {
-@@ -842,14 +1055,11 @@ void SVGSVGElement::render(SVGRenderState& state) const
+@@ -842,14 +1123,11 @@ void SVGSVGElement::render(SVGRenderState& state) const
              newState->setColor(Color::White);
              newState.recordPath(PaintCommandKind::ClipBegin, clipPath,
                                  FillRule::NonZero, nullptr, this);
@@ -437,15 +507,13 @@ index b3f6059..6a81dec 100644
  }
  
  SVGRootElement::SVGRootElement(Document* document)
-@@ -956,27 +1166,37 @@ Transform SVGUseElement::localTransform() const
+@@ -956,27 +1234,35 @@ Transform SVGUseElement::localTransform() const
  }
  
  void SVGUseElement::render(SVGRenderState& state) const
 +{
-+    if(auto frame = beginRender(state)) {
-+        renderChildren(frame->state);
-+        frame->finish();
-+    }
++    if(auto frame = beginRender(state))
++        renderFrames(std::move(frame));
 +}
 +
 +std::unique_ptr<SVGRenderFrame> SVGUseElement::beginRender(SVGRenderState& state) const
@@ -484,15 +552,13 @@ index b3f6059..6a81dec 100644
      document()->endUseExpansion();
  }
  
-@@ -1127,14 +1347,20 @@ SVGGElement::SVGGElement(Document* document)
+@@ -1127,14 +1413,18 @@ SVGGElement::SVGGElement(Document* document)
  }
  
  void SVGGElement::render(SVGRenderState& state) const
 +{
-+    if(auto frame = beginRender(state)) {
-+        renderChildren(frame->state);
-+        frame->finish();
-+    }
++    if(auto frame = beginRender(state))
++        renderFrames(std::move(frame));
 +}
 +
 +std::unique_ptr<SVGRenderFrame> SVGGElement::beginRender(SVGRenderState& state) const
@@ -511,7 +577,44 @@ index b3f6059..6a81dec 100644
  }
  
  SVGDefsElement::SVGDefsElement(Document* document)
-@@ -1242,9 +1468,9 @@ SVGClipPathElement::SVGClipPathElement(Document* document)
+@@ -1204,14 +1494,13 @@ Rect SVGMarkerElement::markerBoundingBox(const Point& origin, float angle, float
+     return markerTransform(origin, angle, strokeWidth).mapRect(paintBoundingBox());
+ }
+ 
+-void SVGMarkerElement::renderMarker(SVGRenderState& state, const Point& origin, float angle, float strokeWidth) const
++std::unique_ptr<SVGRenderFrame> SVGMarkerElement::beginMarker(SVGRenderState& state, const Point& origin, float angle, float strokeWidth) const
+ {
+     if(state.hasCycleReference(this))
+-        return;
+-    SVGBlendInfo blendInfo(this);
+-    SVGRenderState newState(this, state, markerTransform(origin, angle, strokeWidth));
+-    newState.beginGroup(blendInfo);
+-    bool recordedViewportClip = false;
++        return nullptr;
++    auto frame = std::make_unique<SVGRenderFrame>(this, state, markerTransform(origin, angle, strokeWidth));
++    auto& newState = frame->state;
++    newState.beginGroup(frame->blendInfo);
+     if(isOverflowHidden()) {
+         const auto clipRect = getClipRect(markerSize());
+         if(newState.recorder() && !newState.recordingSuppressed()) {
+@@ -1220,14 +1509,11 @@ void SVGMarkerElement::renderMarker(SVGRenderState& state, const Point& origin,
+             newState->setColor(Color::White);
+             newState.recordPath(PaintCommandKind::ClipBegin, clipPath,
+                                 FillRule::NonZero, nullptr, this);
+-            recordedViewportClip = true;
++            frame->recordedViewportClip = true;
+         }
+         newState->clipRect(clipRect, FillRule::NonZero, newState.currentTransform());
+     }
+-    renderChildren(newState);
+-    if(recordedViewportClip)
+-        newState.recordBoundary(PaintCommandKind::ClipEnd, this);
+-    newState.endGroup(blendInfo);
++    return frame;
+ }
+ 
+ Transform SVGMarkerElement::localTransform() const
+@@ -1242,9 +1528,9 @@ SVGClipPathElement::SVGClipPathElement(Document* document)
      addProperty(m_clipPathUnits);
  }
  
@@ -523,7 +626,7 @@ index b3f6059..6a81dec 100644
      if(m_clipPathUnits.value() == Units::ObjectBoundingBox) {
          auto bbox = element->fillBoundingBox();
          clipBoundingBox.x = clipBoundingBox.x * bbox.w + bbox.x;
-@@ -1422,9 +1648,9 @@ Rect SVGMaskElement::maskRect(const SVGElement* element) const
+@@ -1422,9 +1708,9 @@ Rect SVGMaskElement::maskRect(const SVGElement* element) const
      return maskRect;
  }
  
@@ -535,7 +638,7 @@ index b3f6059..6a81dec 100644
      if(m_maskContentUnits.value() == Units::ObjectBoundingBox) {
          auto bbox = element->fillBoundingBox();
          maskBoundingBox.x = maskBoundingBox.x * bbox.w + bbox.x;
-@@ -1480,7 +1706,8 @@ struct UseCloneEstimate {
+@@ -1480,7 +1766,8 @@ struct UseCloneEstimate {
  struct UseCloneCacheKey {
      int32_t targetSourceIndex;
      size_t activeDepth;
@@ -545,7 +648,7 @@ index b3f6059..6a81dec 100644
  
      bool operator<(const UseCloneCacheKey& other) const
      {
-@@ -1488,7 +1715,7 @@ struct UseCloneCacheKey {
+@@ -1488,7 +1775,7 @@ struct UseCloneCacheKey {
              return targetSourceIndex < other.targetSourceIndex;
          if(activeDepth != other.activeDepth)
              return activeDepth < other.activeDepth;
@@ -554,7 +657,7 @@ index b3f6059..6a81dec 100644
      }
  };
  
-@@ -1528,12 +1755,16 @@ bool addCloneAttributeWork(const AttributeList& attributes,
+@@ -1528,12 +1815,16 @@ bool addCloneAttributeWork(const AttributeList& attributes,
  bool addCloneSubtreeWork(const SVGElement* element,
                           UseCloneEstimate& estimate)
  {
@@ -577,7 +680,7 @@ index b3f6059..6a81dec 100644
          }
      }
      return true;
-@@ -1547,148 +1778,196 @@ public:
+@@ -1547,148 +1838,196 @@ public:
  
      bool estimate(const SVGElement* root)
      {
@@ -878,7 +981,7 @@ index b3f6059..6a81dec 100644
      UseCloneEstimate m_estimate;
  };
 diff --git a/source/svgelement.h b/source/svgelement.h
-index d5d2c69..3dff342 100644
+index d5d2c69..a0323c1 100644
 --- a/source/svgelement.h
 +++ b/source/svgelement.h
 @@ -8,6 +8,9 @@
@@ -933,17 +1036,21 @@ index d5d2c69..3dff342 100644
  
      virtual void layoutElement(const SVGLayoutState& state);
      void layoutChildren(SVGLayoutState& state);
-@@ -240,6 +251,9 @@ public:
+@@ -240,6 +251,13 @@ public:
  
      void renderChildren(SVGRenderState& state) const;
      virtual void render(SVGRenderState& state) const;
 +    // Containers return a frame, and then their children are rendered without recursion. Other
 +    // elements draw themselves with render() and return null.
 +    virtual std::unique_ptr<SVGRenderFrame> beginRender(SVGRenderState& state) const;
++    // Draws the children or markers of a frame, then finishes it.
++    static void renderFrames(std::unique_ptr<SVGRenderFrame> frame);
++    // Adds the markers that the stroke bounding box needs, in the order in which it uses them.
++    virtual void appendMarkers(std::vector<const SVGElement*>& markers) const;
  
      bool isDisplayNone() const { return m_display == Display::None; }
      bool isOverflowHidden() const { return m_overflow == Overflow::Hidden; }
-@@ -317,9 +331,17 @@ template<typename T>
+@@ -317,9 +335,17 @@ template<typename T>
  inline void SVGElement::transverse(T callback)
  {
      callback(this);
@@ -964,7 +1071,7 @@ index d5d2c69..3dff342 100644
          }
      }
  }
-@@ -414,6 +436,7 @@ public:
+@@ -414,6 +440,7 @@ public:
      Transform contentTransform() const override;
      Transform localTransform() const override;
      void render(SVGRenderState& state) const override;
@@ -972,7 +1079,7 @@ index d5d2c69..3dff342 100644
  
  private:
      SVGLength m_x;
-@@ -458,7 +481,9 @@ public:
+@@ -458,7 +485,9 @@ public:
      Transform contentTransform() const final;
      Transform localTransform() const final;
      void render(SVGRenderState& state) const final;
@@ -983,7 +1090,7 @@ index d5d2c69..3dff342 100644
      const SVGNode* generatedChild() const { return m_generatedChild; }
      bool isGeneratedChild(const SVGNode* child) const
      {
-@@ -485,6 +510,7 @@ public:
+@@ -485,6 +514,7 @@ public:
      const SVGPreserveAspectRatio& preserveAspectRatio() const { return m_preserveAspectRatio; }
      const Bitmap& image() const { return m_image; }
  
@@ -991,7 +1098,7 @@ index d5d2c69..3dff342 100644
      Rect fillBoundingBox() const final;
      Rect strokeBoundingBox() const final;
      void render(SVGRenderState& state) const final;
-@@ -509,6 +535,7 @@ public:
+@@ -509,6 +539,7 @@ public:
      SVGGElement(Document* document);
  
      void render(SVGRenderState& state) const final;
@@ -999,7 +1106,16 @@ index d5d2c69..3dff342 100644
  };
  
  class SVGDefsElement final : public SVGGraphicsElement {
-@@ -550,7 +577,8 @@ public:
+@@ -532,7 +563,7 @@ public:
+ 
+     Transform markerTransform(const Point& origin, float angle, float strokeWidth) const;
+     Rect markerBoundingBox(const Point& origin, float angle, float strokeWidth) const;
+-    void renderMarker(SVGRenderState& state, const Point& origin, float angle, float strokeWidth) const;
++    std::unique_ptr<SVGRenderFrame> beginMarker(SVGRenderState& state, const Point& origin, float angle, float strokeWidth) const;
+ 
+     Transform localTransform() const final;
+ 
+@@ -550,7 +581,8 @@ public:
      SVGClipPathElement(Document* document);
  
      const SVGEnumeration<Units>& clipPathUnits() const { return m_clipPathUnits; }
@@ -1009,7 +1125,7 @@ index d5d2c69..3dff342 100644
  
      void applyClipMask(SVGRenderState& state) const;
      void applyClipPath(SVGRenderState& state) const;
-@@ -573,7 +601,7 @@ public:
+@@ -573,7 +605,7 @@ public:
      const SVGEnumeration<Units>& maskContentUnits() const { return m_maskContentUnits; }
  
      Rect maskRect(const SVGElement* element) const;
@@ -1018,11 +1134,143 @@ index d5d2c69..3dff342 100644
      void applyMask(SVGRenderState& state) const;
  
      void layoutElement(const SVGLayoutState& state) final;
+diff --git a/source/svggeometryelement.cpp b/source/svggeometryelement.cpp
+index d2dc5ee..acefd09 100644
+--- a/source/svggeometryelement.cpp
++++ b/source/svggeometryelement.cpp
+@@ -11,9 +11,9 @@ Rect SVGMarkerPosition::markerBoundingBox(float strokeWidth) const
+     return m_element->markerBoundingBox(m_origin, m_angle, strokeWidth);
+ }
+ 
+-void SVGMarkerPosition::renderMarker(SVGRenderState& state, float strokeWidth) const
++std::unique_ptr<SVGRenderFrame> SVGMarkerPosition::beginMarker(SVGRenderState& state, float strokeWidth) const
+ {
+-    m_element->renderMarker(state, m_origin, m_angle, strokeWidth);
++    return m_element->beginMarker(state, m_origin, m_angle, strokeWidth);
+ }
+ 
+ SVGGeometryElement::SVGGeometryElement(Document* document, ElementID id)
+@@ -141,17 +141,24 @@ void SVGGeometryElement::updateMarkerPositions(SVGMarkerPositionList& positions,
+ }
+ 
+ void SVGGeometryElement::render(SVGRenderState& state) const
++{
++    if(auto frame = beginRender(state))
++        renderFrames(std::move(frame));
++}
++
++// Draws the path. Its markers are drawn later by the returned frame, without recursion.
++std::unique_ptr<SVGRenderFrame> SVGGeometryElement::beginRender(SVGRenderState& state) const
+ {
+     if(isDisplayNone() || isVisibilityHidden())
+-        return;
+-    SVGBlendInfo blendInfo(this);
+-    SVGRenderState newState(this, state, localTransform());
+-    newState.beginGroup(blendInfo);
++        return nullptr;
++    auto frame = std::make_unique<SVGRenderFrame>(this, state, localTransform());
++    auto& newState = frame->state;
++    newState.beginGroup(frame->blendInfo);
+     if(m_path.isNull()) {
+         if(m_fill.isRenderable() || m_stroke.isRenderable())
+             newState.recordDeferredCapabilities();
+-        newState.endGroup(blendInfo);
+-        return;
++        frame->finish();
++        return nullptr;
+     }
+     if(newState.mode() == SVGRenderMode::Clipping) {
+         newState->setColor(Color::White);
+@@ -167,31 +174,54 @@ void SVGGeometryElement::render(SVGRenderState& state) const
+             newState->strokePath(m_path, m_strokeData, newState.currentTransform());
+         }
+ 
+-        const bool markerPathPrecisionSafe = m_markerPositions.empty()
++        frame->geometry = this;
++        frame->markerPathPrecisionSafe = m_markerPositions.empty()
+             || !newState.recorder()
+             || sourcePathMatchesRecordedFloat(this, m_path);
+-        for(const auto& markerPosition : m_markerPositions) {
+-            const auto orientType = markerPosition.element()->orient().orientType();
+-            if(newState.recorder()
+-                    && (!markerPathPrecisionSafe
+-                        || (orientType != SVGAngle::OrientType::Angle
+-                            && (strokeDirectionInputAmbiguous()
+-                                || isolatedStrokeDirectionInputAmbiguous()
+-                                || relativePathPrecisionError() > 0.0)))) {
+-                // Marker origins and automatic directions are currently
+-                // walked over Luna's float path. A marker can amplify even a
+-                // tiny source-coordinate mismatch, so only record it when the
+-                // walked path is byte-for-byte equivalent to the exact source
+-                // path used by the geometry recorder.
+-                newState.recordCapabilityIssue(
+-                    "unsupported_input_precision", this);
+-                break;
+-            }
+-            markerPosition.renderMarker(newState, m_strokeData.lineWidth());
++        return frame;
++    }
++
++    frame->finish();
++    return nullptr;
++}
++
++std::unique_ptr<SVGRenderFrame> SVGGeometryElement::beginNextMarker(SVGRenderFrame& frame) const
++{
++    auto& newState = frame.state;
++    while(frame.nextMarker < m_markerPositions.size()) {
++        const auto& markerPosition = m_markerPositions[frame.nextMarker++];
++        const auto orientType = markerPosition.element()->orient().orientType();
++        if(newState.recorder()
++                && (!frame.markerPathPrecisionSafe
++                    || (orientType != SVGAngle::OrientType::Angle
++                        && (strokeDirectionInputAmbiguous()
++                            || isolatedStrokeDirectionInputAmbiguous()
++                            || relativePathPrecisionError() > 0.0)))) {
++            // Marker origins and automatic directions are currently
++            // walked over Luna's float path. A marker can amplify even a
++            // tiny source-coordinate mismatch, so only record it when the
++            // walked path is byte-for-byte equivalent to the exact source
++            // path used by the geometry recorder.
++            newState.recordCapabilityIssue(
++                "unsupported_input_precision", this);
++            frame.nextMarker = m_markerPositions.size();
++            break;
+         }
++        if(auto marker = markerPosition.beginMarker(newState, m_strokeData.lineWidth()))
++            return marker;
+     }
++    return nullptr;
++}
+ 
+-    newState.endGroup(blendInfo);
++void SVGGeometryElement::appendMarkers(std::vector<const SVGElement*>& markers) const
++{
++    const SVGElement* last = nullptr;
++    for(const auto& markerPosition : m_markerPositions) {
++        // A path uses at most three different markers, but can use one many times.
++        if(markerPosition.element() != last)
++            markers.push_back(markerPosition.element());
++        last = markerPosition.element();
++    }
+ }
+ 
+ SVGLineElement::SVGLineElement(Document* document)
 diff --git a/source/svggeometryelement.h b/source/svggeometryelement.h
-index fa568f4..dc7e929 100644
+index fa568f4..75a70c3 100644
 --- a/source/svggeometryelement.h
 +++ b/source/svggeometryelement.h
-@@ -32,6 +32,7 @@ public:
+@@ -16,7 +16,8 @@ public:
+   float angle() const { return m_angle; }
+ 
+   Rect markerBoundingBox(float strokeWidth) const;
+-  void renderMarker(SVGRenderState &state, float strokeWidth) const;
++  std::unique_ptr<SVGRenderFrame> beginMarker(SVGRenderState &state,
++                                              float strokeWidth) const;
+ 
+ private:
+   const SVGMarkerElement *m_element;
+@@ -32,6 +33,7 @@ public:
  
    bool isGeometryElement() const final { return true; }
  
@@ -1030,6 +1278,18 @@ index fa568f4..dc7e929 100644
    Rect fillBoundingBox() const override { return m_fillBoundingBox; }
    Rect strokeBoundingBox() const override;
    void layoutElement(const SVGLayoutState &state) override;
+@@ -48,6 +50,11 @@ public:
+   void updateMarkerPositions(SVGMarkerPositionList &positions,
+                              const SVGLayoutState &state);
+   void render(SVGRenderState &state) const override;
++  std::unique_ptr<SVGRenderFrame>
++  beginRender(SVGRenderState &state) const override;
++  // Begins the next marker of a frame from beginRender(), or returns null after the last one.
++  std::unique_ptr<SVGRenderFrame> beginNextMarker(SVGRenderFrame &frame) const;
++  void appendMarkers(std::vector<const SVGElement *> &markers) const override;
+ 
+   const Path &path() const { return m_path; }
+   const SVGPaintServer &fillPaintServer() const { return m_fill; }
 diff --git a/source/svgparser.cpp b/source/svgparser.cpp
 index 1b811ce..5d3f7be 100644
 --- a/source/svgparser.cpp
@@ -1613,10 +1873,19 @@ index 1b811ce..5d3f7be 100644
  
  static RuleDataList parseStyleSheet(std::string_view input, Document* document)
 diff --git a/source/svgrenderstate.h b/source/svgrenderstate.h
-index ad3783d..db93e18 100644
+index ad3783d..da139d1 100644
 --- a/source/svgrenderstate.h
 +++ b/source/svgrenderstate.h
-@@ -194,6 +194,19 @@ private:
+@@ -11,6 +11,8 @@
+ 
+ namespace lunasvg {
+ 
++class SVGGeometryElement;
++
+ PaintTransform recordingTransformFrom(const Transform& transform);
+ PaintTransform recordingLocalTransform(
+     const SVGElement* element, const Transform& localTransform);
+@@ -194,6 +196,24 @@ private:
      size_t m_recordedGroupStart{0};
  };
  
@@ -1631,6 +1900,11 @@ index ad3783d..db93e18 100644
 +    SVGBlendInfo blendInfo;
 +    SVGRenderState state;
 +    bool recordedViewportClip{false};
++
++    // Only for a path whose markers are being drawn. Its child elements are not drawn.
++    const SVGGeometryElement* geometry{nullptr};
++    bool markerPathPrecisionSafe{false};
++    size_t nextMarker{0};
 +};
 +
  } // namespace lunasvg

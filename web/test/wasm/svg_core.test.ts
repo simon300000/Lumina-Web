@@ -31,7 +31,7 @@ import {
   projectRegionsToGrid, setSvgCoreEnv, svgCoreBuildIdentity, svgCoreBuildInfo, svgCoreMemoryBytes,
 } from "../../src/wasm/svg_core";
 import {
-  type Cases, type Reference, BOUNDARY, LARGE, MEDIUM, SMALL, exists, load, number, runAnalyze, runHoles, runRegions, svgBytes,
+  type Cases, type Reference, BOUNDARY, LARGE, MEDIUM, SMALL, STRESS, exists, load, number, runAnalyze, runHoles, runRegions, svgBytes,
 } from "./svg_core_cases";
 import {
   type Comparison, type Outcome, TOLERANCE, canonicalJson, compareAnalysis, compareRegions, toReference,
@@ -146,6 +146,11 @@ describe("svg-core", () => {
   it("makes the same decisions at rounding and threshold limits", () => {
     // Added after the Linux run, so these cases are not verified on Linux.
     checkPlatforms(BOUNDARY, ["macArm64", "macX86"]);
+  }, TIMEOUT);
+
+  it("gives the same results for deep and memory-heavy inputs", () => {
+    // Also added after the Linux run.
+    checkPlatforms(STRESS, ["macArm64", "macX86"]);
   }, TIMEOUT);
 
   // The Linux run did not include the large cases.
