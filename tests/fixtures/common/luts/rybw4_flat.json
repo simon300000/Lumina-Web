@@ -1,0 +1,362 @@
+[
+ {
+  "recipe": [
+   "White",
+   "White",
+   "White",
+   "White",
+   "White"
+  ],
+  "rgb": [
+   254,
+   254,
+   254
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "White",
+   "White",
+   "Yellow",
+   "Blue"
+  ],
+  "rgb": [
+   231,
+   236,
+   209
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "White",
+   "Red",
+   "Red",
+   "Yellow"
+  ],
+  "rgb": [
+   242,
+   167,
+   165
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "White",
+   "Yellow",
+   "White",
+   "Red"
+  ],
+  "rgb": [
+   251,
+   227,
+   176
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "White",
+   "Yellow",
+   "Blue",
+   "White"
+  ],
+  "rgb": [
+   222,
+   229,
+   192
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "White",
+   "Blue",
+   "Red",
+   "Blue"
+  ],
+  "rgb": [
+   172,
+   177,
+   225
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Red",
+   "White",
+   "White",
+   "Yellow"
+  ],
+  "rgb": [
+   243,
+   174,
+   166
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Red",
+   "White",
+   "Blue",
+   "Red"
+  ],
+  "rgb": [
+   208,
+   140,
+   175
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Red",
+   "Red",
+   "Yellow",
+   "White"
+  ],
+  "rgb": [
+   237,
+   132,
+   131
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Red",
+   "Yellow",
+   "White",
+   "Blue"
+  ],
+  "rgb": [
+   225,
+   162,
+   143
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Red",
+   "Yellow",
+   "Blue",
+   "Yellow"
+  ],
+  "rgb": [
+   218,
+   156,
+   130
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Red",
+   "Blue",
+   "Yellow",
+   "Red"
+  ],
+  "rgb": [
+   196,
+   134,
+   153
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Yellow",
+   "White",
+   "Red",
+   "White"
+  ],
+  "rgb": [
+   250,
+   216,
+   145
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Yellow",
+   "White",
+   "Blue",
+   "Blue"
+  ],
+  "rgb": [
+   204,
+   216,
+   167
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Yellow",
+   "Red",
+   "Yellow",
+   "Yellow"
+  ],
+  "rgb": [
+   248,
+   201,
+   97
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Yellow",
+   "Yellow",
+   "Red",
+   "Red"
+  ],
+  "rgb": [
+   249,
+   207,
+   96
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Yellow",
+   "Blue",
+   "White",
+   "White"
+  ],
+  "rgb": [
+   209,
+   218,
+   167
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Yellow",
+   "Blue",
+   "Yellow",
+   "Blue"
+  ],
+  "rgb": [
+   196,
+   208,
+   142
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Blue",
+   "White",
+   "Red",
+   "Yellow"
+  ],
+  "rgb": [
+   166,
+   171,
+   207
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Blue",
+   "Red",
+   "White",
+   "Red"
+  ],
+  "rgb": [
+   161,
+   145,
+   201
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Blue",
+   "Red",
+   "Blue",
+   "White"
+  ],
+  "rgb": [
+   139,
+   146,
+   213
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Blue",
+   "Yellow",
+   "Red",
+   "Blue"
+  ],
+  "rgb": [
+   154,
+   168,
+   185
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Blue",
+   "Blue",
+   "White",
+   "Yellow"
+  ],
+  "rgb": [
+   125,
+   174,
+   229
+  ],
+  "source": "synthetic"
+ },
+ {
+  "recipe": [
+   "White",
+   "Blue",
+   "Blue",
+   "Blue",
+   "Red"
+  ],
+  "rgb": [
+   98,
+   148,
+   235
+  ],
+  "source": "synthetic"
+ }
+]

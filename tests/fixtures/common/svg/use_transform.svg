@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 60 40">
+  <defs><path id="leaf" d="M0 0 Q6 -6 12 0 Q6 6 0 0Z"/><symbol id="dot" viewBox="0 0 4 4"><circle cx="2" cy="2" r="2"/></symbol></defs>
+  <g transform="translate(20 20)" fill="#28a046">
+    <use xlink:href="#leaf"/><use href="#leaf" transform="rotate(120)"/><use href="#leaf" transform="rotate(240) scale(1.2 .8)"/>
+  </g>
+  <use href="#dot" x="44" y="8" width="10" height="10" fill="#f4dc3c"/>
+  <use href="#leaf" x="40" y="30" transform="skewX(10) matrix(1 0 0 -1 0 60)" fill="#124ebe"/>
+</svg>
