@@ -5,16 +5,17 @@
 # only again when one of its inputs changes: configuring an existing build directory twice gives
 # libjpeg-turbo other settings.
 #   LUMINA_BUILD_JOBS    parallel jobs (default 6)
-#   LUMINA_OPENCV_OUT    output directory: an absolute path below build/ of this checkout, without ".", "..",
-#                        empty parts or symbolic links (default build/wasm/opencv)
 #   LUMINA_OPENCV_SIMD   ON (default) or OFF. OFF is only for measurements: its results differ from cv2
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd -P)"; root="$(cd "$here/../../.." && pwd -P)"
-out="${LUMINA_OPENCV_OUT:-$root/build/wasm/opencv}"
-# This script deletes and writes files in $out. Check the paths before anything else.
-. "$here/output_path.sh"
-check_output_path "$root" "$out" || exit 1
-check_no_links "$root" "$out" || exit 1
+out="$root/build/wasm/opencv"
+[ -z "${LUMINA_OPENCV_OUT+set}" ] || { echo "LUMINA_OPENCV_OUT is not supported; the output directory is $out" >&2; exit 1; }
+# This script deletes and writes these paths, so none of them may be a symbolic link.
+for path in "$root/build" "$root/build/wasm" "$out" \
+  "$out"/{source,cv,install,downloads,binding,opencv.stamp,opencv.mjs,opencv.wasm} \
+  "$out"/{configure,build,install,binding-configure}.log; do
+  [ ! -L "$path" ] || { echo "refusing to use a symbolic link: $path" >&2; exit 1; }
+done
 
 cd "$root"; . tools/env.sh
 OPENCV_REVISION=e4f78fbcf1a773fbed69e14500e8b734963eb585
