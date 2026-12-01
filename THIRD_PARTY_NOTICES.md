@@ -19,7 +19,7 @@ Each component keeps its own license files. Notices for the original application
 | [libwebp](https://chromium.googlesource.com/webm/libwebp) | 1.6.0, from `third_party/opencv5/3rdparty/libwebp` | WebP decoding in `imagecodec.wasm` | BSD-3-Clause (`third_party/opencv5/3rdparty/libwebp/COPYING`) |
 | [SciPy](https://github.com/scipy/scipy) | 1.18.1 (PyPI source archive) | `KDTree`, `ndimage` labels and distance transform, and `cdist` ported to TypeScript in `web/src/lib/{kdtree,label,cdist}.ts` | BSD-3-Clause ([text](web/src/lib/licenses/scipy.txt)) |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 17.0.6 behavior, ported from the copy in Emscripten 7.0.1 | `nth_element` and the helpers it uses, ported to TypeScript in `web/src/lib/kdtree.ts` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
-| [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms and random number generators ported to TypeScript in `web/src/lib/np_sort.ts` and `np_random.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median` and `percentile` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts` and `np_stats.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
