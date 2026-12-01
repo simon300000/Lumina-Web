@@ -21,6 +21,9 @@ Each component keeps its own license files. Notices for the original application
 | [rawpy](https://github.com/letmaik/rawpy) | 0.28.0 | Decoding steps and black level calculation, rewritten in `native/wasm/libraw/binding.cpp` and `web/src/wasm/libraw.ts` | MIT ([text](native/wasm/libraw/licenses/rawpy-MIT.txt)) |
 | [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) | 3.1.3 (release archive, SHA-256 in build.sh) | Lossy DNG files in `libraw.wasm`. This software is based in part on the work of the Independent JPEG Group. | IJG, BSD-3-Clause ([text](native/wasm/libraw/licenses/libjpeg-turbo.md), [IJG](native/wasm/libraw/licenses/libjpeg-turbo-README.ijg)) |
 | [zlib](https://zlib.net/) | 1.3.1 (release archive, SHA-256 in build.sh) | Deflate-compressed DNG files in `libraw.wasm` | Zlib ([text](native/wasm/libraw/licenses/zlib.txt)) |
+| [resvg](https://github.com/linebender/resvg) and the 57 other crates in `resvg.wasm` | 0.48.1; every version and SHA-256 is in [Cargo.lock](native/wasm/resvg/Cargo.lock), which matches resvg-py 0.5.0. Not changed. | High-fidelity SVG | resvg: Apache-2.0 or MIT. License and full texts of every crate: [crates.txt](native/wasm/resvg/licenses/crates.txt), written by [gen_licenses.py](native/wasm/resvg/gen_licenses.py) |
+| [resvg-py](https://github.com/baseplate-admin/resvg-py) | 0.5.0 (PyPI source archive, SHA-256 `6d3bf8e8…abcdfd46`) | Parameters, steps and messages, rewritten in `native/wasm/resvg/src/lib.rs` and `web/src/wasm/resvg.ts` | MIT ([text](native/wasm/resvg/licenses/resvg-py-MIT.txt)) |
+| [Rust standard library](https://github.com/rust-lang/rust) | 1.100.1 | Part of `resvg.wasm` | MIT or Apache-2.0, with parts under other licenses ([text](native/wasm/resvg/licenses/rust-std-COPYRIGHT.html)) |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
@@ -33,6 +36,15 @@ These packages are not part of the published site.
 | `@playwright/test` | 1.65.1 | Apache-2.0 | https://github.com/microsoft/playwright |
 | `@resvg/resvg-wasm` | 2.6.2 | MPL-2.0 | https://github.com/yisibl/resvg-js |
 | `fake-indexeddb` | 6.2.5 | Apache-2.0 | https://github.com/dumbmatter/fakeIndexedDB |
+
+Rust (MIT or Apache-2.0) builds `resvg.wasm`. `tools/setup-rust.sh` installs it only into `.toolchain/`, with
+`--no-modify-path` and without changing any profile. It downloads rustup 1.29.3 from
+https://static.rust-lang.org/rustup/archive/ and checks its official SHA-256 (macOS arm64 `63752a19…4de20f9f`,
+Linux x86_64 `b1c8cb14…680e6c55`; full values in the script). rustup then installs Rust 1.100.1 with the
+`wasm32-unknown-unknown` target and checks the downloads itself.
+
+The test font `tests/fixtures/heicraw/svg/aileron.ttf` is a subset of [Aileron](https://dotcolon.net/fonts/aileron)
+by dotcolon (CC0-1.0), as embedded in Pillow 13.0.0.
 
 The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
 
