@@ -1,0 +1,244 @@
+{
+ "about": "Shared acceptance limits for comparing Lumina-Web with the pinned Python oracle. Fixed on 2026-12-02 before any Web result existed. A module may add limits or make these stricter in its own test; loosening one, or changing reference data so that a test passes, is not allowed. Always compare one stage at a time, feeding it the saved reference input, so that differences do not accumulate.",
+ "E": {
+  "rule": "Same shape, order and values. NaN must be at the same positions; -0 equals 0. JSON output keeps the 1 / 1.0 distinction. Integer arrays may use a smaller storage type if every value fits. Error text, status codes, fallbacks and reason codes are E.",
+  "applies_to": ["LUT loading, recipes, stack order", "uint8 Lab from OpenCV", "lossless image decoding and nearest resize", "median filter, morphology, connected components", "nearest-colour indices including ties", "matched_rgb, material_matrix, mask_solid from a saved quantized image", "voxel matrix, z edges, backing metadata", "raster mesh faces, vertex order and vertex count", "edit history and business fields"],
+  "basis": "All raster reference outputs were byte-identical across fresh processes, with 1 and 6 native/OpenCV threads, another hash seed and parallel meshing (gen_raster.py --check)."
+ },
+ "N": {
+  "float64_basic_ops": {"max_abs": 0, "use": "Only + - * / sqrt in the same order: compare exactly."},
+  "float64_math_functions": {"max_abs": 1e-12, "max_rel": 1e-12, "combine": "either", "use": "pow, cbrt, exp, trigonometry and reductions whose order NumPy does not expose."},
+  "float32": {"max_abs": 1e-6, "max_rel": 1e-6, "combine": "either", "basis": "About 8 float32 ulp at 1.0."},
+  "delta_e00": {"max_abs": 1e-9, "use": "float64. Choices based on it (recipes, thresholds) are still E."},
+  "opencv_float_lab": {"max_abs": 1e-4, "basis": "Compiled from the same OpenCV source; only FMA/SIMD may differ."},
+  "least_squares_parameters": {"max_rel": 1e-8, "max_abs": 1e-10, "combine": "either"},
+  "iterative_fit": {"objective_max_rel_increase": 1e-6, "parameters_max_rel": 1e-5},
+  "lossy_image_decode": {"max_channel_diff": 1, "max_changed_channel_ratio": 0.005, "use": "JPEG and lossy WebP; size, orientation, mode and alpha are E. Later stages use the saved decoded pixels."},
+  "bilateral_filter_uint8": {"max_channel_diff": 1, "max_changed_channel_ratio": 0.001},
+  "kmeans": {"unique_color_count": "E", "max_matched_center_channel_diff": 1, "max_pixel_ratio_with_channel_diff_over_1": 0.005, "max_sse_rel_diff": 0.001, "use": "Same saved filtered pixels and the same seed. Centres are matched one to one."},
+  "svg_raster": {"size": "E", "mask_solid_mismatched_pixels": 0, "max_channel_diff": 8, "min_ratio_within_1": 0.999, "use": "resvg. No text: fonts are validated separately."},
+  "mesh_vertices_mm": {"max_abs": 1e-9, "use": "Raster vertices after the mm transform, mirroring or bed centring; faces are E. float32 values written to 3MF from the same float64 input are E."},
+  "geometry_defaults": {
+   "unit": "mm",
+   "max_hausdorff": 1e-4,
+   "max_area_rel": 1e-6,
+   "max_area_abs_mm2": 1e-6,
+   "area_combine": "either",
+   "max_symmetric_difference_area_ratio": 1e-6,
+   "max_volume_rel": 1e-6,
+   "topology": "E: component and hole counts, validity, closed and manifold state, no new overlap or gap above max_hausdorff.",
+   "ownership": "E for every sample point more than max_hausdorff from a boundary.",
+   "basis": "Upstream projects print regions onto a 0.0001 mm grid, so one grid step is the largest allowed movement. Module owners add stricter limits for their own operations."
+  }
+ },
+ "V": {
+  "rule": "Adds to, and never replaces, the E/N checks on the data behind the image. Use a fixed renderer, size and device pixel ratio.",
+  "preview": {"size": "E", "hit_testing": "E", "max_channel_diff": 2, "min_ratio_within_limit": 0.999, "min_ssim": 0.995, "use": "Images drawn by a different renderer. Arrays computed by the port are E."},
+  "vectorizer": "The vectorizer owner first measures how much repeated 0.2.0 wheel runs differ, then fixes the limits before looking at WASM results."
+ },
+ "budgets": {
+  "rule": "A step that misses its budget must be optimised (better TS, then WASM/Rust, then threads). A miss is never a reason to drop a feature or lower resolution, colours, layers or precision. Small samples have floors so that start-up cost does not dominate. Include copying and WASM start-up; run at least 3 times and use the fastest, as for upstream.",
+  "device": "This Mac (Apple M5 Pro, 18 cores, 64 GB, macOS 27.2.1), release build in Chromium. Phones and tablets get their own measured limits later.",
+  "max_step_time_factor": 3,
+  "min_step_time_budget_s": 0.5,
+  "max_flow_time_factor": 3,
+  "time_reference": "upstream.single_thread",
+  "time_basis": "Upstream with one OpenCV thread is comparable to one compute Worker. 3x covers WASM 128-bit SIMD and JS overhead versus native arm64. upstream.default_threads is what users of the original see and is recorded as the goal for later optimisation, not as a pass limit.",
+  "max_peak_memory_factor": 1.5,
+  "min_peak_memory_budget_mib": 512,
+  "memory_basis": "The budget is 1.5 x (upstream peak RSS - RSS before the case) for all JS heaps, typed arrays and WASM memories together. 1.5x allows for WASM/JS copies and garbage. One wasm32 instance can never exceed 4096 MiB.",
+  "measured_by": "tools/oracle/bench_raster.py: rybw4.npy, 48 colours, photo_large.png, no K-Means cache reuse, fastest of 3 fresh processes. Other agents were using the machine, so the times may be slightly high. Memory is the highest value reached since process start (first run only). S09 (3MF writing) is not included.",
+  "upstream": {
+   "single_thread": {
+    "hifi_60mm_600x450": {
+     "preview": {
+      "wall_s": 7.856,
+      "steps_s": {
+       "P03": 7.835,
+       "P04": 0.0123,
+       "P05": 0.0048
+      }
+     },
+     "generate": {
+      "wall_s": 11.338,
+      "steps_s": {
+       "S02": 7.9824,
+       "S04": 0.0115,
+       "S05": 0.0106,
+       "S06": 0.0044,
+       "S07": 3.2867
+      }
+     },
+     "rss_before_mib": 211,
+     "peak_rss_after_preview_mib": 261,
+     "peak_rss_after_generate_mib": 457
+    },
+    "hifi_100mm_1024x768": {
+     "preview": {
+      "wall_s": 4.19,
+      "steps_s": {
+       "P03": 4.1448,
+       "P04": 0.026,
+       "P05": 0.0177
+      }
+     },
+     "generate": {
+      "wall_s": 11.912,
+      "steps_s": {
+       "S02": 4.0747,
+       "S04": 0.0284,
+       "S05": 0.0306,
+       "S06": 0.0115,
+       "S07": 7.3463
+      }
+     },
+     "rss_before_mib": 212,
+     "peak_rss_after_preview_mib": 360,
+     "peak_rss_after_generate_mib": 825
+    },
+    "hifi_200mm_2000x1500": {
+     "preview": {
+      "wall_s": 3.904,
+      "steps_s": {
+       "P03": 3.7241,
+       "P04": 0.1108,
+       "P05": 0.0603,
+       "P06": 0.0022
+      }
+     },
+     "generate": {
+      "wall_s": 16.127,
+      "steps_s": {
+       "S02": 3.549,
+       "S04": 0.1059,
+       "S05": 0.1068,
+       "S06": 0.0552,
+       "S07": 12.0207
+      }
+     },
+     "rss_before_mib": 211,
+     "peak_rss_after_preview_mib": 726,
+     "peak_rss_after_generate_mib": 1762
+    },
+    "pixel_100mm_238x178": {
+     "preview": {
+      "wall_s": 0.05,
+      "steps_s": {
+       "P03": 0.0469,
+       "P04": 0.001
+      }
+     },
+     "generate": {
+      "wall_s": 1.945,
+      "steps_s": {
+       "S02": 0.0636,
+       "S05": 0.0013,
+       "S07": 1.8591
+      }
+     },
+     "rss_before_mib": 203,
+     "peak_rss_after_preview_mib": 216,
+     "peak_rss_after_generate_mib": 345
+    }
+   },
+   "default_threads": {
+    "hifi_60mm_600x450": {
+     "preview": {
+      "wall_s": 1.288,
+      "steps_s": {
+       "P03": 1.273,
+       "P04": 0.0087,
+       "P05": 0.0038
+      }
+     },
+     "generate": {
+      "wall_s": 3.617,
+      "steps_s": {
+       "S02": 1.2099,
+       "S04": 0.0081,
+       "S05": 0.0094,
+       "S06": 0.003,
+       "S07": 2.3474
+      }
+     },
+     "rss_before_mib": 211,
+     "peak_rss_after_preview_mib": 257,
+     "peak_rss_after_generate_mib": 434
+    },
+    "hifi_100mm_1024x768": {
+     "preview": {
+      "wall_s": 0.975,
+      "steps_s": {
+       "P03": 0.9361,
+       "P04": 0.0245,
+       "P05": 0.0131
+      }
+     },
+     "generate": {
+      "wall_s": 8.288,
+      "steps_s": {
+       "S02": 0.9476,
+       "S04": 0.0261,
+       "S05": 0.0241,
+       "S06": 0.01,
+       "S07": 7.1423
+      }
+     },
+     "rss_before_mib": 211,
+     "peak_rss_after_preview_mib": 354,
+     "peak_rss_after_generate_mib": 841
+    },
+    "hifi_200mm_2000x1500": {
+     "preview": {
+      "wall_s": 1.672,
+      "steps_s": {
+       "P03": 1.4844,
+       "P04": 0.1082,
+       "P05": 0.0614,
+       "P06": 0.002
+      }
+     },
+     "generate": {
+      "wall_s": 15.71,
+      "steps_s": {
+       "S02": 1.2789,
+       "S04": 0.0944,
+       "S05": 0.1,
+       "S06": 0.0445,
+       "S07": 13.5859
+      }
+     },
+     "rss_before_mib": 213,
+     "peak_rss_after_preview_mib": 728,
+     "peak_rss_after_generate_mib": 1592
+    },
+    "pixel_100mm_238x178": {
+     "preview": {
+      "wall_s": 0.06,
+      "steps_s": {
+       "P03": 0.0561,
+       "P04": 0.0018,
+       "P05": 0.001
+      }
+     },
+     "generate": {
+      "wall_s": 2.61,
+      "steps_s": {
+       "S02": 0.0778,
+       "S05": 0.0015,
+       "S07": 2.4903
+      }
+     },
+     "rss_before_mib": 205,
+     "peak_rss_after_preview_mib": 218,
+     "peak_rss_after_generate_mib": 355
+    }
+   },
+   "load_average_at_end": [
+    19.5,
+    22.0,
+    20.7
+   ]
+  }
+ }
+}
