@@ -165,13 +165,14 @@ def sensitive_coefficient(index, degree):
     raise ValueError((index, degree))
 
 
-def lossy(coefficients=None, quality=100):
-    ramp = np.broadcast_to(np.arange(256, dtype=np.uint8), (48, 256))
-    rgb = np.stack([ramp, ramp, ramp], axis=-1).copy()
-    rgb[24:, :, 1] //= 2
-    rgb[36:, :, 2] = 255 - rgb[36:, :, 2]
+def lossy(coefficients=None, quality=100, rgb=None, subsampling=0):
+    if rgb is None:
+        ramp = np.broadcast_to(np.arange(256, dtype=np.uint8), (48, 256))
+        rgb = np.stack([ramp, ramp, ramp], axis=-1).copy()
+        rgb[24:, :, 1] //= 2
+        rgb[36:, :, 2] = 255 - rgb[36:, :, 2]
     buffer = io.BytesIO()
-    Image.fromarray(rgb).save(buffer, "JPEG", quality=quality, subsampling=0)
+    Image.fromarray(rgb).save(buffer, "JPEG", quality=quality, subsampling=subsampling)
     tags = {50717: None, 50713: None}
     if coefficients:
         tags |= dict([polynomials(coefficients)])
@@ -310,6 +311,10 @@ def more_synthetic():
     out["lossy_negative.dng"] = lossy([[-0.2, 1.2], [-0.05, 0.6, 0.45], [-3, 2, 2]])
     out["lossy_above_one.dng"] = lossy([[0.1, 1.3], [0, 40000], [0, 0, 90000]])
     out["lossy_pow.dng"] = lossy([[0, 0, 0, 0, sensitive_coefficient(i, 4)] for i in (144, 72, 36)])
+    # The wheel uses the SIMD code of libjpeg-turbo, including for smaller colour planes of any size.
+    colours = (np.stack(scene(75, 109), -1) / 64).astype(np.uint8)
+    for name, subsampling in {"444": 0, "422": 1, "420": 2}.items():
+        out[f"lossy_{name}.dng"] = lossy(None, 85, colours, subsampling)
     y, x = np.mgrid[0:16, 0:192]
     gray = (128 + 100 * np.sin(x / 9.0) * np.cos(y / 6.0) + 20 * ((x // 5 + y // 3) % 2)).clip(0, 255).astype(np.uint8)
     dct = {322: (4, [96]), 323: (4, [32]), 278: None, 50717: (4, [65535])}
