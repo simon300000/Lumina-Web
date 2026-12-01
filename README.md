@@ -26,6 +26,7 @@ pnpm install --frozen-lockfile
 ## Build, run and test
 
 ```bash
+pnpm build:wasm       # C++ modules → build/wasm/; run this before building, testing or serving the site
 pnpm build            # static site in dist/ (also installs the upstream frontend's locked dependencies)
 pnpm dev              # development server on http://127.0.0.1:4174, without a backend
 pnpm typecheck        # run `pnpm install:frontend` once before this
