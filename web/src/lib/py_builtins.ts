@@ -1,0 +1,308 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio)
+// https://github.com/lumina-layer-studio/Lumina-Layers
+
+/**
+ * Small pieces of Python built-in behavior that ported code depends on:
+ * `str.strip`, `str.casefold`, `repr`/`str`, `int()`, `float()`, `bool()`,
+ * `format(x, ".Nf")` and `Decimal` text normalization.
+ * Values follow the convention of `python_json.ts` (integral number = int,
+ * {@link PyFloat} = integral float).
+ */
+
+import { PyFloat, floatRepr, isPyNumber } from "./python_json.ts";
+
+/** A Python exception whose type name is part of the behavior (`KeyError`, `ValueError`, ...). */
+export class PyException extends Error {
+  readonly pyType: string;
+  /** Python `args[0]` for exceptions that carry a key (KeyError) rather than a message. */
+  readonly arg: unknown;
+
+  constructor(pyType: string, message: string, arg?: unknown) {
+    super(message);
+    this.pyType = pyType;
+    this.name = pyType;
+    this.arg = arg;
+  }
+
+  isInstance(...types: string[]): boolean {
+    return types.includes(this.pyType);
+  }
+}
+
+export function pyKeyError(key: unknown): PyException {
+  // str(KeyError(key)) is repr(key).
+  return new PyException("KeyError", pyRepr(key), key);
+}
+
+export function pyValueError(message: string): PyException {
+  return new PyException("ValueError", message);
+}
+
+export function pyTypeError(message: string): PyException {
+  return new PyException("TypeError", message);
+}
+
+// Characters for which Python's str.isspace() is true.
+const PY_SPACE = "\t\n\u000b\u000c\r\u001c\u001d\u001e\u001f \u0085                 　";
+
+export function isPySpace(char: string): boolean {
+  return char.length === 1 && PY_SPACE.includes(char);
+}
+
+/** `str.strip()` with no argument, or with a character set. */
+export function pyStrip(value: string, chars?: string): string {
+  const stripped = chars === undefined ? PY_SPACE : chars;
+  const set = new Set(Array.from(stripped));
+  const points = Array.from(value);
+  let start = 0;
+  let end = points.length;
+  while (start < end && set.has(points[start]!)) start += 1;
+  while (end > start && set.has(points[end - 1]!)) end -= 1;
+  return points.slice(start, end).join("");
+}
+
+/** `str.lower()`. */
+export function pyLower(value: string): string {
+  return value.toLowerCase();
+}
+
+/** `str.casefold()` (full case folding, approximated through upper/lower mapping). */
+export function pyCasefold(value: string): string {
+  return value.replace(/ı/g, "\u0000dotless").toUpperCase().toLowerCase().replace(/\u0000dotless/g, "ı");
+}
+
+/** Python truthiness. */
+export function pyBool(value: unknown): boolean {
+  if (value === null || value === undefined) return false;
+  switch (typeof value) {
+    case "boolean":
+      return value;
+    case "number":
+      return value !== 0;
+    case "bigint":
+      return value !== 0n;
+    case "string":
+      return value.length > 0;
+    default:
+      break;
+  }
+  if (value instanceof PyFloat) return value.value !== 0;
+  if (Array.isArray(value)) return value.length > 0;
+  if (value instanceof Map || value instanceof Set) return value.size > 0;
+  if (typeof value === "object") return Object.keys(value as object).length > 0;
+  return true;
+}
+
+const NON_PRINTABLE = /[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}\p{Zl}\p{Zp}\p{Zs}]/u;
+
+function reprString(value: string): string {
+  const quote = value.includes("'") && !value.includes('"') ? '"' : "'";
+  let result = quote;
+  for (const char of value) {
+    const code = char.codePointAt(0)!;
+    if (char === quote || char === "\\") result += `\\${char}`;
+    else if (char === "\n") result += "\\n";
+    else if (char === "\r") result += "\\r";
+    else if (char === "\t") result += "\\t";
+    else if (code < 0x20 || code === 0x7f) result += `\\x${code.toString(16).padStart(2, "0")}`;
+    else if (code < 0x7f) result += char;
+    else if (NON_PRINTABLE.test(char)) {
+      if (code < 0x100) result += `\\x${code.toString(16).padStart(2, "0")}`;
+      else if (code < 0x10000) result += `\\u${code.toString(16).padStart(4, "0")}`;
+      else result += `\\U${code.toString(16).padStart(8, "0")}`;
+    } else result += char;
+  }
+  return result + quote;
+}
+
+/** Python `repr()` for JSON-like values. */
+export function pyRepr(value: unknown): string {
+  if (value === null || value === undefined) return "None";
+  switch (typeof value) {
+    case "boolean":
+      return value ? "True" : "False";
+    case "number":
+      return Number.isInteger(value) ? BigInt(value).toString() : floatRepr(value);
+    case "bigint":
+      return value.toString();
+    case "string":
+      return reprString(value);
+    default:
+      break;
+  }
+  if (value instanceof PyFloat) return floatRepr(value.value);
+  if (Array.isArray(value)) return `[${value.map(pyRepr).join(", ")}]`;
+  if (value instanceof Map) {
+    return `{${[...value.entries()].map(([key, item]) => `${pyRepr(key)}: ${pyRepr(item)}`).join(", ")}}`;
+  }
+  if (typeof value === "object") {
+    return `{${Object.entries(value as object).map(([key, item]) => `${reprString(key)}: ${pyRepr(item)}`).join(", ")}}`;
+  }
+  return String(value);
+}
+
+/** Python `str()` for JSON-like values. */
+export function pyStr(value: unknown): string {
+  return typeof value === "string" ? value : pyRepr(value);
+}
+
+function pyTypeName(value: unknown): string {
+  if (value === null || value === undefined) return "NoneType";
+  if (typeof value === "boolean") return "bool";
+  if (typeof value === "string") return "str";
+  if (typeof value === "bigint" || (typeof value === "number" && Number.isInteger(value))) return "int";
+  if (typeof value === "number" || value instanceof PyFloat) return "float";
+  if (Array.isArray(value)) return "list";
+  return "dict";
+}
+
+const DIGITS = "0-9";
+const INT_BODY = new RegExp(`^[${DIGITS}](?:_?[${DIGITS}])*$`);
+
+function pyIntFromString(text: string, base: number, original: string): bigint {
+  let body = pyStrip(text);
+  let negative = false;
+  if (body.startsWith("+") || body.startsWith("-")) {
+    negative = body[0] === "-";
+    body = body.slice(1);
+  }
+  const prefix = body.slice(0, 2).toLowerCase();
+  if ((base === 16 && prefix === "0x") || (base === 8 && prefix === "0o") || (base === 2 && prefix === "0b")) {
+    body = body.slice(2);
+    if (body.startsWith("_")) body = body.slice(1);
+  }
+  const alphabet = "0123456789abcdefghijklmnopqrstuvwxyz".slice(0, base);
+  const valid = body.length > 0 && !body.startsWith("_") && !body.endsWith("_") && !body.includes("__") &&
+    Array.from(body.replace(/_/g, "").toLowerCase()).every((char) => alphabet.includes(char));
+  if (!valid) throw pyValueError(`invalid literal for int() with base ${base}: ${reprString(original)}`);
+  let result = 0n;
+  for (const char of body.replace(/_/g, "").toLowerCase()) result = result * BigInt(base) + BigInt(alphabet.indexOf(char));
+  return negative ? -result : result;
+}
+
+/** Python `int(value)` / `int(string, base)`; returns a bigint. */
+export function pyInt(value: unknown, base?: number): bigint {
+  if (base !== undefined) {
+    if (typeof value !== "string") throw pyTypeError("int() can't convert non-string with explicit base");
+    return pyIntFromString(value, base, value);
+  }
+  if (typeof value === "boolean") return value ? 1n : 0n;
+  if (typeof value === "bigint") return value;
+  if (typeof value === "string") return pyIntFromString(value, 10, value);
+  if (typeof value === "number" || value instanceof PyFloat) {
+    const number = value instanceof PyFloat ? value.value : value;
+    if (Number.isNaN(number)) throw pyValueError("cannot convert float NaN to integer");
+    if (!Number.isFinite(number)) throw new PyException("OverflowError", "cannot convert float infinity to integer");
+    return BigInt(Math.trunc(number));
+  }
+  throw pyTypeError(
+    `int() argument must be a string, a bytes-like object or a real number, not '${pyTypeName(value)}'`,
+  );
+}
+
+/** `int(value)` as a JS number (the caller guarantees the value is a safe integer). */
+export function pyIntNumber(value: unknown): number {
+  return Number(pyInt(value));
+}
+
+const FLOAT_TEXT = /^[+-]?(?:(?:[0-9](?:_?[0-9])*)(?:\.(?:[0-9](?:_?[0-9])*)?)?|\.[0-9](?:_?[0-9])*)(?:[eE][+-]?[0-9](?:_?[0-9])*)?$/;
+const FLOAT_SPECIAL = /^([+-]?)(inf|infinity|nan)$/i;
+
+/** Python `float(string)`. */
+export function pyFloatFromString(text: string): number {
+  const body = pyStrip(text);
+  const special = FLOAT_SPECIAL.exec(body);
+  if (special) {
+    if (special[2]!.toLowerCase() === "nan") return NaN;
+    return special[1] === "-" ? -Infinity : Infinity;
+  }
+  if (!FLOAT_TEXT.test(body)) throw pyValueError(`could not convert string to float: ${reprString(text)}`);
+  return Number(body.replace(/_/g, ""));
+}
+
+/** Python `float(value)` as a JS number. */
+export function pyFloatValue(value: unknown): number {
+  if (typeof value === "boolean") return value ? 1 : 0;
+  if (typeof value === "number") return value;
+  if (typeof value === "bigint") return Number(value);
+  if (value instanceof PyFloat) return value.value;
+  if (typeof value === "string") return pyFloatFromString(value);
+  throw pyTypeError(`float() argument must be a string or a real number, not '${pyTypeName(value)}'`);
+}
+
+/** `format(x, f".{digits}f")` for a float, rounding half to even on the exact binary value. */
+export function formatFixed(value: number, digits: number): string {
+  if (Number.isNaN(value)) return "nan";
+  if (!Number.isFinite(value)) return value < 0 ? "-inf" : "inf";
+  const view = new DataView(new ArrayBuffer(8));
+  view.setFloat64(0, value);
+  const bits = view.getBigUint64(0);
+  const negative = (bits >> 63n) === 1n;
+  const exponentBits = Number((bits >> 52n) & 0x7ffn);
+  const fraction = bits & 0xfffffffffffffn;
+  const mantissa = exponentBits === 0 ? fraction : fraction | (1n << 52n);
+  const exponent = (exponentBits === 0 ? 1 : exponentBits) - 1075;
+  const scaled = mantissa * 10n ** BigInt(digits);
+  let quotient: bigint;
+  if (exponent >= 0) quotient = scaled << BigInt(exponent);
+  else {
+    const denominator = 1n << BigInt(-exponent);
+    quotient = scaled / denominator;
+    const remainder = scaled % denominator;
+    const twice = remainder * 2n;
+    if (twice > denominator || (twice === denominator && (quotient & 1n) === 1n)) quotient += 1n;
+  }
+  let text = quotient.toString().padStart(digits + 1, "0");
+  if (digits > 0) text = `${text.slice(0, text.length - digits)}.${text.slice(text.length - digits)}`;
+  return negative ? `-${text}` : text;
+}
+
+const DECIMAL_FINITE = /^([+-]?)(?:([0-9](?:_?[0-9])*)(?:\.([0-9](?:_?[0-9])*)?)?|\.([0-9](?:_?[0-9])*))(?:[eE]([+-]?[0-9](?:_?[0-9])*))?$/;
+const DECIMAL_SPECIAL = /^([+-]?)(inf|infinity|nan|snan)([0-9]*)$/i;
+
+/**
+ * `format(Decimal(text).normalize(), "f")` with the default decimal context
+ * (28 digits, round half even). Returns null when `Decimal(text)` raises.
+ */
+export function decimalNormalizedFixed(text: string): string | null {
+  const body = pyStrip(text);
+  const special = DECIMAL_SPECIAL.exec(body);
+  if (special) {
+    const kind = special[2]!.toLowerCase();
+    const sign = special[1] === "-" ? "-" : "";
+    if (kind === "snan") throw new PyException("InvalidOperation", "[<class 'decimal.InvalidOperation'>]");
+    if (kind === "nan") return `${sign}NaN`;
+    if (special[3] !== "") return null;
+    return `${sign}Infinity`;
+  }
+  const match = DECIMAL_FINITE.exec(body);
+  if (!match) return null;
+  const sign = match[1] === "-" ? "-" : "";
+  const integer = (match[2] ?? "").replace(/_/g, "");
+  const fractionPart = (match[3] ?? match[4] ?? "").replace(/_/g, "");
+  let digits = (integer + fractionPart).replace(/^0+/, "");
+  let exponent = Number((match[5] ?? "0").replace(/_/g, "")) - fractionPart.length;
+  if (digits === "") return `${sign}0`;
+  if (digits.length > 28) {
+    const cut = digits.length - 28;
+    const kept = BigInt(digits.slice(0, 28));
+    const rest = digits.slice(28);
+    const half = `5${"0".repeat(rest.length - 1)}`;
+    let rounded = kept;
+    if (rest > half || (rest === half && (kept & 1n) === 1n)) rounded += 1n;
+    digits = rounded.toString();
+    exponent += cut;
+  }
+  const trimmed = digits.replace(/0+$/, "");
+  exponent += digits.length - trimmed.length;
+  digits = trimmed;
+  if (exponent >= 0) return `${sign}${digits}${"0".repeat(exponent)}`;
+  const fractionLength = -exponent;
+  if (digits.length > fractionLength) {
+    return `${sign}${digits.slice(0, digits.length - fractionLength)}.${digits.slice(digits.length - fractionLength)}`;
+  }
+  return `${sign}0.${"0".repeat(fractionLength - digits.length)}${digits}`;
+}
+
+export { isPyNumber };
