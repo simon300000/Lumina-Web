@@ -229,7 +229,13 @@ class StringSchema extends Schema<string> {
 }
 
 abstract class NumberSchema extends Schema<number> {
+  protected abstract readonly typeName: string;
   private bounds: { type: string; text: string; limit: number; invalid: (value: number) => boolean }[] = [];
+
+  /** Only limits change Pydantic's name. `finite()` does not. */
+  get tag(): string {
+    return this.bounds.length > 0 ? `constrained-${this.typeName}` : this.typeName;
+  }
 
   private bound(type: string, text: string, limit: number, invalid: (value: number) => boolean): this {
     const copy = this.clone();
@@ -267,7 +273,7 @@ abstract class NumberSchema extends Schema<number> {
 }
 
 class IntSchema extends NumberSchema {
-  readonly tag = "int";
+  protected readonly typeName = "int";
 
   protected check(value: unknown, loc: Loc, context: Context): Result<number> {
     let result: number;
@@ -299,7 +305,7 @@ class IntSchema extends NumberSchema {
 }
 
 class FloatSchema extends NumberSchema {
-  readonly tag = "float";
+  protected readonly typeName = "float";
   private onlyFinite = false;
 
   /** `allow_inf_nan=False`. */
@@ -456,6 +462,12 @@ class TupleSchema<T extends unknown[]> extends Schema<T> {
 
   protected check(value: unknown, loc: Loc, context: Context): Result<T> {
     if (!Array.isArray(value)) return fail(context, loc, "tuple_type", "Input should be a valid tuple");
+    // For a tuple that is too long, Pydantic does not report errors in its items.
+    if (value.length > this.items.length) {
+      return fail(context, loc, "too_long",
+        `Tuple should have at most ${this.items.length} item${plural(this.items.length)} ` +
+          `after validation, not ${value.length}`);
+    }
     const result: unknown[] = [];
     let valid = true;
     this.items.forEach((schema, index) => {
@@ -465,11 +477,6 @@ class TupleSchema<T extends unknown[]> extends Schema<T> {
       if (item === INVALID) valid = false;
       else result.push(item);
     });
-    if (value.length > this.items.length) {
-      return fail(context, loc, "too_long",
-        `Tuple should have at most ${this.items.length} item${plural(this.items.length)} ` +
-          `after validation, not ${value.length}`);
-    }
     return valid ? (result as T) : INVALID;
   }
 }
