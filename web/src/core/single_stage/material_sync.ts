@@ -8,7 +8,7 @@
 //   `_update_material_sync_catalog_validator` that saves a validator.
 // - `_material_sync_local_state_descriptor` and `_material_sync_binding_projection`, whose results are
 //   only used in those validators.
-import { MATERIALS_DIR } from "../../config";
+import { MATERIALS_DIR } from "./material_files";
 import { withLock } from "../../engine/db";
 import { FileNotFoundError, OSError, PyTypeError, ValueError } from "../../engine/errors";
 import { getUserFile } from "../../engine/user_files";

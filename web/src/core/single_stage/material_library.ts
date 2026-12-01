@@ -5,7 +5,7 @@
 // Every change is made in a `MaterialTree` and saved in one transaction, so there is nothing to clean up
 // after an error. Archives are staged in memory instead of `_sync/staging`. Upstream does not lock when it
 // saves, edits or deletes one material; here those changes wait for the library lock, without a time limit.
-import { MATERIALS_DIR } from "../../config";
+import { MATERIALS_DIR } from "./material_files";
 import { withLock } from "../../engine/db";
 import {
   FileNotFoundError,

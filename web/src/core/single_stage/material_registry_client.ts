@@ -12,7 +12,7 @@
 //   does not read an ETag (plan §5.2). Without an ETag, no catalog validator is saved, so
 //   `_material_registry_catalog_is_locally_converged` has no effect.
 import { getLogger } from "../../api/structured_logging";
-import { MATERIALS_DIR } from "../../config";
+import { MATERIALS_DIR } from "./material_files";
 import { FileNotFoundError, OSError, RuntimeError, ValueError } from "../../engine/errors";
 import { downloadLimited, sha256Hex } from "../download";
 import {

@@ -7,7 +7,7 @@
  * `lutBoardPreview` takes the array that `np.asarray(rgb)` would give (`lib/npy.ts`); the PNG pages are
  * written with the Pillow port, so call `await initImageCodec()` once first.
  */
-import { PrinterConfig } from "../config";
+import { PrinterConfig } from "../config/printer_config";
 import { pyCasefold, pyLower, pyStr } from "../lib/py_builtins";
 import { type NpyArray } from "../lib/npy";
 import { rint } from "../lib/np_round";

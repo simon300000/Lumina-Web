@@ -6,7 +6,7 @@
 // `_local_seed_path().is_file()` is therefore always false, and `_resolve_seed_path()` always returns None.
 // The code after those checks cannot run and is not ported. Neither is `install_material_seed_if_needed`,
 // which upstream only uses in tests.
-import { MATERIALS_DIR } from "../config";
+import { MATERIALS_DIR } from "../core/single_stage/material_files";
 import { INTERNAL_MATERIAL_ROOT_NAMES } from "../core/single_stage/material_files";
 import { MaterialTree, joinPath } from "../core/single_stage/material_tree";
 import { type Dict, pyCasefold } from "../core/single_stage/python_support";

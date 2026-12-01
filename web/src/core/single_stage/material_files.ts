@@ -7,7 +7,6 @@
 // - The saved-material list cache and its file-state snapshot. They only save time: the cache is dropped
 //   when a file changes. Here the list is always read again, so there is nothing to invalidate.
 // - `_prune_empty_parents`, because saved directories exist only through their files.
-import { MATERIALS_DIR } from "../../config";
 import { withLock } from "../../engine/db";
 import {
   FileNotFoundError,
@@ -37,6 +36,9 @@ import {
   timestamp,
   toInt,
 } from "./python_support";
+
+/** `config.MATERIALS_DIR`: the directory of the material library in `engine/user_files.ts`. */
+export const MATERIALS_DIR = "materials";
 
 const INVALID_WINDOWS_FILENAME = /[<>:"/\\|?*\x00-\x1f]/g;
 export const INTERNAL_MATERIAL_ROOT_NAMES: ReadonlySet<string> = new Set(["_sync", "_solver_cache"]);
