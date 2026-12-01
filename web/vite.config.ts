@@ -5,17 +5,22 @@ import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import upstream from "../upstream/frontend/vite.config";
 import { REPO_DIR, entryPlugin, sitePlugin } from "./vite-plugins";
+import { overridesPlugin } from "./vite-overrides";
 
 export default defineConfig({
   ...upstream,
   root: join(REPO_DIR, "upstream/frontend"),
-  plugins: [entryPlugin(), ...(upstream.plugins as Plugin[]), sitePlugin()],
+  plugins: [entryPlugin(), overridesPlugin(), ...(upstream.plugins as Plugin[]), sitePlugin()],
   define: {
     ...upstream.define,
     __LUMINA_E2E__: JSON.stringify(process.env.LUMINA_E2E === "1"),
   },
   resolve: {
-    alias: { "@upstream/main": join(REPO_DIR, "upstream/frontend/src/main.tsx") },
+    alias: {
+      "@upstream/main": join(REPO_DIR, "upstream/frontend/src/main.tsx"),
+      "@upstream-src": join(REPO_DIR, "upstream/frontend/src"),
+      "@upstream-package": join(REPO_DIR, "upstream/frontend/package.json"),
+    },
     // Our code must use the same copies as the upstream interface.
     dedupe: ["axios", "react", "react-dom", "three", "zustand"],
   },

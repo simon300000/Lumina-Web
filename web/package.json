@@ -8,7 +8,7 @@
     "dev": "pnpm --dir ../upstream/frontend exec vite --config ../../web/vite.config.ts",
     "build": "pnpm --dir ../upstream/frontend exec vite build --config ../../web/vite.config.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/overrides"
   },
   "dependencies": {
     "fflate": "0.8.2"
