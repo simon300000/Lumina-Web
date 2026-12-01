@@ -1,6 +1,6 @@
 {
  "about": "Comparison rules for the image formats added after BMP, GIF, JPEG, PNG, TIFF and WebP. Written before any Web decoder for these formats existed and before any of its results were seen. They add to tests/fixtures/tolerances.json. A limit may be made stricter in a later commit, but never looser, and reference data must not be changed so that a test passes. Every test file names the rules it uses.",
- "reference": "Pillow 13.0.0 and pillow-heif 1.9.0 in the pinned oracle (macOS arm64), run only through tools/oracle/run.sh. API modules are imported first, so the plugin order is the product's: HEIF, AVIF, then the others.",
+ "reference": "Pillow 13.0.0 and pillow-heif 1.9.0 in the pinned oracle (macOS arm64), run only through tools/oracle/run.sh. API modules are imported first. If the first file is opened from bytes, the plugins are tried in this order: HEIF, BMP, DIB, GIF, JPEG, PPM, PNG, AVIF, BLP, then the others in the order of PIL's list. Opening a path first loads the plugin of its extension, so the order also depends on what the process opened before. (Corrected after results had been seen. The first version said HEIF, AVIF, then the others. Only this description of the order was changed.)",
  "E_for_every_format": {
   "rule": "Equal, for valid, truncated and damaged files.",
   "values": [
