@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND BSD-3-Clause
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
-// numpy.sum and numpy.mean. Results are bit-identical to NumPy 2.5.5 on macOS arm64.
+// numpy.sum, mean, std and average. Results are bit-identical to NumPy 2.5.5 on macOS arm64.
 //
 // The order of the additions is visible in the results. It depends on the memory layout of the
 // input, not only on the axis, so pass the layout that the array has in NumPy.
 //
 // Ported from NumPy 2.5.5 (https://github.com/numpy/numpy), numpy/_core/src/:
-// umath/{loops_utils.h.src,reduction.c} and multiarray/{nditer_constr.c,nditer_api.c}:
+// umath/{loops_utils.h.src,reduction.c} and multiarray/{nditer_constr.c,nditer_api.c};
+// numpy/_core/_methods.py and numpy/lib/_function_base_impl.py:
 // Copyright (c) 2005-2025, NumPy Developers. BSD-3-Clause, see THIRD_PARTY_NOTICES.md.
 
 import type { NumberArray } from "./types.ts";
@@ -286,35 +287,91 @@ function addReduce(a: NdArray, reduced: readonly boolean[]): FloatArray {
   return ordered;
 }
 
+type Axes = number | readonly number[] | undefined;
 type Result<A> = A extends undefined ? number : FloatArray;
 
-function reduce(a: NumberArray | NdArray, axis: number | readonly number[] | undefined, isMean: boolean) {
-  const array: NdArray = "shape" in a ? a : { data: a, shape: [a.length] };
-  const { shape } = array;
-  const list = axis === undefined ? undefined : typeof axis === "number" ? [axis] : axis;
-  const reduced = shape.map((_, i) => list === undefined || list.includes(i) || list.includes(i - shape.length));
-  const out = addReduce(array, reduced);
-  if (isMean) {
-    const count = shape.reduce((product, n, i) => (reduced[i] ? product * n : product), 1);
-    for (let i = 0; i < out.length; i++) out[i] /= count;
-  }
-  return list === undefined ? out[0] : out;
+const asArray = (a: NumberArray | NdArray): NdArray => ("shape" in a ? a : { data: a, shape: [a.length] });
+
+function reducedAxes({ shape }: NdArray, axis: Axes): boolean[] {
+  const list = typeof axis === "number" ? [axis] : axis;
+  return shape.map((_, i) => list === undefined || list.includes(i) || list.includes(i - shape.length));
 }
+
+function meanOf(a: NdArray, reduced: readonly boolean[]): FloatArray {
+  const out = addReduce(a, reduced);
+  const count = a.shape.reduce((product, n, i) => (reduced[i] ? product * n : product), 1);
+  for (let i = 0; i < out.length; i++) out[i] /= count;
+  return out;
+}
+
+/** (a - mean)**2 as a new array, with the axes in the order that NumPy chooses. */
+function squaredDifferences(a: NdArray, reduced: readonly boolean[]): NdArray {
+  const { data, shape } = a;
+  const means = meanOf(a, reduced);
+  const total = shape.reduce((product, n) => product * n, 1);
+  const out = data instanceof Float32Array ? new Float32Array(total) : new Float64Array(total);
+  // From the last axis to the first, as in addReduce(). `out` is the stride in `means`.
+  const axes: Axis[] = [];
+  for (let i = shape.length - 1, step = 1, meanStep = 1; i >= 0; step *= shape[i--]) {
+    const input = shape[i] === 1 ? 0 : a.strides ? a.strides[i] : step;
+    axes.push({ size: shape[i], out: reduced[i] ? 0 : meanStep, input, reduced: reduced[i], index: i });
+    if (!reduced[i]) meanStep *= shape[i];
+  }
+  sortAxes(axes);
+  const strides = new Array<number>(shape.length);
+  let step = 1;
+  for (const { size, index } of axes) {
+    strides[index] = step;
+    step *= size;
+  }
+  const inner = axes[0] ?? { size: 1, out: 0, input: 0 };
+  for (let start = 0; start < total; start += inner.size) {
+    let position = a.offset ?? 0;
+    let meanPosition = 0;
+    let rest = start / inner.size;
+    for (const { size, input, out: meanStride } of axes.slice(1)) {
+      position += (rest % size) * input;
+      meanPosition += (rest % size) * meanStride;
+      rest = Math.floor(rest / size);
+    }
+    for (let i = 0; i < inner.size; i++) {
+      // Storing the difference first rounds it to float32 if that is the type.
+      out[start + i] = data[position + i * inner.input] - means[meanPosition + i * inner.out];
+      out[start + i] *= out[start + i];
+    }
+  }
+  return { data: out, shape, strides };
+}
+
+const toResult = <A extends Axes>(out: FloatArray, axis: A) => (axis === undefined ? out[0] : out) as Result<A>;
 
 /**
  * numpy.sum(a, axis). A flat array is contiguous and one-dimensional. Without an axis the result is
  * a number. Otherwise it is in C order: Float32Array for float32 input, Float64Array for the rest.
  * Integer and bool (0 or 1) sums must stay below 2**53.
  */
-export function sum<A extends number | readonly number[] | undefined = undefined>(
-  a: NumberArray | NdArray, axis?: A,
-): Result<A> {
-  return reduce(a, axis, false) as Result<A>;
+export function sum<A extends Axes = undefined>(a: NumberArray | NdArray, axis?: A): Result<A> {
+  const array = asArray(a);
+  return toResult(addReduce(array, reducedAxes(array, axis)), axis as A);
 }
 
 /** numpy.mean(a, axis), with the same arguments and result types as sum(). Empty input gives NaN. */
-export function mean<A extends number | readonly number[] | undefined = undefined>(
-  a: NumberArray | NdArray, axis?: A,
-): Result<A> {
-  return reduce(a, axis, true) as Result<A>;
+export function mean<A extends Axes = undefined>(a: NumberArray | NdArray, axis?: A): Result<A> {
+  const array = asArray(a);
+  return toResult(meanOf(array, reducedAxes(array, axis)), axis as A);
+}
+
+/** numpy.std(a, axis), with the same arguments and result types as sum(). Not for bool. Empty input gives NaN. */
+export function std<A extends Axes = undefined>(a: NumberArray | NdArray, axis?: A): Result<A> {
+  const array = asArray(a);
+  const reduced = reducedAxes(array, axis);
+  const out = meanOf(squaredDifferences(array, reduced), reduced);
+  for (let i = 0; i < out.length; i++) out[i] = Math.sqrt(out[i]);
+  return toResult(out, axis as A);
+}
+
+/** numpy.average(a, weights=weights) of two flat arrays. The weights must not sum to 0. */
+export function average(a: Float64Array, weights: Float64Array): number {
+  const total = sum(weights);
+  return sum(a.map((x, i) => x * weights[i])) / total;
 }
