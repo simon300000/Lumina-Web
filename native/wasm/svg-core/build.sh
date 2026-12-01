@@ -9,13 +9,13 @@ root="$(pwd -P)"; . tools/env.sh
 out="$root/build/wasm/svg-core" # only the files to publish
 work="$root/build/cmake/svg-core"; deps="$work/deps"
 
-prepare() { # submodule revision patch
-  local source="third_party/$1"
+prepare() { # submodule revision patches...
+  local source="third_party/$1" target="$deps/$1"
   [ "$(git -C "$source" rev-parse HEAD)" = "$2" ] || { echo "$source is not at $2" >&2; exit 1; }
-  mkdir -p "$deps/$1"
-  git -C "$source" archive "$2" | tar -x -C "$deps/$1"
-  # Stop Git from finding the outer repository; otherwise it silently skips the patch.
-  (cd "$deps/$1" && GIT_CEILING_DIRECTORIES="$deps" git apply "$root/native/lumina-svg-core/patches/$3")
+  mkdir -p "$target"
+  git -C "$source" archive "$2" | tar -x -C "$target"
+  # Stop Git from finding the outer repository; otherwise it silently skips the patches.
+  for patch in "${@:3}"; do (cd "$target" && GIT_CEILING_DIRECTORIES="$deps" git apply "$root/$patch"); done
 }
 # Everything is written below this checkout's build/, which must not contain links to elsewhere.
 for dir in build build/wasm build/wasm/svg-core build/cmake build/cmake/svg-core build/tmp build/tmp/svg-core; do
@@ -30,10 +30,12 @@ clean() { # only the two directories that this script creates
 clean "$out"; clean "$work"
 mkdir -p "$out" "$root/build/tmp/svg-core"
 export TMPDIR="$root/build/tmp/svg-core" TMP="$root/build/tmp/svg-core" TEMP="$root/build/tmp/svg-core"
-prepare lunasvg 59690a23981489acc3f73b8db229ef57bb69c544 lunasvg-paint-recorder.patch
-(cd "$deps/lunasvg" && GIT_CEILING_DIRECTORIES="$deps" \
-  git apply "$root/native/wasm/svg-core/patches/lunasvg-iterative-tree.patch")
-prepare Clipper2 21ebba05db8894f0c7217ad35ea518080f324946 clipper2-svg-miter-fallback.patch
+prepare lunasvg 59690a23981489acc3f73b8db229ef57bb69c544 \
+  native/lumina-svg-core/patches/lunasvg-paint-recorder.patch \
+  native/wasm/svg-core/patches/lunasvg-iterative-tree.patch
+prepare Clipper2 21ebba05db8894f0c7217ad35ea518080f324946 \
+  native/lumina-svg-core/patches/clipper2-svg-miter-fallback.patch \
+  native/wasm/svg-core/patches/clipper2-iterative-tree.patch
 
 flags="-ffile-prefix-map=$root=."
 emcmake cmake -G Ninja -S native/wasm/svg-core -B "$work/build" -DCMAKE_BUILD_TYPE=Release \

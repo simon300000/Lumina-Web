@@ -1,0 +1,178 @@
+diff --git a/CPP/Clipper2Lib/include/clipper2/clipper.engine.h b/CPP/Clipper2Lib/include/clipper2/clipper.engine.h
+index f4e1e18..25f99c8 100644
+--- a/CPP/Clipper2Lib/include/clipper2/clipper.engine.h
++++ b/CPP/Clipper2Lib/include/clipper2/clipper.engine.h
+@@ -335,12 +335,26 @@ namespace Clipper2Lib {
+ 	private:
+ 		PolyPath64List childs_;
+ 		Path64 polygon_;
++
++		// Takes deeper children out before it frees their parent, so destructors don't recurse
++		void ClearChilds()
++		{
++			PolyPath64List pending = std::move(childs_);
++			childs_.clear();
++			while (!pending.empty())
++			{
++				std::unique_ptr<PolyPath64> node = std::move(pending.back());
++				pending.pop_back();
++				for (auto& child : node->childs_) pending.emplace_back(std::move(child));
++				node->childs_.clear();
++			}
++		}
+ 	public:
+ 		explicit PolyPath64(PolyPath64* parent = nullptr) : PolyPath(parent) {}
+ 		explicit PolyPath64(PolyPath64* parent, const Path64& path) : PolyPath(parent) { polygon_ = path; }
+ 
+ 		~PolyPath64() {
+-			childs_.resize(0);
++			ClearChilds();
+ 		}
+ 
+ 		PolyPath64* operator [] (size_t index) const
+@@ -363,7 +377,7 @@ namespace Clipper2Lib {
+ 
+ 		void Clear() override
+ 		{
+-			childs_.resize(0);
++			ClearChilds();
+ 		}
+ 
+ 		size_t Count() const override
+diff --git a/CPP/Clipper2Lib/src/clipper.engine.cpp b/CPP/Clipper2Lib/src/clipper.engine.cpp
+index ad99dc7..482f5ca 100644
+--- a/CPP/Clipper2Lib/src/clipper.engine.cpp
++++ b/CPP/Clipper2Lib/src/clipper.engine.cpp
+@@ -2940,28 +2940,71 @@ namespace Clipper2Lib {
+ 
+   bool ClipperBase::CheckSplitOwner(OutRec* outrec, OutRecList* splits)
+   {
+-    // nb: use indexing (not an iterator) in case 'splits' is modified inside this loop (#1029)
+-    for (size_t idx = 0; idx < splits->size(); ++idx)
++    // Nested split lists use a heap stack, but are searched in the same order as with recursion.
++    // As soon as one search succeeds, all of them do.
++    struct SplitSearch
++    {
++      OutRecList* splits;
++      size_t idx;
++      OutRec* split;
++      enum class Next { Start, RealSplit, Check } next;
++    };
++    using Next = SplitSearch::Next;
++
++    std::vector<SplitSearch> stack;
++    stack.push_back({ splits, 0, nullptr, Next::Start });
++    while (!stack.empty())
+     {
+-      OutRec* split = (*splits)[idx]; 
+-      if (!split->pts && split->splits &&
+-        CheckSplitOwner(outrec, split->splits)) return true; //#942
+-      split = GetRealOutRec(split);
+-      if (!split || split == outrec || split->recursive_split == outrec) continue;
+-      split->recursive_split = outrec; // prevent infinite loops
++      SplitSearch& search = stack.back();
++      if (search.next == Next::Start)
++      {
++        // nb: use indexing (not an iterator) in case 'splits' is modified inside this loop (#1029)
++        if (search.idx >= search.splits->size())
++        {
++          stack.pop_back();
++          continue;
++        }
++        search.split = (*search.splits)[search.idx];
++        search.next = Next::RealSplit;
++        if (!search.split->pts && search.split->splits) //#942
++        {
++          OutRecList* nested = search.split->splits;
++          stack.push_back({ nested, 0, nullptr, Next::Start });
++        }
++        continue;
++      }
+ 
+-      if (split->splits && CheckSplitOwner(outrec, split->splits))
+-        return true;    
++      if (search.next == Next::RealSplit)
++      {
++        search.split = GetRealOutRec(search.split);
++        if (!search.split || search.split == outrec ||
++          search.split->recursive_split == outrec)
++        {
++          ++search.idx;
++          search.next = Next::Start;
++          continue;
++        }
++        search.split->recursive_split = outrec; // prevent infinite loops
++        search.next = Next::Check;
++        if (search.split->splits)
++        {
++          OutRecList* nested = search.split->splits;
++          stack.push_back({ nested, 0, nullptr, Next::Start });
++        }
++        continue;
++      }
+ 
++      OutRec* split = search.split;
++      ++search.idx;
++      search.next = Next::Start;
+       if (!CheckBounds(split) || !split->bounds.Contains(outrec->bounds) ||
+         !Path2ContainsPath1(outrec->pts, split->pts)) continue;
+-     
++
+       if (!IsValidOwner(outrec, split)) // split is owned by outrec! (#957)
+           split->owner = outrec->owner;
+ 
+       outrec->owner = split;
+       return true;
+-      
+     }
+     return false;
+   }
+@@ -2971,24 +3014,35 @@ namespace Clipper2Lib {
+     // pre-condition: outrec will have valid bounds
+     // post-condition: if a valid path, outrec will have a polypath
+ 
+-    if (outrec->polypath || outrec->bounds.IsEmpty()) return;
+-    while (outrec->owner)
++    // Follows the chain of owners with a heap stack. Owners are found from the inside out, and
++    // paths are then added from the outside in, as with recursion.
++    std::vector<OutRec*> chain;
++    while (true)
+     {
+-      if (outrec->owner->splits && CheckSplitOwner(outrec, outrec->owner->splits)) break;
+-      if (outrec->owner->pts && CheckBounds(outrec->owner) &&
+-        outrec->owner->bounds.Contains(outrec->bounds) &&
+-        Path2ContainsPath1(outrec->pts, outrec->owner->pts)) break;
+-      outrec->owner = outrec->owner->owner;
++      if (outrec->polypath || outrec->bounds.IsEmpty()) break;
++      while (outrec->owner)
++      {
++        if (outrec->owner->splits && CheckSplitOwner(outrec, outrec->owner->splits)) break;
++        if (outrec->owner->pts && CheckBounds(outrec->owner) &&
++          outrec->owner->bounds.Contains(outrec->bounds) &&
++          Path2ContainsPath1(outrec->pts, outrec->owner->pts)) break;
++        outrec->owner = outrec->owner->owner;
++      }
++
++      chain.push_back(outrec);
++      if (!outrec->owner || outrec->owner->polypath) break;
++      outrec = outrec->owner;
+     }
+ 
+-    if (outrec->owner)
++    while (!chain.empty())
+     {
+-      if (!outrec->owner->polypath)
+-        RecursiveCheckOwners(outrec->owner, polypath);
+-      outrec->polypath = outrec->owner->polypath->AddChild(outrec->path);
++      outrec = chain.back();
++      chain.pop_back();
++      if (outrec->owner)
++        outrec->polypath = outrec->owner->polypath->AddChild(outrec->path);
++      else
++        outrec->polypath = polypath->AddChild(outrec->path);
+     }
+-    else
+-      outrec->polypath = polypath->AddChild(outrec->path);
+   }
+ 
+   void Clipper64::BuildPaths64(Paths64& solutionClosed, Paths64* solutionOpen)

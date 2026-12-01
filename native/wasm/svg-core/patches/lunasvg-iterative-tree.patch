@@ -1,5 +1,5 @@
 diff --git a/source/svgelement.cpp b/source/svgelement.cpp
-index b3f6059..28690c6 100644
+index b3f6059..6a81dec 100644
 --- a/source/svgelement.cpp
 +++ b/source/svgelement.cpp
 @@ -13,6 +13,8 @@
@@ -11,7 +11,7 @@ index b3f6059..28690c6 100644
  #include <utility>
  #include <vector>
  
-@@ -395,32 +397,54 @@ SVGNode* SVGElement::lastChild() const
+@@ -395,43 +397,108 @@ SVGNode* SVGElement::lastChild() const
      return &*m_children.back();
  }
  
@@ -84,7 +84,116 @@ index b3f6059..28690c6 100644
  }
  
  Rect SVGElement::paintBoundingBox() const
-@@ -542,7 +566,7 @@ void SVGElement::cloneChildren(SVGElement* parentElement) const
+ {
+     if(m_paintBoundingBox.isValid())
+         return m_paintBoundingBox;
+-    m_paintBoundingBox = Rect::Empty;
+-    m_paintBoundingBox = strokeBoundingBox();
+-    assert(m_paintBoundingBox.isValid());
+-    if(m_clipper) m_paintBoundingBox.intersect(m_clipper->clipBoundingBox(this));
+-    if(m_masker) m_paintBoundingBox.intersect(m_masker->maskBoundingBox(this));
++
++    // Follows chains of clip paths and masks with a heap stack. The cached boxes have the same
++    // values at each step as with recursion, so reference cycles end in the same way.
++    enum Step { FindClipper, ApplyClipper, FindMasker, ApplyMasker, Finished };
++    struct Frame {
++        const SVGElement* element;
++        int step;
++    };
++
++    std::vector<Frame> stack;
++    const auto begin = [&stack](const SVGElement* element) {
++        element->m_paintBoundingBox = Rect::Empty;
++        element->m_paintBoundingBox = element->strokeBoundingBox();
++        assert(element->m_paintBoundingBox.isValid());
++        stack.push_back({element, FindClipper});
++    };
++
++    begin(this);
++    while(!stack.empty()) {
++        auto& frame = stack.back();
++        const auto element = frame.element;
++        const SVGElement* clipper = element->m_clipper;
++        const SVGElement* masker = element->m_masker;
++        switch(frame.step++) {
++        case FindClipper:
++            if(clipper && !clipper->m_paintBoundingBox.isValid())
++                begin(clipper);
++            break;
++        case ApplyClipper:
++            if(clipper)
++                element->m_paintBoundingBox.intersect(
++                    element->m_clipper->clipBoundingBox(element, clipper->m_paintBoundingBox));
++            break;
++        case FindMasker:
++            if(masker && !masker->m_paintBoundingBox.isValid())
++                begin(masker);
++            break;
++        case ApplyMasker:
++            if(masker)
++                element->m_paintBoundingBox.intersect(
++                    element->m_masker->maskBoundingBox(element, masker->m_paintBoundingBox));
++            break;
++        default:
++            stack.pop_back();
++            break;
++        }
++    }
++
+     return m_paintBoundingBox;
+ }
+ 
+@@ -511,27 +578,30 @@ SVGProperty* SVGElement::getProperty(PropertyID id) const
+ 
+ Size SVGElement::currentViewportSize() const
+ {
+-    auto parent = parentElement();
+-    if(parent == nullptr) {
+-        auto element = static_cast<const SVGSVGElement*>(this);
+-        const auto& viewBox = element->viewBox();
+-        if(viewBox.value().isValid())
+-            return viewBox.value().size();
+-        return Size(300, 150);
+-    }
++    auto current = this;
++    while(true) {
++        auto parent = current->parentElement();
++        if(parent == nullptr) {
++            auto element = static_cast<const SVGSVGElement*>(current);
++            const auto& viewBox = element->viewBox();
++            if(viewBox.value().isValid())
++                return viewBox.value().size();
++            return Size(300, 150);
++        }
+ 
+-    if(parent->id() == ElementID::Svg) {
+-        auto element = static_cast<const SVGSVGElement*>(parent);
+-        const auto& viewBox = element->viewBox();
+-        if(viewBox.value().isValid())
+-            return viewBox.value().size();
+-        LengthContext lengthContext(element);
+-        auto width = lengthContext.valueForLength(element->width());
+-        auto height = lengthContext.valueForLength(element->height());
+-        return Size(width, height);
+-    }
++        if(parent->id() == ElementID::Svg) {
++            auto element = static_cast<const SVGSVGElement*>(parent);
++            const auto& viewBox = element->viewBox();
++            if(viewBox.value().isValid())
++                return viewBox.value().size();
++            LengthContext lengthContext(element);
++            auto width = lengthContext.valueForLength(element->width());
++            auto height = lengthContext.valueForLength(element->height());
++            return Size(width, height);
++        }
+ 
+-    return parent->currentViewportSize();
++        current = parent;
++    }
+ }
+ 
+ void SVGElement::cloneChildren(SVGElement* parentElement) const
+@@ -542,7 +612,7 @@ void SVGElement::cloneChildren(SVGElement* parentElement) const
                      ->isGeneratedChild(child.get())) {
              continue;
          }
@@ -93,7 +202,7 @@ index b3f6059..28690c6 100644
      }
  }
  
-@@ -567,12 +591,88 @@ std::unique_ptr<SVGNode> SVGElement::clone(bool deep) const
+@@ -567,12 +637,88 @@ std::unique_ptr<SVGNode> SVGElement::clone(bool deep) const
      return element;
  }
  
@@ -185,7 +294,7 @@ index b3f6059..28690c6 100644
      }
  }
  
-@@ -599,10 +699,36 @@ void SVGElement::layoutElement(const SVGLayoutState& state)
+@@ -599,10 +745,36 @@ void SVGElement::layoutElement(const SVGLayoutState& state)
  
  void SVGElement::layoutChildren(SVGLayoutState& state)
  {
@@ -207,7 +316,7 @@ index b3f6059..28690c6 100644
 +        if(frame.next == frame.end) {
 +            stack.pop_back();
 +            continue;
-+        }
+         }
 +
 +        auto element = toSVGElement(*frame.next++);
 +        if(element == nullptr)
@@ -216,7 +325,7 @@ index b3f6059..28690c6 100644
 +        if(element->id() == ElementID::Text) {
 +            element->layout(*frame.state);
 +            continue;
-         }
++        }
 +
 +        auto newState = std::make_unique<SVGLayoutState>(*frame.state, element);
 +        element->layoutElement(*newState);
@@ -225,7 +334,7 @@ index b3f6059..28690c6 100644
      }
  }
  
-@@ -615,13 +741,47 @@ void SVGElement::layout(SVGLayoutState& state)
+@@ -615,13 +787,47 @@ void SVGElement::layout(SVGLayoutState& state)
  
  void SVGElement::renderChildren(SVGRenderState& state) const
  {
@@ -276,7 +385,7 @@ index b3f6059..28690c6 100644
  void SVGElement::render(SVGRenderState& state) const
  {
  }
-@@ -819,9 +979,17 @@ Transform SVGSVGElement::localTransform() const
+@@ -819,9 +1025,17 @@ Transform SVGSVGElement::localTransform() const
  }
  
  void SVGSVGElement::render(SVGRenderState& state) const
@@ -295,7 +404,7 @@ index b3f6059..28690c6 100644
      LengthContext lengthContext(this);
      const Size viewportSize = {
          lengthContext.valueForLength(m_width),
-@@ -829,11 +997,10 @@ void SVGSVGElement::render(SVGRenderState& state) const
+@@ -829,11 +1043,10 @@ void SVGSVGElement::render(SVGRenderState& state) const
      };
  
      if(viewportSize.isEmpty())
@@ -311,7 +420,7 @@ index b3f6059..28690c6 100644
      if(isOverflowHidden()) {
          const auto clipRect = getClipRect(viewportSize);
          if(newState.recorder() && !newState.recordingSuppressed()) {
-@@ -842,14 +1009,11 @@ void SVGSVGElement::render(SVGRenderState& state) const
+@@ -842,14 +1055,11 @@ void SVGSVGElement::render(SVGRenderState& state) const
              newState->setColor(Color::White);
              newState.recordPath(PaintCommandKind::ClipBegin, clipPath,
                                  FillRule::NonZero, nullptr, this);
@@ -328,7 +437,7 @@ index b3f6059..28690c6 100644
  }
  
  SVGRootElement::SVGRootElement(Document* document)
-@@ -956,27 +1120,37 @@ Transform SVGUseElement::localTransform() const
+@@ -956,27 +1166,37 @@ Transform SVGUseElement::localTransform() const
  }
  
  void SVGUseElement::render(SVGRenderState& state) const
@@ -375,7 +484,7 @@ index b3f6059..28690c6 100644
      document()->endUseExpansion();
  }
  
-@@ -1127,14 +1301,20 @@ SVGGElement::SVGGElement(Document* document)
+@@ -1127,14 +1347,20 @@ SVGGElement::SVGGElement(Document* document)
  }
  
  void SVGGElement::render(SVGRenderState& state) const
@@ -402,7 +511,50 @@ index b3f6059..28690c6 100644
  }
  
  SVGDefsElement::SVGDefsElement(Document* document)
-@@ -1528,12 +1708,16 @@ bool addCloneAttributeWork(const AttributeList& attributes,
+@@ -1242,9 +1468,9 @@ SVGClipPathElement::SVGClipPathElement(Document* document)
+     addProperty(m_clipPathUnits);
+ }
+ 
+-Rect SVGClipPathElement::clipBoundingBox(const SVGElement* element) const
++Rect SVGClipPathElement::clipBoundingBox(const SVGElement* element, const Rect& paintBox) const
+ {
+-    auto clipBoundingBox = paintBoundingBox();
++    auto clipBoundingBox = paintBox;
+     if(m_clipPathUnits.value() == Units::ObjectBoundingBox) {
+         auto bbox = element->fillBoundingBox();
+         clipBoundingBox.x = clipBoundingBox.x * bbox.w + bbox.x;
+@@ -1422,9 +1648,9 @@ Rect SVGMaskElement::maskRect(const SVGElement* element) const
+     return maskRect;
+ }
+ 
+-Rect SVGMaskElement::maskBoundingBox(const SVGElement* element) const
++Rect SVGMaskElement::maskBoundingBox(const SVGElement* element, const Rect& paintBox) const
+ {
+-    auto maskBoundingBox = paintBoundingBox();
++    auto maskBoundingBox = paintBox;
+     if(m_maskContentUnits.value() == Units::ObjectBoundingBox) {
+         auto bbox = element->fillBoundingBox();
+         maskBoundingBox.x = maskBoundingBox.x * bbox.w + bbox.x;
+@@ -1480,7 +1706,8 @@ struct UseCloneEstimate {
+ struct UseCloneCacheKey {
+     int32_t targetSourceIndex;
+     size_t activeDepth;
+-    std::vector<int32_t> ancestorSourceIds;
++    // Equal lists always have the same number.
++    size_t ancestorList;
+ 
+     bool operator<(const UseCloneCacheKey& other) const
+     {
+@@ -1488,7 +1715,7 @@ struct UseCloneCacheKey {
+             return targetSourceIndex < other.targetSourceIndex;
+         if(activeDepth != other.activeDepth)
+             return activeDepth < other.activeDepth;
+-        return ancestorSourceIds < other.ancestorSourceIds;
++        return ancestorList < other.ancestorList;
+     }
+ };
+ 
+@@ -1528,12 +1755,16 @@ bool addCloneAttributeWork(const AttributeList& attributes,
  bool addCloneSubtreeWork(const SVGElement* element,
                           UseCloneEstimate& estimate)
  {
@@ -425,10 +577,56 @@ index b3f6059..28690c6 100644
          }
      }
      return true;
-@@ -1570,122 +1754,158 @@ private:
-             != ancestorSourceIds.end();
+@@ -1547,148 +1778,196 @@ public:
+ 
+     bool estimate(const SVGElement* root)
+     {
+-        std::vector<int32_t> ancestorSourceIds;
+-        return estimateBuiltElement(root, true, ancestorSourceIds, 0,
+-                                    m_estimate);
++        return estimateBuiltElement(root, true, EMPTY_LIST, 0, m_estimate);
      }
  
+ private:
+-    using AncestorSourceIds = std::vector<int32_t>;
++    // Lists of ancestor source ids. Each list is stored as its last id and the number of the list
++    // before it, and is created only once. So lists share their storage (a chain of n references
++    // needs n entries per list otherwise), and two lists are equal if their numbers are equal.
++    static constexpr size_t EMPTY_LIST = 0;
++
++    struct AncestorList {
++        size_t previous;
++        int32_t sourceId;
++    };
++
++    size_t appendElementId(const SVGElement* element, size_t list)
++    {
++        if(element->getAttribute(PropertyID::Id).empty())
++            return list;
++        const auto [entry, created] = m_listNumbers.try_emplace(
++            std::make_pair(list, element->sourceIndex()), m_lists.size() + 1);
++        if(created)
++            m_lists.push_back({list, element->sourceIndex()});
++        return entry->second;
++    }
+ 
+-    static void appendElementId(const SVGElement* element,
+-                                AncestorSourceIds& ancestorSourceIds)
++    bool containsTargetId(const SVGElement* targetElement, size_t list) const
+     {
+-        if(!element->getAttribute(PropertyID::Id).empty())
+-            ancestorSourceIds.push_back(element->sourceIndex());
++        while(list != EMPTY_LIST) {
++            const auto& entry = m_lists[list - 1];
++            if(entry.sourceId == targetElement->sourceIndex())
++                return true;
++            list = entry.previous;
++        }
++        return false;
+     }
+ 
+-    static bool containsTargetId(const SVGElement* targetElement,
+-                                 const AncestorSourceIds& ancestorSourceIds)
 +    // One call of the former mutually recursive functions. Any failure ends the whole estimate.
 +    struct Frame {
 +        enum class Kind { Built, Use, Target };
@@ -437,14 +635,14 @@ index b3f6059..28690c6 100644
 +        const SVGElement* element;
 +        bool originalInstance;
 +        bool includeSourceChildren;
-+        const AncestorSourceIds* ancestorSourceIds;
++        size_t ancestorList;
 +        size_t activeDepth;
 +        UseCloneEstimate* estimate;
 +
 +        bool started{false};
 +        bool visitsChildren{false};
 +        SVGNodeList::const_iterator next{};
-+        AncestorSourceIds childAncestors{};
++        size_t childAncestors{EMPTY_LIST};
 +        UseCloneEstimate targetEstimate{};
 +        std::optional<UseCloneCacheKey> key{};
 +    };
@@ -454,17 +652,21 @@ index b3f6059..28690c6 100644
 +
 +    static void push(FrameStack& stack, Frame::Kind kind, const SVGElement* element,
 +                     bool originalInstance, bool includeSourceChildren,
-+                     const AncestorSourceIds& ancestorSourceIds,
-+                     size_t activeDepth, UseCloneEstimate& estimate)
-+    {
++                     size_t ancestorList, size_t activeDepth,
++                     UseCloneEstimate& estimate)
+     {
+-        return std::find(ancestorSourceIds.begin(), ancestorSourceIds.end(),
+-                         targetElement->sourceIndex())
+-            != ancestorSourceIds.end();
 +        stack.push_back(std::make_unique<Frame>(Frame{
 +            kind, element, originalInstance, includeSourceChildren,
-+            &ancestorSourceIds, activeDepth, &estimate}));
-+    }
-+
++            ancestorList, activeDepth, &estimate}));
+     }
+ 
      bool estimateBuiltElement(const SVGElement* element,
                                bool originalInstance,
-                               const AncestorSourceIds& ancestorSourceIds,
+-                              const AncestorSourceIds& ancestorSourceIds,
++                              size_t ancestorList,
                                size_t activeDepth,
                                UseCloneEstimate& estimate)
      {
@@ -483,7 +685,7 @@ index b3f6059..28690c6 100644
 -                                         estimate)) {
 +        FrameStack stack;
 +        push(stack, Frame::Kind::Built, element, originalInstance, true,
-+             ancestorSourceIds, activeDepth, estimate);
++             ancestorList, activeDepth, estimate);
 +        while(!stack.empty()) {
 +            auto& frame = *stack.back();
 +            if(!frame.started) {
@@ -511,13 +713,13 @@ index b3f6059..28690c6 100644
 +                         isTarget ? frame.targetEstimate : *frame.estimate);
                  }
 +                continue;
-+            }
+             }
 +
 +            if(frame.kind == Frame::Kind::Target) {
 +                m_targetCache.emplace(*frame.key, frame.targetEstimate);
 +                if(!addEstimate(frame.targetEstimate, *frame.estimate))
 +                    return false;
-             }
++            }
 +            stack.pop_back();
          }
          return true;
@@ -540,8 +742,7 @@ index b3f6059..28690c6 100644
 +        };
 +
 +        if(frame.kind == Frame::Kind::Built) {
-+            frame.childAncestors = *frame.ancestorSourceIds;
-+            appendElementId(frame.element, frame.childAncestors);
++            frame.childAncestors = appendElementId(frame.element, frame.ancestorList);
 +            visitChildren();
 +            return true;
          }
@@ -582,15 +783,14 @@ index b3f6059..28690c6 100644
 -                                             childAncestors, activeDepth + 1,
 -                                             estimate)) {
 -                        return false;
-+            frame.childAncestors = *frame.ancestorSourceIds;
-+            appendElementId(useElement, frame.childAncestors);
++            frame.childAncestors = appendElementId(useElement, frame.ancestorList);
 +            if(frame.includeSourceChildren)
 +                visitChildren();
 +            auto* targetElement = useElement->getTargetElement(m_document);
 +            const bool canClone = targetElement != nullptr
 +                && (!frame.originalInstance || targetElement != useElement)
 +                && !isDisallowedElement(targetElement)
-+                && !containsTargetId(targetElement, *frame.ancestorSourceIds);
++                && !containsTargetId(targetElement, frame.ancestorList);
 +
 +            if(canClone) {
 +                if(targetElement->id() == ElementID::Svg
@@ -636,7 +836,7 @@ index b3f6059..28690c6 100644
 -        } else {
 -            if(!addCloneSubtreeWork(targetElement, targetEstimate))
 +        frame.key = UseCloneCacheKey{
-+            frame.element->sourceIndex(), frame.activeDepth, *frame.ancestorSourceIds};
++            frame.element->sourceIndex(), frame.activeDepth, frame.ancestorList};
 +        const auto cached = m_targetCache.find(*frame.key);
 +        if(cached != m_targetCache.end()) {
 +            finished = true;
@@ -658,7 +858,7 @@ index b3f6059..28690c6 100644
 -                }
 -            }
 +            push(stack, Frame::Kind::Use, frame.element, false, false,
-+                 *frame.ancestorSourceIds, frame.activeDepth, frame.targetEstimate);
++                 frame.ancestorList, frame.activeDepth, frame.targetEstimate);
 +            return true;
          }
  
@@ -666,15 +866,19 @@ index b3f6059..28690c6 100644
 -        return addEstimate(targetEstimate, estimate);
 +        if(!addCloneSubtreeWork(frame.element, frame.targetEstimate))
 +            return false;
-+        frame.childAncestors = *frame.ancestorSourceIds;
-+        appendElementId(frame.element, frame.childAncestors);
++        frame.childAncestors = appendElementId(frame.element, frame.ancestorList);
 +        visitChildren();
 +        return true;
      }
  
      Document* m_document;
++    std::vector<AncestorList> m_lists;
++    std::map<std::pair<size_t, int32_t>, size_t> m_listNumbers;
+     std::map<UseCloneCacheKey, UseCloneEstimate> m_targetCache;
+     UseCloneEstimate m_estimate;
+ };
 diff --git a/source/svgelement.h b/source/svgelement.h
-index d5d2c69..71aa677 100644
+index d5d2c69..3dff342 100644
 --- a/source/svgelement.h
 +++ b/source/svgelement.h
 @@ -8,6 +8,9 @@
@@ -795,6 +999,25 @@ index d5d2c69..71aa677 100644
  };
  
  class SVGDefsElement final : public SVGGraphicsElement {
+@@ -550,7 +577,8 @@ public:
+     SVGClipPathElement(Document* document);
+ 
+     const SVGEnumeration<Units>& clipPathUnits() const { return m_clipPathUnits; }
+-    Rect clipBoundingBox(const SVGElement* element) const;
++    // paintBox is the result of this element's paintBoundingBox().
++    Rect clipBoundingBox(const SVGElement* element, const Rect& paintBox) const;
+ 
+     void applyClipMask(SVGRenderState& state) const;
+     void applyClipPath(SVGRenderState& state) const;
+@@ -573,7 +601,7 @@ public:
+     const SVGEnumeration<Units>& maskContentUnits() const { return m_maskContentUnits; }
+ 
+     Rect maskRect(const SVGElement* element) const;
+-    Rect maskBoundingBox(const SVGElement* element) const;
++    Rect maskBoundingBox(const SVGElement* element, const Rect& paintBox) const;
+     void applyMask(SVGRenderState& state) const;
+ 
+     void layoutElement(const SVGLayoutState& state) final;
 diff --git a/source/svggeometryelement.h b/source/svggeometryelement.h
 index fa568f4..dc7e929 100644
 --- a/source/svggeometryelement.h
