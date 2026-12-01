@@ -122,26 +122,18 @@ function binarySearchWithGuess(key: number, arr: Float64Array, len: number, gues
   return imin - 1;
 }
 
-/**
- * a * b + c as the reference's compiler computes `slope * (x - xp[j]) + fp[j]`: one fused multiply-add
- * on arm64. The emulation in fma.ts is exact only for finite operands of moderate size, and falls back to
- * the separate operations elsewhere (within 1 ulp of the fused result unless the two terms cancel).
- */
-function fusedMultiplyAdd(a: number, b: number, c: number): number {
-  const plain = a * b + c;
-  if (!Number.isFinite(plain) || !Number.isFinite(c)) return plain;
-  const [p, q] = [Math.abs(a), Math.abs(b)];
-  if (p === 0 || q === 0) return plain;
-  if (p > 1e120 || p < 1e-120 || q > 1e120 || q < 1e-120 || p * q < 1e-280 || p * q > 1e280) return plain;
-  return fma(a, b, c);
-}
-
 type Input = ArrayLike<number> | BigInt64Array;
 
 /** numpy.asarray(a, dtype=float64): an int64 array (np.arange) is converted, rounding as C does above 2**53. */
 const toFloat64 = (a: Input): Float64Array => (a instanceof BigInt64Array ? Float64Array.from(a, Number) : Float64Array.from(a));
 
-/** np.interp(x, xp, fp, left, right): the results of x for the points xp in ascending order (not checked). */
+/**
+ * np.interp(x, xp, fp, left, right): the results of x for the points xp in ascending order (not checked).
+ * The interpolation `slope * (x - xp[j]) + fp[j]` is one fused multiply-add: the arm64 reference NumPy fuses it
+ * (the reference data show it in both the precomputed and the on-demand slope paths), and fma() of lib/fma.ts
+ * rounds once for every finite or non-finite input. The slope itself is a plain division. An x86_64 NumPy
+ * may not fuse; there is no x86_64 reference.
+ */
 export function interp(
   x: Input,
   xp: Input,
@@ -182,9 +174,9 @@ export function interp(
       out[i] = dy[j];
     } else {
       const slope = (dy[j + 1] - dy[j]) / (dx[j + 1] - dx[j]);
-      let result = fusedMultiplyAdd(slope, xv - dx[j], dy[j]);
+      let result = fma(slope, xv - dx[j], dy[j]);
       if (Number.isNaN(result)) {
-        result = fusedMultiplyAdd(slope, xv - dx[j + 1], dy[j + 1]);
+        result = fma(slope, xv - dx[j + 1], dy[j + 1]);
         if (Number.isNaN(result) && dy[j] === dy[j + 1]) result = dy[j];
       }
       out[i] = result;
