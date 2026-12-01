@@ -4,9 +4,11 @@
  * svg-core in the real site: service worker (cross-origin isolation), engine, compute Worker and
  * pthreads. Numeric comparison with the original is in web/test/wasm/svg_core.test.ts.
  */
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
+import { analyzeSvg, disposeSvgCore, initSvgCore } from "../../web/src/wasm/svg_core";
 import { api, expect, openApp, REPO_DIR, test, type Page } from "./fixtures";
 
 interface Result {
@@ -15,12 +17,16 @@ interface Result {
   workers: number;
   threads: number;
   isolated: boolean;
+  milliseconds: number;
+  memoryBytes: number;
   hash: string;
 }
 
-async function analyze(page: Page, svg: string, threads: number, replayThreads?: string): Promise<Result> {
+async function analyze(
+  page: Page, svg: string, threads: number, options: { replayThreads?: string; width?: number } = {},
+): Promise<Result> {
   const response = await api(page, "POST", "/api/e2e/task", {
-    task: "e2e.svgCore", payload: { svg, replayThreads }, threads,
+    task: "e2e.svgCore", payload: { svg, ...options }, threads,
   });
   expect(response.status, response.text).toBe(200);
   return (JSON.parse(response.text) as { result: Result }).result;
@@ -53,7 +59,7 @@ test("uses the allowed threads, with the same result for every count", async ({ 
     expect(parallel.hash).toBe(serial.hash);
   }
   // Asking svg-core for more threads than allowed must not start more.
-  const limited = await analyze(page, LARGE_INPUT, 2, "16");
+  const limited = await analyze(page, LARGE_INPUT, 2, { replayThreads: "16" });
   expect(limited.workers).toBe(2);
   expect(limited.hash).toBe(serial.hash);
   // WebAssembly is deterministic, so all browsers must give this result.
@@ -71,5 +77,44 @@ test("handles the same nesting depth as the original", async ({ page }) => {
     const { status, reason } = await analyze(page, svg, 2);
     const expected = reference[id]!.result;
     expect([status, reason], id).toEqual([expected.status, expected.reason_code]);
+  }
+});
+
+// svg_core.test.ts compares the Node results of these cases with the original, value by value.
+const LARGE_CASES = join(REPO_DIR, "tests/local-data/svg_core/large/cases.json.gz");
+
+test("gives the same results as Node for large documents", async ({ page, browserName }) => {
+  test.skip(!existsSync(LARGE_CASES), "tests/local-data is not available");
+  test.setTimeout(3_600_000);
+  const cases = (JSON.parse(gunzipSync(readFileSync(LARGE_CASES)).toString()) as {
+    analyze: { id: string; svg: string; width: number; tolerance: number; strokes: boolean }[];
+  }).analyze.filter((item) => item.tolerance === 0.02 && item.strokes);
+  expect(cases.length).toBeGreaterThanOrEqual(12);
+  for (const { id, svg, width } of cases) {
+    // Takes about two minutes each time, so use one browser and one run.
+    const huge = id.includes("size/huge");
+    if (huge && browserName !== "chromium") continue;
+    await initSvgCore({ threads: 4 });
+    const native = analyzeSvg(new TextEncoder().encode(svg), width, 0.02);
+    disposeSvgCore();
+    const hash = createHash("sha256");
+    for (const collection of [native.raw, native.visible, native.silhouette, native.unprintableFragments]) {
+      for (const value of Object.values(collection)) {
+        if (ArrayBuffer.isView(value)) hash.update(new Uint8Array(value.buffer, value.byteOffset, value.byteLength));
+      }
+    }
+    const expected = hash.digest("hex");
+    for (const threads of [1, 4]) {
+      let best = Number.POSITIVE_INFINITY;
+      let memory = 0;
+      for (let run = 0; run < (huge ? 1 : 3); run += 1) {
+        const result = await analyze(page, svg, threads, { width });
+        expect([result.status, result.reason, result.hash], `${id}, ${threads} threads`)
+          .toEqual([native.status, native.reasonCode, expected]);
+        best = Math.min(best, result.milliseconds);
+        memory = Math.max(memory, result.memoryBytes);
+      }
+      console.log(`${browserName} ${threads} threads ${Math.round(best)} ms ${Math.round(memory / 2 ** 20)} MiB ${id.slice(8, 80)}`);
+    }
   }
 });

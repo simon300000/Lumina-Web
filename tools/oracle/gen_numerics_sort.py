@@ -2,6 +2,7 @@
 """Reference data for web/src/lib/np_sort.ts and np_round.ts, from NumPy 2.5.5 (macOS arm64).
 
     tools/oracle/run.sh python tools/oracle/gen_numerics_sort.py
+    tools/oracle/run.sh python tools/oracle/gen_numerics_sort.py --isin
     tools/oracle/run.sh python tools/oracle/gen_numerics_sort.py --bench
 
 Every sample is synthetic. Writes tests/fixtures/numerics/sort/:
@@ -9,7 +10,8 @@ Every sample is synthetic. Writes tests/fixtures/numerics/sort/:
   cases.json   [operation, input names, arguments, expected results]
 Expected integer results of up to 16 values are written out. Other results are a length and
 a SHA-256: integers and booleans as int64 (uint64 wraps), floats as float64 with -0 stored as 0
-and one NaN pattern, little-endian. ``--bench`` only prints timings.
+and one NaN pattern, little-endian. ``--isin`` only writes more isin cases, in the same format, to
+tests/fixtures/numerics/sort_isin/. ``--bench`` only prints timings.
 """
 from __future__ import annotations
 
@@ -412,6 +414,59 @@ def rounding_and_bits() -> None:
             case("unpackbits", [f"packed_{n}"], {"count": count}, lambda: {"bits": np.unpackbits(packed, count=count)})
 
 
+# --------------------------------------------------------------- more isin cases
+
+def isin_cases() -> None:
+    """The argument types and sizes of every isin() call in the original, and limits of the types."""
+    rng = np.random.default_rng(20261204)
+    pool = np.array([np.nan, np.inf, -np.inf, 0.0, -0.0, 5e-324, 1.0, 1.0 + 2**-52, 1e308, -1e308])
+    wide = 2**53 + rng.integers(-4, 5, 400)
+    inputs.update({
+        # visible_region_cache.py: uint32 labels and a sorted int64 list without duplicates.
+        "labels_u4": rng.integers(0, 60000, (300, 200)).astype(np.uint32),
+        "many_labels_i8": np.unique(rng.integers(1, 60000, 30000)),
+        "one_label_i8": np.array([1234]),
+        # mesh_generators.py: int32 labels.
+        "labels_i4": rng.integers(0, 50, (90, 70)).astype(np.int32),
+        "border_i4": np.array([0, 3, 49], np.int32),
+        # material_dynamic_match_cache.py: packed colours as uint64.
+        "rgb_u8": rng.integers(0, 2**24, 4000).astype(np.uint64),
+        "rgb_limits_u8": np.array([0, 2**24 - 1, 2**24, 5, 5], np.uint64),
+        # gradient_group_analyzer.py (uint32 and int64), vector_layer_geometry.py, validation.py (faces).
+        "codes_u4": (rng.integers(0, 30, 5000) * 70001).astype(np.uint32),
+        "codes_i8": rng.integers(0, 30, 12) * 70001,
+        "faces_i8": rng.integers(0, 40, (500, 3)),
+        "edge_i8": np.array([7, 31]),
+        # vector_mesh_spill.py: a float64 diagonal and [-1, 1].
+        "diagonal_f8": np.array([-1.0, 1.0, 1.0 + 2**-52]),
+        "signs_i8": np.array([-1, 1]),
+        # Special values, duplicates, empty arrays and integers that float64 cannot hold.
+        "special_f8": pool[rng.integers(0, len(pool), 300)],
+        "special_f4": pool[rng.integers(0, 8, 300)].astype(np.float32),
+        "special_test_f8": np.array([np.nan, np.nan, -0.0, np.inf, 1.0, 1.0]),
+        "only_nan_f8": np.array([np.nan, np.nan]),
+        "infinities_f8": np.array([np.inf, -np.inf]),
+        "empty_f8": np.empty(0), "empty_i8": np.empty(0, np.int64),
+        "wide_i8": np.concatenate([wide, -wide, [2**63 - 1, -(2**63)]]),
+        "wide_test_i8": np.array([2**53 + 1, 2**53 + 1, -(2**53) - 1, 2**63 - 1, -(2**63)]),
+        "wide_u8": (2**64 - 1 - rng.integers(0, 9, 300).astype(object)).astype(np.uint64),
+        "wide_test_u8": np.array([2**64 - 1, 2**64 - 4, 0], np.uint64),
+        "limits_i4": np.array([-(2**31), 2**31 - 1, 0], np.int32),
+    })
+    pairs = [
+        ("labels_u4", "many_labels_i8"), ("labels_u4", "one_label_i8"), ("labels_u4", "empty_i8"),
+        ("labels_i4", "border_i4"), ("rgb_u8", "rgb_limits_u8"), ("rgb_limits_u8", "rgb_u8"),
+        ("rgb_u8", "rgb_u8"), ("codes_u4", "codes_i8"), ("faces_i8", "edge_i8"), ("diagonal_f8", "signs_i8"),
+        ("special_f8", "special_test_f8"), ("special_test_f8", "special_f8"), ("special_f8", "only_nan_f8"),
+        ("special_f8", "infinities_f8"), ("special_f4", "special_test_f8"), ("special_f8", "special_f4"),
+        ("special_f8", "empty_f8"), ("empty_f8", "special_f8"), ("empty_i8", "empty_i8"),
+        ("wide_i8", "wide_test_i8"), ("wide_test_i8", "wide_i8"), ("limits_i4", "wide_i8"),
+        ("wide_i8", "limits_i4"), ("wide_u8", "wide_test_u8"), ("wide_test_u8", "wide_u8"),
+    ]
+    for a, b in pairs:
+        case("isin", [a, b], {}, lambda: {"mask": np.isin(inputs[a], inputs[b])})
+
+
 # --------------------------------------------------------------- timings
 
 def bench() -> None:
@@ -441,12 +496,16 @@ if __name__ == "__main__":
     if "--bench" in sys.argv:
         bench()
         raise SystemExit
-    one_dimensional(build_inputs())
-    more_searches()
-    rows()
-    lexsort()
-    sets_and_counts()
-    rounding_and_bits()
+    if "--isin" in sys.argv:
+        OUT = FIXTURES / "numerics" / "sort_isin"
+        isin_cases()
+    else:
+        one_dimensional(build_inputs())
+        more_searches()
+        rows()
+        lexsort()
+        sets_and_counts()
+        rounding_and_bits()
     save_npz(OUT / "inputs.npz", **inputs)
     # One case per line keeps the file small and readable.
     lines = ",\n".join(json.dumps(c) for c in cases)

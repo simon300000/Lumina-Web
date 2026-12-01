@@ -5,7 +5,7 @@
 # stay unmodified.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-root="$PWD"; . tools/env.sh
+root="$(pwd -P)"; . tools/env.sh
 out="$root/build/wasm/svg-core" # only the files to publish
 work="$root/build/cmake/svg-core"; deps="$work/deps"
 
@@ -17,7 +17,19 @@ prepare() { # submodule revision patch
   # Stop Git from finding the outer repository; otherwise it silently skips the patch.
   (cd "$deps/$1" && GIT_CEILING_DIRECTORIES="$deps" git apply "$root/native/lumina-svg-core/patches/$3")
 }
-rm -rf "$out" "$work"; mkdir -p "$out"
+# Everything is written below this checkout's build/, which must not contain links to elsewhere.
+for dir in build build/wasm build/wasm/svg-core build/cmake build/cmake/svg-core build/tmp build/tmp/svg-core; do
+  if [ -L "$root/$dir" ]; then echo "refusing to use a symbolic link: $root/$dir" >&2; exit 1; fi
+done
+clean() { # only the two directories that this script creates
+  case "${1:?}" in
+    "${root:?}/build/wasm/svg-core" | "${root:?}/build/cmake/svg-core") rm -rf -- "${1:?}" ;;
+    *) echo "refusing to delete $1" >&2; exit 1 ;;
+  esac
+}
+clean "$out"; clean "$work"
+mkdir -p "$out" "$root/build/tmp/svg-core"
+export TMPDIR="$root/build/tmp/svg-core" TMP="$root/build/tmp/svg-core" TEMP="$root/build/tmp/svg-core"
 prepare lunasvg 59690a23981489acc3f73b8db229ef57bb69c544 lunasvg-paint-recorder.patch
 (cd "$deps/lunasvg" && GIT_CEILING_DIRECTORIES="$deps" \
   git apply "$root/native/wasm/svg-core/patches/lunasvg-iterative-tree.patch")
