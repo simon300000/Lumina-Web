@@ -39,7 +39,7 @@ import { HTTPError, HTTPStatusError } from "../../core/http_client";
 import { downloadLimited, sha256Hex } from "../../core/download";
 import { fetchStaticCatalog } from "../../core/public_catalog";
 import { lutRegistryUrl } from "../../core/public_resources";
-import { unquote, urljoin, urlparse } from "../../core/python_url";
+import { unquote, urljoin, urlparse } from "../../lib/python_url";
 import { catalogSourceScope, snapshotIsRecent } from "../../core/registry_catalog_cache";
 import { tryLock, withLock } from "../../engine/db";
 import {

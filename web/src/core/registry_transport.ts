@@ -14,8 +14,7 @@ import { RuntimeError, TimeoutError, ValueError, registerError } from "../engine
 import {
   ConnectError, ConnectTimeout, HTTPStatusError, ReadError, ReadTimeout, RemoteProtocolError,
 } from "./http_client";
-import { urljoin } from "./python_url";
-import { urlsplit } from "./url_netloc";
+import { urljoin, urlsplit } from "../lib/python_url";
 
 /** The configured service does not expose the requested catalog endpoint. */
 export class RegistryCatalogNotFoundError extends RuntimeError {}

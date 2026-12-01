@@ -11,7 +11,7 @@ import { getValue, setValue } from "../engine/db";
 import { AttributeError, OSError, PyTypeError, ValueError } from "../engine/errors";
 import { isPySpace, pyStrip, pyTypeName } from "../lib/py_builtins";
 import { type JsonValue, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
-import { urlsplit } from "./url_netloc";
+import { urlsplit } from "../lib/python_url";
 
 export const SOURCES_KEY = "resource-sources.json";
 const MAX_BYTES = 4096;
