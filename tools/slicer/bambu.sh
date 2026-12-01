@@ -65,13 +65,18 @@ profile() { # program
 (allow process-exec* (literal \"$1\"))"
 }
 
-sandboxed() { # program arguments...
+# Replaces the current shell. env and sandbox-exec also use exec, so the process ID stays the same.
+enter_sandbox() { # program arguments...
   local rules
   rules="$(profile "$1")"
-  (cd "$work" && ulimit -c 0 && exec /usr/bin/env -i PATH=/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 \
-    TZ=UTC HOME="$work/home" CFFIXED_USER_HOME="$work/home" TMPDIR="$work/tmp" XDG_CONFIG_HOME="$work/home" \
-    /usr/bin/sandbox-exec -p "$rules" "$@")
+  cd "$work"
+  ulimit -c 0
+  exec /usr/bin/env -i PATH=/usr/bin:/bin LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 TZ=UTC \
+    HOME="$work/home" CFFIXED_USER_HOME="$work/home" TMPDIR="$work/tmp" XDG_CONFIG_HOME="$work/home" \
+    /usr/bin/sandbox-exec -p "$rules" "$@"
 }
+
+sandboxed() { (enter_sandbox "$@"); }
 
 fail() { echo "sandbox check failed: $1" >&2; exit 1; }
 
@@ -142,9 +147,10 @@ help() {
     echo "arguments: --datadir $work/data --help") > "$record/input.txt"
   list_work > "$record/files.before.txt"
 
-  sandboxed "$program" --datadir "$work/data" --help > "$record/stdout.txt" 2> "$record/stderr.txt" < /dev/null &
+  # Not `sandboxed`: its extra shell would have the process ID instead of the program.
+  enter_sandbox "$program" --datadir "$work/data" --help \
+    > "$record/stdout.txt" 2> "$record/stderr.txt" < /dev/null &
   pid=$!
-  # $pid is the program: every step uses exec.
   while kill -0 "$pid" 2> /dev/null && [ "$waited" -lt 60 ]; do sleep 1; waited=$((waited + 1)); done
   if kill -0 "$pid" 2> /dev/null; then
     echo "stopped after $waited seconds" > "$record/timeout.txt"
