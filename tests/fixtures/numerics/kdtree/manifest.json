@@ -1,0 +1,19 @@
+{
+ "generator": "gen_numerics_kdtree.py",
+ "source": "Synthetic data; results from SciPy 1.18.1 (macOS arm64 wheel)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 227815,
+   "sha256": "efc9d2b1feb814a2bd420c6a8ca8b91a18da2bc251378340099f8188e9814fc9"
+  },
+  "expected.npz": {
+   "bytes": 412800,
+   "sha256": "2b541b5d215a4704fe8c29a4049a15b7800b885eb96aa6e22bf1533f7756269a"
+  },
+  "inputs.npz": {
+   "bytes": 77832,
+   "sha256": "a3d2dee81703ddc4112244f7ef79e9fd0b1b480f82bba763fe4b987425fefc1d"
+  }
+ }
+}

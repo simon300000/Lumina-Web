@@ -29,3 +29,11 @@ Changes to subtree code are recorded in Git after each import commit:
 - 2026-12-02: `native/lumina-svg-core` — moved the projection and hole-compensation algorithms out of the
   pybind11 bindings (`src/coordinate_projection*`, `src/hole_compensation*`, `CMakeLists.txt`) so that the
   WebAssembly binding can share them. The algorithms are unchanged.
+- 2026-12-02: `native/neroued_vectorizer/src` — lower memory use of the V1 pipeline, with unchanged output
+  (checked by `web/test/vectorizer/vectorizer.test.ts`):
+  - `pipeline.cpp`, `pipeline.h`: take the images by value and free them early; make label masks one at a time;
+    recreate Lab images instead of keeping them.
+  - `detail/cv_utils.h`, `preprocess/preprocess.cpp`: convert to Lab in blocks of rows; share the unsmoothed image.
+  - `segment/color_segment.cpp`, `segment/slic.cpp`: free or reuse intermediate images; do not store the pixels
+    of components that are too large to be merged.
+  - `trace/coverage.cpp`: use the bounding boxes that OpenCV already calculates; keep fewer masks.

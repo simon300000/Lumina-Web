@@ -1,0 +1,15 @@
+{
+ "generator": "gen_numerics_stats.py",
+ "source": "synthetic (gen_numerics_stats.py)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 57753,
+   "sha256": "f55f0cae7e1560d5e1afec63d6e7feb6547e1370d0af56efa3f21b36eb4e3bb3"
+  },
+  "inputs.npz": {
+   "bytes": 174073,
+   "sha256": "8b7cb6e0dda0cae3b03ecac6f406ffedf1bdf88238da9a85574e90544bdab906"
+  }
+ }
+}
