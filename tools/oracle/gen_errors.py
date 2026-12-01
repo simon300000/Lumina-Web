@@ -9,6 +9,7 @@ from __future__ import annotations
 import binascii
 import decimal
 import json
+import struct
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
@@ -28,10 +29,11 @@ CLASSES: dict[str, type[BaseException]] = {
         OverflowError, RuntimeError, NotImplementedError, RecursionError, MemoryError, EOFError, ImportError,
         ModuleNotFoundError, OSError, FileNotFoundError, FileExistsError, NotADirectoryError, PermissionError,
         TimeoutError, UnicodeError, UnicodeDecodeError, UnicodeEncodeError, json.JSONDecodeError,
-        decimal.InvalidOperation, zipfile.BadZipFile, ET.ParseError, np.linalg.LinAlgError,
+        decimal.InvalidOperation, zipfile.BadZipFile, zipfile.LargeZipFile, ZeroDivisionError, NameError,
+        UnboundLocalError, ET.ParseError, np.linalg.LinAlgError,
         PIL.UnidentifiedImageError, Image.DecompressionBombError, Image.DecompressionBombWarning,
     )
-} | {"binascii.Error": binascii.Error, "zlib.error": zlib.error}
+} | {"binascii.Error": binascii.Error, "struct.error": struct.error, "zlib.error": zlib.error}
 
 
 def message_cases() -> list[dict[str, Any]]:
