@@ -30,7 +30,7 @@ pnpm build            # static site in dist/ (also installs the upstream fronten
 pnpm dev              # development server on http://127.0.0.1:4174, without a backend
 pnpm typecheck        # run `pnpm install:frontend` once before this
 pnpm test             # unit and reference tests
-pnpm --dir web exec playwright install chromium firefox webkit   # into .toolchain/playwright
+pnpm exec playwright install chromium firefox webkit   # into .toolchain/playwright
 pnpm test:e2e         # browser tests
 pnpm test:frontend    # tests of the upstream interface
 ```

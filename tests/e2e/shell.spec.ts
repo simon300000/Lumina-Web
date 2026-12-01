@@ -29,7 +29,8 @@ test("first visit reloads once, isolates the page and shows the main interface",
 test("does not start or reload repeatedly without a service worker", async ({ page, site }) => {
   let loads = 0;
   page.on("load", () => {
-    loads += 1;
+    // Firefox also reports the initial about:blank page.
+    if (page.url().startsWith(site.url)) loads += 1;
   });
   // Act like a forced reload, where the service worker does not control the page.
   await page.addInitScript(() => {
@@ -38,6 +39,7 @@ test("does not start or reload repeatedly without a service worker", async ({ pa
   await page.goto(site.url);
   const error = page.locator("#lumina-startup-error");
   await expect(error).toContainText("does not control this page", { timeout: 20_000 });
+  await page.waitForTimeout(1500);
   expect(loads).toBe(2);
 });
 

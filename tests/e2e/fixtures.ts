@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, mkdtempSync, rmSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
-import { expect, test as base, type Page } from "../../web/node_modules/@playwright/test/index.js";
+import { expect, test as base, type Page } from "@playwright/test";
 
 export { expect };
 export type { Page };
@@ -52,6 +53,15 @@ export class Site {
 }
 
 export const test = base.extend<{ site: Site }>({
+  context: async ({ context, contextOptions, browserName, playwright }, use) => {
+    if (browserName !== "webkit") return use(context);
+    // Playwright's WebKit only supports OPFS with a profile directory, so use a new one for each test.
+    const profile = mkdtempSync(join(tmpdir(), "lumina-e2e-webkit-"));
+    const persistent = await playwright.webkit.launchPersistentContext(profile, contextOptions);
+    await use(persistent);
+    await persistent.close();
+    rmSync(profile, { recursive: true, force: true });
+  },
   // eslint-disable-next-line no-empty-pattern
   site: async ({}, use) => {
     const site = new Site(E2E_DIST);
