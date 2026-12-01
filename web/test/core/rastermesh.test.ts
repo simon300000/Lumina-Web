@@ -62,8 +62,9 @@
 import { describe, expect, it } from "vitest";
 import { ReservedArrays } from "../../src/lib/reserve.ts";
 import {
-  GridKeys, buildLabeledSurfaceMesh, countSourceContacts, groupIdenticalMaterialLayers, mergeBooleanRectangles,
-  rectangleRingTriangleOffsets, splitPatchEdges, weightedExposedFaceCount,
+  GridKeys, LatticeFloat32Audit, buildLabeledSurfaceMesh, countSourceContacts, groupIdenticalMaterialLayers,
+  indexedFaceEdgesArePaired, mergeBooleanRectangles, rectangleRingTriangleOffsets, splitPatchEdges,
+  validateComponentArrays, weightedExposedFaceCount,
 } from "../../src/core/layered_meshing.ts";
 import { mapDoubledLayerZ, validateLayerZEdges } from "../../src/core/layered_z.ts";
 import { buildReliefVoxelMatrix } from "../../src/core/pipeline/s06_voxel_building.ts";
@@ -78,6 +79,7 @@ const kernels = new Fixture("kernels");
 const layers = new Fixture("layers");
 const meshes = new Fixture("mesh");
 const text = new Fixture("text");
+const validation = new Fixture("validation");
 
 describe("kernels", () => {
   it("merges rectangles", () => {
@@ -336,12 +338,105 @@ describe("surfaces", () => {
   it("keeps the orders of equal keys out of the result", () => {
     expect(meshes.index.tie_order).toMatchObject({ changed: 0, groups: { two: { changed: 0 }, four: { changed: 0 } } });
   });
+});
 
-  it("stops explicitly where shared functions are missing", () => {
-    expect(() => buildLabeledSurfaceMesh({ data: new Uint8Array(1), shape: [1, 1, 1], dtype: "uint8" },
-      { materialId: 0, heightPx: 1, validateOutput: true })).toThrow("not in main yet");
+describe("validateOutput", () => {
+  it.each(Object.keys(validation.index.cases))("builds %s", (name) => {
+    const source = meshes.index.cases[name];
+    const entry = validation.index.cases[name];
+    const tracker = new MemoryTracker();
+    expectResult(entry, () => buildLabeledSurfaceMesh(meshes.array(source.volume),
+      { ...surfaceOptions(source), validateOutput: true, reserve: tracker.reserve }), (mesh) => {
+      validation.expectMesh(mesh, entry.mesh);
+      expect(tracker.used).toBe(mesh === null ? 0
+        : mesh.vertices.byteLength + mesh.faces.byteLength + mesh.exportPartRanges.byteLength);
+    });
+    if ("error" in entry) expect(tracker.used).toBe(0);
   });
-  it.todo("validates the output");
+
+  it.each(["all_2x2x2", "random_3x4x4"])("builds %s", (name) => {
+    const all = meshes.array(meshes.index[name].volumes);
+    const shape = all.shape.slice(1);
+    const size = shape[0] * shape[1] * shape[2];
+    expect(validation.index[name]).toHaveLength(all.shape[0]);
+    validation.index[name].forEach((expected: Json, index: number) => {
+      const data = all.data.slice(index * size, (index + 1) * size) as Int8Array;
+      let result: Json;
+      try {
+        const mesh = buildLabeledSurfaceMesh({ data, shape, dtype: "int8" },
+          { materialId: 1, heightPx: shape[1], validateOutput: true });
+        result = mesh && [
+          digest(mesh.vertices, [mesh.vertices.length / 3, 3], "float64"),
+          digest(mesh.faces, [mesh.faces.length / 3, 3], "int64"), mesh.metadata.layered_mesh_stats,
+        ];
+      } catch (error) {
+        result = [(error as Error).name, (error as Error).message];
+      }
+      expect([index, result]).toEqual([index, expected]);
+    });
+  });
+
+  it.each(Object.keys(validation.index.large))("checks more than one block of faces (%s)", (name) => {
+    const entry = validation.index.large[name];
+    const volume = validation.array(entry.volume);
+    const tracker = new MemoryTracker();
+    expectResult(entry, () => buildLabeledSurfaceMesh(volume,
+      { materialId: true, heightPx: volume.shape[1], validateOutput: true, reserve: tracker.reserve }), (mesh) => {
+      validation.expectMesh(mesh, entry.mesh);
+    });
+    if ("error" in entry) expect(tracker.used).toBe(0);
+  });
+
+  it.each(validation.index.checks as Json[])("checks arrays: $name", (entry) => {
+    const vertices = validation.array(entry.vertices).data as Float32Array;
+    const faces = validation.array(entry.faces).data as Uint32Array;
+    expectResult(entry, () => validateComponentArrays(vertices, faces, Number(validation.value(entry.expected))),
+      (result) => expect(result).toBeUndefined());
+  });
+
+  it("checks whether edges are paired", () => {
+    for (const { name, faces, result } of validation.index.paired) {
+      expect([name, indexedFaceEdgesArePaired(validation.array(faces).data as Uint32Array)]).toEqual([name, result]);
+    }
+  });
+
+  it("finds collisions between the audits of components", () => {
+    const limit = LatticeFloat32Audit.MAX_EXACT_DOUBLED_COORDINATE;
+    const audits = [0, 1, 2].map(() => new LatticeFloat32Audit());
+    audits[0].observe(limit, 0, 0);
+    audits[1].observe(limit, 0, 0);
+    audits[2].observe(limit + 1, 0, 0); // the same float32 value
+    audits[1].sourceContactNormalizedEdgeCount = 3;
+    audits[0].merge(audits[1]);
+    expect(audits[0].sourceContactNormalizedEdgeCount).toBe(3);
+    expect(() => audits[0].merge(audits[2])).toThrow("collide in the float32");
+  });
+
+  it("releases everything when reserve() fails", () => {
+    const entry = meshes.index.cases.noise_8_materials;
+    const build = (reserve: (bytes: number) => void) => buildLabeledSurfaceMesh(meshes.array(entry.volume),
+      { ...surfaceOptions(entry), validateOutput: true, reserve });
+    let calls = 0;
+    const isValid = !("error" in validation.index.cases.noise_8_materials);
+    try {
+      build((bytes) => {
+        if (bytes > 0) calls++;
+      });
+    } catch (error) {
+      if (isValid) throw error;
+    }
+    expect(calls).toBeGreaterThan(5);
+    for (let failing = 1; failing <= calls; failing += Math.ceil(calls / 40)) {
+      const failure = new MemoryError("reserve");
+      let used = 0;
+      let call = 0;
+      expect(() => build((bytes) => {
+        if (bytes > 0 && ++call === failing) throw failure;
+        used += bytes;
+      })).toThrow(failure);
+      expect(used).toBe(0);
+    }
+  });
 });
 
 describe("memory accounting", () => {

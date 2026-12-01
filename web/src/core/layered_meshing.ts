@@ -12,10 +12,12 @@
  * can have more than 2**31 voxels.
  */
 
-import { OverflowError, ValueError, registerError } from "../engine/errors.ts";
+import { OverflowError, UnboundLocalError, ValueError, registerError } from "../engine/errors.ts";
 import { connectedComponents } from "../lib/csgraph.ts";
 import { type IntegerArray, type Shape3, findObjects, label } from "../lib/label.ts";
+import { cross, norm, rowDots, sum } from "../lib/np_reduce.ts";
 import { argsort } from "../lib/np_sort.ts";
+import { fsum } from "../lib/py_fsum.ts";
 import type { TypedArray } from "../lib/types.ts";
 import { ReservedArrays, type ReserveMemory } from "../lib/reserve.ts";
 import { mapDoubledLayerZ, validateLayerZEdges } from "./layered_z.ts";
@@ -70,10 +72,7 @@ export interface SurfaceOptions {
   materialId: PyInt | boolean;
   heightPx: number;
   zEdges?: ArrayLike<number | bigint> | null;
-  /**
-   * Development checks of `LayeredMeshPolicy`. Upstream's application code never uses them.
-   * To do: port them once the shared NumPy reductions and fsum are in main.
-   */
+  /** Development checks of `LayeredMeshPolicy`. Upstream's application code never uses them. */
   validateOutput?: boolean;
   /** Told about large arrays. The caller releases the returned arrays. */
   reserve?: ReserveMemory;
@@ -84,6 +83,7 @@ const UINT64_MAX = 2n ** 64n - 1n;
 const SIGNATURE_MAX_BYTES = 8 * 1024 * 1024;
 /** Largest length of the index arrays that argsort and connectedComponents support now. */
 const MAX_TOKENS = 2 ** 31 - 1;
+const VALIDATION_BLOCK_FACES = 65_536;
 
 const CUBOID_FACES = [
   0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7,
@@ -158,6 +158,10 @@ class LargeMap<V> {
   * values(): Generator<V> {
     for (const part of this.parts) yield* part.values();
   }
+
+  * entries(): Generator<[string, V]> {
+    for (const part of this.parts) yield* part.entries();
+  }
 }
 
 /**
@@ -176,10 +180,20 @@ export class LatticeFloat32Audit {
     const limit = LatticeFloat32Audit.MAX_EXACT_DOUBLED_COORDINATE;
     if (Math.abs(x) < limit && Math.abs(y) < limit && (typeof z === "bigint" ? z < limit : Math.abs(z) < limit)) return;
     const key = `${Math.fround(x)},${Math.fround(y)},${typeof z === "bigint" ? toFloat32(z) : Math.fround(z)}`;
+    this.add(key, [x, y, z]);
+  }
+
+  /** Add the audit of a component that was accepted. */
+  merge(other: LatticeFloat32Audit): void {
+    for (const [key, exact] of other.unsafe.entries()) this.add(key, exact);
+    this.sourceContactNormalizedEdgeCount += other.sourceContactNormalizedEdgeCount;
+  }
+
+  private add(key: string, exact: readonly PyInt[]): void {
     const previous = this.unsafe.get(key);
     if (previous === undefined) {
-      this.unsafe.add(key, [x, y, z]);
-    } else if (previous[0] !== x || previous[1] !== y || previous[2] !== z) {
+      this.unsafe.add(key, exact);
+    } else if (previous.some((value, dimension) => value !== exact[dimension])) {
       throw new ValueError(
         "Distinct exact lattice vertices collide in the float32 lattice float32 collision audit",
       );
@@ -856,19 +870,111 @@ function tokenVertices(
   return labels;
 }
 
-/** Build one component. Its arrays are added to `allocations` and the patches are released. */
+// ---------------------------------------------------------------- optional checks
+
+/** Whether every edge belongs to exactly two faces. Does not look at coordinates or volume. */
+export function indexedFaceEdgesArePaired(faces: Uint32Array, allocations = new MeshArrays()): boolean {
+  if (faces.length === 0 || faces.length % 3 !== 0) return false;
+  const keys = allocations.create(BigUint64Array, faces.length);
+  const words = new Uint32Array(keys.buffer); // little-endian, like all supported browsers
+  for (let index = 0; index < faces.length; index++) {
+    const first = faces[index];
+    const second = faces[index % 3 === 2 ? index - 2 : index + 1];
+    words[2 * index] = Math.max(first, second);
+    words[2 * index + 1] = Math.min(first, second);
+  }
+  checkTaskCancelled();
+  keys.sort();
+  const isEqual = (a: number, b: number): boolean =>
+    words[2 * a] === words[2 * b] && words[2 * a + 1] === words[2 * b + 1];
+  let isPaired = keys.length % 2 === 0;
+  for (let index = 0; isPaired && index < keys.length; index += 2) {
+    isPaired = isEqual(index, index + 1) && (index + 2 === keys.length || !isEqual(index + 1, index + 2));
+  }
+  allocations.release(keys);
+  return isPaired;
+}
+
+/** Check row-major Nx3 vertices and Mx3 faces before they are kept. */
+export function validateComponentArrays(
+  vertices: Float32Array | Float64Array, faces: Uint32Array, expectedVolume: number, allocations = new MeshArrays(),
+): void {
+  if (faces.length === 0 || faces.length % 3 !== 0) {
+    throw new ValueError("Layered surface meshing produced no triangles");
+  }
+  for (let index = 0; index < faces.length; index++) {
+    if (faces[index] >= vertices.length / 3) {
+      throw new ValueError("Layered surface meshing produced an invalid index");
+    }
+  }
+  for (let at = 0; at < faces.length; at += 3) {
+    if (faces[at] === faces[at + 1] || faces[at + 1] === faces[at + 2] || faces[at + 2] === faces[at]) {
+      throw new ValueError("Layered surface meshing produced an index-degenerate triangle");
+    }
+  }
+
+  const sixVolumes: number[] = [];
+  for (let begin = 0; begin < faces.length; begin += VALIDATION_BLOCK_FACES * 3) {
+    checkTaskCancelled();
+    const size = Math.min(VALIDATION_BLOCK_FACES * 3, faces.length - begin);
+    const corners = [new Float64Array(size), new Float64Array(size), new Float64Array(size)];
+    const sides = [new Float64Array(size), new Float64Array(size)];
+    for (let index = 0; index < size; index++) {
+      const dimension = index % 3;
+      const face = begin + index - dimension;
+      for (let corner = 0; corner < 3; corner++) {
+        corners[corner][index] = vertices[faces[face + corner] * 3 + dimension];
+      }
+      sides[0][index] = corners[1][index] - corners[0][index];
+      sides[1][index] = corners[2][index] - corners[0][index];
+    }
+    if (norm({ data: cross(sides[0], sides[1]), shape: [size / 3, 3] }, 1).includes(0)) {
+      throw new ValueError("Layered surface meshing produced a coordinate-degenerate triangle");
+    }
+    sixVolumes.push(sum(rowDots(corners[0], cross(corners[1], corners[2]) as Float64Array, 3)));
+  }
+
+  if (!indexedFaceEdgesArePaired(faces, allocations)) {
+    throw new DiagonalContactNormalizationRequired("Layered surface meshing produced an open edge or T-junction");
+  }
+  // numpy.isclose(volume, expectedVolume, rtol=0, atol=tolerance) for a finite expected volume
+  const tolerance = Math.max(1e-9, Math.abs(expectedVolume) * Number.EPSILON * 64);
+  if (!(Math.abs(fsum(sixVolumes) / 6 - expectedVolume) <= tolerance)) {
+    throw new ValueError("Layered surface meshing changed occupied volume");
+  }
+}
+
+/**
+ * Build one component, and check it if there is an expected volume. The caller must release
+ * `allocations`, which own the arrays of the mesh. The patches stay reserved.
+ */
 function componentMesh(
-  patches: Patches, heightPx: number, voxels: ComponentVoxels, audit: LatticeFloat32Audit, reserve?: ReserveMemory,
+  patches: Patches, heightPx: number, voxels: ComponentVoxels, audit: LatticeFloat32Audit,
+  expectedVolume: number | null, reserve?: ReserveMemory,
 ): { mesh: ComponentMesh; allocations: MeshArrays } {
   for (const isNormalizing of [false, true]) {
     const allocations = new MeshArrays(reserve);
+    let mesh: ComponentMesh | null = null;
     let isDone = false;
     try {
-      const mesh = meshArraysFromPatches(patches, heightPx, voxels, audit, isNormalizing, allocations);
+      if (expectedVolume === null) {
+        mesh = meshArraysFromPatches(patches, heightPx, voxels, audit, isNormalizing, allocations);
+      } else {
+        const ownAudit = new LatticeFloat32Audit();
+        mesh = meshArraysFromPatches(patches, heightPx, voxels, ownAudit, isNormalizing, allocations);
+        validateComponentArrays(mesh.vertices, mesh.faces, expectedVolume, allocations);
+        audit.merge(ownAudit);
+      }
       isDone = true;
       return { mesh, allocations };
     } catch (error) {
       if (isNormalizing || !(error instanceof DiagonalContactNormalizationRequired)) throw error;
+      if (expectedVolume !== null && mesh === null) {
+        // Upstream deletes its arrays before the second try, but they do not exist yet.
+        throw new UnboundLocalError(
+          "cannot access local variable 'vertices' where it is not associated with a value",
+        );
+      }
     } finally {
       if (!isDone) allocations.releaseAll();
     }
@@ -1049,10 +1155,7 @@ export function buildLabeledSurfaceMesh(volume: NdArray, options: SurfaceOptions
 }
 
 function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: MeshArrays): SurfaceMesh | null {
-  const { materialId, heightPx, zEdges = null, reserve } = options;
-  if (options.validateOutput) {
-    throw new Error("validateOutput needs the shared NumPy reductions, which are not in main yet");
-  }
+  const { materialId, heightPx, zEdges = null, validateOutput = false, reserve } = options;
   if (volume.shape.length !== 3) throw new ValueError("labels must have shape (Z, Y, X)");
   const shape = volume.shape as Shape3;
   const [depth, height, width] = shape;
@@ -1198,7 +1301,10 @@ function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: Mes
       const patches = componentPatches(box, boxShape, isTemplate ? [0, 0, 0] : [x0, y0, z0], temporary);
       const voxels = isTemplate ? new ComponentVoxels(box, boxShape, 1)
         : new ComponentVoxels(labels, shape, component + 1);
-      built = componentMesh(patches, isTemplate ? boxShape[1] : heightPx, voxels, componentAudit, reserve);
+      built = componentMesh(
+        patches, isTemplate ? boxShape[1] : heightPx, voxels, componentAudit,
+        validateOutput ? sizes[component + 1] : null, reserve,
+      );
       use(built.mesh, patches, built.allocations);
     } finally {
       built?.allocations.releaseAll();
@@ -1283,7 +1389,10 @@ function buildSurface(volume: NdArray, options: SurfaceOptions, allocations: Mes
     faceAt += chunk.faces.length;
     allocations.release(chunk.vertices, chunk.faces);
   }
-  if (physicalZEdges !== null) mapLayers(vertices, physicalZEdges, audit);
+  if (physicalZEdges !== null) {
+    mapLayers(vertices, physicalZEdges, audit);
+    if (validateOutput) validateComponentArrays(vertices, faces, Number(logicalVoxelCount), allocations);
+  }
 
   const stats: LayeredMeshStats = {
     source_voxel_count: logicalVoxelCount,
