@@ -1,0 +1,13 @@
+{
+ "about": "Rules for PNG files in which image data comes before the header, or whose header has no known mode. Added after the Workshop package tests (a79b6997, 452577b9) had found a difference in pillow_png.ts for IDAT, IHDR, IEND, and after the cause had been found in Pillow's source. No reference data or Web results for the cases of these rules existed yet.",
+ "source": "Pillow 13.0.0 src/PIL/PngImagePlugin.py. PngStream has no im_rawmode until IHDR sets a known mode, so chunk_IDAT() raises AttributeError. Before that, it can already set info['default_image']. _open() reads such a chunk as an unknown one, checks its CRC and continues.",
+ "reference": "Pillow 13.0.0 of the pinned oracle, run only through tools/oracle/run.sh. Every sample is made by the generator.",
+ "level": "E: the result of open (format, mode, size, info) and of load (pixels), verify, and the type and text of errors. Nothing in an existing reference changes.",
+ "must_cover": [
+  "IDAT, IHDR, IEND and IDAT, IHDR, IDAT, IEND, with the same and with other image data in the first IDAT",
+  "fdAT before IHDR, and an APNG header (acTL, fcTL) before and after such chunks",
+  "a header with an unknown mode, followed by IDAT",
+  "a first chunk with a wrong CRC, with a length of 0, and with a length beyond the end of the file"
+ ],
+ "evidence": "Rules first, then references and tests, then one run of the unchanged implementation, and only then a change."
+}

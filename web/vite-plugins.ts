@@ -97,6 +97,54 @@ export function entryPlugin(): Plugin {
   };
 }
 
+export const COMPUTE_ENTRY = join(WEB_DIR, "src/engine/compute_entry.ts");
+/** The only file that may use the URL of the entry. It gives it to the worker pool. */
+const COMPUTE_ENTRY_USER = join(WEB_DIR, "src/api/dependencies.ts");
+
+/**
+ * Check that nothing imports the entry of the compute Workers, except for its URL in `dependencies.ts`. All
+ * Workers have different URLs, so an import would run the entry and its code a second time in the same Worker.
+ * The source check also applies to the development server.
+ */
+export function computeEntryPlugin(): Plugin {
+  let devPage: string | null = null;
+  return {
+    name: "lumina-web-compute-entry",
+    configResolved(config) {
+      devPage = config.command === "serve" ? join(config.root, "index.html") : null;
+    },
+    resolveId: {
+      order: "pre",
+      async handler(source, importer, options) {
+        if (!importer || !source.includes("compute_entry")) return null;
+        const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+        const [file, query = ""] = (resolved?.id ?? "").split("?");
+        if (file !== COMPUTE_ENTRY) return null;
+        const params = new URLSearchParams(query);
+        // The browser starts a Worker. The development server then uses the page as the importer of the request.
+        if (params.has("worker_file") && importer === devPage) return null;
+        if (!params.has("worker") || !params.has("url") || importer.split("?")[0] !== COMPUTE_ENTRY_USER) {
+          this.error(`${importer} must not import compute_entry.ts. Only the worker pool may start it.`);
+        }
+        return null;
+      },
+    },
+    generateBundle(_options, bundle) {
+      const chunks = Object.values(bundle).filter((chunk) => chunk.type === "chunk");
+      const entry = chunks.find((chunk) => chunk.facadeModuleId?.split("?")[0] === COMPUTE_ENTRY);
+      if (!entry) return; // another Worker
+      const importers = chunks.filter((chunk) => [...chunk.imports, ...chunk.dynamicImports].includes(entry.fileName));
+      if (importers.length > 0 || entry.exports.length > 0 || entry.imports.length > 0) {
+        this.error(
+          `compute_entry.ts must not share code. Imported by: ${importers.map((chunk) => chunk.fileName).join(", ")}; ` +
+            `exports: ${entry.exports.join(", ")}; imports: ${entry.imports.join(", ")}; ` +
+            `modules: ${Object.keys(entry.modules).join(", ")}`,
+        );
+      }
+    },
+  };
+}
+
 /** Publish static data, WASM files and the service worker; serve the same URLs in development. */
 export function sitePlugin(): Plugin {
   let outDir = "";
