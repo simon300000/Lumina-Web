@@ -9,8 +9,10 @@
  * - After every error the next call gives its reference result.
  * - 60 rounds of all cases, including the errors, do not grow the WASM memory after the first round.
  *
- * Order: the code in native/wasm/geos/binding.cpp and web/src/wasm/geos.ts was committed (3f08e251) and
- * built before this file, but it was not called before these rules and the reference data were committed.
- * Upstream only uses the pattern "**F******" (core/vector_structure.py:61-75) on geometries that are not
- * prepared. The other patterns check how a string is passed and the GEOS errors for invalid ones.
+ * Order: the implementation (3f08e251, geos.wasm SHA-256 165abd4b...) was committed and built BEFORE this
+ * file, so these rules did not come before the implementation. Its author did not call the new function
+ * or see a Web result before committing the rules and then the reference data, but Git cannot prove that.
+ * Upstream only uses the pattern "**F******" (core/vector_structure.py:61-75). The only other patterns
+ * here are invalid strings, for their errors. They were narrowed to this before the data was committed
+ * and before the first run.
  */
