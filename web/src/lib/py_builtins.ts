@@ -157,11 +157,38 @@ export function pyTypeName(value: unknown): string {
   return "dict";
 }
 
+let decimalDigitValues: Map<number, number> | null = null;
+
+/**
+ * Python converts Unicode decimal digits (category Nd) to ASCII before parsing numbers.
+ * Nd characters come in runs of ten consecutive code points, so a digit's value is its rank among all Nd mod 10.
+ */
+function asciiDigits(text: string): string {
+  if (!/[^\u0000-\u007f]/.test(text)) return text;
+  if (decimalDigitValues === null) {
+    decimalDigitValues = new Map();
+    const nd = /^\p{Nd}$/u;
+    let rank = 0;
+    for (let code = 0x80; code <= 0x10ffff; code += 1) {
+      if (code >= 0xd800 && code <= 0xdfff) continue;
+      if (nd.test(String.fromCodePoint(code))) {
+        decimalDigitValues.set(code, rank % 10);
+        rank += 1;
+      }
+    }
+  }
+  const values = decimalDigitValues;
+  return Array.from(text, (char) => {
+    const value = values.get(char.codePointAt(0)!);
+    return value === undefined ? char : String(value);
+  }).join("");
+}
+
 const DIGITS = "0-9";
 const INT_BODY = new RegExp(`^[${DIGITS}](?:_?[${DIGITS}])*$`);
 
 function pyIntFromString(text: string, base: number, original: string): bigint {
-  let body = pyStrip(text);
+  let body = asciiDigits(pyStrip(text));
   let negative = false;
   if (body.startsWith("+") || body.startsWith("-")) {
     negative = body[0] === "-";
@@ -211,7 +238,7 @@ const FLOAT_SPECIAL = /^([+-]?)(inf|infinity|nan)$/i;
 
 /** Python `float(string)`. */
 export function pyFloatFromString(text: string): number {
-  const body = pyStrip(text);
+  const body = asciiDigits(pyStrip(text));
   const special = FLOAT_SPECIAL.exec(body);
   if (special) {
     if (special[2]!.toLowerCase() === "nan") return NaN;
@@ -267,7 +294,7 @@ const DECIMAL_SPECIAL = /^([+-]?)(inf|infinity|nan|snan)([0-9]*)$/i;
  */
 export function decimalNormalizedFixed(text: string): string | null {
   // mpdecimal removes underscores anywhere in the text.
-  const body = pyStrip(text).replaceAll("_", "");
+  const body = asciiDigits(pyStrip(text)).replaceAll("_", "");
   const special = DECIMAL_SPECIAL.exec(body);
   if (special) {
     const kind = special[2]!.toLowerCase();
@@ -331,13 +358,23 @@ export function pyIterate(value: any): any[] {
   throw pyTypeError(`'${pyTypeName(value)}' object is not iterable`);
 }
 
-/** `mapping[key]`: raises KeyError when the key is missing. */
+/** `value[key]` with a string key: KeyError when missing, Python's TypeError for non-mappings. */
 export function pyGetItem(mapping: any, key: string): any {
-  if (mapping === null || typeof mapping !== "object" || Array.isArray(mapping)) {
-    throw pyTypeError(`${pyTypeName(mapping)} indices must be integers or slices, not str`);
+  if (mapping !== null && typeof mapping === "object" && !Array.isArray(mapping) && !(mapping instanceof PyFloat)) {
+    if (!Object.prototype.hasOwnProperty.call(mapping, key)) throw pyKeyError(key);
+    return mapping[key];
   }
-  if (!Object.prototype.hasOwnProperty.call(mapping, key)) throw pyKeyError(key);
-  return mapping[key];
+  if (Array.isArray(mapping)) throw pyTypeError("list indices must be integers or slices, not str");
+  if (typeof mapping === "string") throw pyTypeError("string indices must be integers, not 'str'");
+  throw pyTypeError(`'${pyTypeName(mapping)}' object is not subscriptable`);
+}
+
+/** `mapping.get(key, fallback)`; AttributeError for non-mappings. */
+export function pyGet(mapping: any, key: string, fallback: any = null): any {
+  if (mapping === null || typeof mapping !== "object" || Array.isArray(mapping) || mapping instanceof PyFloat) {
+    throw new PyException("AttributeError", `'${pyTypeName(mapping)}' object has no attribute 'get'`);
+  }
+  return Object.prototype.hasOwnProperty.call(mapping, key) ? mapping[key] : fallback;
 }
 
 /** Python `round(x)` (half to even) for a float, as an integer-valued number. */

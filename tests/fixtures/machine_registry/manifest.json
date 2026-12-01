@@ -4,8 +4,8 @@
  "license": "AGPL-3.0-only (reference output)",
  "files": {
   "config_cases.json": {
-   "bytes": 77980,
-   "sha256": "4259244e80061616e81d03b1d2277dd94727e663722f5f10b6872df4f08257b9"
+   "bytes": 78466,
+   "sha256": "a6b3bd722846a2d54607c1661b9891b5b3ce5e6c5a03c4e1a95518d3c3a76664"
   },
   "process_overlay_cases.json": {
    "bytes": 181965,

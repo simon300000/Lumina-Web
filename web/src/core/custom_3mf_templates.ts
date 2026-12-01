@@ -13,13 +13,16 @@
  */
 
 import { SUPPORTED_SLICERS, normalizeSlicerSoftwareId } from "../config/printers.ts";
-import { compareCodePoints, JSONDecodeError, pyJsonDumps, pyJsonLoads } from "../lib/python_json.ts";
+import { compareCodePoints, JSONDecodeError, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json.ts";
 import {
   PyException,
   pyBool,
+  pyGet,
+  pyGetItem,
   pyInt,
   pyKeyError,
   pyStr,
+  pyTypeName,
   pyStrip,
   pyValueError,
 } from "../lib/py_builtins.ts";
@@ -253,13 +256,7 @@ async function readDocument(location: TemplateLocation, store: TemplateStore): P
   return pyJsonLoads(text);
 }
 
-function documentItem(document: any, key: string): any {
-  if (document === null || typeof document !== "object" || Array.isArray(document)) {
-    throw new PyException("TypeError", "document indices must be strings");
-  }
-  if (!hasOwn(document, key)) throw pyKeyError(key);
-  return document[key];
-}
+const documentItem = pyGetItem;
 
 /** Load saved settings with source slicer identity. / 加载配置及来源切片软件标识。 */
 export async function loadTemplate(
@@ -270,13 +267,16 @@ export async function loadTemplate(
   return settingsWithSource(documentItem(document, "settings"), documentItem(document, "metadata"));
 }
 
-function settingsWithSource(settings: Readonly<Record<string, any>>, metadata: Readonly<Record<string, any>>): Record<string, any> {
+function settingsWithSource(settings: any, metadata: any): Record<string, any> {
+  if (settings === null || typeof settings !== "object" || Array.isArray(settings) || settings instanceof PyFloat) {
+    throw new PyException("TypeError", `'${pyTypeName(settings)}' object is not a mapping`);
+  }
   const result: Record<string, any> = { ...settings };
   Object.defineProperty(result, "_lumina_template_slicer", {
-    value: metadata["slicer"], writable: true, enumerable: true, configurable: true,
+    value: pyGetItem(metadata, "slicer"), writable: true, enumerable: true, configurable: true,
   });
   for (const key of ["source_slicer", "source_version"]) {
-    const value = hasOwn(metadata, key) ? metadata[key] : null;
+    const value = pyGet(metadata, key, null);
     if (typeof value === "string" && value) result[`_lumina_template_${key}`] = value;
   }
   return result;

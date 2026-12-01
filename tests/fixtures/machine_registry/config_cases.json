@@ -4013,6 +4013,26 @@
   {
    "input": "m",
    "output": null
+  },
+  {
+   "input": "٠.٤",
+   "output": "0.4"
+  },
+  {
+   "input": "０.４mm",
+   "output": "0.4"
+  },
+  {
+   "input": "٤e١",
+   "output": "40.0"
+  },
+  {
+   "input": "²",
+   "output": null
+  },
+  {
+   "input": "①",
+   "output": null
   }
  ],
  "formatNozzle": [
@@ -4341,6 +4361,26 @@
   },
   {
    "input": "m",
+   "output": null
+  },
+  {
+   "input": "٠.٤",
+   "output": "0.4"
+  },
+  {
+   "input": "０.４mm",
+   "output": "0.4"
+  },
+  {
+   "input": "٤e١",
+   "output": "40.0"
+  },
+  {
+   "input": "²",
+   "output": null
+  },
+  {
+   "input": "①",
    "output": null
   }
  ],
