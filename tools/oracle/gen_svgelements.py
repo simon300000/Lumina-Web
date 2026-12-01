@@ -3,6 +3,11 @@
 
     tools/oracle/run.sh python tools/oracle/gen_svgelements.py [--check]
 
+The results of sin, cos and similar functions differ in the last bit between math libraries. Some inputs, such as a
+rotated arc whose radii are enlarged, amplify that bit. A case is listed in libm.json.gz if its reference changes by
+more than 1e-12 (absolute and relative) when these results change by one unit in the last place. For these cases,
+the file also has the results of the functions, so that the port can be tested with the same values.
+
 --check compares with the committed files instead of writing them. Use it with another hash seed:
 ORACLE_ENV="PYTHONHASHSEED=1" tools/oracle/run.sh python tools/oracle/gen_svgelements.py --check
 
@@ -19,7 +24,9 @@ import json
 import math
 import random
 import sys
+import types
 import warnings
+import zlib
 from pathlib import Path as FilePath
 from xml.etree.ElementTree import iterparse
 from xml.sax.saxutils import quoteattr
@@ -35,7 +42,7 @@ from svgelements import (
 
 from core import svg_arc_geometry
 from core.svg_arc_geometry import parse_svg_document, parse_svg_path
-from oracle_common import FIXTURES, write_manifest
+from oracle_common import DATA, FIXTURES, write_manifest
 
 warnings.simplefilter("ignore")
 OUT = FIXTURES / "svgelements"
@@ -57,6 +64,46 @@ def recorded_cubics(*args):
 
 
 svg_arc_geometry._conditioned_arc_cubics = recorded_cubics
+
+
+# Record or change the results of the functions whose last bit depends on the math library.
+calls: dict[tuple, float] | None = None
+disturbance = 0
+# Every library gets these right.
+EXACT = {0.0, 1.0} | {math.pi * k / 4 for k in range(1, 5)}
+
+
+def library_function(name, function):
+    def call(*args):
+        result = function(*args)
+        if disturbance and math.isfinite(result) and abs(result) not in EXACT:
+            choice = zlib.crc32(repr((disturbance, name, *map(float, args))).encode()) % 3
+            if choice:
+                result = math.nextafter(result, math.inf if choice == 1 else -math.inf)
+        if calls is not None:
+            calls[(name, *map(float, args))] = float(result)
+        return result
+    return call
+
+
+def numpy_function(name, function):
+    call = library_function(name, lambda x: float(function(np.array([x]))[0]))
+
+    def apply(values, *args, **kwargs):
+        if (calls is None and not disturbance) or args or kwargs or getattr(values, "ndim", 0) != 1:
+            return function(values, *args, **kwargs)
+        return np.array([call(value) for value in values.tolist()])
+    return apply
+
+
+for function_name in ("sin", "cos", "tan", "acos", "atan", "atan2", "log"):
+    setattr(S, function_name, library_function(function_name, getattr(math, function_name)))
+svg_arc_geometry.math = types.SimpleNamespace(**{
+    **vars(math),
+    **{name: library_function(name, getattr(math, name)) for name in ("sin", "cos", "tan", "asin", "atan")},
+})
+np.sin = numpy_function("numpySin", np.sin)
+np.cos = numpy_function("numpyCos", np.cos)
 
 
 def num(value):
@@ -221,26 +268,29 @@ def random_path(rng, damaged=False, arcs=True, smallest=1):
     return text
 
 
-def path_cases():
+def path_inputs():
     rng = random.Random(1001)
     texts = [(text, True) for text in PATHS]
     texts += [(random_path(rng), index % 4 == 0) for index in range(420)]
-    texts += [(random_path(rng, damaged=True), False) for _ in range(420)]
-    cases = []
-    for text, detailed in texts:
-        def parse():
-            path = Path(text)
-            return describe_path(path) if detailed else {"segments": segments(path)}
+    return texts + [(random_path(rng, damaged=True), False) for _ in range(420)]
 
-        def conditioned():
-            path = parse_svg_path(text, tolerance)
-            return None if type(path) is Path else sampled(path)
 
-        case = {"d": text, "result": attempt(parse), "conditioned": []}
-        for tolerance in (0.02, 1e-5, 1e-9) if detailed else (0.002,):
-            case["conditioned"].append([tolerance, attempt(conditioned)])
-        cases.append(case)
-    return cases
+def path_case(text, detailed):
+    def parse():
+        path = Path(text)
+        return describe_path(path) if detailed else {"segments": segments(path)}
+
+    def conditioned(tolerance):
+        path = parse_svg_path(text, tolerance)
+        return None if type(path) is Path else sampled(path)
+
+    tolerances = (0.02, 1e-5, 1e-9) if detailed else (0.002,)
+    return {"d": text, "result": attempt(parse),
+            "conditioned": [[tolerance, attempt(conditioned, tolerance)] for tolerance in tolerances]}
+
+
+def path_cases():
+    return [path_case(*args) for args in path_inputs()]
 
 
 # --- Values ----------------------------------------------------------------------------------------------------
@@ -417,27 +467,32 @@ def render_arguments(options):
     return {key: Length(value) if isinstance(value, str) else value for key, value in options.items()}
 
 
-def transform_cases():
+def transform_inputs():
     rng = random.Random(1003)
-    texts = TRANSFORMS + [random_transform(rng, units=index % 3 == 0) for index in range(400)]
-    cases = []
-    for text in texts:
-        def rendered(options):
-            m = Matrix(text)
-            m.render(**render_arguments(options))
-            return matrix(m)
+    return [(text,) for text in TRANSFORMS + [random_transform(rng, units=index % 3 == 0) for index in range(400)]]
 
-        def describe():
-            m = Matrix(text)
-            copy = Matrix(m)
-            return {
-                "matrix": matrix(m), "copy": matrix(copy), "identity": m.is_identity(), "determinant": num(m.determinant),
-                "rendered": [attempt(rendered, options) for options in RENDER_OPTIONS],
-                "product": attempt(lambda: matrix(Matrix(text) * Matrix("matrix(1.5 0.25 -0.75 2 3 4)"))),
-                "point": attempt(lambda: point(Point(3.25, -1.5) * m)),
-            }
-        cases.append({"text": text, "result": attempt(describe)})
-    return {"options": RENDER_OPTIONS, "cases": cases}
+
+def transform_case(text):
+    def rendered(options):
+        m = Matrix(text)
+        m.render(**render_arguments(options))
+        return matrix(m)
+
+    def describe():
+        m = Matrix(text)
+        copy = Matrix(m)
+        return {
+            "matrix": matrix(m), "copy": matrix(copy), "identity": m.is_identity(), "determinant": num(m.determinant),
+            "rendered": [attempt(rendered, options) for options in RENDER_OPTIONS],
+            "product": attempt(lambda: matrix(Matrix(text) * Matrix("matrix(1.5 0.25 -0.75 2 3 4)"))),
+            "point": attempt(lambda: point(Point(3.25, -1.5) * m)),
+        }
+
+    return {"text": text, "result": attempt(describe)}
+
+
+def transform_cases():
+    return {"options": RENDER_OPTIONS, "cases": [transform_case(*args) for args in transform_inputs()]}
 
 
 def viewbox_cases():
@@ -627,7 +682,7 @@ def describe_shape(kind, attributes, options):
     }
 
 
-def shape_cases():
+def shape_inputs():
     rng = random.Random(1006)
     cases = [(kind, attributes, index % 2) for index, (kind, attributes) in enumerate(SHAPES)]
     cases += [(Rect, {"width": "10", "height": "10", "rx": "2", "transform": "matrix(2 0 0 3 4 5)", **paint}, index % 2)
@@ -644,11 +699,16 @@ def shape_cases():
             attributes["transform"] = random_transform(rng, units=True)
         attributes.update(rng.choice([{}, {}, rng.choice(PAINT)]))
         cases.append((kind, attributes, rng.choice([0, 0, 0, 1, 2])))
-    return {"options": RENDER_OPTIONS, "cases": [
-        {"type": kind.__name__, "attributes": attributes, "options": option,
-         "result": describe_shape(kind, attributes, RENDER_OPTIONS[option])}
-        for kind, attributes, option in cases
-    ]}
+    return cases
+
+
+def shape_case(kind, attributes, option):
+    return {"type": kind.__name__, "attributes": attributes, "options": option,
+            "result": describe_shape(kind, attributes, RENDER_OPTIONS[option])}
+
+
+def shape_cases():
+    return {"options": RENDER_OPTIONS, "cases": [shape_case(*args) for args in shape_inputs()]}
 
 
 def constructor_cases():
@@ -935,27 +995,28 @@ def dump_document(root):
     return {"elements": rows, "attributes": [list(a.items()) for a in attribute_sets]}
 
 
-def document_cases():
+def document_inputs():
     rng = random.Random(1007)
     sources = [(f"hand {index}", text.encode(), True) for index, text in enumerate(DOCUMENTS)]
     sources += [(path.name, path.read_bytes(), True) for path in sorted(COMMON.glob("*.svg"))]
-    sources += [(f"random {index}", random_document(rng).encode(), False) for index in range(260)]
-    cases = []
-    for name, data, detailed in sources:
-        def document(tolerance):
-            return dump_document(parse_svg_document(io.BytesIO(data), tolerance))
+    return sources + [(f"random {index}", random_document(rng).encode(), False) for index in range(260)]
 
-        case = {"name": name, "events": attempt(events, data)}
-        try:
-            case["source"] = data.decode()
-        except UnicodeDecodeError:
-            case["bytes"] = list(data)
-        case["plain"] = attempt(lambda: dump_document(SVG.parse(io.BytesIO(data), reify=False)))
-        if detailed:
-            case["reified"] = attempt(lambda: dump_document(SVG.parse(io.BytesIO(data), reify=True)))
-        case["document"] = attempt(document, 0.002)
-        cases.append(case)
-    return cases
+
+def document_case(name, data, detailed):
+    case = {"name": name, "events": attempt(events, data)}
+    try:
+        case["source"] = data.decode()
+    except UnicodeDecodeError:
+        case["bytes"] = list(data)
+    case["plain"] = attempt(lambda: dump_document(SVG.parse(io.BytesIO(data), reify=False)))
+    if detailed:
+        case["reified"] = attempt(lambda: dump_document(SVG.parse(io.BytesIO(data), reify=True)))
+    case["document"] = attempt(lambda: dump_document(parse_svg_document(io.BytesIO(data), 0.002)))
+    return case
+
+
+def document_cases():
+    return [document_case(*args) for args in document_inputs()]
 
 
 def recursion_cases():
@@ -1008,15 +1069,64 @@ def recursion_cases():
     return results
 
 
+# --- Math library ------------------------------------------------------------------------------------------------
+
+def differs(a, b):
+    if isinstance(a, float) and isinstance(b, (int, float)) or isinstance(b, float) and isinstance(a, int):
+        return abs(a - b) > 1e-12 and abs(a - b) > 1e-12 * abs(a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) != len(b) or any(map(differs, a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() != b.keys() or any(differs(a[key], b[key]) for key in a)
+    return a != b
+
+
+def library_cases():
+    """The cases that depend on the last bit, and the function results that all of them use."""
+    global calls, disturbance
+    table: dict[tuple, float] = {}
+    cases = {}
+    for name, inputs, build in [
+        ("paths", path_inputs(), path_case), ("transforms", transform_inputs(), transform_case),
+        ("shapes", shape_inputs(), shape_case), ("documents", document_inputs(), document_case),
+    ]:
+        cases[name] = []
+        for index, args in enumerate(inputs):
+            calls = {}
+            reference = build(*args)
+            recorded, calls = calls, None
+            if RECURSION in json.dumps(reference):
+                continue
+            unstable = False
+            for disturbance in range(1, 9):
+                unstable = unstable or differs(reference, build(*args))
+            disturbance = 0
+            if unstable:
+                cases[name].append(index)
+            if unstable or "--all-calls" in sys.argv[1:]:
+                table.update(recorded)
+    functions: dict[str, list] = {}
+    for (name, *args), result in table.items():
+        functions.setdefault(name, []).append([*map(num, args), num(result)])
+    return {"cases": cases, "functions": functions}
+
+
+RECURSION = "maximum recursion depth exceeded"
+
 SECTIONS = {
     "paths": path_cases, "lengths": length_cases, "operations": operation_cases, "colors": color_cases,
     "transforms": transform_cases, "viewboxes": viewbox_cases, "numbers": number_cases, "shapes": shape_cases,
     "constructors": constructor_cases, "documents": document_cases, "recursion": recursion_cases,
+    "libm": library_cases,
 }
 
 
 def main():
     check = "--check" in sys.argv[1:]
+    if "--all-calls" in sys.argv[1:]:
+        # Too large for Git. With this file, the tests compare every case with the recorded function results.
+        (DATA / "libm-all.json").write_text(json.dumps(library_cases()))
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     failed = False
     for name, build in SECTIONS.items():

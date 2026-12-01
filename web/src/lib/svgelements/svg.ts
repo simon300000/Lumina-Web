@@ -699,11 +699,13 @@ export function parseEvents(source: Iterable<XmlEvent>, options: ParseOptions): 
           width ??= svg.viewbox === null ? 1000 : svg.viewbox.width;
           height ??= svg.viewbox === null ? 1000 : svg.viewbox.height;
           svg.render({ ppi, width, height, viewbox: svg.viewbox });
-          ({ width, height } = svg);
+          // The original swaps them. This matters for a svg element without a viewBox.
+          width = svg.height;
+          height = svg.width;
           if (svg.viewbox !== null) {
             let transform: string;
             try {
-              if (eq(height, 0) || eq(width, 0)) return svg;
+              if (eq(svg.height, 0) || eq(svg.width, 0)) return svg;
               transform = svg.viewbox.transform(svg);
             } catch (error) {
               if (!(error instanceof ZeroDivisionError)) throw error;

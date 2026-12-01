@@ -4,7 +4,7 @@
 
 import { IndexError, PyTypeError, ValueError } from "../../engine/errors.ts";
 import { pyFloatFromString, pyLower } from "../py_builtins.ts";
-import { TAU, cos, hypot, sin, sqrt, tan } from "../py_math.ts";
+import { TAU, atan2, cos, hypot, sin, sqrt, tan } from "../py_math.ts";
 import {
   ERROR, Length, type LengthOptions, type Num, PATTERN_FLOAT, abs, add, div, eq, gt, imul, le, max, min, mul, neg,
   sub, toReal,
@@ -88,7 +88,7 @@ export class Point {
 
   angleTo(other: Point): number {
     const p = other.sub(this);
-    return Math.atan2(toReal(p.y), toReal(p.x));
+    return atan2(toReal(p.y), toReal(p.x));
   }
 
   static orientation(p: Point, q: Point, r: Point): 0 | 1 | 2 {
@@ -116,7 +116,7 @@ export class Point {
 
   static angle(p1: Point, p2: Point): number {
     const dy = toReal(sub(p2.y, p1.y));
-    return Math.atan2(dy, toReal(sub(p2.x, p1.x)));
+    return atan2(dy, toReal(sub(p2.x, p1.x)));
   }
 }
 

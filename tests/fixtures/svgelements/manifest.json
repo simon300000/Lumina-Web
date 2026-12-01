@@ -19,6 +19,10 @@
    "bytes": 1962,
    "sha256": "1fa6bbc57363e4c87e52a9bad6cdf25631a8e4561977b77053c5320ab0dc5c7d"
   },
+  "libm.json.gz": {
+   "bytes": 508308,
+   "sha256": "70379686e24747ce2cc8fb357fa7860327004ae2fe1943893b408f762c07c6c5"
+  },
   "numbers.json.gz": {
    "bytes": 75493,
    "sha256": "d2e93d85fef3649756fdd5fe15055bcc20d6845149147a9ff40394eabc63f9b7"

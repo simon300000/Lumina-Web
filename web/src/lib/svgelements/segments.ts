@@ -4,7 +4,8 @@
 
 import { BuiltinError, PyTypeError, ValueError, ZeroDivisionError } from "../../engine/errors.ts";
 import {
-  TAU, acos, complexAbs, cos, degrees, floatDiv, floatMod, log, radians, sin, sqrt, tan,
+  TAU, acos, atan2, complexAbs, cos, degrees, floatDiv, floatMod, fma, log, numpyCos, numpySin, radians, sin, sqrt,
+  tan,
 } from "../py_math.ts";
 import { Matrix, Point, type PointSource, angleFromDegrees, pointsEqual } from "./geometry.ts";
 import { ERROR, Length, type Num, add, mul, noAttribute, pyStr, sub, toReal, unsupported } from "./length.ts";
@@ -127,7 +128,7 @@ export class Move extends PathSegment {
   }
 }
 
-/** `np.interp([position], [0, 1], [first, second])`. */
+/** `np.interp([position], [0, 1], [first, second])`. The reference NumPy build uses fused multiply-add. */
 function interpolate(position: number, first: Num, second: Num): number {
   if (typeof first !== "number" || typeof second !== "number") {
     throw new PyTypeError("Cannot cast array data from dtype('O') to dtype('float64') according to the rule 'safe'");
@@ -136,9 +137,9 @@ function interpolate(position: number, first: Num, second: Num): number {
   if (position <= 0) return first;
   if (position >= 1) return second;
   const slope = second - first;
-  let value = slope * position + first;
+  let value = fma(slope, position, first);
   if (Number.isNaN(value)) {
-    value = slope * (position - 1) + second;
+    value = fma(slope, position - 1, second);
     if (Number.isNaN(value) && first === second) value = first;
   }
   return value;
@@ -379,7 +380,7 @@ const THREE_QUARTERS = 3 * QUARTER_TURN;
 
 /** The t of the point of an ellipse with radii `a` and `b` that is at `angle` from its center. */
 export function ellipseT(angle: number, a: number, b: number): number {
-  const t = Math.atan2(a * tan(angle), b);
+  const t = atan2(a * tan(angle), b);
   const turned = floatMod(Math.abs(angle), TAU);
   return THREE_QUARTERS >= turned && turned > QUARTER_TURN ? t + TAU / 2 : t;
 }
@@ -599,9 +600,8 @@ export class Arc extends PathSegment {
     const sinRotation = sin(rotation);
     return positions.map((position) => {
       const t = startT + this.sweep * position;
-      // NumPy returns NaN for an infinite angle.
-      const cosT = Math.cos(t);
-      const sinT = Math.sin(t);
+      const cosT = numpyCos(t);
+      const sinT = numpySin(t);
       const x = sub(add(cx, a * cosT * cosRotation), b * sinT * sinRotation);
       const y = add(add(cy, a * cosT * sinRotation), b * sinT * cosRotation);
       const point = [toReal(x), toReal(y)] as const;

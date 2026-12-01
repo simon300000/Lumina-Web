@@ -10,7 +10,9 @@
  */
 
 import { AttributeError, PyTypeError, ValueError } from "../engine/errors.ts";
-import { TAU, ULP_ONE, asin, ceil, cos, floatDiv, floatMod, hypot, radians, sin, sqrt, tan } from "../lib/py_math.ts";
+import {
+  TAU, ULP_ONE, asin, atan, ceil, cos, floatDiv, floatMod, hypot, radians, sin, sqrt, tan,
+} from "../lib/py_math.ts";
 import {
   Arc, ClipPath, CubicBezier, Group, Image, type Num, Path, SVG, type SVGElement, Shape, Text, Use,
   type XmlEvent, div, max, mul, parseEvents, pyFloat, pyTypeName, registerClassNames, sub, toReal,
@@ -115,7 +117,7 @@ function conditionedArcCubics(segment: Arc, parameters: EndpointArc, tolerance: 
   const base = floatDiv(tolerance, radius) * 13.5;
   // Python makes the power of a negative number complex.
   if (base < 0) throw new PyTypeError("must be real number, not complex");
-  const angleLimit = 4 * Math.atan(base ** (1 / 6));
+  const angleLimit = 4 * atan(base ** (1 / 6));
   const limit = angleLimit < Math.PI / 2 ? angleLimit : Math.PI / 2;
   if (limit === 0) throw new ValueError("SVG arc cannot be represented at the requested precision");
   const pieceCount = Math.max(1, ceil(Math.abs(arcSweep) / limit));
