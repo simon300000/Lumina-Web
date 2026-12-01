@@ -11,6 +11,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { cdist } from '../../src/lib/cdist.ts';
+import { argpartitionRows } from '../../src/lib/np_sort.ts';
 import { fixtureJson, fixtureNpz } from './fixtures.ts';
 
 interface CdistCase {
@@ -33,5 +34,27 @@ describe('cdist', () => {
       const hash = createHash('sha256').update('<f8|' + c.d.shape.join(',') + '|').update(new Uint8Array(d.buffer));
       expect(hash.digest('hex')).toBe(c.d.sha256);
     }
+  });
+});
+
+describe('cdist with argpartitionRows', () => {
+  const topk = fixtureJson('label/topk.json') as { name: string; k: number; shape: [number, number]; i: string; d: string }[];
+  const arrays = fixtureNpz('label/topk.npz');
+
+  it.each(topk.map((c) => [c.name, c.k, c] as const))('%s, top %i', (name, k, c) => {
+    const distances = cdist(arrays[name + '.targets'].data, arrays[name + '.candidates'].data);
+    const [rows, columns] = [arrays[name + '.targets'].shape[0], arrays[name + '.candidates'].shape[0]];
+    const size = Math.min(k, columns);
+    expect([rows, size]).toEqual(c.shape);
+    // As in _top_k_candidate_block()
+    const indices =
+      k >= columns
+        ? Int32Array.from({ length: rows * columns }, (_, i) => i % columns)
+        : argpartitionRows(distances, rows, columns, k);
+    const selected = Float64Array.from(indices, (column, i) => distances[Math.floor(i / size) * columns + column]);
+    const digest = (type: string, a: Int32Array | Float64Array) =>
+      createHash('sha256').update(`${type}|${rows},${size}|`).update(new Uint8Array(a.buffer)).digest('hex');
+    expect(digest('<i4', indices)).toBe(c.i);
+    expect(digest('<f8', selected)).toBe(c.d);
   });
 });
