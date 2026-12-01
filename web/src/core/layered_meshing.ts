@@ -15,6 +15,7 @@
 import { OverflowError, UnboundLocalError, ValueError, registerError } from "../engine/errors.ts";
 import { connectedComponents } from "../lib/csgraph.ts";
 import { type IntegerArray, type Shape3, findObjects, label } from "../lib/label.ts";
+import { isclose } from "../lib/np_math.ts";
 import { cross, norm, rowDots, sum } from "../lib/np_reduce.ts";
 import { argsort } from "../lib/np_sort.ts";
 import { fsum } from "../lib/py_fsum.ts";
@@ -937,9 +938,8 @@ export function validateComponentArrays(
   if (!indexedFaceEdgesArePaired(faces, allocations)) {
     throw new DiagonalContactNormalizationRequired("Layered surface meshing produced an open edge or T-junction");
   }
-  // numpy.isclose(volume, expectedVolume, rtol=0, atol=tolerance) for a finite expected volume
-  const tolerance = Math.max(1e-9, Math.abs(expectedVolume) * Number.EPSILON * 64);
-  if (!(Math.abs(fsum(sixVolumes) / 6 - expectedVolume) <= tolerance)) {
+  const atol = Math.max(1e-9, Math.abs(expectedVolume) * Number.EPSILON * 64);
+  if (isclose(fsum(sixVolumes) / 6, expectedVolume, { rtol: 0, atol })[0] === 0) {
     throw new ValueError("Layered surface meshing changed occupied volume");
   }
 }
