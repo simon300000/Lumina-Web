@@ -72,8 +72,395 @@
 // other platforms and LAPACK libraries are not compared. This file does not check the choices that the
 // product makes with the results (card orientation, uint8 colors, warnings, cross-validation, combined
 // fits and saved materials); they need references of the complete original workflow.
-import { describe, it } from 'vitest';
+import { createHash } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import * as lsq from '../../src/lib/least_squares.ts';
+import type { Columns, Pair, Residuals } from '../../src/lib/least_squares.ts';
+import { dot, mean } from '../../src/lib/np_reduce.ts';
+import { pyRound } from '../../src/lib/py_builtins.ts';
+import { svd2 } from '../../src/lib/svd2.ts';
+import { fixtureJson, fixtureNpz } from './fixtures.ts';
 
-describe('leastSquares', () => {
-  it.todo('matches SciPy');
+const LB: Pair = [0, 1e-6];
+const UB: Pair = [1, 200];
+const SIX = ['card_e0.2_k60.0_n0.02', 'card_e0.5_k60.0_n0.002', 'card_e0.5_k60.0_n0.02', 'card_e0.9_k60.0_n0.02',
+  'same_thickness', 'transparent'];
+
+const saved = fixtureJson('least_squares/steps.json');
+const stability = fixtureJson('least_squares/stability.json');
+const steps = fixtureNpz('least_squares/steps.npz');
+const inputs = fixtureNpz('least_squares/stability_inputs.npz');
+
+type Row = Record<string, number>;
+const table = (name: string): Row[] => {
+  const columns = saved.columns[name] as string[];
+  const { data } = steps[name];
+  return Array.from({ length: data.length / columns.length }, (_, r) =>
+    Object.fromEntries(columns.map((c, i) => [c, data[r * columns.length + i]])));
+};
+const pair = (row: Row, name: string): Pair => [row[`${name}0`], row[`${name}1`]];
+
+// ------------------------------------------------------------------ comparison
+
+/** E. NaN only matches NaN, and -0 equals 0. */
+const same = (a: number, b: number) => a === b || (Number.isNaN(a) && Number.isNaN(b));
+const within = (abs: number, rel: number) => (a: number, b: number) =>
+  same(a, b) || Math.abs(a - b) <= abs || (Number.isFinite(b) && Math.abs(a - b) <= rel * Math.abs(b));
+const math = within(1e-12, 1e-12); // float64_math_functions
+const parameters = within(1e-10, 1e-8); // least_squares_parameters
+const costLimit = (a: number, b: number) => a === b || Math.abs(a - b) <= 1e-6 * Math.abs(b); // iterative_fit
+const rmseLimit = (a: number, b: number) => {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+  return b * b === 0 ? a === b : Math.abs(a * a - b * b) <= 1e-6 * (b * b);
+};
+
+/** Everything that differs is also written to the file LSQ_REPORT, with the largest differences. */
+const report: Record<string, any> = { steps: {}, cases: {}, loops: {} };
+
+/** Compares all rows of one kind. Each failure names the row, the value, the result and the reference. */
+class Comparison {
+  readonly failures: string[] = [];
+  readonly largest: Record<string, { abs: number; rel: number; differ: number }> = {};
+  rows = 0;
+  readonly #name: string;
+
+  constructor(name: string) {
+    this.#name = name;
+  }
+
+  check(at: string, what: string, limit: (a: number, b: number) => boolean, a: number | Pair, b: number | Pair): void {
+    const [x, y] = [a, b].map((v) => (typeof v === 'number' ? [v] : [...v]));
+    x.forEach((v, i) => {
+      const entry = (this.largest[what] ??= { abs: 0, rel: 0, differ: 0 });
+      if (!same(v, y[i])) {
+        entry.differ++;
+        entry.abs = Math.max(entry.abs, Math.abs(v - y[i]));
+        if (y[i] !== 0) entry.rel = Math.max(entry.rel, Math.abs((v - y[i]) / y[i]));
+      }
+      if (!limit(v, y[i])) this.failures.push(`${at} ${what}[${i}]: ${v} instead of ${y[i]}`);
+    });
+  }
+
+  fail(message: string): void {
+    this.failures.push(message);
+  }
+
+  done(expectedRows: number): void {
+    report.steps[this.#name] = { rows: this.rows, failures: this.failures.length, largest: this.largest, all: this.failures };
+    expect(this.rows).toBe(expectedRows);
+    expect(this.rows).toBeGreaterThan(0);
+    expect(this.failures).toEqual([]);
+  }
+}
+
+/** Runs every row of a table, also after failures. */
+function everyRow(name: string, call: (row: Row, c: Comparison, at: string, index: number) => void): void {
+  it(name, () => {
+    const rows = table(name);
+    const c = new Comparison(name);
+    rows.forEach((row, index) => {
+      const at = `row ${index} (case ${row.case})`;
+      try {
+        call(row, c, at, index);
+      } catch (error) {
+        c.fail(`${at} throws ${error}`);
+      }
+      c.rows++;
+    });
+    c.done(rows.length);
+  });
+}
+
+/** The first 8 bytes of the SHA-256 of a matrix in C order */
+function digest(columns: readonly Float64Array[]): bigint {
+  const all = new Float64Array(columns.length * columns[0].length);
+  columns.forEach((column, k) => column.forEach((v, i) => void (all[i * columns.length + k] = v)));
+  return createHash('sha256').update(new Uint8Array(all.buffer)).digest().readBigUInt64LE();
+}
+
+// ------------------------------------------------------------------ saved matrices
+
+const evaluation = (caseIndex: number, row: number): Float64Array => {
+  const { data, shape } = steps[`evals.${caseIndex}.f`];
+  return data.slice(row * shape[1], (row + 1) * shape[1]);
+};
+const jacobianRows = table('jacobian');
+const jacobianRow = new Map(jacobianRows.map((r) => [`${r.case}:${r.jac}`, r]));
+const svdRows = table('svd');
+const svdRow = new Map(svdRows.map((r) => [`${r.case}:${r.svd}`, r]));
+
+/** The Jacobian that follows from the saved residuals and steps */
+function savedJacobian(row: Row): Columns {
+  const f = evaluation(row.case, row.f0_eval);
+  return [0, 1].map((k) =>
+    lsq.difference_column(evaluation(row.case, row.first_eval + k), f, pair(row, 'x')[k], pair(row, 'h')[k])) as unknown as Columns;
+}
+
+/** J_h = J * d of a saved SVD, or of a direct call (case -1) */
+function savedJh(row: Row): Columns {
+  if (row.case === -1) {
+    const { data, shape } = steps['extra.J'];
+    const start = row.svd * shape[1] * 2;
+    return [0, 1].map((k) => Float64Array.from({ length: shape[1] }, (_, i) => data[start + 2 * i + k])) as unknown as Columns;
+  }
+  const svd = svdRow.get(`${row.case}:${row.svd}`)!;
+  const j = savedJacobian(jacobianRow.get(`${svd.case}:${svd.jac}`)!);
+  const d = pair(svd, 'd');
+  return [j[0].map((v) => v * d[0]), j[1].map((v) => v * d[1])];
+}
+
+// ------------------------------------------------------------------ _fit_component()
+
+function fitData(name: string) {
+  const [thickness, white, black] = ['thickness', 'white', 'black'].map((part) => inputs[`${name}.${part}`].data as Float64Array);
+  // As np.min(): NaN if there is one
+  const smallest = Math.min(...thickness);
+  const c0 = (observed: Float64Array) =>
+    Math.min(Math.max(mean(observed.filter((_, i) => thickness[i] === smallest)), 0), 1);
+  return { thickness, white, black, c0White: c0(white), c0Black: c0(black) };
+}
+
+function fitResiduals({ thickness, white, black, c0White, c0Black }: ReturnType<typeof fitData>): Residuals {
+  const n = thickness.length;
+  return ([e, k]) => {
+    const out = new Float64Array(2 * n);
+    for (let i = 0; i < n; i++) {
+      const decay = Math.exp(-k * thickness[i]);
+      out[i] = e + (c0White - e) * decay - white[i];
+      out[n + i] = e + (c0Black - e) * decay - black[i];
+    }
+    return out;
+  };
+}
+
+describe('steps', () => {
+  it('residuals', () => {
+    const c = new Comparison('residuals');
+    let expected = 0;
+    saved.cases.forEach((entry: any, index: number) => {
+      const points = steps[`evals.${index}.x`];
+      if (!points) return;
+      const fun = fitResiduals(fitData(entry.name));
+      const count = points.shape[0];
+      expected += count;
+      for (let row = 0; row < count; row++) {
+        const result = fun([points.data[2 * row], points.data[2 * row + 1]]);
+        const reference = evaluation(index, row);
+        if (result.length !== reference.length) c.fail(`${entry.name} ${row}: length`);
+        result.forEach((v, i) => c.check(`${entry.name} ${row} ${i}`, 'f', math, v, reference[i]));
+        c.rows++;
+      }
+    });
+    c.done(expected);
+  });
+
+  everyRow('feasible', (r, c, at) =>
+    c.check(at, 'out', same, lsq.make_strictly_feasible(pair(r, 'x'), LB, UB, r.rstep), pair(r, 'out')));
+
+  everyRow('jacobian', (r, c, at, index) => {
+    const x = pair(r, 'x');
+    const h = lsq.difference_steps(x, LB, UB);
+    c.check(at, 'h', same, h, pair(r, 'h'));
+    if (r.case === -1) return;
+    const { data } = steps[`evals.${r.case}.x`];
+    for (const k of [0, 1]) {
+      const row = r.first_eval + k;
+      const moved: Pair = k === 0 ? [x[0] + h[0], x[1]] : [x[0], x[1] + h[1]];
+      c.check(at, 'x + h', same, moved, [data[2 * row], data[2 * row + 1]]);
+    }
+    if (digest(savedJacobian(r)) !== steps['jacobian.sha256'].data[index]) c.fail(`${at}: SHA-256`);
+  });
+
+  everyRow('gradient', (r, c, at) => {
+    const row = jacobianRow.get(`${r.case}:${r.jac}`)!;
+    c.check(at, 'g', math, lsq.compute_grad(savedJacobian(row), evaluation(row.case, row.f0_eval)), pair(r, 'g'));
+  });
+
+  everyRow('scaling', (r, c, at) => {
+    const [v, dv] = lsq.CL_scaling_vector(pair(r, 'x'), pair(r, 'g'), LB, UB);
+    c.check(at, 'v', same, v, pair(r, 'v'));
+    c.check(at, 'dv', same, dv, pair(r, 'dv'));
+  });
+
+  everyRow('svd', (r, c, at, index) => {
+    const jacobian = jacobianRow.get(`${r.case}:${r.jac}`)!;
+    const augmented = lsq.augmented_jacobian(savedJacobian(jacobian), pair(r, 'd'), pair(r, 'diag_h'));
+    if (digest(augmented) !== steps['svd.sha256'].data[index]) c.fail(`${at}: SHA-256`);
+    const { u, s, v } = svd2(augmented[0], augmented[1]);
+    c.check(at, 's', math, s, pair(r, 's'));
+    // The effect of the port's own SVD on the first step after it
+    const f = evaluation(r.case, jacobian.f0_eval);
+    const uf: Pair = [dot(u[0].subarray(0, f.length), f), dot(u[1].subarray(0, f.length), f)];
+    const first = firstStep.get(`${r.case}:${r.svd}`)!;
+    const solution = lsq.solve_lsq_trust_region(first.m, uf, s, v, first.Delta, first.alpha_in);
+    c.check(at, 'iterations', same, solution.iterations, first.iterations);
+    c.check(at, 'p', parameters, solution.p, pair(first, 'p'));
+    c.check(at, 'alpha', parameters, solution.alpha, first.alpha_out);
+  });
+  const firstStep = new Map<string, Row>();
+  for (const r of table('trust_region')) {
+    const key = `${r.case}:${r.svd}`;
+    if (!firstStep.has(key)) firstStep.set(key, r);
+  }
+
+  everyRow('trust_region', (r, c, at) => {
+    const solution = lsq.solve_lsq_trust_region(r.m, pair(r, 'uf'), pair(r, 's'), [r.V00, r.V01, r.V10, r.V11], r.Delta, r.alpha_in);
+    c.check(at, 'iterations', same, solution.iterations, r.iterations);
+    c.check(at, 'p', math, solution.p, pair(r, 'p'));
+    c.check(at, 'alpha', math, solution.alpha, r.alpha_out);
+  });
+
+  everyRow('select_step', (r, c, at) => {
+    const result = lsq.select_step(pair(r, 'x'), savedJh(r), pair(r, 'diag_h'), pair(r, 'g_h'), pair(r, 'p'), pair(r, 'p_h'),
+      pair(r, 'd'), r.Delta, LB, UB, r.theta);
+    c.check(at, 'branch', same, result.branch, r.branch);
+    c.check(at, 'step', math, result.step, pair(r, 'step'));
+    c.check(at, 'step_h', math, result.stepH, pair(r, 'step_h'));
+    c.check(at, 'predicted', math, result.predicted, r.predicted);
+  });
+
+  everyRow('step_to_bound', (r, c, at) => {
+    const [minStep, hits] = lsq.step_size_to_bound(pair(r, 'x'), pair(r, 's'), LB, UB);
+    c.check(at, 'min_step', same, minStep, r.min_step);
+    c.check(at, 'hits', same, hits, pair(r, 'hit'));
+  });
+
+  everyRow('intersect', (r, c, at) =>
+    c.check(at, 't', math, lsq.intersect_trust_region(pair(r, 'x'), pair(r, 's'), r.Delta), [r.t1, r.t2]));
+
+  everyRow('minimize_1d', (r, c, at) =>
+    c.check(at, 't and y', same, lsq.minimize_quadratic_1d(r.a, r.b, r.lb, r.ub, r.c), [r.t, r.y]));
+
+  everyRow('evaluate', (r, c, at) =>
+    c.check(at, 'value', math, lsq.evaluate_quadratic(savedJh(r), pair(r, 'g'), pair(r, 's'), pair(r, 'diag')), r.value));
+
+  everyRow('build_1d', (r, c, at) => {
+    const s0 = Number.isNaN(r.s00) ? undefined : pair(r, 's0');
+    const [a, b, free] = lsq.build_quadratic_1d(savedJh(r), pair(r, 'g'), pair(r, 's'), pair(r, 'diag'), s0);
+    c.check(at, 'a and b', math, [a, b], [r.a, r.b]);
+    if (s0) c.check(at, 'c', math, free, r.c);
+  });
+
+  everyRow('radius', (r, c, at) =>
+    c.check(at, 'Delta and ratio', same,
+      lsq.update_tr_radius(r.Delta, r.actual, r.predicted, r.step_h_norm, r.bound_hit === 1), [r.out_Delta, r.ratio]));
+
+  everyRow('termination', (r, c, at) =>
+    c.check(at, 'status', same, lsq.check_termination(r.dF, r.F, r.dx_norm, r.x_norm, r.ratio, r.ftol, r.xtol), r.status));
+
+  everyRow('active', (r, c, at) =>
+    c.check(at, 'mask', same, lsq.find_active_constraints(pair(r, 'x'), LB, UB, r.rtol), pair(r, 'active')));
+});
+
+// ------------------------------------------------------------------ complete fits
+
+/** Compares a complete run and returns every difference, also those without a limit ("only reported"). */
+function compareRun(run: () => lsq.LeastSquaresResult, reference: any) {
+  const failures: string[] = [];
+  const only: Record<string, unknown> = {};
+  let result: lsq.LeastSquaresResult | undefined;
+  let error: [string, string] | undefined;
+  try {
+    result = run();
+  } catch (e) {
+    error = [(e as Error).constructor.name, (e as Error).message];
+  }
+  if (error || reference.error) {
+    if (JSON.stringify(error) !== JSON.stringify(reference.error)) failures.push(`error: ${error} instead of ${reference.error}`);
+    return { failures, only, result };
+  }
+  const r = result!;
+  const exact = {
+    status: [r.status, reference.status], message: [r.message, reference.message], success: [r.success, reference.success],
+    nfev: [r.nfev, reference.nfev], njev: [r.njev, reference.njev],
+    active_mask: [r.activeMask.map((v) => v + 0).join(), reference.active_mask.join()],
+  };
+  for (const [name, [a, b]] of Object.entries(exact)) if (a !== b) failures.push(`${name}: ${a} instead of ${b}`);
+  r.x.forEach((v, i) => {
+    if (!parameters(v, reference.x[i])) failures.push(`x[${i}]: ${v} instead of ${reference.x[i]}`);
+  });
+  if (!costLimit(r.cost, reference.cost)) failures.push(`cost: ${r.cost} instead of ${reference.cost}`);
+  only.x = { port: r.x, reference: reference.x };
+  only.cost = { port: r.cost, reference: reference.cost };
+  only.optimality = { port: r.optimality, reference: reference.optimality };
+  only.grad = { port: r.grad, reference: reference.grad };
+  return { failures, only, result };
+}
+
+describe('complete fits', () => {
+  const stable: string[] = stability.cases.filter((c: any) => c.stable).map((c: any) => c.name);
+
+  it('has the fixed lists', () => {
+    expect([saved.cases.length, stable.length, saved.loops.length]).toEqual([69, 50, 9]);
+    expect(saved.cases.map((c: any) => c.name)).toEqual(stability.cases.map((c: any) => c.name));
+    const changed = stability.cases.filter((c: any) => c.changes.stored).map((c: any) => c.name);
+    expect(changed.sort()).toEqual([...SIX].sort());
+  });
+
+  const all = saved.cases.map((c: any) => [stable.includes(c.name) ? 'stable' : 'unstable', c.name, c] as const);
+  it.each(all as [string, string, any][])('%s: %s', (group, name, reference) => {
+    const data = fitData(name);
+    const fun = fitResiduals(data);
+    const x0 = reference.init.map((v: number | null) => v ?? NaN) as Pair;
+    const { failures, only, result } = compareRun(() => lsq.leastSquares(fun, x0, LB, UB, 2000), reference);
+    if (result && reference.returned) {
+      const residual = fun(result.x);
+      const rmse = Math.sqrt(mean(residual.map((v) => v * v)));
+      const returned = [...result.x, data.c0White, data.c0Black, rmse];
+      [2, 3].forEach((i) => {
+        if (!same(returned[i], reference.returned[i])) failures.push(`C0[${i - 2}]: ${returned[i]} instead of ${reference.returned[i]}`);
+      });
+      if (!rmseLimit(rmse, reference.returned[4])) failures.push(`rmse: ${rmse} instead of ${reference.returned[4]}`);
+      returned.slice(0, 4).forEach((v, i) => {
+        const stored = pyRound(v, 6);
+        if (!same(stored, reference.stored[i])) failures.push(`stored[${i}]: ${stored} instead of ${reference.stored[i]}`);
+      });
+      only.rmse = { port: rmse, reference: reference.returned[4] };
+      // rmse alone, from the saved x
+      const alone = Math.sqrt(mean(fun(reference.x).map((v) => v * v)));
+      if (!math(alone, reference.returned[4])) failures.push(`rmse of the saved x: ${alone} instead of ${reference.returned[4]}`);
+    }
+    report.cases[name] = { group, stored_values_change_in_the_original: SIX.includes(name), failures, ...only };
+    expect(failures).toEqual([]);
+  });
+});
+
+describe('loops', () => {
+  const functions: Record<string, Residuals> = {
+    outside: ([a, b]) => Float64Array.of(a - 2, b - 300, a * b - 1),
+    valley: ([a, b]) => Float64Array.of(10 * (b - 50 * a * a), 1 - a * 1.25),
+    not_finite: ([a, b]) => Float64Array.of(4 * (a - 0.9), 0.01 * Math.sqrt(0.5 - a), 0.1 * (b - 5)),
+    one_parameter: ([a]) => Float64Array.of(a - 0.3, a * a - 0.05, 0.25),
+    start_outside_bounds: ([a, b]) => Float64Array.of(10 * (b - 50 * a * a), 1 - a * 1.25),
+  };
+  it.each(saved.loops.map((l: any) => [l.name, l]) as [string, any][])('%s', (name, loop) => {
+    const fun = functions[Object.keys(functions).find((key) => name.startsWith(key))!];
+    const counts = { evaluations: 0, not_finite: 0 };
+    const counted: Residuals = (x) => {
+      const f = fun(x);
+      counts.evaluations++;
+      if (!f.every(Number.isFinite)) counts.not_finite++;
+      return f;
+    };
+    const { failures, only } = compareRun(() => lsq.leastSquares(counted, loop.x0, LB, UB, loop.max_nfev), loop.result);
+    report.loops[name] = { stable: loop.stable, failures, ...only, counts,
+      reference_counts: { evaluations: loop.result.evaluations, not_finite: loop.result.not_finite } };
+    expect(failures).toEqual([]);
+  });
+});
+
+afterAll(() => {
+  const path = process.env.LSQ_REPORT;
+  if (!path) return;
+  const failed = (entries: any[]) => entries.filter((e) => e.failures.length).length;
+  const cases: any[] = Object.values(report.cases);
+  const summary = Object.fromEntries([
+    ['stable', cases.filter((e) => e.group === 'stable')], ['unstable', cases.filter((e) => e.group === 'unstable')],
+    ['six', cases.filter((e) => e.stored_values_change_in_the_original)], ['loops', Object.values(report.loops)],
+  ].map(([name, entries]) => [name, { total: (entries as any[]).length, failed: failed(entries as any[]) }]));
+  mkdirSync(dirname(path), { recursive: true });
+  // "wx": never overwrites an earlier report
+  writeFileSync(path, JSON.stringify({ summary, ...report }, null, 1), { flag: 'wx' });
 });
