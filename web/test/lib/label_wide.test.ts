@@ -30,6 +30,26 @@
 //   These errors are still MemoryError, with the same name and message, after a Worker round trip.
 // Not tested: SciPy and the port have never labeled an array near these limits, and no test creates one.
 //   The real allocation limits of browsers are not known.
+//
+// Added later: releasing memory. The rules above had been implemented and run by then (dd22f908), with a
+// reserve() that only received the sizes of new arrays. No code for releasing existed. Where the two
+// differ, these rules replace the "Memory" rule above; nothing else changes.
+// - reserve(bytes) gets a positive size before each allocation and the same size as a negative number
+//   when that array is released. bytes is a safe integer and never 0: arrays of 0 bytes are not reported.
+// - A size is reserved only once reserve() has returned. If it throws, that array is neither reserved nor
+//   created, and the error is passed on unchanged after everything reserved before has been released.
+// - label() and find_objects() release every temporary array, and after any error also the arrays that
+//   will not be returned. Returned arrays stay reserved; the caller releases them. Each reservation is
+//   released exactly once, after the last reference to the array is gone.
+// - Enlarging merge: reserve and create the new array, copy, then release the old one. The last merge
+//   array is released before label() returns.
+// - If creating a reserved array fails, its size is released first and then the error is thrown. Only
+//   a RangeError from `new` becomes a memory error.
+// - reserve() must not throw when it releases. If it does anyway while another error is being handled, that
+//   other error is still the one that is thrown, and the remaining arrays are still released.
+// - After success the total of all calls is the size of the returned array; after any error it is 0.
+//   Without reserve() nothing changes.
+// - Not tested here: real budgets, cancelling, and keeping the session (rastermesh and the engine).
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { deserializeError, isMemoryError, MemoryError, serializeError } from '../../src/engine/errors.ts';
 import { ArrayMemoryError, findObjects, label, labelDtype, type Shape3 } from '../../src/lib/label.ts';
