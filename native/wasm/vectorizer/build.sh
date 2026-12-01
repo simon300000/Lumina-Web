@@ -6,12 +6,40 @@
 #   wasm-upstream  wasm from the unmodified 0.2.0 sources, to test that our changes keep the output
 #   wasm-profile   wasm with function names that prints the time of each step (for measurements)
 set -euo pipefail
-here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
+here="$(cd "$(dirname "$0")" && pwd -P)"; root="$(cd "$here/../../.." && pwd -P)"
 cd "$root"; . tools/env.sh
 variant="${1:-wasm}"; jobs="${JOBS:-6}"
 NV_REVISION=6ff007337d61fa757fce60a584125307687b78ba
 OPENCV_REVISION=fe38fc608f6acb8b68953438a62305d8318f4fcd
 CLIPPER2_REVISION=21ebba05db8894f0c7217ad35ea518080f324946
+
+case "$variant" in
+  wasm) configure="emcmake cmake"; target=wasm; out=build/wasm/vectorizer ;;
+  wasm-upstream) configure="emcmake cmake"; target=wasm; out=build/test/vectorizer-upstream ;;
+  wasm-profile) configure="emcmake cmake"; target=wasm; out=build/test/vectorizer-profile ;;
+  native) configure=cmake; target=native; out=build/native/vectorizer ;;
+  *) echo "usage: build.sh [wasm|native|wasm-upstream|wasm-profile]" >&2; exit 2 ;;
+esac
+deps="$root/build/deps/vectorizer-$target"; work="$root/build/deps/vectorizer-$variant-cmake"
+out="$root/$out"
+
+# This script deletes directories below build/. If one of them, or a parent, were a symbolic link, that
+# could delete files somewhere else. So stop before creating or deleting anything.
+refuse_links() { # directories below $root
+  local path part rest
+  for path in "$@"; do
+    part="$root" rest="${path#"$root"/}"
+    if [ "$rest" = "$path" ] || [[ "/$rest/" == */../* ]]; then echo "not inside $root: $path" >&2; exit 1; fi
+    while [ -n "$rest" ]; do
+      part="$part/${rest%%/*}"
+      if [ -L "$part" ]; then echo "refusing to use a symbolic link: $part" >&2; exit 1; fi
+      case "$rest" in */*) rest="${rest#*/}" ;; *) rest="" ;; esac
+    done
+  done
+}
+refuse_links "$out" "$work"/{source,build} \
+  "$deps"/{opencv,opencv-install,opencv-source,opencv-downloads,potrace,lcms2,jpeg,jpeg-install,jpeg-source}
+mkdir -p "$deps" "$work" "$out"
 
 check_submodule() { # path revision
   [ "$(git -C "$root/$1" rev-parse HEAD)" = "$2" ] || { echo "$1 is not at $2" >&2; exit 1; }
@@ -29,16 +57,6 @@ fetch() { # name url sha256 destination
   echo "$3  $file" | shasum -a 256 -c - >/dev/null || { echo "checksum mismatch: $file" >&2; exit 1; }
   rm -rf "$4"; mkdir -p "$4"; tar -xzf "$file" -C "$4" --strip-components=1
 }
-
-case "$variant" in
-  wasm) configure="emcmake cmake"; target=wasm; out=build/wasm/vectorizer ;;
-  wasm-upstream) configure="emcmake cmake"; target=wasm; out=build/test/vectorizer-upstream ;;
-  wasm-profile) configure="emcmake cmake"; target=wasm; out=build/test/vectorizer-profile ;;
-  native) configure=cmake; target=native; out=build/native/vectorizer ;;
-  *) echo "usage: build.sh [wasm|native|wasm-upstream|wasm-profile]" >&2; exit 2 ;;
-esac
-deps="$root/build/deps/vectorizer-$target"; work="$root/build/deps/vectorizer-$variant-cmake"
-out="$root/$out"; mkdir -p "$deps" "$work" "$out"
 
 fetch potrace-1.16.tar.gz https://potrace.sourceforge.net/download/1.16/potrace-1.16.tar.gz \
   be8248a17dedd6ccbaab2fcc45835bb0502d062e40fbded3bc56028ce5eb7acc "$deps/potrace"
