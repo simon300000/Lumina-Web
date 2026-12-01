@@ -1,16 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND BSD-3-Clause
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
-// numpy.sum, mean, std, average, cross, dot and linalg.norm. Results are bit-identical to NumPy 2.5.5 on
-// macOS arm64, except for long vectors in dot() and norm() without an axis.
+// numpy.sum, mean, std, average, cross, dot, matmul, linalg.norm and einsum("ij,ij->i"). Results are
+// bit-identical to NumPy 2.5.5 on macOS arm64, except for matmul() and for long vectors in dot() and
+// norm() without an axis.
 //
 // The order of the additions is visible in the results. It depends on the memory layout of the
 // input, not only on the axis, so pass the layout that the array has in NumPy.
 //
 // Ported from NumPy 2.5.5 (https://github.com/numpy/numpy), numpy/_core/src/:
-// umath/{loops_utils.h.src,reduction.c} and multiarray/{nditer_constr.c,nditer_api.c};
+// umath/{loops_utils.h.src,reduction.c} and
+// multiarray/{nditer_constr.c,nditer_api.c,einsum_sumprod.c.src};
 // numpy/_core/_methods.py, numpy/lib/_function_base_impl.py and numpy/linalg/_linalg.py:
 // Copyright (c) 2005-2025, NumPy Developers. BSD-3-Clause, see THIRD_PARTY_NOTICES.md.
 
+import { fma } from "./fma.ts";
 import type { NumberArray } from "./types.ts";
 
 /** Strides and the offset count elements, not bytes. Without strides the array is in C order. */
@@ -439,6 +442,50 @@ export function cross(a: FloatArray, b: FloatArray): FloatArray {
     out[i] = round(a[p + 1] * b[q + 2]) - round(a[p + 2] * b[q + 1]);
     out[i + 1] = round(a[p + 2] * b[q]) - round(a[p] * b[q + 2]);
     out[i + 2] = round(a[p] * b[q + 1]) - round(a[p + 1] * b[q]);
+  }
+  return out;
+}
+
+/**
+ * a @ b, where `inner` is the last size of `a` and the first size of `b`. Both are flat and in C order,
+ * and so is the result: Float32Array if both are, as in NumPy. A vector counts as one row of `a` or
+ * one column of `b`. Only the last digits can differ from Apple's Accelerate, which NumPy uses: its order
+ * depends on the shape. This is its usual one, with fused products. Integers are not supported.
+ */
+export function matmul(a: FloatArray, b: FloatArray, inner: number): FloatArray {
+  const rows = a.length / inner;
+  const cols = b.length / inner;
+  const single = a instanceof Float32Array && b instanceof Float32Array;
+  const out = single ? new Float32Array(rows * cols) : new Float64Array(rows * cols);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      let total = a[r * inner] * b[c];
+      if (single) total = Math.fround(total);
+      for (let k = 1; k < inner; k++) {
+        const x = a[r * inner + k];
+        const y = b[k * cols + c];
+        // A product of two float32 values is exact in float64.
+        total = single ? Math.fround(x * y + total) : fma(x, y, total);
+      }
+      out[r * cols + c] = total;
+    }
+  }
+  return out;
+}
+
+/**
+ * numpy.einsum("ij,ij->i", a, b) of contiguous float64 rows of 2 or 3 values. One row is used for all rows
+ * of the other array. For "ijk,ijk->ij", pass the flat rows. Other sizes and types are not supported.
+ */
+export function rowDots(a: Float64Array, b: Float64Array, cols: 2 | 3): Float64Array {
+  if (cols !== 2 && cols !== 3) throw new RangeError("rowDots() only supports rows of 2 or 3 values");
+  const out = new Float64Array(Math.max(a.length, b.length) / cols);
+  const stepA = a.length === cols ? 0 : cols;
+  const stepB = b.length === cols ? 0 : cols;
+  for (let i = 0, p = 0, q = 0; i < out.length; i++, p += stepA, q += stepB) {
+    // NumPy adds in two lanes: values 0 and 2, and value 1.
+    const first = a[p] * b[q];
+    out[i] = (cols === 3 ? fma(a[p + 2], b[q + 2], first) : first) + a[p + 1] * b[q + 1];
   }
   return out;
 }
