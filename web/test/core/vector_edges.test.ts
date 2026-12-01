@@ -267,13 +267,13 @@ function digest(dtype: string, data: Float64Array | Uint32Array): string {
     .update(new Uint8Array(data.buffer, data.byteOffset, data.byteLength)).digest("hex");
 }
 
-function build(geometry: g.Geometry, grid: number | null, scale = 1): Outcome<MeshRecord> {
+function build(geometry: g.Geometry, grid: number | null, scale = 1): Outcome<MeshRecord | null> {
   return run(() => {
     const mesh = buildVectorLayeredVolume(
       [{ geometry, height: 0.2, z_offset: 0, ...(grid === null ? {} : { [PRINT_GRID_KEY]: grid }) }],
       { scaleMmPerSvgUnit: scale, policy: grid === null ? null : { gridMm: grid } },
-    )!;
-    return {
+    );
+    return mesh && {
       vertex_count: mesh.vertexCount, face_count: mesh.faceCount,
       vertices: digest("<f8", Float64Array.from(mesh.vertices)), faces: digest("<u4", Uint32Array.from(mesh.faces)),
       metadata: mesh.metadata.vector_layer_geometry as object,
