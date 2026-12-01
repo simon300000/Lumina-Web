@@ -160,8 +160,8 @@ export async function run(
   };
   const hue = { hueWeight: 0.5 };
   const errors = {
-    nan: attempt(() => void create(three, hue, withValue(NaN)) ?? null),
-    infinite: attempt(() => void create(three, hue, withValue(Infinity)) ?? null),
+    nan: attempt(() => create(three, hue, withValue(NaN)) && null),
+    infinite: attempt(() => create(three, hue, withValue(Infinity)) && null),
     k_0: attempt(() => [...create(three, hue).matchColorsBatch(three, 0)]),
     empty_lut: attempt(() => [...create(none, hue, new Float64Array(0)).matchColorsBatch(three)]),
     empty_lut_plain: attempt(() => [...create(none, {}, new Float64Array(0)).matchColorsBatch(three)]),

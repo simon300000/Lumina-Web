@@ -102,9 +102,9 @@ export class HueAwareColorMatcher {
     } else if (preset && Object.hasOwn(HueAwareColorMatcher.PRESETS, preset)) {
       Object.assign(this, HueAwareColorMatcher.PRESETS[preset]);
     } else {
-      // The protection already becomes strong at low values. Not `** 3`, because browsers calculate it differently.
+      // The protection already becomes strong at low values. `x * x * x` gives other results than NumPy.
       const rest = 1.0 - Math.min(Math.max(hueWeight, 0.0), 1.0);
-      this.wH = 0.15 + 0.85 * (rest * rest * rest);
+      this.wH = 0.15 + 0.85 * rest ** 3;
     }
   }
 
