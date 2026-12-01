@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) core/export_materials.py @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+
+/** Shared product palette lookup for scene and puzzle exports. */
+
+import { isPyNumber, pyIntNumber, pyKeyError, pyStrip, pyValueError } from "../lib/py_builtins.ts";
+
+export type RGB = [red: number, green: number, blue: number];
+
+/**
+ * Preview colours by material name or slot index. Python dictionaries keep `0` and
+ * `"0"` apart, and the lookup below depends on it, so this must be a `Map`.
+ */
+export type PreviewColors = ReadonlyMap<string | number, unknown>;
+
+/** Resolved source identity shared by auxiliary geometry and native metadata. */
+export interface ExportMaterial {
+  readonly name: string;
+  readonly materialType: string | null;
+  readonly rgb: Readonly<RGB>;
+}
+
+/**
+ * Follow a uniform source material type; mixed or unknown types use PLA.
+ *
+ * `reference` and `previewColors` remain accepted for older callers.
+ * Historical coating choices do not affect the automatic material policy.
+ */
+export function resolveCoatingMaterial(
+  _reference: Readonly<Record<string, string>> | null | undefined,
+  options: {
+    slotNames: readonly string[];
+    previewColors: PreviewColors;
+    materialTypes: ReadonlyMap<string, string | null>;
+  },
+): ExportMaterial {
+  const sourceTypes = new Set<string | null>();
+  for (const name of options.slotNames) {
+    const value: unknown = options.materialTypes.get(name);
+    const explicitType = typeof value === "string" ? pyStrip(value).toUpperCase() : "";
+    // Older archives may only record PLA/PETG in the material name.
+    const label = explicitType || name.toUpperCase();
+    const polymer = /(?<![A-Z0-9])(?:PLA|PETG)(?![A-Z0-9])/.exec(label);
+    sourceTypes.add(polymer ? polymer[0] : explicitType || null);
+  }
+  const materialType = sourceTypes.size === 1 ? [...sourceTypes][0]! : null;
+  return { name: "Coating", materialType: materialType || "PLA", rgb: [200, 200, 200] };
+}
+
+/** The entries of the pipeline context used by {@link configureCoatingMaterial}. */
+export interface CoatingMaterialContext {
+  enable_coating?: boolean;
+  coating_material?: Readonly<Record<string, string>> | null;
+  slot_names?: readonly string[];
+  preview_colors?: PreviewColors;
+  material_types?: ReadonlyMap<string, string | null> | null;
+  resolved_coating_material?: ExportMaterial;
+}
+
+/**
+ * Bind automatic coating facts without adding an optical solver channel.
+ * Returns the resolved material when coating is enabled.
+ */
+export function configureCoatingMaterial(ctx: CoatingMaterialContext): ExportMaterial | null {
+  if (!ctx.enable_coating) return null;
+  if (!ctx.slot_names) throw pyKeyError("slot_names");
+  if (!ctx.preview_colors) throw pyKeyError("preview_colors");
+  const material = resolveCoatingMaterial(ctx.coating_material, {
+    slotNames: ctx.slot_names,
+    previewColors: ctx.preview_colors,
+    materialTypes: ctx.material_types ?? new Map(),
+  });
+  ctx.resolved_coating_material = material;
+  ctx.material_types = new Map(ctx.material_types ?? []).set(material.name, material.materialType);
+  ctx.preview_colors = new Map(ctx.preview_colors).set(material.name, [...material.rgb, 255]);
+  return material;
+}
+
+function pythonTypeName(value: unknown): string {
+  if (value === null || value === undefined) return "NoneType";
+  if (typeof value === "string") return "str";
+  if (typeof value === "boolean") return "bool";
+  if (isPyNumber(value)) return typeof value === "bigint" || Number.isInteger(value) ? "int" : "float";
+  return "dict";
+}
+
+/** Read the first three channels of a pipeline preview colour. */
+export function coercePreviewRgb(value: unknown): RGB {
+  let channels: ArrayLike<unknown>;
+  if (Array.isArray(value)) channels = value;
+  else if (ArrayBuffer.isView(value) && !(value instanceof DataView)) {
+    channels = value as Uint8Array;
+  } else {
+    throw pyValueError(`Unsupported preview color value: <class '${pythonTypeName(value)}'>`);
+  }
+  if (channels.length < 3) {
+    throw pyValueError("Preview color value must have at least 3 channels.");
+  }
+  return [pyIntNumber(channels[0]), pyIntNumber(channels[1]), pyIntNumber(channels[2])];
+}
+
+export type PreviewColorSource = "by name" | "by slot" | "by index" | "fallback";
+
+/**
+ * Resolve a colour using material identity before legacy display labels.
+ *
+ * `paletteIndexIsAuthoritative`: the index comes from the complete source
+ * palette, rather than enumeration of a sparse mesh list. In that case, any old
+ * slot number in the display name is ignored.
+ *
+ * Returns the RGB and the resolution source used for existing diagnostics.
+ */
+export function resolvePreviewColorForSlot(
+  slotName: string,
+  slotIndex: number,
+  previewColors: PreviewColors,
+  options: { paletteIndexIsAuthoritative?: boolean } = {},
+): [rgb: RGB, source: PreviewColorSource] {
+  if (previewColors.has(slotName)) return [coercePreviewRgb(previewColors.get(slotName)), "by name"];
+  // Python's \d and \b are Unicode-aware: "Slot 1白" has no word boundary after the digit.
+  const match = options.paletteIndexIsAuthoritative
+    ? null
+    : /^Slot\s+(\p{Nd}+)(?![\p{L}\p{N}_])/u.exec(slotName);
+  if (match) {
+    const slotKey = Number(match[1]!.normalize("NFKC")) - 1;
+    for (const key of [slotKey, String(slotKey)]) {
+      if (previewColors.has(key)) return [coercePreviewRgb(previewColors.get(key)), "by slot"];
+    }
+  }
+  for (const key of [slotIndex, String(slotIndex)]) {
+    if (previewColors.has(key)) return [coercePreviewRgb(previewColors.get(key)), "by index"];
+  }
+  return [[200, 200, 200], "fallback"];
+}
