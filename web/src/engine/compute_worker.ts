@@ -7,6 +7,7 @@ import { wasmMemoryBytes } from "../wasm/loader";
 import { type ComputeRequest, type ComputeResponse, ComputeWorker } from "./compute_client";
 import { serializeError } from "./errors";
 import { setEngineId } from "./storage";
+import { TaskMemory } from "./task_memory";
 import { type TaskContext, loadTask, resultTransferList } from "./tasks";
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
@@ -21,6 +22,7 @@ async function mapInHelpers(
   transfer: ((payload: never) => Transferable[]) | undefined,
   threads: number,
   cancelFlag: SharedArrayBuffer,
+  memory: SharedArrayBuffer,
 ): Promise<unknown[]> {
   const results = new Array<unknown>(payloads.length);
   let next = 0;
@@ -34,7 +36,7 @@ async function mapInHelpers(
       const index = next++;
       const payload = payloads[index];
       results[index] = await helper.run({
-        task: name, payload, transfer: transfer?.(payload as never) ?? [], threads: 1, cancelFlag,
+        task: name, payload, transfer: transfer?.(payload as never) ?? [], threads: 1, cancelFlag, memory,
       });
     }
   };
@@ -46,22 +48,35 @@ async function mapInHelpers(
   return results;
 }
 
-function createContext(threads: number, cancelFlag: SharedArrayBuffer): TaskContext {
+function createContext(threads: number, cancelFlag: SharedArrayBuffer, memory: SharedArrayBuffer): TaskContext {
+  const taskMemory = new TaskMemory(memory);
   const map = async (
     name: string,
     payloads: readonly unknown[],
     transfer?: (payload: never) => Transferable[],
+    maxWorkers = threads,
   ): Promise<unknown[]> => {
-    if (threads > 1 && payloads.length > 1) return mapInHelpers(name, payloads, transfer, threads, cancelFlag);
+    const helpers = Math.min(threads, maxWorkers);
+    if (helpers > 1 && payloads.length > 1) {
+      return mapInHelpers(name, payloads, transfer, helpers, cancelFlag, memory);
+    }
     const task = await loadTask(name);
     const results: unknown[] = [];
     for (const payload of payloads) {
       checkTaskCancelled();
-      results.push(await task(payload, createContext(1, cancelFlag)));
+      results.push(await task(payload, createContext(1, cancelFlag, memory)));
     }
     return results;
   };
-  return { threads, checkCancelled: checkTaskCancelled, map: map as TaskContext["map"] };
+  return {
+    threads,
+    checkCancelled: checkTaskCancelled,
+    get availableBytes() {
+      return taskMemory.availableBytes;
+    },
+    reserve: taskMemory.reserve,
+    map: map as TaskContext["map"],
+  };
 }
 
 async function run(request: Extract<ComputeRequest, { type: "run" }>): Promise<void> {
@@ -70,7 +85,7 @@ async function run(request: Extract<ComputeRequest, { type: "run" }>): Promise<v
     const task = await loadTask(request.task);
     const value = await taskCancellationScope(
       () => Atomics.load(flag, 0) === 0,
-      async () => task(request.payload, createContext(request.threads, request.cancelFlag)),
+      async () => task(request.payload, createContext(request.threads, request.cancelFlag, request.memory)),
     );
     post({ type: "result", value, wasmBytes: wasmMemoryBytes() }, resultTransferList(value));
   } catch (error) {

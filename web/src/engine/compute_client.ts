@@ -15,7 +15,10 @@ registerError("BrokenProcessPool", BrokenProcessPool);
 
 export type ComputeRequest =
   | { type: "init"; engineId: string; lockName: string }
-  | { type: "run"; task: string; payload: unknown; threads: number; cancelFlag: SharedArrayBuffer };
+  | {
+    type: "run"; task: string; payload: unknown; threads: number; cancelFlag: SharedArrayBuffer;
+    memory: SharedArrayBuffer;
+  };
 
 export type ComputeResponse =
   | { type: "ready" }
@@ -29,6 +32,8 @@ export interface ComputeJob {
   transfer: Transferable[];
   threads: number;
   cancelFlag: SharedArrayBuffer;
+  /** The buffer of the task's `TaskMemory`. */
+  memory: SharedArrayBuffer;
 }
 
 export class ComputeWorker {

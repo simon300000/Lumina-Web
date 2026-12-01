@@ -16,14 +16,25 @@ export interface TaskContext {
   /** Throws `TaskCancelled` after a cancellation. Same as `checkTaskCancelled()`. */
   checkCancelled(): void;
   /**
+   * Estimate of the memory that this task can still use, without the arrays it has registered. Only use it
+   * to choose the number of Workers, never to refuse a task. Undefined if the size is unknown.
+   */
+  readonly availableBytes?: number;
+  /**
+   * Register a large array with its size before it is created, and with the negative size after it is
+   * released. Helper Workers add to the same task. Whatever is left is dropped when the task ends.
+   */
+  readonly reserve?: (bytes: number) => void;
+  /**
    * Run a task for each payload, using up to `threads` helper Workers, like `ThreadPoolExecutor.map`.
    * Results are in input order. With one thread, the tasks run here one by one.
-   * A task function that calls `map` needs an explicit return type.
+   * `maxWorkers` can lower that number. A task function that calls `map` needs an explicit return type.
    */
   map<K extends TaskName>(
     name: K,
     payloads: readonly TaskPayload<K>[],
     transfer?: (payload: TaskPayload<K>) => Transferable[],
+    maxWorkers?: number,
   ): Promise<TaskResult<K>[]>;
 }
 
