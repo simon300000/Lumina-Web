@@ -14,6 +14,10 @@
 #                use e.g. HEAD:upstream for a local copy)
 #   ORACLE_DATA  name of the data directory below build/oracle/data (default: mode name)
 #   ORACLE_THREADS  native thread count (default 1, as upstream)
+#   ORACLE_VENV  absolute path of another, separately built environment (for example x86_64).
+#                It and its base Python must be in this checkout or the shared toolchain, but
+#                not in build/oracle. The arm64 environment stays the reference, so this mode
+#                cannot write tests/fixtures or tests/local-data: save results in DATA.
 #   ORACLE_ENV   extra "NAME=value NAME=value" settings passed to the process
 set -euo pipefail
 caller="$PWD"
@@ -21,19 +25,29 @@ cd "$(dirname "$0")/../.."
 root="$(pwd -P)"
 . tools/env.sh
 tools="$(cd "$LUMINA_TOOLCHAIN_DIR" && pwd -P)"
-python="$tools/oracle/bin/python"
+venv="$tools/oracle"; variant=""
+if [ -n "${ORACLE_VENV:-}" ]; then
+  venv="$(cd "$ORACLE_VENV" && pwd -P)"
+  case "$venv/" in
+    "$tools/oracle/"*) ;;  # the reference environment
+    "$root/build/oracle/"*) echo "ORACLE_VENV must not be inside build/oracle (writable)" >&2; exit 1 ;;
+    "$root/"*|"$tools/"*) variant="-$(basename "$venv")" ;;
+    *) echo "ORACLE_VENV must be inside $root or $tools" >&2; exit 1 ;;
+  esac
+fi
+python="$venv/bin/python"
 [ -x "$python" ] || { echo "run tools/oracle/setup.sh first" >&2; exit 1; }
 
 mode="${1:-}"; [ $# -gt 0 ] && shift
 rev="${ORACLE_REV:-ec3df7165375732f968dbab79165ea6fe76992be}"
 tree="$(git rev-parse "$rev^{tree}")"
 build="$root/build/oracle"
-data="$build/data/${ORACLE_DATA:-$mode}"
+data="$build/data/${ORACLE_DATA:-$mode}$variant"
 
 case "$mode" in
   python|server) copy="$build/upstream" ;;
   pytest) copy="$build/upstream-tests" ;;
-  *) sed -n '3,18s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+  *) sed -n '3,22s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac
 if [ "$tree" != "$(cat "$copy.tree" 2>/dev/null || true)" ]; then
   mkdir -p "$build"
@@ -41,10 +55,10 @@ if [ "$tree" != "$(cat "$copy.tree" 2>/dev/null || true)" ]; then
   git archive "$tree" | tar -x -C "$staging"
   rm -rf "$copy"; mv "$staging" "$copy"; echo "$tree" > "$copy.tree"
 fi
-mkdir -p "$data"/{home,tmp,cwd} "$build"/{pycache,numba} tests/fixtures tests/local-data
+mkdir -p "$data"/{home,tmp,cwd} "$build"/{pycache,numba}"$variant" tests/fixtures tests/local-data
 
 writable="(subpath \"$build\")"
-[ "$mode" != python ] || \
+[ "$mode" != python ] || [ -n "$variant" ] || \
   writable="$writable (subpath \"$root/tests/fixtures\") (subpath \"$root/tests/local-data\")"
 profile="(version 1)(allow default)
 (deny file-write*)(allow file-write* $writable (subpath \"/dev\"))
@@ -61,9 +75,9 @@ done
 
 threads="${ORACLE_THREADS:-1}"
 settings=(
-  PATH="$tools/oracle/bin:/usr/bin:/bin:/usr/sbin:/sbin" LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 TZ=UTC
+  PATH="$venv/bin:/usr/bin:/bin:/usr/sbin:/sbin" LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 TZ=UTC
   HOME="$data/home" TMPDIR="$data/tmp" PYTHONHASHSEED=0 PYTHONUTF8=1
-  PYTHONPYCACHEPREFIX="$build/pycache" NUMBA_CACHE_DIR="$build/numba"
+  PYTHONPYCACHEPREFIX="$build/pycache$variant" NUMBA_CACHE_DIR="$build/numba$variant"
 )
 if [ "$mode" != pytest ]; then
   settings+=(
