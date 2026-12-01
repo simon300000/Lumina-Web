@@ -4,11 +4,9 @@
 # submodule stays unmodified.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-root="$PWD"; . tools/env.sh; . native/wasm/common/fetch.sh
-out="$root/build/wasm/n3mf" # only the files to publish
-work="$root/build/cmake/n3mf"; deps="$work/deps"
-
-rm -rf "$out" "$work"; mkdir -p "$out" "$deps"
+root="$(pwd -P)"; . tools/env.sh; . native/wasm/common/fetch.sh
+prepare_build "$root" n3mf
+deps="$work/deps"
 copy_submodule neroued_3mf 656f87c55caf742cef2e958a7fc5199cdba2c6f0 "$deps/neroued_3mf" # 0.4.2
 apply_patches "$root/native/wasm/n3mf/patches" "$deps/neroued_3mf"
 fetch_source https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz \

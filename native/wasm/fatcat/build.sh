@@ -4,11 +4,9 @@
 # pinned submodule. The submodule stays unmodified.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-root="$PWD"; . tools/env.sh; . native/wasm/common/fetch.sh
-out="$root/build/wasm/fatcat" # only the files to publish
-work="$root/build/cmake/fatcat"; deps="$work/deps"
-
-rm -rf "$out" "$work"; mkdir -p "$out" "$deps"
+root="$(pwd -P)"; . tools/env.sh; . native/wasm/common/fetch.sh
+prepare_build "$root" fatcat
+deps="$work/deps"
 copy_submodule fatcat-metadata 08cf5302a73326df0748c15ae265127a4d295798 "$deps/fatcat-metadata" # 0.1.11
 apply_patches "$root/native/wasm/fatcat/patches" "$deps/fatcat-metadata"
 # The same archives and hashes as in fatcat's CMakeLists.txt.

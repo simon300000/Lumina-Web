@@ -6,8 +6,9 @@ project(n3mf_wasm LANGUAGES C CXX)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-add_compile_options(-fwasm-exceptions)
-add_link_options(-fwasm-exceptions)
+# Legacy WebAssembly exceptions are needed by the oldest supported browsers.
+add_compile_options(-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1)
+add_link_options(-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1)
 
 # Upstream silently writes uncompressed files when it does not find zlib.
 set(ZLIB "${DEPS_DIR}/zlib")

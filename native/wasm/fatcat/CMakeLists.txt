@@ -7,8 +7,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 # fatcat uses newlocale/strtod_l, which need _GNU_SOURCE.
-add_compile_options(-fwasm-exceptions -D_GNU_SOURCE)
-add_link_options(-fwasm-exceptions)
+# Legacy WebAssembly exceptions are needed by the oldest supported browsers.
+add_compile_options(-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1 -D_GNU_SOURCE)
+add_link_options(-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1)
 
 # Upstream would use system packages or download these when they are missing.
 add_library(nlohmann_json INTERFACE)
