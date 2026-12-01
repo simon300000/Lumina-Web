@@ -99,8 +99,12 @@ function run([op, names, args]: Case): Record<string, TypedArray> {
   }
 }
 
-// Changed after the first run: NumPy returns uninitialized memory here, so the stored digest is not a
-// defined result (another sandbox run gave other bytes). Product code checks the byte count first.
+// Excluded after the first run; the reference data is unchanged. The stored output is undefined:
+// for an empty input and a positive count, NumPy never enters the loop that fills the new array
+// (unpack_bits in compiled_base.c). The porting agent reported four sandbox calls that returned
+// different bytes, but there is no traceable record of that output and it has not been re-checked.
+// Product code cannot make this call: color_replay_scope.py:31-43 and selection_state.py:289-304
+// both check that the sides are positive and that the byte count fits them.
 const isUndefinedInNumPy = ([op, names, args]: Case) =>
   op === "unpackbits" && names[0] === "packed_0" && args.count === 20;
 

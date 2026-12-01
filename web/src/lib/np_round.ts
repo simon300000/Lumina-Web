@@ -52,7 +52,11 @@ export function packbits(a: ArrayLike<number>): Uint8Array {
   return out;
 }
 
-/** numpy.unpackbits() of a flat array. A larger count adds zeros at the end. */
+/**
+ * numpy.unpackbits() of a flat array. A larger count adds zeros at the end.
+ * For an empty input with count > 0, NumPy returns uninitialized memory, so it has no defined
+ * result to match; this function returns zeros.
+ */
 export function unpackbits(a: Uint8Array, count = a.length * 8): Uint8Array {
   const out = new Uint8Array(count);
   const n = Math.min(count, a.length * 8);
