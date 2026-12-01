@@ -7,9 +7,8 @@
 // position. The type of array results, error classes and messages are identical. Errors are checked after
 // they were sent from the Worker to the page.
 import { createHash } from "node:crypto";
-import { expect } from "@playwright/test";
 import { fixtureJson, fixtureNpz } from "../../../web/test/lib/fixtures";
-import { expectError, test, valueOf, type Outcome } from "./library";
+import { check, eachCase, expectError, test, valueOf, type Outcome } from "./library";
 
 type Result = { dtype: string; shape: number[]; bits: string[] | string } | { error: string; message: string };
 type Case = [name: "median" | "percentile", input: string, axis: null | 0 | -1, q: number | null, result: Result];
@@ -36,29 +35,30 @@ function bitsOf(result: ArrayLike<number>): string[] | string {
 for (const [name, count] of [["median", 132], ["percentile", 370]] as const) {
   test(name, async ({ run }) => {
     const selected = cases.filter((c) => c[0] === name);
-    expect(selected.length).toBe(count);
+    check(selected.length).toBe(count);
     const outcomes: Outcome[] = await run("np_stats", "calls", selected.map(call));
-    expect(outcomes.length).toBe(selected.length);
-    for (const [i, item] of selected.entries()) {
-      const what = `${name}(${item[1]}, axis=${item[2]}, q=${item[3]})`;
+    check(outcomes.length).toBe(selected.length);
+    const label = (item: Case) => `${name}(${item[1]}, axis=${item[2]}, q=${item[3]})`;
+    await eachCase(selected, label, (item, i) => {
+      const what = label(item);
       const wanted = item[4];
       if ("error" in wanted) {
         expectError(outcomes[i], wanted.error, wanted.message, what);
-        continue;
+        return;
       }
       const result = valueOf(outcomes[i], what);
       if (typeof result === "number") {
-        expect(wanted.shape, what).toEqual([]);
-        expect(bitsOf([result]), what).toEqual(wanted.bits);
+        check(wanted.shape, what).toEqual([]);
+        check(bitsOf([result]), what).toEqual(wanted.bits);
       } else {
-        expect([result.length], what).toEqual(wanted.shape);
-        expect(result.constructor.name, what).toBe(wanted.dtype === "float32" ? "Float32Array" : "Float64Array");
-        expect(bitsOf(result), what).toEqual(wanted.bits);
+        check([result.length], what).toEqual(wanted.shape);
+        check(result.constructor.name, what).toBe(wanted.dtype === "float32" ? "Float32Array" : "Float64Array");
+        check(bitsOf(result), what).toEqual(wanted.bits);
       }
-    }
+    });
   });
 }
 
 test("every stored case is covered", () => {
-  expect(cases.length).toBe(502);
+  check(cases.length).toBe(502);
 });

@@ -10,10 +10,9 @@
 // As in the Node test, one case is excluded: unpackbits of an empty array with count=20, for which the
 // stored output is uninitialized memory (see np_sort.test.ts).
 import { createHash } from "node:crypto";
-import { expect } from "@playwright/test";
 import type { TypedArray } from "../../../web/src/lib/types";
 import { fixtureJson, fixtureNpz } from "../../../web/test/lib/fixtures";
-import { expectError, test, valueOf, type Outcome } from "./library";
+import { check, eachCase, expectError, test, valueOf, type Outcome } from "./library";
 
 type Expected = number[] | { len: number; sha256: string };
 type Case = [op: string, names: string[], args: { count?: number }, result: Record<string, Expected> & { error?: string }];
@@ -49,49 +48,51 @@ for (const op of operations) {
       const batch = selected.slice(start, start + 50);
       const outcomes: Outcome[] = await run("np_sort", "operations", op,
         batch.map(([, names, args]) => [names.map((name) => inputs[name].data), inputs[names[0]].shape, args]));
-      expect(outcomes.length).toBe(batch.length);
-      for (const [i, [, names, args, result]] of batch.entries()) {
-        const what = `${op} ${names.join(",")} ${JSON.stringify(args)}`;
+      check(outcomes.length).toBe(batch.length);
+      const label = ([, names, args]: Case) => `${op} ${names.join(",")} ${JSON.stringify(args)}`;
+      await eachCase(batch, label, (item, i) => {
+        const result = item[3];
+        const what = label(item);
+        checked++;
         const { error, ...wanted } = result;
         if (error !== undefined) {
           expectError(outcomes[i], "ValueError", error, what);
         } else {
           const value = valueOf(outcomes[i], what);
-          expect(Object.keys(wanted).length, what).toBeGreaterThan(0);
+          check(Object.keys(wanted).length, what).toBeGreaterThan(0);
           for (const [key, want] of Object.entries(wanted)) {
-            expect(represent(value[key], Array.isArray(want)), `${what} ${key}`).toEqual(want);
+            check(represent(value[key], Array.isArray(want)), `${what} ${key}`).toEqual(want);
           }
-          if (op === "unique") expect(represent(value.plain, false), what).toEqual(represent(value.values, false));
+          if (op === "unique") check(represent(value.plain, false), what).toEqual(represent(value.values, false));
         }
-        checked++;
-      }
+      });
     }
-    expect(checked).toBe(selected.length);
+    check(checked).toBe(selected.length);
   });
 }
 
 test("every stored case is covered", () => {
-  expect(cases.length).toBe(1882);
-  expect(cases.filter(isUndefinedInNumPy).length).toBe(1);
-  expect(operations.length).toBe(25);
-  expect(ROUND.every((op) => operations.includes(op))).toBe(true);
+  check(cases.length).toBe(1882);
+  check(cases.filter(isUndefinedInNumPy).length).toBe(1);
+  check(operations.length).toBe(25);
+  check(ROUND.every((op) => operations.includes(op))).toBe(true);
 });
 
 test("isin: more NumPy cases", async ({ run }) => {
   type IsinCase = ["isin", [string, string], object, { mask: Expected }];
   const more = fixtureNpz("sort_isin/inputs.npz");
   const isinCases = fixtureJson("sort_isin/cases.json").cases as IsinCase[];
-  expect(isinCases.length).toBe(25);
+  check(isinCases.length).toBe(25);
   const outcomes = await run("np_sort", "calls", isinCases.map(([, [a, b]]) => ["isin", more[a].data, more[b].data]));
-  expect(outcomes.length).toBe(isinCases.length);
-  for (const [i, [, names, , { mask }]] of isinCases.entries()) {
+  check(outcomes.length).toBe(isinCases.length);
+  await eachCase(isinCases, (c) => c[1].join(", "), ([, names, , { mask }], i) => {
     const what = names.join(", ");
-    expect(represent(valueOf(outcomes[i], what), Array.isArray(mask)), what).toEqual(mask);
-  }
+    check(represent(valueOf(outcomes[i], what), Array.isArray(mask)), what).toEqual(mask);
+  });
 });
 
 // The expected mask follows from how the values are made, as in the Node test.
 test("isin: more than 2**24 values", async ({ run }) => {
   const [outcome] = await run("np_sort", "isinLarge");
-  expect([...valueOf(outcome, "large")]).toEqual([1, 0, 1, 0, 0]);
+  check([...valueOf(outcome, "large")]).toEqual([1, 0, 1, 0, 0]);
 });

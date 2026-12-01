@@ -7,9 +7,8 @@
 // - find_objects() (E): start and stop of every label, and -1 for missing labels.
 // - distance_transform_edt() indices (E): the chosen seed of every pixel, including ties.
 // Complete results are compared where they are stored, and the SHA-256 always.
-import { expect } from "@playwright/test";
 import { fixtureJson, fixtureNpz } from "../../../web/test/lib/fixtures";
-import { expectStored, test, valueOf, type Stored } from "./library";
+import { check, eachCase, expectStored, test, valueOf, type Stored } from "./library";
 
 interface LabelCase {
   name: string;
@@ -39,20 +38,20 @@ function formula(n: number): Uint8Array {
 }
 
 test("label and find_objects", async ({ run }) => {
-  expect(cases.label.length).toBe(22);
+  check(cases.label.length).toBe(22);
   const items = cases.label.map((c) => {
     const size = c.shape[0] * c.shape[1] * c.shape[2];
     return [c.formula ? formula(size) : inputs["label." + c.name].data, c.shape, c.bounds !== undefined];
   });
   const outcomes = await run("label", "components", items);
-  expect(outcomes.length).toBe(cases.label.length);
-  for (const [i, c] of cases.label.entries()) {
+  check(outcomes.length).toBe(cases.label.length);
+  await eachCase(cases.label, (c) => c.name, (c, i) => {
     const { labels, count, bounds } = valueOf(outcomes[i], c.name);
-    expect(count, c.name).toBe(c.count);
-    expect([c.labels.dtype, labels.constructor.name], c.name).toEqual(["int32", "Int32Array"]);
+    check(count, c.name).toBe(c.count);
+    check([c.labels.dtype, labels.constructor.name], c.name).toEqual(["int32", "Int32Array"]);
     expectStored(labels, c.labels, expected, "always", c.name);
     if (c.bounds) expectStored(bounds, c.bounds, expected, "always", c.name + " bounds");
-  }
+  });
 });
 
 test("find_objects marks labels that do not occur", async ({ run }) => {
@@ -62,11 +61,11 @@ test("find_objects marks labels that do not occur", async ({ run }) => {
 });
 
 test("distance_transform_edt", async ({ run }) => {
-  expect(cases.edt.length).toBe(11);
+  check(cases.edt.length).toBe(11);
   const outcomes = await run("label", "calls", cases.edt.map((c) =>
     ["distanceTransformIndices", inputs["edt." + c.name].data.map((v: number) => 1 - v), ...c.shape]));
-  expect(outcomes.length).toBe(cases.edt.length);
-  for (const [i, c] of cases.edt.entries()) {
+  check(outcomes.length).toBe(cases.edt.length);
+  await eachCase(cases.edt, (c) => c.name, (c, i) => {
     expectStored(valueOf(outcomes[i], c.name), c.indices, expected, "always", c.name);
-  }
+  });
 });

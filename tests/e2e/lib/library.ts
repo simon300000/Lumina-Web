@@ -8,7 +8,8 @@
 // transport.spec.ts).
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { join } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { expect, test as base } from "@playwright/test";
 import { REPO_DIR, Site } from "../fixtures";
 
@@ -50,17 +51,33 @@ export const test = base.extend<{ run: Run }, { library: Site }>({
 /** The checked classes that an error of each class is an instance of. */
 const INSTANCES: Record<string, string[]> = { ValueError: ["ValueError"], IndexError: ["IndexError", "LookupError"] };
 
+/** Like expect(), but the test goes on, so that it reports every difference. It still fails. */
+export const check = expect.soft;
+
+/** Runs the checks of every case. If one throws, its test fails with the name of the case, and the others still run. */
+export async function eachCase<T>(
+  cases: readonly T[], name: (item: T, index: number) => string, run: (item: T, index: number) => void | Promise<void>,
+): Promise<void> {
+  for (const [index, item] of cases.entries()) {
+    try {
+      await run(item, index);
+    } catch (error) {
+      check(String(error), name(item, index)).toBe("no error");
+    }
+  }
+}
+
 /** Checks an error after it has been sent from the Worker and rebuilt in the page. */
 export function expectError(outcome: Outcome, registered: string, message: string, what: string): void {
-  expect(outcome.error, what).toBeDefined();
   const { error } = outcome;
-  expect([error!.registered, error!.name, error!.message], what).toEqual([registered, registered, message]);
-  expect(error!.instances, what).toEqual(INSTANCES[registered]);
+  if (!error) throw new Error(`${what}: expected ${registered}, but the call succeeded`);
+  check([error.registered, error.name, error.message], what).toEqual([registered, registered, message]);
+  check(error.instances, what).toEqual(INSTANCES[registered]);
 }
 
 /** The value of a call that must succeed. */
 export function valueOf(outcome: Outcome, what: string): any {
-  expect(outcome.error?.message, what).toBeUndefined();
+  if (outcome.error) throw new Error(`${what}: unexpected ${outcome.error.name}: ${outcome.error.message}`);
   return outcome.value;
 }
 
@@ -77,19 +94,34 @@ export function expectStored(
   actual: Int32Array | Float64Array, want: Stored, stored: Record<string, { data: any }>,
   digest: "always" | "if not stored", what: string,
 ): void {
-  expect(actual.length, what).toBe(want.shape.reduce((a, b) => a * b, 1));
+  check(actual.length, what).toBe(want.shape.reduce((a, b) => a * b, 1));
   const full = stored[want.key];
   if (full) expectSame(actual, full.data, what);
   if (full && digest === "if not stored") return;
   const hash = createHash("sha256").update(`${actual instanceof Float64Array ? "<f8" : "<i4"}|${want.shape.join(",")}|`);
   hash.update(new Uint8Array(actual.buffer, actual.byteOffset, actual.byteLength));
-  expect(hash.digest("hex"), what).toBe(want.sha256);
+  check(hash.digest("hex"), what).toBe(want.sha256);
 }
 
-/** Same type, length and values. NaN equals NaN, but -0 and 0 differ, as with toEqual() in the Node tests. */
+/**
+ * Same type, length and values. NaN equals NaN, but -0 and 0 differ, as with toEqual() in the Node tests.
+ * Reports every difference: up to 50 in the message, and all of them in a file in test-results/.
+ */
 export function expectSame(actual: Int32Array | Float64Array, wanted: Int32Array | Float64Array, what: string): void {
-  expect([actual.constructor.name, actual.length], what).toEqual([wanted.constructor.name, wanted.length]);
-  for (let i = 0; i < wanted.length; i++) {
-    if (!Object.is(actual[i], wanted[i])) expect(`[${i}] ${actual[i]}`, what).toBe(`[${i}] ${wanted[i]}`);
+  check([actual.constructor.name, actual.length], what).toEqual([wanted.constructor.name, wanted.length]);
+  const text = (x: number | undefined) => (Object.is(x, -0) ? "-0" : String(x));
+  const differences: string[] = [];
+  for (let i = 0; i < Math.max(actual.length, wanted.length); i++) {
+    if (!Object.is(actual[i], wanted[i])) differences.push(`[${i}] ${text(actual[i])}, expected ${text(wanted[i])}`);
   }
+  let summary = `${what}: ${differences.length} differences`;
+  if (differences.length > 50) {
+    const info = base.info();
+    // Every such comparison adds an error, so the name is new.
+    const file = info.outputPath(`differences-${info.errors.length}.txt`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, `${what}\n${differences.join("\n")}\n`);
+    summary += `, all in ${file}`;
+  }
+  check(differences.slice(0, 50), summary).toEqual([]);
 }

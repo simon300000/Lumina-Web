@@ -9,9 +9,8 @@
 // exactly as in NumPy, also at the limit of the sum and for NaN and infinity. Errors are checked after they
 // were sent from the Worker to the page.
 import { createHash } from "node:crypto";
-import { expect } from "@playwright/test";
 import { fixtureJson, fixtureNpz } from "../../../web/test/lib/fixtures";
-import { expectError, test, valueOf, type Outcome } from "./library";
+import { check, eachCase, expectError, test, valueOf, type Outcome } from "./library";
 
 interface Call {
   op: string;
@@ -30,8 +29,8 @@ const parseSeed = (text: string) => (text.startsWith("-") ? -BigInt(text.slice(1
 for (const [kind, count] of Object.entries(KINDS)) {
   test(`${kind === "Random" ? "python_random" : "np_random"}: ${kind}`, async ({ run }) => {
     const selected = cases.filter((c) => c[0] === kind);
-    expect(selected.length).toBe(count);
-    for (const [, seedText, calls] of selected) {
+    check(selected.length).toBe(count);
+    await eachCase(selected, (c) => `${kind}(${c[1].slice(0, 30)})`, async ([, seedText, calls]) => {
       const seed = parseSeed(seedText);
       // Small seeds are passed as numbers, as product code does.
       const value = Number.isSafeInteger(Number(seed)) ? Number(seed) : seed;
@@ -40,24 +39,25 @@ for (const [kind, count] of Object.entries(KINDS)) {
         widths: call.widths === undefined ? undefined : inputs[call.widths].data,
         p: call.p === undefined ? undefined : inputs[call.p].data,
       })));
-      expect(outcomes.length).toBe(calls.length);
-      for (const [i, call] of calls.entries()) {
-        const what = `${kind}(${seedText.slice(0, 30)}) call ${i}: ${call.op}`;
+      check(outcomes.length).toBe(calls.length);
+      const label = (call: Call, i: number) => `${kind}(${seedText.slice(0, 30)}) call ${i}: ${call.op}`;
+      await eachCase(calls, label, (call, i) => {
+        const what = label(call, i);
         if (call.error !== undefined) {
           expectError(outcomes[i], "ValueError", call.error, what);
-          continue;
+          return;
         }
         const values = valueOf(outcomes[i], what);
-        expect(values.constructor.name, what).toBe("Float64Array");
+        check(values.constructor.name, what).toBe("Float64Array");
         const data = Buffer.from(values.buffer, values.byteOffset, values.byteLength);
         const sha256 = createHash("sha256").update(data).digest("hex");
-        expect({ len: values.length, first: data.subarray(0, 32).toString("hex"), sha256 }, what).toEqual(call.result);
-      }
-    }
+        check({ len: values.length, first: data.subarray(0, 32).toString("hex"), sha256 }, what).toEqual(call.result);
+      });
+    });
   });
 }
 
 test("every stored case is covered", () => {
-  expect(cases.length).toBe(30);
-  expect(cases.reduce((sum, c) => sum + c[2].length, 0)).toBe(551);
+  check(cases.length).toBe(30);
+  check(cases.reduce((sum, c) => sum + c[2].length, 0)).toBe(551);
 });

@@ -8,9 +8,8 @@
 //   where there are fewer than k points. query_ball_point() (E): indices in SciPy's order.
 // - Distances and splits: exactly equal (max_abs 0), except that -0 equals 0.
 // - Error classes and messages (E), checked after the error was sent from the Worker to the page.
-import { expect } from "@playwright/test";
 import { fixtureJson, fixtureNpz } from "../../../web/test/lib/fixtures";
-import { expectError, expectStored, test, valueOf, type Outcome, type Stored } from "./library";
+import { check, eachCase, expectError, expectStored, test, valueOf, type Outcome, type Stored } from "./library";
 
 interface Case {
   name: string;
@@ -54,41 +53,41 @@ const formulas: Record<string, () => [Float64Array, Float64Array]> = {
 };
 const load = (name: string) => formulas[name]?.() ?? [inputs[name + ".points"].data, inputs[name + ".queries"].data];
 
-const check = (actual: Int32Array | Float64Array, want: Stored, what: string) =>
+const compare = (actual: Int32Array | Float64Array, want: Stored, what: string) =>
   expectStored(zero(actual), want, expected, "if not stored", what);
 
 for (const kind of ["KDTree", "cKDTree"] as const) {
   test(`${kind}: tree, query and query_ball_point`, async ({ run }) => {
     const selected = cases.filter((c) => c.kind === kind);
-    expect(selected.length).toBe(cases.length / 2);
-    for (const c of selected) {
+    check(selected.length).toBe(cases.length / 2);
+    await eachCase(selected, (c) => c.name, async (c) => {
       const [points, queries] = load(c.name);
       const ks = c.queries.map((q) => q.k);
       const radii = c.balls.map((b) => b.r);
       const [outcome] = await run("kdtree", "tree", kind, points, queries, ks, radii);
       const tree = valueOf(outcome, c.name);
-      expect(tree.n, c.name).toBe(c.n);
-      check(tree.indices, c.indices, c.name + " indices");
-      check(tree.splitDim, c.nodes.dim, c.name + " split_dim");
-      check(tree.split, c.nodes.split, c.name + " split");
-      check(tree.start, c.nodes.start, c.name + " start");
-      check(tree.end, c.nodes.end, c.name + " end");
-      expect([tree.queries.length, tree.balls.length], c.name).toEqual([ks.length, radii.length]);
+      check(tree.n, c.name).toBe(c.n);
+      compare(tree.indices, c.indices, c.name + " indices");
+      compare(tree.splitDim, c.nodes.dim, c.name + " split_dim");
+      compare(tree.split, c.nodes.split, c.name + " split");
+      compare(tree.start, c.nodes.start, c.name + " start");
+      compare(tree.end, c.nodes.end, c.name + " end");
+      check([tree.queries.length, tree.balls.length], c.name).toEqual([ks.length, radii.length]);
       for (const [i, q] of c.queries.entries()) {
-        check(tree.queries[i].indices, q.i, `${c.name} k=${q.k} indices`);
-        check(tree.queries[i].distances, q.d, `${c.name} k=${q.k} distances`);
+        compare(tree.queries[i].indices, q.i, `${c.name} k=${q.k} indices`);
+        compare(tree.queries[i].distances, q.d, `${c.name} k=${q.k} distances`);
       }
       for (const [i, ball] of c.balls.entries()) {
-        check(tree.balls[i].counts, ball.counts, `${c.name} r=${ball.r} counts`);
-        check(tree.balls[i].indices, ball.i, `${c.name} r=${ball.r} indices`);
+        compare(tree.balls[i].counts, ball.counts, `${c.name} r=${ball.r} counts`);
+        compare(tree.balls[i].indices, ball.i, `${c.name} r=${ball.r} indices`);
       }
-    }
+    });
   });
 }
 
 test("every case is covered", () => {
-  expect(cases.length).toBe(74);
-  expect(new Set(cases.map((c) => c.kind + c.name)).size).toBe(cases.length);
+  check(cases.length).toBe(74);
+  check(new Set(cases.map((c) => c.kind + c.name)).size).toBe(cases.length);
 });
 
 test("divided queries and flat results", async ({ run }) => {
@@ -98,15 +97,15 @@ test("divided queries and flat results", async ({ run }) => {
     [points, "query", q, 12], [points, "query", q.slice(0, 21), 12], [points, "query", q.slice(21), 12],
   ]);
   const [whole, ...parts] = outcomes.map((o) => valueOf(o, "near_ties"));
-  expect(parts.flatMap((p) => [...p.indices])).toEqual([...whole.indices]);
-  expect(parts.flatMap((p) => [...p.distances])).toEqual([...whole.distances]);
+  check(parts.flatMap((p) => [...p.indices])).toEqual([...whole.indices]);
+  check(parts.flatMap((p) => [...p.distances])).toEqual([...whole.distances]);
 
   const rows = { point: 1, row: 1, rows: 2 };
   for (const [label, count] of Object.entries(rows)) {
     for (const k of [1, 2]) {
       const size = shapes[`${label}_k${k}`].reduce((a, b) => a * b, 1);
       const [outcome] = await run("kdtree", "single", [[inputs["sorted.points"].data, "query", new Float64Array(3 * count), k]]);
-      expect(valueOf(outcome, label).indices.length, `${label} k=${k}`).toBe(size);
+      check(valueOf(outcome, label).indices.length, `${label} k=${k}`).toBe(size);
     }
   }
 });
@@ -120,7 +119,8 @@ test("the same input is rejected", async ({ run }) => {
     items.push(["ball_" + label, [good, "ball", [1, bad, 2], 1]]);
   }
   items.push(["k0", [good, "query", new Float64Array(6), 0]]);
-  expect(items.map(([label]) => label).sort()).toEqual(Object.keys(errors).sort());
+  check(items.map(([label]) => label).sort()).toEqual(Object.keys(errors).sort());
   const outcomes: Outcome[] = await run("kdtree", "single", items.map(([, item]) => item));
-  for (const [i, [label]] of items.entries()) expectError(outcomes[i], errors[label][0], errors[label][1], label);
+  await eachCase(items, ([label]) => label, ([label], i) =>
+    expectError(outcomes[i], errors[label][0], errors[label][1], label));
 });
