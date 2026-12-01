@@ -4,6 +4,11 @@
 // Pass criteria, fixed before this test was run for the first time (class E, no tolerance):
 //  - The code runs in a dedicated module Worker. Neither the Worker nor the page has Buffer, process or
 //    require, and no polyfill is added for them.
+//    (Changed after the first run, approved by the coordinator. The first check called importScripts()
+//    without arguments and expected a TypeError. Firefox 159 returned instead, although the Worker was a
+//    module. The criterion is the same, but its check is now stricter in all browsers: import.meta exists,
+//    and importScripts() of a data: URL throws the browser's own TypeError, which is not our PyTypeError, and
+//    does not run the script. To show that these checks can fail, they also run in a classic Worker.)
 //  - Every type of array keeps its type, length and bytes from Node to the Worker and back, including
 //    -0, NaN with other bits, int64 and uint64 limits, empty arrays, odd lengths and views into a buffer.
 //    Numbers keep -0, NaN and infinities, and bigints keep their value.
@@ -13,11 +18,18 @@ import { expect } from "@playwright/test";
 import { test, type Outcome } from "./library.ts";
 
 test("the code runs in a module Worker without Node globals", async ({ page, run }) => {
-  const { importScripts, ...globals } = await run("transport", "environment");
-  expect(globals).toEqual({
+  expect(await run("transport", "environment")).toEqual({
     buffer: "undefined", process: "undefined", require: "undefined", worker: "function", dedicated: true,
+    importMeta: "string",
   });
-  expect(importScripts.error.name).toBe("TypeError");
+  const [{ error }, { value }]: Outcome[] = await run("transport", "importScriptsHere");
+  expect([error?.registered, error?.name, error?.instances]).toEqual([null, "TypeError", []]);
+  expect(value).toEqual({ native: true, loaded: false, python: false });
+  expect(await run("transport", "inOtherWorkers")).toEqual({
+    // The same checks tell a classic Worker from a module Worker.
+    classic: { importScripts: { threw: false, native: false, loaded: true }, importMeta: "script error" },
+    module: { importScripts: { threw: true, native: true, loaded: false }, importMeta: "string" },
+  });
   expect(await page.evaluate(() => window.libTest.page())).toEqual({
     buffer: "undefined", process: "undefined", require: "undefined",
   });
