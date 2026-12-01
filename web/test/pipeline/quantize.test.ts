@@ -7,10 +7,15 @@
 // errors are level E too. The input must not change or share memory with the result.
 // 1. Synthetic images and masks, compared by SHA-256: tools/oracle/gen_rasterpipe_quantize.py.
 // 2. The saved filtered image of each high-fidelity case in tests/fixtures/raster, with its saved result.
-//    Not used: hifi_large, whose arrays are not in Git, and hifi_merged_constrained (LUT-constrained).
-// Not ported yet, and these must throw NotImplementedError instead of using another algorithm:
-// LUT-constrained K-Means, and masks with more than 500,000 selected pixels. They need allclose and
-// linspaceInt64, which are not in main. Mask shapes that ImageArray cannot hold are not covered.
+//    Not used: hifi_large, whose arrays are not in Git.
+// 3. Masks with more than 500,000 selected pixels, and LUT-constrained K-Means, with the same level E. The
+//    random draws, sums, ties and stopping rule decide the result, so there is no tolerance. These tests
+//    and their reference data (6f108bdb) came after the rest was ported, but before these two paths. Until
+//    then, both had to throw NotImplementedError, because allclose and linspaceInt64 were not in main.
+//    The old cases have not changed. This text was only corrected after the first run of the two paths:
+//    by mistake, 6f108bdb still had the old temporary rule here, although its tests had the new one.
+// All LUT Lab values are float64 (tests/fixtures/rasterpipe/kmeans/types.json). Mask shapes that ImageArray
+// cannot hold are not covered.
 // Reference data must not be changed to make a test pass.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
