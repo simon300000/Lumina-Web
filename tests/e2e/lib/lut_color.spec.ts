@@ -13,7 +13,19 @@ import type { AnalyzerFixture, Outcome as AnalyzerOutcome } from "./cases/lut_co
 import type { HueFixture, HueResults } from "./cases/lut_color_hue";
 import type { MergerFixture } from "./cases/lut_color_merger";
 import type { RecipesFixture } from "./cases/lut_color_recipes";
-import { check, test, type Run } from "./library";
+import { check, test as base, type Run } from "./library";
+
+// Added after the first run, in which every file write of the recipe logger failed in WebKit. Playwright's WebKit
+// only supports OPFS with a profile directory (see ../fixtures.ts). With "", Playwright makes a new one in TMPDIR
+// and removes it. The pass criteria and the reference data are unchanged.
+const test = base.extend({
+  context: async ({ browserName, contextOptions, playwright, context }, use) => {
+    if (browserName !== "webkit") return use(context);
+    const persistent = await playwright.webkit.launchPersistentContext("", contextOptions);
+    await use(persistent);
+    await persistent.close();
+  },
+});
 
 const root = new URL("../../fixtures/", import.meta.url);
 const bytes = (name: string) => new Uint8Array(readFileSync(new URL(name, root)));
