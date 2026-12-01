@@ -28,9 +28,34 @@ for arg in "$@"; do
   case "$arg" in -O* | -f* | -m* | -s*) second+=("$arg") ;; esac
 done
 "$compiler" "${first[@]}" -ffp-contract=on -Xclang -disable-llvm-passes -emit-llvm -S -o "$out.ll"
-# A file may already declare llvm.fma; keep only the first declaration of each type.
-awk '{ gsub(/@llvm\.fmuladd\./, "@llvm.fma.") }
+# float32: the product is exact in double, so the double sum rounded to float32 is the fused result
+# unless its low 29 bits are exactly one half; only then call fmaf. This is inlined for speed.
+# float64: call fma. A file may already declare llvm.fma; keep only one declaration of each type.
+awk '
+  /@llvm\.fmuladd\.f32/ { used = 1; if (/^declare /) next }
+  { gsub(/@llvm\.fmuladd\.f32/, "@lumina_fmaf"); gsub(/@llvm\.fmuladd\./, "@llvm.fma.") }
   /^declare / && match($0, /@llvm\.fma\.[a-z0-9]+/) { if (seen[substr($0, RSTART, RLENGTH)]++) next }
-  { print }' "$out.ll" > "$out.fma.ll"
+  { print }
+  END {
+    if (!used) exit
+    if (!seen["@llvm.fma.f32"]) print "declare float @llvm.fma.f32(float, float, float)"
+    print "define internal float @lumina_fmaf(float %a, float %b, float %c) alwaysinline {"
+    print "  %x = fpext float %a to double"
+    print "  %y = fpext float %b to double"
+    print "  %z = fpext float %c to double"
+    print "  %product = fmul double %x, %y"
+    print "  %sum = fadd double %product, %z"
+    print "  %bits = bitcast double %sum to i64"
+    print "  %low = and i64 %bits, 536870911"
+    print "  %half = icmp eq i64 %low, 268435456"
+    print "  br i1 %half, label %slow, label %fast"
+    print "slow:"
+    print "  %exact = call float @llvm.fma.f32(float %a, float %b, float %c)"
+    print "  ret float %exact"
+    print "fast:"
+    print "  %rounded = fptrunc double %sum to float"
+    print "  ret float %rounded"
+    print "}"
+  }' "$out.ll" > "$out.fma.ll"
 "$compiler" "${second[@]}" -Wno-unused-command-line-argument -c "$out.fma.ll" -o "$out"
 rm -f "$out.ll" "$out.fma.ll"

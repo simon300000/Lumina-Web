@@ -25,6 +25,18 @@ Each component keeps its own license files. Notices for the original application
 | [FreeType](https://freetype.org) | 2.14.3 (release archive, SHA-256 in build.sh; module list reduced by [this patch](native/wasm/imagecodec/patches/freetype-modules.patch)) | Text drawing in `imagecodec.wasm`. Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved. | FTL ([text](native/wasm/imagecodec/licenses/freetype-FTL.txt)) |
 | [Little CMS](https://github.com/mm2/Little-CMS) | 2.19.1 (release archive, SHA-256 in build.sh) | LAB to sRGB conversion in `imagecodec.wasm` | MIT ([text](native/wasm/imagecodec/licenses/lcms2.txt)) |
 | [Aileron Regular](https://dotcolon.net/fonts/aileron/) | 1.102, the subset embedded in Pillow 13.0.0 ([file](native/wasm/imagecodec/fonts/Aileron-Regular-Pillow.ttf), SHA-256 `69853909b940023570964e29cffe30da95aea8de3627736b5cd15ab30143169f`) | Default text font, as in `ImageFont.load_default()` | CC0 1.0 ("No Rights Reserved" in the font and on its page) |
+| [OpenCV](https://github.com/opencv/opencv) (submodule `third_party/opencv5`, e4f78fb) | 5.1.0 | image processing in `opencv.wasm`; `native/wasm/opencv/patches/` is applied to a build copy | Apache-2.0, `third_party/opencv5/LICENSE` and `COPYRIGHT` |
+| Berkeley SoftFloat (in OpenCV core) | bundled with OpenCV 5.1.0 | `opencv.wasm` | BSD-3-Clause, `third_party/opencv5/modules/core/3rdparty/SoftFloat/COPYING.txt` |
+| [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) (in OpenCV) | 3.1.2 | JPEG in `opencv.wasm`. This software is based in part on the work of the Independent JPEG Group | IJG and BSD-3-Clause, `third_party/opencv5/3rdparty/libjpeg-turbo/LICENSE.md` and `README.ijg` |
+| [libpng](http://www.libpng.org/) (in OpenCV) | 1.6.57 | PNG in `opencv.wasm` | libpng-2.0, `third_party/opencv5/3rdparty/libpng/LICENSE` |
+| [zlib](https://zlib.net/) (in OpenCV) | 1.3.2 | PNG, TIFF and the built-in font in `opencv.wasm` | Zlib, `third_party/opencv5/3rdparty/zlib/LICENSE` |
+| [LibTIFF](https://libtiff.gitlab.io/libtiff/) (in OpenCV) | 4.7.2 | TIFF in `opencv.wasm` | libtiff, `third_party/opencv5/3rdparty/libtiff/LICENSE.md` |
+| [libwebp](https://chromium.googlesource.com/webm/libwebp) (in OpenCV) | 1.6.0 | WebP in `opencv.wasm` | BSD-3-Clause, `third_party/opencv5/3rdparty/libwebp/COPYING` |
+| [OpenJPEG](https://www.openjpeg.org/) (in OpenCV) | 2.5.4 | JPEG 2000 in `opencv.wasm` | BSD-2-Clause, `third_party/opencv5/3rdparty/openjpeg/LICENSE` |
+| [HarfBuzz](https://harfbuzz.github.io/) (in OpenCV) | 14.2.1 | `putText` in `opencv.wasm` | Old MIT, `third_party/opencv5/3rdparty/harfbuzz/COPYING` |
+| Rubik font (in OpenCV) | bundled with OpenCV 5.1.0 | `putText` in `opencv.wasm` | OFL-1.1, `third_party/opencv5/modules/imgproc/fonts/Rubik_OFL.txt` |
+| [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
+| Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
