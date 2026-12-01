@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/kmeans_quantizer.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
-//
-// Not ported yet: LUT-constrained K-Means, and masks with more than 500,000 selected pixels. They need
-// numpy.allclose and numpy.linspace for int64, which are not in lib yet, and throw NotImplementedError.
 
 import { getLogger } from "../../../api/structured_logging";
-import { NotImplementedError, ValueError } from "../../../engine/errors";
+import { ValueError } from "../../../engine/errors";
 import { KDTree } from "../../../lib/kdtree";
+import { allclose, linspaceInt64 } from "../../../lib/np_math";
+import { RandomState, defaultRng } from "../../../lib/np_random";
+import { mean, sum } from "../../../lib/np_reduce";
 import { truncToUint8 } from "../../../lib/np_round";
-import { union1d, unique } from "../../../lib/np_sort";
+import { bincount, union1d, unique } from "../../../lib/np_sort";
 import type { ImageArray } from "../../../lib/types";
 import {
   INTER_AREA,
@@ -18,16 +18,19 @@ import {
   TERM_CRITERIA_MAX_ITER,
   type OpenCV,
 } from "../../../wasm/opencv";
+import { checkTaskCancelled } from "../../task_cancellation";
 import { RGB_LOOKUP_BLOCK_PIXELS, packRgb24 } from "./color_histogram";
+import { rgbToLab } from "./lut_color_matcher";
 
 const log = getLogger("core.pipeline.processing_ops.kmeans_quantizer");
 
 const KMEANS_PIXEL_THRESHOLD = 500_000;
 const KMEANS_CACHE_MAX = 4;
 
+type CacheArray = Uint8Array | Float64Array;
 interface CacheEntry {
   parameters: string;
-  arrays: Uint8Array[];
+  arrays: CacheArray[];
   result: ImageArray;
 }
 /** Exact copies of the input and result of at most four calls, oldest first. Hits do not change the order. */
@@ -35,20 +38,20 @@ export const kmeansCache: CacheEntry[] = [];
 
 const copyImage = (image: ImageArray): ImageArray => ({ ...image, data: image.data.slice() });
 
-function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
+function sameValues(a: CacheArray, b: CacheArray): boolean {
   if (a.length !== b.length) return false;
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
   return true;
 }
 
-function cachedQuantization(parameters: string, arrays: readonly Uint8Array[]): ImageArray | null {
+function cachedQuantization(parameters: string, arrays: readonly CacheArray[]): ImageArray | null {
   const entry = kmeansCache.find(
-    (saved) => saved.parameters === parameters && saved.arrays.every((array, i) => sameBytes(arrays[i], array)),
+    (saved) => saved.parameters === parameters && saved.arrays.every((array, i) => sameValues(arrays[i], array)),
   );
   return entry ? copyImage(entry.result) : null;
 }
 
-function storeQuantization(parameters: string, arrays: readonly Uint8Array[], result: ImageArray): void {
+function storeQuantization(parameters: string, arrays: readonly CacheArray[], result: ImageArray): void {
   if (kmeansCache.length >= KMEANS_CACHE_MAX) kmeansCache.shift();
   kmeansCache.push({ parameters, arrays: arrays.map((array) => array.slice()), result: copyImage(result) });
 }
@@ -68,6 +71,139 @@ function hasFewColors(pixels: Uint8Array, limit: number): boolean {
     effective_n_colors: limit,
   });
   return true;
+}
+
+/** One reproducible random index from each of `sampleSize` contiguous parts. */
+function stratifiedSampleIndices(populationSize: number, sampleSize: number, seed: number): Float64Array {
+  // The values are int64, but they are at most the number of pixels, so numbers hold them exactly.
+  const boundaries = Float64Array.from(linspaceInt64(0, populationSize, sampleSize + 1), Number);
+  const widths = Float64Array.from({ length: sampleSize }, (_, i) => boundaries[i + 1] - boundaries[i]);
+  const offsets = defaultRng(seed).integers(widths);
+  return offsets.map((offset, i) => boundaries[i] + offset);
+}
+
+function takeRows<T extends CacheArray>(values: T, rows: ArrayLike<number>): T {
+  const out = new (values.constructor as new (length: number) => T)(rows.length * 3);
+  for (let i = 0; i < rows.length; i++) for (let c = 0; c < 3; c++) out[i * 3 + c] = values[rows[i] * 3 + c];
+  return out;
+}
+
+/** The squared distance to the nearest center, and which one it is. */
+function nearestCenterSq(points: Float64Array, centers: Float64Array): { distSq: Float64Array; labels: Int32Array } {
+  const { distances, indices } = new KDTree(centers).query(points);
+  return { distSq: distances.map((d) => d * d), labels: indices };
+}
+
+/** K-Means whose centers are always LUT entries. Every pixel gets a LUT color. */
+function lutConstrainedQuantize(
+  cv: OpenCV,
+  rgb: ImageArray,
+  nColors: number,
+  seed: number,
+  lutLab: Float64Array,
+  lutRgb: Uint8Array,
+): ImageArray {
+  const { height, width } = rgb;
+  const totalPixels = height * width;
+  const lutCount = lutLab.length / 3;
+  const k = Math.min(nColors, lutCount);
+  if (k < nColors) {
+    log.info(`LUT-Constrained K-Means: K clamped from ${nColors} to ${k} (LUT has ${lutCount} entries)`, {
+      event: "lut_constrained_kmeans_k_clamped",
+      requested_k: nColors,
+      effective_k: k,
+      lut_count: lutCount,
+    });
+  }
+  if (k <= 0) return copyImage(rgb);
+
+  const parameters = JSON.stringify(["lut", k, seed, height, width, rgb.channels]);
+  const arrays = [rgb.data, lutLab, lutRgb];
+  const cached = cachedQuantization(parameters, arrays);
+  if (cached !== null) return cached;
+
+  const finish = (data: Uint8Array): ImageArray => {
+    const result = { data, height, width, channels: 3 };
+    storeQuantization(parameters, arrays, result);
+    return result;
+  };
+  // Upstream builds its own tree, so that its ties do not depend on the caller's tree.
+  const lutTree = new KDTree(lutLab);
+  if (k === lutCount) {
+    log.info(
+      `LUT-Constrained K-Means: direct LUT nearest-neighbor mapping because effective_k covers all ${lutCount} LUT entries`,
+      { event: "lut_constrained_kmeans_direct_map", effective_k: k, lut_count: lutCount },
+    );
+    return finish(takeRows(lutRgb, lutTree.query(rgbToLab(cv, rgb.data)).indices));
+  }
+
+  const rng = new RandomState(seed);
+  let work = rgb;
+  if (totalPixels > KMEANS_PIXEL_THRESHOLD) {
+    const scale = Math.sqrt(totalPixels / KMEANS_PIXEL_THRESHOLD);
+    const size = [Math.trunc(width / scale), Math.trunc(height / scale)] as const;
+    log.debug(`LUT-Constrained pre-scaling: ${width}x${height} -> ${size[0]}x${size[1]}`);
+    work = cv.resize(rgb, size, INTER_AREA);
+  }
+  const workLab = rgbToLab(cv, work.data);
+  const workCount = workLab.length / 3;
+
+  const counts = Float64Array.from(bincount(lutTree.query(workLab).indices, lutCount), (n) => (n === 0 ? 1e-9 : n));
+  const countSum = sum(counts);
+  const probabilities = counts.map((n) => n / countSum);
+
+  let bestCenters: Float64Array | null = null;
+  let bestSse = Infinity;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const chosen = [rng.choice(lutCount, probabilities)];
+    while (chosen.length < k) {
+      checkTaskCancelled();
+      const weighted = nearestCenterSq(lutLab, takeRows(lutLab, chosen)).distSq.map((d, i) => d * counts[i]);
+      const total = sum(weighted);
+      chosen.push(total <= 0 ? rng.choice(lutCount) : rng.choice(lutCount, weighted.map((w) => w / total)));
+    }
+
+    let centers = takeRows(lutLab, chosen);
+    for (let iteration = 0; iteration < 20; iteration++) {
+      checkTaskCancelled();
+      const { labels } = nearestCenterSq(workLab, centers);
+      const sizes = bincount(labels, k);
+      const members = Array.from(sizes, (size) => new Float64Array(size * 3));
+      const used = new Int32Array(k);
+      for (let i = 0; i < workCount; i++) {
+        const label = labels[i];
+        members[label].set(workLab.subarray(i * 3, i * 3 + 3), used[label]);
+        used[label] += 3;
+      }
+      const next = centers.slice();
+      let anyChanged = false;
+      for (let c = 0; c < k; c++) {
+        let entry: number;
+        if (sizes[c] === 0) {
+          entry = rng.choice(lutCount);
+          anyChanged = true;
+        } else {
+          const center = mean({ data: members[c], shape: [sizes[c], 3] }, 0);
+          entry = lutTree.query(center).indices[0];
+        }
+        next.set(lutLab.subarray(entry * 3, entry * 3 + 3), c * 3);
+      }
+      const stable = !anyChanged && allclose(centers, next);
+      centers = next;
+      if (stable) break;
+    }
+
+    const sse = sum(nearestCenterSq(workLab, centers).distSq);
+    if (sse < bestSse) {
+      bestSse = sse;
+      bestCenters = centers;
+    }
+  }
+  if (bestCenters === null) return copyImage(rgb);
+
+  const centersRgb = takeRows(lutRgb, lutTree.query(bestCenters).indices);
+  const allLab = work === rgb ? workLab : rgbToLab(cv, rgb.data);
+  return finish(takeRows(centersRgb, nearestCenterSq(allLab, bestCenters).labels));
 }
 
 export interface QuantizeOptions {
@@ -92,7 +228,7 @@ export function quantizeColors(
   cv: OpenCV,
   rgb: ImageArray,
   nColors: number,
-  { seed = 42, mask = null, lutLab = null, lutTree = null, useLutConstrained = false }: QuantizeOptions = {},
+  { seed = 42, mask = null, lutLab = null, lutRgb = null, lutTree = null, useLutConstrained = false }: QuantizeOptions = {},
 ): ImageArray {
   const { height, width, data } = rgb;
   let totalPixels = height * width;
@@ -122,7 +258,9 @@ export function quantizeColors(
 
   if (useLutConstrained && lutLab !== null && lutLab.length > 0 && lutTree !== null) {
     if (selected !== null) throw new ValueError("mask is not supported with LUT-constrained K-Means");
-    throw new NotImplementedError("LUT-constrained K-Means is not ported yet");
+    // Callers always pass both. This is a programming error, not one of upstream's errors.
+    if (lutRgb === null) throw new Error("lutRgb is required with lutLab");
+    return lutConstrainedQuantize(cv, rgb, nColors, seed, lutLab, lutRgb);
   }
 
   const k = Math.max(1, Math.min(nColors, totalPixels));
@@ -146,16 +284,18 @@ export function quantizeColors(
   let labels: Int32Array;
   let centers: Float32Array;
   if (totalPixels > KMEANS_PIXEL_THRESHOLD) {
+    let training: Uint8Array;
     if (selected !== null) {
-      throw new NotImplementedError("K-Means for more than 500,000 selected pixels is not ported yet");
+      // Reducing the image would mix the selected pixels with the others.
+      training = takeRows(selected, stratifiedSampleIndices(totalPixels, KMEANS_PIXEL_THRESHOLD, seed));
+    } else {
+      const scale = Math.sqrt(totalPixels / KMEANS_PIXEL_THRESHOLD);
+      const size = [Math.trunc(width / scale), Math.trunc(height / scale)] as const;
+      log.debug(`Pre-scaling optimization: ${width}×${height} → ${size[0]}×${size[1]}`);
+      training = cv.resize(rgb, size, INTER_AREA).data;
     }
-    const scale = Math.sqrt(totalPixels / KMEANS_PIXEL_THRESHOLD);
-    const smallHeight = Math.trunc(height / scale);
-    const smallWidth = Math.trunc(width / scale);
-    log.debug(`Pre-scaling optimization: ${width}×${height} → ${smallWidth}×${smallHeight}`);
-    const small = cv.resize(rgb, [smallWidth, smallHeight], INTER_AREA);
     cv.setRNGSeed(seed);
-    const samples = { data: Float32Array.from(small.data), height: smallHeight * smallWidth, width: 3, channels: 1 };
+    const samples = { data: Float32Array.from(training), height: training.length / 3, width: 3, channels: 1 };
     const criteria = [TERM_CRITERIA_EPS + TERM_CRITERIA_MAX_ITER, 50, 0.5] as const;
     centers = cv.kmeans(samples, k, null, criteria, 5, KMEANS_PP_CENTERS).centers.data;
     labels = new KDTree(centers).query(pixels).indices;
