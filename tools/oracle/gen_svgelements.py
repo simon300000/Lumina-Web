@@ -1,15 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Reference data for web/src/lib/svgelements and web/src/core/svg_arc_geometry.ts.
 
-    tools/oracle/run.sh python tools/oracle/gen_svgelements.py [--check]
+    tools/oracle/run.sh python tools/oracle/gen_svgelements.py
+
+This compares new results with the committed files and never changes a committed file. It only writes files that
+do not exist. Documents with text elements are no longer run, so their references are unverified: they were made
+before the sandbox blocked fonts. The output counts them.
 
 The results of sin, cos and similar functions differ in the last bit between math libraries. Some inputs, such as a
 rotated arc whose radii are enlarged, amplify that bit. A case is listed in libm.json.gz if its reference changes by
 more than 1e-12 (absolute and relative) when these results change by one unit in the last place. For these cases,
 the file also has the results of the functions, so that the port can be tested with the same values.
 
---check compares with the committed files instead of writing them. Use it with another hash seed:
-ORACLE_ENV="PYTHONHASHSEED=1" tools/oracle/run.sh python tools/oracle/gen_svgelements.py --check
+Use it with another hash seed: ORACLE_ENV="PYTHONHASHSEED=1" tools/oracle/run.sh python ...
 
 Encoding: None is null, a non-finite float is "nan", "inf" or "-inf", a Length is {"amount", "units"}, a point is
 [x, y], and an exception is {"error": [type, text]}. A segment is
@@ -23,6 +26,7 @@ import io
 import json
 import math
 import random
+import re
 import sys
 import types
 import warnings
@@ -42,7 +46,7 @@ from svgelements import (
 
 from core import svg_arc_geometry
 from core.svg_arc_geometry import parse_svg_document, parse_svg_path
-from oracle_common import DATA, FIXTURES, write_manifest
+from oracle_common import FIXTURES
 
 warnings.simplefilter("ignore")
 OUT = FIXTURES / "svgelements"
@@ -1002,6 +1006,10 @@ def document_inputs():
     return sources + [(f"random {index}", random_document(rng).encode(), False) for index in range(260)]
 
 
+def has_text(data):
+    return re.search(rb"<(?:[\w.-]+:)?(?:text|tspan)\b", data) is not None
+
+
 def document_case(name, data, detailed):
     case = {"name": name, "events": attempt(events, data)}
     try:
@@ -1016,7 +1024,7 @@ def document_case(name, data, detailed):
 
 
 def document_cases():
-    return [document_case(*args) for args in document_inputs()]
+    return [None if has_text(args[1]) else document_case(*args) for args in document_inputs()]
 
 
 def recursion_cases():
@@ -1055,6 +1063,9 @@ def recursion_cases():
         ("g", False, 0), ("g", False, 20), ("g", False, 133), ("g", True, 0), ("g", True, 70), ("foo", False, 0), ("mixed", True, 5),
         ("use", False, 0), ("use", True, 40), ("svg", False, 3), ("text", False, 0),
     ]:
+        if kind == "text":
+            results.append(None)
+            continue
         low, high = 1, 1200
         while high - low > 1:
             middle = (low + high) // 2
@@ -1092,6 +1103,8 @@ def library_cases():
     ]:
         cases[name] = []
         for index, args in enumerate(inputs):
+            if name == "documents" and has_text(args[1]):
+                continue
             calls = {}
             reference = build(*args)
             recorded, calls = calls, None
@@ -1103,7 +1116,6 @@ def library_cases():
             disturbance = 0
             if unstable:
                 cases[name].append(index)
-            if unstable or "--all-calls" in sys.argv[1:]:
                 table.update(recorded)
     functions: dict[str, list] = {}
     for (name, *args), result in table.items():
@@ -1121,27 +1133,47 @@ SECTIONS = {
 }
 
 
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+
+def compare_list(new, old):
+    """Compares all items except the skipped ones, which are None."""
+    skipped = sum(item is None for item in new)
+    different = [i for i, item in enumerate(new) if item is not None and encode(item) != encode(old[i])]
+    return {"compared": len(new) - skipped, "different": different + ["count"] * (len(new) != len(old)), "skipped": skipped}
+
+
+def compare_library(new, old):
+    """Text documents also recorded function results, so some old results can have no new one."""
+    texts = {index for index, args in enumerate(document_inputs()) if has_text(args[1])}
+    different = [name for name, indices in old["cases"].items()
+                 if [i for i in indices if name != "documents" or i not in texts] != new["cases"][name]]
+    old_results = {(name, *map(str, row[:-1])): row[-1] for name, rows in old["functions"].items() for row in rows}
+    new_results = {(name, *map(str, row[:-1])): row[-1] for name, rows in new["functions"].items() for row in rows}
+    different += [key for key, result in new_results.items() if old_results.get(key) != result]
+    return {"compared": len(new_results), "different": different, "skipped": len(old_results.keys() - new_results.keys())}
+
+
 def main():
-    check = "--check" in sys.argv[1:]
-    if "--all-calls" in sys.argv[1:]:
-        # Too large for Git. With this file, the tests compare every case with the recorded function results.
-        (DATA / "libm-all.json").write_text(json.dumps(library_cases()))
-        return
     OUT.mkdir(parents=True, exist_ok=True)
     failed = False
     for name, build in SECTIONS.items():
-        data = json.dumps(build(), ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
         path = OUT / f"{name}.json.gz"
-        if check:
-            same = gzip.decompress(path.read_bytes()) == data
-            failed |= not same
-            print(name, "identical" if same else "DIFFERENT")
+        new = json.loads(encode(build()))
+        if not path.exists():
+            path.write_bytes(gzip.compress(encode(new).encode(), 9, mtime=0))
+            print(name, "written")
+            continue
+        old = json.loads(gzip.decompress(path.read_bytes()))
+        if name == "libm":
+            result = compare_library(new, old)
+        elif name in ("documents", "recursion"):
+            result = compare_list(new, old)
         else:
-            path.write_bytes(gzip.compress(data, 9, mtime=0))
-            print(name, len(data), path.stat().st_size)
-    if not check:
-        write_manifest(OUT, source="Synthetic inputs, the SVG files in ../common/svg, and inputs of upstream tests",
-                       license="AGPL-3.0-only")
+            result = compare_list([new], [old])
+        failed |= bool(result["different"])
+        print(name, {**result, "different": result["different"][:10]}, flush=True)
     sys.exit(failed)
 
 
