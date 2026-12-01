@@ -26,7 +26,7 @@ import {
 import { pyJsonDumps, pyJsonLoads } from "../lib/python_json.ts";
 import { pathName } from "../lib/python_path.ts";
 import type { Bounds } from "../lib/trimesh.ts";
-import type { ZipReader } from "../lib/zip.ts";
+import type { PackageReader } from "../lib/zip_file.ts";
 import { ProjectValidationError, getFatcat } from "../wasm/fatcat.ts";
 import { decodeUtf8 } from "../wasm/call.ts";
 
@@ -740,26 +740,29 @@ function sourceTarget(source: JsonObject): SourceMaterialTarget {
 }
 
 /** Pass a package's metadata members to Fat Cat. */
-export function readSourceMetadata(
-  source: ZipReader, options: { target?: SourceMaterialTarget | null } = {},
-): JsonObject {
-  return readSourceMetadataParts(source, options)[0];
+export async function readSourceMetadata(
+  source: PackageReader, options: { target?: SourceMaterialTarget | null } = {},
+): Promise<JsonObject> {
+  return (await readSourceMetadataParts(source, options))[0];
+}
+
+/** Read and decode an optional UTF-8 member. */
+export async function readOptionalText(source: PackageReader, path: string): Promise<string | null> {
+  return source.has(path) ? decodeUtf8(await source.read(path)) : null;
 }
 
 /** Decode source metadata once and retain its bytes for geometry assembly. */
-export function readSourceMetadataParts(
-  source: ZipReader,
+export async function readSourceMetadataParts(
+  source: PackageReader,
   options: { target?: SourceMaterialTarget | null; sourceModelXml?: string | null } = {},
-): [JsonObject, Record<string, Uint8Array>] {
+): Promise<[JsonObject, Record<string, Uint8Array>]> {
   const sourceModelXml = options.sourceModelXml ?? null;
-  const has = (path: string): boolean => source.get(path) !== undefined;
   let target = options.target ?? null;
   if (target === null) {
     const common = templateImportParts("BambuStudio");
     target = sourceTarget(detectTemplateSource(
-      sourceModelXml ??
-        (has(common["source_model"]!) ? decodeUtf8(source.read(common["source_model"]!)) : null),
-      has(common["slice_info"]!) ? decodeUtf8(source.read(common["slice_info"]!)) : null,
+      sourceModelXml ?? await readOptionalText(source, common["source_model"]!),
+      await readOptionalText(source, common["slice_info"]!),
     ));
   }
   const paths = templateImportParts(target.slicerId);
@@ -768,10 +771,10 @@ export function readSourceMetadataParts(
     "project_settings", "model_settings", "source_model", "slice_info", "wipe_tower_placement",
   ]) {
     const path = pyGetItem(paths, role) as string;
-    if (role !== "project_settings" && role !== "model_settings" && !has(path)) continue;
+    if (role !== "project_settings" && role !== "model_settings" && !source.has(path)) continue;
     parts[role] = role === "source_model" && sourceModelXml !== null
       ? new TextEncoder().encode(sourceModelXml)
-      : source.read(path);
+      : await source.read(path);
   }
   const optionalText = (role: string): string | null => (hasOwn(parts, role) ? decodeUtf8(parts[role]!) : null);
   const metadata = decodeSourceMetadata(

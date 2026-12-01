@@ -384,3 +384,16 @@ export function formatGeneral(value: number, precision = 6): string {
   const fraction = all.slice(exponent + 1).replace(/0+$/, "");
   return sign + integer + (fraction ? `.${fraction}` : "");
 }
+
+/** Python `round(value, digits)`, rounding half to even on the exact binary value. */
+export function pyRound(value: number, digits: number): number {
+  return Number.isFinite(value) ? Number(formatFixed(value, digits)) : value;
+}
+
+/** `math.isclose(a, b, abs_tol=...)` with the default relative tolerance of 1e-9. */
+export function isClose(a: number, b: number, absoluteTolerance = 0): boolean {
+  if (a === b) return true;
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+  const difference = Math.abs(b - a);
+  return difference <= Math.abs(1e-9 * b) || difference <= Math.abs(1e-9 * a) || difference <= absoluteTolerance;
+}
