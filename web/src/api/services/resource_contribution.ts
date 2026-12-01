@@ -16,7 +16,7 @@
 import { PyTypeError, ValueError, registerError } from "../../engine/errors";
 import { type LockToken, SessionLock } from "../../engine/session_lock";
 import { pyJsonDumps } from "../../lib/python_json";
-import { type Dict, dictGet, getItem, isDict, iterate, truthy, unpack } from "../../core/python_dict";
+import { type Dict, dictGet, getItem, isDict, iterate, strip, truthy, unpack } from "../../core/python_dict";
 import { quote, urlsplit } from "../../core/urlsplit";
 import {
   type Bytes, MAX_FILE_BYTES, type PreparedContribution, type ResourceKind, contributionPackage, jsonLoads,
@@ -39,8 +39,8 @@ registerError("ContributionError", ContributionError);
 export function configuredContributionServer(): string {
   // The public-read mirror has no account API. Account requests use this
   // server only, without read tokens or fallback mirrors.
-  const value = (getEnv("LUMINA_CONTRIBUTION_REGISTRY_URL") ?? "https://dan5.shmx.top/api/material-registry/v1")
-    .trim().replace(/\/+$/, "");
+  const value = strip(getEnv("LUMINA_CONTRIBUTION_REGISTRY_URL") ?? "https://dan5.shmx.top/api/material-registry/v1")
+    .replace(/\/+$/, "");
   if (!value) return "";
   const parsed = urlsplit(value);
   if (!["http", "https"].includes(parsed.scheme) || !parsed.hostname ||

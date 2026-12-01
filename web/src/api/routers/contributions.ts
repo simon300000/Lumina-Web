@@ -16,7 +16,7 @@ import { type EngineRequest, HTTPException, type HttpResponse, jsonResponse } fr
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { ContributionStorageError } from "../../core/contribution_queue";
-import { type Dict, dictGet, isDict, iterate, toPlain, truthy } from "../../core/python_dict";
+import { type Dict, dictGet, isDict, iterate, strip, toPlain, truthy } from "../../core/python_dict";
 import { urlsplit } from "../../core/urlsplit";
 import { normalizeAttribution } from "../../core/resource_attribution";
 import { type PreparedContribution, type ResourceKind, prepareContribution } from "../../core/resource_contribution";
@@ -94,7 +94,7 @@ const Product = t.model("Product", {
       throw new ValueError("Regional product names must contain at most 200 characters.");
     }
     return Object.fromEntries(
-      Object.entries(value).map(([key, name]) => [key, name.trim()]).filter(([, name]) => name !== ""));
+      Object.entries(value).map(([key, name]) => [key, strip(name)]).filter(([, name]) => name !== ""));
   }).default(() => ({})),
 }, STRICT);
 type Product = t.Infer<typeof Product>;

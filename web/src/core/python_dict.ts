@@ -5,7 +5,10 @@
  * `TypeError` must not be used for this, because it would also hide mistakes in our code.
  */
 import { AttributeError, KeyError, PyTypeError } from "../engine/errors";
+import { strip } from "../api/feedback_python";
 import { PyFloat, pyJsonDumps } from "../lib/python_json";
+
+export { strip };
 
 export type Dict = Record<string, unknown>;
 
@@ -65,7 +68,7 @@ export function truthy(value: unknown): boolean {
 }
 
 export function isNonBlankString(value: unknown): value is string {
-  return typeof value === "string" && value.trim() !== "";
+  return typeof value === "string" && strip(value) !== "";
 }
 
 /** `str(value)` for strings, numbers, booleans and None. */

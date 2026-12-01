@@ -4,7 +4,7 @@
 
 /** Bounded public source declarations; account identity is owned by Registry. */
 import { ValueError } from "../engine/errors";
-import { type Dict, dictGet, isDict, truthy } from "./python_dict";
+import { type Dict, dictGet, isDict, strip, truthy } from "./python_dict";
 import { urlsplit } from "./urlsplit";
 
 const RELATIONSHIPS = ["original", "adapted", "redistributed"];
@@ -36,11 +36,11 @@ export function normalizeAttribution(value: unknown): Dict {
   const result: Dict = { relationship };
   for (const [field, limit] of [["original_author", 200], ["source_url", 2048], ["rights_basis", 1000]] as const) {
     const text = dictGet(value, field, "");
-    if (typeof text !== "string" || [...text.trim()].length > limit ||
+    if (typeof text !== "string" || [...strip(text)].length > limit ||
         (field === "rights_basis" ? CONTROL_EXCEPT_LINES : CONTROL).test(text)) {
       throw new ValueError(`Invalid attribution field: ${field}.`);
     }
-    result[field] = text.trim();
+    result[field] = strip(text);
   }
   if (!result.original_author || !result.rights_basis) {
     throw new ValueError("Name the original author and describe the original license or permission.");
