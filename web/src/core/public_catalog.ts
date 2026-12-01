@@ -30,6 +30,13 @@ export interface DocumentResponse {
   headers: { cached: boolean; fetchedAt: string | null };
 }
 
+/**
+ * True when the last `decodeUtf8` of this module decoded an encoded surrogate (CESU-8). Python keeps such a pair as
+ * two separate surrogates, which cannot be written as UTF-8, but a JavaScript string joins them, so the fact is
+ * remembered here. Read it right after `decodeJsonBytes`, in the same synchronous step.
+ */
+let surrogatesDecoded = false;
+
 /** `bytes.decode("utf-8", "surrogatepass")`, with the same error as CPython. */
 function decodeUtf8(bytes: Uint8Array): string {
   try {
@@ -46,6 +53,7 @@ function decodeUtf8(bytes: Uint8Array): string {
     if (size === 0) throw new UnicodeDecodeError("utf-8", bytes, start, start + 1, "invalid start byte");
     const [second, third] = [bytes[start + 1], bytes[start + 2]];
     if (lead === 0xed && second >= 0xa0 && second <= 0xbf && third >= 0x80 && third <= 0xbf) {
+      surrogatesDecoded = true;
       text += decodeUntil(start) + String.fromCharCode(0xd000 | ((second & 0x3f) << 6) | (third & 0x3f));
       start += 3;
       done = start;
@@ -87,6 +95,7 @@ function decodeUnits(bytes: Uint8Array, size: 2 | 4, littleEndian: boolean, from
 
 /** The text that `json.loads(bytes)` reads. The encoding is found like in `json.detect_encoding`. */
 export function decodeJsonBytes(b: Uint8Array): string {
+  surrogatesDecoded = false;
   const startsWith = (...bytes: number[]) => bytes.every((value, index) => b[index] === value);
   if (startsWith(0xff, 0xfe, 0, 0)) return decodeUnits(b, 4, true, 4);
   if (startsWith(0, 0, 0xfe, 0xff)) return decodeUnits(b, 4, false, 4);
@@ -184,12 +193,15 @@ export async function readDocument(options: {
       throw error;
     }
     const text = decodeJsonBytes(bytes);
+    const unencodable = surrogatesDecoded;
     // `json.loads(bytes)` does not look for a second byte order mark like `json.loads(str)`.
     if (text.startsWith("\ufeff")) throw new JSONDecodeError("Expecting value", text, 0);
     const body = pyJsonLoads(text);
     await validateDocument(body, suffix, expectedSha256);
     const result: DocumentResponse = { body, headers: { cached: false, fetchedAt: null } };
-    await snapshot?.store(text);
+    // The text of such a document cannot be encoded for the cache upstream, so it is not stored (and not an error).
+    if (unencodable) snapshot?.discard();
+    else await snapshot?.store(text);
     return snapshot?.response(false) ?? result;
   };
 
