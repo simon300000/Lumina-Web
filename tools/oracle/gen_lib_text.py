@@ -183,6 +183,25 @@ def text_cases() -> dict[str, Any]:
         "split": [{"text": text, "value": text.split()} for text in inputs],
         # Every character that casefold() changes. All other characters stay the same.
         "casefold": [[ord(char), utf16(char.casefold())] for char in characters if char.casefold() != char],
+        # Surrogates are separate, because they cannot be saved as UTF-8. Lone surrogates never change, and
+        # nothing is normalized, so canonically equivalent texts stay different.
+        "casefold_units": [
+            {"units": utf16(text), "value": utf16(text.casefold()), "lower": utf16(text.lower())} for text in (
+                "\ud800", "\udfff", "A\ud800B", "\ud801A", "A\udc00", "\udc00\ud801", "ß\udbff", "\ud83dß", "\ud800Σ",
+                "Α\ud800Σ", "ΑΣ\udc00", "ΑΣ\ud800Α", "\U00010400\ud801", "\ud801\U00010400",
+            )
+        ],
+        "casefold_pairs": [
+            {"left": left, "right": right, "equal": left.casefold() == right.casefold()} for left, right in (
+                ("é", "é"), ("É", "é"), ("É", "É"), ("Å", "Å"), ("Å", "Å"), ("ẞ", "ss"),
+                ("ß", "SS"), ("ß", "ẞ"), ("ſ", "S"), ("K", "k"), ("Ω", "Ω"), ("µ", "μ"), ("ς", "Σ"), ("ς", "σ"),
+                ("ΑΣ", "ας"), ("ΑΣ", "ασ"), ("İ", "i"), ("İ", "i̇"), ("ı", "i"), ("ı", "I"), ("ﬁ", "FI"), ("ﬃ", "ffi"),
+                ("ŉ", "ʼn"), ("ǆ", "Ǆ"), ("ǅ", "Ǆ"), ("ͅ", "ι"), ("ᾳ", "αι"), ("ᾼ", "ΑΙ"), ("Ꭰ", "ꭰ"),
+                ("Ᏸ", "ᏸ"), ("ᲀ", "В"), ("Ა", "ა"), ("\U00010400", "\U00010428"), ("\U0001e900", "\U0001e922"),
+                ("Ａ", "ａ"), ("Ａ", "a"), ("①", "1"), ("ui/INDEX.html", "UI/index.HTML"), ("가", "가"),
+                ("ΐ", "ΐ"), ("ß́", "sś"), ("A‍", "a"), ("ﬅ", "ﬆ"),
+            )
+        ],
         "casefold_texts": [
             {"text": text, "value": text.casefold()} for text in (
                 "", "ABC", "Straße", "STRASSE", "\u1e9e", "ſtyle", "K", "İ", "I\u0307", "ı", "Σίσυφος", "ΣΣ", "ςσ", "ﬁ", "ŉ", "ǰ",

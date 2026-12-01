@@ -21538,6 +21538,438 @@
    ]
   ]
  ],
+ "casefold_units": [
+  {
+   "units": [
+    55296
+   ],
+   "value": [
+    55296
+   ],
+   "lower": [
+    55296
+   ]
+  },
+  {
+   "units": [
+    57343
+   ],
+   "value": [
+    57343
+   ],
+   "lower": [
+    57343
+   ]
+  },
+  {
+   "units": [
+    65,
+    55296,
+    66
+   ],
+   "value": [
+    97,
+    55296,
+    98
+   ],
+   "lower": [
+    97,
+    55296,
+    98
+   ]
+  },
+  {
+   "units": [
+    55297,
+    65
+   ],
+   "value": [
+    55297,
+    97
+   ],
+   "lower": [
+    55297,
+    97
+   ]
+  },
+  {
+   "units": [
+    65,
+    56320
+   ],
+   "value": [
+    97,
+    56320
+   ],
+   "lower": [
+    97,
+    56320
+   ]
+  },
+  {
+   "units": [
+    56320,
+    55297
+   ],
+   "value": [
+    56320,
+    55297
+   ],
+   "lower": [
+    56320,
+    55297
+   ]
+  },
+  {
+   "units": [
+    223,
+    56319
+   ],
+   "value": [
+    115,
+    115,
+    56319
+   ],
+   "lower": [
+    223,
+    56319
+   ]
+  },
+  {
+   "units": [
+    55357,
+    223
+   ],
+   "value": [
+    55357,
+    115,
+    115
+   ],
+   "lower": [
+    55357,
+    223
+   ]
+  },
+  {
+   "units": [
+    55296,
+    931
+   ],
+   "value": [
+    55296,
+    963
+   ],
+   "lower": [
+    55296,
+    963
+   ]
+  },
+  {
+   "units": [
+    913,
+    55296,
+    931
+   ],
+   "value": [
+    945,
+    55296,
+    963
+   ],
+   "lower": [
+    945,
+    55296,
+    963
+   ]
+  },
+  {
+   "units": [
+    913,
+    931,
+    56320
+   ],
+   "value": [
+    945,
+    963,
+    56320
+   ],
+   "lower": [
+    945,
+    962,
+    56320
+   ]
+  },
+  {
+   "units": [
+    913,
+    931,
+    55296,
+    913
+   ],
+   "value": [
+    945,
+    963,
+    55296,
+    945
+   ],
+   "lower": [
+    945,
+    962,
+    55296,
+    945
+   ]
+  },
+  {
+   "units": [
+    55297,
+    56320,
+    55297
+   ],
+   "value": [
+    55297,
+    56360,
+    55297
+   ],
+   "lower": [
+    55297,
+    56360,
+    55297
+   ]
+  },
+  {
+   "units": [
+    55297,
+    55297,
+    56320
+   ],
+   "value": [
+    55297,
+    55297,
+    56360
+   ],
+   "lower": [
+    55297,
+    55297,
+    56360
+   ]
+  }
+ ],
+ "casefold_pairs": [
+  {
+   "left": "é",
+   "right": "é",
+   "equal": false
+  },
+  {
+   "left": "É",
+   "right": "é",
+   "equal": true
+  },
+  {
+   "left": "É",
+   "right": "É",
+   "equal": false
+  },
+  {
+   "left": "Å",
+   "right": "Å",
+   "equal": true
+  },
+  {
+   "left": "Å",
+   "right": "Å",
+   "equal": false
+  },
+  {
+   "left": "ẞ",
+   "right": "ss",
+   "equal": true
+  },
+  {
+   "left": "ß",
+   "right": "SS",
+   "equal": true
+  },
+  {
+   "left": "ß",
+   "right": "ẞ",
+   "equal": true
+  },
+  {
+   "left": "ſ",
+   "right": "S",
+   "equal": true
+  },
+  {
+   "left": "K",
+   "right": "k",
+   "equal": true
+  },
+  {
+   "left": "Ω",
+   "right": "Ω",
+   "equal": true
+  },
+  {
+   "left": "µ",
+   "right": "μ",
+   "equal": true
+  },
+  {
+   "left": "ς",
+   "right": "Σ",
+   "equal": true
+  },
+  {
+   "left": "ς",
+   "right": "σ",
+   "equal": true
+  },
+  {
+   "left": "ΑΣ",
+   "right": "ας",
+   "equal": true
+  },
+  {
+   "left": "ΑΣ",
+   "right": "ασ",
+   "equal": true
+  },
+  {
+   "left": "İ",
+   "right": "i",
+   "equal": false
+  },
+  {
+   "left": "İ",
+   "right": "i̇",
+   "equal": true
+  },
+  {
+   "left": "ı",
+   "right": "i",
+   "equal": false
+  },
+  {
+   "left": "ı",
+   "right": "I",
+   "equal": false
+  },
+  {
+   "left": "ﬁ",
+   "right": "FI",
+   "equal": true
+  },
+  {
+   "left": "ﬃ",
+   "right": "ffi",
+   "equal": true
+  },
+  {
+   "left": "ŉ",
+   "right": "ʼn",
+   "equal": true
+  },
+  {
+   "left": "ǆ",
+   "right": "Ǆ",
+   "equal": true
+  },
+  {
+   "left": "ǅ",
+   "right": "Ǆ",
+   "equal": true
+  },
+  {
+   "left": "ͅ",
+   "right": "ι",
+   "equal": true
+  },
+  {
+   "left": "ᾳ",
+   "right": "αι",
+   "equal": true
+  },
+  {
+   "left": "ᾼ",
+   "right": "ΑΙ",
+   "equal": true
+  },
+  {
+   "left": "Ꭰ",
+   "right": "ꭰ",
+   "equal": true
+  },
+  {
+   "left": "Ᏸ",
+   "right": "ᏸ",
+   "equal": true
+  },
+  {
+   "left": "ᲀ",
+   "right": "В",
+   "equal": true
+  },
+  {
+   "left": "Ა",
+   "right": "ა",
+   "equal": true
+  },
+  {
+   "left": "𐐀",
+   "right": "𐐨",
+   "equal": true
+  },
+  {
+   "left": "𞤀",
+   "right": "𞤢",
+   "equal": true
+  },
+  {
+   "left": "Ａ",
+   "right": "ａ",
+   "equal": true
+  },
+  {
+   "left": "Ａ",
+   "right": "a",
+   "equal": false
+  },
+  {
+   "left": "①",
+   "right": "1",
+   "equal": false
+  },
+  {
+   "left": "ui/INDEX.html",
+   "right": "UI/index.HTML",
+   "equal": true
+  },
+  {
+   "left": "가",
+   "right": "가",
+   "equal": false
+  },
+  {
+   "left": "ΐ",
+   "right": "ΐ",
+   "equal": true
+  },
+  {
+   "left": "ß́",
+   "right": "sś",
+   "equal": true
+  },
+  {
+   "left": "A‍",
+   "right": "a",
+   "equal": false
+  },
+  {
+   "left": "ﬅ",
+   "right": "ﬆ",
+   "equal": true
+  }
+ ],
  "casefold_texts": [
   {
    "text": "",

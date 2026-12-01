@@ -7,6 +7,8 @@
  *   that must not change, and for the reference texts. This does not depend on the Unicode version of the
  *   JavaScript engine. For `pyLower`, this includes a capital sigma at the end of a word. Its rule uses the
  *   character classes of the engine; the reference texts are the only check of that part.
+ * - Lone surrogates never change, and nothing is normalized: the comparison of two texts after `pyCasefold` gives
+ *   the same result as in Python, also for canonically equivalent texts.
  * - `pyInt` accepts exactly the decimal digits of Unicode 15.0, with the same values.
  * - `pySplit` (`str.split()` without arguments), `pyStrip` and `isPySpace` use exactly the characters of
  *   `str.isspace()`. `pySplit` gives the same parts for the reference texts.
@@ -42,6 +44,8 @@ const text = fixture("python_text") as {
   split: { text: string; value: string[] }[];
   casefold: [number, number[]][];
   casefold_texts: Text[];
+  casefold_units: { units: number[]; value: number[]; lower: number[] }[];
+  casefold_pairs: { left: string; right: string; equal: boolean }[];
 };
 const numbers = fixture("python_numbers") as {
   format_general: [string, number, string][];
@@ -74,7 +78,10 @@ it("has the expected reference data", () => {
   expect(text.unicode).toBe("15.0.0");
   expect([text.digits, text.lower, text.spaces, text.split, text.casefold].map((item) => item.length))
     .toEqual([680, 1433, 29, 31, 1530]);
-  expect([text.lower_texts.length, text.casefold_texts.length]).toEqual([38, 37]);
+  expect([text.lower_texts.length, text.casefold_texts.length]).toEqual([38, 34]);
+  expect([text.casefold_units.length, text.casefold_pairs.length]).toEqual([14, 43]);
+  // Some pairs are equal and some, such as canonically equivalent ones, are not.
+  expect(new Set(text.casefold_pairs.map((pair) => pair.equal))).toEqual(new Set([true, false]));
   expect(Object.values(numbers).map((item) => item.length)).toEqual([4564, 652, 3912, 110]);
   // The parser of the reference values must be exact.
   for (const value of [0, -0, 1, -2.5, 5e-324, 2.2250738585072014e-308, Number.MAX_VALUE]) {
@@ -108,6 +115,30 @@ describe.each([
   it.each(texts.map((item) => [JSON.stringify(item.text), item] as const))("matches Python for %s", (_label, item) => {
     expect(convert(item.text)).toBe(item.value);
   });
+});
+
+describe("surrogates and normalization", () => {
+  const toText = (units: number[]) => String.fromCharCode(...units);
+
+  it("keeps every lone surrogate", () => {
+    for (let code = 0xd800; code <= 0xdfff; code++) {
+      const char = String.fromCharCode(code);
+      expect([pyCasefold(char), pyLower(char)]).toEqual([char, char]);
+    }
+  });
+
+  it.each(text.casefold_units.map((item) => [item.units.map((unit) => unit.toString(16)).join(" "), item] as const))(
+    "matches Python for the UTF-16 units %s", (_label, { units, value, lower }) => {
+      expect(pyCasefold(toText(units))).toBe(toText(value));
+      expect(pyLower(toText(units))).toBe(toText(lower));
+    },
+  );
+
+  it.each(text.casefold_pairs.map((item) => [JSON.stringify([item.left, item.right]), item] as const))(
+    "gives the same comparison for %s", (_label, { left, right, equal }) => {
+      expect(pyCasefold(left) === pyCasefold(right)).toBe(equal);
+    },
+  );
 });
 
 it("pyInt accepts exactly Python's decimal digits", () => {
