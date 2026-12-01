@@ -106,6 +106,14 @@
   "s07.npz": {
    "bytes": 38572,
    "sha256": "d062e83b4a117a17d8b7c862dc395c43eb9d523c8da6d7c429d8515e4e08ef89"
+  },
+  "text.json": {
+   "bytes": 198546,
+   "sha256": "8f104d4b89da3be8fff4ab05adb1941b0082f357502c379771bdbc79faff1e21"
+  },
+  "text.npz": {
+   "bytes": 2688,
+   "sha256": "798b5c0cd6bb5a693876ca56b7d69ffe4cc4b1e57a88cfb5ca4e84949bef1eb6"
   }
  }
 }

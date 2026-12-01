@@ -39,6 +39,13 @@
 //   earlier temporary arrays are still released. Afterwards only returned arrays may remain.
 // Size limits (2**31, 2**32) are only tested with small simulations. No test creates a huge array.
 //
+// Numbers as text, written after the first port but before it read any text with the shared functions
+//   (text.json): heights use float(), relief colors int(text, 16) of two code points, and repeated
+//   scene names int() of the part after the last underscore. White space, Unicode digits, underscores,
+//   signs, prefixes, NUL characters and error texts are E. The limit of 4300 digits only applies to
+//   int() in base 10: a longer suffix is not a number, so the whole name gets a new suffix. float()
+//   and base 16 have no limit. Only the shared functions parse text.
+//
 // Not covered until other modules are in main, and to be reported as unfinished: boundary geometry
 // (GEOS), Trimesh/Scene and export parts (threemf), source_kind (config.ts), the statistics of
 // height maps and validate_output=True (np_reduce, fsum), and the wire mask and image decoding

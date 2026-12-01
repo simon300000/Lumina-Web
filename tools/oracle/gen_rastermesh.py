@@ -899,13 +899,53 @@ def images() -> Group:
     return g
 
 
+# ---------------------------------------------------------------- numbers as text
+
+def text() -> Group:
+    g = Group("text")
+    spaces = [" 0.2\n", "\t0.2", "\x0b0.2\x0c", "\x1c0.2\x1f", "\x850.2", "\xa00.2　", "​0.2", "\x000.2", "0.2\x00", "0 .2"]
+    digits = ["٠.١", "０．１", "０.１", "\U0001d7ce.\U0001d7cf", "²", "①"]
+    numbers = ["+0.1", "-0.1", ".1", "1.", "1e-1", "1E-1", "1e400", "1e-400", "0x1p-3", "1__0", "_1", "1_", "0_1.0_1", "0.1.",
+               "infinity", "-INF", "+nan", "0." + "1" * 5000, "0" * 4301 + ".1", "True", "None"]
+    values = [*spaces, *digits, *numbers]
+    g.index["layer_height"] = [{"value": v, **g.call(print_layers.resolve_layer_height_mm, {"layer_height_mm": v})} for v in values]
+    g.index["coating_height"] = [{"value": v, **g.call(print_layers.resolve_coating_height_mm, v)} for v in values]
+    g.index["archive_height"] = [
+        {"value": v, **g.call(print_layers.resolve_layer_height_mm,
+                              {"layer_height_mm": "x", "material_source": "material_archive", "material_layer_height_mm": v})}
+        for v in values]
+
+    colors = ["#112233", "112233", "1", "#1 2 3 ", "# 1 2 3", "#+1-2+3", "#-1-1-1", "#0x0x0x", "#0X1122", "#1_1122", "#_11122",
+              "#١٢٣٤٥٦", "#１２３４５６", "#\xa01　2\x1c3", "#\x001122",
+              "#\U0001d7cf\U0001d7d0\U0001d7cf\U0001d7d0\U0001d7cf\U0001d7d0", "#\U0001f6001122", "#'\"1122", "#\\\n1122", "##", "",
+              "#11223344", "#​11122"]
+    rgb = np.array([[[0x11, 0x22, 0x33], [0x12, 0x34, 0x56], [1, 2, 3], [0x12, 0x12, 0x12], [0, 0, 1], [0, 0, 0]]], np.uint8)
+    relief = []
+    for color in colors:
+        relief.append({"color": color, **g.call(
+            s06._build_relief_voxel_matrix, rgb, np.zeros((1, 6, 2), np.int64), np.ones((1, 6), bool), {color: 0.8}, 0.4,
+            "", 1, 0.1)})
+    g.index["colors"] = {"rgb": g.put(rgb), "cases": relief}
+
+    long = ["1" * 4300, "1" * 4301, "0" * 4301, "1_" * 4300 + "1"]
+    suffixes = ["3", " 3 ", "+3", "-3", "-0", "٣", "３", "\xa03　", "\x1c3", "3\x00", "3.0", "", "x", "³", "9" * 20, *long]
+    from trimesh.util import unique_name
+    g.index["unique_names"] = []
+    for suffix in suffixes:
+        start = f"a_{suffix}"
+        for contains in ([start], [start, "a_4", f"{start}_1"]):
+            result = g.call(unique_name, start, contains)
+            g.index["unique_names"].append({"start": start, "contains": contains, **result})
+    return g
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--only", action="append")
     args = parser.parse_args()
     different = []
-    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images)}
+    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text)}
     for name in args.only or makers:
         deterministic()
         g = makers[name]()
