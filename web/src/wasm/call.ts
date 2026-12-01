@@ -9,6 +9,7 @@ export class CallArgs {
   private view = new DataView(this.bytes.buffer);
   private length = 0;
 
+  /** Can replace `bytes` and `view`, so read them only after this call. */
   private reserve(size: number): number {
     const start = this.length;
     this.length += size;
@@ -25,17 +26,20 @@ export class CallArgs {
     if (!Number.isInteger(value) || value < 0 || value > 0xffffffff) {
       throw new RangeError(`${value} is not a 32-bit unsigned integer`);
     }
-    this.view.setUint32(this.reserve(4), value, true);
+    const start = this.reserve(4);
+    this.view.setUint32(start, value, true);
     return this;
   }
 
   f32(value: number): this {
-    this.view.setFloat32(this.reserve(4), value, true);
+    const start = this.reserve(4);
+    this.view.setFloat32(start, value, true);
     return this;
   }
 
   f64(value: number): this {
-    this.view.setFloat64(this.reserve(8), value, true);
+    const start = this.reserve(8);
+    this.view.setFloat64(start, value, true);
     return this;
   }
 
@@ -45,7 +49,8 @@ export class CallArgs {
 
   data(value: Uint8Array): this {
     this.u32(value.length);
-    this.bytes.set(value, this.reserve(value.length));
+    const start = this.reserve(value.length);
+    this.bytes.set(value, start);
     return this;
   }
 

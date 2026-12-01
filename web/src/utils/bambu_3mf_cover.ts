@@ -20,7 +20,8 @@
  * ({@link setCoverImageDecoder}, {@link setCoverFileSystem}). The default decoder reads PNG.
  */
 
-import { isMemoryError, RuntimeError } from "../engine/errors.ts";
+import { OSError, PyTypeError, RuntimeError, ValueError, isMemoryError } from "../engine/errors.ts";
+import { readFile, readFileBytes } from "../engine/storage";
 import {
   type PillowImage,
   alphaComposite,
@@ -109,22 +110,31 @@ export type CoverSource = string | Uint8Array | PillowImage | null;
 /** `options.path` is given for path sources so error messages can name the file. */
 export type CoverImageDecoder = (bytes: Uint8Array, options?: { path?: string }) => PillowImage;
 
+interface FileStat { size: number; mtimeNs: number }
+
 /** The file access `os.path` / `open` gave the original; paths come from the engine's storage. */
 export interface CoverFileSystem {
   /** `os.stat` (size and modification time); null when the path does not exist. */
-  stat(path: string): { size: number; mtimeNs: number } | null;
-  read(path: string): Uint8Array;
+  stat(path: string): FileStat | null | Promise<FileStat | null>;
+  read(path: string): Uint8Array | Promise<Uint8Array>;
 }
 
 let imageDecoder: CoverImageDecoder = decodePng;
-let fileSystem: CoverFileSystem = { stat: () => null, read: () => new Uint8Array(0) };
+const engineFiles: CoverFileSystem = {
+  async stat(path) {
+    const file = await readFile(path);
+    return file && { size: file.size, mtimeNs: file.lastModified * 1e6 };
+  },
+  read: readFileBytes,
+};
+let fileSystem: CoverFileSystem = engineFiles;
 
 export function setCoverImageDecoder(decoder: CoverImageDecoder | null): void {
   imageDecoder = decoder ?? decodePng;
 }
 
 export function setCoverFileSystem(system: CoverFileSystem | null): void {
-  fileSystem = system ?? { stat: () => null, read: () => new Uint8Array(0) };
+  fileSystem = system ?? engineFiles;
 }
 
 /** Build the native 128x128 plate preview (resized RGBA PNG bytes) from the main plate image. */
@@ -186,15 +196,15 @@ const isPillowImage = (value: unknown): value is PillowImage =>
   typeof value === "object" && value !== null && "mode" in value && "width" in value && "height" in value && "data" in value;
 
 /** Returns `[image, warning]` like `_decode_source`: `[null, null]` for the silent null source. */
-function decodeSource(source: unknown): [PillowImage | null, CoverWarning | null] {
+async function decodeSource(source: unknown): Promise<[PillowImage | null, CoverWarning | null]> {
   if (source === null || source === undefined) return [null, null];
 
   if (typeof source === "string") {
     try {
-      const stat = fileSystem.stat(source);
+      const stat = await fileSystem.stat(source);
       if (stat === null) return [null, makeWarning("source_unavailable", `no such file: ${source}`)];
       if (stat.size === 0) return [null, makeWarning("source_empty", `zero-byte file: ${source}`)];
-      const opened = imageDecoder(fileSystem.read(source), { path: source });
+      const opened = imageDecoder(await fileSystem.read(source), { path: source });
       if (opened.width < 1 || opened.height < 1) {
         return [null, makeWarning("source_zero_dimension", `decoded size (${opened.width}, ${opened.height}) has zero dimension`)];
       }
@@ -295,19 +305,22 @@ function cloneCoverBundle(bundle: CoverPngBundle): CoverPngBundle {
 // An LRU of `lru_cache(maxsize=64)` over (path, mtime_ns, size).
 const pathBundleCache = new Map<string, CoverPngBundle>();
 
-function coverPathCacheKey(source: unknown): [string, number, number] | null {
+async function coverPathCacheKey(source: unknown): Promise<[string, number, number] | null> {
   if (typeof source !== "string") return null;
   let stat: { size: number; mtimeNs: number } | null;
   try {
-    stat = fileSystem.stat(source);
-  } catch {
+    stat = await fileSystem.stat(source);
+  } catch (error) {
+    if (!(error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError)) throw error;
     return null;
   }
   if (stat === null) return null;
   return [source, stat.mtimeNs, stat.size];
 }
 
-function buildCoverPathBundleCached(pathAbs: string, mtimeNs: number, sizeBytes: number): CoverPngBundle {
+async function buildCoverPathBundleCached(
+  pathAbs: string, mtimeNs: number, sizeBytes: number,
+): Promise<CoverPngBundle> {
   const key = JSON.stringify([pathAbs, mtimeNs, sizeBytes]);
   const hit = pathBundleCache.get(key);
   if (hit !== undefined) {
@@ -315,7 +328,7 @@ function buildCoverPathBundleCached(pathAbs: string, mtimeNs: number, sizeBytes:
     pathBundleCache.set(key, hit);
     return hit;
   }
-  const bundle = buildCoverBundleUncached(pathAbs);
+  const bundle = await buildCoverBundleUncached(pathAbs);
   pathBundleCache.set(key, bundle);
   if (pathBundleCache.size > COVER_PATH_BUNDLE_CACHE_SIZE) pathBundleCache.delete(pathBundleCache.keys().next().value!);
   return bundle;
@@ -327,8 +340,8 @@ export function clearCoverThumbnailCache(): void {
 }
 
 /** Decode `source` and produce a full {@link CoverPngBundle} without caching. */
-function buildCoverBundleUncached(source: unknown): CoverPngBundle {
-  const [image, decodeWarning] = decodeSource(source);
+async function buildCoverBundleUncached(source: unknown): Promise<CoverPngBundle> {
+  const [image, decodeWarning] = await decodeSource(source);
   if (image === null) return buildPlaceholderBundle(decodeWarning);
 
   try {
@@ -362,9 +375,9 @@ export class CoverThumbnailBuilder {
    * {@link PillowImage} is an already decoded image. Any other type becomes `source_unsupported_type`.
    * Decode and encode failures never propagate: they return a placeholder bundle with a `warning`.
    */
-  build(source: CoverSource): CoverPngBundle {
-    const cacheKey = coverPathCacheKey(source);
-    if (cacheKey !== null) return cloneCoverBundle(buildCoverPathBundleCached(...cacheKey));
+  async build(source: CoverSource): Promise<CoverPngBundle> {
+    const cacheKey = await coverPathCacheKey(source);
+    if (cacheKey !== null) return cloneCoverBundle(await buildCoverPathBundleCached(...cacheKey));
     return buildCoverBundleUncached(source);
   }
 }

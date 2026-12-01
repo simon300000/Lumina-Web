@@ -102,7 +102,7 @@ function toBytes(image: PillowImage): Uint8Array {
 const pixelInfo = (image: PillowImage) => ({ mode: image.mode, size: [image.width, image.height], sha256: sha(toBytes(image)) });
 
 describe("Pillow operations", () => {
-  it("alpha_composite matches Pillow for every value/alpha pair and for non-opaque destinations", () => {
+  it("alpha_composite matches Pillow for every value/alpha pair and for non-opaque destinations", async () => {
     const rgba = new Uint8Array(256 * 256 * 4);
     for (let alpha = 0; alpha < 256; alpha += 1) {
       for (let value = 0; value < 256; value += 1) {
@@ -118,7 +118,7 @@ describe("Pillow operations", () => {
     expect(sha(alphaComposite(destination, source).data as Uint8Array)).toBe(over.sha256);
   });
 
-  it("LANCZOS resize matches Pillow (RGB and premultiplied RGBA, up/down/extreme ratios)", () => {
+  it("LANCZOS resize matches Pillow (RGB and premultiplied RGBA, up/down/extreme ratios)", async () => {
     expect(cases.ops.resize.length).toBeGreaterThan(80);
     for (const item of cases.ops.resize) {
       const image = makeImage(item.mode, item.source[0], item.source[1], item.kind, item.seed);
@@ -127,7 +127,7 @@ describe("Pillow operations", () => {
     }
   });
 
-  it("decodes every PNG colour type, depth and interlace method like Pillow", () => {
+  it("decodes every PNG colour type, depth and interlace method like Pillow", async () => {
     expect(cases.png.length).toBe(90);
     for (const item of cases.png) {
       const image = decodePng(fixtureBytes(`cover/${item.file}`));
@@ -168,18 +168,18 @@ describe("CoverThumbnailBuilder", () => {
     cover.setCoverFileSystem(null);
   });
 
-  it("specs come from FatCat's resource table", () => {
+  it("specs come from FatCat's resource table", async () => {
     const rows = (list: readonly any[]) => list.map((s) => [s.logicalName, s.width, s.height, s.zipPath, s.relationshipType]);
     expect(rows(cover.coverThumbnailSpecs())).toEqual(cases.specs.thumbnails);
     expect(rows(cover.coverPlateSpecs())).toEqual(cases.specs.plates);
   });
 
-  it("builds every mode and size like Pillow (decoded images)", () => {
+  it("builds every mode and size like Pillow (decoded images)", async () => {
     expect(cases.images.length).toBeGreaterThan(100);
     const mismatches: string[] = [];
     for (const item of cases.images) {
       const image = makeImage(item.mode, item.size[0], item.size[1], item.kind, item.seed, item.transparency);
-      const { isPlaceholder, warning, outputs } = decodeBundle(builder.build(image));
+      const { isPlaceholder, warning, outputs } = decodeBundle(await builder.build(image));
       const label = `${item.mode} ${item.size} ${item.transparency}`;
       try {
         expect({ label, isPlaceholder, warning, outputs }).toEqual({ label, isPlaceholder: item.isPlaceholder, warning: item.warning, outputs: item.outputs });
@@ -190,16 +190,16 @@ describe("CoverThumbnailBuilder", () => {
     expect(mismatches).toEqual([]);
   }, 300_000);
 
-  it("builds from encoded PNG bytes (every PNG mode)", () => {
+  it("builds from encoded PNG bytes (every PNG mode)", async () => {
     for (const item of cases.bytes) {
       const bytes = fixtureBytes(`cover/${item.file}`);
       expect({ file: item.file, ...pixelInfo(decodePng(bytes)) }).toEqual({ file: item.file, ...item.decoded });
-      const { isPlaceholder, warning, outputs } = decodeBundle(builder.build(bytes));
+      const { isPlaceholder, warning, outputs } = decodeBundle(await builder.build(bytes));
       expect({ file: item.file, isPlaceholder, warning, outputs }).toEqual({ file: item.file, isPlaceholder: item.isPlaceholder, warning: item.warning, outputs: item.outputs });
     }
   }, 300_000);
 
-  it("failures and placeholders", () => {
+  it("failures and placeholders", async () => {
     const png = fixtureBytes("cover/sources/RGB_none_64x48.png");
     const badCrc = png.slice();
     badCrc[40] = badCrc[40]! ^ 255;
@@ -214,7 +214,7 @@ describe("CoverThumbnailBuilder", () => {
       read: () => new TextEncoder().encode("junk".repeat(10)),
     });
     for (const item of cases.failures) {
-      const bundle = builder.build(sources[item.name] as any);
+      const bundle = await builder.build(sources[item.name] as any);
       const actual: any = { isPlaceholder: bundle.isPlaceholder, warning: withoutAddress(bundle.warning) };
       const expected: any = { isPlaceholder: item.isPlaceholder, warning: withoutAddress(item.warning) };
       if (item.outputs) actual.outputs = decodeBundle(bundle).outputs;
@@ -223,9 +223,9 @@ describe("CoverThumbnailBuilder", () => {
     }
   });
 
-  it("placeholders are cached and pure white", () => {
-    const first = builder.build(null);
-    const second = builder.build(null);
+  it("placeholders are cached and pure white", async () => {
+    const first = await builder.build(null);
+    const second = await builder.build(null);
     expect(second.thumbnail3mf).toBe(first.thumbnail3mf);
     const white = decodePng(first.plateMain);
     expect([white.mode, white.width, white.height]).toEqual(["RGB", 512, 512]);
@@ -234,53 +234,53 @@ describe("CoverThumbnailBuilder", () => {
     expect(first.isPlaceholder).toBe(true);
   });
 
-  it("caches unchanged path sources and rebuilds when the file changes", () => {
+  it("caches unchanged path sources and rebuilds when the file changes", async () => {
     const png = fixtureBytes("cover/sources/RGB_none_64x48.png");
     let mtimeNs = 1;
     let decodes = 0;
     cover.setCoverFileSystem({ stat: () => ({ size: png.length, mtimeNs }), read: () => png });
     cover.setCoverImageDecoder((bytes, options) => { decodes += 1; return decodePng(bytes, options); });
-    const first = builder.build("/covers/a.png");
-    const second = builder.build("/covers/a.png");
+    const first = await builder.build("/covers/a.png");
+    const second = await builder.build("/covers/a.png");
     expect(decodes).toBe(1);
     expect(second.thumbnail3mf).toEqual(first.thumbnail3mf);
     expect(second).not.toBe(first);
     mtimeNs = 2;
-    builder.build("/covers/a.png");
+    await builder.build("/covers/a.png");
     expect(decodes).toBe(2);
     cover.clearCoverThumbnailCache();
-    builder.build("/covers/a.png");
+    await builder.build("/covers/a.png");
     expect(decodes).toBe(3);
     // The cache holds 64 entries (functools.lru_cache(maxsize=64)).
-    for (let index = 0; index < 70; index += 1) builder.build(`/covers/${index}.png`);
+    for (let index = 0; index < 70; index += 1) await builder.build(`/covers/${index}.png`);
     decodes = 0;
-    builder.build("/covers/69.png");
+    await builder.build("/covers/69.png");
     expect(decodes).toBe(0);
-    builder.build("/covers/0.png");
+    await builder.build("/covers/0.png");
     expect(decodes).toBe(1);
   }, 300_000);
 
-  it("returned warnings are independent copies", () => {
+  it("returned warnings are independent copies", async () => {
     cover.setCoverFileSystem({ stat: () => ({ size: 3, mtimeNs: 1 }), read: () => new Uint8Array([1, 2, 3]) });
-    const first = builder.build("/x.png");
+    const first = await builder.build("/x.png");
     first.warning!.error_type = "changed";
-    expect(builder.build("/x.png").warning!.error_type).toBe("source_decode_error");
+    expect((await builder.build("/x.png")).warning!.error_type).toBe("source_decode_error");
   });
 
-  it("an unconvertible decoded image becomes source_decode_error", () => {
+  it("an unconvertible decoded image becomes source_decode_error", async () => {
     const weird = { mode: "HSV", width: 4, height: 4, data: new Uint8Array(48), info: {} } as unknown as PillowImage;
-    const bundle = builder.build(weird);
+    const bundle = await builder.build(weird);
     expect(bundle.isPlaceholder).toBe(true);
     expect(bundle.warning).toEqual({
       error_type: "source_decode_error", error_message: "conversion from HSV to RGB not supported", fallback_action: "placeholder_written",
     });
   });
 
-  it("truncate", () => {
+  it("truncate", async () => {
     for (const item of cases.truncate) expect(cover.coverInternals.truncate(item.value, item.limit)).toBe(item.output);
   });
 
-  it("buildPlateSmallPreview matches Pillow (RGBA premultiplied LANCZOS)", () => {
+  it("buildPlateSmallPreview matches Pillow (RGBA premultiplied LANCZOS)", async () => {
     for (const item of cases.platePreview) {
       const result = cover.buildPlateSmallPreview(fixtureBytes(`cover/${item.file}`));
       verifyPng(result);
