@@ -120,6 +120,16 @@ def main() -> None:
                 call("pad_recipe_to_layer_count", recipe, layers, 4, order)
     matrices()
 
+    # Added before recipe_order.ts existed, for calls in predictive_lut.py: heights that are not finite,
+    # and rows of an int32 array.
+    for height in (math.nan, math.inf, -math.inf):
+        call("build_mode_key", height, 5)
+    rows = np.array([[0, 1, 2, -1], [3, 3, 0, 0]], dtype=np.int32)
+    for row in rows:
+        for target in ("Top2Bottom", "Bottom2Top", "unknown"):
+            call("convert_recipe_between_orders", row, "Top2Bottom", target)
+            call("convert_recipe_between_orders", row, "unknown", target)
+
     assert {c["fn"] for c in cases} == {
         n for n, f in vars(recipe_order).items() if callable(f) and getattr(f, "__module__", "") == recipe_order.__name__}
     save_json(OUT / "cases.json", {"numpy": np.__version__, "cases": cases})

@@ -10133,6 +10133,342 @@
     ]
    },
    "same": false
+  },
+  {
+   "fn": "build_mode_key",
+   "args": [
+    "nan",
+    5
+   ],
+   "result": "nanx5"
+  },
+  {
+   "fn": "build_mode_key",
+   "args": [
+    "inf",
+    5
+   ],
+   "result": "infx5"
+  },
+  {
+   "fn": "build_mode_key",
+   "args": [
+    "-inf",
+    5
+   ],
+   "result": "-infx5"
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      -1
+     ]
+    },
+    "Top2Bottom",
+    "Top2Bottom"
+   ],
+   "result": [
+    0,
+    1,
+    2,
+    -1
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      -1
+     ]
+    },
+    "unknown",
+    "Top2Bottom"
+   ],
+   "result": [
+    0,
+    1,
+    2,
+    -1
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      -1
+     ]
+    },
+    "Top2Bottom",
+    "Bottom2Top"
+   ],
+   "result": [
+    -1,
+    2,
+    1,
+    0
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      -1
+     ]
+    },
+    "unknown",
+    "Bottom2Top"
+   ],
+   "result": [
+    -1,
+    2,
+    1,
+    0
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      -1
+     ]
+    },
+    "Top2Bottom",
+    "unknown"
+   ],
+   "result": [
+    0,
+    1,
+    2,
+    -1
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      -1
+     ]
+    },
+    "unknown",
+    "unknown"
+   ],
+   "result": [
+    0,
+    1,
+    2,
+    -1
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      3,
+      3,
+      0,
+      0
+     ]
+    },
+    "Top2Bottom",
+    "Top2Bottom"
+   ],
+   "result": [
+    3,
+    3,
+    0,
+    0
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      3,
+      3,
+      0,
+      0
+     ]
+    },
+    "unknown",
+    "Top2Bottom"
+   ],
+   "result": [
+    3,
+    3,
+    0,
+    0
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      3,
+      3,
+      0,
+      0
+     ]
+    },
+    "Top2Bottom",
+    "Bottom2Top"
+   ],
+   "result": [
+    0,
+    0,
+    3,
+    3
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      3,
+      3,
+      0,
+      0
+     ]
+    },
+    "unknown",
+    "Bottom2Top"
+   ],
+   "result": [
+    0,
+    0,
+    3,
+    3
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      3,
+      3,
+      0,
+      0
+     ]
+    },
+    "Top2Bottom",
+    "unknown"
+   ],
+   "result": [
+    3,
+    3,
+    0,
+    0
+   ],
+   "same": false
+  },
+  {
+   "fn": "convert_recipe_between_orders",
+   "args": [
+    {
+     "dtype": "int32",
+     "shape": [
+      4
+     ],
+     "data": [
+      3,
+      3,
+      0,
+      0
+     ]
+    },
+    "unknown",
+    "unknown"
+   ],
+   "result": [
+    3,
+    3,
+    0,
+    0
+   ],
+   "same": false
   }
  ]
 }

@@ -5,7 +5,8 @@
 // and material numbers above 2^53 - 1 in recipes. This file does not sort, remove duplicates or break ties.
 //
 // Everything is level E: the same values, order, shape, dtype, error class and error text as upstream
-// ec3df716. There is no numeric tolerance. Recipes are plain number arrays. Material matrices are
+// ec3df716. There is no numeric tolerance. Recipes are plain number arrays or rows of an int32 array,
+// as in predictive_lut.py; the results are always plain arrays. Material matrices are
 // { dtype, shape, data }, and the dtype never depends on the JavaScript array type; their
 // int64 and uint64 values are compared as BigInt. Values above 2^53 - 1 are not in the reference data
 // for recipes, because recipes hold small material numbers; matrices do not have that limit.
@@ -42,7 +43,12 @@ function decode(value: any): any {
 const camelCase = (name: string) => name.replace(/_(.)/g, (_, letter) => letter.toUpperCase());
 
 test.each(cases.map((c, i) => [`${i} ${c.fn}`, c]))("%s", (_, { fn, args, result, error, same }) => {
-  const input = args.map(decode);
+  // A row of an int32 array is a plain Int32Array; only material matrices are { dtype, shape, data }.
+  const decodeArg = (arg: any) => {
+    const value = decode(arg);
+    return fn === "pad_material_matrix_layers" ? value : (value?.data ?? value);
+  };
+  const input = args.map(decodeArg);
   const call = () => (recipeOrder as any)[camelCase(fn)](...input);
   if (error) {
     // Python's built-in errors have the same name in errors.ts, except TypeError.
@@ -61,7 +67,7 @@ test.each(cases.map((c, i) => [`${i} ${c.fn}`, c]))("%s", (_, { fn, args, result
     expect(actual).toEqual(decode(result));
     if (same !== undefined) expect(actual === input[0]).toBe(same);
   }
-  expect(input).toEqual(args.map(decode));
+  expect(input).toEqual(args.map(decodeArg));
 });
 
 test("all functions are covered", () => {
