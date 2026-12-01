@@ -30,7 +30,7 @@ export function buildScene(spec: any[]): Scene {
 export function describeScene(scene: Scene): any[] {
   return [...scene.geometry].map(([name, mesh]) => ({
     name,
-    vertices: encode(Float64Array.from(mesh.vertices)),
+    vertices: encode(Float64Array.from(mesh.vertices, (value) => (Number.isNaN(value) ? NaN : value))),
     faces: encode(Int32Array.from(mesh.faces)),
     metadata: { ...mesh.metadata },
     parts: getMeshExportPartRanges(mesh)
