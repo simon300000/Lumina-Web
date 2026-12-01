@@ -65,7 +65,9 @@ async function appFile(path: string, integrity: string, event: FetchEvent): Prom
   try {
     response = await fetchAppFile(path, integrity);
   } catch {
-    // A newer version may already be on the server. Use the file, but do not cache it as ours.
+    // Offline, or the server already has another version. Never run code that was not checked: it could mix
+    // versions without an error. The page can be newer, because it then loads the files of its own version.
+    if (/\.(js|mjs|wasm)$/.test(path)) return Response.error();
     return fetch(path);
   }
   if (response.ok) {
