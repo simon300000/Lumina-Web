@@ -19,6 +19,9 @@ import {
   CapVertices, type VectorSlab, buildVectorLayeredVolume, expandWriterDegenerateCapFaces,
   resolveVectorWriterGridMm, snapVectorWriterCoordinateMm,
 } from "../../src/core/vector_layer_geometry.ts";
+import {
+  type MaterialPayload, buildMaterialMesh, materializeMaterialMeshes,
+} from "../../src/core/vector_material_meshing.ts";
 import { transformLayeredMesh } from "../../src/core/vector_mesh_spill.ts";
 import { Trimesh } from "../../src/lib/trimesh.ts";
 import * as ops from "../../src/lib/trimesh_ops.ts";
@@ -125,37 +128,83 @@ describe("build_vector_layered_volume", () => {
 });
 
 describe("projection to closed material meshes", () => {
-  test.each(fixture.chain)("$name", ({ grid, input, projected, materials }) => {
+  test.each(fixture.chain)("$name", async ({ grid, input, projected, materials }) => {
     const regions = projectPrintRegions(input.map((index) => pool[index]!), {
       kernel: svgCore, mmPerUnit: 1, gridMm: grid,
     });
     expect(g.encodeGeometries(g.normalize(regions))).toEqual(
       g.encodeGeometries(g.normalize(projected.map((index) => pool[index]!))),
     );
+    const union = g.unionAll(regions, 1);
+    expect(regions.reduce((total, geometry) => total + geometry.area, 0)).toBe(union.area);
     regions.forEach((geometry, index) => {
-      const expected = materials[index]!;
-      expect(geometry.area * grid ** 2).toBe(expected.area_mm2);
-      expect(g.getParts(geometry).reduce((total, part) => total + (part as g.Polygon).interiors.length, 0)).toBe(
-        expected.holes,
-      );
-      for (const other of regions.slice(index + 1)) expect(geometry.intersection(other).area).toBe(0);
-      checkOutcome(
-        () => buildVectorLayeredVolume(
-          [{ geometry, height: 0.08, z_offset: 0.08 * index, [PRINT_GRID_KEY]: grid }],
-          { scaleMmPerSvgUnit: 1, policy: { gridMm: grid } },
-        ),
-        expected,
-        (mesh, record) => {
-          checkInvariants(mesh, record);
-          ops.forEachEdgeGroup(ops.sortFaceEdges(mesh.faces, mesh.vertexCount), (start, end) => {
-            if (end - start !== 2) throw new Error(`an edge is used ${end - start} times`);
-          });
-          expectClose(ops.meshVolume(mesh), expected.area_mm2 * 0.08);
-        },
-      );
+      expect(geometry.area * grid ** 2).toBe(materials[index]!.area_mm2);
+      const holes = g.getParts(geometry).reduce((total, part) => total + (part as g.Polygon).interiors.length, 0);
+      expect(holes).toBe(materials[index]!.holes);
+      for (const other of regions.slice(index + 1)) {
+        expect(geometry.intersection(other).area).toBe(0);
+        // Two materials that share a wall share all of its points: no T-junctions or gaps.
+        expect(sharedWallGaps(geometry, other)).toBe(0);
+      }
     });
+
+    const run = (context?: ReturnType<typeof helperContext>): ReturnType<typeof materializeMaterialMeshes> =>
+      materializeMaterialMeshes(
+        new Map(regions.map((geometry, index) => [`slot${index}`, {
+          mat_id: index, slabs: [{ geometry, height: 0.08, z_offset: 0.08 * index, [PRINT_GRID_KEY]: grid }],
+        }])),
+        { scaleFactor: 1, geometryPolicy: { gridMm: grid }, context },
+      );
+    const serial = await run();
+    const parallel = await run(helperContext(4));
+    expect([...serial.keys()]).toEqual(materials.flatMap((material, index) => (material.mesh ? [`slot${index}`] : [])));
+    expect([...parallel.keys()]).toEqual([...serial.keys()]);
+    for (const [name, { meshes: [mesh], mat_id }] of serial) {
+      const { area_mm2, mesh: record } = materials[mat_id]!;
+      const [copy] = parallel.get(name)!.meshes;
+      expect([copy.vertices, copy.faces, copy.metadata]).toEqual([mesh.vertices, mesh.faces, mesh.metadata]);
+      checkInvariants(mesh, record!);
+      expect(mesh.metadata.vector_layer_geometry).toEqual(record!.metadata);
+      ops.forEachEdgeGroup(ops.sortFaceEdges(mesh.faces, mesh.vertexCount), (start, end) => {
+        if (end - start !== 2) throw new Error(`an edge is used ${end - start} times`);
+      });
+      expectClose(ops.meshVolume(mesh), area_mm2 * 0.08);
+    }
   });
 });
+
+/** Like a compute task: payloads and results are copied as between Workers. */
+function helperContext(threads: number) {
+  return {
+    threads,
+    checkCancelled: () => undefined,
+    map: (async (_name: string, payloads: readonly MaterialPayload[]) =>
+      Promise.all(payloads.map(async (payload) => structuredClone(await buildMaterialMesh(structuredClone(payload)))))
+    ) as never,
+  };
+}
+
+/** Length of the shared boundary that is not covered by equal segments of both polygons. */
+function sharedWallGaps(a: g.Geometry, b: g.Geometry): number {
+  if (a.isEmpty || b.isEmpty) return 0; // a fully covered region has no walls
+  const shared = g.boundary(a)!.intersection(g.boundary(b)!).length;
+  const segments = (geometry: g.Geometry): Map<string, number> => {
+    const out = new Map<string, number>();
+    for (const part of g.getParts(geometry)) {
+      for (const ring of (part as g.Polygon).rings) {
+        for (let i = 2; i < ring.length; i += 2) {
+          const ends = [`${ring[i - 2]},${ring[i - 1]}`, `${ring[i]},${ring[i + 1]}`].sort().join(" ");
+          out.set(ends, Math.hypot(ring[i]! - ring[i - 2]!, ring[i + 1]! - ring[i - 1]!));
+        }
+      }
+    }
+    return out;
+  };
+  const other = segments(b);
+  let equal = 0;
+  for (const [key, length] of segments(a)) if (other.has(key)) equal += length;
+  return Math.abs(shared - equal) <= SUM_TOLERANCE * shared ? 0 : shared - equal;
+}
 
 test("degenerate ear repair", () => {
   for (const { units, faces, grid, result, error } of fixture.repairs) {
