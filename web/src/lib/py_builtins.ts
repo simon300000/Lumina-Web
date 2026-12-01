@@ -306,3 +306,17 @@ export function decimalNormalizedFixed(text: string): string | null {
 }
 
 export { isPyNumber };
+
+/** `copy.deepcopy` for JSON-like values (PyFloat is immutable and shared). */
+export function deepcopyJson<T>(value: T): T {
+  if (value === null || typeof value !== "object" || value instanceof PyFloat) return value;
+  if (Array.isArray(value)) return value.map((item) => deepcopyJson(item)) as unknown as T;
+  if (value instanceof Map) {
+    return new Map([...value.entries()].map(([key, item]) => [key, deepcopyJson(item)])) as unknown as T;
+  }
+  const copy: Record<string, unknown> = {};
+  for (const [key, item] of Object.entries(value as object)) {
+    Object.defineProperty(copy, key, { value: deepcopyJson(item), writable: true, enumerable: true, configurable: true });
+  }
+  return copy as T;
+}
