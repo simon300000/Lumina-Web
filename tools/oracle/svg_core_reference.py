@@ -3,8 +3,7 @@
 
     python svg_core_reference.py OUT_DIR [NAME=]CASES.json.gz ...
 
-Needs only NumPy and the wheel, so the same script runs on macOS and in the Linux virtual
-machine. Writes OUT_DIR/NAME (default <platform>.json.gz). Every array is stored in full and in order.
+Needs only NumPy and the wheel, so the same script runs in the arm64 and x86_64 environments. Writes OUT_DIR/NAME (default <platform>.json.gz). Every array is stored in full and in order.
 """
 import base64
 import gzip

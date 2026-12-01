@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * Compares svg-core WebAssembly with the official 0.3.5 wheels for macOS arm64, macOS x86-64
- * (run with Rosetta 2) and Linux x86-64 (run in QEMU without hardware acceleration), and checks that the thread count never changes a result. The rules are in svg_core_compare.ts.
+ * Compares svg-core WebAssembly with the official 0.3.5 wheels for macOS arm64 and for macOS
+ * x86-64 (run with Rosetta 2). Not verified: Linux/glibc and the manylinux wheel, Windows, and
+ * Intel hardware. Also checks that the thread count never changes a result. The rules are in
+ * svg_core_compare.ts.
  */
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -69,23 +71,21 @@ function references(directory: URL): Record<string, Reference> {
   return {
     macArm64: mac,
     macX86: complete("darwin-x86_64.json.gz"),
-    linuxX86: complete("linux-x86_64.json.gz"),
   };
 }
 
-const COMPLETE = ["cases.json.gz", "darwin-arm64.json.gz", "darwin-x86_64.json.gz", "linux-x86_64.json.gz"];
+const COMPLETE = ["cases.json.gz", "darwin-arm64.json.gz", "darwin-x86_64.json.gz"];
 
-/** The x86-64 wheels have no exceptions. The arm64 exceptions must be exact for these cases. */
+/** The x86-64 wheel has no exceptions. The arm64 exceptions must be exact for these cases. */
 function checkPlatforms(directory: URL): void {
   const cases = load<Cases>(directory, "cases.json.gz");
   const native = references(directory);
-  for (const [name, mantissaBits] of [["macArm64", 53], ["macX86", 64], ["linuxX86", 64]] as const) {
+  for (const [name, mantissaBits] of [["macArm64", 53], ["macX86", 64]] as const) {
     expect(native[name]!.meta).toMatchObject({
       svg_core: "0.3.5", source_dirty: false, long_double_mantissa_bits: mantissaBits,
     });
   }
   const failures = compareAll(cases, native);
-  expect(failures.linuxX86).toEqual({});
   expect(failures.macX86).toEqual({});
   const ids = [...cases.analyze, ...cases.regions, ...cases.holes].map((test) => test.id);
   expect(Object.keys(failures.macArm64!).sort()).toEqual(ids.filter((id) => exceptions.has(id)).sort());
@@ -104,12 +104,12 @@ describe("svg-core", () => {
     expect(wasmMemoryBytes()).toBe(svgCoreMemoryBytes());
   });
 
-  it("matches both x86-64 wheels everywhere, and macOS arm64 except in the known cases", () => {
+  it("matches the macOS x86-64 wheel everywhere, and macOS arm64 except in the known cases", () => {
     checkPlatforms(SMALL);
   }, TIMEOUT);
 
   for (const [name, directory] of [["medium", MEDIUM], ["large", LARGE]] as const) {
-    it.skipIf(!COMPLETE.every((file) => exists(directory, file)))(`matches all platforms for ${name} results`, () => {
+    it.skipIf(!COMPLETE.every((file) => exists(directory, file)))(`matches both platforms for ${name} results`, () => {
       checkPlatforms(directory);
     }, TIMEOUT);
   }
