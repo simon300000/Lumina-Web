@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 // Near-boundary and boundary cases for np.isclose and np.allclose with numpy.float64 scalars against Python floats,
 // for web/src/lib/np_math.ts, added to np_math_scalar.test.ts after that test had passed. Reference data:
 // tests/fixtures/numerics/math/scalar_boundary/, made by tools/oracle/gen_numerics_math_scalar_boundary.py with
