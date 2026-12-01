@@ -4,6 +4,10 @@
 // Limits, set before any result of the port had been written or seen. Nothing here may be loosened.
 // - Distances: exactly equal (float64_basic_ops, max_abs 0). NaN and infinities must be in the same
 //   places. The wheel's function has no fused multiply-add, unlike its KDTree. x86_64 is not compared.
+//
+// Added before cdist() and argpartitionRows() had been run together (each already had its own results):
+// - _top_k_candidate_rows_blockwise() of material_cache.py: indices and their order (E), and exactly
+//   equal distances.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { cdist } from '../../src/lib/cdist.ts';

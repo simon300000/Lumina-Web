@@ -7,12 +7,15 @@ Every sample is synthetic. Writes tests/fixtures/numerics/label/:
   inputs.npz     inputs (the "formula" case is computed in both languages)
   expected.npz   complete results of the small cases
   cases.json     the cases and SHA-256 digests of all results
+  topk.npz, topk.json   cdist and argpartition together, as material_cache.py uses them
 """
 from __future__ import annotations
 
 from typing import Any
 
+import cv2
 import numpy as np
+from core.material_cache import _top_k_candidate_rows_blockwise
 from oracle_common import FIXTURES, array_digest, deterministic, save_json, save_npz, write_manifest
 from scipy import ndimage, sparse
 from scipy.spatial.distance import cdist
@@ -184,4 +187,38 @@ save_npz(OUT / "expected.npz", **expected)
 save_json(OUT / "cases.json", {
     "label": label_cases, "gaps": gap_bounds, "graph": graph_cases, "cdist": cdist_cases, "edt": edt_cases,
 })
+
+# ------------------------------------------------------ cdist + argpartition
+
+topk_arrays: dict[str, np.ndarray] = {}
+topk_cases: list[dict[str, Any]] = []
+
+
+def add_topk(name: str, targets: np.ndarray, candidates: np.ndarray, ks: list[int]) -> None:
+    topk_arrays[name + ".targets"] = targets
+    topk_arrays[name + ".candidates"] = candidates
+    for k in ks:
+        index, distance = _top_k_candidate_rows_blockwise(target_lab=targets, candidate_lab=candidates, top_k=k)
+        topk_cases.append({
+            "name": name, "k": k, "shape": list(index.shape),
+            "i": array_digest(index.astype(np.int32)), "d": array_digest(distance),
+        })
+
+
+def lab(n: int) -> np.ndarray:
+    rgb = rng.integers(0, 256, (1, n, 3), dtype=np.uint8)
+    return cv2.cvtColor((rgb / np.float32(255)).astype(np.float32), cv2.COLOR_RGB2LAB).reshape(-1, 3)
+
+
+add_topk("lab", lab(24), lab(1500), [1, 8, 64, 1499, 1500, 1600])
+add_topk("integers", rng.integers(0, 20, (24, 3)).astype(np.float64),
+         rng.integers(0, 20, (1200, 3)).astype(np.float64), [1, 8, 64, 600])
+bases = rng.uniform(0.1, 3, (60, 3))
+orders = ([0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0])
+near = np.concatenate([sign * bases[:, order] for sign in (1, -1) for order in orders])
+add_topk("near_ties", np.array([[0.0, 0.0, 0.0], [0.1, 0.1, 0.1]]), near, [1, 8, 64, 300])
+add_topk("near_ties_shifted", np.full((1, 3), 50.3), near + 50.3, [1, 8, 64, 300])
+
+save_npz(OUT / "topk.npz", **topk_arrays)
+save_json(OUT / "topk.json", topk_cases)
 write_manifest(OUT, source="Synthetic data; results from SciPy 1.18.1 (macOS arm64 wheel)", license="AGPL-3.0-only")
