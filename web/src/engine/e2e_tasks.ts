@@ -44,6 +44,41 @@ const tasks = {
     await new Promise(() => undefined);
     return writer.path;
   },
+  /** Counts several times at once. `abort` makes each transaction fail after its write. */
+  "e2e.stats": async () => {
+    const { Stats } = await import("../utils/stats");
+    return async (payload: { key: string; count: number; abort?: boolean }) => {
+      const prototype = IDBObjectStore.prototype;
+      const put = prototype.put;
+      if (payload.abort) {
+        prototype.put = function (this: IDBObjectStore, ...args: Parameters<typeof put>) {
+          const request = put.apply(this, args);
+          this.transaction.abort();
+          return request;
+        };
+      }
+      try {
+        const values = await Promise.all(Array.from({ length: payload.count }, () => Stats.increment(payload.key)));
+        // Each Worker has its own time origin. It tells the Workers apart.
+        return { values, script: globalThis.location?.href ?? "", started: performance.timeOrigin };
+      } finally {
+        prototype.put = put;
+      }
+    };
+  },
+  /** The same from helper Workers. */
+  "e2e.statsMap": async () => async (
+    payload: { key: string; count: number; parts: number },
+    context: TaskContext,
+  ): Promise<{ threads: number; values: number[]; scripts: string[] }> => {
+    const parts = Array.from({ length: payload.parts }, () => ({ key: payload.key, count: payload.count }));
+    const results = await context.map("e2e.stats", parts);
+    return {
+      threads: context.threads,
+      values: results.flatMap((result) => result.values),
+      scripts: results.map((result) => result.script),
+    };
+  },
 };
 
 export const e2eTasks = (__LUMINA_E2E__ ? tasks : {}) as typeof tasks;
