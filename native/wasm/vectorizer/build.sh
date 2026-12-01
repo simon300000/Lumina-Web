@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Builds the image-to-SVG module. Usage: build.sh [wasm|native|wasm-upstream]
 #   wasm           build/wasm/vectorizer/vectorizer.{js,wasm} (default)
-#   native         the same sources and flags for this computer (shared library, for comparison)
+#   native         the same sources with this computer's default compiler options (shared library)
 #   wasm-upstream  wasm from the unmodified 0.2.0 sources, to test that our changes keep the output
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
@@ -44,21 +44,33 @@ fetch potrace-1.16.tar.gz https://potrace.sourceforge.net/download/1.16/potrace-
 fetch lcms2-2.19.tar.gz https://github.com/mm2/Little-CMS/releases/download/lcms2.19/lcms2-2.19.tar.gz \
   49e7e134e4299733dd0eda434fa468997a28ab3d33fa397c642b03644f552216 "$deps/lcms2"
 
-# No FMA contraction, fast-math, SIMD or threads: the result only depends on the input.
+# No threads or relaxed SIMD: the result only depends on the input. The wasm builds use the same
+# multiply-add rounding and SIMD steps as the macOS arm64 wheel (see native/wasm/opencv).
 # Without posix_memalign, a freed image leaves a gap that the next image of that size fits into.
-flags="-ffp-contract=off -fno-fast-math -ffile-prefix-map=$root=."
-if [ "$target" = wasm ]; then flags="$flags -fwasm-exceptions"; fi
+opencv_wasm="$root/native/wasm/opencv"
+flags="-fno-fast-math -ffile-prefix-map=$root=."
+launcher=()
+if [ "$target" = wasm ]; then
+  flags="$flags -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1 -msimd128"
+  launcher=("-DCMAKE_C_COMPILER_LAUNCHER=$opencv_wasm/compile.sh" "-DCMAKE_CXX_COMPILER_LAUNCHER=$opencv_wasm/compile.sh")
+fi
 common=(-G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags")
 
 # OpenCV and libjpeg-turbo are built once, and again from scratch when this script changes.
-stamp="$(shasum -a 256 "$here/build.sh" | cut -d' ' -f1)"
+stamp="$(cat "$here/build.sh" "$opencv_wasm/compile.sh" "$opencv_wasm"/patches/*.patch "$here"/patches/*.patch | shasum -a 256 | cut -d' ' -f1)"
 if [ "$(cat "$deps/opencv-install/.complete" 2>/dev/null || true)" != "$stamp" ]; then
-  rm -rf "$deps/opencv" "$deps/opencv-install"
-  $configure -S third_party/opencv4 -B "$deps/opencv" "${common[@]}" \
+  rm -rf "$deps/opencv" "$deps/opencv-install" "$deps/opencv-source"
+  mkdir -p "$deps/opencv-source"
+  git -C third_party/opencv4 archive HEAD -- CMakeLists.txt LICENSE cmake include 3rdparty hal apps platforms doc data \
+    samples modules/core modules/imgproc | tar -x -C "$deps/opencv-source"
+  if [ "$target" = wasm ]; then
+    for patch in "$opencv_wasm"/patches/*.patch "$here"/patches/*.patch; do patch -s -p1 -d "$deps/opencv-source" < "$patch"; done
+  fi
+  $configure -S "$deps/opencv-source" -B "$deps/opencv" "${common[@]}" ${launcher[@]+"${launcher[@]}"} \
     -DCMAKE_INSTALL_PREFIX="$deps/opencv-install" -DOPENCV_DOWNLOAD_PATH="$deps/opencv-downloads" \
-    -DOPENCV_CONFIG_INSTALL_PATH=cmake -DOPENCV_TIMESTAMP=none \
+    -DOPENCV_CONFIG_INSTALL_PATH=cmake -DOPENCV_TIMESTAMP=none -DOPENCV_VCSVERSION=4.13.0 \
     -DBUILD_LIST=core,imgproc -DBUILD_SHARED_LIBS=OFF -DENABLE_PIC=$([ "$target" = native ] && echo ON || echo OFF) \
-    -DCPU_BASELINE= -DCPU_DISPATCH= -DCV_ENABLE_INTRINSICS=OFF -DCV_DISABLE_OPTIMIZATION=OFF \
+    -DCPU_BASELINE= -DCPU_DISPATCH= -DCV_ENABLE_INTRINSICS=ON \
     -DOPENCV_ENABLE_MEMALIGN=OFF -DCV_TRACE=OFF -DENABLE_CCACHE=OFF -DENABLE_PRECOMPILED_HEADERS=OFF \
     -DOPENCV_DISABLE_FILESYSTEM_SUPPORT=ON \
     -DWITH_PTHREADS_PF=OFF -DWITH_TBB=OFF -DWITH_OPENMP=OFF -DWITH_GCD=OFF -DWITH_HPX=OFF \
@@ -84,14 +96,13 @@ if [ "$(cat "$deps/opencv-install/.complete" 2>/dev/null || true)" != "$stamp" ]
   cmake --build "$deps/jpeg" -j "$jobs" --target install >> "$deps/jpeg-build.log"
   echo "$stamp" > "$deps/opencv-install/.complete"
 fi
-check_submodule third_party/opencv4 "$OPENCV_REVISION" # the build must not write into the source
 
 source="$root/native/neroued_vectorizer"
 if [ "$variant" = wasm-upstream ]; then
   source="$work/source"; rm -rf "$source"; mkdir -p "$source"
   git archive "$NV_REVISION" | tar -x -C "$source"
 fi
-$configure -S "$here" -B "$work/build" "${common[@]}" \
+$configure -S "$here" -B "$work/build" "${common[@]}" ${launcher[@]+"${launcher[@]}"} \
   -DNV_SOURCE_DIR="$source" -DCLIPPER2_DIR="$root/third_party/Clipper2" \
   -DPOTRACE_DIR="$deps/potrace" -DLCMS2_DIR="$deps/lcms2" -DJPEG_DIR="$deps/jpeg-install" \
   -DOPENCV_CONFIG_DIR="$deps/opencv-install/cmake" > "$work/configure.log"

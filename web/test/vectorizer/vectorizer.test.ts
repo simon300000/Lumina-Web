@@ -2,6 +2,7 @@
 // The vectorizer WebAssembly module: comparison with the desktop wheel, repeatability and memory.
 // The comparison limits are in metrics.ts; they were fixed before the first Web result.
 
+import { appendFileSync } from "node:fs";
 import { beforeAll, describe, expect, test, vi } from "vitest";
 import {
   type VectorizerImage, type VectorizerModule, checkVectorizerMemory, estimateVectorizerMemory, workingSize,
@@ -10,6 +11,8 @@ import { DEFAULTS, loadCases, loadImages, loadUpstreamVectorizer, loadVectorizer
 import { type Difference, LIMITS, compare, initRenderer, pathStats } from "./metrics";
 
 const TIMEOUT = 120_000;
+/** VECTORIZER_REPORT=<file> records the measured differences and memory, one JSON object per line. */
+const report = (value: object) => appendFileSync(process.env.VECTORIZER_REPORT!, JSON.stringify(value) + "\n");
 const cases = loadCases();
 const images = loadImages();
 let module: VectorizerModule;
@@ -32,7 +35,7 @@ describe("comparison with the 0.2.0 wheel", () => {
       return difference[key] <= limit ? [] : [`${key}: ${difference[key]} > ${limit}`];
     });
     if (process.env.VECTORIZER_REPORT) {
-      console.log(JSON.stringify({ name: `${image} ${JSON.stringify(params)}`, same: expected.svg === actual.svg, difference, desktop }));
+      report({ name: `${image} ${JSON.stringify(params)}`, same: expected.svg === actual.svg, difference, desktop });
     }
     expect(failures).toEqual([]);
 
@@ -122,7 +125,7 @@ describe("memory", () => {
     vectorize(fresh, plainImage(width, height, channels), params);
     const peak = fresh.HEAPU8.buffer.byteLength;
     const estimate = estimateVectorizerMemory({ width, height, channels }, { ...DEFAULTS, ...params });
-    if (process.env.VECTORIZER_REPORT) console.log(width, height, channels, params, { peak, estimate });
+    if (process.env.VECTORIZER_REPORT) report({ width, height, channels, params, peak, estimate });
     expect(estimate).toBeGreaterThanOrEqual(peak);
     expect(estimate).toBeLessThanOrEqual(peak * 1.25 + 2 ** 24);
   }, TIMEOUT);

@@ -1,0 +1,6406 @@
+{
+ "defaults": {
+  "defaults": {
+   "num_colors": 0,
+   "smoothness": 0.5,
+   "detail_level": -1.0,
+   "svg_enable_stroke": true,
+   "svg_stroke_width": 0.5,
+   "thin_line_max_radius": 2.5,
+   "enable_coverage_fix": true,
+   "min_coverage_ratio": 0.998,
+   "smoothing_spatial": 15.0,
+   "smoothing_color": 25.0,
+   "max_working_pixels": 3000000,
+   "slic_region_size": 20,
+   "edge_sensitivity": 0.8,
+   "refine_passes": 6,
+   "enable_antialias_detect": false,
+   "aa_tolerance": 10.0,
+   "curve_fit_error": 0.8,
+   "contour_simplify": 0.45,
+   "merge_segment_tolerance": 0.05,
+   "min_region_area": 50,
+   "max_merge_color_dist": 200.0,
+   "min_contour_area": 10.0,
+   "min_hole_area": 4.0
+  }
+ },
+ "cases": [
+  {
+   "params": null,
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "Invalid vectorizer parameters JSON. Check the form value and try again."
+   },
+   "worker_params": null
+  },
+  {
+   "params": "[]",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "params must be a JSON object"
+   },
+   "worker_params": null
+  },
+  {
+   "params": "null",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "params must be a JSON object"
+   },
+   "worker_params": null
+  },
+  {
+   "params": "1",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "params must be a JSON object"
+   },
+   "worker_params": null
+  },
+  {
+   "params": "\"x\"",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "params must be a JSON object"
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"unknown\": 1}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"num_colors\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer",
+      "type": "int_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 1,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"num_colors\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be a valid integer, got a number with a fractional part",
+      "type": "int_from_float"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 1,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"num_colors\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be less than or equal to 256",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": 0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"num_colors\": 256}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 256,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"num_colors\": -1}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": 257}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be less than or equal to 256",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothness\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothness"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothness\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 1.0,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothness\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothness"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothness\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 1.0,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothness\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothness"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothness\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothness"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothness\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothness"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothness\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.0,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothness\": 1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 1.0,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothness\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothness"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothness\": 2.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothness"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"detail_level\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "detail_level"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"detail_level\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": 1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"detail_level\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "detail_level"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"detail_level\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": 1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"detail_level\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "detail_level"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"detail_level\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "detail_level"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"detail_level\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "detail_level"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"detail_level\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"detail_level\": 1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": 1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"detail_level\": -2.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "detail_level"
+      ],
+      "msg": "Input should be greater than or equal to -1",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"detail_level\": 2.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "detail_level"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_enable_stroke\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_enable_stroke"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input",
+      "type": "bool_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_enable_stroke\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"svg_enable_stroke\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_enable_stroke"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_enable_stroke\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"svg_enable_stroke\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_enable_stroke"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_enable_stroke\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_enable_stroke"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_enable_stroke\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_enable_stroke"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input",
+      "type": "bool_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_stroke_width\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_stroke_width"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_stroke_width\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 1.0,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"svg_stroke_width\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 1.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"svg_stroke_width\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 1.0,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"svg_stroke_width\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_stroke_width"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_stroke_width\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_stroke_width"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_stroke_width\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_stroke_width"
+      ],
+      "msg": "Input should be less than or equal to 20",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_stroke_width\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.0,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"svg_stroke_width\": 20.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 20.0,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"svg_stroke_width\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_stroke_width"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"svg_stroke_width\": 21.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "svg_stroke_width"
+      ],
+      "msg": "Input should be less than or equal to 20",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"thin_line_max_radius\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "thin_line_max_radius"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"thin_line_max_radius\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 1.0,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"thin_line_max_radius\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 1.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"thin_line_max_radius\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 1.0,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"thin_line_max_radius\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "thin_line_max_radius"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"thin_line_max_radius\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "thin_line_max_radius"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"thin_line_max_radius\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "thin_line_max_radius"
+      ],
+      "msg": "Input should be less than or equal to 10",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"thin_line_max_radius\": 0.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 0.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"thin_line_max_radius\": 10.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 10.0,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"thin_line_max_radius\": -0.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "thin_line_max_radius"
+      ],
+      "msg": "Input should be greater than or equal to 0.5",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"thin_line_max_radius\": 11.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "thin_line_max_radius"
+      ],
+      "msg": "Input should be less than or equal to 10",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_coverage_fix\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_coverage_fix"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input",
+      "type": "bool_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_coverage_fix\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"enable_coverage_fix\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_coverage_fix"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_coverage_fix\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"enable_coverage_fix\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_coverage_fix"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_coverage_fix\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_coverage_fix"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_coverage_fix\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_coverage_fix"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input",
+      "type": "bool_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_coverage_ratio\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_coverage_ratio"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_coverage_ratio\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 1.0,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_coverage_ratio\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_coverage_ratio"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_coverage_ratio\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 1.0,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_coverage_ratio\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_coverage_ratio"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_coverage_ratio\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_coverage_ratio"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_coverage_ratio\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_coverage_ratio"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_coverage_ratio\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.0,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_coverage_ratio\": 1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 1.0,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_coverage_ratio\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_coverage_ratio"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_coverage_ratio\": 2.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_coverage_ratio"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_spatial\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_spatial"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_spatial\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 1.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_spatial\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 1.5,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_spatial\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 1.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_spatial\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_spatial"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_spatial\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_spatial"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_spatial\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_spatial"
+      ],
+      "msg": "Input should be less than or equal to 50",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_spatial\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 0.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_spatial\": 50.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 50.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_spatial\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_spatial"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_spatial\": 51.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_spatial"
+      ],
+      "msg": "Input should be less than or equal to 50",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_color\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_color"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_color\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 1.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_color\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 1.5,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_color\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 1.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_color\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_color"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_color\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_color"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_color\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_color"
+      ],
+      "msg": "Input should be less than or equal to 80",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_color\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 0.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_color\": 80.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 80.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"smoothing_color\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_color"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"smoothing_color\": 81.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "smoothing_color"
+      ],
+      "msg": "Input should be less than or equal to 80",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer",
+      "type": "int_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be greater than or equal to 100000",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be a valid integer, got a number with a fractional part",
+      "type": "int_from_float"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be greater than or equal to 100000",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be less than or equal to 100000000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": 100000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 100000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"max_working_pixels\": 100000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 100000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"max_working_pixels\": 99999}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be greater than or equal to 100000",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_working_pixels\": 100000001}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_working_pixels"
+      ],
+      "msg": "Input should be less than or equal to 100000000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer",
+      "type": "int_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be greater than or equal to 5",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be a valid integer, got a number with a fractional part",
+      "type": "int_from_float"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be greater than or equal to 5",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be less than or equal to 100",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": 5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 5,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"slic_region_size\": 100}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 100,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"slic_region_size\": 4}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be greater than or equal to 5",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"slic_region_size\": 101}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "slic_region_size"
+      ],
+      "msg": "Input should be less than or equal to 100",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"edge_sensitivity\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "edge_sensitivity"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"edge_sensitivity\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 1.0,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"edge_sensitivity\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "edge_sensitivity"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"edge_sensitivity\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 1.0,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"edge_sensitivity\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "edge_sensitivity"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"edge_sensitivity\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "edge_sensitivity"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"edge_sensitivity\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "edge_sensitivity"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"edge_sensitivity\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.0,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"edge_sensitivity\": 1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 1.0,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"edge_sensitivity\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "edge_sensitivity"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"edge_sensitivity\": 2.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "edge_sensitivity"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"refine_passes\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "refine_passes"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer",
+      "type": "int_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"refine_passes\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 1,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"refine_passes\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "refine_passes"
+      ],
+      "msg": "Input should be a valid integer, got a number with a fractional part",
+      "type": "int_from_float"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"refine_passes\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 1,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"refine_passes\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "refine_passes"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"refine_passes\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "refine_passes"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"refine_passes\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "refine_passes"
+      ],
+      "msg": "Input should be less than or equal to 20",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"refine_passes\": 0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 0,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"refine_passes\": 20}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 20,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"refine_passes\": -1}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "refine_passes"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"refine_passes\": 21}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "refine_passes"
+      ],
+      "msg": "Input should be less than or equal to 20",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_antialias_detect\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_antialias_detect"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input",
+      "type": "bool_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_antialias_detect\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": true,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"enable_antialias_detect\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_antialias_detect"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_antialias_detect\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": true,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"enable_antialias_detect\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_antialias_detect"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_antialias_detect\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_antialias_detect"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"enable_antialias_detect\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "enable_antialias_detect"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input",
+      "type": "bool_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"aa_tolerance\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "aa_tolerance"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"aa_tolerance\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 1.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"aa_tolerance\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 1.5,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"aa_tolerance\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 1.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"aa_tolerance\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "aa_tolerance"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"aa_tolerance\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "aa_tolerance"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"aa_tolerance\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "aa_tolerance"
+      ],
+      "msg": "Input should be less than or equal to 50",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"aa_tolerance\": 1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 1.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"aa_tolerance\": 50.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 50.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"aa_tolerance\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "aa_tolerance"
+      ],
+      "msg": "Input should be greater than or equal to 1",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"aa_tolerance\": 51.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "aa_tolerance"
+      ],
+      "msg": "Input should be less than or equal to 50",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"curve_fit_error\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "curve_fit_error"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"curve_fit_error\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 1.0,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"curve_fit_error\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 1.5,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"curve_fit_error\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 1.0,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"curve_fit_error\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "curve_fit_error"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"curve_fit_error\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "curve_fit_error"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"curve_fit_error\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "curve_fit_error"
+      ],
+      "msg": "Input should be less than or equal to 5",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"curve_fit_error\": 0.1}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.1,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"curve_fit_error\": 5.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 5.0,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"curve_fit_error\": -0.9}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "curve_fit_error"
+      ],
+      "msg": "Input should be greater than or equal to 0.1",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"curve_fit_error\": 6.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "curve_fit_error"
+      ],
+      "msg": "Input should be less than or equal to 5",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"contour_simplify\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "contour_simplify"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"contour_simplify\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 1.0,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"contour_simplify\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 1.5,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"contour_simplify\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 1.0,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"contour_simplify\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "contour_simplify"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"contour_simplify\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "contour_simplify"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"contour_simplify\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "contour_simplify"
+      ],
+      "msg": "Input should be less than or equal to 2",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"contour_simplify\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.0,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"contour_simplify\": 2.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 2.0,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"contour_simplify\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "contour_simplify"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"contour_simplify\": 3.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "contour_simplify"
+      ],
+      "msg": "Input should be less than or equal to 2",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be less than or equal to 0.5",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be less than or equal to 0.5",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be less than or equal to 0.5",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be less than or equal to 0.5",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.0,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": 0.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.5,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"merge_segment_tolerance\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "merge_segment_tolerance"
+      ],
+      "msg": "Input should be less than or equal to 0.5",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_region_area\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_region_area"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer",
+      "type": "int_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_region_area\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 1,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_region_area\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_region_area"
+      ],
+      "msg": "Input should be a valid integer, got a number with a fractional part",
+      "type": "int_from_float"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_region_area\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 1,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_region_area\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_region_area"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_region_area\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_region_area"
+      ],
+      "msg": "Input should be a valid integer",
+      "type": "int_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_region_area\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_region_area"
+      ],
+      "msg": "Input should be less than or equal to 1000000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_region_area\": 0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 0,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_region_area\": 1000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 1000000,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_region_area\": -1}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_region_area"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_region_area\": 1000001}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_region_area"
+      ],
+      "msg": "Input should be less than or equal to 1000000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_merge_color_dist\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_merge_color_dist"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_merge_color_dist\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 1.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"max_merge_color_dist\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 1.5,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"max_merge_color_dist\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 1.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"max_merge_color_dist\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_merge_color_dist"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_merge_color_dist\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_merge_color_dist"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_merge_color_dist\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_merge_color_dist"
+      ],
+      "msg": "Input should be less than or equal to 2000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_merge_color_dist\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 0.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"max_merge_color_dist\": 2000.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 2000.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"max_merge_color_dist\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_merge_color_dist"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"max_merge_color_dist\": 2001.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "max_merge_color_dist"
+      ],
+      "msg": "Input should be less than or equal to 2000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_contour_area\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_contour_area"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_contour_area\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 1.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_contour_area\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 1.5,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_contour_area\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 1.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_contour_area\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_contour_area"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_contour_area\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_contour_area"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_contour_area\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_contour_area"
+      ],
+      "msg": "Input should be less than or equal to 1000000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_contour_area\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 0.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_contour_area\": 1000000.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 1000000.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{\"min_contour_area\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_contour_area"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_contour_area\": 1000001.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_contour_area"
+      ],
+      "msg": "Input should be less than or equal to 1000000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_hole_area\": \"x\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_hole_area"
+      ],
+      "msg": "Input should be a valid number, unable to parse string as a number",
+      "type": "float_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_hole_area\": \"1\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 1.0
+   }
+  },
+  {
+   "params": "{\"min_hole_area\": 1.5}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 1.5
+   }
+  },
+  {
+   "params": "{\"min_hole_area\": true}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 1.0
+   }
+  },
+  {
+   "params": "{\"min_hole_area\": null}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_hole_area"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_hole_area\": []}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_hole_area"
+      ],
+      "msg": "Input should be a valid number",
+      "type": "float_type"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_hole_area\": 1000000000000}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_hole_area"
+      ],
+      "msg": "Input should be less than or equal to 100000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_hole_area\": 0.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 0.0
+   }
+  },
+  {
+   "params": "{\"min_hole_area\": 100000.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 100000.0
+   }
+  },
+  {
+   "params": "{\"min_hole_area\": -1.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_hole_area"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"min_hole_area\": 100001.0}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "min_hole_area"
+      ],
+      "msg": "Input should be less than or equal to 100000",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": -1, \"smoothness\": 2, \"svg_enable_stroke\": \"maybe\"}",
+   "filename": "a.png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be greater than or equal to 0",
+      "type": "greater_than_equal"
+     },
+     {
+      "loc": [
+       "smoothness"
+      ],
+      "msg": "Input should be less than or equal to 1",
+      "type": "less_than_equal"
+     },
+     {
+      "loc": [
+       "svg_enable_stroke"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input",
+      "type": "bool_parsing"
+     }
+    ]
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{}",
+   "filename": "a.svg",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": {
+     "code": "vectorizer_svg_input",
+     "message": "SVG 已经是矢量图，请在「图像转换」中直接上传。 / SVG is already a vector format. Upload this file directly in Converter."
+    }
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{}",
+   "filename": "A.SVG",
+   "content_type": "application/octet-stream",
+   "status": 422,
+   "body": {
+    "detail": {
+     "code": "vectorizer_svg_input",
+     "message": "SVG 已经是矢量图，请在「图像转换」中直接上传。 / SVG is already a vector format. Upload this file directly in Converter."
+    }
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{}",
+   "filename": "a.png",
+   "content_type": "image/svg+xml",
+   "status": 422,
+   "body": {
+    "detail": {
+     "code": "vectorizer_svg_input",
+     "message": "SVG 已经是矢量图，请在「图像转换」中直接上传。 / SVG is already a vector format. Upload this file directly in Converter."
+    }
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{}",
+   "filename": "a.png",
+   "content_type": "Image/SVG+XML; charset=utf-8",
+   "status": 422,
+   "body": {
+    "detail": {
+     "code": "vectorizer_svg_input",
+     "message": "SVG 已经是矢量图，请在「图像转换」中直接上传。 / SVG is already a vector format. Upload this file directly in Converter."
+    }
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{}",
+   "filename": "a",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。"
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{}",
+   "filename": "a.txt",
+   "content_type": "text/plain",
+   "status": 422,
+   "body": {
+    "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。"
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{}",
+   "filename": "a.PNG",
+   "content_type": "image/png",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{}",
+   "filename": "a.jfif",
+   "content_type": "image/jpeg",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{}",
+   "filename": "a.webp",
+   "content_type": "image/webp",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{}",
+   "filename": "a.bmp",
+   "content_type": "",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{}",
+   "filename": "a.tiff",
+   "content_type": "image/tiff",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{}",
+   "filename": "a.gif",
+   "content_type": "image/gif",
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": {
+    "num_colors": 0,
+    "smoothness": 0.5,
+    "detail_level": -1.0,
+    "svg_enable_stroke": true,
+    "svg_stroke_width": 0.5,
+    "thin_line_max_radius": 2.5,
+    "enable_coverage_fix": true,
+    "min_coverage_ratio": 0.998,
+    "smoothing_spatial": 15.0,
+    "smoothing_color": 25.0,
+    "max_working_pixels": 3000000,
+    "slic_region_size": 20,
+    "edge_sensitivity": 0.8,
+    "refine_passes": 6,
+    "enable_antialias_detect": false,
+    "aa_tolerance": 10.0,
+    "curve_fit_error": 0.8,
+    "contour_simplify": 0.45,
+    "merge_segment_tolerance": 0.05,
+    "min_region_area": 50,
+    "max_merge_color_dist": 200.0,
+    "min_contour_area": 10.0,
+    "min_hole_area": 4.0
+   }
+  },
+  {
+   "params": "{}",
+   "filename": ".png",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。"
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{}",
+   "filename": "a.png.exe",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。"
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{",
+   "filename": "a.svg",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": "Invalid vectorizer parameters JSON. Check the form value and try again."
+   },
+   "worker_params": null
+  },
+  {
+   "params": "{\"num_colors\": 999}",
+   "filename": "a.txt",
+   "content_type": "image/png",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "num_colors"
+      ],
+      "msg": "Input should be less than or equal to 256",
+      "type": "less_than_equal"
+     }
+    ]
+   },
+   "worker_params": null
+  }
+ ],
+ "worker_errors": {
+  "ValueError": {
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": null
+  },
+  "TypeError": {
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": null
+  },
+  "KeyError": {
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": null
+  },
+  "OSError": {
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": null
+  },
+  "RuntimeError": {
+   "status": 500,
+   "body": {
+    "detail": "Vectorization failed. Check server logs for details."
+   },
+   "worker_params": null
+  }
+ }
+}

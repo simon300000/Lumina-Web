@@ -3,7 +3,7 @@
 Every reference runs in a new process, like the macOS desktop worker (one task per child), so
 k-means starts from OpenCV's initial RNG state. Variants show how far the desktop
 program is from itself: Windows and Linux keep a worker for 20 tasks, so k-means can start from a
-later RNG state. ``variants`` are the 2nd, 5th and 20th run of the same image in one process.
+later RNG state. ``variants`` has a later run of the same image in one process, if it differs.
 
 Options:
   --repeat  also repeat every reference with 1, 2, 8 and 18 OpenCV threads, 5 times each, and
@@ -20,7 +20,6 @@ import tempfile
 from pathlib import Path
 
 OUT_NAME = "vectorizer"
-VARIANT_RUNS = (2, 5, 20)
 
 
 def worker() -> None:
@@ -210,7 +209,7 @@ def cases() -> list[dict]:
                     "params": {"num_colors": colors}})
     out += [
         {"name": "line_art-2-colors", "image": "line_art", "params": {"num_colors": 2}},
-        {"name": "line_art-8-colors", "image": "line_art", "params": {"num_colors": 8}},
+        {"name": "icon-3-colors", "image": "icon", "params": {"num_colors": 3}},
         # Fewer superpixels than colors: k-means on every pixel.
         {"name": "logo-pixel-kmeans", "image": "logo",
          "params": {"num_colors": 24, "slic_region_size": 100, "smoothing_spatial": 0.0}},
@@ -241,14 +240,12 @@ def main() -> None:
 
         result = []
         for case in cases():
-            # One later run is enough for the slow image, for large files and for parameter limits.
-            later = VARIANT_RUNS[:1] if case["image"] in ("large", "noise", "voronoi") else VARIANT_RUNS
-            if case["params"]:
-                later = VARIANT_RUNS[1:2]
-            runs = run(paths[case["image"]], case["params"], (1, *later))
+            # The 5th run shows the spread. The large image is slow, so it uses the 2nd.
+            later = 2 if case["image"] == "large" else 5
+            runs = run(paths[case["image"]], case["params"], (1, later))
             # Identical variants are left out.
             result.append({**case, "expected": runs["1"],
-                           "variants": [runs[str(i)] for i in later if runs[str(i)] != runs["1"]]})
+                           "variants": [runs[str(later)]] if runs[str(later)] != runs["1"] else []})
             print(case["name"], runs["1"]["num_shapes"], runs["1"]["num_colors"], flush=True)
     default = next(c for c in result if c["name"] == "logo")["expected"]["svg"]
     out.mkdir(parents=True, exist_ok=True)
