@@ -32,6 +32,8 @@ These packages are not part of the published site.
 
 The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
 
+The Python oracle environment is only used to generate reference data.
+
 | Component | Source and version | License |
 |---|---|---|
 | Python oracle packages | PyPI; exact files and SHA-256 in [tools/oracle/pylock.toml](tools/oracle/pylock.toml) and [tools/oracle/build-constraints.txt](tools/oracle/build-constraints.txt) | Each package's own license, as stated in its metadata. Copyleft: fatcat-metadata and lumina-svg-core (AGPL-3.0-only), neroued-3mf (AGPL-3.0-or-later), neroued-vectorizer (GPL-3.0-or-later), certifi and hypothesis (MPL-2.0). The resvg_py metadata states no license. |
