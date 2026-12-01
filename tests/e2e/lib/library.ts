@@ -10,8 +10,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { expect, test as base } from "@playwright/test";
-import { REPO_DIR, Site } from "../fixtures";
+import { REPO_DIR, Site, expect, test as base } from "../fixtures";
 
 export interface Outcome {
   value?: any;
@@ -23,8 +22,7 @@ export type Run = (module: string, name: string, ...args: unknown[]) => Promise<
 
 export const test = base.extend<{ run: Run }, { library: Site }>({
   library: [
-    // eslint-disable-next-line no-empty-pattern
-    async ({}, use, workerInfo) => {
+    async ({ localProxy }, use, workerInfo) => {
       // Every Playwright worker builds its own copy. This is not part of the site.
       const directory = join(REPO_DIR, "build/e2e-lib", String(workerInfo.workerIndex));
       const options = ["--config", "../tests/e2e/lib/vite.config.ts", "--outDir", directory, "--emptyOutDir"];
@@ -34,6 +32,7 @@ export const test = base.extend<{ run: Run }, { library: Site }>({
       });
       const site = new Site(directory);
       await site.start();
+      localProxy.allowedPorts.add(Number(new URL(site.url).port));
       await use(site);
       await site.stop();
     },
