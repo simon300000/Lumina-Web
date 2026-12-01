@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
-  BadZipFile, EOFError, KeyError, LookupError, NotImplementedError, RuntimeError, UnicodeDecodeError, UnicodeError,
+  BadZipFile, BuiltinError, EOFError, KeyError, LookupError, NotImplementedError, RuntimeError, UnicodeDecodeError, UnicodeError,
   ValueError, ZlibError, serializeError,
 } from "../../src/engine/errors";
 import { ZipReader, writeZip } from "../../src/lib/zip";
@@ -45,6 +45,8 @@ const cases = JSON.parse(
 ) as Case[];
 
 const BASES = {
+  // `BuiltinError` takes the place of Python's `Exception`.
+  Exception: BuiltinError,
   BadZipFile, EOFError, KeyError, LookupError, NotImplementedError, RuntimeError, UnicodeDecodeError, UnicodeError,
   ValueError, "zlib.error": ZlibError,
 } as const;

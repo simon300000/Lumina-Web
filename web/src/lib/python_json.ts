@@ -89,12 +89,22 @@ function setOwn(target: Record<string, JsonValue>, key: string, value: JsonValue
   }
 }
 
+export interface LoadsOptions {
+  /**
+   * Python `object_pairs_hook`. It is called when an object ends, so inner objects come first. The pairs keep
+   * their order and include duplicate keys. Its errors are not changed.
+   */
+  objectPairsHook?: (pairs: [string, JsonValue][]) => JsonValue;
+}
+
 class Parser {
   private position = 0;
   private readonly text: string;
+  private readonly hook: LoadsOptions["objectPairsHook"];
 
-  constructor(text: string) {
+  constructor(text: string, options: LoadsOptions) {
     this.text = text;
+    this.hook = options.objectPairsHook;
   }
 
   parseDocument(): JsonValue {
@@ -201,13 +211,15 @@ class Parser {
     }
   }
 
-  private parseObject(): { [key: string]: JsonValue } {
+  private parseObject(): JsonValue {
     const result: { [key: string]: JsonValue } = {};
+    const pairs: [string, JsonValue][] | null = this.hook ? [] : null;
+    const finish = () => (pairs === null ? result : this.hook!(pairs));
     this.position += 1;
     this.skipWhitespace();
     if (this.text[this.position] === "}") {
       this.position += 1;
-      return result;
+      return finish();
     }
     for (;;) {
       if (this.text[this.position] !== '"') {
@@ -218,12 +230,14 @@ class Parser {
       if (this.text[this.position] !== ":") throw this.error("Expecting ':' delimiter", this.position);
       this.position += 1;
       this.skipWhitespace();
-      setOwn(result, key, this.parseValue());
+      const value = this.parseValue();
+      if (pairs === null) setOwn(result, key, value);
+      else pairs.push([key, value]);
       this.skipWhitespace();
       const next = this.text[this.position];
       if (next === "}") {
         this.position += 1;
-        return result;
+        return finish();
       }
       if (next !== ",") throw this.error("Expecting ',' delimiter", this.position);
       this.position += 1;
@@ -232,8 +246,8 @@ class Parser {
   }
 }
 
-export function pyJsonLoads(text: string): JsonValue {
-  return new Parser(text).parseDocument();
+export function pyJsonLoads(text: string, options: LoadsOptions = {}): JsonValue {
+  return new Parser(text, options).parseDocument();
 }
 
 export interface DumpsOptions {

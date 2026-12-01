@@ -312,6 +312,10 @@ registerError("ParseError", ParseError);
 export class BadZipFile extends BuiltinError {}
 registerError("BadZipFile", BadZipFile);
 
+/** `zipfile.LargeZipFile`. */
+export class LargeZipFile extends BuiltinError {}
+registerError("LargeZipFile", LargeZipFile);
+
 /** `zlib.error`. */
 export class ZlibError extends BuiltinError {}
 registerError("zlib.error", ZlibError);
