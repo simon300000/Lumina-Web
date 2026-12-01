@@ -46,6 +46,15 @@
 //   int() in base 10: a longer suffix is not a number, so the whole name gets a new suffix. float()
 //   and base 16 have no limit. Only the shared functions parse text.
 //
+// validate_output=True (validation.json), written before its port. Everything is E: meshes, metadata,
+//   errors, the split into blocks of 65,536 faces, and whether the mesh is closed. An open first mesh is
+//   built again with the contact normalization. cross, norm, einsum, the pairwise sum and fsum are the
+//   shared functions. The comparison is np.isclose(volume, expected, rtol=0, atol=limit), and the
+//   expected volumes on both sides of the limit must give upstream's result.
+// Height maps (images.json), unchanged rules for the part that was missing: results, thumbnails,
+//   warnings and errors of both functions are E, with std() and mean() of np_reduce and the decoders.
+//   An error text of OpenCV can contain the path of its build; only that path may differ.
+//
 // Not covered until other modules are in main, and to be reported as unfinished: boundary geometry
 // (GEOS), Trimesh/Scene and export parts (threemf), source_kind (config.ts), the statistics of
 // height maps and validate_output=True (np_reduce, fsum), and the wire mask and image decoding

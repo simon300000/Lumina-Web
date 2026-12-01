@@ -939,13 +939,96 @@ def text() -> Group:
     return g
 
 
+# ---------------------------------------------------------------- validate_output=True
+
+def validation() -> Group:
+    g = Group("validation")
+    policy = lm.LayeredMeshPolicy(validate_output=True)
+    # The volumes are in mesh.npz.
+    g.index["cases"] = {name: build(g, volume, {**with_height(volume, kwargs), "policy": policy})
+                        for name, volume, kwargs in surfaces()}
+    small = {
+        "all_2x2x2": [np.array(bits, np.int8).reshape(2, 2, 2) for bits in itertools.product((0, 1), repeat=8)],
+        "random_3x4x4": [(rng(1000 + i).random((3, 4, 4)) < 0.3 + 0.1 * (i % 6)).astype(np.int8) for i in range(240)],
+    }
+    for name, volumes in small.items():
+        rows = []
+        for volume in volumes:
+            result = build(g, volume, {"material_id": 1, "height_px": volume.shape[1], "policy": policy})
+            mesh = result.get("mesh")
+            rows.append([result["error"], result["message"]] if "error" in result else None if mesh is None else
+                        [mesh["vertices"]["sha256"], mesh["faces"]["sha256"], mesh["metadata"]["layered_mesh_stats"]])
+        g.index[name] = rows
+    # One component with more than one block of 65,536 faces.
+    y, x = np.indices((160, 160))
+    relief = np.stack([(x + y) % 2 == 0, y % 2 == 0])  # the pattern of "relief_contacts"
+    steps = np.arange(6)[:, None, None] <= rng(20).integers(0, 6, (110, 110))
+    noise = rng(20).random((8, 110, 110)) < 0.72
+    g.index["large"] = {}
+    for name, large in {"relief": relief, "steps": steps, "noise": noise}.items():
+        result = build(g, large, {"material_id": True, "height_px": large.shape[1], "policy": policy})
+        g.index["large"][name] = {"volume": g.put(large), **result}
+    assert any(entry.get("mesh") and entry["mesh"]["metadata"]["layered_mesh_stats"]["component_count"] == 1
+               and entry["mesh"]["metadata"]["layered_mesh_stats"]["face_count"] > 65_536
+               for entry in g.index["large"].values())
+
+    cube = lm.build_labeled_surface_mesh(np.ones((1, 1, 1), int), material_id=1, height_px=1)
+    cube_vertices, cube_faces = np.asarray(cube.vertices, np.float32), np.asarray(cube.faces, np.uint32)
+    checks = []
+
+    def check(name, vertices, faces, expected):
+        faces = np.asarray(faces, np.uint32).reshape(-1, np.shape(faces)[-1] if np.size(faces) else 3)
+        checks.append({"name": name, "vertices": g.put(vertices), "faces": g.put(faces), "expected": g.put(expected),
+                       **g.call(lm._validate_component_arrays, vertices, faces, expected_volume=expected)})
+
+    check("cube", cube_vertices, cube_faces, 1)
+    check("wrong_volume", cube_vertices, cube_faces, 2)
+    check("reversed", cube_vertices, cube_faces[:, ::-1], 1)
+    check("empty", cube_vertices, np.zeros((0, 3)), 1)
+    check("columns", cube_vertices, np.zeros((2, 4)), 1)
+    check("open", cube_vertices, cube_faces[1:], 1)
+    check("repeated_face", cube_vertices, np.concatenate([cube_faces, cube_faces[:1]]), 1)
+    check("twice", cube_vertices, np.concatenate([cube_faces, cube_faces]), 2)
+    check("index", cube_vertices[:7], cube_faces, 1)
+    check("same_corner", cube_vertices, np.concatenate([cube_faces, [[0, 0, 1]]]), 1)
+    flat = cube_vertices.copy()
+    flat[2] = (flat[0] + flat[1]) / 2
+    check("collinear", flat, cube_faces, 1)
+    nan = cube_vertices.copy()
+    nan[3, 1] = np.nan
+    check("nan", nan, cube_faces, 1)
+    # The largest and smallest expected volumes that pass, and their neighbors that fail.
+    for scale in (1, 3, 4096, 65536, 2**23):
+        vertices = (cube_vertices.astype(np.float64) * scale + (0.5 if scale < 2**23 else 0)).astype(np.float32)
+        volume = float(scale) ** 3
+
+        def passes(expected, vertices=vertices):
+            return "error" not in g.call(lm._validate_component_arrays, vertices, cube_faces, expected_volume=expected)
+        for direction in (-1.0, 1.0):
+            good, bad = volume, volume + direction * max(volume, 1.0)
+            assert passes(good) and not passes(bad)
+            while True:
+                middle = (good + bad) / 2
+                if middle in (good, bad):
+                    break
+                good, bad = (middle, bad) if passes(middle) else (good, middle)
+            check(f"limit_{scale}_{direction}_pass", vertices, cube_faces, good)
+            check(f"limit_{scale}_{direction}_fail", vertices, cube_faces, bad)
+    g.index["checks"] = checks
+    edges = [("open", cube_faces[1:]), ("closed", cube_faces), ("empty", cube_faces[:0]), ("columns", np.zeros((2, 4), np.uint32)),
+             ("large_indices", cube_faces + np.uint32(2**32 - 8)), ("twice", np.concatenate([cube_faces, cube_faces]))]
+    g.index["paired"] = [{"name": name, "faces": g.put(faces), "result": lm._indexed_face_edges_are_paired(faces)}
+                         for name, faces in edges]
+    return g
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--only", action="append")
     args = parser.parse_args()
     different = []
-    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text)}
+    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation)}
     for name in args.only or makers:
         deterministic()
         g = makers[name]()
