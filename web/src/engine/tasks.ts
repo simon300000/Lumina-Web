@@ -46,6 +46,7 @@ export interface TaskContext {
 export const TASKS = {
   ...e2eTasks,
   "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
+  "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
 };
 
 type Tasks = typeof TASKS;
