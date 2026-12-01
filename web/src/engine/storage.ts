@@ -11,7 +11,7 @@
  * `writeFile` and `openFileWriter` need a dedicated Worker: the engine or a compute Worker.
  */
 import { transaction, toStorageError } from "./db";
-import { OSError } from "./errors";
+import { FileNotFoundError, OSError } from "./errors";
 
 const ROOT = "lumina";
 
@@ -248,7 +248,7 @@ export function readFile(path: string): Promise<File | null> {
 
 export async function readFileBytes(path: string): Promise<Uint8Array<ArrayBuffer>> {
   const file = await readFile(path);
-  if (file === null) throw new OSError(`No such file: ${path}`);
+  if (file === null) throw new FileNotFoundError(2, "No such file or directory", path);
   return new Uint8Array(await file.arrayBuffer());
 }
 

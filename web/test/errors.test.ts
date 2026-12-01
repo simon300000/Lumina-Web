@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+// Reference: tools/oracle/gen_errors.py. Level E: names, inheritance, messages and fields must match Python.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as errors from "../src/core/errors";
 import { DynamicMaterialCandidateError } from "../src/core/material_dynamic_errors";
 import { toHttpException } from "../src/api/errors";
 import { BrokenProcessPool } from "../src/engine/compute_client";
+import * as builtins from "../src/engine/errors";
 import {
-  OSError, RuntimeError, ValueError, deserializeError, isMemoryError, serializeError,
+  OSError, PyTypeError, RuntimeError, ValueError, registerError, deserializeError, isMemoryError, serializeError,
 } from "../src/engine/errors";
 import { HTTPException } from "../src/engine/http";
 
@@ -13,6 +16,95 @@ import { HTTPException } from "../src/engine/http";
 function transfer(error: Error): Error {
   return deserializeError(structuredClone(serializeError(error)));
 }
+
+const reference = JSON.parse(
+  readFileSync(new URL("../../tests/fixtures/engine/errors.json", import.meta.url), "utf8"),
+) as {
+  classes: Record<string, { name: string; bases: string[] }>;
+  messages: { type: string; args: never[]; message: string; fields?: Record<string, unknown> }[];
+};
+
+type AnyErrorClass = new (...args: never[]) => Error;
+const TYPESCRIPT_NAMES: Record<string, string> = {
+  TypeError: "PyTypeError", SyntaxError: "PySyntaxError", "binascii.Error": "BinasciiError", "zlib.error": "ZlibError",
+};
+
+function builtin(name: string): AnyErrorClass {
+  return (builtins as unknown as Record<string, AnyErrorClass>)[TYPESCRIPT_NAMES[name] ?? name];
+}
+
+/** Constructor arguments for classes that need more than a message. */
+const ARGUMENTS: Record<string, unknown[]> = {
+  UnicodeDecodeError: ["utf-8", new Uint8Array([255]), 0, 1, "invalid start byte"],
+  UnicodeEncodeError: ["ascii", "é", 0, 1, "ordinal not in range(128)"],
+  JSONDecodeError: ["Expecting value", "", 0],
+};
+
+describe("Python built-in errors", () => {
+  it("covers every exported class", () => {
+    const exported = Object.entries(builtins)
+      .filter(([name, value]) => name !== "BuiltinError" && (value as { prototype?: unknown }).prototype instanceof Error)
+      .map(([name]) => name);
+    expect(exported.sort()).toEqual(Object.keys(reference.classes).map((name) => TYPESCRIPT_NAMES[name] ?? name).sort());
+  });
+
+  it.each(Object.entries(reference.classes))("%s keeps its name, inheritance and fields between Workers", (name, item) => {
+    const original = new (builtin(name))(...((ARGUMENTS[name] ?? ["text"]) as never[]));
+    const received = transfer(original);
+    for (const error of [original, received]) {
+      expect(error.name).toBe(item.name);
+      const matching = Object.keys(reference.classes).filter((other) => error instanceof builtin(other));
+      expect(matching.sort()).toEqual([name, ...item.bases].sort());
+      for (const native of [TypeError, SyntaxError, RangeError, ReferenceError]) {
+        expect(error instanceof native).toBe(false);
+      }
+    }
+    expect(received.message).toBe(original.message);
+    expect({ ...received }).toEqual({ ...original });
+  });
+
+  it.each(reference.messages)("$type($args) has Python's message and fields", ({ type, args, message, fields }) => {
+    const input = type === "UnicodeDecodeError"
+      ? args.map((value: unknown) => (Array.isArray(value) ? new Uint8Array(value as number[]) : value)) as never[]
+      : args;
+    const error = transfer(new (builtin(type))(...input));
+    expect(error.message).toBe(message);
+    if (fields) expect(error).toMatchObject(fields);
+    if (type === "KeyError") expect(error).toMatchObject({ args });
+  });
+
+  it("keeps same-named classes of different modules apart", () => {
+    class Cv2Error extends builtins.BuiltinError {}
+    registerError("cv2.error", Cv2Error);
+    const error = transfer(new Cv2Error("x"));
+    expect([error.name, error instanceof Cv2Error, error instanceof builtins.ZlibError]).toEqual(["error", true, false]);
+    expect(transfer(new builtins.BinasciiError("x")) instanceof ValueError).toBe(true);
+    expect(transfer(new Error("x")) instanceof builtins.BinasciiError).toBe(false);
+  });
+
+  it("never treats native errors as Python errors", () => {
+    const natives = [
+      () => JSON.parse("{"),
+      () => (null as unknown as { call(): void }).call(),
+      () => new Uint8Array(-1),
+      () => new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array([255])),
+    ].map((run) => {
+      try {
+        run();
+      } catch (error) {
+        return error as Error;
+      }
+      throw new Error("expected an error");
+    });
+    for (const native of natives) {
+      for (const error of [native, transfer(native)]) {
+        expect(error instanceof builtins.BuiltinError).toBe(false);
+        expect(Object.keys(reference.classes).filter((name) => error instanceof builtin(name))).toEqual([]);
+        expect(error.name).toBe(native.name);
+      }
+    }
+  });
+});
 
 describe("error types", () => {
   it.each([
@@ -63,6 +155,42 @@ describe("error types", () => {
     const cause = transfer(new RuntimeError("outer", { cause: new HTTPException(409, { code: "x" }) })).cause;
     expect(cause).toBeInstanceOf(HTTPException);
     expect(cause).toMatchObject({ status_code: 409, detail: { code: "x" } });
+  });
+
+  it("never treats a JavaScript error as a Python error", () => {
+    let native: unknown;
+    try {
+      (null as unknown as { call(): void }).call();
+    } catch (error) {
+      native = error;
+    }
+    for (const error of [native as Error, new TypeError("x"), transfer(native as Error)]) {
+      expect(error.name).toBe("TypeError");
+      expect(error instanceof PyTypeError).toBe(false);
+    }
+    const python = transfer(new PyTypeError("x"));
+    expect(python.name).toBe("TypeError");
+    expect(python instanceof PyTypeError).toBe(true);
+    expect(python instanceof TypeError).toBe(false);
+  });
+
+  it("turns an unregistered class into its closest registered class", () => {
+    class Unregistered extends errors.MaterialSyncBusyError {
+      readonly extra = 1;
+    }
+    const derived = transfer(new Unregistered("busy"));
+    expect(derived instanceof Unregistered).toBe(false);
+    expect(derived instanceof errors.MaterialSyncBusyError).toBe(true);
+    expect(derived instanceof RuntimeError).toBe(true);
+    expect(derived).toMatchObject({ name: "MaterialSyncBusyError", message: "busy", extra: 1 });
+
+    class Plain extends Error {
+      override name = "ValueError";
+    }
+    const plain = transfer(new Plain("x"));
+    expect(plain).toMatchObject({ name: "ValueError", message: "x" });
+    expect(plain instanceof ValueError).toBe(false);
+    expect(() => registerError("ValueError", Plain)).toThrow("Two error classes are registered as ValueError");
   });
 
   it.each([

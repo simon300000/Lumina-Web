@@ -54,7 +54,7 @@ registerError("StorageQuotaError", StorageQuotaError);
 
 export function toStorageError(error: unknown): Error {
   if (error instanceof DOMException && error.name === "QuotaExceededError") {
-    return new StorageQuotaError("[Errno 28] No space left on device", { cause: error });
+    return new StorageQuotaError(28, "No space left on device", null, { cause: error });
   }
   return error instanceof Error ? error : new OSError(String(error));
 }

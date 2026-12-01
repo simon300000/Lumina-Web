@@ -9,7 +9,7 @@
  * around all three steps: `withLock("materials", async () => { … })`.
  */
 import { type Transaction, prefixRange, transaction } from "./db";
-import { OSError } from "./errors";
+import { FileNotFoundError, OSError } from "./errors";
 
 export interface UserFile {
   path: string;
@@ -39,7 +39,7 @@ export function getUserFile(path: string): Promise<UserFile | undefined> {
 
 export async function readUserFileBytes(path: string): Promise<Uint8Array<ArrayBuffer>> {
   const file = await getUserFile(path);
-  if (!file) throw new OSError(`[Errno 2] No such file or directory: '${path}'`);
+  if (!file) throw new FileNotFoundError(2, "No such file or directory", path);
   return new Uint8Array(await file.blob.arrayBuffer());
 }
 
