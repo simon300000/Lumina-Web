@@ -1,0 +1,206 @@
+[
+ {
+  "name": "integer3",
+  "vertices": 3,
+  "rings": 1,
+  "indices": 3
+ },
+ {
+  "name": "float3",
+  "vertices": 3,
+  "rings": 1,
+  "indices": 3
+ },
+ {
+  "name": "integer4",
+  "vertices": 4,
+  "rings": 1,
+  "indices": 3
+ },
+ {
+  "name": "float4",
+  "vertices": 4,
+  "rings": 1,
+  "indices": 6
+ },
+ {
+  "name": "integer10",
+  "vertices": 10,
+  "rings": 1,
+  "indices": 24
+ },
+ {
+  "name": "float10",
+  "vertices": 10,
+  "rings": 1,
+  "indices": 24
+ },
+ {
+  "name": "integer60",
+  "vertices": 60,
+  "rings": 1,
+  "indices": 174
+ },
+ {
+  "name": "float60",
+  "vertices": 60,
+  "rings": 1,
+  "indices": 174
+ },
+ {
+  "name": "integer79",
+  "vertices": 79,
+  "rings": 1,
+  "indices": 231
+ },
+ {
+  "name": "float79",
+  "vertices": 79,
+  "rings": 1,
+  "indices": 231
+ },
+ {
+  "name": "integer81",
+  "vertices": 81,
+  "rings": 1,
+  "indices": 237
+ },
+ {
+  "name": "float81",
+  "vertices": 81,
+  "rings": 1,
+  "indices": 237
+ },
+ {
+  "name": "integer200",
+  "vertices": 200,
+  "rings": 1,
+  "indices": 594
+ },
+ {
+  "name": "float200",
+  "vertices": 200,
+  "rings": 1,
+  "indices": 594
+ },
+ {
+  "name": "integer1500",
+  "vertices": 1500,
+  "rings": 1,
+  "indices": 4494
+ },
+ {
+  "name": "float1500",
+  "vertices": 1500,
+  "rings": 1,
+  "indices": 4494
+ },
+ {
+  "name": "holes12",
+  "vertices": 138,
+  "rings": 10,
+  "indices": 462
+ },
+ {
+  "name": "holes100",
+  "vertices": 226,
+  "rings": 10,
+  "indices": 726
+ },
+ {
+  "name": "holes600",
+  "vertices": 726,
+  "rings": 10,
+  "indices": 2226
+ },
+ {
+  "name": "collinear",
+  "vertices": 200,
+  "rings": 1,
+  "indices": 594
+ },
+ {
+  "name": "degenerate",
+  "vertices": 3,
+  "rings": 1,
+  "indices": 0
+ },
+ {
+  "name": "comb",
+  "vertices": 122,
+  "rings": 1,
+  "indices": 360
+ },
+ {
+  "name": "steps0",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 354
+ },
+ {
+  "name": "steps1",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 339
+ },
+ {
+  "name": "steps2",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 351
+ },
+ {
+  "name": "steps3",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 327
+ },
+ {
+  "name": "steps4",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 351
+ },
+ {
+  "name": "steps5",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 339
+ },
+ {
+  "name": "steps6",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 351
+ },
+ {
+  "name": "steps7",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 345
+ },
+ {
+  "name": "steps8",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 339
+ },
+ {
+  "name": "steps9",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 348
+ },
+ {
+  "name": "steps10",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 342
+ },
+ {
+  "name": "steps11",
+  "vertices": 120,
+  "rings": 1,
+  "indices": 339
+ }
+]

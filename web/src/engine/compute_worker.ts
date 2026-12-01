@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-/** Entry of a compute Worker. */
-import { setLogSink } from "../api/structured_logging";
+/** The code of a compute Worker, loaded by `compute_entry.ts`. */
+import { getLogger, setLogSink } from "../api/structured_logging";
 import { checkTaskCancelled, taskCancellationScope } from "../core/task_cancellation";
 import { wasmMemoryBytes } from "../wasm/loader";
-import { type ComputeRequest, type ComputeResponse, ComputeWorker } from "./compute_client";
+import { type ComputeRequest, type ComputeResponse, ComputeWorker, startComputeWorker } from "./compute_client";
 import { serializeError } from "./errors";
 import { setEngineId } from "./storage";
 import { TaskMemory } from "./task_memory";
 import { type TaskContext, loadTask, resultTransferList } from "./tasks";
 
-const scope = self as unknown as DedicatedWorkerGlobalScope;
+const scope = self as unknown as DedicatedWorkerGlobalScope & { Worker: typeof Worker };
+const log = getLogger("engine.compute_worker");
 
 function post(message: ComputeResponse, transfer: Transferable[] = []): void {
   scope.postMessage(message, transfer);
@@ -29,7 +30,7 @@ async function mapInHelpers(
   const helpers: ComputeWorker[] = [];
   const runHelper = async () => {
     // This file is already running as a Worker. Starting it by its own URL avoids a circular Worker import.
-    const helper = new ComputeWorker(() => new Worker(scope.location.href, { type: "module" }));
+    const helper = new ComputeWorker(() => startComputeWorker(scope.location.href));
     helpers.push(helper);
     while (next < payloads.length) {
       checkTaskCancelled();
@@ -97,7 +98,44 @@ setLogSink((text, level) => post({ type: "log", text, level }));
 
 let started: Promise<void> | null = null;
 
-scope.onmessage = ({ data }: MessageEvent<ComputeRequest>) => {
+/**
+ * Watch the threads of WASM modules from the moment they are created. Emscripten creates them before it sets
+ * their error handlers, ignores `messageerror`, and waits forever for a thread that failed. A module cannot
+ * continue after that, so stop this whole Worker. The task then cannot handle it as one of its own errors.
+ */
+function watchThreads(): void {
+  const NativeWorker = scope.Worker;
+  let crashed = false;
+  // This only changes `Worker` in this compute Worker, so it only sees threads that were created here.
+  scope.Worker = class extends NativeWorker {
+    /** The module stopped this thread, so its late events do not matter. */
+    private terminated = false;
+
+    constructor(url: string | URL, options?: WorkerOptions) {
+      super(url, options);
+      const fail = (event: Event) => {
+        if (this.terminated || crashed) return;
+        crashed = true;
+        log.error("A thread of a WASM module failed", {
+          event: "worker_thread_failed",
+          url: String(url),
+          error_type: event.type,
+          error_message: event instanceof ErrorEvent ? event.message : "",
+        });
+        post({ type: "crashed" });
+      };
+      this.addEventListener("error", fail);
+      this.addEventListener("messageerror", fail);
+    }
+
+    override terminate(): void {
+      this.terminated = true;
+      super.terminate();
+    }
+  };
+}
+
+function handleMessage({ data }: MessageEvent<ComputeRequest>): void {
   if (data.type === "run") {
     // Hold the lock first. Otherwise, nobody would notice if the task stopped this Worker.
     void started!.then(() => run(data));
@@ -111,4 +149,11 @@ scope.onmessage = ({ data }: MessageEvent<ComputeRequest>) => {
       return new Promise(() => undefined);
     });
   });
-};
+}
+
+/** Called once by `compute_entry.ts`, with the messages that arrived while this file was loading. */
+export function startWorker(early: MessageEvent<ComputeRequest>[]): void {
+  watchThreads();
+  scope.onmessage = handleMessage;
+  early.forEach(handleMessage);
+}
