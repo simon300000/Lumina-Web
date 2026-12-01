@@ -22,6 +22,7 @@
 #include <limits>
 #include <memory>
 #include <new>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -40,6 +41,7 @@
 #include <geos/geom/Polygon.h>
 #include <geos/geom/PrecisionModel.h>
 #include <geos/geom/prep/PreparedGeometry.h>
+#include <geos/io/WKBWriter.h>
 #include <geos/operation/buffer/BufferParameters.h>
 
 // Like geos_ts_c.cpp: let the C API use the C++ classes directly.
@@ -66,9 +68,18 @@ namespace {
 
 char last_error[1024];
 
-// Shapely truncates GEOS messages to its 1024-byte buffer.
+// geos.ts turns this message into MemoryError.
+bool out_of_memory() { return std::strstr(last_error, "bad_alloc") != nullptr; }
+
+// Shapely truncates GEOS messages to its 1024-byte buffer. A later error, such as
+// the one for a failed distance callback, must not hide a failed allocation.
 void on_error(const char* message, void*) {
-    std::snprintf(last_error, sizeof(last_error), "%s", message);
+    if (!out_of_memory()) std::snprintf(last_error, sizeof(last_error), "%s", message);
+}
+
+// For GEOS functions and callbacks that cannot return an error.
+void check_memory() {
+    if (out_of_memory()) throw std::bad_alloc();
 }
 
 GEOSContextHandle_t context() {
@@ -386,9 +397,9 @@ public:
         if (collection_ == nullptr) throw GeosFailure{};
     }
     ~BorrowedCollection() {
-        unsigned count = 0;
-        Geometry** parts = GEOSGeom_releaseCollection_r(context(), collection_, &count);
-        GEOSFree_r(context(), parts);
+        // GEOSGeom_releaseCollection_r does not check its malloc().
+        auto* collection = static_cast<geos::geom::GeometryCollection*>(collection_);
+        for (auto& part : collection->releaseGeometries()) static_cast<void>(part.release());
         GEOSGeom_destroy_r(context(), collection_);
     }
     BorrowedCollection(const BorrowedCollection&) = delete;
@@ -721,9 +732,16 @@ API char* lg_valid_reason(const List* a) {
     return guarded<char*>(nullptr, [&]() -> char* {
         if (a->items[0] == nullptr) return nullptr;
         char* reason = GEOSisValidReason_r(context(), a->items[0].get());
-        if (reason == nullptr) throw GeosFailure{};
+        if (reason == nullptr) {
+            // gstrdup() in geos_ts_c.cpp reports its failed malloc() with this text.
+            if (std::strcmp(last_error, "Failed to allocate memory for duplicate string") == 0) {
+                throw std::bad_alloc();
+            }
+            throw GeosFailure{};
+        }
         char* copy = strdup(reason);
         GEOSFree_r(context(), reason);
+        if (copy == nullptr) throw std::bad_alloc();
         return copy;
     });
 }
@@ -812,6 +830,7 @@ API Tree* lg_tree_create(List* list, int node_capacity) {
             auto dummy = owned(GEOSGeom_createPointFromXY_r(ctx, 0.0, 0.0));
             GEOSSTRtree_query_r(ctx, out->tree, dummy.get(), [](void*, void*) {}, nullptr);
         }
+        check_memory();
         return out.release();
     });
 }
@@ -842,6 +861,7 @@ API Pairs* lg_tree_query(const Tree* tree, const List* sources, int predicate,
             } else {
                 GEOSSTRtree_query_r(ctx, tree->tree, source, push_item, &hits);
             }
+            check_memory();
             if (hits.empty()) continue;
             PreparedPtr prepared;
             if (predicate != 0) prepared = prepare(source);
@@ -880,6 +900,7 @@ API Pairs* lg_tree_nearest(const Tree* tree, const List* sources, double max_dis
                     },
                     nullptr);
                 if (hit == nullptr) throw GeosFailure{};
+                check_memory();
                 out->source.push_back(static_cast<std::int32_t>(i));
                 out->tree.push_back(tree->index(hit));
                 continue;
@@ -888,6 +909,7 @@ API Pairs* lg_tree_nearest(const Tree* tree, const List* sources, double max_dis
                 auto box = bounds_box(source, max_distance);
                 std::size_t count = 0;
                 GEOSSTRtree_query_r(ctx, tree->tree, box.get(), count_item, &count);
+                check_memory();
                 if (count == 0) continue;
             }
             NearestState state;
@@ -897,6 +919,7 @@ API Pairs* lg_tree_nearest(const Tree* tree, const List* sources, double max_dis
             if (GEOSSTRtree_nearest_generic_r(ctx, tree->tree, source, source, nearest_distance, &state) == nullptr) {
                 throw GeosFailure{};
             }
+            check_memory();
             bool matched = false;
             for (const auto& pair : state.pairs) {
                 if (pair.second <= state.min_distance && (max_distance <= 0 || pair.second <= max_distance) &&
@@ -936,13 +959,26 @@ API unsigned char* lg_to_wkb(const List* a, int output_dimension, int byte_order
         GEOSWKBWriter_setIncludeSRID_r(ctx, writer.get(), static_cast<char>(include_srid));
         GEOSWKBWriter_setFlavor_r(ctx, writer.get(), flavor);
         if (last_error[0] != '\0') throw GeosFailure{};
-        unsigned char* wkb = GEOSWKBWriter_write_r(ctx, writer.get(), geometry, size);
-        if (wkb == nullptr) throw GeosFailure{};
-        auto* copy = static_cast<unsigned char*>(std::malloc(*size));
-        if (copy != nullptr) std::memcpy(copy, wkb, *size);
-        GEOSFree_r(ctx, wkb);
-        if (copy == nullptr) throw std::bad_alloc();
-        return copy;
+        // GEOSWKBWriter_write_r without its unchecked malloc(), and with a check of the
+        // stream, which hides failed allocations and would give a shorter result.
+        std::string wkb;
+        try {
+            std::ostringstream stream(std::ios_base::binary);
+            // geos_ts_c.cpp defines GEOSWKBWriter as this class.
+            reinterpret_cast<geos::io::WKBWriter*>(writer.get())->write(*geometry, stream);
+            if (!stream) throw std::bad_alloc();
+            wkb = stream.str();
+        } catch (const std::bad_alloc&) {
+            throw;
+        } catch (const std::exception& error) {
+            on_error(error.what(), nullptr);
+            throw GeosFailure{};
+        }
+        auto* out = static_cast<unsigned char*>(std::malloc(wkb.size()));
+        if (out == nullptr) throw std::bad_alloc();
+        std::memcpy(out, wkb.data(), wkb.size());
+        *size = wkb.size();
+        return out;
     });
 }
 

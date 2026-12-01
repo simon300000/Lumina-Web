@@ -1,6 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-/** Construction rules, errors and memory. Expected values were printed by Shapely 2.2.0. */
+/**
+ * Construction rules, errors and memory. Expected values were printed by Shapely 2.2.0.
+ *
+ * Allocation failures, fixed before the binding was changed for them (2026-12-02):
+ * - A failed allocation that the binding or GEOS's C API can detect raises MemoryError,
+ *   never a ShapelyError. It must not look like None, an empty result or a shorter result.
+ * - A null result means None only when no allocation failed.
+ * - Every native buffer is freed exactly once, also when copying it fails.
+ * - Results and error texts do not change when no allocation fails.
+ * Failures cannot be caused reliably here, so the first three rules are checked by code
+ * review only. The tests check the last rule and repeated calls.
+ */
 import { beforeAll, expect, test } from "vitest";
+import {
+  MemoryError, PyTypeError, RuntimeError, ValueError, deserializeError, serializeError,
+} from "../../src/engine/errors.ts";
 import * as g from "../../src/wasm/geos.ts";
 
 beforeAll(() => g.initGeos());
@@ -37,7 +51,9 @@ test("lines and rings", () => {
   const polygon = g.box(0, 0, 1, 1);
   expect(new g.Polygon(polygon)).toBe(polygon);
   expect(new g.LinearRing(polygon.exterior)).toBeInstanceOf(g.LinearRing);
-  expect(thrown(() => new g.LinearRing(new g.LineString([[0, 0], [0, 0]])))[0]).toBe("ShapelyError");
+  expect(thrown(() => new g.LinearRing(new g.LineString([[0, 0], [0, 0]])))).toEqual([
+    "TopologicalError", "An input LineString must be valid.",
+  ]);
 });
 
 test("constructed geometries own their coordinates", () => {
@@ -112,7 +128,7 @@ test("argument errors", () => {
   expect(thrown(() => g.shape({ type: "X", coordinates: [[1]] }))).toEqual([
     "GeometryTypeError", "Unknown geometry type: 'x'",
   ]);
-  expect(thrown(() => g.fromWkt("POINT Z (1 2 3)"))).toEqual(["TypeError", "Only 2D geometries are supported"]);
+  expect(thrown(() => g.fromWkt("POINT Z (1 2 3)"))).toEqual(["Error", "Only 2D geometries are supported"]);
 });
 
 test("arrays keep None and broadcast scalars", () => {
@@ -172,4 +188,42 @@ test("every call frees its native memory, also after errors", () => {
   const before = g.geosMemoryBytes();
   for (let round = 0; round < 60; round += 1) work();
   expect(g.geosMemoryBytes()).toBe(before);
+});
+
+test("except clauses also work after an error crossed a Worker boundary", () => {
+  const caught = (action: () => unknown): Error => {
+    try {
+      action();
+    } catch (error) {
+      return error as Error;
+    }
+    throw new Error("did not throw");
+  };
+  const bowtie = new g.Polygon([[0, 0], [1, 1], [1, 0], [0, 1]]);
+  const shapely = [g.GEOSException, g.GeometryTypeError, g.TopologicalError];
+  // [error, its class]. Shapely 2.2.0: each class directly extends ShapelyError, which extends Exception.
+  const cases = [
+    [caught(() => g.intersection(bowtie, g.box(0, 0, 1, 1))), g.GEOSException],
+    [caught(() => g.shape({ type: "X", coordinates: [[1]] })), g.GeometryTypeError],
+    [caught(() => new g.LinearRing(new g.LineString([[0, 0], [0, 0]]))), g.TopologicalError],
+    [caught(() => bowtie.buffer(Infinity)), ValueError],
+    [caught(() => g.multipolygons([bowtie, new g.Point(0, 0)])), PyTypeError],
+    [caught(() => g.multipoints([bowtie])), PyTypeError],
+    [caught(() => g.unionAll([{} as g.Geometry])), PyTypeError],
+    [caught(() => (null as unknown as g.Point).x), TypeError], // a bug
+  ] as const;
+  expect(caught(() => g.unionAll([{} as g.Geometry])).message).toBe(
+    "One of the arguments is of incorrect type. Please provide only Geometry objects.",
+  );
+  for (const [error, type] of cases) {
+    for (const item of [error, deserializeError(structuredClone(serializeError(error)))]) {
+      expect([item.name, item.message]).toEqual([error.name, error.message]);
+      for (const other of shapely) expect(item instanceof other).toBe(other === type);
+      expect(item instanceof g.ShapelyError).toBe((shapely as readonly unknown[]).includes(type));
+      expect(item instanceof ValueError).toBe(type === ValueError);
+      expect(item instanceof PyTypeError).toBe(type === PyTypeError);
+      expect(item instanceof RuntimeError || item instanceof MemoryError).toBe(false);
+      if (type !== TypeError) expect(item instanceof TypeError).toBe(false);
+    }
+  }
 });

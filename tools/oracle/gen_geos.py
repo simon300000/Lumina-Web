@@ -1,6 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Shapely 2.2.0 / GEOS 3.14.1 references for web/src/wasm/geos.ts and mapbox-earcut 2.1.0
-references for web/src/wasm/earcut.ts. All inputs are generated here."""
+references for web/src/wasm/earcut.ts. All inputs are generated here.
+
+GEOS inserts hot pixels in a random order (std::random_device in HotPixelIndex.cpp), so
+fixed-precision results can contain 0.0 or -0.0 at random. A new run therefore changes the
+bytes of geometry.npz and the WKB text, but nothing else. Tests treat both zeros as equal.
+"""
 from __future__ import annotations
 
 import math

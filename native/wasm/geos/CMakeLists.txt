@@ -20,7 +20,7 @@ add_executable(lumina_geos binding.cpp)
 target_compile_features(lumina_geos PRIVATE cxx_std_17)
 target_compile_options(lumina_geos PRIVATE -ffp-contract=off)
 target_link_libraries(lumina_geos PRIVATE geos_c geos)
-set_target_properties(lumina_geos PROPERTIES OUTPUT_NAME geos SUFFIX .mjs)
+set_target_properties(lumina_geos PROPERTIES OUTPUT_NAME geos SUFFIX .js)
 target_link_options(lumina_geos PRIVATE
   -fwasm-exceptions
   -sMODULARIZE=1
