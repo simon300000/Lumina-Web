@@ -83,7 +83,7 @@ function callOf(c: Case, inputs: Inputs): [string, ...unknown[]] {
   throw new Error(`unknown operation ${c.op}`);
 }
 
-function describe(c: Case, value: any, isMore: boolean): Out {
+function describe(c: Case, value: any, isMore: boolean, isScalar: boolean): Out {
   switch (c.op) {
     case "linspace":
       return c.args.dtype === "int64" ? describeInts(value, false) : describeFloats(value);
@@ -94,7 +94,8 @@ function describe(c: Case, value: any, isMore: boolean): Out {
     case "interp":
       return describeFloats(value);
     case "isclose":
-      return describeInts(value, isMore);
+      // math/scalar/ stores the complete 0/1 lists; the other data store a digest above 16 values
+      return isScalar ? Array.from(value, Number) : describeInts(value, isMore);
     case "allclose":
       return [value ? 1 : 0];
   }
@@ -119,7 +120,7 @@ for (const [name, data, isMore] of [["first data", first, false], ["more data", 
         return;
       }
       const value = valueOf(outcomes[i], what);
-      check(describe(c, value, isMore), what).toEqual(c.out);
+      check(describe(c, value, isMore, name === "scalar data"), what).toEqual(c.out);
       if ((c.op === "linspace" && c.args.dtype === "int64") || c.op === "linspace_int64") {
         check(value.constructor.name, what).toBe("BigInt64Array");
       }
