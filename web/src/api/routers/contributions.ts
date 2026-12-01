@@ -17,7 +17,7 @@ import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { ContributionStorageError } from "../../core/contribution_queue";
 import { type Dict, dictGet, isDict, iterate, toPlain, truthy } from "../../core/python_dict";
-import { urlsplit } from "../../core/python_url";
+import { urlsplit } from "../../core/urlsplit";
 import { normalizeAttribution } from "../../core/resource_attribution";
 import { type PreparedContribution, type ResourceKind, prepareContribution } from "../../core/resource_contribution";
 import { getPrintPhotoCodec, initPrintPhotoCodec } from "../print_photo_codec";

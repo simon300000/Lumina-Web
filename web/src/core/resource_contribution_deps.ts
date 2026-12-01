@@ -45,7 +45,7 @@ export interface ResourceContributionDeps {
   /** `core.single_stage.material_package._material_content_hash_from_file_records(records)` */
   materialContentHashFromFileRecords(records: Dict[]): Async<string>;
   /** `core.single_stage.material_package._local_material_content_hash(directory, metadata)` */
-  localMaterialContentHash(directory: string, metadata: unknown): Async<string>;
+  localMaterialContentHash(directory: string, metadata: unknown): Async<string | null>;
   /** `core.single_stage.material_sync.get_material_sync_status()["installed"]` */
   installedMaterials(): Async<Dict[]>;
   /** `core.single_stage.material_sync.catalog_material_source(row)` */

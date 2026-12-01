@@ -174,7 +174,8 @@ describe("the access token", () => {
 
       // A server that repeats the token in an error, and network failures.
       for (const status of [400, 403, 429, 500]) {
-        server.inject({ kind: "status", status, body: JSON.stringify({ detail: `${"x".repeat(480)} Bearer ${token}!` }) });
+        const current = [...server.tokens.keys()].at(-1)!;
+        server.inject({ kind: "status", status, body: JSON.stringify({ detail: `${"x".repeat(480)} Bearer ${current}!` }) });
         await call("GET", `${API}/history`);
         if (status === 403) await login();
       }

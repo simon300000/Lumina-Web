@@ -5,7 +5,7 @@
 /** Bounded public source declarations; account identity is owned by Registry. */
 import { ValueError } from "../engine/errors";
 import { type Dict, dictGet, isDict, truthy } from "./python_dict";
-import { urlsplit } from "./python_url";
+import { urlsplit } from "./urlsplit";
 
 const RELATIONSHIPS = ["original", "adapted", "redistributed"];
 // eslint-disable-next-line no-control-regex

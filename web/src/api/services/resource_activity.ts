@@ -15,7 +15,7 @@ async function lutRows(): Promise<unknown[]> {
   return Object.values(dictGet(await library.readInstalledLutIndex(), "luts", {}) as Dict);
 }
 
-async function localMaterial(key: string): Promise<{ metadata: unknown; hash: string }> {
+async function localMaterial(key: string): Promise<{ metadata: unknown; hash: string | null }> {
   const directory = await library.resolveSavedMaterialDir(key);
   const metadata = jsonLoads(await readUserFileBytes(`${directory}/material.json`));
   return { metadata, hash: await library.localMaterialContentHash(directory, metadata) };
@@ -63,7 +63,7 @@ export async function localResourceReferences(kind: ResourceKind): Promise<Dict>
   return { items };
 }
 
-async function materialOrigin(key: string): Promise<{ row: Dict; hash: string; metadata: Dict } | null> {
+async function materialOrigin(key: string): Promise<{ row: Dict; hash: string | null; metadata: Dict } | null> {
   let row: Dict | undefined;
   for (const entry of await library.installedMaterials()) {
     if (dictGet(entry, "local_directory") === key && await library.catalogMaterialSource(entry) === "catalog") {

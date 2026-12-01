@@ -17,7 +17,7 @@ import { PyTypeError, ValueError, registerError } from "../../engine/errors";
 import { type LockToken, SessionLock } from "../../engine/session_lock";
 import { pyJsonDumps } from "../../lib/python_json";
 import { type Dict, dictGet, getItem, isDict, iterate, truthy, unpack } from "../../core/python_dict";
-import { quote, urlsplit } from "../../core/python_url";
+import { quote, urlsplit } from "../../core/urlsplit";
 import {
   type Bytes, MAX_FILE_BYTES, type PreparedContribution, type ResourceKind, contributionPackage, jsonLoads,
   prepareOwnedRevision,
