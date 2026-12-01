@@ -17,6 +17,12 @@ import * as g from "../../src/wasm/geos.ts";
 import { readJson, readNpz, readPool } from "./geos_fixtures.ts";
 
 const BOUNDS_ULPS = 16;
+/** tests/fixtures/tolerances.json was added after the first comparison; its limits are checked too. */
+const tolerances = readJson<{
+  N: { geometry_defaults: Record<
+    "max_hausdorff" | "max_area_rel" | "max_area_abs_mm2" | "max_symmetric_difference_area_ratio", number
+  > };
+}>("../tolerances.json");
 
 interface Case {
   op: string;
@@ -151,7 +157,22 @@ function bufferProblem(actual: g.Geometry, wanted: g.Geometry): string | null {
     return `bounds ${actual.bounds.join()} instead of ${wanted.bounds.join()}`;
   }
   const difference = actual.symmetricDifference(wanted).area;
-  return difference <= limit * wanted.length ? null : `symmetric difference ${difference}`;
+  if (difference > limit * wanted.length) return `symmetric difference ${difference}`;
+
+  // The shared limits for geometry must hold as well.
+  const shared = tolerances.N.geometry_defaults;
+  if (difference > shared.max_symmetric_difference_area_ratio * wanted.area) {
+    return `symmetric difference ratio ${difference / wanted.area}`;
+  }
+  const areaDifference = Math.abs(actual.area - wanted.area);
+  if (areaDifference > Math.max(shared.max_area_rel * wanted.area, shared.max_area_abs_mm2)) {
+    return `area difference ${areaDifference}`;
+  }
+  // The largest distance from a vertex of one boundary to the other boundary.
+  const vertexDistance = (from: g.Geometry, to: g.Geometry): number =>
+    Math.max(...g.distance(g.points(g.getCoordinates(from)), g.boundary(to)!));
+  const hausdorff = Math.max(vertexDistance(actual, wanted), vertexDistance(wanted, actual));
+  return hausdorff <= shared.max_hausdorff ? null : `boundary distance ${hausdorff}`;
 }
 
 const groups = new Map<string, Case[]>();
