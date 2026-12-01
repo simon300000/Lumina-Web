@@ -162,6 +162,110 @@ test("clear cache reports exactly the files that left the storage, with two tabs
   await second.close();
 });
 
+/** The Worker that runs the engine of this page. */
+async function engineOf(page: Page) {
+  const find = () => page.workers().find((worker) => worker.url().includes("engine_worker"));
+  await expect.poll(() => find() !== undefined).toBe(true);
+  return find()!;
+}
+
+/** Write a finished file that has no record yet, like a request that has not registered its result. */
+async function writeUnregistered(page: Page, directory: string, name: string, size: number): Promise<void> {
+  await (await engineOf(page)).evaluate(async ([folderName, fileName, length]) => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle("lumina", { create: true });
+    const folder = await root.getDirectoryHandle(folderName, { create: true });
+    const file = await (await folder.getFileHandle(fileName, { create: true })).createSyncAccessHandle();
+    file.write(new Uint8Array(length));
+    file.close();
+  }, [directory, name, size] as const);
+}
+
+interface PausedScope {
+  paused: Promise<void>;
+  resume: () => void;
+}
+
+test("clear cache keeps the files of tabs that start during the cleanup", async ({ page, context, site }) => {
+  await openApp(page, site);
+  const session = () => apiJson<{ session_id: string; engine_id: string }>(page, "POST", "/api/e2e/session");
+  // The startup cleanup also looks for other tabs. It has ended that search when it deletes this old file.
+  await writeUnregistered(page, "stopped-engine", "old.3mf", 900);
+  expect(await storedFiles(page)).toHaveProperty(["stopped-engine/old.3mf"]);
+  await page.reload();
+  await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+  await expect.poll(async () => Object.keys(await storedFiles(page)), { timeout: 30_000 }).not.toContain("stopped-engine/old.3mf");
+  const engine = await engineOf(page);
+  const kept: Record<string, number> = {};
+
+  // The cleanup asks three times which tabs are open before it deletes the first file: after it listed the files,
+  // after it listed the records, and to check the first file. Each time, a tab starts when the cleanup already has
+  // the answer, so it does not know the tab.
+  for (const count of [1, 2, 3]) {
+    const { session_id: id, engine_id: own } = await session();
+    const size = (part: number) => count * 1000 + part;
+    const create = (tab: Page, part: number, query: string) =>
+      apiJson<{ file_id: string }>(tab, "POST", `/api/e2e/files?filename=f.3mf&size=${size(part)}&${query}`);
+    await create(page, 1, `session_id=${id}`);
+    await create(page, 2, "ttl=3600");
+    await writeUnregistered(page, own, `${count}.3mf`, size(3));
+    const before = await storedFiles(page);
+    await engine.evaluate((wanted) => {
+      const scope = self as unknown as PausedScope;
+      const { locks } = navigator;
+      const query = locks.query.bind(locks);
+      const resumed = new Promise<void>((resolve) => { scope.resume = resolve; });
+      let calls = 0;
+      scope.paused = new Promise((pause) => {
+        locks.query = async () => {
+          const answer = await query();
+          calls += 1;
+          if (calls === wanted) {
+            locks.query = query;
+            pause();
+            await resumed;
+          }
+          return answer;
+        };
+      });
+    }, count);
+    const clearing = apiJson<{
+      deleted_files: number; freed_bytes: number; message: string;
+      details: { registry_cleaned: number };
+    }>(page, "POST", "/api/system/clear-cache");
+    await engine.evaluate(() => (self as unknown as PausedScope).paused);
+    // Nothing was deleted yet.
+    expect(await storedFiles(page)).toEqual(before);
+
+    const started = await context.newPage();
+    await openApp(started, site);
+    const other = await apiJson<{ session_id: string; engine_id: string }>(started, "POST", "/api/e2e/session");
+    const files = [
+      await create(started, 4, `session_id=${other.session_id}`),
+      await create(started, 5, "ttl=3600"),
+    ];
+    await writeUnregistered(started, other.engine_id, `${count}.3mf`, size(6));
+    const during = await storedFiles(page);
+    const added = Object.entries(during).filter(([path]) => !(path in before));
+    expect(added.map(([, bytes]) => bytes).sort()).toEqual([size(4), size(5), size(6)]);
+    expect(added.every(([path]) => path.startsWith(`${other.engine_id}/`))).toBe(true);
+    Object.assign(kept, Object.fromEntries(added));
+
+    await engine.evaluate(() => (self as unknown as PausedScope).resume());
+    const answer = await clearing;
+    const after = await storedFiles(page);
+    const gone = Object.entries(during).filter(([path]) => !(path in after)).map(([, bytes]) => bytes).sort();
+    // The files of this tab are deleted. The unregistered file may stay if another request of the page is running.
+    expect(gone).toEqual(expect.arrayContaining([size(1), size(2)]));
+    expect([size(1), size(2), size(3)]).toEqual(expect.arrayContaining(gone.filter((bytes) => bytes > count * 1000)));
+    expect(after).toMatchObject(kept);
+    expect(answer.deleted_files).toBe(gone.length);
+    expect(answer.freed_bytes).toBe(gone.reduce((sum, bytes) => sum + bytes, 0));
+    expect(answer.message).toBe(`Cache cleared: ${gone.length} files deleted`);
+    expect(answer.details.registry_cleaned).toBe(2);
+    for (const { file_id } of files) expect((await api(started, "GET", `/api/files/${file_id}`)).status).toBe(200);
+  }
+});
+
 test("a browser has no slicer: the answers are those of an environment without one", async ({ page, site }) => {
   await openApp(page, site);
   expect(await apiJson(page, "GET", "/api/slicer/detect")).toEqual({ slicers: [] });
