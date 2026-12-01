@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Browser tests for the feedback, community and system services. All browser tests share the fixtures.
+import type { Worker } from "@playwright/test";
 import { expect, type Page } from "./fixtures";
 
 export * from "./fixtures";
@@ -18,4 +19,11 @@ export async function closeStartupDialogs(page: Page): Promise<void> {
     await dialog.getByRole("button", { name: /^(关闭|Close)/ }).click();
     await expect(dialog).toBeHidden();
   }
+}
+
+/** The Worker that runs the engine of this page. */
+export async function engineOf(page: Page): Promise<Worker> {
+  const find = () => page.workers().find((worker) => worker.url().includes("engine_worker"));
+  await expect.poll(() => find() !== undefined).toBe(true);
+  return find()!;
 }

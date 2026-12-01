@@ -7,7 +7,7 @@
 import { randomBytes } from "node:crypto";
 import { CommunityServer } from "../../web/test/mocks/community_server";
 import { encodedForms, findSecret } from "../../web/test/mocks/token_search";
-import { type Page, apiJson, expect, openApp, test as base } from "./services_fixtures";
+import { type Page, apiJson, engineOf, expect, openApp, test as base } from "./services_fixtures";
 
 const API = "/api/contributions";
 const KEY = "Brand/Red";
@@ -326,3 +326,109 @@ test("needs only the CORS permissions of the original requests", async ({ page, 
   expect((await call(page, "GET", `${API}/connection`)).status).toBe(502);
   expect(community.requests.filter((entry) => entry.method !== "GET")).toEqual([]);
 });
+
+interface TimerScope {
+  /** Every time limit that was set (ms). */
+  limits: number[];
+  running: Map<number, { ms: number; run: () => void }>;
+}
+
+/**
+ * Keep the time limits of the requests (12 s, or 45 s and the upload time) from running out, so that a test can do
+ * that itself without waiting. `page.clock` does not change Workers. Other timers, such as the 30 s of the queue,
+ * keep running.
+ */
+async function holdTimeLimits(page: Page) {
+  const engine = await engineOf(page);
+  await engine.evaluate(() => {
+    const scope = self as unknown as TimerScope;
+    const [set, clear] = [self.setTimeout.bind(self), self.clearTimeout.bind(self)];
+    scope.limits = [];
+    scope.running = new Map();
+    let nextId = -1;
+    self.setTimeout = ((run: () => void, ms: number) => {
+      if (ms !== 12_000 && !(ms >= 45_000)) return set(run, ms);
+      scope.limits.push(ms);
+      scope.running.set(nextId, { ms, run });
+      return nextId--;
+    }) as typeof self.setTimeout;
+    self.clearTimeout = ((id?: number) => {
+      if (id === undefined || !scope.running.delete(id)) clear(id);
+    }) as typeof self.clearTimeout;
+  });
+  return {
+    all: () => engine.evaluate(() => (self as unknown as TimerScope).limits),
+    running: () => engine.evaluate(() => [...(self as unknown as TimerScope).running.values()].map(({ ms }) => ms)),
+    /** The time of the only limit is over. */
+    expire: () => engine.evaluate(() => {
+      const { running } = self as unknown as TimerScope;
+      if (running.size !== 1) throw new Error(`${running.size} time limits are running`);
+      const [id, { run }] = [...running][0]!;
+      running.delete(id);
+      run();
+    }),
+  };
+}
+
+const UNREACHABLE = { status: 502, body: { detail: "The material server could not be reached. Please retry." } };
+
+// These check when a request stops in a real browser. They do not make the limits the same as in httpx: until the
+// reply headers, one limit covers connecting, uploading and waiting (see `idleTimeoutMs` in api/httpx.ts).
+for (const failure of ["none", "disconnected", "no reply headers", "unfinished reply"] as const) {
+  test(`time limits of an upload: ${failure}`, async ({ page, community }) => {
+    await createMaterial(page);
+    await login(page, community);
+    const { body: prepared } = await call(page, "POST", `${API}/prepare`, { kind: "materials", key: KEY });
+    const submit = () => call(page, "POST", `${API}/submit`, {
+      kind: "materials", key: KEY, fingerprint: prepared.fingerprint, name: "Red",
+      product: { brand: "Brand", material_type: "PLA" }, consent: true, account_id: "maker",
+      attribution: { relationship: "original" }, print_images: [PHOTO],
+    });
+    const timers = await holdTimeLimits(page);
+    let failing = failure !== "none";
+    const isUpload = (entry: { method: string; path: string }) =>
+      entry.method === "POST" && entry.path.endsWith("/me/material-submissions");
+    const uploads = () => community.requests.filter(isUpload);
+    // Browsers may repeat a request after a disconnect.
+    const fail = (fault: Parameters<CommunityServer["inject"]>[0]) =>
+      community.inject(fault, (entry) => failing && isUpload(entry), Infinity);
+    if (failure === "disconnected") fail({ kind: "drop" });
+    if (failure === "no reply headers") fail({ kind: "hang" });
+    if (failure === "unfinished reply") fail({ kind: "drip", parts: ['{"par'], ms: 0, end: false });
+
+    if (failing) {
+      let reply: Reply | undefined;
+      const sent = submit().then((value) => { reply = value; });
+      if (failure !== "disconnected") {
+        // The server has the whole upload. The upload time is part of the limit only until the reply headers.
+        await expect.poll(() => uploads().length).toBe(1);
+        const limit = expect.poll(timers.running);
+        if (failure === "unfinished reply") await limit.toEqual([45_000]);
+        else {
+          await limit.toEqual([expect.any(Number)]);
+          const [ms] = await timers.running();
+          expect(ms).toBeGreaterThan(45_000);
+          expect(ms).toBeLessThanOrEqual(45_000 + uploads()[0]!.body.length / 16);
+        }
+        expect(reply).toBeUndefined();
+        await timers.expire();
+      }
+      await sent;
+      expect(reply).toEqual(UNREACHABLE);
+      expect(uploads().length).toBeGreaterThan(0);
+      if (failure !== "disconnected") expect(uploads()).toHaveLength(1);
+      expect(community.uploads).toEqual([]);
+      expect(await timers.running()).toEqual([]);
+      failing = false;
+    }
+
+    // Without a failure, or when the user tries again afterwards, it works and no limit is left.
+    expect(await submit()).toMatchObject({ status: 200, body: { status: "pending", kind: "materials" } });
+    expect(community.uploads).toHaveLength(1);
+    expect(await timers.running()).toEqual([]);
+    const all = await timers.all();
+    expect(all).toEqual(expect.arrayContaining([12_000, 45_000]));
+    const size = uploads().at(-1)!.body.length;
+    expect(all.some((ms) => ms > 45_000 && ms <= 45_000 + size / 16)).toBe(true);
+  });
+}

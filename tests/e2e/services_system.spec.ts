@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // System services in the browser: settings kept after a reload and under overlapping saves from two tabs, the
 // cache cleanup, and the slicer answers of an environment without any slicer. The About window has its own file.
-import { api, apiJson, closeStartupDialogs, expect, openApp, test, type Page } from "./services_fixtures";
+import { api, apiJson, closeStartupDialogs, engineOf, expect, openApp, test, type Page } from "./services_fixtures";
 
 interface SettingsResponse { status: string; settings: Record<string, unknown> }
 
@@ -161,13 +161,6 @@ test("clear cache reports exactly the files that left the storage, with two tabs
   expect((await apiJson<SettingsResponse>(page, "GET", "/api/system/settings")).settings.last_lut).toBe("kept");
   await second.close();
 });
-
-/** The Worker that runs the engine of this page. */
-async function engineOf(page: Page) {
-  const find = () => page.workers().find((worker) => worker.url().includes("engine_worker"));
-  await expect.poll(() => find() !== undefined).toBe(true);
-  return find()!;
-}
 
 /** Write a finished file that has no record yet, like a request that has not registered its result. */
 async function writeUnregistered(page: Page, directory: string, name: string, size: number): Promise<void> {
