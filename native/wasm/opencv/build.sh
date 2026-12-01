@@ -21,10 +21,12 @@ if [ ! -f "$src/.complete" ]; then
 fi
 launcher=(-DCMAKE_C_COMPILER_LAUNCHER="$here/compile.sh" -DCMAKE_CXX_COMPILER_LAUNCHER="$here/compile.sh")
 flags="-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1 -ffile-prefix-map=$src=/Users/runner/work/opencv-python/opencv-python/opencv -ffile-prefix-map=$out=. -ffile-prefix-map=$here=."
+# The HDR decoder reads a temporary file, which Emscripten keeps in memory.
+flags="$flags -DOPENCV_HAVE_FILESYSTEM_SUPPORT=1"
 [ "$simd" = ON ] && flags="$flags -msimd128"
 emcmake cmake -G Ninja -S "$src" -B "$out/cv" -DCMAKE_BUILD_TYPE=Release \
   "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags" \
-  "${launcher[@]}" -DOPENCV_DISABLE_FILESYSTEM_SUPPORT=OFF -DCMAKE_INSTALL_PREFIX="$out/install" -DOPENCV_CONFIG_INSTALL_PATH=cmake -DOPENCV_TIMESTAMP=none -DOPENCV_VCSVERSION=5.1.0 -DPNG_HARDWARE_OPTIMIZATIONS=OFF \
+  "${launcher[@]}" -DCMAKE_INSTALL_PREFIX="$out/install" -DOPENCV_CONFIG_INSTALL_PATH=cmake -DOPENCV_TIMESTAMP=none -DOPENCV_VCSVERSION=5.1.0 -DPNG_HARDWARE_OPTIMIZATIONS=OFF \
   -DOPENCV_DOWNLOAD_PATH="$out/downloads" \
   -DOpenCV_HAL=lumina_hal -Dlumina_hal_DIR="$here/hal" \
   -DBUILD_LIST=core,flann,geometry,imgproc,imgcodecs -DBUILD_SHARED_LIBS=OFF -DENABLE_PIC=OFF \
