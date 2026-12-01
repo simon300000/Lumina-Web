@@ -46,7 +46,8 @@ function matches(values: ArrayLike<number>, wanted: Result): boolean {
 }
 
 // The formulas of the generator.
-const value = (i: number, offset = 0) => (((i + offset) * 2654435761) % 2 ** 32) / 2 ** 32;
+// Math.imul() stays exact where the product is above 2**53.
+const value = (i: number, offset = 0) => (Math.imul(i + offset, 2654435761) >>> 0) / 2 ** 32;
 
 function gray(length: number, kind: string): Uint8Array {
   return Uint8Array.from({ length }, (_, i) => {
