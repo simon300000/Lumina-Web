@@ -8,8 +8,9 @@
 //   the order was found with inputs that only give 1 if two values are added before a third:
 //   (0 + 1) + 2 for float64 but (0 + 2) + 1 for float32, with products that are not fused. That
 //   was the same at all tested alignments. It can depend on the processor and macOS version; the
-//   references say which version they come from. Two 3-value float64 vectors with another stride than 1
-//   or -1 are added in another order, so dot() and norm() without an axis only accept contiguous data.
+//   references say which version they come from. If a 3-value float64 vector has a stride above 1,
+//   the order is (0 + 2) + 1, so dot() and norm() without an axis only accept contiguous data. (NumPy
+//   first copies vectors with negative strides, so in the tests those behaved like contiguous ones.)
 // Level N (float64_math_functions in tests/fixtures/tolerances.json: 1e-12, absolute or relative):
 // - Longer dot() and norm() without an axis. Only _safe_pearson_r() in diagnostics.py uses them, with
 //   centred float64 values below 1 in magnitude. Accelerate splits the sum in another way for each
