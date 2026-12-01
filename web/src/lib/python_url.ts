@@ -3,7 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 // Combines core/python_url.ts of the registry branch (4d5679de, blob bb217784: urlparse, urljoin and unquote)
 // with core/python_url.ts of the services branch (2ee6c343, blob ce004505: urlsplit and quote).
-// Ported from urllib.parse and ipaddress in CPython 3.12.16 (PSF-2.0, web/licenses/CPython-3.12.16-LICENSE.txt).
+// Ported from urllib.parse and ipaddress in CPython 3.12.16 (PSF-2.0, web/src/lib/licenses/cpython.txt).
 
 /**
  * The functions of `urllib.parse` and the IP address check of `ipaddress` that upstream uses, as in CPython
