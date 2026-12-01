@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /**
  * Directory times of the material library. Upstream lists saved materials by the `st_mtime_ns` of their
- * directory, newest first. The browser has no directories, so each time is a record in `kv`.
+ * directory, newest first. The browser has no directories, so each time is a record in `material_dir_times`.
  *
- * These tests were written before the implementation. Until `engine/user_files.ts` has `readDirectoryTime`,
- * every test fails in `beforeEach` with "Missing interface".
+ * The rules and the reference were committed before any implementation. Then a temporary implementation in
+ * memory (kv records and a saved counter) was used to check the tests, and its results were seen. Later the
+ * interface became simpler, and these tests were changed before they ran with the final implementation.
+ * So it is not true that all rules were written before any result was seen. Removed, because the final
+ * interface does not have them: `replace`, the saved counter, the kv records and the database upgrade.
  *
- * Pass criteria, decided before any Web result. None of them has a tolerance:
+ * Pass criteria. None of them has a tolerance:
  *
  * 1. Reference: `tests/fixtures/registry_mtime/mtime.json` (the original on macOS arm64, APFS). Whether each
  *    directory is created, removed, changed or the same, and each order of the list, must be identical.
@@ -17,58 +20,36 @@
  *      after it, and the removal of the last file together with the `rmdir` after it. The steps in
  *      `EMPTY_DIRECTORIES` need a directory that stays empty and cannot be repeated. A directory without
  *      `material.json` is not in the list, so its time cannot change the order.
- *    - `NOT_PORTED` and `NOT_REPEATED` give the reason for every other step that is not repeated.
+ *    - `REPLACE` is a temporary file that replaces another one. Upstream never does this in a material.
+ *    - `ROUTE` is code of `api/routers/single_stage.py`, which is not ported. Its steps and orders are
+ *      compared with the same changes to a `MaterialTree`. The route needs its own tests.
+ *    - `NOT_REPEATED` gives the reason for every other step that is not repeated.
  *    Every step and order of the reference is either compared or in one of these lists.
- * 2. A recorded time is `max(now, last recorded time + a small step)` in seconds, for all directories and
- *    tabs together. Directories that are changed one after another, also within one millisecond or after
- *    the clock was set back, have strictly increasing times in the order of the changes.
- *    If the clock is ahead of all records, the time is exactly `Date.now() / 1000`.
- *    Equal times are never recorded, so the order of `os.walk` is not needed (it depends on the file system).
- * 3. Files and times are in one transaction. After an error, a cancellation or an aborted transaction, both
- *    `user_files` and `kv` are exactly as before.
- * 4. Only changes below `materials/` outside the internal directories use `kv`. Other changes finish while
- *    another transaction holds `kv`.
- * 5. Records of version 1 did not exist. The upgrade gives every existing directory an approximate time: the
- *    newest `mtime` of its own files, or of its subdirectories if it has no files. This is not what upstream
- *    would show. After the upgrade, the rules above apply. Version 1 tabs block the upgrade.
+ * 2. A new time is the time of the high resolution clock in seconds. If this is not later than the last time
+ *    of the same thread, it is the last time + 1e-6. So directories that are changed one after another in one
+ *    thread, also within one moment, have strictly increasing times, in the order of the changes.
+ *    Threads (tabs) do not share the last time. If their clocks agree and continue, the order is that of the
+ *    changes. If not, the times are those of their clocks. This is a known limit.
+ * 3. Files and times are in one transaction. After an error, a cancellation, or a transaction that is aborted
+ *    at any of its writes, every record of `user_files`, `material_dir_times` and `kv` is exactly as before.
+ * 4. Callers do not name the store of the times, and no change waits for another transaction that holds `kv`.
+ * 5. After each test, exactly the directories with files that keep a time have a record.
+ * 6. If a record is missing, the time is the newest `mtime` of all files below the directory. This is only for
+ *    recovery and is not upstream's time. The database stays at version 1.
  */
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import type { Dict } from "../src/core/single_stage/python_support";
+import { MaterialTree, copyTree } from "../src/core/single_stage/material_tree";
 import * as db from "../src/engine/db";
-import { OSError } from "../src/engine/errors";
+import { FileNotFoundError, OSError } from "../src/engine/errors";
 import * as userFiles from "../src/engine/user_files";
 import { pyJsonLoads } from "../src/lib/python_json";
 import { writeZip } from "../src/lib/zip";
 
-// --- The new interface ---
+type Files = userFiles.UserFileChanges;
 
-interface Files {
-  /**
-   * A new path updates its directory, and also the parent of every directory that becomes new. Writing an
-   * existing path changes no time (`write_text`). With `replace: true`, it does, like a temporary file that
-   * replaces the path.
-   */
-  write(path: string, data: userFiles.UserFileData, options?: { replace?: boolean }): Promise<void>;
-  remove(path: string): Promise<void>;
-  removeDirectory(directory: string): Promise<void>;
-  moveDirectory(source: string, target: string): Promise<void>;
-}
-
-interface Api {
-  changeUserFiles<T>(
-    fn: (files: Files, tx: db.Transaction) => T | Promise<T>,
-    otherStores?: db.StoreName | db.StoreName[],
-  ): Promise<T>;
-  /** Seconds since the epoch. Undefined if the directory does not exist or has no record by design. */
-  readDirectoryTime(path: string): Promise<number | undefined>;
-}
-
-const api = userFiles as unknown as Api;
-
-/** Callers know whether they change materials, so they add `kv` themselves. */
-const changeMaterials = <T>(fn: (files: Files, tx: db.Transaction) => T | Promise<T>): Promise<T> =>
-  api.changeUserFiles(fn, "kv");
+const changeMaterials = (fn: (files: Files) => Promise<void>): Promise<void> => userFiles.changeUserFiles(fn);
 
 // --- Reference ---
 
@@ -98,8 +79,9 @@ const EMPTY_DIRECTORIES = [
   "delete: an empty sibling stops the cleanup",
   "_prune_empty_parents itself",
 ];
-/** `api/routers/single_stage.py` is not ported. Its module must add these tests. */
-const NOT_PORTED = [
+const REPLACE = ["replace in the subdirectory"];
+/** See the file comment. "a restored backup" and "a new material that is removed again" compare these steps. */
+const ROUTE = [
   "the route's backup and restore after a failed save",
   "the route's rollback of a new material",
 ];
@@ -113,7 +95,7 @@ const NOT_REPEATED = [
   "seed state: first write",
   "registry package download file",
 ];
-const SKIPPED = [...EMPTY_DIRECTORIES, ...NOT_PORTED, ...NOT_REPEATED];
+const SKIPPED = [...EMPTY_DIRECTORIES, ...REPLACE, ...ROUTE, ...NOT_REPEATED];
 
 const hasRecord = (directory: string): boolean => directory !== "." && !/^_(sync|solver_cache)(\/|$)/.test(directory);
 
@@ -129,7 +111,7 @@ function combine(steps: DirectoryState[]): DirectoryState {
 
 /** The times before and after, as in the reference. */
 async function observe(directories: string[], action: () => Promise<unknown>): Promise<[Record<string, DirectoryState>, unknown]> {
-  const read = async () => Promise.all(directories.map((name) => api.readDirectoryTime(`materials/${name}`)));
+  const read = async () => Promise.all(directories.map((name) => userFiles.readDirectoryTime(`materials/${name}`)));
   const before = await read();
   const error: unknown = await action().then(() => null, (reason: unknown) => reason);
   const after = await read();
@@ -141,13 +123,15 @@ async function observe(directories: string[], action: () => Promise<unknown>): P
 }
 
 /** Run one Web action for one or more steps of the reference, and compare the states and the error. */
-async function compareSteps(group: Step[], names: string[], action: () => Promise<unknown>): Promise<void> {
+async function compareSteps(
+  group: Step[], names: string[], action: () => Promise<unknown>, only?: string[],
+): Promise<void> {
   const steps = names.map((name) => {
     const step = group.find((item) => item.name === name);
     if (step === undefined) throw new Error(`The reference has no step "${name}"`);
     return step;
   });
-  const directories = Object.keys(steps[0].directories).filter(hasRecord);
+  const directories = only ?? Object.keys(steps[0].directories).filter(hasRecord);
   const expected = Object.fromEntries(
     directories.map((name) => [name, combine(steps.map((step) => step.directories[name]))]),
   );
@@ -164,28 +148,48 @@ function expectComplete(group: Step[], compared: string[]): void {
 
 // --- Saved data ---
 
-interface Snapshot {
-  files: { path: string; text: string; mtime: number }[];
-  kv: unknown[];
-}
-
-async function snapshot(): Promise<Snapshot> {
-  const files = await userFiles.listUserFiles("");
+/** Every record of the three stores. Nothing is left out. */
+async function snapshot() {
+  const saved = await db.transaction(["user_files", "material_dir_times", "kv"], "readonly", async (tx) => ({
+    files: await tx.getAll<userFiles.UserFile>("user_files"),
+    directoryTimes: await tx.getAll<{ path: string; time: number }>("material_dir_times"),
+    kv: await tx.getAll("kv"),
+  }));
   return {
-    files: await Promise.all(files.map(async ({ path, blob, mtime }) => ({ path, mtime, text: await blob.text() }))),
-    kv: await db.transaction("kv", "readonly", (tx) => tx.getAll("kv")),
+    ...saved,
+    files: await Promise.all(saved.files.map(async ({ blob, ...file }) => ({ ...file, text: await blob.text() }))),
   };
 }
 
 const recordedDirectories = async (): Promise<string[]> =>
-  (await db.transaction("kv", "readonly", (tx) => tx.getAllKeys("kv", db.prefixRange("dirmtime:"))))
-    .map((key) => (key as string).slice("dirmtime:".length)).sort();
+  (await snapshot()).directoryTimes.map(({ path }) => path).sort();
+
+/** Exactly the directories with files that keep a time have a record. */
+async function expectConsistent(): Promise<void> {
+  const { files, directoryTimes } = await snapshot();
+  const expected = new Set<string>();
+  for (const { path } of files) {
+    const parts = path.split("/");
+    if (parts[0] !== "materials" || /^_(sync|solver_cache)$/i.test(parts[1].replace("ſ", "s"))) continue;
+    for (let length = 2; length < parts.length; length++) expected.add(parts.slice(0, length).join("/"));
+  }
+  expect(directoryTimes.map(({ path }) => path).sort()).toEqual([...expected].sort());
+  for (const { time } of directoryTimes) expect(time).toEqual(expect.any(Number));
+}
 
 const NOW = 1_700_000_000_123;
 
+/**
+ * The high resolution clock, for all copies of the modules. It stops, so all changes of a test are at the same
+ * moment, unless the test moves the clock or lets each reading add `tick` milliseconds. Each test starts one
+ * day after the one before, because the last time stays in the module.
+ */
+const clock = { timeOrigin: 1_800_000_000_000.25, elapsed: 0, tick: 0 };
+const clockSeconds = (): number => (clock.timeOrigin + clock.elapsed) / 1000;
+
 async function times(...directories: string[]): Promise<number[]> {
   return Promise.all(directories.map(async (directory) => {
-    const time = await api.readDirectoryTime(`materials/${directory}`);
+    const time = await userFiles.readDirectoryTime(`materials/${directory}`);
     expect(time, directory).toEqual(expect.any(Number));
     return time!;
   }));
@@ -197,19 +201,25 @@ function expectIncreasing(values: number[]): void {
 }
 
 beforeEach(async () => {
-  if (typeof (api as Partial<Api>).readDirectoryTime !== "function") {
-    throw new Error("Missing interface: engine/user_files.ts does not export readDirectoryTime()");
-  }
-  // The clock stops, so all changes of a test are in the same millisecond unless the test moves the clock.
   vi.useFakeTimers({ toFake: ["Date"], now: NOW });
+  Object.assign(clock, { timeOrigin: clock.timeOrigin + 86_400_000, elapsed: 5000.5, tick: 0 });
+  vi.stubGlobal("performance", {
+    timeOrigin: clock.timeOrigin,
+    now: () => {
+      clock.elapsed += clock.tick;
+      return clock.elapsed;
+    },
+  });
   vi.stubGlobal("fetch", () => Promise.reject(new Error("These tests do not use the network")));
-  await db.transaction(["user_files", "kv", "catalog_cache"], "readwrite", async (tx) => {
-    for (const store of ["user_files", "kv", "catalog_cache"] as const) {
+  await db.transaction(["user_files", "material_dir_times", "kv", "catalog_cache"], "readwrite", async (tx) => {
+    for (const store of ["user_files", "material_dir_times", "kv", "catalog_cache"] as const) {
       for (const key of await tx.getAllKeys(store)) await tx.delete(store, key);
     }
   });
 });
 
+/** For the tests of libraries without records. */
+let recordsMissing = false;
 /** Connections of other copies of `engine/db.ts`. */
 let connections: (() => Promise<void>)[] = [];
 
@@ -219,6 +229,8 @@ afterEach(async () => {
   vi.useRealTimers();
   for (const close of connections) await close();
   connections = [];
+  if (!recordsMissing) await expectConsistent();
+  recordsMissing = false;
 });
 
 // --- The material library ---
@@ -289,8 +301,8 @@ function plainZip(sample: Sample, entries: [directory: string, files: string[]][
 const BOTH = ["material.json", "stage_A_parameters.json"];
 
 /** A material whose content does not matter. */
-const writeMaterial = (directory: string, options?: { replace?: boolean }): Promise<void> =>
-  changeMaterials((files) => files.write(`materials/${directory}/material.json`, "{}", options));
+const writeMaterial = (directory: string): Promise<void> =>
+  changeMaterials((files) => files.write(`materials/${directory}/material.json`, "{}"));
 
 describe("changes to files and directories, compared with the original", () => {
   test("plain operations", async () => {
@@ -301,8 +313,7 @@ describe("changes to files and directories, compared with the original", () => {
       [["new file in a new subdirectory"], (files) => files.write(`${sub}/x`, "1")],
       [["second new file in the subdirectory"], (files) => files.write(`${sub}/y`, "1")],
       [["overwrite in the subdirectory"], (files) => files.write(`${sub}/y`, "2")],
-      [["replace in the subdirectory"], (files) => files.write(`${sub}/y`, "3", { replace: true })],
-      [["overwrite with open('w')"], (files) => files.write(`${material}/material.json`, "", { replace: false })],
+      [["overwrite with open('w')"], (files) => files.write(`${material}/material.json`, "")],
       [["copy2 over an existing file"], (files) => files.write(`${sub}/y`, "1")],
       [["copy2 to a new file"], (files) => files.write(`${material}/copy`, "1")],
       [["move a file to another directory"], async (files) => {
@@ -363,7 +374,48 @@ describe("changes to files and directories, compared with the original", () => {
       await files.removeDirectory("materials/missing");
     });
     expect(await snapshot()).toEqual(before);
-    expect(await api.readDirectoryTime("materials/missing")).toBeUndefined();
+    expect(await userFiles.readDirectoryTime("materials/missing")).toBeUndefined();
+  });
+});
+
+describe("directory names", () => {
+  // Names that a pattern or a range without "/" could confuse. The two "é" are different strings.
+  const NAMES = ["a", "ab", "a%", "a_", "a_b", "a-b", "a.b", "a b", "a0", "A", "%", "_", "甲", "甲2", "é", "e\u0301", "😀", "😀a", "\uffee"];
+
+  test.each(NAMES)("only %j and its subdirectories are moved and removed", async (name) => {
+    for (const directory of NAMES) {
+      await changeMaterials(async (files) => {
+        await files.write(`materials/${directory}/material.json`, "{}");
+        await files.write(`materials/${directory}/子/${name}/x`, "1");
+      });
+    }
+    const of = (data: Awaited<ReturnType<typeof snapshot>>, directory: string) => ({
+      files: data.files.filter(({ path }) => path.startsWith(`materials/${directory}/`)),
+      directoryTimes: data.directoryTimes.filter(({ path }) => `${path}/`.startsWith(`materials/${directory}/`)),
+    });
+    const expectOthers = async (before: Awaited<ReturnType<typeof snapshot>>) => {
+      const after = await snapshot();
+      for (const other of NAMES.filter((item) => item !== name)) {
+        expect(of(after, other).directoryTimes).toHaveLength(3);
+        expect(of(after, other)).toEqual(of(before, other));
+      }
+    };
+    const before = await snapshot();
+    await changeMaterials((files) => files.moveDirectory(`materials/${name}`, "materials/moved"));
+    await expectOthers(before);
+    expect(of(await snapshot(), name)).toEqual({ files: [], directoryTimes: [] });
+    expect(of(await snapshot(), "moved").directoryTimes.map(({ time }) => time))
+      .toEqual(of(before, name).directoryTimes.map(({ time }) => time));
+    await changeMaterials((files) => files.moveDirectory("materials/moved", `materials/${name}`));
+    expect(await snapshot()).toEqual(before);
+    await changeMaterials((files) => files.removeDirectory(`materials/${name}`));
+    await expectOthers(before);
+    expect(of(await snapshot(), name)).toEqual({ files: [], directoryTimes: [] });
+    for (const directory of NAMES) {
+      if (directory !== name) await changeMaterials((files) => files.remove(`materials/${directory}/子/${name}/x`));
+    }
+    expect((await recordedDirectories())).toEqual(
+      NAMES.filter((item) => item !== name).map((item) => `materials/${item}`).sort());
   });
 });
 
@@ -505,10 +557,10 @@ describe("the material library, compared with the original", () => {
       await remove("甲");
       await remove("乙");
       const [preparedFirst, preparedSecond] = [await prepare(zips[0]), await prepare(zips[1])];
-      vi.setSystemTime(Date.now() + 50);
+      clock.elapsed += 50;
       await use("丙");
-      vi.setSystemTime(Date.now() + 50);
-      const installStarted = Date.now() / 1000;
+      clock.elapsed += 50;
+      const installStarted = clockSeconds();
       for (const prepared of [preparedSecond, preparedFirst]) {
         await sync.changeMaterialLibrary("materials", (tree) => prepared.install(tree, "materials"));
       }
@@ -520,21 +572,137 @@ describe("the material library, compared with the original", () => {
   });
 });
 
+describe("changes to a MaterialTree", () => {
+  const changeTree = (change: (tree: MaterialTree) => Promise<void> | void): Promise<void> =>
+    db.withLock("materials", async () => {
+      const tree = await MaterialTree.load("materials");
+      await change(tree);
+      await tree.commit();
+    });
+
+  /** The changes of `_create_material_directory_backup` and `_restore_material_directory_backup`. */
+  async function createBackup(directory: string): Promise<() => Promise<void>> {
+    const backup = new MaterialTree();
+    await copyTree(await MaterialTree.load("materials"), directory, backup, "material");
+    return () => changeTree(async (tree) => {
+      tree.remove(directory);
+      await copyTree(backup, "material", tree, directory);
+    });
+  }
+
+  test("a restored backup", async () => {
+    const { save, use, order } = await loadLibrary();
+    await save("甲");
+    await save("乙", { brand: "品牌" });
+    await changeMaterials((files) => files.write("materials/品牌/乙/子/x", "1"));
+    const [subdirectory] = await times("品牌/乙/子");
+    const files = async () => (await snapshot()).files.filter(({ path }) => path.startsWith("materials/品牌/"));
+    const filesBefore = await files();
+    await compareSteps(reference.writers, [ROUTE[0]], async () => {
+      const restore = await createBackup("materials/品牌/乙");
+      await save("乙", { existingDirectoryName: "品牌/乙" });
+      await changeMaterials(async (changes) => {
+        await changes.write("materials/品牌/乙/新", "1");
+        await changes.write("materials/品牌/乙/子/y", "1");
+      });
+      expect((await times("品牌/乙/子"))[0]).toBeGreaterThan(subdirectory);
+      await restore();
+    });
+    expect(await times("品牌/乙/子")).toEqual([subdirectory]);
+    expect(await files()).toEqual(filesBefore);
+
+    const orders: Record<string, string[]> = {};
+    await changeMaterials((changes) => changes.removeDirectory("materials/品牌"));
+    await save("乙");
+    const restore = await createBackup("materials/甲");
+    await use("甲");
+    orders["first usage of 甲"] = await order();
+    await restore();
+    orders["after the backup is restored"] = await order();
+    expect(orders).toEqual(reference.restore_orders);
+  });
+
+  test("a new material that is removed again", async () => {
+    const { save } = await loadLibrary();
+    const { pruneEmptyParents } = await import("../src/core/single_stage/material_files");
+    await save("甲");
+    await compareSteps(reference.writers, [ROUTE[1]], async () => {
+      await save("丁", { brand: "新品牌" });
+      await changeTree((tree) => {
+        tree.remove("materials/新品牌/丁");
+        pruneEmptyParents(tree, "materials/新品牌", "materials");
+      });
+    }, ["甲", "新品牌", "新品牌/丁"]);
+  });
+
+  test("one commit keeps the times and the order of its changes, and not the time of the commit", async () => {
+    for (const name of ["甲", "乙", "丙"]) await writeMaterial(name);
+    clock.elapsed += 50;
+    let changed = 0;
+    await changeTree((tree) => {
+      // This is neither the order of the paths nor that of the first changes.
+      for (const name of ["乙", "丙", "甲"]) tree.write(`materials/${name}/x`, "1");
+      tree.mkdir("materials/丁");
+      tree.write("materials/丁/material.json", "{}");
+      tree.write("materials/乙/y", "1");
+      tree.write("materials/丙/x", "overwritten");
+      changed = clockSeconds();
+      clock.elapsed += 50;
+    });
+    const values = await times("丙", "甲", "丁", "乙");
+    expectIncreasing([changed - 0.001, ...values, clockSeconds() - 0.001]);
+  });
+
+  test("a file that is removed and created again in one commit changes its directory", async () => {
+    await writeMaterial("品牌/甲");
+    const [brand, before] = await times("品牌", "品牌/甲");
+    await changeTree((tree) => {
+      tree.remove("materials/品牌/甲/material.json");
+      tree.write("materials/品牌/甲/material.json", "{}");
+    });
+    const [brandAfter, after] = await times("品牌", "品牌/甲");
+    expect(after).toBeGreaterThan(before);
+    expect(brandAfter).toBe(brand);
+  });
+
+  test("a tree that is committed several times, without changes and after an error", async () => {
+    await writeMaterial("品牌/甲");
+    const tree = await MaterialTree.load("materials");
+    const before = await snapshot();
+    await tree.commit();
+    expect(await snapshot()).toEqual(before);
+    tree.write("materials/品牌/甲/x", "1");
+    await tree.commit();
+    const [first] = await times("品牌/甲");
+    tree.write("materials/品牌/甲/x", "2");
+    await tree.commit();
+    expect(await times("品牌/甲")).toEqual([first]);
+    tree.remove("materials/品牌/甲");
+    tree.write("materials/品牌/y", "1");
+    const committed = await snapshot();
+    vi.spyOn(userFiles.UserFileChanges.prototype, "setDirectoryTime").mockRejectedValueOnce(new OSError("stopped"));
+    await expect(tree.commit()).rejects.toThrow("stopped");
+    expect(await snapshot()).toEqual(committed);
+    await tree.commit();
+    expect(await recordedDirectories()).toEqual(["materials/品牌"]);
+  });
+});
+
 describe("time values", () => {
-  test("changes in the same millisecond keep their order", async () => {
+  test("changes at the same moment keep their order", async () => {
     for (const name of ["乙", "甲"]) await writeMaterial(name);
     await changeMaterials(async (files) => {
       for (const name of ["丁", "丙"]) await files.write(`materials/${name}/material.json`, "{}");
     });
     const values = await times("乙", "甲", "丁", "丙");
-    expect(values[0]).toBe(NOW / 1000);
+    expect(values[0]).toBe(clockSeconds());
     expectIncreasing(values);
     // A change of the oldest directory makes it the newest one.
-    await writeMaterial("乙", { replace: true });
+    await changeMaterials((files) => files.write("materials/乙/usage_stats.json", "{}"));
     expectIncreasing(await times("甲", "丁", "丙", "乙"));
   });
 
-  test("1,000 changes in one millisecond stay different and close to the clock", async () => {
+  test("1,000 changes at one moment stay different and close to the clock", async () => {
     const names = Array.from({ length: 1000 }, (_, index) => `m${index}`);
     await changeMaterials(async (files) => {
       for (const name of names) await files.write(`materials/${name}/material.json`, "{}");
@@ -544,15 +712,20 @@ describe("time values", () => {
     expect(values[999] - values[0]).toBeLessThan(0.01);
   });
 
-  test("a clock that is set back does not move the times back, and a later clock is used as it is", async () => {
+  test("a clock that goes back does not move the times back, and a later clock is used as it is", async () => {
     await writeMaterial("甲");
-    vi.setSystemTime(NOW - 3_600_000);
+    clock.elapsed -= 4000;
     await writeMaterial("乙");
     await writeMaterial("丙");
     expectIncreasing(await times("甲", "乙", "丙"));
-    vi.setSystemTime(NOW + 1000);
+    clock.elapsed += 8000;
     await writeMaterial("丁");
-    expect(await times("丁")).toEqual([(NOW + 1000) / 1000]);
+    expect(await times("丁")).toEqual([clockSeconds()]);
+    // The high resolution clock is used, and not `Date`.
+    vi.setSystemTime(NOW + 1e12);
+    clock.elapsed += 0.5;
+    await writeMaterial("戊");
+    expect(await times("戊")).toEqual([clockSeconds()]);
   });
 
   test("a deleted directory is not forgotten by the clock", async () => {
@@ -560,12 +733,36 @@ describe("time values", () => {
     await writeMaterial("乙");
     const [newest] = await times("乙");
     await changeMaterials((files) => files.removeDirectory("materials/乙"));
-    vi.setSystemTime(NOW - 1000);
+    clock.elapsed -= 1000;
     await writeMaterial("丙");
     expect((await times("丙"))[0]).toBeGreaterThan(newest);
   });
+
+  test("a time that is set is kept until the next change", async () => {
+    await writeMaterial("品牌/甲");
+    const [brand] = await times("品牌");
+    await changeMaterials(async (files) => {
+      await files.write("materials/品牌/甲/x", "1");
+      await files.setDirectoryTime("materials/品牌/甲", 12.5);
+      await files.write("materials/品牌/甲/x", "2");
+    });
+    expect(await times("品牌", "品牌/甲")).toEqual([brand, 12.5]);
+    await writeMaterial("品牌/甲/子");
+    expect((await times("品牌/甲"))[0]).toBeGreaterThan(brand);
+    const before = await snapshot();
+    for (const missing of ["materials/品牌/乙", "materials/品"]) {
+      await expect(changeMaterials((files) => files.setDirectoryTime(missing, 1))).rejects.toBeInstanceOf(FileNotFoundError);
+    }
+    // These directories keep no time.
+    await changeMaterials(async (files) => {
+      for (const path of ["materials", "materials/_sync", "lut-preset/x"]) await files.setDirectoryTime(path, 1);
+    });
+    expect(await snapshot()).toEqual(before);
+  });
 });
 
+// Tabs are separate copies of the modules in one thread, with the same IndexedDB (in memory) and the same Web
+// Locks. They are not real tabs or workers, and they read the same clock.
 describe("two tabs", () => {
   async function openTab() {
     vi.resetModules();
@@ -573,7 +770,7 @@ describe("two tabs", () => {
     connections.push(tabDb.closeDatabase);
     return {
       db: tabDb,
-      files: (await import("../src/engine/user_files")) as unknown as Api,
+      files: await import("../src/engine/user_files"),
       material: await import("../src/core/single_stage/material_tree"),
     };
   }
@@ -585,6 +782,7 @@ describe("two tabs", () => {
 
   test.each([true, false])("change different materials at the same time (library lock: %s)", async (locked) => {
     const tabs = await openTabs();
+    clock.tick = 0.01;
     const order: string[] = [];
     await Promise.all(tabs.flatMap((tab, number) => Array.from({ length: 20 }, (_, index) => {
       const name = `tab${number}-${index}`;
@@ -592,7 +790,7 @@ describe("two tabs", () => {
         await files.write(`materials/${name}/material.json`, "{}");
         // Transactions that change the same stores run one after another, so this is their order.
         order.push(name);
-      }, "kv");
+      });
       return locked ? tab.db.withLock("materials", change) : change();
     })));
     expect([...order].sort()).toEqual(tabs.flatMap((_, number) =>
@@ -605,13 +803,41 @@ describe("two tabs", () => {
     }
   });
 
-  test("a tab with a slower clock continues after the times of the other tab", async () => {
+  // The limit of rule 2.
+  test("tabs with the same or different clocks only keep their own order", async () => {
     const tabs = await openTabs();
-    for (const [index, name] of ["甲", "乙", "丙", "丁"].entries()) {
-      vi.setSystemTime(index % 2 === 0 ? NOW : NOW - 60_000);
-      await tabs[index % 2].files.changeUserFiles((files) => files.write(`materials/${name}/material.json`, "{}"), "kv");
-    }
-    expectIncreasing(await times("甲", "乙", "丙", "丁"));
+    const save = async (tab: number, name: string) => {
+      await tabs[tab].files.changeUserFiles((files) => files.write(`materials/${name}/material.json`, "{}"));
+      return (await times(name))[0];
+    };
+    const now = clockSeconds();
+    expect([await save(0, "甲"), await save(1, "乙")]).toEqual([now, now]);
+    expectIncreasing([now, await save(0, "丙")]);
+    expectIncreasing([now, await save(1, "丁")]);
+    const { elapsed } = clock;
+    clock.elapsed += 3000;
+    const later = await save(0, "戊");
+    clock.elapsed = elapsed;
+    expect(await save(1, "己")).toBeLessThan(later);
+    expect(await save(0, "庚")).toBeGreaterThan(later);
+  });
+
+  test("an import in one tab has the time of its preparation, before a later change in another tab", async () => {
+    const { save, remove, bundle, prepare, order, sync } = await loadLibrary();
+    await save("甲");
+    const archive = await bundle("甲");
+    await remove("甲");
+    await save("乙");
+    clock.tick = 0.01;
+    const prepared = await prepare(archive);
+    const before = await snapshot();
+    // Preparing saves nothing, so an import that never continues leaves nothing behind.
+    const [tab] = await openTabs();
+    expect(await snapshot()).toEqual(before);
+    await tab.db.withLock("materials", () => tab.files.changeUserFiles((files) =>
+      files.write("materials/乙/usage_stats.json", "{}")));
+    await sync.changeMaterialLibrary("materials", (tree) => prepared.install(tree, "materials"));
+    expect(await order()).toEqual(["乙", "甲"]);
   });
 
   test("each tab's trees save their own directories and keep the times of the others", async () => {
@@ -619,6 +845,8 @@ describe("two tabs", () => {
     await writeMaterial("乙");
     const before = await times("甲", "乙");
     const tabs = await openTabs();
+    clock.elapsed += 1;
+    clock.tick = 0.01;
     const order: string[] = [];
     await Promise.all(tabs.map((tab, number) => tab.db.withLock("materials", async () => {
       const tree = await tab.material.MaterialTree.load("materials");
@@ -634,9 +862,10 @@ describe("two tabs", () => {
 describe("files and times are saved or kept together", () => {
   const changes: Record<string, (files: Files) => Promise<void>> = {
     "write a new path": (files) => files.write("materials/新/二/x", "1"),
-    "overwrite and replace": async (files) => {
+    "overwrite, add and set a time": async (files) => {
       await files.write("materials/品牌/甲/material.json", "2");
-      await files.write("materials/品牌/甲/material.json", "3", { replace: true });
+      await files.write("materials/品牌/甲/y", "3");
+      await files.setDirectoryTime("materials/品牌/甲", 1);
     },
     "remove a file": (files) => files.remove("materials/品牌/甲/子/x"),
     "remove a directory": (files) => files.removeDirectory("materials/品牌"),
@@ -660,7 +889,7 @@ describe("files and times are saved or kept together", () => {
     await changeMaterials(change);
     const after = await snapshot();
     expect(after.files).not.toEqual(before.files);
-    expect(after.kv).not.toEqual(before.kv);
+    expect(after.directoryTimes).not.toEqual(before.directoryTimes);
   });
 
   test("all changes of one call are in one transaction with both stores", async () => {
@@ -669,18 +898,19 @@ describe("files and times are saved or kept together", () => {
       for (const change of Object.values(changes).slice(0, 2)) await change(files);
     });
     const writes = open.mock.calls.filter(([, mode]) => mode === "readwrite");
-    expect(writes.map(([stores]) => [...[stores].flat()].sort())).toEqual([["kv", "user_files"]]);
+    expect(writes.map(([stores]) => [...[stores].flat()].sort())).toEqual([["material_dir_times", "user_files"]]);
   });
 
-  /** The browser ends the transaction after the `count`-th change of `user_files`, as when the tab is closed. */
-  function interruptAfter(count: number): () => number {
+  /** The browser ends the transaction after its `count`-th change of any store, as when the tab is closed. */
+  function interruptAfter(count: number): () => string[] {
     const prototype = IDBObjectStore.prototype as unknown as Record<string, (...args: unknown[]) => IDBRequest>;
-    let seen = 0;
+    const seen: string[] = [];
     for (const method of ["put", "delete"] as const) {
       const original = prototype[method];
       vi.spyOn(prototype, method).mockImplementation(function (this: IDBObjectStore, ...args: unknown[]) {
         const request = original.apply(this, args);
-        if (this.name === "user_files" && ++seen === count) {
+        // Log lines are saved in their own transactions.
+        if (this.name !== "logs" && seen.push(this.name) === count) {
           request.addEventListener("success", () => this.transaction.abort());
         }
         return request;
@@ -688,6 +918,23 @@ describe("files and times are saved or kept together", () => {
     }
     return () => seen;
   }
+
+  test.each(Object.entries(changes))("a transaction that ends at any write: %s", async (_name, change) => {
+    await prepare();
+    const before = await snapshot();
+    for (let count = 1; ; count++) {
+      const changed = interruptAfter(count);
+      const error: unknown = await changeMaterials(change).then(() => null, (reason: unknown) => reason);
+      vi.restoreAllMocks();
+      if (changed().length < count) {
+        expect(error).toBeNull();
+        expect(new Set(changed())).toEqual(new Set(["user_files", "material_dir_times"]));
+        break;
+      }
+      expect(error).toBeInstanceOf(Error);
+      expect(await snapshot()).toEqual(before);
+    }
+  });
 
   test("save, edit, usage, delete and import are interrupted", async () => {
     const { save, update, use, remove, bundle, importZip, order } = await loadLibrary();
@@ -707,18 +954,28 @@ describe("files and times are saved or kept together", () => {
     };
     for (const [name, action] of Object.entries(actions)) {
       const [before, orderBefore] = [await snapshot(), await order()];
-      const changed = interruptAfter(1);
-      await expect(action(), name).rejects.toThrow();
-      expect(changed(), name).toBeGreaterThan(0);
-      vi.restoreAllMocks();
-      expect(await snapshot(), name).toEqual(before);
-      expect(await order(), name).toEqual(orderBefore);
-      // It works when it is tried again, and the files and the times are saved together.
-      await action();
+      let changed: string[] = [];
+      for (let count = 1; ; count++) {
+        const changes = interruptAfter(count);
+        const error: unknown = await action().then(() => null, (reason: unknown) => reason);
+        vi.restoreAllMocks();
+        changed = changes();
+        // It works when no write is left to interrupt, and the files and the times are saved together.
+        if (changed.length < count) {
+          expect(error, name).toBeNull();
+          break;
+        }
+        expect(error, name).toBeInstanceOf(Error);
+        expect(await snapshot(), name).toEqual(before);
+        expect(await order(), name).toEqual(orderBefore);
+      }
+      expect(changed, name).toContain("user_files");
       const after = await snapshot();
       expect(after.files, name).not.toEqual(before.files);
-      if (name === "edit") expect(after.kv, name).toEqual(before.kv);
-      else expect(after.kv, name).not.toEqual(before.kv);
+      if (name === "edit") expect(after.directoryTimes, name).toEqual(before.directoryTimes);
+      else expect(after.directoryTimes, name).not.toEqual(before.directoryTimes);
+      expect(after.kv, name).toEqual(before.kv);
+      await expectConsistent();
     }
     expect(await order()).toEqual(["乙", "甲", "品牌/新"]);
   });
@@ -740,7 +997,7 @@ describe("files and times are saved or kept together", () => {
   });
 });
 
-describe("the kv records", () => {
+describe("the records", () => {
   test("one value for each directory, removed together with the directory", async () => {
     await changeMaterials(async (files) => {
       await files.write("materials/品牌/甲/material.json", "{}");
@@ -748,34 +1005,25 @@ describe("the kv records", () => {
       await files.write("lut-preset/Custom/x.npy", "1");
     });
     expect(await recordedDirectories()).toEqual(["materials/品牌", "materials/品牌/甲"]);
-    for (const directory of ["materials/品牌", "materials/品牌/甲"]) {
-      expect(await db.getValue(`dirmtime:${directory}`)).toBe(await api.readDirectoryTime(directory));
+    for (const { path, time } of (await snapshot()).directoryTimes) {
+      expect(await userFiles.readDirectoryTime(path)).toBe(time);
     }
     for (const directory of ["materials", "materials/_sync", "lut-preset", "lut-preset/Custom"]) {
-      expect(await api.readDirectoryTime(directory)).toBeUndefined();
+      expect(await userFiles.readDirectoryTime(directory)).toBeUndefined();
     }
     await changeMaterials((files) => files.removeDirectory("materials/品牌/甲"));
     expect(await recordedDirectories()).toEqual([]);
-    expect(await api.readDirectoryTime("materials/品牌")).toBeUndefined();
-  });
-
-  test("a directory name that starts with another one is a different directory", async () => {
-    for (const name of ["甲", "甲2", "甲/子"]) await writeMaterial(name);
-    const [other] = await times("甲2");
-    await changeMaterials((files) => files.moveDirectory("materials/甲", "materials/乙"));
-    expect(await recordedDirectories()).toEqual(["materials/乙", "materials/乙/子", "materials/甲2"].sort());
-    await changeMaterials((files) => files.removeDirectory("materials/乙"));
-    expect(await recordedDirectories()).toEqual(["materials/甲2"]);
-    expect(await times("甲2")).toEqual([other]);
+    expect(await userFiles.readDirectoryTime("materials/品牌")).toBeUndefined();
   });
 
   // `INTERNAL_MATERIAL_ROOT_NAMES`, compared after `casefold()`.
   const OTHER_PATHS = [
-    "lut-preset/Custom/x.npy", "materials_backup/x", "materials/_sync/index.json", "materials/_SYNC/x",
-    "materials/_solver_cache/x.npz", "materials/_Solver_Cache/甲/material.json",
+    "lut-preset/Custom/x.npy", "materials_backup/x/y", "materials/material.json", "materials/_sync/index.json",
+    "materials/_SYNC/x", "materials/_ſync/x", "materials/_solver_cache/x.npz",
+    "materials/_Solver_Cache/甲/material.json",
   ];
 
-  test("other paths do not need or wait for kv", async () => {
+  test("other paths have no record, and no change waits for kv", async () => {
     const open = vi.spyOn(IDBDatabase.prototype, "transaction");
     let release = false;
     let held = () => {};
@@ -788,139 +1036,107 @@ describe("the kv records", () => {
     });
     await holding;
     open.mockClear();
-    for (const path of OTHER_PATHS) await api.changeUserFiles((files) => files.write(path, "1"));
-    await api.changeUserFiles(async (files) => {
+    for (const path of OTHER_PATHS) await changeMaterials((files) => files.write(path, "1"));
+    expect(await userFiles.listUserFiles("")).toHaveLength(OTHER_PATHS.length);
+    await changeMaterials(async (files) => {
       await files.moveDirectory("lut-preset/Custom", "lut-preset/Moved");
       await files.remove("materials/_sync/index.json");
       await files.removeDirectory("materials/_solver_cache");
     });
-    expect(open.mock.calls.map(([stores]) => [stores].flat())).toEqual(
-      Array.from({ length: OTHER_PATHS.length + 1 }, () => ["user_files"]),
+    expect(await db.transaction("material_dir_times", "readonly", (tx) => tx.getAll("material_dir_times"))).toEqual([]);
+    await writeMaterial("甲");
+    const writes = open.mock.calls.filter(([, mode]) => mode === "readwrite");
+    expect(writes.map(([stores]) => [...[stores].flat()].sort())).toEqual(
+      Array.from({ length: OTHER_PATHS.length + 2 }, () => ["material_dir_times", "user_files"]),
     );
-    // A material does wait for it.
-    let saved = false;
-    const saving = writeMaterial("甲").then(() => (saved = true));
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(saved).toBe(false);
     release = true;
-    await Promise.all([holder, saving]);
+    await holder;
     expect(await recordedDirectories()).toEqual(["materials/甲"]);
   });
 
-  test("a material change without kv is a programming error and saves nothing", async () => {
+  test("internal names below a material are normal directories", async () => {
+    for (const name of ["甲/_sync", "甲/_solver_cache/x", "甲/_SYNC", "_sync2", "_syn"]) await writeMaterial(name);
+    expect(await recordedDirectories()).toEqual([
+      "甲", "甲/_sync", "甲/_solver_cache", "甲/_solver_cache/x", "甲/_SYNC", "_sync2", "_syn",
+    ].map((name) => `materials/${name}`).sort());
+  });
+
+  test("directories that are moved out of and into the directories with records", async () => {
     await changeMaterials(async (files) => {
-      await files.write("materials/甲/material.json", "1");
-      await files.write("lut-preset/甲/x", "1");
+      await files.write("materials/品牌/甲/material.json", "1", 100);
+      await files.write("materials/品牌/甲/子/x", "1", 300);
     });
-    const before = await snapshot();
-    const actions: ((files: Files) => Promise<void>)[] = [
-      (files) => files.write("materials/乙/material.json", "{}"),
-      (files) => files.write("materials/甲/material.json", "2", { replace: true }),
-      (files) => files.remove("materials/甲/material.json"),
-      (files) => files.removeDirectory("materials/甲"),
-      (files) => files.moveDirectory("materials/甲", "lut-preset/乙"),
-      (files) => files.moveDirectory("lut-preset/甲", "materials/乙"),
-    ];
-    for (const action of actions) {
-      const error: unknown = await api.changeUserFiles(action).then(() => null, (reason: unknown) => reason);
-      expect(error).toBeInstanceOf(Error);
-      expect((error as Error).message).toContain("kv");
-      // Code that handles failed disk writes must not hide it.
-      expect(error).not.toBeInstanceOf(OSError);
-      expect(await snapshot()).toEqual(before);
-    }
+    await changeMaterials((files) => files.moveDirectory("materials/品牌/甲", "lut-preset/甲"));
+    expect(await recordedDirectories()).toEqual([]);
+    await changeMaterials((files) => files.moveDirectory("lut-preset/甲", "materials/新/乙"));
+    // The times of the moved directories were not kept, so they are the newest file times.
+    expect(await times("新/乙", "新/乙/子")).toEqual([300, 300]);
+    expect(await times("新")).toEqual([expect.closeTo(clockSeconds(), 3)]);
+  });
+
+  test("the whole library can be removed", async () => {
+    await writeMaterial("品牌/甲");
+    await changeMaterials((files) => files.removeDirectory("materials"));
+    expect(await snapshot()).toEqual({ files: [], directoryTimes: [], kv: [] });
   });
 });
 
-describe("libraries saved before the records existed", () => {
+describe("libraries without records (recovery)", () => {
   const FILES = [
     { path: "lut-preset/Custom/x.npy", mtime: 900 },
     { path: "materials/_sync/index.json", mtime: 800 },
+    { path: "materials/乙/material.json", mtime: 200 },
     { path: "materials/品牌/甲/material.json", mtime: 100 },
     { path: "materials/品牌/甲/stage_A_parameters.json", mtime: 300 },
     { path: "materials/品牌/甲/子/x", mtime: 700 },
-    { path: "materials/乙/material.json", mtime: 200 },
   ];
-  // Own files first: the newer file in 甲/子 does not count for 甲.
-  const APPROXIMATE = {
-    "materials/品牌": 300, "materials/品牌/甲": 300, "materials/品牌/甲/子": 700, "materials/乙": 200,
+  // The newest file below each directory. This is not upstream's time.
+  const FALLBACK = {
+    "materials/乙": 200, "materials/品牌": 700, "materials/品牌/甲": 700, "materials/品牌/甲/子": 700,
   };
 
-  const deleteDatabase = () => new Promise<void>((resolve, reject) => {
-    const request = indexedDB.deleteDatabase(db.DB_NAME);
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error as Error);
-  });
-
-  /** A version 1 connection, like a tab with the old app. */
-  async function openVersion1(): Promise<IDBDatabase> {
-    await db.closeDatabase();
-    await deleteDatabase();
-    const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open(db.DB_NAME, 1);
-      request.onupgradeneeded = () => db.upgradeSchema(request.result, request.transaction!, 0, 1);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error as Error);
-    });
-    await db.runTransaction(database, ["user_files", "kv", "contributions"], "readwrite", async (tx) => {
+  beforeEach(async () => {
+    recordsMissing = true;
+    await db.transaction("user_files", "readwrite", async (tx) => {
       for (const file of FILES) await tx.put("user_files", { ...file, blob: new Blob(["1"]), size: 1 });
-      await tx.put("kv", { key: "settings", value: { theme: "dark" } });
-      await tx.put("contributions", { key: "c", draft: 1 });
     });
-    return database;
-  }
-
-  afterEach(async () => {
-    await db.closeDatabase();
-    await deleteDatabase();
   });
 
-  test("the upgrade records approximate times once and changes nothing else", async () => {
-    expect(db.DB_VERSION).toBeGreaterThan(1);
-    (await openVersion1()).close();
-    expect(Object.fromEntries(await Promise.all(Object.keys(APPROXIMATE)
-      .map(async (directory) => [directory, await api.readDirectoryTime(directory)])))).toEqual(APPROXIMATE);
-    expect(await recordedDirectories()).toEqual(Object.keys(APPROXIMATE).sort());
-    expect((await userFiles.listUserFiles("")).map(({ path, mtime }) => ({ path, mtime })))
-      .toEqual([...FILES].sort((a, b) => (a.path < b.path ? -1 : 1)));
-    expect(await db.getValue("settings")).toEqual({ theme: "dark" });
-    expect(await db.transaction("contributions", "readonly", (tx) => tx.getAll("contributions")))
-      .toEqual([{ key: "c", draft: 1 }]);
-    // Now the normal rules apply: an overwritten file changes its own mtime, but not its directory.
-    await changeMaterials((files) => files.write("materials/乙/material.json", "2"));
+  test("the time is the newest file time, and reading changes nothing", async () => {
+    expect(db.DB_VERSION).toBe(1);
+    const before = await snapshot();
+    for (const [directory, time] of Object.entries(FALLBACK)) {
+      expect(await userFiles.readDirectoryTime(directory)).toBe(time);
+    }
+    const { files, directoryTimes } = await userFiles.readUserDirectory("materials/品牌");
+    expect(files.map(({ path }) => path)).toEqual(FILES.slice(3).map(({ path }) => path));
+    expect(Object.fromEntries(directoryTimes)).toEqual(
+      Object.fromEntries(Object.entries(FALLBACK).filter(([path]) => path.startsWith("materials/品牌"))));
+    for (const directory of ["materials", "materials/_sync", "lut-preset/Custom", "materials/品"]) {
+      expect(await userFiles.readDirectoryTime(directory)).toBeUndefined();
+    }
+    expect((await MaterialTree.load("materials")).directoryTime("materials/品牌/甲")).toBe(700);
+    expect(await snapshot()).toEqual(before);
+  });
+
+  test("a change records only the directories that it changes", async () => {
+    await changeMaterials((files) => files.write("materials/品牌/甲/usage_stats.json", "{}"));
+    expect(await snapshot()).toMatchObject({
+      directoryTimes: [{ path: "materials/品牌/甲", time: clockSeconds() }],
+    });
     expect(await times("乙")).toEqual([200]);
-    await changeMaterials((files) => files.write("materials/乙/usage_stats.json", "{}"));
-    expect(await times("乙")).toEqual([NOW / 1000]);
-  });
-
-  test("an old tab stops the upgrade and cannot open the new database", async () => {
-    expect(db.DB_VERSION).toBeGreaterThan(1);
-    const old = await openVersion1();
-    await expect(api.readDirectoryTime("materials/乙")).rejects.toBeInstanceOf(db.DatabaseBlockedError);
-    // The old tab can still save its data. The upgrade includes it.
-    await db.runTransaction(old, "user_files", "readwrite", (tx) =>
-      tx.put("user_files", { path: "materials/丙/material.json", blob: new Blob(["1"]), size: 1, mtime: 400 }));
-    expect(old.version).toBe(1);
-    old.close();
-    expect(await api.readDirectoryTime("materials/丙")).toBe(400);
-    const error = await new Promise<unknown>((resolve) => {
-      const request = indexedDB.open(db.DB_NAME, 1);
-      request.onsuccess = () => {
-        request.result.close();
-        resolve(null);
-      };
-      request.onerror = () => resolve(request.error);
-    });
-    expect(error).toMatchObject({ name: "VersionError" });
+    await changeMaterials((files) => files.moveDirectory("materials/品牌/甲", "materials/丙"));
+    expect(await times("丙", "丙/子")).toEqual([clockSeconds(), 700]);
+    expect(await recordedDirectories()).toEqual(["materials/丙", "materials/丙/子"]);
+    const tree = await MaterialTree.load("materials");
+    tree.write("materials/乙/x", "1");
+    await tree.commit();
+    expect(await recordedDirectories()).toEqual(["materials/丙", "materials/丙/子", "materials/乙"]);
   });
 });
 
 test("every order of the reference is covered", () => {
-  // "the order of the list" and "the order after imports" compare all orders of these two groups. The third
-  // group is made by the backup and restore of `api/routers/single_stage.py`, see NOT_PORTED.
+  // "the order of the list", "the order after imports" and "a restored backup" compare all orders of the groups.
   expect(Object.keys(reference).filter((key) => key.endsWith("orders")).sort())
     .toEqual(["import_orders", "orders", "restore_orders"]);
-  expect(reference.restore_orders).toEqual({
-    "first usage of 甲": ["甲", "乙"], "after the backup is restored": ["乙", "甲"],
-  });
 });

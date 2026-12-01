@@ -15,7 +15,7 @@ import {
 import { saveSourcePreferences } from "../src/core/resource_sources";
 import { transaction } from "../src/engine/db";
 import { FileNotFoundError, OSError, OverflowError, PyTypeError, ValueError } from "../src/engine/errors";
-import { changeUserFiles, listUserFiles } from "../src/engine/user_files";
+import { type UserFile, changeUserFiles, listUserFiles } from "../src/engine/user_files";
 
 export const BASE = "https://mirror.test/public/v1";
 /** The fixed time of the references, before the first step. */
@@ -116,20 +116,34 @@ type FileContent = string | { base64: string };
 
 let writes = 0;
 
-/** Write files as another program would. `null` deletes a file. Rewritten files keep their creation time. */
+/** Write files as another program would. `null` deletes a file. */
 export async function writeLibrary(files: Record<string, FileContent | null>): Promise<void> {
   for (const [rawPath, data] of Object.entries(files)) {
     const path = rawPath.replace("/./", "/");
-    await changeUserFiles(async (library, tx) => {
-      const current = await library.get(path);
+    await changeUserFiles(async (library) => {
       if (data === null) return library.remove(path);
       writes += 1;
       const mtime = Date.now() / 1000 + writes * 1e-6;
       await library.write(path, typeof data === "string" ? data : fromBase64(data.base64), mtime);
-      const birthtime = (current as { birthtime?: number } | undefined)?.birthtime ?? current?.mtime ?? mtime;
-      await tx.put("user_files", { ...(await library.get(path))!, birthtime });
     });
   }
+}
+
+const LIBRARY_STORES = ["user_files", "material_dir_times", "kv"] as const;
+
+/** Every record of the files, the directory times and `kv`. Nothing is left out. */
+export async function readSavedData(): Promise<Record<string, unknown[]>> {
+  const saved = await transaction([...LIBRARY_STORES], "readonly", async (tx) => ({
+    user_files: await tx.getAll<UserFile>("user_files"),
+    material_dir_times: await tx.getAll("material_dir_times"),
+    kv: await tx.getAll("kv"),
+  }));
+  return {
+    ...saved,
+    user_files: await Promise.all(saved.user_files.map(async ({ blob, ...file }) => ({
+      ...file, base64: Buffer.from(await blob.arrayBuffer()).toString("base64"),
+    }))),
+  };
 }
 
 export async function readLibrary(): Promise<Record<string, FileContent>> {
@@ -182,10 +196,9 @@ export function installFetch(): void {
 export async function resetData(): Promise<void> {
   server.replies = {};
   server.requests = [];
-  await transaction(["user_files", "kv", "catalog_cache"], "readwrite", async (tx) => {
-    for (const store of ["user_files", "kv", "catalog_cache"] as const) {
-      await tx.delete(store, IDBKeyRange.lowerBound(""));
-    }
+  const stores = [...LIBRARY_STORES, "catalog_cache"] as const;
+  await transaction([...stores], "readwrite", async (tx) => {
+    for (const store of stores) await tx.delete(store, IDBKeyRange.lowerBound(""));
   });
   await saveSourcePreferences("mirror", BASE);
 }

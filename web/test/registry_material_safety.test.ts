@@ -2,7 +2,8 @@
 // Interrupted changes, full storage and several tabs. These depend on the browser and have no reference.
 //
 // Rules, written before any result was seen:
-// - If any step of a change fails, every saved file must have the same bytes as before.
+// - If any write of a change fails, every record must be as before: the files (with `_sync/index.json`), the
+//   directory times and `kv`.
 // - Two tabs that install the same package at the same time save it once. Different packages are both saved.
 // - A change that cannot get the library lock in time fails with `MaterialSyncBusyError` and HTTP 409.
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -16,14 +17,14 @@ import type { Dict } from "../src/core/single_stage/python_support";
 import { StorageQuotaError, Transaction, withLock } from "../src/engine/db";
 import { OSError } from "../src/engine/errors";
 import {
-  START, archive, connectReferencePorts, installFetch, readLibrary, resetData,
+  START, archive, connectReferencePorts, installFetch, readLibrary, readSavedData, resetData,
 } from "./registry_material_support";
 
 const DIRECTORY = "瑞贝思/PLA 白";
 const install = (name: string, owner = library) =>
   owner.importSavedStageAMaterialArchives({ archiveBytes: archive(name) });
 
-/** Every change that writes several files or the index. */
+/** Every change that writes several files or the index. A rollback only writes the index, like upstream. */
 const CHANGES: Record<string, () => Promise<unknown>> = {
   install: () => install("two"),
   update: () => install("ok_rev2"),
@@ -54,7 +55,7 @@ function failWrite(failAt: number, error: () => Error): { count: () => number; r
   const put = Transaction.prototype.put;
   const remove = Transaction.prototype.delete;
   const check = (store: string) => {
-    if (store !== "user_files") return;
+    if (store !== "user_files" && store !== "material_dir_times") return;
     count += 1;
     if (count === failAt) throw error();
   };
@@ -75,7 +76,7 @@ describe("interrupted changes", () => {
   for (const [name, change] of Object.entries(CHANGES)) {
     it(`${name}: a failure at any write keeps every file`, async () => {
       if (name === "rollback") await install("ok_rev2");
-      const before = await readLibrary();
+      const before = await readSavedData();
       let writes = 0;
       for (let failAt = 1; ; failAt++) {
         const failure = failWrite(failAt, () => new OSError("interrupted"));
@@ -88,17 +89,17 @@ describe("interrupted changes", () => {
         } finally {
           failure.restore();
         }
-        expect(await readLibrary()).toEqual(before);
+        expect(await readSavedData()).toEqual(before);
       }
-      expect(writes).toBeGreaterThan(1);
-      expect(await readLibrary()).not.toEqual(before);
+      expect(writes).toBeGreaterThanOrEqual(name === "rollback" ? 1 : 2);
+      expect(await readSavedData()).not.toEqual(before);
     });
   }
 
   it("a failed check of a later package keeps every file", async () => {
-    const before = await readLibrary();
+    const before = await readSavedData();
     await expect(install("manifest_package_record_hash")).rejects.toThrow("hash mismatch");
-    expect(await readLibrary()).toEqual(before);
+    expect(await readSavedData()).toEqual(before);
   });
 });
 
@@ -106,17 +107,17 @@ describe("full storage", () => {
   const quotaError = () => new StorageQuotaError(28, "No space left on device");
 
   it("keeps every file and reports the error", async () => {
-    const before = await readLibrary();
+    const before = await readSavedData();
     for (const change of [CHANGES.install, CHANGES.update]) {
       const failure = failWrite(3, quotaError);
       await expect(change()).rejects.toBeInstanceOf(StorageQuotaError);
       failure.restore();
-      expect(await readLibrary()).toEqual(before);
+      expect(await readSavedData()).toEqual(before);
     }
   });
 
   it("answers an upload like any other storage error", async () => {
-    const before = await readLibrary();
+    const before = await readSavedData();
     const failure = failWrite(2, quotaError);
     const response = await handleRequest({
       method: "POST",
@@ -131,16 +132,16 @@ describe("full storage", () => {
     expect(JSON.parse(response.body as string)).toEqual({
       detail: "Material package install failed. Check the material package and try again.",
     });
-    expect(await readLibrary()).toEqual(before);
+    expect(await readSavedData()).toEqual(before);
   });
 
   it("does not make a conversion fail when usage cannot be saved", async () => {
-    const before = await readLibrary();
+    const before = await readSavedData();
     const failure = failWrite(1, quotaError);
     const results = await recordMaterialUsage([DIRECTORY], "4-Color");
     failure.restore();
     expect(results).toEqual({ [DIRECTORY]: { error: "write_failed: [Errno 28] No space left on device" } });
-    expect(await readLibrary()).toEqual(before);
+    expect(await readSavedData()).toEqual(before);
   });
 });
 
