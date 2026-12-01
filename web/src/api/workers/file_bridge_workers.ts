@@ -6,7 +6,6 @@
 // be ended when the request is cancelled.
 import { OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
 import { readFileBytes, writeFile } from "../../engine/storage";
-import { isPyError } from "../../lib/pillow_core";
 import { Image } from "../../lib/pillow_image";
 import { initImageCodec } from "../../lib/pillow_open";
 import { encodePng } from "../../lib/pillow_png";
@@ -55,13 +54,7 @@ export async function workerRawToPng({ path }: { path: string }): Promise<string
     if (image.mode !== "RGB") image = image.convert("RGB");
     return await writeFile(encodePng(image), ".png");
   } catch (error) {
-    if (
-      error instanceof OSError || error instanceof ValueError || error instanceof RuntimeError
-      // Pillow's errors, until it uses the shared classes.
-      || isPyError(error, "OSError", "ValueError", "RuntimeError")
-    ) {
-      return null;
-    }
+    if (error instanceof OSError || error instanceof ValueError || error instanceof RuntimeError) return null;
     throw error;
   }
 }

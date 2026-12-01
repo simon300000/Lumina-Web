@@ -3,7 +3,8 @@
 // numpy.load / save / savez / savez_compressed (always with allow_pickle=False).
 // Errors mirror NumPy 2.5.5. Object and structured dtypes are rejected.
 
-import { PyError, type TypedArray } from './types.ts';
+import { EOFError, KeyError, ValueError } from '../engine/errors.ts';
+import type { TypedArray } from './types.ts';
 import { ZipReader, writeZip } from './zip.ts';
 
 export type NpyDType =
@@ -45,7 +46,7 @@ export interface NpyDataTypes {
 /** A C-ordered array. Fortran-ordered files are converted to C order while loading. */
 export type NpyArray = { [K in NpyDType]: { dtype: K; shape: number[]; data: NpyDataTypes[K] } }[NpyDType];
 
-const valueError = (message: string) => new PyError('ValueError', message);
+const valueError = (message: string) => new ValueError(message);
 const MAX_HEADER_SIZE = 10000;
 const MAGIC = [0x93, 0x4e, 0x55, 0x4d, 0x50, 0x59];
 
@@ -189,7 +190,7 @@ function toCOrder<T>(src: ArrayLike<T>, out: { [i: number]: T }, shape: readonly
 
 /** numpy.load() of a .npy file. */
 export function loadNpy(bytes: Uint8Array): NpyArray {
-  if (bytes.length === 0) throw new PyError('EOFError', 'No data left in file');
+  if (bytes.length === 0) throw new EOFError('No data left in file');
   if (!MAGIC.every((b, i) => bytes[i] === b)) {
     throw valueError(
       'This file contains pickled (object) data. If you trust ' +
@@ -380,7 +381,7 @@ export class NpzFile {
   /** Throws KeyError when missing. Members that are not .npy data are rejected. */
   get(key: string): NpyArray {
     const name = this.#names.get(key);
-    if (name === undefined) throw new PyError('KeyError', key + ' is not a file in the archive');
+    if (name === undefined) throw new KeyError(key + ' is not a file in the archive');
     return loadNpy(this.zip.read(name));
   }
 }
