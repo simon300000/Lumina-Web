@@ -1,0 +1,155 @@
+{
+ "generator": "gen_raster.py",
+ "source": "Upstream ec3df716 outputs for the synthetic samples in ../common",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "hifi_bw_outline_loop.json": {
+   "bytes": 49284,
+   "sha256": "3e81549fd08666104d6bbb5943515415ecad70fc69dbfe8d282113f67070b989"
+  },
+  "hifi_bw_outline_loop.npz": {
+   "bytes": 143040,
+   "sha256": "070dbdc29f1abd60629121340c1d8abf124eedb820cf61f3ff7cb826c3514597"
+  },
+  "hifi_cmyw4_alpha_single.json": {
+   "bytes": 54345,
+   "sha256": "83d65e2658403b20454bad9c55f636202b4e355dd8ae2c1015e69c2b8cff39c8"
+  },
+  "hifi_cmyw4_alpha_single.npz": {
+   "bytes": 257291,
+   "sha256": "a24013ca03001e3dd7412d79ec8bf72677d68a27d9ab9431aa7f28644ac00981"
+  },
+  "hifi_cmyw6_photo.json": {
+   "bytes": 64257,
+   "sha256": "7fec53fdfe8097457dc35766f3a86110a5b5f511c6e70f8b860cee4a04f6077b"
+  },
+  "hifi_cmyw6_photo.npz": {
+   "bytes": 328663,
+   "sha256": "db25285cb833eacf236860357cd03bf2aeb9f996104e6ab6fc74a7bc20426c68"
+  },
+  "hifi_ext5_alpha.json": {
+   "bytes": 54991,
+   "sha256": "2125aae8dcbec5f7be56a50dcc46d814fefbaea254697bfd3541cfb1355c6be2"
+  },
+  "hifi_ext5_alpha.npz": {
+   "bytes": 131907,
+   "sha256": "a9ab46edf3801bc5440c40c934bc3d6c7e7587894bc35dcb119910e3ace7838e"
+  },
+  "hifi_fully_transparent.json": {
+   "bytes": 32064,
+   "sha256": "df1648a390dfad800e46e34431764f66eac56fc9d3d6e2d78eaae152f714c564"
+  },
+  "hifi_fully_transparent.npz": {
+   "bytes": 2536,
+   "sha256": "9dec5b02d2f764e34172c516a91372a12902c523f9ac5ee69a1bab197486eed9"
+  },
+  "hifi_keyed_no_cleanup.json": {
+   "bytes": 54569,
+   "sha256": "c976216eee9e34edd90e54197ed28b077e91f84286a18a642531b9dc8aed0a7d"
+  },
+  "hifi_keyed_no_cleanup.npz": {
+   "bytes": 235914,
+   "sha256": "d39bc935b34d0cee30b4f441e3d2293b2e805ddc3640937ee3e55714f3d1d3cf"
+  },
+  "hifi_large.json": {
+   "bytes": 53427,
+   "sha256": "5e8a7d2ac3dd3285219c7a7e3106d01fb4399a0fa71165bc883f13f2dbc77f0b"
+  },
+  "hifi_max8_hue.json": {
+   "bytes": 54600,
+   "sha256": "3e39926fcb81b1121c05737a8d93cdee21a93147352366074afaaf37922d1875"
+  },
+  "hifi_max8_hue.npz": {
+   "bytes": 372471,
+   "sha256": "b0cb8ec065bb61dc016d459386f3753b0247636a8a932084668a7af50d536897"
+  },
+  "hifi_merged_constrained.json": {
+   "bytes": 69951,
+   "sha256": "4343aecf106bd93284e93fb9d74f0f4f14dda3214384cb277dc533d6ad50ecd1"
+  },
+  "hifi_merged_constrained.npz": {
+   "bytes": 272736,
+   "sha256": "4a4d59d5e9cc0448d6da59085b94f7fc07e8f9e6965fb02ddf05fcc5e526464a"
+  },
+  "hifi_model_package.json": {
+   "bytes": 383929,
+   "sha256": "4c0b948823c207587fc4e4caafaf19563c159d9949cab3bc5056743b1f1fbe53"
+  },
+  "hifi_model_package.npz": {
+   "bytes": 240092,
+   "sha256": "0339890d524846266dc40b333cdf58a4e399805595043c0d2cafbb34473e4ada"
+  },
+  "hifi_rybw4_photo.json": {
+   "bytes": 52953,
+   "sha256": "43c0f510d3f1b18ea1c21ea2d6dd1dadc34bddae0b6ef81e178709a7da96d418"
+  },
+  "hifi_rybw4_photo.npz": {
+   "bytes": 808771,
+   "sha256": "bca839a0bae588216aaeee5d3a9a613f93f9af5781959afb6b08c479babb688a"
+  },
+  "hifi_rybw6_dynamic_range.json": {
+   "bytes": 53074,
+   "sha256": "08b37841e2968dc3f9500629ae25578c7356313d3a8f8433aacb9bc50ef99f67"
+  },
+  "hifi_rybw6_dynamic_range.npz": {
+   "bytes": 387543,
+   "sha256": "99ff3f9de534b1d1998e35a1f1b966a8727c030fb6cc7baeccd3d80f763c1ced"
+  },
+  "hifi_svg_shapes.json": {
+   "bytes": 49794,
+   "sha256": "c30570577b43df7c0e7114c87bd34d89abd2c1d0c36f92c3e0bf3345bc43463b"
+  },
+  "hifi_svg_shapes.npz": {
+   "bytes": 188220,
+   "sha256": "3529044c221b24d302b4359e4cc5f9d2706410e512174b25749646943c8b0d57"
+  },
+  "pixel_bw_single.json": {
+   "bytes": 35018,
+   "sha256": "5a07ece21284ba6a366aaa1cbe43cd488edbad80bd86127ff6f1d7c180eb0261"
+  },
+  "pixel_bw_single.npz": {
+   "bytes": 86515,
+   "sha256": "c7dde3c976178a6461086d49e40aa48bb65f854d7d121537d59b9b6e5247148e"
+  },
+  "pixel_cmyw4_remap.json": {
+   "bytes": 41495,
+   "sha256": "eab2b866e2e83dace9f45c3e8c50a5cf43764eb6a2858c58d129c82db8f975ab"
+  },
+  "pixel_cmyw4_remap.npz": {
+   "bytes": 34586,
+   "sha256": "b24f08e1a2ec5a4d8ea354e5b436068fee02084820381b9c8cc7151dc3164aa7"
+  },
+  "pixel_ext5_one_pixel.json": {
+   "bytes": 38462,
+   "sha256": "8ec7a960ec948deeff2ebd2f2c242ffa6f63c3b4741c07ac6114ef62ec4ca42e"
+  },
+  "pixel_ext5_one_pixel.npz": {
+   "bytes": 4812,
+   "sha256": "55499f3cbce32448056f3cf56288b0a5f2fb0d7eacdac50ce79e21feb0a0ab55"
+  },
+  "pixel_max8_coating.json": {
+   "bytes": 51830,
+   "sha256": "04407b3291942988222b739d8f49109c47e657f6398d658bbddd3ba79555b70e"
+  },
+  "pixel_max8_coating.npz": {
+   "bytes": 19269,
+   "sha256": "25d09b2884b6c9da0acc2ee71db02a86b686940f86e3fd83654254ad5d2a9a9b"
+  },
+  "pixel_rybw4.json": {
+   "bytes": 41218,
+   "sha256": "05880c5648ab7e967571a56e48c9caa43d6a2bf35ebcb9a9aabe320bfb214aac"
+  },
+  "pixel_rybw4.npz": {
+   "bytes": 27682,
+   "sha256": "570b186930edc144a565186b13633f325c35ca6aa7d2dffaaadc1b318fe11517"
+  },
+  "pixel_rybw6_photo.json": {
+   "bytes": 60471,
+   "sha256": "38048b4d88b9aa19d41066bf04e7efb74d65272e6acbdddded8a5b3b658bb8ed"
+  },
+  "pixel_rybw6_photo.npz": {
+   "bytes": 235109,
+   "sha256": "bc320b1424ef8a213d0b89a7aff1d7eaa21cd97065216531b16ba208fb3b8946"
+  }
+ }
+}
