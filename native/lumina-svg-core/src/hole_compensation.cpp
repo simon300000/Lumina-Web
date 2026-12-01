@@ -6,6 +6,7 @@
 // See THIRD_PARTY_NOTICES.md and THIRD_PARTY_LICENSES/ChromaPrint3D.txt.
 
 #include "hole_compensation.h"
+#include "rounding_real.h"
 
 #include <algorithm>
 #include <cmath>
@@ -66,7 +67,7 @@ inline std::vector<SimpleRing> TraceBoundaryFaces(
 }
 
 int64_t CoordinateToGrid(double value) {
-  const long double scaled = static_cast<long double>(value) * kClipperScale;
+  const RoundingReal scaled = static_cast<RoundingReal>(value) * kClipperScale;
   if (!std::isfinite(value) ||
       std::abs(scaled) > static_cast<long double>(clipper::MAX_COORD)) {
     throw std::invalid_argument(
@@ -89,7 +90,7 @@ double PathPerimeter(const CanonicalPath& path) {
 }
 
 bool SelectHole(const PolygonParts& hole, double max_area, double max_width) {
-  long double area = std::abs(SignedArea(*hole.shell));
+  RoundingReal area = std::abs(SignedArea(*hole.shell));
   double perimeter = PathPerimeter(*hole.shell);
   for (const auto* island : hole.interiors) {
     area -= std::abs(SignedArea(*island));

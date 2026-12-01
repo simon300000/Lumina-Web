@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Called by build.sh with patched copies of the dependencies. Compile options follow
 # native/lumina-svg-core/CMakeLists.txt: Release (-O3 -DNDEBUG), C++17 without extensions, and
-# the compiler's default floating-point options. WebAssembly has no fused multiply-add, so
-# results are unfused as in the x86-64 wheels. (The macOS arm64 wheel does contain FMA.)
+# the compiler's default floating-point options. Two settings make decisions follow the macOS
+# arm64 wheel, the reference platform: fma_compile.py rounds contracted expressions once, and
+# LUMINA_SVG_ROUNDING_REAL (src/rounding_real.h) limits a few rounding steps to double.
 cmake_minimum_required(VERSION 3.20)
 project(lumina_svg_core_wasm LANGUAGES C CXX)
 
@@ -45,6 +46,7 @@ add_executable(svg_core
   ${SVG_CORE}/src/result.cpp
   ${SVG_CORE}/src/stroke_expander.cpp)
 target_include_directories(svg_core PRIVATE ${SVG_CORE}/include ${SVG_CORE}/src)
+target_compile_definitions(svg_core PRIVATE LUMINA_SVG_ROUNDING_REAL=double)
 target_link_libraries(svg_core PRIVATE lunasvg::lunasvg Clipper2)
 set_target_properties(svg_core PROPERTIES OUTPUT_NAME svg-core SUFFIX .js
   LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/library.js;${CMAKE_CURRENT_SOURCE_DIR}/pre.js")

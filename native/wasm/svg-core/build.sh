@@ -23,6 +23,8 @@ prepare Clipper2 21ebba05db8894f0c7217ad35ea518080f324946 clipper2-svg-miter-fal
 
 flags="-ffile-prefix-map=$root=."
 emcmake cmake -G Ninja -S native/wasm/svg-core -B "$work/build" -DCMAKE_BUILD_TYPE=Release \
+  "-DCMAKE_C_COMPILER_LAUNCHER=python;-I;$root/native/wasm/svg-core/fma_compile.py" \
+  "-DCMAKE_CXX_COMPILER_LAUNCHER=python;-I;$root/native/wasm/svg-core/fma_compile.py" \
   -DDEPS_DIR="$deps" "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags"
 cmake --build "$work/build" --parallel "${LUMINA_BUILD_JOBS:-6}"
 hash="$(shasum -a 256 "$work/build/svg-core.wasm" | cut -d' ' -f1)"

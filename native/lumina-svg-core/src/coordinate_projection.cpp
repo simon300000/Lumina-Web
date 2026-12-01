@@ -1,5 +1,6 @@
 // Target-grid projection shares the parser's canonical boundary rule.
 #include "coordinate_projection.h"
+#include "rounding_real.h"
 #include <cmath>
 #include <stdexcept>
 
@@ -14,10 +15,10 @@ void appendRing(
     bool require_integer_coordinates) {
     Path path;
     for (std::size_t i = 0; i < count; ++i) {
-        const long double x =
-            static_cast<long double>(values[2 * i]) * units_per_coordinate;
-        const long double y =
-            static_cast<long double>(values[2 * i + 1]) * units_per_coordinate;
+        const RoundingReal x =
+            static_cast<RoundingReal>(values[2 * i]) * units_per_coordinate;
+        const RoundingReal y =
+            static_cast<RoundingReal>(values[2 * i + 1]) * units_per_coordinate;
         if (!std::isfinite(x) || !std::isfinite(y)
             || std::abs(x) > 0x1p52L || std::abs(y) > 0x1p52L)
             throw std::invalid_argument(

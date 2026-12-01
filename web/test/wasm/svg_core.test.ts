@@ -4,7 +4,8 @@
  * Compares svg-core WebAssembly with the official 0.3.5 wheels, and checks that the thread count
  * never changes a result. The rules are in svg_core_compare.ts. Native references:
  *
- * - macOS arm64, and macOS x86-64 run with Rosetta 2 (tools/oracle/macos-x86_64/run.sh).
+ * - macOS arm64. This is the reference platform: every case must pass against it.
+ * - Supplement: macOS x86-64 run with Rosetta 2 (tools/oracle/macos-x86_64/run.sh).
  * - Supplement: "Linux x86_64 (QEMU TCG)", only for the small and medium cases. It comes from one
  *   completed run on 2026-12-02 (02:01:58-02:05:55 UTC+8) and cannot be regenerated, because the
  *   QEMU setup was removed afterwards. If a committed case changes, remove its Linux result and
@@ -30,15 +31,13 @@ import {
   projectRegionsToGrid, setSvgCoreEnv, svgCoreBuildIdentity, svgCoreBuildInfo, svgCoreMemoryBytes,
 } from "../../src/wasm/svg_core";
 import {
-  type Cases, type Reference, LARGE, MEDIUM, SMALL, exists, load, number, runAnalyze, runHoles, runRegions, svgBytes,
+  type Cases, type Reference, BOUNDARY, LARGE, MEDIUM, SMALL, exists, load, number, runAnalyze, runHoles, runRegions, svgBytes,
 } from "./svg_core_cases";
 import {
   type Comparison, type Outcome, TOLERANCE, canonicalJson, compareAnalysis, compareRegions, toReference,
 } from "./svg_core_compare";
-import { FMA_CASES, LONG_DOUBLE_CASES } from "./svg_core_exceptions";
 
 const TIMEOUT = 600_000;
-const exceptions = new Set([...FMA_CASES, ...LONG_DOUBLE_CASES]);
 
 const compareGrid = (a: number[][][][], b: number[][][][]) => compareRegions(a, b, { closed: true, tolerance: 0 });
 const compareMm = (a: number[][][][], b: number[][][][]) =>
@@ -73,6 +72,18 @@ function compareAll(cases: Cases, references: Record<string, Reference>) {
 
 const LINUX = "linux-x86_64.json.gz";
 
+/** Ids of the cases where two native references differ by the same rules. */
+function differences(a: Reference, b: Reference): string[] {
+  const ids: string[] = [];
+  function add<T>(x: Record<string, Outcome<T>>, y: Record<string, Outcome<T>>, compare: (a: T, b: T) => Comparison) {
+    for (const [id, value] of Object.entries(x)) if (check(value, y[id]!, compare).length > 0) ids.push(id);
+  }
+  add(a.analyze, b.analyze, compareAnalysis);
+  add(a.regions, b.regions, compareGrid);
+  add(a.holes, b.holes, compareMm);
+  return ids;
+}
+
 /** A platform file may only store the cases that differ from macOS arm64. */
 function references(directory: URL): Record<string, Reference> {
   const mac = load<Reference>(directory, "darwin-arm64.json.gz");
@@ -94,7 +105,10 @@ function references(directory: URL): Record<string, Reference> {
 
 const COMPLETE = ["cases.json.gz", "darwin-arm64.json.gz", "darwin-x86_64.json.gz"];
 
-/** The x86-64 wheels have no exceptions. The arm64 exceptions must be exact for these cases. */
+/**
+ * Every case must pass against arm64. The other wheels differ from arm64 in some cases (they do not
+ * use FMA, and their long double is wider); WebAssembly must differ from them in the same cases.
+ */
 function checkPlatforms(directory: URL, platforms: string[]): void {
   const cases = load<Cases>(directory, "cases.json.gz");
   const native = references(directory);
@@ -105,9 +119,11 @@ function checkPlatforms(directory: URL, platforms: string[]): void {
     });
   }
   const failures = compareAll(cases, native);
-  for (const name of platforms.slice(1)) expect(failures[name], name).toEqual({});
-  const ids = [...cases.analyze, ...cases.regions, ...cases.holes].map((test) => test.id);
-  expect(Object.keys(failures.macArm64!).sort()).toEqual(ids.filter((id) => exceptions.has(id)).sort());
+  expect(failures.macArm64).toEqual({});
+  const { macArm64: arm64, ...others } = native as Record<string, Reference>;
+  for (const [name, reference] of Object.entries(others)) {
+    expect(Object.keys(failures[name]!).sort(), name).toEqual(differences(reference, arm64!).sort());
+  }
 }
 
 afterAll(disposeSvgCore);
@@ -123,8 +139,13 @@ describe("svg-core", () => {
     expect(wasmMemoryBytes()).toBe(svgCoreMemoryBytes());
   });
 
-  it("matches the x86-64 wheels everywhere, and macOS arm64 except in the known cases", () => {
+  it("matches the arm64 wheel everywhere", () => {
     checkPlatforms(SMALL, ["macArm64", "macX86", "linuxX86"]);
+  }, TIMEOUT);
+
+  it("makes the same decisions at rounding and threshold limits", () => {
+    // Added after the Linux run, so these cases are not verified on Linux.
+    checkPlatforms(BOUNDARY, ["macArm64", "macX86"]);
   }, TIMEOUT);
 
   // The Linux run did not include the large cases.
