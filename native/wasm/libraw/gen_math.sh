@@ -11,7 +11,11 @@ set -euo pipefail
 cd "$(dirname "$0")"; root="$(cd ../../.. && pwd)"; . "$root/tools/env.sh"
 mode="${1:-write}"
 case "$mode" in write | --check | --check-wasm) ;; *) echo "unknown option: $mode" >&2; exit 2 ;; esac
-tmp="$root/build/deps/libraw-math"; mkdir -p "$tmp"; export TMPDIR="$tmp"
+tmp="$root/build/deps/libraw-math"
+for dir in "$root/build" "$root/build/deps" "$tmp"; do
+  [ ! -L "$dir" ] || { echo "must not be a link: $dir" >&2; exit 1; }
+done
+mkdir -p "$tmp"; export TMPDIR="$tmp"
 cat > "$tmp/table.c" <<'C'
 #include <math.h>
 #include <stdint.h>

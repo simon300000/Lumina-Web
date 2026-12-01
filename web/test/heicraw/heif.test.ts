@@ -105,6 +105,38 @@ describe("files", () => {
   });
 });
 
+// The rule "open_errors" and the references were committed in 1b7487ca, before the code for them.
+describe("files with thumbnails, depth images and auxiliary images", () => {
+  const { cases } = readJson("heif_open.json");
+  test("the references are complete", () => expect(Object.keys(cases)).toHaveLength(12));
+
+  test.each(Object.keys(cases))("%s", (name) => {
+    const bytes = readBytes(new URL(`heif_open/${name}`, FIXTURES));
+    const { heif_file: direct, pillow } = cases[name];
+    expect(isSupportedHeif(bytes.subarray(0, 16))).toBe(true);
+    if (direct.error) {
+      expect(attempt(() => openHeif(module, bytes))).toEqual(direct);
+      // Pillow skips this error, and no other plugin accepts the file.
+      expect(pillow.error).toBe("UnidentifiedImageError");
+      return;
+    }
+    const file = openHeif(module, bytes);
+    expect({ images: file.images.length, primary: file.primaryIndex }).toEqual(
+      { images: direct.images, primary: direct.primary },
+    );
+    const { mode, width, height } = file.images[file.primaryIndex];
+    expect({ mode, size: [width, height] }).toEqual({ mode: pillow.mode, size: pillow.size });
+    expect(describeArray(file.load().data, pillow.load.shape).sha256).toBe(pillow.load.sha256);
+  });
+
+  test("only the check of the auxiliary images rejects bad_aux_no_decoder.heic", () => {
+    const bytes = readBytes(new URL("heif_open/bad_aux_no_decoder.heic", FIXTURES));
+    const unchecked = Object.create(module, { _hf_check: { value: () => 0 } }) as HeifModule;
+    expect(openHeif(unchecked, bytes).images).toHaveLength(1);
+    expect(() => openHeif(module, bytes)).toThrow("No 'hvcC' box");
+  });
+});
+
 test("AV1 in a mif1 or msf1 file opens as HEIF, and fails when it is decoded", () => {
   for (const name of ["av1_brand_mif1.heic", "av1_brand_msf1.heic"]) {
     const bytes = readBytes(new URL(`heif/${name}`, FIXTURES));

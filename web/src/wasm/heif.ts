@@ -28,6 +28,7 @@ export interface HeifModule extends EmscriptenModule {
   _hf_type(file: number): number;
   _hf_content_type(file: number): number;
   _hf_metadata(file: number, index: number, block: number): number;
+  _hf_check(file: number, index: number): number;
   _hf_color_profile(file: number, index: number, out: number): number;
   _hf_decode(file: number, index: number, out: number): number;
 }
@@ -161,6 +162,7 @@ export class HeifFile {
         data: this.buffer(file),
       });
     }
+    this.check(module._hf_check(file, index));
     const info = new Map<string, HeifInfoValue>([
       ["primary", primary !== 0],
       ["bit_depth", bits],

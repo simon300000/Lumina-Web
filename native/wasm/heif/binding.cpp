@@ -3,6 +3,8 @@
 // pillow_heif/_pillow_heif.c (BSD-3-Clause, see licenses/): the same libheif calls in the same order, with
 // convert_hdr_to_8bit=1, hdr_to_16bit=1, remove_stride=0, bgr_mode=0 and no preferred decoder.
 #include <libheif/heif.h>
+#include <libheif/heif_aux_images.h>
+#include <libheif/heif_properties.h>
 
 #include <emscripten/emscripten.h>
 
@@ -185,6 +187,43 @@ HEIF_EXPORT int hf_metadata(File *file, int index, int block) {
             heif_image_handle_get_metadata(image.handle, id, file->buffer.empty() ? &empty : file->buffer.data());
         if (error.code == heif_error_Ok) return int(kOk);
         return error.code == heif_error_Memory_allocation_error ? check(error) : -1;
+    });
+}
+
+/**
+ * The other calls of HeifImage.__init__ that can fail, so that the same files can be opened: the types of
+ * the auxiliary images and the camera matrices. Their values are not used. pillow-heif ignores the errors of
+ * thumbnails, depth images (except MemoryError) and tiling, and the HDR values have none.
+ */
+HEIF_EXPORT int hf_check(File *file, int index) {
+    return guard([&] {
+        heif_image_handle *handle = file->images[index]->handle;
+        int filter = LIBHEIF_AUX_IMAGE_FILTER_OMIT_ALPHA | LIBHEIF_AUX_IMAGE_FILTER_OMIT_DEPTH;
+        int count = heif_image_handle_get_number_of_auxiliary_images(handle, filter);
+        std::vector<heif_item_id> ids(count);
+        if (count) count = heif_image_handle_get_list_of_auxiliary_image_IDs(handle, filter, ids.data(), count);
+        for (int i = 0; i < count; i++) {
+            heif_image_handle *aux;
+            if (int status = check(heif_image_handle_get_auxiliary_image_handle(handle, ids[i], &aux))) return status;
+            const char *type = nullptr;
+            int status = check(heif_image_handle_get_auxiliary_type(aux, &type));
+            if (!status) heif_image_handle_release_auxiliary_type(aux, &type);
+            heif_image_handle_release(aux);
+            if (status) return status;
+        }
+        if (heif_image_handle_has_camera_intrinsic_matrix(handle)) {
+            heif_camera_intrinsic_matrix matrix;
+            if (int status = check(heif_image_handle_get_camera_intrinsic_matrix(handle, &matrix))) return status;
+        }
+        if (heif_image_handle_has_camera_extrinsic_matrix(handle)) {
+            heif_camera_extrinsic_matrix *matrix;
+            double rotation[9];
+            if (int status = check(heif_image_handle_get_camera_extrinsic_matrix(handle, &matrix))) return status;
+            heif_error error = heif_camera_extrinsic_matrix_get_rotation_matrix(matrix, rotation);
+            heif_camera_extrinsic_matrix_release(matrix);
+            if (int status = check(error)) return status;
+        }
+        return int(kOk);
     });
 }
 
