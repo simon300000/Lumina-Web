@@ -3,7 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Not needed here: `_native_image_input` works around Windows paths. The file bytes are always used.
-import { DecompressionBombError, OSError, RuntimeError, isMemoryError } from "../../engine/errors";
+import { DecompressionBombError, MemoryError, OSError, RuntimeError, isMemoryError } from "../../engine/errors";
 import { readFileBytes, removeFile, writeFile } from "../../engine/storage";
 import type { Image } from "../../lib/pillow_image";
 import { initImageCodec, openImage } from "../../lib/pillow_open";
@@ -133,7 +133,10 @@ export async function vectorizeFile(
       job.dispose();
     }
   } catch (error) {
-    // The desktop binding reports OpenCV errors, including failed allocations, as RuntimeError.
+    // The desktop binding reports std::bad_alloc as MemoryError (the route does not catch it), and OpenCV
+    // errors, including failed cv::Mat allocations, as RuntimeError. Failed browser allocations outside C++
+    // and crashed modules are reported the same way as OpenCV errors.
+    if (error instanceof MemoryError) throw error;
     if (
       isMemoryError(error) || error instanceof WebAssembly.RuntimeError ||
       error instanceof Cv2Error
