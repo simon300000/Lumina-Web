@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { handleRequest } from "../src/api/app";
 import { fileRegistry, sessionStore } from "../src/api/dependencies";
+import { resetEnv, setEnv } from "../src/api/environ";
 import { router as slicerRouter } from "../src/api/routers/slicer";
 import {
   CLEANABLE_EXTENSIONS, CLEAR_CACHE_FORBIDDEN_DETAIL, PROTECTED_FILES, type OutputDir, type OutputEntry,
@@ -116,6 +117,28 @@ describe("settings", () => {
     for (const c of settings.resolve) {
       if (c.error !== undefined) expect(() => resolveSettingsFile(c.env)).toThrowError(c.error);
       else expect(resolveSettingsFile(c.env)).toBe(c.result === "user_settings.json" ? "user_settings.json" : c.result);
+    }
+  });
+
+  const env = fixture<{ LUMINA_SETTINGS_PATH: { value: string; web: boolean; result?: string; error?: string }[] }>("env");
+  it.each(env.LUMINA_SETTINGS_PATH.filter((c) => c.web).map((c) => [JSON.stringify(c.value), c] as const))(
+    "LUMINA_SETTINGS_PATH=%s", (_name, c) => {
+      const resolve = () => resolveSettingsFile({ LUMINA_SETTINGS_PATH: c.value });
+      if (c.error !== undefined) {
+        expect(resolve).toThrowError(ValueError);
+        expect(resolve).toThrowError(new RegExp(`^${c.error}$`));
+      } else expect(resolve()).toBe(c.result);
+    });
+
+  it("does not read LUMINA_SETTINGS_PATH, because a browser has no such file", async () => {
+    setEnv("LUMINA_SETTINGS_PATH", "/elsewhere/settings.json");
+    try {
+      await putKv("user_settings.json", null);
+      same(await call("POST", "/api/system/settings", { json: { language: "en" } }), { status: 200, body: { status: "success", message: "Settings saved" } });
+      expect(await getKv("user_settings.json")).toContain('"language": "en"');
+      expect(await getKv("/elsewhere/settings.json")).toBeNull();
+    } finally {
+      resetEnv();
     }
   });
 

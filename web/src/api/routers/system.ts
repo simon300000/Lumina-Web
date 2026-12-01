@@ -31,6 +31,7 @@ import { compareCodePoints } from "../../lib/python_json";
 import { Stats } from "../../utils/stats";
 import { activeRequests, fileRegistry, sessionStore, workerPool } from "../dependencies";
 import { toHttpException } from "../errors";
+import { strip } from "../feedback_python";
 import { ensurePngTempfile, uploadToTempfile } from "../file_bridge";
 import type { FileEntry, FileRegistry } from "../file_registry";
 import {
@@ -703,14 +704,17 @@ router.get("/slicers", { response: SlicerListResponse }, () =>
 // ---------------------------------------------------------------------------
 
 /**
- * Resolve the user-settings file for development or launcher runtimes. Returns the `kv` key (the legacy
- * relative name, or the absolute launcher path). Throws `ValueError` if a launcher override is not absolute.
+ * Resolve the user-settings file for development or launcher runtimes: the legacy relative name, or
+ * `str(Path(…))` of an absolute launcher path. `~` is not expanded, because a browser has no home folder.
+ * Throws `ValueError` if a launcher override is not absolute.
  */
 export function resolveSettingsFile(env: Readonly<Record<string, string>>): string {
-  const override = (env.LUMINA_SETTINGS_PATH ?? "").trim();
+  const override = strip(env.LUMINA_SETTINGS_PATH ?? "");
   if (!override) return "user_settings.json";
   if (!override.startsWith("/")) throw new ValueError("LUMINA_SETTINGS_PATH must be an absolute file path");
-  return override;
+  // POSIX keeps exactly two slashes at the start.
+  const root = /^\/\/(?!\/)/.test(override) ? "//" : "/";
+  return root + override.split("/").filter((part) => part !== "" && part !== ".").join("/");
 }
 
 /** A browser has no process environment, so nothing overrides the default file. */
