@@ -5,10 +5,7 @@
 // painted islands and derive filled coverage after one global union.
 // See THIRD_PARTY_NOTICES.md and THIRD_PARTY_LICENSES/ChromaPrint3D.txt.
 
-#include <clipper2/clipper.h>
-#include "canonical_boundary.h"
-#include <pybind11/numpy.h>
-#include <pybind11/pybind11.h>
+#include "hole_compensation.h"
 
 #include <algorithm>
 #include <cmath>
@@ -22,8 +19,8 @@
 #include <utility>
 #include <vector>
 
-namespace py = pybind11;
 namespace clipper = Clipper2Lib;
+namespace lumina_svg_core::compensation {
 namespace {
 
 // This surface (hole-compensation criteria) evaluates in floating point and
@@ -33,15 +30,8 @@ namespace {
 constexpr double kClipperScale = 100000.0;
 
 using CanonicalPoint = lumina::canonical::PointOf<long double>;
-using CanonicalPath = lumina::canonical::PathOf<long double>;
-using CanonicalNode = lumina::canonical::CanonicalNode<long double>;
 using SimpleRing = lumina::canonical::SimpleRing<long double>;
 using Noder = lumina::canonical::BoundaryNoder<long double>;
-
-struct PolygonParts {
-  const CanonicalPath* shell;
-  std::vector<const CanonicalPath*> interiors;
-};
 
 inline long double Cross(const CanonicalPoint& a, const CanonicalPoint& b) {
   return lumina::canonical::Cross<long double>(a, b);
@@ -75,13 +65,6 @@ inline std::vector<SimpleRing> TraceBoundaryFaces(
   return lumina::canonical::TraceFilledFaces<long double>(paths);
 }
 
-void ValidateThreshold(double value, const char* name) {
-  if (!std::isfinite(value) || value < 0.0) {
-    throw std::invalid_argument(std::string(name) +
-                                " must be finite and nonnegative");
-  }
-}
-
 int64_t CoordinateToGrid(double value) {
   const long double scaled = static_cast<long double>(value) * kClipperScale;
   if (!std::isfinite(value) ||
@@ -90,26 +73,6 @@ int64_t CoordinateToGrid(double value) {
         "SVG compensation coordinate is non-finite or outside the native range");
   }
   return static_cast<int64_t>(std::llround(scaled));
-}
-
-clipper::Paths64 ReadRings(const py::iterable& rings) {
-  clipper::Paths64 paths;
-  for (const py::handle ring : rings) {
-    auto coordinates =
-        py::array_t<double, py::array::c_style | py::array::forcecast>::ensure(ring);
-    if (!coordinates || coordinates.ndim() != 2 || coordinates.shape(1) != 2) {
-      throw std::invalid_argument("SVG compensation rings require float64 Nx2 coordinates");
-    }
-    const auto values = coordinates.unchecked<2>();
-    clipper::Path64 path;
-    path.reserve(static_cast<std::size_t>(coordinates.shape(0)));
-    for (py::ssize_t index = 0; index < coordinates.shape(0); ++index) {
-      path.emplace_back(CoordinateToGrid(values(index, 0)),
-                        CoordinateToGrid(values(index, 1)));
-    }
-    if (path.size() >= 3) paths.push_back(std::move(path));
-  }
-  return paths;
 }
 
 // Adapted from ChromaPrint3D PathPerimeter: convert operands before subtraction.
@@ -205,80 +168,47 @@ std::vector<PolygonParts> SelectAndFill(
   return selected;
 }
 
-py::array_t<double> RingArray(const CanonicalPath& path, bool positive) {
-  const auto count = static_cast<py::ssize_t>(path.size());
-  py::array_t<double> coordinates({count, py::ssize_t{2}});
-  auto values = coordinates.mutable_unchecked<2>();
-  const bool reverse = (SignedArea(path) > 0.0) != positive;
-  for (py::ssize_t index = 0; index < count; ++index) {
-    const auto& point = path[static_cast<std::size_t>(reverse ? count - 1 - index : index)];
-    values(index, 0) = static_cast<double>(point.x / kClipperScale);
-    values(index, 1) = static_cast<double>(point.y / kClipperScale);
-  }
-  return coordinates;
-}
-
-py::list ExportPolygons(const std::vector<PolygonParts>& polygons) {
-  py::list result;
-  for (const auto& polygon : polygons) {
-    py::list interiors;
-    for (const auto* interior : polygon.interiors) {
-      interiors.append(RingArray(*interior, false));
-    }
-    result.append(py::make_tuple(RingArray(*polygon.shell, true), interiors));
-  }
-  return result;
-}
-
-py::tuple FindHolesMm(const py::iterable& rings, double max_area, double max_width) {
-  ValidateThreshold(max_area, "max_hole_area_mm2");
-  ValidateThreshold(max_width, "max_hole_width_mm");
-  const auto paths = ReadRings(rings);
-  clipper::PolyTree64 union_tree;
-  CanonicalNode tree;
-  CanonicalNode filled;
-  std::vector<std::unique_ptr<CanonicalNode>> void_domains;
-  std::vector<PolygonParts> holes;
-  std::vector<PolygonParts> coverage;
-  {
-    py::gil_scoped_release release;
-    clipper::Clipper64 engine;
-    engine.AddSubject(paths);
-    if (!engine.Execute(clipper::ClipType::Union, clipper::FillRule::NonZero, union_tree)) {
-      throw std::runtime_error("SVG compensation coverage union failed");
-    }
-    NormalizeTouchingRings(union_tree, tree);
-    const auto voids = EmptyComponents(tree, void_domains);
-    holes = SelectAndFill(tree, voids, max_area, max_width, filled);
-    coverage = TreePolygons(filled);
-  }
-  return py::make_tuple(ExportPolygons(holes), ExportPolygons(coverage));
-}
-
 }  // namespace
 
-PYBIND11_MODULE(_lumina_svg_compensation, module) {
-  module.doc() = "Optional physical-mm SVG hole compensation / 可选 SVG 毫米孔洞补偿";
-  module.def(
-      "find_holes_mm", &FindHolesMm, py::arg("rings"),
-      py::arg("max_hole_area_mm2"), py::arg("max_hole_width_mm"),
-      R"doc(Find enclosed holes and filled coverage in physical millimetres.
-识别物理毫米坐标中的封闭孔洞，并返回补偿后的覆盖区域。
-
-Args:
-    rings: Float64 Nx2 rings, shells CCW and holes CW.
-        float64 Nx2 环坐标，外环逆时针，孔环顺时针。
-    max_hole_area_mm2: Nonnegative hole area threshold; zero disables it.
-        非负孔洞面积阈值，零表示关闭面积判断。
-    max_hole_width_mm: Nonnegative 2*area/perimeter threshold; zero disables it.
-        非负 2*面积/周长阈值，零表示关闭宽度判断。
-
-Returns:
-    (holes, filled_coverage), each a list of (shell, interiors) owning arrays.
-    (孔洞, 补偿后覆盖区域)，两者均为拥有内存的 (外环, 内环列表) 列表。
-
-Raises:
-    ValueError: A setting or coordinate cannot be represented.
-        参数或坐标无效或超出表示范围。
-)doc");
+void ValidateThreshold(double value, const char* name) {
+  if (!std::isfinite(value) || value < 0.0) {
+    throw std::invalid_argument(std::string(name) +
+                                " must be finite and nonnegative");
+  }
 }
+
+void AppendRing(clipper::Paths64& paths, const double* values, std::size_t count) {
+  clipper::Path64 path;
+  path.reserve(count);
+  for (std::size_t index = 0; index < count; ++index) {
+    path.emplace_back(CoordinateToGrid(values[2 * index]),
+                      CoordinateToGrid(values[2 * index + 1]));
+  }
+  if (path.size() >= 3) paths.push_back(std::move(path));
+}
+
+void WriteRingMm(const CanonicalPath& path, bool positive, double* values) {
+  const auto count = path.size();
+  const bool reverse = (SignedArea(path) > 0.0) != positive;
+  for (std::size_t index = 0; index < count; ++index) {
+    const auto& point = path[reverse ? count - 1 - index : index];
+    values[2 * index] = static_cast<double>(point.x / kClipperScale);
+    values[2 * index + 1] = static_cast<double>(point.y / kClipperScale);
+  }
+}
+
+void FindHoles(const clipper::Paths64& paths, double max_area, double max_width,
+               HoleResult& result) {
+  clipper::PolyTree64 union_tree;
+  clipper::Clipper64 engine;
+  engine.AddSubject(paths);
+  if (!engine.Execute(clipper::ClipType::Union, clipper::FillRule::NonZero, union_tree)) {
+    throw std::runtime_error("SVG compensation coverage union failed");
+  }
+  NormalizeTouchingRings(union_tree, result.tree);
+  const auto voids = EmptyComponents(result.tree, result.void_domains);
+  result.holes = SelectAndFill(result.tree, voids, max_area, max_width, result.filled);
+  result.coverage = TreePolygons(result.filled);
+}
+
+}  // namespace lumina_svg_core::compensation
