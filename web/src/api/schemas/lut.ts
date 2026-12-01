@@ -67,6 +67,7 @@ export function validateSourceSelection<T extends t.Infer<typeof LutSourceSelect
     if (normalized.length === 0) throw new ValueError("legacy_multi requires lut_names or lut_name");
     value.lut_names = normalized;
     value.lut_name = normalized[0]!;
+    t.markFieldsSet(value as t.Infer<typeof LutSourceSelectionFields>, "lut_names", "lut_name");
     return value;
   }
   if (!value.material_type || !value.vendor) throw new ValueError("native_bundle requires material_type and vendor");
