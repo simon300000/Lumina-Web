@@ -2,9 +2,13 @@
 
 _transcode_for_native_loader() opens files by path, and only files that start like TIFF or WebP. This runs
 in real children of the original worker pool, one new child for each task, as on macOS. Like api_server.py,
-this main module only imports the standard library at the top: each child imports it again.
+this main module only imports the standard library at the top: each child imports it again. It does not
+cover Windows and Linux, where a child runs up to 20 tasks and later tasks can find more plugins.
 
-Usage: run.sh python check_vectorizer_open_order.py
+It writes DATA/open-order.json (below build/) and never overwrites it. A checked copy is
+tests/fixtures/vectorizer-open/open-order.json.
+
+Usage: ORACLE_DATA=<new name> run.sh python check_vectorizer_open_order.py
 """
 from __future__ import annotations
 
@@ -31,8 +35,11 @@ def report(paths: list[str]) -> dict:
 
 def main() -> None:
     import asyncio
+    import base64
     import io
+    import json
 
+    import PIL
     from PIL import Image
 
     from api.worker_pool import WorkerPoolManager
@@ -45,6 +52,9 @@ def main() -> None:
 
     folder = DATA / "open-order"
     folder.mkdir(exist_ok=True)
+    result: dict = {"pillow": PIL.__version__, "inputs": {}, "files": {}}
+    out = DATA / "open-order.json"
+    assert not out.exists(), f"{out} already exists"
 
     async def run() -> None:
         pool = WorkerPoolManager(max_workers=1)
@@ -52,16 +62,20 @@ def main() -> None:
         try:
             for kind in ("TIFF", "WEBP", "PNG"):
                 content = data(kind)
+                result["inputs"][kind] = base64.b64encode(content).decode()
                 for suffix in (".tif", ".tiff", ".webp", ".png", ".jpg", ".jpeg", ".jfif", ".bmp", ".gif", ".tmp"):
                     path = folder / f"{kind.lower()}{suffix}"
                     path.write_bytes(content)
                     r = await pool.submit(report, [str(path)])
-                    print("RESULT", path.name, r["files"], "start", r["start"], "with worker module",
-                          r["with_worker_module"], "after", r["after"][:8], len(r["after"]), flush=True)
+                    result["files"][path.name] = {
+                        "content": kind, "opened_by": r["files"][0], "plugins_at_start": r["start"],
+                        "plugins_with_worker_module": r["with_worker_module"], "plugins_after": r["after"]}
+                    print("RESULT", path.name, r["files"], flush=True)
         finally:
             pool.shutdown()
 
     asyncio.run(run())
+    out.write_text(json.dumps(result, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
