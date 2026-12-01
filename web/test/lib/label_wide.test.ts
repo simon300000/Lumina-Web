@@ -52,8 +52,8 @@
 // - Not tested here: real budgets, cancelling, and keeping the session (rastermesh and the engine).
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { deserializeError, isMemoryError, MemoryError, serializeError } from '../../src/engine/errors.ts';
-import { ArrayMemoryError, findObjects, label, labelDtype, type Shape3 } from '../../src/lib/label.ts';
-import type { ReserveMemory } from '../../src/lib/reserve.ts';
+import { findObjects, label, labelDtype, type Shape3 } from '../../src/lib/label.ts';
+import { ArrayMemoryError, type ReserveMemory } from '../../src/lib/reserve.ts';
 import { fixtureJson, fixtureNpz } from './fixtures.ts';
 
 const real = { NarrowArray: Int32Array as unknown, NARROW_MAX: 2 ** 31 - 1, WideArray: Float64Array as unknown };

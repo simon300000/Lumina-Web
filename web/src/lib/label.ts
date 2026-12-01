@@ -4,46 +4,14 @@
 // ni_measure.c (find_objects) and ni_morphology.c (Euclidean feature transform). Only what upstream uses.
 // OpenCV's connectedComponents numbers components differently; use web/src/wasm/opencv.ts for that.
 
-import { MemoryError, registerError } from '../engine/errors.ts';
+import { MemoryError } from '../engine/errors.ts';
 import { NARROW_MAX, NarrowArray, WideArray } from './label_limits.ts';
-import { ReservedArrays, type ReserveMemory } from './reserve.ts';
+import { ArrayMemoryError, ReservedArrays, type ReserveMemory } from './reserve.ts';
 
 export type Shape3 = readonly [number, number, number];
 
 /** Float64Array only if the values might not fit in int32. This says nothing about SciPy's type. */
 export type IntegerArray = Int32Array | Float64Array;
-
-/**
- * numpy._core._exceptions._ArrayMemoryError. NumPy gives the class the name of its base class, so in
- * Python its name is "MemoryError" too.
- */
-export class ArrayMemoryError extends MemoryError {
-  constructor(shape: readonly number[], dtype: 'int32' | 'int64') {
-    const bytes = shape.reduce((a, b) => a * BigInt(b), dtype === 'int32' ? 4n : 8n);
-    super(`Unable to allocate ${sizeToString(bytes)} for an array with shape (${shape.join(', ')}) and data type ${dtype}`);
-  }
-}
-registerError('numpy._core._exceptions.MemoryError', ArrayMemoryError);
-
-/** _ArrayMemoryError._size_to_string: three digits, rounded half to even. */
-function sizeToString(bytes: bigint): string {
-  const round = (a: bigint, b: bigint): bigint => {
-    const q = a / b;
-    const twice = 2n * (a - q * b);
-    return twice > b || (twice === b && q % 2n === 1n) ? q + 1n : q;
-  };
-  let unit = Math.floor(Math.max(bytes.toString(2).length - 1, 1) / 10);
-  // Python divides as float64
-  const value = BigInt(Number(bytes));
-  if (unit > 0 && round(value, 1n << BigInt(10 * unit)) === 1024n) unit++;
-  if (unit === 0) return bytes + ' bytes';
-  const divisor = 1n << BigInt(10 * unit);
-  let decimals = 2;
-  while (decimals > 0 && round(value * 10n ** BigInt(decimals), divisor) >= 1000n) decimals--;
-  const digits = String(round(value * 10n ** BigInt(decimals), divisor));
-  const point = digits.length - decimals;
-  return `${digits.slice(0, point)}.${digits.slice(point)} ${['bytes', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB'][unit]}`;
-}
 
 type IntegerArrayType = { new (length: number): IntegerArray; readonly BYTES_PER_ELEMENT: number };
 
