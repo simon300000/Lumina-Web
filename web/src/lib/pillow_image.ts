@@ -3,6 +3,7 @@
 // Ported from Pillow 13.0.0 src/PIL/{Image,ImageOps}.py, limited to what upstream uses
 // (MIT-CMU, https://github.com/python-pillow/Pillow).
 
+import { labToRgb } from '../wasm/imagecodec.ts';
 import { type ImageArray, PyError } from './types.ts';
 import {
   type Mode, type PixelData, type Raster, bandNames, decompressionBombCheck, newRaster, pyRound,
@@ -211,6 +212,13 @@ export class Image {
         }
         palette.mode = 'RGBA';
       }
+    }
+    if (this.mode === 'LAB' && (mode === 'RGB' || mode === 'RGBA')) {
+      // ImageCms makes a new image, so only the output profile remains in `info`.
+      const result = labToRgb(raster, mode);
+      const image = Image.fromRaster(result.raster);
+      image.info.set('icc_profile', result.profile);
+      return image;
     }
     const image = this.derive(this.convertWithFallback(raster, mode));
     if (dropTransparency) image.info.delete('transparency');

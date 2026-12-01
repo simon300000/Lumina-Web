@@ -86,8 +86,8 @@ function swapBytes(data: Uint8Array): void {
 export class CoreImage {
   readonly pointer: number;
 
-  constructor(readonly mode: Mode, readonly width: number, readonly height: number) {
-    this.pointer = withNames([mode], (name) => codec()._ic_image_new(name, width, height));
+  constructor(readonly mode: Mode, readonly width: number, readonly height: number, pointer?: number) {
+    this.pointer = pointer ?? withNames([mode], (name) => codec()._ic_image_new(name, width, height));
     if (!this.pointer) {
       if (codec()._ic_last_error() === 2) throw new PyError('ValueError', 'unrecognized image mode');
       throw new PyError('MemoryError', '');
@@ -356,6 +356,31 @@ export class WebPFile {
       }
       return { raster, timestamp: codec().HEAPU32[scratch / 4] };
     });
+  }
+}
+
+/** Converts a LAB image to RGB or RGBA with Little CMS. Also returns the sRGB profile, which holds the time. */
+export function labToRgb(raster: Raster, mode: 'RGB' | 'RGBA'): { raster: Raster; profile: Uint8Array } {
+  const source = CoreImage.fromRaster(raster);
+  try {
+    const out = malloc(8);
+    try {
+      const pointer = withNames([mode], (name) => codec()._ic_lab_to_rgb(source.pointer, name, out));
+      const [profile, size] = codec().HEAPU32.slice(out / 4, out / 4 + 2);
+      if (!pointer) throw new PyError('MemoryError', '');
+      const bytes = codec().HEAPU8.slice(profile, profile + size);
+      codec()._free(profile);
+      const image = new CoreImage(mode, raster.width, raster.height, pointer);
+      try {
+        return { raster: image.toRaster(), profile: bytes };
+      } finally {
+        image.free();
+      }
+    } finally {
+      codec()._free(out);
+    }
+  } finally {
+    source.free();
   }
 }
 

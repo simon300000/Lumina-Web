@@ -66885,5 +66885,17 @@
    30,
    "77e8ac7eccd7ef4f738a647c"
   ]
+ },
+ {
+  "op": "labProfile",
+  "args": [
+   "tiff_lab_noise"
+  ],
+  "expected": [
+   [
+    "icc_profile"
+   ],
+   "f05e871ae8d9f56127c6d4c5"
+  ]
  }
 ]

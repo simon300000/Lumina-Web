@@ -745,6 +745,19 @@ def make_tiff() -> None:
         damage(name, 14)
 
 
+def make_lab() -> None:
+    cube = np.stack(np.meshgrid(*[np.arange(0, 256, 15, dtype=np.uint8)] * 3), -1).reshape(-1, 54, 3)
+    for name, data in {"lab_noise": noise((31, 29, 3)), "lab_cube": cube}.items():
+        h, w = data.shape[:2]
+        add(f"tiff_{name}", tiff(basic_tags(w, h, (8,) * 3, 8), [data.tobytes()]))
+    info = opened(files["tiff_lab_noise"].tobytes()).convert("RGB").info
+    profile = bytearray(info["icc_profile"])
+    profile[24:36] = bytes(12)  # creation time
+    ops.append({"op": "labProfile", "args": ["tiff_lab_noise"], "expected": [list(info), digest(bytes(profile))]})
+    add("tiff_lab_deflate", tiff(
+        basic_tags(17, 13, (8,) * 3, 8, compression=8), [zlib.compress(noise((13, 17, 3)).tobytes())]))
+
+
 def make_other() -> None:
     for name, data in {
         "empty": b"", "short": b"B", "text": b"this is not an image file", "zeros": bytes(64),
@@ -1020,6 +1033,7 @@ def main() -> None:
     make_png_writer()
     make_draw()
     make_text()
+    make_lab()
     save_npz(OUT / "files.npz", **files)
     save_json(OUT / "decode.json", decode)
     save_npz(OUT / "arrays.npz", **arrays)
