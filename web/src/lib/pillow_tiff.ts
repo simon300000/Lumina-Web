@@ -3,8 +3,8 @@
 // Ported from Pillow 13.0.0 src/PIL/TiffImagePlugin.py
 // (MIT-CMU, https://github.com/python-pillow/Pillow). Only the first page is available.
 
+import { EOFError, IndexError, KeyError, OSError, PySyntaxError, PyTypeError, ValueError } from '../engine/errors.ts';
 import { CoreImage, ImageCodec } from '../wasm/imagecodec.ts';
-import { PyError } from './types.ts';
 import { type Mode, type Raster, decompressionBombCheck } from './pillow_core.ts';
 import { ORIENTATION, type TagValue, TiffDirectory, isTiff } from './pillow_exif.ts';
 import { ImageFile, type ImagePlugin } from './pillow_file.ts';
@@ -60,7 +60,7 @@ const integer = (value: TagValue | undefined): value is number => typeof value =
 function tuple(value: TagValue | undefined, fallback: number[]): number[] {
   if (value === undefined) return fallback;
   if (Array.isArray(value) && value.every((v) => typeof v === 'number')) return value as number[];
-  throw new PyError('SyntaxError', 'unknown pixel mode');
+  throw new PySyntaxError('unknown pixel mode');
 }
 
 export class TiffImageFile extends ImageFile {
@@ -75,7 +75,7 @@ export class TiffImageFile extends ImageFile {
     this.format = 'TIFF';
     const { fp } = this;
     let header = fp.read(8);
-    if (header.length < 3) throw new PyError('IndexError', 'index out of range');
+    if (header.length < 3) throw new IndexError('index out of range');
     if (header[2] === 43) {
       fp.seek(0);
       header = fp.read(16);
@@ -83,8 +83,8 @@ export class TiffImageFile extends ImageFile {
     this.tags = new TiffDirectory(header);
     this.tags.tagDataLimit = bytes.length;
     const first = this.tags.next;
-    if (!first) throw new PyError('EOFError', 'no more images in TIFF file');
-    if (first >= 1n << 63n) throw new PyError('ValueError', 'Unable to seek to frame');
+    if (!first) throw new EOFError('no more images in TIFF file');
+    if (first >= 1n << 63n) throw new ValueError('Unable to seek to frame');
     fp.seek(Number(first));
     this.tags.load(fp);
     this.isAnimated = this.tags.next !== 0n && this.tags.next !== first;
@@ -93,7 +93,7 @@ export class TiffImageFile extends ImageFile {
     if (xmp !== undefined) this.info.set('xmp', Array.isArray(xmp) && xmp.length === 1 ? xmp[0] : xmp);
     [this.tileWidth, this.tileHeight] = this.setup();
     if (Math.min(this.width, this.height) <= 0) {
-      throw new PyError('SyntaxError', 'not identified by this driver');
+      throw new PySyntaxError('not identified by this driver');
     }
   }
 
@@ -101,21 +101,21 @@ export class TiffImageFile extends ImageFile {
     const { tags, info } = this;
     const number = (tag: number, fallback: number): number => {
       const value = tags.get(tag) ?? fallback;
-      if (typeof value !== 'number') throw new PyError('SyntaxError', 'unknown pixel mode');
+      if (typeof value !== 'number') throw new PySyntaxError('unknown pixel mode');
       return value;
     };
-    if (tags.has(0xbc01)) throw new PyError('OSError', 'Windows Media Photo files not yet supported');
+    if (tags.has(0xbc01)) throw new OSError('Windows Media Photo files not yet supported');
 
     const compression = COMPRESSIONS[number(259, 1)];
-    if (!compression) throw new PyError('KeyError', String(tags.get(259)));
+    if (!compression) throw new KeyError(tags.get(259));
     const planar = tags.get(284) ?? 1;
     const photometric = compression === 'tiff_jpeg' ? 6 : number(262, 0);
     let fillOrder = number(266, 1);
 
     const width = tags.get(256);
     const height = tags.get(257);
-    if (width === undefined || height === undefined) throw new PyError('TypeError', 'Missing dimensions');
-    if (!integer(width) || !integer(height)) throw new PyError('ValueError', 'Invalid dimensions');
+    if (width === undefined || height === undefined) throw new PyTypeError('Missing dimensions');
+    if (!integer(width) || !integer(height)) throw new ValueError('Invalid dimensions');
     const orientation = tags.get(ORIENTATION);
     const swap = typeof orientation === 'number' && [5, 6, 7, 8].includes(orientation);
     [this.width, this.height] = swap ? [height, width] : [width, height];
@@ -133,15 +133,15 @@ export class TiffImageFile extends ImageFile {
     }
     bandCount += extra.length;
     const actual = bits.length;
-    if (samples > MAX_SAMPLES_PER_PIXEL) throw new PyError('SyntaxError', 'Invalid value for samples per pixel');
+    if (samples > MAX_SAMPLES_PER_PIXEL) throw new PySyntaxError('Invalid value for samples per pixel');
     if (samples < actual) bits = bits.slice(0, samples);
     else if (samples > actual && actual === 1) bits = new Array<number>(samples).fill(bits[0]);
-    if (bits.length !== samples) throw new PyError('SyntaxError', 'unknown data organization');
+    if (bits.length !== samples) throw new PySyntaxError('unknown data organization');
 
     const lookup = () => {
       const key = `|${photometric}|${sampleFormat}|${fillOrder}|${bits}|${extra}`;
       const entry = OPEN_INFO[tags.prefix + key] ?? OPEN_INFO[`*${key}`];
-      if (!entry) throw new PyError('SyntaxError', 'unknown pixel mode');
+      if (!entry) throw new PySyntaxError('unknown pixel mode');
       return entry;
     };
     let rawMode: string;
@@ -189,7 +189,7 @@ export class TiffImageFile extends ImageFile {
         offsets = tuple(tags.get(324), []);
         const w = tags.get(322);
         const h = tags.get(323);
-        if (!integer(w) || !integer(h)) throw new PyError('ValueError', 'Invalid tile dimensions');
+        if (!integer(w) || !integer(h)) throw new ValueError('Invalid tile dimensions');
         [tileWidth, tileHeight] = [w, h];
       }
       if (tileWidth === width && tileHeight === height && planar !== 2) offsets = offsets.slice(-1);
@@ -201,7 +201,7 @@ export class TiffImageFile extends ImageFile {
         let stride = x + tileWidth > width ? (tileWidth * pixelBits) / 8 : 0;
         let tileMode = rawMode;
         if (planar === 2) {
-          if (layer >= rawMode.length) throw new PyError('IndexError', 'string index out of range');
+          if (layer >= rawMode.length) throw new IndexError('string index out of range');
           tileMode = rawMode[layer];
           stride /= bandCount;
         }
@@ -221,14 +221,14 @@ export class TiffImageFile extends ImageFile {
         }
       }
     } else {
-      throw new PyError('SyntaxError', 'unknown data organization');
+      throw new PySyntaxError('unknown data organization');
     }
 
     const icc = tags.get(34675);
     if (icc !== undefined) info.set('icc_profile', icc);
     if (this.mode === 'P' || this.mode === 'PA') {
       const map = tags.get(320);
-      if (map === undefined) throw new PyError('KeyError', '320');
+      if (map === undefined) throw new KeyError(320);
       this.rawPalette = { rawMode: 'RGB;L', bytes: Uint8Array.from(tuple(map, []), (v) => v >> 8) };
     }
     return [width, height];
@@ -277,7 +277,7 @@ export class TiffImageFile extends ImageFile {
     } finally {
       core.free();
     }
-    if (errorCode < 0) throw new PyError('OSError', `decoder error ${errorCode}`);
+    if (errorCode < 0) throw new OSError(`decoder error ${errorCode}`);
     this.loadEnd();
     return this.raster!;
   }

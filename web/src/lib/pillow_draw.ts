@@ -4,8 +4,8 @@
 // src/PIL/ImageDraw.py, limited to the shapes upstream draws
 // (MIT-CMU, https://github.com/python-pillow/Pillow).
 
+import { PyTypeError, ValueError } from '../engine/errors.ts';
 import { renderText, textSize } from '../wasm/imagecodec.ts';
-import { PyError } from './types.ts';
 import { type Raster, bandNames, decompressionBombCheck, pyRound } from './pillow_core.ts';
 import { blend } from './pillow_compose.ts';
 import { type Color, type Image, getInk } from './pillow_image.ts';
@@ -434,7 +434,7 @@ export class ImageDraw {
   private readonly raster: Raster;
 
   constructor(image: Image) {
-    if (!['L', 'RGB', 'RGBA'].includes(image.mode)) throw new PyError('ValueError', 'mode mismatch');
+    if (!['L', 'RGB', 'RGBA'].includes(image.mode)) throw new ValueError('mode mismatch');
     this.raster = image.load();
   }
 
@@ -458,14 +458,14 @@ export class ImageDraw {
   /** draw.polygon(points, fill) */
   polygon(points: readonly Point[], fill: Color): void {
     if (points.length < 2) {
-      throw new PyError('TypeError', 'coordinate list must contain at least 2 coordinates');
+      throw new PyTypeError('coordinate list must contain at least 2 coordinates');
     }
     this.pen(fill).fillPolygon(toInts(points));
   }
 
   private static checkBox([x0, y0, x1, y1]: Box): void {
-    if (x1 < x0) throw new PyError('ValueError', 'x1 must be greater than or equal to x0');
-    if (y1 < y0) throw new PyError('ValueError', 'y1 must be greater than or equal to y0');
+    if (x1 < x0) throw new ValueError('x1 must be greater than or equal to x0');
+    if (y1 < y0) throw new ValueError('y1 must be greater than or equal to y0');
   }
 
   private fillBox(box: Box, fill: Color): void {

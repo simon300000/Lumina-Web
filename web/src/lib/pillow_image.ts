@@ -3,8 +3,9 @@
 // Ported from Pillow 13.0.0 src/PIL/{Image,ImageOps}.py, limited to what upstream uses
 // (MIT-CMU, https://github.com/python-pillow/Pillow).
 
+import { OSError, PyTypeError, ValueError } from '../engine/errors.ts';
 import { labToRgb } from '../wasm/imagecodec.ts';
-import { type ImageArray, PyError } from './types.ts';
+import type { ImageArray } from './types.ts';
 import {
   type Mode, type PixelData, type Raster, bandNames, decompressionBombCheck, newRaster, pyRound,
 } from './pillow_core.ts';
@@ -47,7 +48,7 @@ export function getInk(mode: Mode, color: Color): number[] {
   if (bands === 1) {
     const value = typeof color === 'number' ? color : color[0];
     if (typeof color !== 'number' && color.length !== 1) {
-      throw new PyError('TypeError', 'color must be int or single-element tuple');
+      throw new PyTypeError('color must be int or single-element tuple');
     }
     return [mode === 'L' || mode === 'P' || mode === '1' ? clip(value) : value];
   }
@@ -56,7 +57,7 @@ export function getInk(mode: Mode, color: Color): number[] {
   }
   if (bands === 2) return [clip(color[0]), clip(color[1] ?? 255)];
   if (color.length !== 3 && color.length !== 4) {
-    throw new PyError('TypeError', 'color must be int, or tuple of one, three or four elements');
+    throw new PyTypeError('color must be int, or tuple of one, three or four elements');
   }
   return [color[0], color[1], color[2], color[3] ?? 255].slice(0, bands).map(clip);
 }
@@ -89,7 +90,7 @@ export class Image {
 
   /** Image.new() */
   static new(mode: Mode, width: number, height: number, color: Color = 0): Image {
-    if (width < 0 || height < 0) throw new PyError('ValueError', 'Width and height must be >= 0');
+    if (width < 0 || height < 0) throw new ValueError('Width and height must be >= 0');
     const { data } = newRaster(mode, width, height);
     const ink = getInk(mode, color);
     if (ink.every((v) => v === ink[0])) data.fill(ink[0]);
@@ -112,7 +113,7 @@ export class Image {
     else if (channels === 1) mode = data instanceof Int32Array ? 'I' : 'F';
     if (!mode) {
       const type = data instanceof Uint8Array ? '|u1' : data instanceof Int32Array ? '<i4' : '<f4';
-      throw new PyError('TypeError', `Cannot handle this data type: (1, 1, ${channels}), ${type}`);
+      throw new PyTypeError(`Cannot handle this data type: (1, 1, ${channels}), ${type}`);
     }
     return Image.fromRaster({ mode, width, height, data });
   }
@@ -127,7 +128,7 @@ export class Image {
 
   /** Decodes the pixels of an opened file; opened files override this. */
   load(): Raster {
-    if (!this.raster) throw new PyError('OSError', 'cannot load this image');
+    if (!this.raster) throw new OSError('cannot load this image');
     return this.raster;
   }
 
@@ -202,13 +203,13 @@ export class Image {
         const palette = (this.palette ??= newPalette());
         // putpalettealphas() and putpalettealpha() change this image's own palette.
         if (isByteString) {
-          if (t.length > 256) throw new PyError('ValueError', 'index outside palette');
+          if (t.length > 256) throw new ValueError('index outside palette');
           for (let i = 0; i < t.length; i++) palette.rgba[i * 4 + 3] = t[i];
         } else if (typeof t === 'number') {
-          if (t < 0 || t >= 256) throw new PyError('ValueError', 'index outside palette');
+          if (t < 0 || t >= 256) throw new ValueError('index outside palette');
           palette.rgba[t * 4 + 3] = 0;
         } else {
-          throw new PyError('ValueError', 'Transparency for P mode should be bytes or int');
+          throw new ValueError('Transparency for P mode should be bytes or int');
         }
         palette.mode = 'RGBA';
       }
@@ -231,7 +232,7 @@ export class Image {
       return this.coreConvert(raster, mode);
     } catch (error) {
       const base = baseMode(raster.mode);
-      if (!(error instanceof PyError && error.pyType === 'ValueError') || base === raster.mode) throw error;
+      if (!(error instanceof ValueError) || base === raster.mode) throw error;
       return this.coreConvert(this.coreConvert(raster, base), mode);
     }
   }
@@ -240,8 +241,8 @@ export class Image {
   crop(box: readonly [number, number, number, number]): Image {
     const [left, upper, right, lower] = box;
     if (left === 0 && upper === 0 && right === this.width && lower === this.height) return this.copy();
-    if (right < left) throw new PyError('ValueError', "Coordinate 'right' is less than 'left'");
-    if (lower < upper) throw new PyError('ValueError', "Coordinate 'lower' is less than 'upper'");
+    if (right < left) throw new ValueError("Coordinate 'right' is less than 'left'");
+    if (lower < upper) throw new ValueError("Coordinate 'lower' is less than 'upper'");
     const raster = this.load();
     const [x0, y0, x1, y1] = box.map(pyRound);
     decompressionBombCheck(Math.abs(x1 - x0), Math.abs(y1 - y0));
@@ -258,7 +259,7 @@ export class Image {
         .convert(this.mode);
     }
     const raster = this.load();
-    if (width < 1 || height < 1) throw new PyError('ValueError', 'height and width must be > 0');
+    if (width < 1 || height < 1) throw new ValueError('height and width must be > 0');
     return this.derive((filter === 'NEAREST' ? resizeNearest : resizeLanczos)(raster, width, height));
   }
 
@@ -306,7 +307,7 @@ export class Image {
     const bands = this.getBands();
     const index = typeof channel === 'number' ? channel : bands.indexOf(channel);
     if (typeof channel === 'string' && index < 0) {
-      throw new PyError('ValueError', `The image has no channel "${channel}"`);
+      throw new ValueError(`The image has no channel "${channel}"`);
     }
     return this.derive(getBand(this.load(), index, bands.length));
   }
@@ -319,7 +320,7 @@ export class Image {
   /** Image.putalpha(image) for RGBA and LA images; changes this image. The argument must have mode "L". */
   putAlpha(alpha: Image): void {
     if (alpha.mode !== 'L' || (this.mode !== 'RGBA' && this.mode !== 'LA')) {
-      throw new PyError('ValueError', 'illegal image mode');
+      throw new ValueError('illegal image mode');
     }
     const bands = this.getBands().length;
     putBand(this.load(), alpha.load(), bands - 1, bands);

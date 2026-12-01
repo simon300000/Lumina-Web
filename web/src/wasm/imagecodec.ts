@@ -8,7 +8,7 @@
  * Use web/src/lib/pillow_*.ts instead of this file.
  */
 
-import { PyError } from '../lib/types.ts';
+import { MemoryError, OSError, ValueError } from '../engine/errors.ts';
 import { type Mode, type PixelData, type Raster, newPixels, newRaster } from '../lib/pillow_core.ts';
 
 type Fn = (...args: number[]) => number;
@@ -50,7 +50,7 @@ function codec(): ImageCodecModule {
 /** Allocates bytes, always at least one; the caller frees them. */
 function malloc(size: number): number {
   const pointer = codec()._malloc(Math.max(1, size));
-  if (!pointer) throw new PyError('MemoryError', '');
+  if (!pointer) throw new MemoryError();
   return pointer;
 }
 
@@ -89,8 +89,8 @@ export class CoreImage {
   constructor(readonly mode: Mode, readonly width: number, readonly height: number, pointer?: number) {
     this.pointer = pointer ?? withNames([mode], (name) => codec()._ic_image_new(name, width, height));
     if (!this.pointer) {
-      if (codec()._ic_last_error() === 2) throw new PyError('ValueError', 'unrecognized image mode');
-      throw new PyError('MemoryError', '');
+      if (codec()._ic_last_error() === 2) throw new ValueError('unrecognized image mode');
+      throw new MemoryError();
     }
   }
 
@@ -168,7 +168,7 @@ function newCodec(spec: CodecSpec): number {
   const m = codec();
   let pointer: number;
   if (spec.name === 'gif') {
-    if (spec.mode !== 'L' && spec.mode !== 'P') throw new PyError('ValueError', 'bad image mode');
+    if (spec.mode !== 'L' && spec.mode !== 'P') throw new ValueError('bad image mode');
     pointer = m._ic_gif_decoder(spec.bits, Number(spec.interlace), spec.transparency);
   } else {
     pointer = withNames([spec.mode, spec.rawMode], (mode, raw) => {
@@ -189,9 +189,8 @@ function newCodec(spec: CodecSpec): number {
     });
   }
   if (pointer) return pointer;
-  if (m._ic_last_error() === 1) throw new PyError('MemoryError', '');
-  throw new PyError(
-    'ValueError',
+  if (m._ic_last_error() === 1) throw new MemoryError();
+  throw new ValueError(
     spec.name === 'zipEncoder'
       ? `No packer found from ${spec.mode} to ${'rawMode' in spec ? spec.rawMode : ''}`
       : 'unknown raw mode for given image mode',
@@ -208,8 +207,8 @@ export class ImageCodec {
     if (error) {
       this.free();
       throw error === 1
-        ? new PyError('MemoryError', '')
-        : new PyError('ValueError', 'tile cannot extend outside image');
+        ? new MemoryError()
+        : new ValueError('tile cannot extend outside image');
     }
   }
 
@@ -276,7 +275,7 @@ export function deflate(bytes: Uint8Array): Uint8Array {
     const output = malloc(bound);
     try {
       const size = m._ic_deflate(input, bytes.length, output, bound);
-      if (size < 0) throw new PyError('MemoryError', 'Out of memory while compressing data');
+      if (size < 0) throw new MemoryError('Out of memory while compressing data');
       return m.HEAPU8.slice(output, output + size);
     } finally {
       m._free(output);
@@ -325,7 +324,7 @@ export class WebPFile {
       const scratch = malloc(24);
       try {
         const decoder = m._ic_webp_open(data, this.bytes.length, scratch);
-        if (!decoder) throw new PyError('OSError', 'could not create decoder object');
+        if (!decoder) throw new OSError('could not create decoder object');
         try {
           return body(decoder, scratch);
         } finally {
@@ -344,7 +343,7 @@ export class WebPFile {
     const raster = newRaster(this.hasAlpha ? 'RGBA' : 'RGB', this.width, this.height);
     return this.open((decoder, scratch) => {
       const frame = codec()._ic_webp_next(decoder, scratch);
-      if (!frame) throw new PyError('OSError', 'failed to read next frame');
+      if (!frame) throw new OSError('failed to read next frame');
       const source = codec().HEAPU8.subarray(frame, frame + this.width * this.height * 4);
       if (this.hasAlpha) raster.data.set(source);
       else {
@@ -367,7 +366,7 @@ export function labToRgb(raster: Raster, mode: 'RGB' | 'RGBA'): { raster: Raster
     try {
       const pointer = withNames([mode], (name) => codec()._ic_lab_to_rgb(source.pointer, name, out));
       const [profile, size] = codec().HEAPU32.slice(out / 4, out / 4 + 2);
-      if (!pointer) throw new PyError('MemoryError', '');
+      if (!pointer) throw new MemoryError();
       const bytes = codec().HEAPU8.slice(profile, profile + size);
       codec()._free(profile);
       const image = new CoreImage(mode, raster.width, raster.height, pointer);
@@ -396,7 +395,7 @@ function withText<T>(text: string, body: (pointer: number, count: number) => T):
 }
 
 function checkFreeType(error: number): void {
-  if (error) throw new PyError('OSError', `FreeType error ${error}`);
+  if (error) throw new OSError(`FreeType error ${error}`);
 }
 
 /** FreeTypeFont.getbbox() of ImageFont.load_default() as offsets and a size. */

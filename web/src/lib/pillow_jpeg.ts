@@ -3,7 +3,7 @@
 // Ported from Pillow 13.0.0 src/PIL/{JpegImagePlugin,MpoImagePlugin}.py
 // (MIT-CMU, https://github.com/python-pillow/Pillow). Only the first image of an MPO file is available.
 
-import { PyError } from './types.ts';
+import { IndexError, PySyntaxError, StructError } from '../engine/errors.ts';
 import {
   ByteReader, type TagValue, TiffDirectory, byteAt, i16be, i32be, i16le, i32le, loadExif, safeRead, startsWith,
 } from './pillow_exif.ts';
@@ -41,7 +41,7 @@ function resolutionValue(value: TagValue): number {
     return denominator === 0 ? NaN : value[0] / denominator;
   }
   if (typeof value === 'string' && (value === '' || (/^[0-9]/.test(value) && value.length < 2))) {
-    throw new PyError('IndexError', 'string index out of range');
+    throw new IndexError('string index out of range');
   }
   return NaN;
 }
@@ -55,7 +55,7 @@ class JpegImageFile extends ImageFile {
     super(bytes);
     this.format = 'JPEG';
     const { fp } = this;
-    if (!jpegPlugin.accept(fp.read(3))) throw new PyError('SyntaxError', 'not a JPEG file');
+    if (!jpegPlugin.accept(fp.read(3))) throw new PySyntaxError('not a JPEG file');
     let s: Uint8Array = Uint8Array.of(0xff);
     while (s.length) {
       if (s[0] !== 0xff) {
@@ -83,12 +83,12 @@ class JpegImageFile extends ImageFile {
       } else if (marker === 0xff00) {
         s = fp.read(1);
       } else {
-        throw new PyError('SyntaxError', 'no marker found');
+        throw new PySyntaxError('no marker found');
       }
     }
     this.readDpiFromExif();
     if (!this.hasMode || Math.min(this.width, this.height) <= 0) {
-      throw new PyError('SyntaxError', 'not identified by this driver');
+      throw new PySyntaxError('not identified by this driver');
     }
     this.detectMpo();
   }
@@ -105,7 +105,7 @@ class JpegImageFile extends ImageFile {
     else if (marker === 0xffdb) {
       for (let at = 0; at < s.length; ) {
         const length = 1 + (s[at] >> 4 === 0 ? 1 : 2) * 64;
-        if (s.length - at < length) throw new PyError('SyntaxError', 'bad quantization table marker');
+        if (s.length - at < length) throw new PySyntaxError('bad quantization table marker');
         at += length;
       }
     }
@@ -167,7 +167,7 @@ class JpegImageFile extends ImageFile {
         offset += offset & 1;
       }
     } catch (error) {
-      if (!(error instanceof PyError && error.pyType === 'struct.error')) throw error;
+      if (!(error instanceof StructError)) throw error;
     }
   }
 
@@ -175,10 +175,10 @@ class JpegImageFile extends ImageFile {
     this.width = i16be(s, 3);
     this.height = i16be(s, 1);
     const bits = byteAt(s, 0);
-    if (bits !== 8) throw new PyError('SyntaxError', `cannot handle ${bits}-bit layers`);
+    if (bits !== 8) throw new PySyntaxError(`cannot handle ${bits}-bit layers`);
     const layers = byteAt(s, 5);
     const mode = ({ 1: 'L', 3: 'RGB', 4: 'CMYK' } as const)[layers];
-    if (!mode) throw new PyError('SyntaxError', `cannot handle ${layers}-layer images`);
+    if (!mode) throw new PySyntaxError(`cannot handle ${layers}-layer images`);
     this.mode = mode;
     this.hasMode = true;
     if (PROGRESSIVE_MARKERS.has(marker)) {
@@ -192,7 +192,7 @@ class JpegImageFile extends ImageFile {
       this.iccParts = [];
     }
     // Every layer needs three bytes.
-    if (s.length > 6 && (s.length - 6) % 3) throw new PyError('IndexError', 'index out of range');
+    if (s.length > 6 && (s.length - 6) % 3) throw new IndexError('index out of range');
   }
 
   private readDpiFromExif(): void {
@@ -210,7 +210,7 @@ class JpegImageFile extends ImageFile {
         if (Number.isFinite(value)) dpi = unit === 3 ? value * 2.54 : value;
       }
     } catch (error) {
-      if (!(error instanceof PyError && (error.pyType === 'SyntaxError' || error.pyType === 'struct.error'))) {
+      if (!(error instanceof PySyntaxError || error instanceof StructError)) {
         throw error;
       }
     }

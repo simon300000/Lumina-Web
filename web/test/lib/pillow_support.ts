@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createHash } from 'node:crypto';
-import { PyError } from '../../src/lib/types.ts';
+import { serializeError } from '../../src/engine/errors.ts';
 import type { PixelData } from '../../src/lib/pillow_core.ts';
 import type { Image } from '../../src/lib/pillow_image.ts';
 
@@ -32,7 +32,8 @@ export function attempt(call: () => any): any {
   try {
     return call() ?? null;
   } catch (error) {
-    if (!(error instanceof PyError)) throw error;
-    return { error: [error.pyType, error.message] };
+    const type = serializeError(error).registered;
+    if (type === null) throw error;
+    return { error: [type, (error as Error).message] };
   }
 }

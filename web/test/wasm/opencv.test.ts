@@ -13,7 +13,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import type { ImageArray, NumberArray } from '../../src/lib/types.ts';
-import { loadOpenCV } from '../../src/wasm/opencv.ts';
+import { Cv2Error, loadOpenCV } from '../../src/wasm/opencv.ts';
 import { fixtureJson, fixtureNpz } from '../lib/fixtures.ts';
 
 const TOLERANCE: Record<string, { absolute: number; relative: number }> = {
@@ -111,7 +111,7 @@ function call(fn: string, args: any[]): any[] {
     if (fn === 'minAreaRect') return result.flat();
     return Array.isArray(result) ? result : [result];
   } catch (error) {
-    if ((error as any).pyType === 'cv2.error') return [`cv2.error: ${(error as Error).message}`];
+    if (error instanceof Cv2Error) return [`cv2.error: ${error.message}`];
     throw error;
   }
 }
