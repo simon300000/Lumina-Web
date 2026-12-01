@@ -182,6 +182,9 @@ describe("embedding in one 3MF", () => {
     const output = describeZip(await embedProjectBytesIn3mf(source, new Uint8Array(1)));
     expect(output.entries[1].sha256).toBe(createHash("sha256").update(large).digest("hex"));
     expect(source.largest).toBeLessThanOrEqual(1024 * 1024);
+    // Large members use temporary files, which are deleted.
+    expect(opened.length).toBeGreaterThan(0);
+    expect(await remaining()).toEqual([]);
   }, 120_000);
 });
 
@@ -205,6 +208,30 @@ describe("embedding in generated files", () => {
       }
     });
   }
+
+  it("deletes the temporary files of large tiles, also after an error", async () => {
+    const large = new Uint8Array(3 * 1024 * 1024);
+    for (let at = 0, value = 1; at < large.length; at += 1) large[at] = (value = (value * 48271) % 2147483647) >> 8;
+    const tile = await embedProjectBytesIn3mf(emptyEntriesZip(1), large);
+    const tiles = Buffer.from(await embedProjectBytesIn3mf(emptyEntriesZip(1), tile)).toString("latin1")
+      .replaceAll("project.lum", "project.3mf");
+    const source = new Uint8Array(Buffer.from(tiles, "latin1"));
+    const path = await writeFile(source, ".zip");
+    const project = large.slice(1);
+    const result = await embedProjectInGeneratedFile(path, project);
+    expect(opened.length).toBeGreaterThan(3);
+    expect(await remaining()).toEqual([result]);
+    const output = describeZip(await readFileBytes(result)).entries.find((entry: any) => entry.package);
+    expect(output.package.entries.at(-1).sha256)
+      .toBe(createHash("sha256").update(project).digest("hex"));
+
+    // This byte is inside the large nested archive, so its CRC is wrong.
+    opened.length = 0;
+    const broken = await writeFile(source.map((value, at) => (at === 3 * 1024 * 1024 ? value ^ 1 : value)), ".zip");
+    await expect(embedProjectInGeneratedFile(broken, new Uint8Array(1))).rejects.toBeInstanceOf(BadZipFile);
+    expect(opened.length).toBeGreaterThan(1);
+    expect(await remaining()).toEqual([]);
+  }, 60_000);
 
   it("keeps the first generated file when another revision is embedded", async () => {
     const item = reference.generated[0];
