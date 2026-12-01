@@ -53,6 +53,21 @@
 //   same_thickness and transparent.
 // - The loop "valley" is also unstable. It is not a product case.
 //
+// Added after the review of commit 9bfb7752. This makes the rules stricter; the text above is unchanged.
+// No TypeScript result of least_squares was found in the tips and history of the local branches or in
+// the author's logs, and this file had only a todo test. Uncommitted files of other worktrees were not
+// checked.
+// - "rmse like the cost" means that the squares have the limit of the cost. rmse^2 = 2 * cost / number
+//   of residuals, so a limit of 1e-6 for rmse itself would allow about 2e-6 for the cost. With the
+//   port's own fit, port value a and reference b: both must be finite, and equal infinities or NaNs do
+//   not pass. If b is 0, a must be 0. If b * b underflows to 0, a must equal b. Otherwise
+//   abs(a * a - b * b) <= 1e-6 * (b * b), which limits increases and decreases. Main decided on this
+//   transfer of iterative_fit from the cost to rmse before any web run.
+// - Calculated alone from the saved samples, E, k and C0, rmse has N float64_math_functions.
+// - C0_white and C0_black have only basic operations (mean and clip of saved samples), so they are E
+//   before rounding, too (float64_basic_ops).
+// - The lists and the references have not changed.
+//
 // The SVD is a fixed and repeatable implementation, not a copy of Accelerate's private code. Results of
 // other platforms and LAPACK libraries are not compared. This file does not check the choices that the
 // product makes with the results (card orientation, uint8 colors, warnings, cross-validation, combined
