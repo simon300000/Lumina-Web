@@ -4,7 +4,7 @@
 
 /** Thin, fail-closed adapter for the native SVG geometry engine. */
 
-import { ImportError, OSError, ValueError } from "../engine/errors";
+import { ValueError } from "../engine/errors";
 import { sum } from "../lib/np_reduce";
 import {
   type Bounds, type Geometry, type MultiPolygon, type Polygon,
@@ -35,17 +35,13 @@ export interface NativeSvgModule {
 }
 
 /**
- * `_load_native_module()` with `except (ImportError, OSError)`: null means that svg-core itself
- * cannot be loaded, and only then is the legacy parser used. Other errors are passed on.
+ * `_load_native_module()`. In Python, an extension that is not installed selects the legacy parser. The site
+ * always contains svg-core, so here every failure is an internal error and is passed on. Only an
+ * "unsupported" result selects the legacy parser.
  */
-export async function loadNativeModule(threads: number): Promise<NativeSvgModule | null> {
-  try {
-    await svgCore.initSvgCore({ threads });
-    return svgCore;
-  } catch (error) {
-    if (error instanceof ImportError || error instanceof OSError) return null;
-    throw error;
-  }
+export async function loadNativeModule(threads: number): Promise<NativeSvgModule> {
+  await svgCore.initSvgCore({ threads });
+  return svgCore;
 }
 
 /** Request one whole-document execution of Lumina's legacy SVG path. */
