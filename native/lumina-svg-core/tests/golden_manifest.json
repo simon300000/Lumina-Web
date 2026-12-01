@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "target_width_mm": 100.0,
+  "tolerance_mm": 0.02,
+  "cases": [
+    {
+      "file": "basic_fill_stroke.svg",
+      "status": "supported",
+      "reason_code": "",
+      "bbox": [0.0, 0.0, 20.0, 10.0],
+      "ordered_rgba": [[255, 0, 0, 255], [0, 0, 255, 255]],
+      "raw_components": 2,
+      "visible_components": 2,
+      "visible_holes": 1,
+      "area_by_rgba": {
+        "0-0-255-255": 80.0,
+        "255-0-0-255": 16.0
+      },
+      "fingerprint": "bb527e04a66e54ba18c735784db23def8a1868eaa302971d19209d38e505b7d5"
+    },
+    {
+      "file": "fill_rules_transforms.svg",
+      "status": "supported",
+      "reason_code": "",
+      "bbox": [0.0, 0.0, 146.0, 80.0],
+      "ordered_rgba": [[229, 57, 53, 255]],
+      "raw_components": 2,
+      "visible_components": 2,
+      "visible_holes": 1,
+      "area_by_rgba": {"229-57-53-255": 3192.0},
+      "fingerprint": "1ad29e39069693f597b5bf018a3e089a43ec8ab6bca8758feb8f823c0119ba2c"
+    },
+    {
+      "file": "strokes_clips_occlusion.svg",
+      "status": "supported",
+      "reason_code": "",
+      "bbox": [0.0, 0.0, 100.0, 60.0],
+      "ordered_rgba": [[239, 83, 80, 255], [30, 136, 229, 255], [67, 160, 71, 255], [142, 36, 170, 255]],
+      "raw_components": 4,
+      "visible_components": 7,
+      "visible_holes": 0,
+      "area_by_rgba": {
+        "142-36-170-255": 600.0,
+        "239-83-80-255": 4350.0,
+        "30-136-229-255": 550.0,
+        "67-160-71-255": 500.0
+      },
+      "fingerprint": "3b0524254946a049503b8b03ea61ee862ae60b1e804145cac23e1a212b4fbc8a"
+    },
+    {
+      "file": "css_use.svg",
+      "status": "supported",
+      "reason_code": "",
+      "bbox": [0.0, 0.0, 40.0, 20.0],
+      "ordered_rgba": [[0, 150, 136, 255], [38, 50, 56, 255], [0, 150, 136, 255], [38, 50, 56, 255]],
+      "raw_components": 4,
+      "visible_components": 4,
+      "visible_holes": 2,
+      "area_by_rgba": {
+        "0-150-136-255": 72.0,
+        "38-50-56-255": 128.0
+      },
+      "fingerprint": "fc73ec45514ac042924c0a3f385b423965d6b975131ccdd4ac91a3a84b7a9dee"
+    },
+    {
+      "file": "overlap_islands.svg",
+      "status": "supported",
+      "reason_code": "",
+      "bbox": [0.0, 0.0, 80.0, 50.0],
+      "ordered_rgba": [[244, 67, 54, 255], [33, 150, 243, 255], [244, 67, 54, 255]],
+      "raw_components": 4,
+      "visible_components": 4,
+      "visible_holes": 1,
+      "area_by_rgba": {
+        "244-67-54-255": 1425.0,
+        "33-150-243-255": 1100.0
+      },
+      "fingerprint": "c9a28475bf20bd652fb09b0ba3fcc19356fc15495de2d20da3e646dd48fd1834"
+    }
+  ]
+}

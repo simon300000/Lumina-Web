@@ -1,0 +1,4702 @@
+diff --git a/include/lunasvg.h b/include/lunasvg.h
+index 74f43bb..7f54465 100644
+--- a/include/lunasvg.h
++++ b/include/lunasvg.h
+@@ -23,6 +23,8 @@
+ #ifndef LUNASVG_H
+ #define LUNASVG_H
+ 
++#include <array>
++#include <cstddef>
+ #include <cstdint>
+ #include <memory>
+ #include <string>
+@@ -491,6 +493,96 @@ public:
+   float f{0}; ///< The vertical translation offset.
+ };
+ 
++/**
++ * Version of the stable paint-command schema exposed by the Lumina fork.
++ */
++inline constexpr uint32_t PAINT_COMMAND_SCHEMA_VERSION = 4;
++
++enum class PaintCommandKind : uint8_t {
++  Fill,
++  Stroke,
++  ClipBegin,
++  ClipEnd,
++  GroupBegin,
++  GroupEnd
++};
++
++enum class PaintPathVerb : uint8_t { MoveTo, LineTo, CubicTo, Close };
++enum class PaintFillRule : uint8_t { NonZero, EvenOdd };
++enum class PaintLineCap : uint8_t { Butt, Round, Square };
++enum class PaintLineJoin : uint8_t { Miter, Round, Bevel };
++
++struct LUNASVG_API PaintPoint {
++  double x{0};
++  double y{0};
++};
++
++struct LUNASVG_API PaintTransform {
++  double a{1};
++  double b{0};
++  double c{0};
++  double d{1};
++  double e{0};
++  double f{0};
++};
++
++struct LUNASVG_API PaintStrokeStyle {
++  double width{1};
++  double miter_limit{4};
++  double dash_offset{0};
++  PaintLineCap line_cap{PaintLineCap::Butt};
++  PaintLineJoin line_join{PaintLineJoin::Miter};
++  std::vector<double> dash_array;
++};
++
++/**
++ * A fully copied paint operation. No private LunaSVG object is exposed and
++ * every path remains in element-local coordinates until the consumer applies
++ * the complete affine transform.
++ */
++struct LUNASVG_API PaintCommand {
++  PaintCommandKind kind{PaintCommandKind::Fill};
++  std::vector<PaintPathVerb> path_verbs;
++  std::vector<PaintPoint> path_points;
++  PaintTransform transform;
++  std::array<uint8_t, 4> rgba{{0, 0, 0, 0}};
++  PaintFillRule fill_rule{PaintFillRule::NonZero};
++  PaintStrokeStyle stroke;
++  bool has_partial_alpha{false};
++  double paint_opacity{1};
++  bool non_scaling_stroke{false};
++  double group_opacity{1};
++  int32_t source_index{-1};
++  uint32_t relative_path_operation_count{0};
++  uint32_t transform_operation_count{0};
++  double path_input_precision_error{0};
++  double path_input_precision_error_x{0};
++  double path_input_precision_error_y{0};
++  double path_lowering_precision_error{0};
++  bool path_coordinates_exact{false};
++  bool transform_coordinates_exact{false};
++  double source_fill_area_upper_bound{0};
++  bool source_has_lowered_curve{false};
++  bool stroke_direction_input_ambiguous{false};
++  bool isolated_stroke_direction_input_ambiguous{false};
++  double transform_linear_precision_error{0};
++  double transform_translation_precision_error{0};
++  std::vector<uint8_t> source_subpath_area_potential;
++  std::string source_kind;
++};
++
++struct LUNASVG_API PaintCommandList {
++  uint32_t schema_version{PAINT_COMMAND_SCHEMA_VERSION};
++  Box bounds;
++  bool image_vectorizer_origin{false};
++  std::vector<PaintCommand> commands;
++  std::vector<std::string> capability_issues;
++  size_t recorded_path_verb_count{0};
++  size_t recorded_path_point_count{0};
++  size_t recorded_dash_value_count{0};
++  bool complexity_exceeded{false};
++};
++
+ class SVGNode;
+ class SVGTextNode;
+ class SVGElement;
+@@ -816,6 +908,40 @@ public:
+    */
+   Element documentElement() const;
+ 
++  /**
++   * Records the resolved paint traversal without exposing the private scene
++   * tree. If any unsupported semantic is present, capability_issues is
++   * non-empty and commands is empty.
++   */
++  PaintCommandList recordPaintCommands() const;
++
++  /** @internal Records one deduplicated fail-closed capability reason. */
++  void addCapabilityIssue(const std::string &reason);
++
++  /** @internal Accounts one recursive local <use> expansion. */
++  bool beginUseExpansion();
++
++  /** @internal Leaves one recursive local <use> expansion. */
++  void endUseExpansion();
++
++  /** @internal Accounts attribute bytes reparsed while cloning <use>. */
++  bool consumeUseCloneWork(size_t count);
++
++  /** @internal Preflights inevitable aggregate <use> clone work. */
++  bool preflightUseCloneWork();
++
++  /** @internal Accounts path verbs and points before PlutoVG allocation. */
++  bool consumePathParseWork(size_t verbs, size_t points);
++
++  /** @internal Accounts transform text scanned by precision bookkeeping. */
++  bool consumeTransformParseWork(size_t bytes);
++
++  /** @internal Accounts XML attributes before parser container allocation. */
++  bool consumeXmlAttribute(size_t nameBytes, size_t valueBytes);
++
++  /** @internal Accounts retained per-element CSS capability state. */
++  bool consumeDeferredCapabilityStorage(size_t objects, size_t bytes);
++
+   Document(Document &&);
+   Document &operator=(Document &&);
+   ~Document();
+@@ -826,9 +952,26 @@ private:
+   Document &operator=(const Document &) = delete;
+   SVGRootElement *rootElement(bool layoutIfNeeded = false) const;
+   bool parse(const char *data, size_t length);
++  int32_t allocateSourceIndex();
+   std::unique_ptr<SVGRootElement> m_rootElement;
++  std::vector<std::string> m_capabilityIssues;
++  bool m_imageVectorizerOrigin{false};
++  int32_t m_nextSourceIndex{0};
++  size_t m_useExpansionDepth{0};
++  size_t m_useExpansionWork{0};
++  size_t m_useCloneWork{0};
++  uint8_t m_useClonePreflightState{0};
++  size_t m_parsedPathVerbCount{0};
++  size_t m_parsedPathPointCount{0};
++  size_t m_transformParseWork{0};
++  size_t m_xmlAttributeCount{0};
++  size_t m_xmlAttributeBytes{0};
++  size_t m_deferredCapabilityObjects{0};
++  size_t m_deferredCapabilityBytes{0};
+   friend class SVGURIReference;
+   friend class SVGNode;
++  friend class SVGElement;
++  friend class SVGRenderState;
+ };
+ 
+ } // namespace lunasvg
+diff --git a/plutovg/source/plutovg-path.c b/plutovg/source/plutovg-path.c
+index 2efaa63..c3b38d4 100644
+--- a/plutovg/source/plutovg-path.c
++++ b/plutovg/source/plutovg-path.c
+@@ -2,6 +2,7 @@
+ #include "plutovg-utils.h"
+ 
+ #include <assert.h>
++#include <limits.h>
+ 
+ void plutovg_path_iterator_init(plutovg_path_iterator_t* it, const plutovg_path_t* path)
+ {
+@@ -38,10 +39,13 @@ plutovg_path_command_t plutovg_path_iterator_next(plutovg_path_iterator_t* it, p
+ plutovg_path_t* plutovg_path_create(void)
+ {
+     plutovg_path_t* path = malloc(sizeof(plutovg_path_t));
++    if(path == NULL)
++        return NULL;
+     plutovg_init_reference(path);
+     path->num_points = 0;
+     path->num_contours = 0;
+     path->num_curves = 0;
++    path->allocation_failed = false;
+     path->start_point = PLUTOVG_EMPTY_POINT;
+     plutovg_array_init(path->elements);
+     return path;
+@@ -73,10 +77,47 @@ int plutovg_path_get_elements(const plutovg_path_t* path, const plutovg_path_ele
+     return path->elements.size;
+ }
+ 
++static bool plutovg_path_ensure_elements(plutovg_path_t* path, int count)
++{
++    if(path == NULL || path->allocation_failed || count < 0
++        || path->elements.size > INT_MAX - count) {
++        if(path != NULL)
++            path->allocation_failed = true;
++        return false;
++    }
++
++    const int required = path->elements.size + count;
++    if(required <= path->elements.capacity)
++        return true;
++    int newcapacity = path->elements.capacity == 0 ? 8 : path->elements.capacity;
++    while(newcapacity < required) {
++        if(newcapacity > INT_MAX / 2) {
++            newcapacity = required;
++            break;
++        }
++        newcapacity *= 2;
++    }
++    if((size_t)newcapacity > SIZE_MAX / sizeof(path->elements.data[0])) {
++        path->allocation_failed = true;
++        return false;
++    }
++    void* replacement = realloc(
++        path->elements.data,
++        (size_t)newcapacity * sizeof(path->elements.data[0]));
++    if(replacement == NULL) {
++        path->allocation_failed = true;
++        return false;
++    }
++    path->elements.data = replacement;
++    path->elements.capacity = newcapacity;
++    return true;
++}
++
+ static plutovg_path_element_t* plutovg_path_add_command(plutovg_path_t* path, plutovg_path_command_t command, int npoints)
+ {
+     const int length = npoints + 1;
+-    plutovg_array_ensure(path->elements, length);
++    if(!plutovg_path_ensure_elements(path, length))
++        return NULL;
+     plutovg_path_element_t* elements = path->elements.data + path->elements.size;
+     elements->header.command = command;
+     elements->header.length = length;
+@@ -88,6 +129,8 @@ static plutovg_path_element_t* plutovg_path_add_command(plutovg_path_t* path, pl
+ void plutovg_path_move_to(plutovg_path_t* path, float x, float y)
+ {
+     plutovg_path_element_t* elements = plutovg_path_add_command(path, PLUTOVG_PATH_COMMAND_MOVE_TO, 1);
++    if(elements == NULL)
++        return;
+     elements[0].point = PLUTOVG_MAKE_POINT(x, y);
+     path->start_point = PLUTOVG_MAKE_POINT(x, y);
+     path->num_contours += 1;
+@@ -95,14 +138,20 @@ void plutovg_path_move_to(plutovg_path_t* path, float x, float y)
+ 
+ void plutovg_path_line_to(plutovg_path_t* path, float x, float y)
+ {
++    if(path == NULL || path->allocation_failed)
++        return;
+     if(path->elements.size == 0)
+         plutovg_path_move_to(path, 0, 0);
+     plutovg_path_element_t* elements = plutovg_path_add_command(path, PLUTOVG_PATH_COMMAND_LINE_TO, 1);
++    if(elements == NULL)
++        return;
+     elements[0].point = PLUTOVG_MAKE_POINT(x, y);
+ }
+ 
+ void plutovg_path_quad_to(plutovg_path_t* path, float x1, float y1, float x2, float y2)
+ {
++    if(path == NULL || path->allocation_failed)
++        return;
+     float current_x, current_y;
+     plutovg_path_get_current_point(path, &current_x, &current_y);
+     float cp1x = 2.f / 3.f * x1 + 1.f / 3.f * current_x;
+@@ -114,9 +163,13 @@ void plutovg_path_quad_to(plutovg_path_t* path, float x1, float y1, float x2, fl
+ 
+ void plutovg_path_cubic_to(plutovg_path_t* path, float x1, float y1, float x2, float y2, float x3, float y3)
+ {
++    if(path == NULL || path->allocation_failed)
++        return;
+     if(path->elements.size == 0)
+         plutovg_path_move_to(path, 0, 0);
+     plutovg_path_element_t* elements = plutovg_path_add_command(path, PLUTOVG_PATH_COMMAND_CUBIC_TO, 3);
++    if(elements == NULL)
++        return;
+     elements[0].point = PLUTOVG_MAKE_POINT(x1, y1);
+     elements[1].point = PLUTOVG_MAKE_POINT(x2, y2);
+     elements[2].point = PLUTOVG_MAKE_POINT(x3, y3);
+@@ -125,6 +178,8 @@ void plutovg_path_cubic_to(plutovg_path_t* path, float x1, float y1, float x2, f
+ 
+ void plutovg_path_arc_to(plutovg_path_t* path, float rx, float ry, float angle, bool large_arc_flag, bool sweep_flag, float x, float y)
+ {
++    if(path == NULL || path->allocation_failed)
++        return;
+     float current_x, current_y;
+     plutovg_path_get_current_point(path, &current_x, &current_y);
+     if(rx == 0.f || ry == 0.f || (current_x == x && current_y == y)) {
+@@ -183,7 +238,7 @@ void plutovg_path_arc_to(plutovg_path_t* path, float rx, float ry, float angle,
+         th_arc -= PLUTOVG_TWO_PI;
+     plutovg_matrix_init_rotate(&matrix, angle);
+     plutovg_matrix_scale(&matrix, rx, ry);
+-    int segments = (int)(ceilf(fabsf(th_arc / (PLUTOVG_HALF_PI + 0.001f))));
++    int segments = (int)(ceilf(fabsf(th_arc / (PLUTOVG_PI / 8.f))));
+     for(int i = 0; i < segments; i++) {
+         float th_start = th1 + i * th_arc / segments;
+         float th_end = th1 + (i + 1) * th_arc / segments;
+@@ -206,14 +261,18 @@ void plutovg_path_arc_to(plutovg_path_t* path, float rx, float ry, float angle,
+         plutovg_matrix_map(&matrix, x3, y3, &x3, &y3);
+ 
+         plutovg_path_cubic_to(path, cp1x, cp1y, cp2x, cp2y, x3, y3);
++        if(path->allocation_failed)
++            return;
+     }
+ }
+ 
+ void plutovg_path_close(plutovg_path_t* path)
+ {
+-    if(path->elements.size == 0)
++    if(path == NULL || path->allocation_failed || path->elements.size == 0)
+         return;
+     plutovg_path_element_t* elements = plutovg_path_add_command(path, PLUTOVG_PATH_COMMAND_CLOSE, 1);
++    if(elements == NULL)
++        return;
+     elements[0].point = path->start_point;
+ }
+ 
+@@ -232,16 +291,19 @@ void plutovg_path_get_current_point(const plutovg_path_t* path, float* x, float*
+ 
+ void plutovg_path_reserve(plutovg_path_t* path, int count)
+ {
+-    plutovg_array_ensure(path->elements, count);
++    plutovg_path_ensure_elements(path, count);
+ }
+ 
+ void plutovg_path_reset(plutovg_path_t* path)
+ {
++    if(path == NULL)
++        return;
+     plutovg_array_clear(path->elements);
+     path->start_point = PLUTOVG_EMPTY_POINT;
+     path->num_points = 0;
+     path->num_contours = 0;
+     path->num_curves = 0;
++    path->allocation_failed = false;
+ }
+ 
+ void plutovg_path_add_rect(plutovg_path_t* path, float x, float y, float w, float h)
+@@ -374,8 +436,15 @@ void plutovg_path_transform(plutovg_path_t* path, const plutovg_matrix_t* matrix
+ 
+ void plutovg_path_add_path(plutovg_path_t* path, const plutovg_path_t* source, const plutovg_matrix_t* matrix)
+ {
++    if(path == NULL || source == NULL || path->allocation_failed)
++        return;
+     if(matrix == NULL) {
+-        plutovg_array_append(path->elements, source->elements);
++        if(!plutovg_path_ensure_elements(path, source->elements.size))
++            return;
++        memcpy(path->elements.data + path->elements.size,
++               source->elements.data,
++               (size_t)source->elements.size * sizeof(source->elements.data[0]));
++        path->elements.size += source->elements.size;
+         path->start_point = source->start_point;
+         path->num_points += source->num_points;
+         path->num_contours += source->num_contours;
+@@ -387,7 +456,8 @@ void plutovg_path_add_path(plutovg_path_t* path, const plutovg_path_t* source, c
+     plutovg_path_iterator_init(&it, source);
+ 
+     plutovg_point_t points[3];
+-    plutovg_array_ensure(path->elements, source->elements.size);
++    if(!plutovg_path_ensure_elements(path, source->elements.size))
++        return;
+     while(plutovg_path_iterator_has_next(&it)) {
+         switch(plutovg_path_iterator_next(&it, points)) {
+         case PLUTOVG_PATH_COMMAND_MOVE_TO:
+@@ -406,6 +476,8 @@ void plutovg_path_add_path(plutovg_path_t* path, const plutovg_path_t* source, c
+             plutovg_path_close(path);
+             break;
+         }
++        if(path->allocation_failed)
++            return;
+     }
+ }
+ 
+@@ -614,7 +686,14 @@ void plutovg_path_traverse_dashed(const plutovg_path_t* path, float offset, cons
+ plutovg_path_t* plutovg_path_clone(const plutovg_path_t* path)
+ {
+     plutovg_path_t* clone = plutovg_path_create();
+-    plutovg_array_append(clone->elements, path->elements);
++    if(clone == NULL || !plutovg_path_ensure_elements(
++            clone, path->elements.size)) {
++        plutovg_path_destroy(clone);
++        return NULL;
++    }
++    memcpy(clone->elements.data, path->elements.data,
++           (size_t)path->elements.size * sizeof(path->elements.data[0]));
++    clone->elements.size = path->elements.size;
+     clone->start_point = path->start_point;
+     clone->num_points = path->num_points;
+     clone->num_contours = path->num_contours;
+@@ -644,16 +723,36 @@ static void clone_traverse_func(void* closure, plutovg_path_command_t command, c
+ plutovg_path_t* plutovg_path_clone_flatten(const plutovg_path_t* path)
+ {
+     plutovg_path_t* clone = plutovg_path_create();
++    if(clone == NULL)
++        return NULL;
+     plutovg_path_reserve(clone, path->elements.size + path->num_curves * 32);
++    if(clone->allocation_failed) {
++        plutovg_path_destroy(clone);
++        return NULL;
++    }
+     plutovg_path_traverse_flatten(path, clone_traverse_func, clone);
++    if(clone->allocation_failed) {
++        plutovg_path_destroy(clone);
++        return NULL;
++    }
+     return clone;
+ }
+ 
+ plutovg_path_t* plutovg_path_clone_dashed(const plutovg_path_t* path, float offset, const float* dashes, int ndashes)
+ {
+     plutovg_path_t* clone = plutovg_path_create();
++    if(clone == NULL)
++        return NULL;
+     plutovg_path_reserve(clone, path->elements.size + path->num_curves * 32);
++    if(clone->allocation_failed) {
++        plutovg_path_destroy(clone);
++        return NULL;
++    }
+     plutovg_path_traverse_dashed(path, offset, dashes, ndashes, clone_traverse_func, clone);
++    if(clone->allocation_failed) {
++        plutovg_path_destroy(clone);
++        return NULL;
++    }
+     return clone;
+ }
+ 
+@@ -742,6 +841,8 @@ static inline bool parse_path_coordinates(const char** begin, const char* end, f
+ 
+ bool plutovg_path_parse(plutovg_path_t* path, const char* data, int length)
+ {
++    if(path == NULL)
++        return false;
+     if(length == -1)
+         length = strlen(data);
+     const char* it = data;
+@@ -912,7 +1013,9 @@ bool plutovg_path_parse(plutovg_path_t* path, const char* data, int length)
+         }
+ 
+         last_command = command;
++        if(path->allocation_failed)
++            return false;
+     }
+ 
+-    return true;
++    return !path->allocation_failed;
+ }
+diff --git a/plutovg/source/plutovg-private.h b/plutovg/source/plutovg-private.h
+index 838cd43..9ea8ec4 100644
+--- a/plutovg/source/plutovg-private.h
++++ b/plutovg/source/plutovg-private.h
+@@ -49,6 +49,7 @@ struct plutovg_path {
+     int num_points;
+     int num_contours;
+     int num_curves;
++    bool allocation_failed;
+     plutovg_point_t start_point;
+     struct {
+         plutovg_path_element_t* data;
+diff --git a/source/graphics.cpp b/source/graphics.cpp
+index 248c087..adcf7fb 100644
+--- a/source/graphics.cpp
++++ b/source/graphics.cpp
+@@ -310,7 +310,9 @@ bool Path::isUnique() const
+ 
+ bool Path::parse(const char* data, size_t length)
+ {
+-    plutovg_path_reset(ensure());
++    if(ensure() == nullptr)
++        return false;
++    plutovg_path_reset(m_data);
+     return plutovg_path_parse(m_data, data, length);
+ }
+ 
+@@ -510,33 +512,62 @@ std::shared_ptr<Canvas> Canvas::create(const Rect& extents)
+     return create(extents.x, extents.y, extents.w, extents.h);
+ }
+ 
++std::shared_ptr<Canvas> Canvas::createRecorder()
++{
++    auto canvas = std::shared_ptr<Canvas>(new Canvas(0, 0, 1, 1));
++    canvas->m_recordingOnly = true;
++    return canvas;
++}
++
+ void Canvas::setColor(const Color& color)
+ {
+-    setColor(color.redF(), color.greenF(), color.blueF(), color.alphaF());
++    m_solidPaint = color;
++    m_hasSolidPaint = true;
++    if(m_recordingOnly)
++        return;
++    plutovg_canvas_set_rgba(m_canvas, color.redF(), color.greenF(), color.blueF(), color.alphaF());
+ }
+ 
+ void Canvas::setColor(float r, float g, float b, float a)
+ {
++    auto toByte = [](float value) {
++        return static_cast<int>(std::lround(std::clamp(value, 0.f, 1.f) * 255.f));
++    };
++    m_solidPaint = Color(toByte(r), toByte(g), toByte(b), toByte(a));
++    m_hasSolidPaint = true;
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_rgba(m_canvas, r, g, b, a);
+ }
+ 
+ void Canvas::setLinearGradient(float x1, float y1, float x2, float y2, SpreadMethod spread, const GradientStops& stops, const Transform& transform)
+ {
++    m_hasSolidPaint = false;
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_linear_gradient(m_canvas, x1, y1, x2, y2, static_cast<plutovg_spread_method_t>(spread), stops.data(), stops.size(), &transform.matrix());
+ }
+ 
+ void Canvas::setRadialGradient(float cx, float cy, float r, float fx, float fy, SpreadMethod spread, const GradientStops& stops, const Transform& transform)
+ {
++    m_hasSolidPaint = false;
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_radial_gradient(m_canvas, cx, cy, r, fx, fy, 0.f, static_cast<plutovg_spread_method_t>(spread), stops.data(), stops.size(), &transform.matrix());
+ }
+ 
+ void Canvas::setTexture(const Canvas& source, TextureType type, float opacity, const Transform& transform)
+ {
++    m_hasSolidPaint = false;
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_texture(m_canvas, source.surface(), static_cast<plutovg_texture_type_t>(type), opacity, &transform.matrix());
+ }
+ 
+ void Canvas::fillPath(const Path& path, FillRule fillRule, const Transform& transform)
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_matrix(m_canvas, &m_translation);
+     plutovg_canvas_transform(m_canvas, &transform.matrix());
+     plutovg_canvas_set_fill_rule(m_canvas, static_cast<plutovg_fill_rule_t>(fillRule));
+@@ -546,6 +577,8 @@ void Canvas::fillPath(const Path& path, FillRule fillRule, const Transform& tran
+ 
+ void Canvas::strokePath(const Path& path, const StrokeData& strokeData, const Transform& transform)
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_matrix(m_canvas, &m_translation);
+     plutovg_canvas_transform(m_canvas, &transform.matrix());
+     plutovg_canvas_set_line_width(m_canvas, strokeData.lineWidth());
+@@ -560,6 +593,8 @@ void Canvas::strokePath(const Path& path, const StrokeData& strokeData, const Tr
+ 
+ void Canvas::fillText(const std::u32string_view& text, const Font& font, const Point& origin, const Transform& transform)
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_matrix(m_canvas, &m_translation);
+     plutovg_canvas_transform(m_canvas, &transform.matrix());
+     plutovg_canvas_set_fill_rule(m_canvas, PLUTOVG_FILL_RULE_NON_ZERO);
+@@ -570,6 +605,8 @@ void Canvas::fillText(const std::u32string_view& text, const Font& font, const P
+ 
+ void Canvas::strokeText(const std::u32string_view& text, float strokeWidth, const Font& font, const Point& origin, const Transform& transform)
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_matrix(m_canvas, &m_translation);
+     plutovg_canvas_transform(m_canvas, &transform.matrix());
+     plutovg_canvas_set_line_width(m_canvas, strokeWidth);
+@@ -585,6 +622,8 @@ void Canvas::strokeText(const std::u32string_view& text, float strokeWidth, cons
+ 
+ void Canvas::clipPath(const Path& path, FillRule clipRule, const Transform& transform)
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_matrix(m_canvas, &m_translation);
+     plutovg_canvas_transform(m_canvas, &transform.matrix());
+     plutovg_canvas_set_fill_rule(m_canvas, static_cast<plutovg_fill_rule_t>(clipRule));
+@@ -593,6 +632,8 @@ void Canvas::clipPath(const Path& path, FillRule clipRule, const Transform& tran
+ 
+ void Canvas::clipRect(const Rect& rect, FillRule clipRule, const Transform& transform)
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_set_matrix(m_canvas, &m_translation);
+     plutovg_canvas_transform(m_canvas, &transform.matrix());
+     plutovg_canvas_set_fill_rule(m_canvas, static_cast<plutovg_fill_rule_t>(clipRule));
+@@ -601,6 +642,8 @@ void Canvas::clipRect(const Rect& rect, FillRule clipRule, const Transform& tran
+ 
+ void Canvas::drawImage(const Bitmap& image, const Rect& dstRect, const Rect& srcRect, const Transform& transform)
+ {
++    if(m_recordingOnly)
++        return;
+     auto xScale = dstRect.w / srcRect.w;
+     auto yScale = dstRect.h / srcRect.h;
+     plutovg_matrix_t matrix = { xScale, 0, 0, yScale, -srcRect.x * xScale, -srcRect.y * yScale };
+@@ -615,6 +658,8 @@ void Canvas::drawImage(const Bitmap& image, const Rect& dstRect, const Rect& src
+ 
+ void Canvas::blendCanvas(const Canvas& canvas, BlendMode blendMode, float opacity)
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_matrix_t matrix = { 1, 0, 0, 1, static_cast<float>(canvas.x()), static_cast<float>(canvas.y()) };
+     plutovg_canvas_set_matrix(m_canvas, &m_translation);
+     plutovg_canvas_set_operator(m_canvas, static_cast<plutovg_operator_t>(blendMode));
+@@ -624,11 +669,15 @@ void Canvas::blendCanvas(const Canvas& canvas, BlendMode blendMode, float opacit
+ 
+ void Canvas::save()
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_save(m_canvas);
+ }
+ 
+ void Canvas::restore()
+ {
++    if(m_recordingOnly)
++        return;
+     plutovg_canvas_restore(m_canvas);
+ }
+ 
+@@ -644,6 +693,8 @@ int Canvas::height() const
+ 
+ void Canvas::convertToLuminanceMask()
+ {
++    if(m_recordingOnly)
++        return;
+     auto width = plutovg_surface_get_width(m_surface);
+     auto height = plutovg_surface_get_height(m_surface);
+     auto stride = plutovg_surface_get_stride(m_surface);
+diff --git a/source/graphics.h b/source/graphics.h
+index 7e6bc12..e41bab8 100644
+--- a/source/graphics.h
++++ b/source/graphics.h
+@@ -472,7 +472,9 @@ using DashArray = std::vector<float>;
+ 
+ class StrokeData {
+ public:
+-    explicit StrokeData(float lineWidth = 1.f) : m_lineWidth(lineWidth) {}
++    explicit StrokeData(float lineWidth = 1.f)
++        : m_lineWidth(lineWidth), m_recordingLineWidth(lineWidth)
++    {}
+ 
+     void setLineWidth(float lineWidth) { m_lineWidth = lineWidth; }
+     float lineWidth() const { return m_lineWidth; }
+@@ -486,6 +488,24 @@ public:
+     void setDashArray(DashArray dashArray) { m_dashArray = std::move(dashArray); }
+     const DashArray& dashArray() const { return m_dashArray; }
+ 
++    void setRecordingLineWidth(double value) { m_recordingLineWidth = value; }
++    double recordingLineWidth() const { return m_recordingLineWidth; }
++
++    void setRecordingMiterLimit(double value) { m_recordingMiterLimit = value; }
++    double recordingMiterLimit() const { return m_recordingMiterLimit; }
++
++    void setRecordingDashOffset(double value) { m_recordingDashOffset = value; }
++    double recordingDashOffset() const { return m_recordingDashOffset; }
++
++    void setRecordingDashArray(std::vector<double> value)
++    {
++        m_recordingDashArray = std::move(value);
++    }
++    const std::vector<double>& recordingDashArray() const
++    {
++        return m_recordingDashArray;
++    }
++
+     void setLineCap(LineCap lineCap) { m_lineCap = lineCap; }
+     LineCap lineCap() const { return m_lineCap; }
+ 
+@@ -496,6 +516,10 @@ private:
+     float m_lineWidth;
+     float m_miterLimit{4.f};
+     float m_dashOffset{0.f};
++    double m_recordingLineWidth{1.0};
++    double m_recordingMiterLimit{4.0};
++    double m_recordingDashOffset{0.0};
++    std::vector<double> m_recordingDashArray;
+     LineCap m_lineCap{LineCap::Butt};
+     LineJoin m_lineJoin{LineJoin::Miter};
+     DashArray m_dashArray;
+@@ -511,6 +535,7 @@ public:
+     static std::shared_ptr<Canvas> create(const Bitmap& bitmap);
+     static std::shared_ptr<Canvas> create(float x, float y, float width, float height);
+     static std::shared_ptr<Canvas> create(const Rect& extents);
++    static std::shared_ptr<Canvas> createRecorder();
+ 
+     void setColor(const Color& color);
+     void setColor(float r, float g, float b, float a);
+@@ -518,6 +543,9 @@ public:
+     void setRadialGradient(float cx, float cy, float r, float fx, float fy, SpreadMethod spread, const GradientStops& stops, const Transform& transform);
+     void setTexture(const Canvas& source, TextureType type, float opacity, const Transform& transform);
+ 
++    bool hasSolidPaint() const { return m_hasSolidPaint; }
++    const Color& solidPaint() const { return m_solidPaint; }
++
+     void fillPath(const Path& path, FillRule fillRule, const Transform& transform);
+     void strokePath(const Path& path, const StrokeData& strokeData, const Transform& transform);
+ 
+@@ -553,6 +581,9 @@ private:
+     plutovg_surface_t* m_surface;
+     plutovg_canvas_t* m_canvas;
+     plutovg_matrix_t m_translation;
++    Color m_solidPaint{Color::Transparent};
++    bool m_hasSolidPaint{true};
++    bool m_recordingOnly{false};
+     const int m_x;
+     const int m_y;
+ };
+diff --git a/source/lunasvg.cpp b/source/lunasvg.cpp
+index 0a4399f..855b964 100644
+--- a/source/lunasvg.cpp
++++ b/source/lunasvg.cpp
+@@ -5,6 +5,9 @@
+ #include <cstring>
+ #include <fstream>
+ #include <cmath>
++#include <algorithm>
++#include <limits>
++#include <stdexcept>
+ 
+ int lunasvg_version()
+ {
+@@ -520,6 +523,122 @@ Element Document::documentElement() const
+     return m_rootElement.get();
+ }
+ 
++PaintCommandList Document::recordPaintCommands() const
++{
++    PaintCommandList result;
++    result.image_vectorizer_origin = m_imageVectorizerOrigin;
++    result.capability_issues = m_capabilityIssues;
++    if(!result.capability_issues.empty())
++        return result;
++
++    rootElement(true)->transverse([this, &result](SVGElement* element) {
++        const auto& clipPath = element->getAttribute(PropertyID::Clip_Path);
++        if(!clipPath.empty() && clipPath != "none" && clipPath != "inherit"
++                && element->clipper() == nullptr)
++            result.capability_issues.emplace_back("unresolved_clip_path");
++        if(element->id() == ElementID::Use) {
++            auto useElement = static_cast<SVGUseElement*>(element);
++            if(useElement->getTargetElement(this) == nullptr)
++                result.capability_issues.emplace_back("unresolved_reference");
++        }
++    });
++    if(!result.capability_issues.empty())
++        return result;
++
++    result.bounds = boundingBox();
++    auto canvas = Canvas::createRecorder();
++    SVGRenderState state(nullptr, nullptr, Transform::Identity,
++                         SVGRenderMode::Painting, canvas, &result);
++    rootElement(true)->render(state);
++    result.capability_issues = m_capabilityIssues;
++    if(!result.capability_issues.empty())
++        result.commands.clear();
++    return result;
++}
++
++int32_t Document::allocateSourceIndex()
++{
++    if(m_nextSourceIndex == std::numeric_limits<int32_t>::max())
++        throw std::length_error("svg_element_capacity");
++    return m_nextSourceIndex++;
++}
++
++void Document::addCapabilityIssue(const std::string& reason)
++{
++    if(std::find(m_capabilityIssues.begin(), m_capabilityIssues.end(), reason)
++            == m_capabilityIssues.end()) {
++        m_capabilityIssues.push_back(reason);
++    }
++}
++
++bool Document::beginUseExpansion()
++{
++    if(m_useExpansionDepth == std::numeric_limits<size_t>::max()
++            || m_useExpansionWork == std::numeric_limits<size_t>::max())
++        return false;
++    ++m_useExpansionDepth;
++    ++m_useExpansionWork;
++    return true;
++}
++
++void Document::endUseExpansion()
++{
++    if(m_useExpansionDepth > 0)
++        --m_useExpansionDepth;
++}
++
++bool Document::consumeUseCloneWork(size_t count)
++{
++    if(count > std::numeric_limits<size_t>::max() - m_useCloneWork)
++        return false;
++    m_useCloneWork += count;
++    return true;
++}
++
++bool Document::consumePathParseWork(size_t verbs, size_t points)
++{
++    if(verbs > std::numeric_limits<size_t>::max() - m_parsedPathVerbCount
++            || points > std::numeric_limits<size_t>::max()
++                - m_parsedPathPointCount)
++        return false;
++    m_parsedPathVerbCount += verbs;
++    m_parsedPathPointCount += points;
++    return true;
++}
++
++bool Document::consumeTransformParseWork(size_t bytes)
++{
++    if(bytes > std::numeric_limits<size_t>::max() - m_transformParseWork)
++        return false;
++    m_transformParseWork += bytes;
++    return true;
++}
++
++bool Document::consumeXmlAttribute(size_t nameBytes, size_t valueBytes)
++{
++    if(m_xmlAttributeCount == std::numeric_limits<size_t>::max()
++            || nameBytes > std::numeric_limits<size_t>::max()
++                - m_xmlAttributeBytes
++            || valueBytes > std::numeric_limits<size_t>::max()
++                - m_xmlAttributeBytes - nameBytes)
++        return false;
++    ++m_xmlAttributeCount;
++    m_xmlAttributeBytes += nameBytes + valueBytes;
++    return true;
++}
++
++bool Document::consumeDeferredCapabilityStorage(size_t objects, size_t bytes)
++{
++    if(objects > std::numeric_limits<size_t>::max()
++            - m_deferredCapabilityObjects
++            || bytes > std::numeric_limits<size_t>::max()
++                - m_deferredCapabilityBytes)
++        return false;
++    m_deferredCapabilityObjects += objects;
++    m_deferredCapabilityBytes += bytes;
++    return true;
++}
++
+ SVGRootElement* Document::rootElement(bool layoutIfNeeded) const
+ {
+     if(layoutIfNeeded)
+diff --git a/source/svgelement.cpp b/source/svgelement.cpp
+index 7d62cc6..b3f6059 100644
+--- a/source/svgelement.cpp
++++ b/source/svgelement.cpp
+@@ -3,13 +3,33 @@
+ #include "svggeometryelement.h"
+ #include "svgtextelement.h"
+ #include "svgproperty.h"
++#include "svgparserutils.h"
+ #include "svglayoutstate.h"
+ #include "svgrenderstate.h"
++#include "lumina_svg_core/recorder/numeric.h"
++#include "lumina_svg_core/recorder/path_precision.h"
++#include "lumina_svg_core/recorder/transform.h"
+ 
+ #include <cassert>
++#include <cmath>
++#include <limits>
++#include <utility>
++#include <vector>
+ 
+ namespace lunasvg {
+ 
++namespace recorder = lumina_svg_core::recorder;
++using recorder::computePathInputPrecisionError;
++using recorder::computePathParseWork;
++using recorder::computePointListParseWork;
++using recorder::computeRelativePathOperationCount;
++using recorder::computeSourceSubpathAreaPotential;
++using recorder::computeTransformOperationCount;
++using recorder::computeTransformPrecisionEstimate;
++using recorder::exactRecordingLength;
++using recorder::exactRecordingNumber;
++using recorder::recordingLengthTokens;
++
+ ElementID elementid(std::string_view name)
+ {
+     static const struct {
+@@ -20,6 +40,7 @@ ElementID elementid(std::string_view name)
+         {"circle", ElementID::Circle},
+         {"clipPath", ElementID::ClipPath},
+         {"defs", ElementID::Defs},
++        {"desc", ElementID::Desc},
+         {"ellipse", ElementID::Ellipse},
+         {"g", ElementID::G},
+         {"image", ElementID::Image},
+@@ -27,6 +48,7 @@ ElementID elementid(std::string_view name)
+         {"linearGradient", ElementID::LinearGradient},
+         {"marker", ElementID::Marker},
+         {"mask", ElementID::Mask},
++        {"metadata", ElementID::Metadata},
+         {"path", ElementID::Path},
+         {"pattern", ElementID::Pattern},
+         {"polygon", ElementID::Polygon},
+@@ -38,6 +60,7 @@ ElementID elementid(std::string_view name)
+         {"svg", ElementID::Svg},
+         {"symbol", ElementID::Symbol},
+         {"text", ElementID::Text},
++        {"title", ElementID::Title},
+         {"tspan", ElementID::Tspan},
+         {"use", ElementID::Use}
+     };
+@@ -68,6 +91,14 @@ std::unique_ptr<SVGNode> SVGTextNode::clone(bool deep) const
+ 
+ const std::string emptyString;
+ 
++class SVGDescriptiveElement final : public SVGElement {
++public:
++    using SVGElement::SVGElement;
++
++    void parseAttribute(PropertyID, const std::string&) final {}
++    void layout(SVGLayoutState&) final {}
++};
++
+ std::unique_ptr<SVGElement> SVGElement::create(Document* document, ElementID id)
+ {
+     switch(id) {
+@@ -87,6 +118,10 @@ std::unique_ptr<SVGElement> SVGElement::create(Document* document, ElementID id)
+         return std::make_unique<SVGLineElement>(document);
+     case ElementID::Defs:
+         return std::make_unique<SVGDefsElement>(document);
++    case ElementID::Desc:
++    case ElementID::Metadata:
++    case ElementID::Title:
++        return std::make_unique<SVGDescriptiveElement>(document, id);
+     case ElementID::Polygon:
+     case ElementID::Polyline:
+         return std::make_unique<SVGPolyElement>(document, id);
+@@ -126,6 +161,7 @@ std::unique_ptr<SVGElement> SVGElement::create(Document* document, ElementID id)
+ SVGElement::SVGElement(Document* document, ElementID id)
+     : SVGNode(document)
+     , m_id(id)
++    , m_sourceIndex(isDescriptiveElement(id) ? -1 : document->allocateSourceIndex())
+ {
+ }
+ 
+@@ -215,59 +251,132 @@ bool SVGElement::setAttribute(const Attribute& attribute)
+     return setAttribute(attribute.specificity(), attribute.id(), attribute.value());
+ }
+ 
++bool SVGElement::setDeferredCapability(int specificity,
++                                       std::string_view propertyName,
++                                       std::string_view reason)
++{
++    if(!m_deferredCapabilities) {
++        m_deferredCapabilities = std::make_shared<DeferredCapabilityMap>();
++    } else if(m_deferredCapabilities.use_count() != 1) {
++        size_t retainedBytes = 0;
++        for(const auto& item : *m_deferredCapabilities) {
++            retainedBytes += sizeof(DeferredCapabilityMap::value_type)
++                + 64 + item.first.size() + item.second.reason.size();
++        }
++        if(!document()->consumeDeferredCapabilityStorage(
++                m_deferredCapabilities->size(), retainedBytes))
++            return false;
++        m_deferredCapabilities =
++            std::make_shared<DeferredCapabilityMap>(
++                *m_deferredCapabilities);
++    }
++
++    auto existing = m_deferredCapabilities->find(propertyName);
++    if(existing != m_deferredCapabilities->end()) {
++        if(specificity < existing->second.specificity)
++            return false;
++        if(reason.size() > existing->second.reason.size()
++                && !document()->consumeDeferredCapabilityStorage(
++                    0, reason.size() - existing->second.reason.size()))
++            return false;
++        existing->second.specificity = specificity;
++        existing->second.reason.assign(reason);
++        return true;
++    }
++
++    const size_t retainedBytes = sizeof(DeferredCapabilityMap::value_type)
++        + 64 + propertyName.size() + reason.size();
++    if(!document()->consumeDeferredCapabilityStorage(1, retainedBytes))
++        return false;
++    m_deferredCapabilities->emplace(
++        std::string(propertyName), DeferredCapability{specificity,
++                                                      std::string(reason)});
++    return true;
++}
++
++const DeferredCapabilityMap& SVGElement::deferredCapabilities() const
++{
++    static const DeferredCapabilityMap empty;
++    return m_deferredCapabilities ? *m_deferredCapabilities : empty;
++}
++
+ void SVGElement::parseAttribute(PropertyID id, const std::string& value)
+ {
+     rootElement()->setNeedsLayout();
++    if(id == PropertyID::D) {
++        const auto work = computePathParseWork(value);
++        if(work.exceeded) {
++            document()->addCapabilityIssue("unsupported_complexity");
++            return;
++        }
++        if(!work.valid) {
++            document()->addCapabilityIssue("unsupported_attribute_value");
++            return;
++        }
++        if(!document()->consumePathParseWork(work.verbs, work.points))
++            return;
++    } else if(id == PropertyID::Points) {
++        const auto work = computePointListParseWork(value);
++        if(work.exceeded) {
++            document()->addCapabilityIssue("unsupported_complexity");
++            return;
++        }
++        if(!work.valid) {
++            document()->addCapabilityIssue("unsupported_attribute_value");
++            return;
++        }
++        if(!document()->consumePathParseWork(work.points, work.points))
++            return;
++    } else if(id == PropertyID::Transform
++            && !document()->consumeTransformParseWork(value.size())) {
++        return;
++    }
++
+     if(auto property = getProperty(id)) {
+-        property->parse(value);
++        if(!property->parse(value)) {
++            document()->addCapabilityIssue("unsupported_attribute_value");
++            return;
++        }
++    }
++
++    if(id == PropertyID::D) {
++        m_relativePathOperationCount = computeRelativePathOperationCount(value);
++        m_relativePathPrecisionError = computePathInputPrecisionError(
++            value, m_strokeDirectionInputAmbiguous,
++            m_isolatedStrokeDirectionInputAmbiguous,
++            m_relativePathPrecisionErrorX,
++            m_relativePathPrecisionErrorY,
++            m_sourceHasLoweredCurve);
++        m_sourceSubpathAreaPotential =
++            computeSourceSubpathAreaPotential(value);
++    } else if(id == PropertyID::Transform) {
++        m_transformOperationCount = computeTransformOperationCount(value);
++        const auto estimate = computeTransformPrecisionEstimate(value);
++        m_transformLinearPrecisionError = estimate.linear;
++        m_transformTranslationPrecisionError = estimate.translation;
+     }
+ }
+ 
+ SVGElement* SVGElement::previousElement() const
+ {
+-    auto parent = parentElement();
+-    if(parent == nullptr)
+-        return nullptr;
+-    const auto& children = parent->children();
+-    auto it = children.begin();
+-    auto end = children.end();
+-    SVGElement* element = nullptr;
+-    for(; it != end; ++it) {
+-        SVGNode* node = &**it;
+-        if(node->isTextNode())
+-            continue;
+-        if(node == this)
+-            return element;
+-        element = static_cast<SVGElement*>(node);
+-    }
+-
+-    return nullptr;
++    return m_previousElement;
+ }
+ 
+ SVGElement* SVGElement::nextElement() const
+ {
+-    auto parent = parentElement();
+-    if(parent == nullptr)
+-        return nullptr;
+-    const auto& children = parent->children();
+-    auto it = children.rbegin();
+-    auto end = children.rend();
+-    SVGElement* element = nullptr;
+-    for(; it != end; ++it) {
+-        SVGNode* node = &**it;
+-        if(node->isTextNode())
+-            continue;
+-        if(node == this)
+-            return element;
+-        element = static_cast<SVGElement*>(node);
+-    }
+-
+-    return nullptr;
++    return m_nextElement;
+ }
+ 
+ SVGNode* SVGElement::addChild(std::unique_ptr<SVGNode> child)
+ {
+     child->setParentElement(this);
++    if(!child->isTextNode()) {
++        auto* element = static_cast<SVGElement*>(child.get());
++        element->m_previousElement = m_lastElementChild;
++        if(m_lastElementChild != nullptr)
++            m_lastElementChild->m_nextElement = element;
++        m_lastElementChild = element;
++    }
+     m_children.push_back(std::move(child));
+     return &*m_children.back();
+ }
+@@ -428,14 +537,32 @@ Size SVGElement::currentViewportSize() const
+ void SVGElement::cloneChildren(SVGElement* parentElement) const
+ {
+     for(const auto& child : m_children) {
++        if(m_id == ElementID::Use
++                && static_cast<const SVGUseElement*>(this)
++                    ->isGeneratedChild(child.get())) {
++            continue;
++        }
+         parentElement->addChild(child->clone(true));
+     }
+ }
+ 
++static bool consumeCloneAttributeWork(Document* document,
++                                      const AttributeList& attributes)
++{
++    for(const auto& attribute : attributes) {
++        if(!document->consumeUseCloneWork(attribute.value().size() + 1))
++            return false;
++    }
++    return true;
++}
++
+ std::unique_ptr<SVGNode> SVGElement::clone(bool deep) const
+ {
+     auto element = SVGElement::create(document(), m_id);
++    if(!consumeCloneAttributeWork(document(), m_attributes))
++        return element;
+     element->setAttributes(m_attributes);
++    copyDeferredCapabilitiesTo(element.get());
+     if(deep) { cloneChildren(element.get()); }
+     return element;
+ }
+@@ -455,6 +582,13 @@ void SVGElement::layoutElement(const SVGLayoutState& state)
+     m_clipper = getClipper(state.clip_path());
+     m_masker = getMasker(state.mask());
+     m_opacity = state.opacity();
++    m_recordingOpacity = state.recording_opacity();
++    m_fillHasPartialAlpha = state.fill_has_partial_alpha();
++    m_strokeHasPartialAlpha = state.stroke_has_partial_alpha();
++    m_recordingFillPaintOpacity =
++        state.recording_fill_paint_opacity();
++    m_recordingStrokePaintOpacity =
++        state.recording_stroke_paint_opacity();
+ 
+     m_font_size = state.font_size();
+     m_display = state.display();
+@@ -494,7 +628,7 @@ void SVGElement::render(SVGRenderState& state) const
+ 
+ bool SVGElement::isHiddenElement() const
+ {
+-    if(isDisplayNone())
++    if(isDisplayNone() || isDescriptiveElement(m_id))
+         return true;
+     switch(m_id) {
+     case ElementID::Defs:
+@@ -596,28 +730,56 @@ SVGGraphicsElement::SVGGraphicsElement(Document* document, ElementID id)
+     addProperty(m_transform);
+ }
+ 
+-SVGPaintServer SVGGraphicsElement::getPaintServer(const Paint& paint, float opacity) const
++SVGPaintServer SVGGraphicsElement::getPaintServer(
++    const Paint& paint, float opacity, bool hasPartialAlpha) const
+ {
+-    if(paint.isNone())
++    if(paint.isNone() && !hasPartialAlpha)
+         return SVGPaintServer();
+     if(auto element = getPainter(paint.id()))
+-        return SVGPaintServer(element, paint.color(), opacity);
+-    return SVGPaintServer(nullptr, paint.color(), opacity);
++        return SVGPaintServer(
++            element, paint.color(), opacity, hasPartialAlpha);
++    return SVGPaintServer(
++        nullptr, paint.color(), opacity, hasPartialAlpha);
+ }
+ 
+ StrokeData SVGGraphicsElement::getStrokeData(const SVGLayoutState& state) const
+ {
+     LengthContext lengthContext(this);
+-    StrokeData strokeData(lengthContext.valueForLength(state.stroke_width(), LengthDirection::Diagonal));
++    const double resolvedWidth = lengthContext.valueForLength(
++        state.stroke_width(), LengthDirection::Diagonal);
++    StrokeData strokeData(static_cast<float>(resolvedWidth));
++    strokeData.setRecordingLineWidth(exactRecordingLength(
++        state.stroke_width_source(), state.stroke_width().value(), resolvedWidth));
+     strokeData.setMiterLimit(state.stroke_miterlimit());
++    strokeData.setRecordingMiterLimit(exactRecordingNumber(
++        state.stroke_miterlimit_source(), state.stroke_miterlimit()));
+     strokeData.setLineCap(state.stroke_linecap());
+     strokeData.setLineJoin(state.stroke_linejoin());
+-    strokeData.setDashOffset(lengthContext.valueForLength(state.stroke_dashoffset(), LengthDirection::Diagonal));
++    const double resolvedDashOffset = lengthContext.valueForLength(
++        state.stroke_dashoffset(), LengthDirection::Diagonal);
++    strokeData.setDashOffset(static_cast<float>(resolvedDashOffset));
++    strokeData.setRecordingDashOffset(exactRecordingLength(
++        state.stroke_dashoffset_source(), state.stroke_dashoffset().value(),
++        resolvedDashOffset));
+ 
+     DashArray dashArray;
+-    for(const auto& dash : state.stroke_dasharray())
+-        dashArray.push_back(lengthContext.valueForLength(dash, LengthDirection::Diagonal));
++    std::vector<double> recordingDashArray;
++    const auto dashTokens = recordingLengthTokens(
++        state.stroke_dasharray_source());
++    const auto& parsedDashArray = state.stroke_dasharray();
++    dashArray.reserve(parsedDashArray.size());
++    recordingDashArray.reserve(parsedDashArray.size());
++    for(size_t index = 0; index < parsedDashArray.size(); ++index) {
++        const auto& dash = parsedDashArray[index];
++        const double resolved = lengthContext.valueForLength(
++            dash, LengthDirection::Diagonal);
++        dashArray.push_back(static_cast<float>(resolved));
++        recordingDashArray.push_back(index < dashTokens.size()
++            ? exactRecordingLength(dashTokens[index], dash.value(), resolved)
++            : resolved);
++    }
+     strokeData.setDashArray(std::move(dashArray));
++    strokeData.setRecordingDashArray(std::move(recordingDashArray));
+     return strokeData;
+ }
+ 
+@@ -635,7 +797,7 @@ SVGSVGElement::SVGSVGElement(Document* document)
+     addProperty(m_height);
+ }
+ 
+-Transform SVGSVGElement::localTransform() const
++Transform SVGSVGElement::contentTransform() const
+ {
+     LengthContext lengthContext(this);
+     const Rect viewportRect = {
+@@ -645,9 +807,15 @@ Transform SVGSVGElement::localTransform() const
+         lengthContext.valueForLength(m_height)
+     };
+ 
++    const auto viewBoxTransform = viewBoxToViewTransform(viewportRect.size());
+     if(isRootElement())
+-        return viewBoxToViewTransform(viewportRect.size());
+-    return SVGGraphicsElement::localTransform() * Transform::translated(viewportRect.x, viewportRect.y) * viewBoxToViewTransform(viewportRect.size());
++        return viewBoxTransform;
++    return Transform::translated(viewportRect.x, viewportRect.y) * viewBoxTransform;
++}
++
++Transform SVGSVGElement::localTransform() const
++{
++    return SVGGraphicsElement::localTransform() * contentTransform();
+ }
+ 
+ void SVGSVGElement::render(SVGRenderState& state) const
+@@ -665,9 +833,22 @@ void SVGSVGElement::render(SVGRenderState& state) const
+     SVGBlendInfo blendInfo(this);
+     SVGRenderState newState(this, state, localTransform());
+     newState.beginGroup(blendInfo);
+-    if(isOverflowHidden())
+-        newState->clipRect(getClipRect(viewportSize), FillRule::NonZero, newState.currentTransform());
++    bool recordedViewportClip = false;
++    if(isOverflowHidden()) {
++        const auto clipRect = getClipRect(viewportSize);
++        if(newState.recorder() && !newState.recordingSuppressed()) {
++            Path clipPath;
++            clipPath.addRect(clipRect);
++            newState->setColor(Color::White);
++            newState.recordPath(PaintCommandKind::ClipBegin, clipPath,
++                                FillRule::NonZero, nullptr, this);
++            recordedViewportClip = true;
++        }
++        newState->clipRect(clipRect, FillRule::NonZero, newState.currentTransform());
++    }
+     renderChildren(newState);
++    if(recordedViewportClip)
++        newState.recordBoundary(PaintCommandKind::ClipEnd, this);
+     newState.endGroup(blendInfo);
+ }
+ 
+@@ -691,9 +872,9 @@ SVGElement* SVGRootElement::getElementById(std::string_view id) const
+     return it->second;
+ }
+ 
+-void SVGRootElement::addElementById(const std::string& id, SVGElement* element)
++bool SVGRootElement::addElementById(const std::string& id, SVGElement* element)
+ {
+-    m_idCache.emplace(id, element);
++    return m_idCache.emplace(id, element).second;
+ }
+ 
+ void SVGRootElement::layout(SVGLayoutState& state)
+@@ -758,7 +939,7 @@ SVGUseElement::SVGUseElement(Document* document)
+     addProperty(m_height);
+ }
+ 
+-Transform SVGUseElement::localTransform() const
++Transform SVGUseElement::contentTransform() const
+ {
+     LengthContext lengthContext(this);
+     const Point translation = {
+@@ -766,7 +947,12 @@ Transform SVGUseElement::localTransform() const
+         lengthContext.valueForLength(m_y)
+     };
+ 
+-    return SVGGraphicsElement::localTransform() * Transform::translated(translation.x, translation.y);
++    return Transform::translated(translation.x, translation.y);
++}
++
++Transform SVGUseElement::localTransform() const
++{
++    return SVGGraphicsElement::localTransform() * contentTransform();
+ }
+ 
+ void SVGUseElement::render(SVGRenderState& state) const
+@@ -782,13 +968,16 @@ void SVGUseElement::render(SVGRenderState& state) const
+ 
+ void SVGUseElement::build()
+ {
++    if(!document()->preflightUseCloneWork() || !document()->beginUseExpansion())
++        return;
+     if(auto targetElement = getTargetElement(document())) {
+         if(auto newElement = cloneTargetElement(targetElement)) {
+-            addChild(std::move(newElement));
++            m_generatedChild = addChild(std::move(newElement));
+         }
+     }
+ 
+     SVGGraphicsElement::build();
++    document()->endUseExpansion();
+ }
+ 
+ inline bool isDisallowedElement(const SVGElement* element)
+@@ -833,10 +1022,16 @@ std::unique_ptr<SVGElement> SVGUseElement::cloneTargetElement(SVGElement* target
+     }
+ 
+     auto newElement = SVGElement::create(document(), tagId);
++    if(!consumeCloneAttributeWork(document(), targetElement->attributes()))
++        return newElement;
+     newElement->setAttributes(targetElement->attributes());
++    targetElement->copyDeferredCapabilitiesTo(newElement.get());
+     if(newElement->id() == ElementID::Svg) {
+         for(const auto& attribute : attributes()) {
+             if(attribute.id() == PropertyID::Width || attribute.id() == PropertyID::Height) {
++                if(!document()->consumeUseCloneWork(
++                        attribute.value().size() + 1))
++                    return newElement;
+                 newElement->setAttribute(attribute);
+             }
+         }
+@@ -1016,9 +1211,22 @@ void SVGMarkerElement::renderMarker(SVGRenderState& state, const Point& origin,
+     SVGBlendInfo blendInfo(this);
+     SVGRenderState newState(this, state, markerTransform(origin, angle, strokeWidth));
+     newState.beginGroup(blendInfo);
+-    if(isOverflowHidden())
+-        newState->clipRect(getClipRect(markerSize()), FillRule::NonZero, newState.currentTransform());
++    bool recordedViewportClip = false;
++    if(isOverflowHidden()) {
++        const auto clipRect = getClipRect(markerSize());
++        if(newState.recorder() && !newState.recordingSuppressed()) {
++            Path clipPath;
++            clipPath.addRect(clipRect);
++            newState->setColor(Color::White);
++            newState.recordPath(PaintCommandKind::ClipBegin, clipPath,
++                                FillRule::NonZero, nullptr, this);
++            recordedViewportClip = true;
++        }
++        newState->clipRect(clipRect, FillRule::NonZero, newState.currentTransform());
++    }
+     renderChildren(newState);
++    if(recordedViewportClip)
++        newState.recordBoundary(PaintCommandKind::ClipEnd, this);
+     newState.endGroup(blendInfo);
+ }
+ 
+@@ -1078,29 +1286,67 @@ inline const SVGGeometryElement* toSVGGeometryElement(const SVGNode* node)
+ 
+ void SVGClipPathElement::applyClipPath(SVGRenderState& state) const
+ {
+-    auto currentTransform = state.currentTransform() * localTransform();
+-    if(m_clipPathUnits.value() == Units::ObjectBoundingBox) {
+-        auto bbox = state.fillBoundingBox();
+-        currentTransform.translate(bbox.x, bbox.y);
+-        currentTransform.scale(bbox.w, bbox.h);
+-    }
+-
+-    for(const auto& child : children()) {
+-        auto element = toSVGElement(child);
+-        if(element == nullptr || element->isDisplayNone())
+-            continue;
+-        Transform clipTransform(currentTransform);
+-        auto shapeElement = toSVGGeometryElement(element);
+-        if(shapeElement == nullptr) {
++    SVGRenderState clipPathState(
++        this, state, localTransform(), SVGRenderMode::Clipping);
++    const auto applyFirstShape = [&](const SVGRenderState& clipParent) {
++        for(const auto& child : children()) {
++            auto element = toSVGElement(child);
++            if(element == nullptr || element->isDisplayNone())
++                continue;
++            auto shapeElement = toSVGGeometryElement(element);
++            if(shapeElement != nullptr && shapeElement->isRenderable()) {
++                SVGRenderState shapeState(
++                    shapeElement, clipParent, shapeElement->localTransform(),
++                    SVGRenderMode::Clipping);
++                shapeState->setColor(Color::White);
++                shapeState.recordPath(
++                    PaintCommandKind::ClipBegin, shapeElement->path(),
++                    shapeElement->clip_rule(), nullptr, shapeElement);
++                state->clipPath(
++                    shapeElement->path(), shapeElement->clip_rule(),
++                    shapeState.currentTransform());
++                return true;
++            }
+             if(element->id() != ElementID::Use)
+                 continue;
+-            clipTransform.multiply(element->localTransform());
+-            shapeElement = toSVGGeometryElement(element->firstChild());
++            shapeElement = toSVGGeometryElement(
++                static_cast<const SVGUseElement*>(element)->generatedChild());
++            if(shapeElement == nullptr || !shapeElement->isRenderable())
++                continue;
++            SVGRenderState useState(
++                element, clipParent, element->localTransform(),
++                SVGRenderMode::Clipping);
++            SVGRenderState shapeState(
++                shapeElement, useState, shapeElement->localTransform(),
++                SVGRenderMode::Clipping);
++            shapeState->setColor(Color::White);
++            shapeState.recordPath(
++                PaintCommandKind::ClipBegin, shapeElement->path(),
++                shapeElement->clip_rule(), nullptr, shapeElement);
++            state->clipPath(
++                shapeElement->path(), shapeElement->clip_rule(),
++                shapeState.currentTransform());
++            return true;
+         }
++        return false;
++    };
+ 
+-        if(shapeElement == nullptr || !shapeElement->isRenderable())
+-            continue;
+-        state->clipPath(shapeElement->path(), shapeElement->clip_rule(), clipTransform * shapeElement->localTransform());
++    if(m_clipPathUnits.value() == Units::ObjectBoundingBox) {
++        if(state.recorder() != nullptr) {
++            state.recordCapabilityIssue(
++                "unsupported_clip_path_units", this);
++            return;
++        }
++        auto bbox = state.fillBoundingBox();
++        Transform boundingBoxTransform;
++        boundingBoxTransform.translate(bbox.x, bbox.y);
++        boundingBoxTransform.scale(bbox.w, bbox.h);
++        SVGRenderState boundingBoxState(
++            nullptr, clipPathState, boundingBoxTransform,
++            SVGRenderMode::Clipping);
++        if(applyFirstShape(boundingBoxState))
++            return;
++    } else if(applyFirstShape(clipPathState)) {
+         return;
+     }
+ 
+@@ -1124,7 +1370,8 @@ bool SVGClipPathElement::requiresMasking() const
+                 continue;
+             if(element->clipper())
+                 return true;
+-            shapeElement = toSVGGeometryElement(element->firstChild());
++            shapeElement = toSVGGeometryElement(
++                static_cast<const SVGUseElement*>(element)->generatedChild());
+         }
+ 
+         if(shapeElement == nullptr || !shapeElement->isRenderable())
+@@ -1222,4 +1469,247 @@ void SVGMaskElement::layoutElement(const SVGLayoutState& state)
+     SVGElement::layoutElement(state);
+ }
+ 
++namespace {
++
++
++struct UseCloneEstimate {
++    size_t cloneWork{0};
++    size_t expansionWork{0};
++};
++
++struct UseCloneCacheKey {
++    int32_t targetSourceIndex;
++    size_t activeDepth;
++    std::vector<int32_t> ancestorSourceIds;
++
++    bool operator<(const UseCloneCacheKey& other) const
++    {
++        if(targetSourceIndex != other.targetSourceIndex)
++            return targetSourceIndex < other.targetSourceIndex;
++        if(activeDepth != other.activeDepth)
++            return activeDepth < other.activeDepth;
++        return ancestorSourceIds < other.ancestorSourceIds;
++    }
++};
++
++bool addCloneWork(size_t amount, UseCloneEstimate& estimate)
++{
++    if(amount > std::numeric_limits<size_t>::max() - estimate.cloneWork)
++        return false;
++    estimate.cloneWork += amount;
++    return true;
++}
++
++bool addExpansionWork(size_t amount, UseCloneEstimate& estimate)
++{
++    if(amount > std::numeric_limits<size_t>::max() - estimate.expansionWork)
++        return false;
++    estimate.expansionWork += amount;
++    return true;
++}
++
++bool addEstimate(const UseCloneEstimate& addition,
++                 UseCloneEstimate& estimate)
++{
++    return addCloneWork(addition.cloneWork, estimate)
++        && addExpansionWork(addition.expansionWork, estimate);
++}
++
++bool addCloneAttributeWork(const AttributeList& attributes,
++                           UseCloneEstimate& estimate)
++{
++    for(const auto& attribute : attributes) {
++        if(!addCloneWork(attribute.value().size() + 1, estimate))
++            return false;
++    }
++    return true;
++}
++
++bool addCloneSubtreeWork(const SVGElement* element,
++                         UseCloneEstimate& estimate)
++{
++    if(!addCloneAttributeWork(element->attributes(), estimate))
++        return false;
++    for(const auto& child : element->children()) {
++        if(auto childElement = toSVGElement(child)) {
++            if(!addCloneSubtreeWork(childElement, estimate))
++                return false;
++        }
++    }
++    return true;
++}
++
++class UseClonePreflight {
++public:
++    explicit UseClonePreflight(Document* document)
++        : m_document(document)
++    {}
++
++    bool estimate(const SVGElement* root)
++    {
++        std::vector<int32_t> ancestorSourceIds;
++        return estimateBuiltElement(root, true, ancestorSourceIds, 0,
++                                    m_estimate);
++    }
++
++private:
++    using AncestorSourceIds = std::vector<int32_t>;
++
++    static void appendElementId(const SVGElement* element,
++                                AncestorSourceIds& ancestorSourceIds)
++    {
++        if(!element->getAttribute(PropertyID::Id).empty())
++            ancestorSourceIds.push_back(element->sourceIndex());
++    }
++
++    static bool containsTargetId(const SVGElement* targetElement,
++                                 const AncestorSourceIds& ancestorSourceIds)
++    {
++        return std::find(ancestorSourceIds.begin(), ancestorSourceIds.end(),
++                         targetElement->sourceIndex())
++            != ancestorSourceIds.end();
++    }
++
++    bool estimateBuiltElement(const SVGElement* element,
++                              bool originalInstance,
++                              const AncestorSourceIds& ancestorSourceIds,
++                              size_t activeDepth,
++                              UseCloneEstimate& estimate)
++    {
++        if(element->id() == ElementID::Use) {
++            return estimateUse(
++                static_cast<const SVGUseElement*>(element), originalInstance,
++                true, ancestorSourceIds, activeDepth, estimate);
++        }
++
++        auto childAncestors = ancestorSourceIds;
++        appendElementId(element, childAncestors);
++        for(const auto& child : element->children()) {
++            if(auto childElement = toSVGElement(child)) {
++                if(!estimateBuiltElement(childElement, originalInstance,
++                                         childAncestors, activeDepth,
++                                         estimate)) {
++                    return false;
++                }
++            }
++        }
++        return true;
++    }
++
++    bool estimateUse(const SVGUseElement* useElement,
++                     bool originalInstance,
++                     bool includeSourceChildren,
++                     const AncestorSourceIds& ancestorSourceIds,
++                     size_t activeDepth,
++                     UseCloneEstimate& estimate)
++    {
++        if(!addExpansionWork(1, estimate)) {
++            return false;
++        }
++
++        auto childAncestors = ancestorSourceIds;
++        appendElementId(useElement, childAncestors);
++        auto* targetElement = useElement->getTargetElement(m_document);
++        const bool canClone = targetElement != nullptr
++            && (!originalInstance || targetElement != useElement)
++            && !isDisallowedElement(targetElement)
++            && !containsTargetId(targetElement, ancestorSourceIds);
++
++        if(canClone) {
++            if(targetElement->id() == ElementID::Svg
++                    || targetElement->id() == ElementID::Symbol) {
++                for(const auto& attribute : useElement->attributes()) {
++                    if(attribute.id() != PropertyID::Width
++                            && attribute.id() != PropertyID::Height) {
++                        continue;
++                    }
++                    if(!addCloneWork(attribute.value().size() + 1, estimate))
++                        return false;
++                }
++            }
++            if(!estimateClonedTarget(targetElement, childAncestors,
++                                     activeDepth + 1, estimate)) {
++                return false;
++            }
++        }
++
++        if(includeSourceChildren) {
++            for(const auto& child : useElement->children()) {
++                if(auto childElement = toSVGElement(child)) {
++                    if(!estimateBuiltElement(childElement, originalInstance,
++                                             childAncestors, activeDepth + 1,
++                                             estimate)) {
++                        return false;
++                    }
++                }
++            }
++        }
++        return true;
++    }
++
++    bool estimateClonedTarget(const SVGElement* targetElement,
++                              const AncestorSourceIds& ancestorSourceIds,
++                              size_t activeDepth,
++                              UseCloneEstimate& estimate)
++    {
++        const UseCloneCacheKey key{
++            targetElement->sourceIndex(), activeDepth, ancestorSourceIds};
++        const auto cached = m_targetCache.find(key);
++        if(cached != m_targetCache.end())
++            return addEstimate(cached->second, estimate);
++
++        UseCloneEstimate targetEstimate;
++        if(targetElement->id() == ElementID::Use) {
++            if(!addCloneAttributeWork(targetElement->attributes(),
++                                      targetEstimate)
++                    || !estimateUse(
++                        static_cast<const SVGUseElement*>(targetElement),
++                        false, false, ancestorSourceIds, activeDepth,
++                        targetEstimate)) {
++                return false;
++            }
++        } else {
++            if(!addCloneSubtreeWork(targetElement, targetEstimate))
++                return false;
++            auto childAncestors = ancestorSourceIds;
++            appendElementId(targetElement, childAncestors);
++            for(const auto& child : targetElement->children()) {
++                if(auto childElement = toSVGElement(child)) {
++                    if(!estimateBuiltElement(childElement, false,
++                                             childAncestors, activeDepth,
++                                             targetEstimate)) {
++                        return false;
++                    }
++                }
++            }
++        }
++
++        m_targetCache.emplace(key, targetEstimate);
++        return addEstimate(targetEstimate, estimate);
++    }
++
++    Document* m_document;
++    std::map<UseCloneCacheKey, UseCloneEstimate> m_targetCache;
++    UseCloneEstimate m_estimate;
++};
++
++} // namespace
++
++bool Document::preflightUseCloneWork()
++{
++    if(!m_capabilityIssues.empty()) {
++        m_useClonePreflightState = 2;
++        return false;
++    }
++    if(m_useClonePreflightState != 0)
++        return m_useClonePreflightState == 1;
++
++    UseClonePreflight preflight(this);
++    const bool withinBudget = preflight.estimate(m_rootElement.get());
++    if(!withinBudget)
++        addCapabilityIssue("unsupported_complexity");
++    m_useClonePreflightState = withinBudget ? 1 : 2;
++    return withinBudget;
++}
++
+ } // namespace lunasvg
+diff --git a/source/svgelement.h b/source/svgelement.h
+index ff5d008..d5d2c69 100644
+--- a/source/svgelement.h
++++ b/source/svgelement.h
+@@ -80,12 +80,21 @@ private:
+ 
+ using AttributeList = std::forward_list<Attribute>;
+ 
++struct DeferredCapability {
++    int specificity;
++    std::string reason;
++};
++
++using DeferredCapabilityMap =
++    std::map<std::string, DeferredCapability, std::less<>>;
++
+ enum class ElementID : uint8_t {
+     Unknown = 0,
+     Star,
+     Circle,
+     ClipPath,
+     Defs,
++    Desc,
+     Ellipse,
+     G,
+     Image,
+@@ -93,6 +102,7 @@ enum class ElementID : uint8_t {
+     LinearGradient,
+     Marker,
+     Mask,
++    Metadata,
+     Path,
+     Pattern,
+     Polygon,
+@@ -104,12 +114,18 @@ enum class ElementID : uint8_t {
+     Svg,
+     Symbol,
+     Text,
++    Title,
+     Tspan,
+     Use
+ };
+ 
+ ElementID elementid(std::string_view name);
+ 
++inline bool isDescriptiveElement(ElementID id)
++{
++    return id == ElementID::Desc || id == ElementID::Metadata || id == ElementID::Title;
++}
++
+ using SVGNodeList = std::list<std::unique_ptr<SVGNode>>;
+ using SVGPropertyList = std::forward_list<SVGProperty*>;
+ 
+@@ -140,6 +156,14 @@ public:
+     void setAttributes(const AttributeList& attributes);
+     bool setAttribute(const Attribute& attribute);
+ 
++    bool setDeferredCapability(int specificity, std::string_view propertyName,
++                               std::string_view reason);
++    const DeferredCapabilityMap& deferredCapabilities() const;
++    void copyDeferredCapabilitiesTo(SVGElement* target) const
++    {
++        target->m_deferredCapabilities = m_deferredCapabilities;
++    }
++
+     virtual void parseAttribute(PropertyID id, const std::string& value);
+ 
+     SVGElement* previousElement() const;
+@@ -150,9 +174,40 @@ public:
+     SVGNode* lastChild() const;
+ 
+     ElementID id() const { return m_id; }
++    int32_t sourceIndex() const { return m_sourceIndex; }
++    uint32_t relativePathOperationCount() const { return m_relativePathOperationCount; }
++    uint32_t transformOperationCount() const { return m_transformOperationCount; }
++    double relativePathPrecisionError() const { return m_relativePathPrecisionError; }
++    double relativePathPrecisionErrorX() const { return m_relativePathPrecisionErrorX; }
++    double relativePathPrecisionErrorY() const { return m_relativePathPrecisionErrorY; }
++    bool sourceHasLoweredCurve() const { return m_sourceHasLoweredCurve; }
++    bool strokeDirectionInputAmbiguous() const
++    {
++        return m_strokeDirectionInputAmbiguous;
++    }
++    bool isolatedStrokeDirectionInputAmbiguous() const
++    {
++        return m_isolatedStrokeDirectionInputAmbiguous;
++    }
++    const std::vector<uint8_t>& sourceSubpathAreaPotential() const { return m_sourceSubpathAreaPotential; }
++    double transformLinearPrecisionError() const { return m_transformLinearPrecisionError; }
++    double transformTranslationPrecisionError() const { return m_transformTranslationPrecisionError; }
++    bool fillHasPartialAlpha() const { return m_fillHasPartialAlpha; }
++    bool strokeHasPartialAlpha() const { return m_strokeHasPartialAlpha; }
++    double recordingOpacity() const { return m_recordingOpacity; }
++    double recordingFillPaintOpacity() const
++    {
++        return m_recordingFillPaintOpacity;
++    }
++    double recordingStrokePaintOpacity() const
++    {
++        return m_recordingStrokePaintOpacity;
++    }
+     const AttributeList& attributes() const { return m_attributes; }
+     const SVGPropertyList& properties() const { return m_properties; }
+     const SVGNodeList& children() const { return m_children; }
++    bool hasUnrepresentedChild() const { return m_hasUnrepresentedChild; }
++    void markUnrepresentedChild() { m_hasUnrepresentedChild = true; }
+ 
+     virtual Transform localTransform() const { return Transform::Identity; }
+     virtual Rect fillBoundingBox() const;
+@@ -204,6 +259,7 @@ private:
+     const SVGClipPathElement* m_clipper = nullptr;
+     const SVGMaskElement* m_masker = nullptr;
+     float m_opacity = 1.f;
++    double m_recordingOpacity{1};
+ 
+     float m_font_size = 12.f;
+     Display m_display = Display::Inline;
+@@ -212,9 +268,30 @@ private:
+     PointerEvents m_pointer_events = PointerEvents::Auto;
+ 
+     ElementID m_id;
++    int32_t m_sourceIndex{-1};
++    uint32_t m_relativePathOperationCount{0};
++    uint32_t m_transformOperationCount{0};
++    double m_relativePathPrecisionError{0};
++    double m_relativePathPrecisionErrorX{0};
++    double m_relativePathPrecisionErrorY{0};
++    bool m_sourceHasLoweredCurve{false};
++    bool m_strokeDirectionInputAmbiguous{false};
++    bool m_isolatedStrokeDirectionInputAmbiguous{false};
++    std::vector<uint8_t> m_sourceSubpathAreaPotential;
++    double m_transformLinearPrecisionError{0};
++    double m_transformTranslationPrecisionError{0};
++    bool m_fillHasPartialAlpha{false};
++    bool m_strokeHasPartialAlpha{false};
++    double m_recordingFillPaintOpacity{1};
++    double m_recordingStrokePaintOpacity{0};
+     AttributeList m_attributes;
++    std::shared_ptr<DeferredCapabilityMap> m_deferredCapabilities;
+     SVGPropertyList m_properties;
+     SVGNodeList m_children;
++    bool m_hasUnrepresentedChild{false};
++    SVGElement* m_previousElement{nullptr};
++    SVGElement* m_nextElement{nullptr};
++    SVGElement* m_lastElementChild{nullptr};
+ };
+ 
+ inline const SVGElement* toSVGElement(const SVGNode* node)
+@@ -281,15 +358,22 @@ private:
+ class SVGPaintServer {
+ public:
+     SVGPaintServer() = default;
+-    SVGPaintServer(const SVGPaintElement* element, const Color& color, float opacity)
++    SVGPaintServer(const SVGPaintElement* element, const Color& color,
++                   float opacity, bool hasPartialAlpha = false)
+         : m_element(element), m_color(color), m_opacity(opacity)
++        , m_hasPartialAlpha(hasPartialAlpha)
+     {}
+ 
+-    bool isRenderable() const { return m_opacity > 0.f && (m_element || m_color.alpha() > 0); }
++    bool isRenderable() const
++    {
++        return (m_opacity > 0.f || m_hasPartialAlpha)
++            && (m_element || m_color.alpha() > 0 || m_hasPartialAlpha);
++    }
+ 
+     const SVGPaintElement* element() const { return m_element; }
+     const Color& color() const { return  m_color; }
+     float opacity() const { return m_opacity; }
++    bool hasPartialAlpha() const { return m_hasPartialAlpha; }
+ 
+     bool applyPaint(SVGRenderState& state) const;
+ 
+@@ -297,6 +381,7 @@ private:
+     const SVGPaintElement* m_element = nullptr;
+     Color m_color = Color::Transparent;
+     float m_opacity = 0.f;
++    bool m_hasPartialAlpha = false;
+ };
+ 
+ class SVGGraphicsElement : public SVGElement {
+@@ -306,9 +391,11 @@ public:
+     bool isGraphicsElement() const final { return true; }
+ 
+     const SVGTransform& transform() const { return m_transform; }
++    virtual Transform contentTransform() const { return Transform::Identity; }
+     Transform localTransform() const override { return m_transform.value(); }
+ 
+-    SVGPaintServer getPaintServer(const Paint& paint, float opacity) const;
++    SVGPaintServer getPaintServer(const Paint& paint, float opacity,
++                                  bool hasPartialAlpha = false) const;
+     StrokeData getStrokeData(const SVGLayoutState& state) const;
+ 
+ private:
+@@ -324,6 +411,7 @@ public:
+     const SVGLength& width() const { return m_width; }
+     const SVGLength& height() const { return m_height; }
+ 
++    Transform contentTransform() const override;
+     Transform localTransform() const override;
+     void render(SVGRenderState& state) const override;
+ 
+@@ -347,7 +435,7 @@ public:
+     SVGRootElement* layoutIfNeeded();
+ 
+     SVGElement* getElementById(std::string_view id) const;
+-    void addElementById(const std::string& id, SVGElement* element);
++    bool addElementById(const std::string& id, SVGElement* element);
+     void layout(SVGLayoutState& state) final;
+ 
+     void forceLayout();
+@@ -367,9 +455,15 @@ public:
+     const SVGLength& width() const { return m_width; }
+     const SVGLength& height() const { return m_height; }
+ 
++    Transform contentTransform() const final;
+     Transform localTransform() const final;
+     void render(SVGRenderState& state) const final;
+     void build() final;
++    const SVGNode* generatedChild() const { return m_generatedChild; }
++    bool isGeneratedChild(const SVGNode* child) const
++    {
++        return child == m_generatedChild;
++    }
+ 
+ private:
+     std::unique_ptr<SVGElement> cloneTargetElement(SVGElement* targetElement);
+@@ -377,6 +471,7 @@ private:
+     SVGLength m_y;
+     SVGLength m_width;
+     SVGLength m_height;
++    SVGNode* m_generatedChild{nullptr};
+ };
+ 
+ class SVGImageElement final : public SVGGraphicsElement {
+diff --git a/source/svggeometryelement.cpp b/source/svggeometryelement.cpp
+index e2c9708..d2dc5ee 100644
+--- a/source/svggeometryelement.cpp
++++ b/source/svggeometryelement.cpp
+@@ -45,8 +45,10 @@ void SVGGeometryElement::layoutElement(const SVGLayoutState& state)
+ {
+     m_fill_rule = state.fill_rule();
+     m_clip_rule = state.clip_rule();
+-    m_fill = getPaintServer(state.fill(), state.fill_opacity());
+-    m_stroke = getPaintServer(state.stroke(), state.stroke_opacity());
++    m_fill = getPaintServer(
++        state.fill(), state.fill_opacity(), state.fill_has_partial_alpha());
++    m_stroke = getPaintServer(
++        state.stroke(), state.stroke_opacity(), state.stroke_has_partial_alpha());
+     m_strokeData = getStrokeData(state);
+     SVGGraphicsElement::layoutElement(state);
+ 
+@@ -140,22 +142,51 @@ void SVGGeometryElement::updateMarkerPositions(SVGMarkerPositionList& positions,
+ 
+ void SVGGeometryElement::render(SVGRenderState& state) const
+ {
+-    if(!isRenderable())
++    if(isDisplayNone() || isVisibilityHidden())
+         return;
+     SVGBlendInfo blendInfo(this);
+     SVGRenderState newState(this, state, localTransform());
+     newState.beginGroup(blendInfo);
++    if(m_path.isNull()) {
++        if(m_fill.isRenderable() || m_stroke.isRenderable())
++            newState.recordDeferredCapabilities();
++        newState.endGroup(blendInfo);
++        return;
++    }
+     if(newState.mode() == SVGRenderMode::Clipping) {
+         newState->setColor(Color::White);
++        newState.recordPath(PaintCommandKind::ClipBegin, m_path, m_clip_rule);
+         newState->fillPath(m_path, m_clip_rule, newState.currentTransform());
+     } else {
+-        if(m_fill.applyPaint(newState))
++        if(m_fill.applyPaint(newState)) {
++            newState.recordPath(PaintCommandKind::Fill, m_path, m_fill_rule);
+             newState->fillPath(m_path, m_fill_rule, newState.currentTransform());
++        }
+         if(m_stroke.applyPaint(newState)) {
++            newState.recordPath(PaintCommandKind::Stroke, m_path, m_fill_rule, &m_strokeData);
+             newState->strokePath(m_path, m_strokeData, newState.currentTransform());
+         }
+ 
++        const bool markerPathPrecisionSafe = m_markerPositions.empty()
++            || !newState.recorder()
++            || sourcePathMatchesRecordedFloat(this, m_path);
+         for(const auto& markerPosition : m_markerPositions) {
++            const auto orientType = markerPosition.element()->orient().orientType();
++            if(newState.recorder()
++                    && (!markerPathPrecisionSafe
++                        || (orientType != SVGAngle::OrientType::Angle
++                            && (strokeDirectionInputAmbiguous()
++                                || isolatedStrokeDirectionInputAmbiguous()
++                                || relativePathPrecisionError() > 0.0)))) {
++                // Marker origins and automatic directions are currently
++                // walked over Luna's float path. A marker can amplify even a
++                // tiny source-coordinate mismatch, so only record it when the
++                // walked path is byte-for-byte equivalent to the exact source
++                // path used by the geometry recorder.
++                newState.recordCapabilityIssue(
++                    "unsupported_input_precision", this);
++                break;
++            }
+             markerPosition.renderMarker(newState, m_strokeData.lineWidth());
+         }
+     }
+diff --git a/source/svglayoutstate.cpp b/source/svglayoutstate.cpp
+index bf5b92d..b6793dd 100644
+--- a/source/svglayoutstate.cpp
++++ b/source/svglayoutstate.cpp
+@@ -1,8 +1,12 @@
+ #include "svglayoutstate.h"
+ #include "svgelement.h"
+ #include "svgparserutils.h"
++#include "lumina_svg_core/recorder/alpha.h"
+ 
++#include <algorithm>
++#include <cmath>
+ #include <optional>
++#include <string>
+ 
+ namespace lunasvg {
+ 
+@@ -110,6 +114,58 @@ static float parseNumberOrPercentage(std::string_view input, bool allowPercentag
+     return value;
+ }
+ 
++namespace recorder = lumina_svg_core::recorder;
++using recorder::AlphaSemantics;
++using recorder::numberAlphaSemantics;
++using recorder::parseRecordingNumberOrPercentage;
++using recorder::recordingAsciiEqualsIgnoreCase;
++
++static double recordingColorAlpha(
++    std::string_view input, const SVGLayoutState* state)
++{
++    stripLeadingAndTrailingSpaces(input);
++    if(recordingAsciiEqualsIgnoreCase(input, "currentColor"))
++        return state->recording_color_alpha();
++    plutovg_color_t color{};
++    const int consumed = plutovg_color_parse(
++        &color, input.data(), static_cast<int>(input.size()));
++    return recorder::recordingColorAlpha(input,
++        consumed == static_cast<int>(input.size()), color.a);
++}
++
++static double recordingPaintAlpha(
++    std::string_view input, const SVGLayoutState* state)
++{
++    stripLeadingAndTrailingSpaces(input);
++    if(recordingAsciiEqualsIgnoreCase(input, "none"))
++        return 0.0;
++    return recordingColorAlpha(input, state);
++}
++
++static AlphaSemantics colorAlphaSemantics(
++    std::string_view input, const SVGLayoutState* state)
++{
++    stripLeadingAndTrailingSpaces(input);
++    if(const auto alpha = recorder::sourceColorAlphaSemantics(input,
++            {state->color_alpha_zero(), state->color_alpha_partial()}))
++        return *alpha;
++    plutovg_color_t color{};
++    const int consumed = plutovg_color_parse(
++        &color, input.data(), static_cast<int>(input.size()));
++    if(consumed != static_cast<int>(input.size()))
++        return {};
++    return {color.a <= 0.f, color.a > 0.f && color.a < 1.f};
++}
++
++static AlphaSemantics paintAlphaSemantics(
++    std::string_view input, const SVGLayoutState* state)
++{
++    stripLeadingAndTrailingSpaces(input);
++    if(recordingAsciiEqualsIgnoreCase(input, "none"))
++        return {true, false};
++    return colorAlphaSemantics(input, state);
++}
++
+ static Length parseLength(std::string_view input, LengthNegativeMode mode, const Length& defaultValue)
+ {
+     Length value;
+@@ -413,13 +469,32 @@ SVGLayoutState::SVGLayoutState(const SVGLayoutState& parent, const SVGElement* e
+     , m_color(parent.color())
+     , m_fill_opacity(parent.fill_opacity())
+     , m_stroke_opacity(parent.stroke_opacity())
++    , m_recording_color_alpha(parent.recording_color_alpha())
++    , m_recording_fill_alpha(parent.recording_fill_alpha())
++    , m_recording_stroke_alpha(parent.recording_stroke_alpha())
++    , m_recording_fill_opacity(parent.recording_fill_opacity())
++    , m_recording_stroke_opacity(parent.recording_stroke_opacity())
++    , m_fill_alpha_zero(parent.m_fill_alpha_zero)
++    , m_fill_alpha_partial(parent.m_fill_alpha_partial)
++    , m_stroke_alpha_zero(parent.m_stroke_alpha_zero)
++    , m_stroke_alpha_partial(parent.m_stroke_alpha_partial)
++    , m_color_alpha_zero(parent.m_color_alpha_zero)
++    , m_color_alpha_partial(parent.m_color_alpha_partial)
++    , m_fill_opacity_zero(parent.m_fill_opacity_zero)
++    , m_fill_opacity_partial(parent.m_fill_opacity_partial)
++    , m_stroke_opacity_zero(parent.m_stroke_opacity_zero)
++    , m_stroke_opacity_partial(parent.m_stroke_opacity_partial)
+     , m_stroke_miterlimit(parent.stroke_miterlimit())
++    , m_stroke_miterlimit_source(parent.stroke_miterlimit_source())
+     , m_font_size(parent.font_size())
+     , m_letter_spacing(parent.letter_spacing())
+     , m_word_spacing(parent.word_spacing())
+     , m_stroke_width(parent.stroke_width())
+     , m_stroke_dashoffset(parent.stroke_dashoffset())
+     , m_stroke_dasharray(parent.stroke_dasharray())
++    , m_stroke_width_source(parent.stroke_width_source())
++    , m_stroke_dashoffset_source(parent.stroke_dashoffset_source())
++    , m_stroke_dasharray_source(parent.stroke_dasharray_source())
+     , m_stroke_linecap(parent.stroke_linecap())
+     , m_stroke_linejoin(parent.stroke_linejoin())
+     , m_fill_rule(parent.fill_rule())
+@@ -440,6 +515,19 @@ SVGLayoutState::SVGLayoutState(const SVGLayoutState& parent, const SVGElement* e
+     , m_marker_end(parent.marker_end())
+     , m_font_family(parent.font_family())
+ {
++    for(const auto& attribute : element->attributes()) {
++        if(attribute.id() != PropertyID::Color)
++            continue;
++        std::string_view input(attribute.value());
++        stripLeadingAndTrailingSpaces(input);
++        if(!input.empty() && input.compare("inherit") != 0) {
++            const auto alpha = colorAlphaSemantics(input, this);
++            m_color_alpha_zero = alpha.zero;
++            m_color_alpha_partial = alpha.partial;
++            m_recording_color_alpha = recordingColorAlpha(input, this);
++            m_color = parseColor(input, this, m_color);
++        }
++    }
+     for(const auto& attribute : element->attributes()) {
+         std::string_view input(attribute.value());
+         stripLeadingAndTrailingSpaces(input);
+@@ -448,30 +536,58 @@ SVGLayoutState::SVGLayoutState(const SVGLayoutState& parent, const SVGElement* e
+         switch(attribute.id()) {
+         case PropertyID::Fill:
+             m_fill = parsePaint(input, this, Color::Black);
++            m_recording_fill_alpha = recordingPaintAlpha(input, this);
++            {
++                const auto alpha = paintAlphaSemantics(input, this);
++                m_fill_alpha_zero = alpha.zero;
++                m_fill_alpha_partial = alpha.partial;
++            }
+             break;
+         case PropertyID::Stroke:
+             m_stroke = parsePaint(input, this, Color::Transparent);
++            m_recording_stroke_alpha = recordingPaintAlpha(input, this);
++            {
++                const auto alpha = paintAlphaSemantics(input, this);
++                m_stroke_alpha_zero = alpha.zero;
++                m_stroke_alpha_partial = alpha.partial;
++            }
+             break;
+         case PropertyID::Color:
+-            m_color = parseColor(input, this, Color::Black);
+             break;
+         case PropertyID::Stop_Color:
+             m_stop_color = parseColor(input, this, Color::Black);
+             break;
+         case PropertyID::Opacity:
+             m_opacity = parseNumberOrPercentage(input, true, 1.f);
++            m_recording_opacity = parseRecordingNumberOrPercentage(
++                input, true, 1.0);
+             break;
+         case PropertyID::Fill_Opacity:
+             m_fill_opacity = parseNumberOrPercentage(input, true, 1.f);
++            m_recording_fill_opacity = parseRecordingNumberOrPercentage(
++                input, true, 1.0);
++            {
++                const auto alpha = numberAlphaSemantics(input);
++                m_fill_opacity_zero = alpha.zero;
++                m_fill_opacity_partial = alpha.partial;
++            }
+             break;
+         case PropertyID::Stroke_Opacity:
+             m_stroke_opacity = parseNumberOrPercentage(input, true, 1.f);
++            m_recording_stroke_opacity = parseRecordingNumberOrPercentage(
++                input, true, 1.0);
++            {
++                const auto alpha = numberAlphaSemantics(input);
++                m_stroke_opacity_zero = alpha.zero;
++                m_stroke_opacity_partial = alpha.partial;
++            }
+             break;
+         case PropertyID::Stop_Opacity:
+             m_stop_opacity = parseNumberOrPercentage(input, true, 1.f);
+             break;
+         case PropertyID::Stroke_Miterlimit:
+             m_stroke_miterlimit = parseNumberOrPercentage(input, false, 4.f);
++            m_stroke_miterlimit_source.assign(input);
+             break;
+         case PropertyID::Font_Size:
+             m_font_size = parseFontSize(input, this);
+@@ -487,12 +603,15 @@ SVGLayoutState::SVGLayoutState(const SVGLayoutState& parent, const SVGElement* e
+             break;
+         case PropertyID::Stroke_Width:
+             m_stroke_width = parseLength(input, LengthNegativeMode::Forbid, Length(1.f, LengthUnits::None));
++            m_stroke_width_source.assign(input);
+             break;
+         case PropertyID::Stroke_Dashoffset:
+             m_stroke_dashoffset = parseLength(input, LengthNegativeMode::Allow, Length(0.f, LengthUnits::None));
++            m_stroke_dashoffset_source.assign(input);
+             break;
+         case PropertyID::Stroke_Dasharray:
+             m_stroke_dasharray = parseDashArray(input);
++            m_stroke_dasharray_source.assign(input);
+             break;
+         case PropertyID::Stroke_Linecap:
+             m_stroke_linecap = parseLineCap(input);
+diff --git a/source/svglayoutstate.h b/source/svglayoutstate.h
+index 4d08ad9..d8caeb5 100644
+--- a/source/svglayoutstate.h
++++ b/source/svglayoutstate.h
+@@ -23,7 +23,43 @@ public:
+     float stop_opacity() const { return m_stop_opacity; }
+     float fill_opacity() const { return m_fill_opacity; }
+     float stroke_opacity() const { return m_stroke_opacity; }
++    double recording_opacity() const { return m_recording_opacity; }
++    double recording_color_alpha() const { return m_recording_color_alpha; }
++    double recording_fill_alpha() const { return m_recording_fill_alpha; }
++    double recording_stroke_alpha() const { return m_recording_stroke_alpha; }
++    double recording_fill_opacity() const
++    {
++        return m_recording_fill_opacity;
++    }
++    double recording_stroke_opacity() const
++    {
++        return m_recording_stroke_opacity;
++    }
++    double recording_fill_paint_opacity() const
++    {
++        return m_recording_fill_alpha * m_recording_fill_opacity;
++    }
++    double recording_stroke_paint_opacity() const
++    {
++        return m_recording_stroke_alpha * m_recording_stroke_opacity;
++    }
++    bool fill_has_partial_alpha() const
++    {
++        return !m_fill_alpha_zero && !m_fill_opacity_zero
++            && (m_fill_alpha_partial || m_fill_opacity_partial);
++    }
++    bool stroke_has_partial_alpha() const
++    {
++        return !m_stroke_alpha_zero && !m_stroke_opacity_zero
++            && (m_stroke_alpha_partial || m_stroke_opacity_partial);
++    }
++    bool color_alpha_zero() const { return m_color_alpha_zero; }
++    bool color_alpha_partial() const { return m_color_alpha_partial; }
+     float stroke_miterlimit() const { return m_stroke_miterlimit; }
++    const std::string& stroke_miterlimit_source() const
++    {
++        return m_stroke_miterlimit_source;
++    }
+     float font_size() const { return m_font_size; }
+ 
+     const Length& letter_spacing() const { return m_letter_spacing; }
+@@ -33,6 +69,18 @@ public:
+     const Length& stroke_width() const { return m_stroke_width; }
+     const Length& stroke_dashoffset() const { return m_stroke_dashoffset; }
+     const LengthList& stroke_dasharray() const { return m_stroke_dasharray; }
++    const std::string& stroke_width_source() const
++    {
++        return m_stroke_width_source;
++    }
++    const std::string& stroke_dashoffset_source() const
++    {
++        return m_stroke_dashoffset_source;
++    }
++    const std::string& stroke_dasharray_source() const
++    {
++        return m_stroke_dasharray_source;
++    }
+ 
+     LineCap stroke_linecap() const { return m_stroke_linecap; }
+     LineJoin stroke_linejoin() const { return m_stroke_linejoin; }
+@@ -80,8 +128,25 @@ private:
+     float m_opacity = 1.f;
+     float m_fill_opacity = 1.f;
+     float m_stroke_opacity = 1.f;
++    double m_recording_opacity{1};
++    double m_recording_color_alpha{1};
++    double m_recording_fill_alpha{1};
++    double m_recording_stroke_alpha{0};
++    double m_recording_fill_opacity{1};
++    double m_recording_stroke_opacity{1};
++    bool m_fill_alpha_zero{false};
++    bool m_fill_alpha_partial{false};
++    bool m_stroke_alpha_zero{true};
++    bool m_stroke_alpha_partial{false};
++    bool m_color_alpha_zero{false};
++    bool m_color_alpha_partial{false};
++    bool m_fill_opacity_zero{false};
++    bool m_fill_opacity_partial{false};
++    bool m_stroke_opacity_zero{false};
++    bool m_stroke_opacity_partial{false};
+     float m_stop_opacity = 1.f;
+     float m_stroke_miterlimit = 4.f;
++    std::string m_stroke_miterlimit_source{"4"};
+     float m_font_size = 12.f;
+ 
+     Length m_letter_spacing{0.f, LengthUnits::None};
+@@ -91,6 +156,9 @@ private:
+     Length m_stroke_width{1.f, LengthUnits::None};
+     Length m_stroke_dashoffset{0.f, LengthUnits::None};
+     LengthList m_stroke_dasharray;
++    std::string m_stroke_width_source{"1"};
++    std::string m_stroke_dashoffset_source{"0"};
++    std::string m_stroke_dasharray_source{"none"};
+ 
+     LineCap m_stroke_linecap = LineCap::Butt;
+     LineJoin m_stroke_linejoin = LineJoin::Miter;
+diff --git a/source/svgparser.cpp b/source/svgparser.cpp
+index 183937c..1b811ce 100644
+--- a/source/svgparser.cpp
++++ b/source/svgparser.cpp
+@@ -1,11 +1,100 @@
+ #include "lunasvg.h"
+ #include "svgelement.h"
+ #include "svgparserutils.h"
++#include "lumina_svg_core/recorder/capability.h"
+ 
+ #include <cassert>
++#include <cctype>
++#include <cmath>
++#include <cstdint>
++#include <limits>
++#include <memory>
++#include <optional>
++#include <stdexcept>
++#include <unordered_map>
++#include <unordered_set>
+ 
+ namespace lunasvg {
+ 
++namespace recorder = lumina_svg_core::recorder;
++using recorder::hasPrefix;
++
++static void lowercaseAscii(std::string& value)
++{
++    for(auto& character : value) {
++        if(character >= 'A' && character <= 'Z')
++            character = static_cast<char>(character - 'A' + 'a');
++    }
++}
++
++static bool isDeferredCssCapabilityProperty(std::string_view name)
++{
++    return recorder::isDeferredCssCapabilityProperty(
++        name, csspropertyid(name) != PropertyID::Unknown);
++}
++
++static bool isDeferredRenderCapabilityProperty(std::string_view name)
++{
++    return isDeferredCssCapabilityProperty(name)
++        || name == "requiredExtensions" || name == "requiredFeatures"
++        || name == "systemLanguage" || name == "pathLength";
++}
++
++static std::string capabilityReasonForAttribute(
++    std::string_view name, std::string_view value, bool known,
++    ElementID elementId = ElementID::Unknown,
++    bool /*isRootElement*/ = false, bool cssDeclaration = false)
++{
++    auto capability = recorder::classifyAttributeCapability(name, value, known,
++        elementId == ElementID::Style, elementId == ElementID::Image, cssDeclaration);
++    if(!capability.reason.empty() || !capability.needsColorValidation)
++        return capability.reason;
++    stripLeadingAndTrailingSpaces(value);
++    plutovg_color_t color;
++    if(plutovg_color_parse(&color, value.data(), static_cast<int>(value.size()))
++            != static_cast<int>(value.size()))
++        return "unsupported_color_syntax";
++    return {};
++}
++
++static std::string capabilityReasonForElement(std::string_view name,
++                                              ElementID id)
++{
++    if(name == "script")
++        return "unsupported_script";
++    if(id == ElementID::Mask)
++        return "unsupported_mask";
++    if(id == ElementID::LinearGradient || id == ElementID::RadialGradient
++            || id == ElementID::Pattern || id == ElementID::Stop)
++        return "unsupported_paint_server";
++    if(id == ElementID::Image)
++        return "unsupported_image";
++    if(id == ElementID::Text || id == ElementID::Tspan)
++        return "unsupported_text";
++    if(id == ElementID::Unknown)
++        return "unsupported_element";
++    return {};
++}
++
++static std::string_view localElementName(std::string_view qualifiedName)
++{
++    const auto separator = qualifiedName.find(':');
++    if(separator == std::string_view::npos)
++        return qualifiedName;
++    if(separator == 0 || separator + 1 == qualifiedName.size()
++            || qualifiedName.find(':', separator + 1)
++                != std::string_view::npos)
++        return {};
++    return qualifiedName.substr(separator + 1);
++}
++
++static bool hasNonAscii(std::string_view value)
++{
++    return std::any_of(
++        value.begin(), value.end(),
++        [](unsigned char character) { return character >= 0x80; });
++}
++
+ struct SimpleSelector;
+ 
+ using Selector = std::vector<SimpleSelector>;
+@@ -25,6 +114,7 @@ struct AttributeSelector {
+     MatchType matchType{MatchType::None};
+     PropertyID id{PropertyID::Unknown};
+     std::string value;
++    bool isIdSelector{false};
+ };
+ 
+ struct PseudoClassSelector {
+@@ -66,7 +156,9 @@ struct SimpleSelector {
+ struct Declaration {
+     int specificity;
+     PropertyID id;
++    std::string name;
+     std::string value;
++    std::string capabilityReason;
+ };
+ 
+ using DeclarationList = std::vector<Declaration>;
+@@ -76,25 +168,44 @@ struct Rule {
+     DeclarationList declarations;
+ };
+ 
++struct CssSpecificity {
++    size_t idCount{0};
++    size_t classCount{0};
++    size_t typeCount{0};
++};
++
+ class RuleData {
+ public:
+-    RuleData(const Selector& selector, const DeclarationList& declarations, size_t specificity, size_t position)
+-        : m_selector(selector), m_declarations(declarations), m_specificity(specificity), m_position(position)
++    RuleData(Selector selector,
++             std::shared_ptr<const DeclarationList> declarations,
++             CssSpecificity specificity, size_t position)
++        : m_selector(std::move(selector)),
++          m_declarations(std::move(declarations)),
++          m_specificity(specificity), m_position(position)
+     {}
+ 
+-    bool isLessThan(const RuleData& rule) const { return std::tie(m_specificity, m_position) < std::tie(rule.m_specificity, rule.m_position); }
++    bool isLessThan(const RuleData& rule) const
++    {
++        return std::tie(
++                   m_specificity.idCount, m_specificity.classCount,
++                   m_specificity.typeCount, m_position)
++            < std::tie(
++                   rule.m_specificity.idCount,
++                   rule.m_specificity.classCount,
++                   rule.m_specificity.typeCount, rule.m_position);
++    }
+ 
+     const Selector& selector() const { return m_selector; }
+-    const DeclarationList& declarations() const { return m_declarations; }
+-    size_t specificity() const { return m_specificity; }
++    const DeclarationList& declarations() const { return *m_declarations; }
++    CssSpecificity specificity() const { return m_specificity; }
+     size_t position() const { return m_position; }
+ 
+-    bool match(const SVGElement* element) const;
++    bool match(const SVGElement* element, class CssMatchBudget* budget) const;
+ 
+ private:
+     Selector m_selector;
+-    DeclarationList m_declarations;
+-    size_t m_specificity;
++    std::shared_ptr<const DeclarationList> m_declarations;
++    CssSpecificity m_specificity;
+     size_t m_position;
+ };
+ 
+@@ -102,14 +213,94 @@ inline bool operator<(const RuleData& a, const RuleData& b) { return a.isLessTha
+ 
+ using RuleDataList = std::vector<RuleData>;
+ 
++class CssParseBudget {
++public:
++    bool consumeRule()
++    {
++        return consume(m_ruleCount);
++    }
++
++    bool consumeSelectorNode()
++    {
++        return consume(m_selectorNodeCount);
++    }
++
++    bool consumeDeclaration()
++    {
++        return consume(m_declarationCount);
++    }
++
++    bool exceeded() const { return m_exceeded; }
++
++private:
++    bool consume(size_t& value)
++    {
++        if(value == std::numeric_limits<size_t>::max()) {
++            m_exceeded = true;
++            return false;
++        }
++        ++value;
++        return true;
++    }
++
++    size_t m_ruleCount{0};
++    size_t m_selectorNodeCount{0};
++    size_t m_declarationCount{0};
++    bool m_exceeded{false};
++};
++
++class CssMatchBudget {
++public:
++    bool consume(size_t count = 1)
++    {
++        if(count > std::numeric_limits<size_t>::max() - m_work) {
++            m_exceeded = true;
++            return false;
++        }
++        m_work += count;
++        return true;
++    }
++
++    bool exceeded() const { return m_exceeded; }
++
++private:
++    size_t m_work{0};
++    bool m_exceeded{false};
++};
++
+ constexpr bool equals(std::string_view value, std::string_view subvalue)
+ {
+     return value.compare(subvalue) == 0;
+ }
+ 
+-constexpr bool contains(std::string_view value, std::string_view subvalue)
++bool contains(std::string_view value, std::string_view subvalue)
+ {
+-    return value.find(subvalue) != std::string_view::npos;
++    if(subvalue.empty())
++        return true;
++    if(subvalue.size() > value.size())
++        return false;
++
++    // libc++'s string_view::find is quadratic for repeated-prefix inputs.
++    // KMP keeps CSS substring matching linear in the bytes already charged
++    // to CssMatchBudget.
++    std::vector<uint32_t> prefix(subvalue.size(), 0);
++    for(size_t index = 1, matched = 0; index < subvalue.size(); ++index) {
++        while(matched > 0 && subvalue[index] != subvalue[matched])
++            matched = prefix[matched - 1];
++        if(subvalue[index] == subvalue[matched])
++            ++matched;
++        prefix[index] = static_cast<uint32_t>(matched);
++    }
++
++    for(size_t index = 0, matched = 0; index < value.size(); ++index) {
++        while(matched > 0 && value[index] != subvalue[matched])
++            matched = prefix[matched - 1];
++        if(value[index] == subvalue[matched])
++            ++matched;
++        if(matched == subvalue.size())
++            return true;
++    }
++    return false;
+ }
+ 
+ constexpr bool includes(std::string_view value, std::string_view subvalue)
+@@ -155,7 +346,7 @@ static bool matchAttributeSelector(const AttributeSelector& selector, const SVGE
+ {
+     const auto& value = element->getAttribute(selector.id);
+     if(selector.matchType == AttributeSelector::MatchType::None)
+-        return !value.empty();
++        return element->hasAttribute(selector.id);
+     if(selector.matchType == AttributeSelector::MatchType::Equals)
+         return equals(value, selector.value);
+     if(selector.matchType == AttributeSelector::MatchType::Contains)
+@@ -171,18 +362,25 @@ static bool matchAttributeSelector(const AttributeSelector& selector, const SVGE
+     return false;
+ }
+ 
+-static bool matchSimpleSelector(const SimpleSelector& selector, const SVGElement* element);
++static bool matchSimpleSelector(const SimpleSelector& selector,
++                                const SVGElement* element,
++                                CssMatchBudget* budget);
+ 
+-static bool matchPseudoClassSelector(const PseudoClassSelector& selector, const SVGElement* element)
++static bool matchPseudoClassSelector(const PseudoClassSelector& selector,
++                                     const SVGElement* element,
++                                     CssMatchBudget* budget)
+ {
++    if(budget != nullptr && !budget->consume())
++        return false;
+     if(selector.type == PseudoClassSelector::Type::Empty)
+-        return element->children().empty();
++        return element->children().empty()
++            && !element->hasUnrepresentedChild();
+     if(selector.type == PseudoClassSelector::Type::Root)
+         return element->isRootElement();
+     if(selector.type == PseudoClassSelector::Type::Is) {
+         for(const auto& subSelector : selector.subSelectors) {
+             for(const auto& simpleSelector : subSelector) {
+-                if(!matchSimpleSelector(simpleSelector, element)) {
++                if(!matchSimpleSelector(simpleSelector, element, budget)) {
+                     return false;
+                 }
+             }
+@@ -194,9 +392,11 @@ static bool matchPseudoClassSelector(const PseudoClassSelector& selector, const
+     if(selector.type == PseudoClassSelector::Type::Not) {
+         for(const auto& subSelector : selector.subSelectors) {
+             for(const auto& simpleSelector : subSelector) {
+-                if(matchSimpleSelector(simpleSelector, element)) {
++                if(matchSimpleSelector(simpleSelector, element, budget)) {
+                     return false;
+                 }
++                if(budget != nullptr && budget->exceeded())
++                    return false;
+             }
+         }
+ 
+@@ -212,6 +412,8 @@ static bool matchPseudoClassSelector(const PseudoClassSelector& selector, const
+     if(selector.type == PseudoClassSelector::Type::FirstOfType) {
+         auto sibling = element->previousElement();
+         while(sibling) {
++            if(budget != nullptr && !budget->consume())
++                return false;
+             if(sibling->id() == element->id())
+                 return false;
+             sibling = sibling->previousElement();
+@@ -223,6 +425,8 @@ static bool matchPseudoClassSelector(const PseudoClassSelector& selector, const
+     if(selector.type == PseudoClassSelector::Type::LastOfType) {
+         auto sibling = element->nextElement();
+         while(sibling) {
++            if(budget != nullptr && !budget->consume())
++                return false;
+             if(sibling->id() == element->id())
+                 return false;
+             sibling = sibling->nextElement();
+@@ -231,21 +435,51 @@ static bool matchPseudoClassSelector(const PseudoClassSelector& selector, const
+         return true;
+     }
+ 
++    if(selector.type == PseudoClassSelector::Type::OnlyOfType) {
++        auto sibling = element->previousElement();
++        while(sibling) {
++            if(budget != nullptr && !budget->consume())
++                return false;
++            if(sibling->id() == element->id())
++                return false;
++            sibling = sibling->previousElement();
++        }
++        sibling = element->nextElement();
++        while(sibling) {
++            if(budget != nullptr && !budget->consume())
++                return false;
++            if(sibling->id() == element->id())
++                return false;
++            sibling = sibling->nextElement();
++        }
++        return true;
++    }
++
+     return false;
+ }
+ 
+-static bool matchSimpleSelector(const SimpleSelector& selector, const SVGElement* element)
++static bool matchSimpleSelector(const SimpleSelector& selector,
++                                const SVGElement* element,
++                                CssMatchBudget* budget)
+ {
++    if(budget != nullptr && !budget->consume())
++        return false;
+     if(selector.id != ElementID::Star && selector.id != element->id())
+         return false;
+     for(const auto& sel : selector.attributeSelectors) {
++        if(budget != nullptr) {
++            const auto& attributeValue = element->getAttribute(sel.id);
++            if(!budget->consume(sel.value.size())
++                    || !budget->consume(attributeValue.size()))
++                return false;
++        }
+         if(!matchAttributeSelector(sel, element)) {
+             return false;
+         }
+     }
+ 
+     for(const auto& sel : selector.pseudoClassSelectors) {
+-        if(!matchPseudoClassSelector(sel, element)) {
++        if(!matchPseudoClassSelector(sel, element, budget)) {
+             return false;
+         }
+     }
+@@ -253,13 +487,14 @@ static bool matchSimpleSelector(const SimpleSelector& selector, const SVGElement
+     return true;
+ }
+ 
+-static bool matchSelector(const Selector& selector, const SVGElement* element)
++static bool matchSelector(const Selector& selector, const SVGElement* element,
++                          CssMatchBudget* budget = nullptr)
+ {
+     if(selector.empty())
+         return false;
+     auto it = selector.rbegin();
+     auto end = selector.rend();
+-    if(!matchSimpleSelector(*it, element)) {
++    if(!matchSimpleSelector(*it, element, budget)) {
+         return false;
+     }
+ 
+@@ -267,6 +502,8 @@ static bool matchSelector(const Selector& selector, const SVGElement* element)
+     ++it;
+ 
+     while(it != end) {
++        if(budget != nullptr && !budget->consume())
++            return false;
+         switch(combinator) {
+         case SimpleSelector::Combinator::Child:
+         case SimpleSelector::Combinator::Descendant:
+@@ -282,7 +519,7 @@ static bool matchSelector(const Selector& selector, const SVGElement* element)
+ 
+         if(element == nullptr)
+             return false;
+-        if(matchSimpleSelector(*it, element)) {
++        if(matchSimpleSelector(*it, element, budget)) {
+             combinator = it->combinator;
+             ++it;
+         } else if(combinator != SimpleSelector::Combinator::Descendant
+@@ -294,9 +531,9 @@ static bool matchSelector(const Selector& selector, const SVGElement* element)
+     return true;
+ }
+ 
+-bool RuleData::match(const SVGElement* element) const
++bool RuleData::match(const SVGElement* element, CssMatchBudget* budget) const
+ {
+-    return matchSelector(m_selector, element);
++    return matchSelector(m_selector, element, budget);
+ }
+ 
+ constexpr bool IS_CSS_STARTNAMECHAR(int c) { return IS_ALPHA(c) || c == '_' || c == '-'; }
+@@ -331,6 +568,7 @@ static bool parseIdSelector(std::string_view& input, SimpleSelector& simpleSelec
+     AttributeSelector a;
+     a.id = PropertyID::Id;
+     a.matchType = AttributeSelector::MatchType::Equals;
++    a.isIdSelector = true;
+     if(!readCSSIdentifier(input, a.value))
+         return false;
+     simpleSelector.attributeSelectors.push_back(std::move(a));
+@@ -391,9 +629,15 @@ static bool parseAttributeSelector(std::string_view& input, SimpleSelector& simp
+     return true;
+ }
+ 
+-static bool parseSelectors(std::string_view& input, SelectorList& selectors);
++static bool parseSelectors(std::string_view& input, SelectorList& selectors,
++                           CssParseBudget* budget = nullptr,
++                           bool countRules = true);
++
++static thread_local size_t selectorParseDepth = 0;
+ 
+-static bool parsePseudoClassSelector(std::string_view& input, SimpleSelector& simpleSelector)
++static bool parsePseudoClassSelector(std::string_view& input,
++                                     SimpleSelector& simpleSelector,
++                                     CssParseBudget* budget)
+ {
+     std::string name;
+     if(!readCSSIdentifier(input, name))
+@@ -403,6 +647,8 @@ static bool parsePseudoClassSelector(std::string_view& input, SimpleSelector& si
+         selector.type = PseudoClassSelector::Type::Empty;
+     else if(name.compare("root") == 0)
+         selector.type = PseudoClassSelector::Type::Root;
++    else if(name.compare("is") == 0)
++        selector.type = PseudoClassSelector::Type::Is;
+     else if(name.compare("not") == 0)
+         selector.type = PseudoClassSelector::Type::Not;
+     else if(name.compare("first-child") == 0)
+@@ -422,7 +668,11 @@ static bool parsePseudoClassSelector(std::string_view& input, SimpleSelector& si
+         if(!skipDelimiter(input, '('))
+             return false;
+         skipOptionalSpaces(input);
+-        if(!parseSelectors(input, selector.subSelectors))
++        ++selectorParseDepth;
++        const bool parsed = parseSelectors(
++            input, selector.subSelectors, budget, false);
++        --selectorParseDepth;
++        if(!parsed)
+             return false;
+         skipOptionalSpaces(input);
+         if(!skipDelimiter(input, ')')) {
+@@ -434,7 +684,9 @@ static bool parsePseudoClassSelector(std::string_view& input, SimpleSelector& si
+     return true;
+ }
+ 
+-static bool parseSimpleSelector(std::string_view& input, SimpleSelector& simpleSelector, bool& failed)
++static bool parseSimpleSelector(std::string_view& input,
++                                SimpleSelector& simpleSelector, bool& failed,
++                                CssParseBudget* budget)
+ {
+     auto consumed = parseTagSelector(input, simpleSelector);
+     do {
+@@ -445,7 +697,8 @@ static bool parseSimpleSelector(std::string_view& input, SimpleSelector& simpleS
+         else if(skipDelimiter(input, '['))
+             failed = !parseAttributeSelector(input, simpleSelector);
+         else if(skipDelimiter(input, ':'))
+-            failed = !parsePseudoClassSelector(input, simpleSelector);
++            failed = !parsePseudoClassSelector(
++                input, simpleSelector, budget);
+         else
+             break;
+         consumed = true;
+@@ -470,31 +723,39 @@ static bool parseCombinator(std::string_view& input, SimpleSelector::Combinator&
+     return combinator != SimpleSelector::Combinator::None;
+ }
+ 
+-static bool parseSelector(std::string_view& input, Selector& selector)
++static bool parseSelector(std::string_view& input, Selector& selector,
++                          CssParseBudget* budget)
+ {
+     auto combinator = SimpleSelector::Combinator::None;
+     do {
+         bool failed = false;
+         SimpleSelector simpleSelector(combinator);
+-        if(!parseSimpleSelector(input, simpleSelector, failed))
++        if(!parseSimpleSelector(input, simpleSelector, failed, budget))
+             return !failed && (combinator == SimpleSelector::Combinator::Descendant);
++        if(budget != nullptr && !budget->consumeSelectorNode())
++            return false;
+         selector.push_back(std::move(simpleSelector));
+     } while(parseCombinator(input, combinator));
+     return true;
+ }
+ 
+-static bool parseSelectors(std::string_view& input, SelectorList& selectors)
++static bool parseSelectors(std::string_view& input, SelectorList& selectors,
++                           CssParseBudget* budget, bool countRules)
+ {
+     do {
+         Selector selector;
+-        if(!parseSelector(input, selector))
++        if(!parseSelector(input, selector, budget))
++            return false;
++        if(countRules && budget != nullptr && !budget->consumeRule())
+             return false;
+         selectors.push_back(std::move(selector));
+     } while(skipDelimiterAndOptionalSpaces(input, ','));
+     return true;
+ }
+ 
+-static bool parseDeclarations(std::string_view& input, DeclarationList& declarations)
++static bool parseDeclarations(std::string_view& input,
++                              DeclarationList& declarations,
++                              Document* document, CssParseBudget* budget)
+ {
+     if(!skipDelimiter(input, '{'))
+         return false;
+@@ -503,6 +764,8 @@ static bool parseDeclarations(std::string_view& input, DeclarationList& declarat
+         std::string name;
+         if(!readCSSIdentifier(input, name))
+             return false;
++        if(!hasPrefix(name, "--"))
++            lowercaseAscii(name);
+         skipOptionalSpaces(input);
+         if(!skipDelimiter(input, ':'))
+             return false;
+@@ -513,37 +776,134 @@ static bool parseDeclarations(std::string_view& input, DeclarationList& declarat
+         value.remove_suffix(input.length());
+         stripTrailingSpaces(value);
+ 
++        if(budget != nullptr && !budget->consumeDeclaration())
++            return false;
+         Declaration declaration;
+         declaration.specificity = 0x10;
+         declaration.id = csspropertyid(name);
++        declaration.name = name;
+         declaration.value.assign(value);
++        declaration.capabilityReason = capabilityReasonForAttribute(
++            name, value, declaration.id != PropertyID::Unknown,
++            ElementID::Unknown, false, true);
+         if(skipDelimiter(input, '!')) {
+             skipOptionalSpaces(input);
+-            if(!skipString(input, "important"))
++            std::string priority;
++            if(!readCSSIdentifier(input, priority))
++                return false;
++            lowercaseAscii(priority);
++            if(priority != "important")
+                 return false;
+             declaration.specificity = 0x1000;
+         }
+ 
+-        if(declaration.id != PropertyID::Unknown)
++        if(declaration.id != PropertyID::Unknown
++                || isDeferredCssCapabilityProperty(name))
+             declarations.push_back(std::move(declaration));
+         skipOptionalSpacesOrDelimiter(input, ';');
+     } while(!input.empty() && input.front() != '}');
+     return skipDelimiter(input, '}');
+ }
+ 
+-static bool parseRule(std::string_view& input, Rule& rule)
++static bool parseRule(std::string_view& input, Rule& rule, Document* document,
++                      CssParseBudget* budget)
+ {
+-    if(!parseSelectors(input, rule.selectors))
++    if(!parseSelectors(input, rule.selectors, budget))
+         return false;
+-    return parseDeclarations(input, rule.declarations);
++    return parseDeclarations(input, rule.declarations, document, budget);
+ }
+ 
+-static RuleDataList parseStyleSheet(std::string_view input)
++static bool hasUnsupportedSelector(
++    const SelectorList& selectors, size_t depth = 0)
++{
++    for(const auto& selector : selectors) {
++        for(const auto& simpleSelector : selector) {
++            if(simpleSelector.id == ElementID::Unknown)
++                return true;
++            for(const auto& attribute : simpleSelector.attributeSelectors) {
++                if(attribute.id == PropertyID::Unknown)
++                    return true;
++            }
++            for(const auto& pseudoClass : simpleSelector.pseudoClassSelectors) {
++                if(pseudoClass.type == PseudoClassSelector::Type::Unknown)
++                    return true;
++                if(pseudoClass.type == PseudoClassSelector::Type::Is)
++                    return true;
++                if(pseudoClass.type != PseudoClassSelector::Type::Not)
++                    continue;
++                for(const auto& subSelector : pseudoClass.subSelectors) {
++                    if(subSelector.size() != 1
++                            || subSelector.front().combinator
++                                != SimpleSelector::Combinator::None)
++                        return true;
++                }
++                if(hasUnsupportedSelector(
++                        pseudoClass.subSelectors, depth + 1))
++                    return true;
++            }
++        }
++    }
++    return false;
++}
++
++static CssSpecificity selectorSpecificity(const Selector& selector);
++
++static bool specificityLess(const CssSpecificity& left,
++                            const CssSpecificity& right)
++{
++    return std::tie(left.idCount, left.classCount, left.typeCount)
++        < std::tie(right.idCount, right.classCount, right.typeCount);
++}
++
++static CssSpecificity selectorListSpecificity(const SelectorList& selectors)
++{
++    CssSpecificity specificity;
++    for(const auto& selector : selectors) {
++        const auto candidate = selectorSpecificity(selector);
++        if(specificityLess(specificity, candidate))
++            specificity = candidate;
++    }
++    return specificity;
++}
++
++static CssSpecificity selectorSpecificity(const Selector& selector)
++{
++    CssSpecificity specificity;
++    for(const auto& simple : selector) {
++        if(simple.id != ElementID::Star)
++            ++specificity.typeCount;
++        for(const auto& attribute : simple.attributeSelectors) {
++            if(attribute.isIdSelector)
++                ++specificity.idCount;
++            else
++                ++specificity.classCount;
++        }
++        for(const auto& pseudo : simple.pseudoClassSelectors) {
++            if(pseudo.type == PseudoClassSelector::Type::Not
++                    || pseudo.type == PseudoClassSelector::Type::Is) {
++                const auto nested = selectorListSpecificity(
++                    pseudo.subSelectors);
++                specificity.idCount += nested.idCount;
++                specificity.classCount += nested.classCount;
++                specificity.typeCount += nested.typeCount;
++            } else {
++                ++specificity.classCount;
++            }
++        }
++    }
++    return specificity;
++}
++
++static RuleDataList parseStyleSheet(std::string_view input, Document* document)
+ {
+     RuleDataList rules;
++    CssParseBudget parseBudget;
+     while(!input.empty()) {
+         skipOptionalSpaces(input);
++        if(input.empty())
++            break;
+         if(skipDelimiter(input, '@')) {
++            document->addCapabilityIssue("unsupported_css_at_rule");
+             int depth = 0;
+             while(!input.empty()) {
+                 auto ch = input.front();
+@@ -562,27 +922,134 @@ static RuleDataList parseStyleSheet(std::string_view input)
+         }
+ 
+         Rule rule;
+-        if(!parseRule(input, rule))
++        if(!parseRule(input, rule, document, &parseBudget)) {
++            document->addCapabilityIssue(
++                parseBudget.exceeded()
++                    ? "unsupported_complexity" : "unsupported_css_rule");
+             break;
+-        for(const auto& selector : rule.selectors) {
+-            size_t specificity = 0;
+-            for(const auto& simpleSelector : selector) {
+-                specificity += (simpleSelector.id == ElementID::Star) ? 0x0 : 0x1;
+-                for(const auto& attributeSelector : simpleSelector.attributeSelectors) {
+-                    specificity += (attributeSelector.id == PropertyID::Id) ? 0x10000 : 0x100;
+-                }
+-                for(const auto& pseudoClassSelector : simpleSelector.pseudoClassSelectors) {
+-                    specificity += 0x100;
+-                }
+-            }
+-
+-            rules.emplace_back(selector, rule.declarations, specificity, rules.size());
++        }
++        if(hasUnsupportedSelector(rule.selectors))
++            document->addCapabilityIssue("unsupported_css_selector");
++        auto declarations = std::make_shared<const DeclarationList>(
++            std::move(rule.declarations));
++        for(auto& selector : rule.selectors) {
++            const auto specificity = selectorSpecificity(selector);
++            rules.emplace_back(
++                std::move(selector), declarations, specificity, rules.size());
+         }
+     }
+ 
+     return rules;
+ }
+ 
++static std::optional<std::string_view> simpleClassName(
++    const RuleData& rule)
++{
++    const auto& selector = rule.selector();
++    if(selector.size() != 1)
++        return std::nullopt;
++    const auto& simple = selector.front();
++    if(simple.combinator != SimpleSelector::Combinator::None
++            || simple.id != ElementID::Star
++            || simple.attributeSelectors.size() != 1
++            || !simple.pseudoClassSelectors.empty())
++        return std::nullopt;
++    const auto& attribute = simple.attributeSelectors.front();
++    if(attribute.id != PropertyID::Class
++            || attribute.matchType != AttributeSelector::MatchType::Includes
++            || attribute.value.empty())
++        return std::nullopt;
++    return attribute.value;
++}
++
++static bool applySimpleClassRules(const RuleDataList& rules,
++                                  SVGElement* root,
++                                  Document* document)
++{
++    std::unordered_map<
++        std::string_view, std::vector<const RuleData*>> rulesByClass;
++    rulesByClass.reserve(rules.size());
++    for(const auto& rule : rules) {
++        const auto className = simpleClassName(rule);
++        if(!className.has_value())
++            return false;
++        rulesByClass[*className].push_back(&rule);
++    }
++
++    CssMatchBudget matchBudget;
++    bool complexityExceeded = false;
++    root->transverse([&](SVGElement* element) {
++        if(complexityExceeded)
++            return;
++        std::unordered_set<const RuleData*> uniqueCandidates;
++        auto classes = std::string_view(
++            element->getAttribute(PropertyID::Class));
++        if(!matchBudget.consume(classes.size())) {
++            complexityExceeded = true;
++            document->addCapabilityIssue("unsupported_complexity");
++            return;
++        }
++        while(!classes.empty()) {
++            while(!classes.empty() && IS_WS(classes.front()))
++                classes.remove_prefix(1);
++            const auto end = classes.find_first_of(" \t\r\n");
++            const auto token = classes.substr(0, end);
++            if(!token.empty()) {
++                const auto match = rulesByClass.find(token);
++                if(match != rulesByClass.end()) {
++                    if(!matchBudget.consume(match->second.size())) {
++                        complexityExceeded = true;
++                        document->addCapabilityIssue(
++                            "unsupported_complexity");
++                        return;
++                    }
++                    uniqueCandidates.insert(
++                        match->second.begin(), match->second.end());
++                }
++            }
++            if(end == std::string_view::npos)
++                break;
++            classes.remove_prefix(end);
++        }
++        std::vector<const RuleData*> candidates(
++            uniqueCandidates.begin(), uniqueCandidates.end());
++        std::sort(
++            candidates.begin(), candidates.end(),
++            [](const RuleData* left, const RuleData* right) {
++                return *left < *right;
++            });
++        candidates.erase(
++            std::unique(candidates.begin(), candidates.end()),
++            candidates.end());
++        for(const auto* rule : candidates) {
++            if(!matchBudget.consume()) {
++                complexityExceeded = true;
++                document->addCapabilityIssue("unsupported_complexity");
++                return;
++            }
++            for(const auto& declaration : rule->declarations()) {
++                if(!matchBudget.consume()
++                        || !matchBudget.consume(declaration.value.size())) {
++                    complexityExceeded = true;
++                    document->addCapabilityIssue(
++                        "unsupported_complexity");
++                    return;
++                }
++                if(element->setDeferredCapability(
++                        declaration.specificity, declaration.name,
++                        declaration.capabilityReason)
++                        && declaration.capabilityReason.empty()
++                        && declaration.id != PropertyID::Unknown) {
++                    element->setAttribute(
++                        declaration.specificity, declaration.id,
++                        declaration.value);
++                }
++            }
++        }
++    });
++    return true;
++}
++
+ static SelectorList parseQuerySelectors(std::string_view input)
+ {
+     SelectorList selectors;
+@@ -595,25 +1062,60 @@ static SelectorList parseQuerySelectors(std::string_view input)
+     return selectors;
+ }
+ 
+-inline void parseInlineStyle(std::string_view input, SVGElement* element)
++inline bool parseInlineStyle(std::string_view input, SVGElement* element,
++                             Document* document)
+ {
+     std::string name;
+     skipOptionalSpaces(input);
+-    while(readCSSIdentifier(input, name)) {
++    while(!input.empty()) {
++        if(!readCSSIdentifier(input, name))
++            return false;
++        if(!hasPrefix(name, "--"))
++            lowercaseAscii(name);
+         skipOptionalSpaces(input);
+         if(!skipDelimiter(input, ':'))
+-            return;
++            return false;
++        skipOptionalSpaces(input);
+         std::string value;
+-        while(!input.empty() && input.front() != ';') {
++        while(!input.empty() && input.front() != '!'
++                && input.front() != ';') {
+             value.push_back(input.front());
+             input.remove_prefix(1);
+         }
+ 
++        int specificity = 0x100;
++        if(skipDelimiter(input, '!')) {
++            skipOptionalSpaces(input);
++            std::string priority;
++            if(!readCSSIdentifier(input, priority))
++                return false;
++            lowercaseAscii(priority);
++            if(priority != "important")
++                return false;
++            specificity = 0x10000;
++            skipOptionalSpaces(input);
++            if(!input.empty() && input.front() != ';')
++                return false;
++        }
++
+         auto id = csspropertyid(name);
+-        if(id != PropertyID::Unknown)
+-            element->setAttribute(0x100, id, value);
+-        skipOptionalSpacesOrDelimiter(input, ';');
++        auto capabilityReason = capabilityReasonForAttribute(
++            name, value, id != PropertyID::Unknown,
++            ElementID::Unknown, false, true);
++        if(id != PropertyID::Unknown
++                || isDeferredCssCapabilityProperty(name)) {
++            if(element->setDeferredCapability(
++                    specificity, name, capabilityReason)
++                    && capabilityReason.empty()
++                    && id != PropertyID::Unknown) {
++                element->setAttribute(specificity, id, value);
++            }
++        }
++        if(!input.empty())
++            input.remove_prefix(1);
++        skipOptionalSpaces(input);
+     }
++    return true;
+ }
+ 
+ inline void removeStyleComments(std::string& value)
+@@ -626,7 +1128,83 @@ inline void removeStyleComments(std::string& value)
+     }
+ }
+ 
+-inline bool decodeText(std::string_view input, std::string& output)
++constexpr bool isXmlCharacter(uint32_t codepoint)
++{
++    return codepoint == 0x9 || codepoint == 0xA || codepoint == 0xD
++        || (codepoint >= 0x20 && codepoint <= 0xD7FF)
++        || (codepoint >= 0xE000 && codepoint <= 0xFFFD)
++        || (codepoint >= 0x10000 && codepoint <= 0x10FFFF);
++}
++
++inline bool appendXmlCharacter(uint32_t codepoint, std::string& output)
++{
++    if(!isXmlCharacter(codepoint))
++        return false;
++    if(codepoint < 0x80) {
++        output.push_back(static_cast<char>(codepoint));
++    } else if(codepoint < 0x800) {
++        output.push_back(static_cast<char>(0xC0 | (codepoint >> 6)));
++        output.push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
++    } else if(codepoint < 0x10000) {
++        output.push_back(static_cast<char>(0xE0 | (codepoint >> 12)));
++        output.push_back(static_cast<char>(
++            0x80 | ((codepoint >> 6) & 0x3F)));
++        output.push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
++    } else {
++        output.push_back(static_cast<char>(0xF0 | (codepoint >> 18)));
++        output.push_back(static_cast<char>(
++            0x80 | ((codepoint >> 12) & 0x3F)));
++        output.push_back(static_cast<char>(
++            0x80 | ((codepoint >> 6) & 0x3F)));
++        output.push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
++    }
++    return true;
++}
++
++inline bool isValidXmlUtf8(std::string_view input)
++{
++    size_t index = 0;
++    while(index < input.size()) {
++        const auto lead = static_cast<uint8_t>(input[index]);
++        uint32_t codepoint = 0;
++        size_t length = 0;
++        uint32_t minimum = 0;
++        if(lead <= 0x7F) {
++            codepoint = lead;
++            length = 1;
++        } else if(lead >= 0xC2 && lead <= 0xDF) {
++            codepoint = lead & 0x1F;
++            length = 2;
++            minimum = 0x80;
++        } else if(lead >= 0xE0 && lead <= 0xEF) {
++            codepoint = lead & 0x0F;
++            length = 3;
++            minimum = 0x800;
++        } else if(lead >= 0xF0 && lead <= 0xF4) {
++            codepoint = lead & 0x07;
++            length = 4;
++            minimum = 0x10000;
++        } else {
++            return false;
++        }
++        if(index + length > input.size())
++            return false;
++        for(size_t offset = 1; offset < length; ++offset) {
++            const auto continuation = static_cast<uint8_t>(
++                input[index + offset]);
++            if((continuation & 0xC0) != 0x80)
++                return false;
++            codepoint = (codepoint << 6) | (continuation & 0x3F);
++        }
++        if(codepoint < minimum || !isXmlCharacter(codepoint))
++            return false;
++        index += length;
++    }
++    return true;
++}
++
++inline bool decodeText(std::string_view input, std::string& output,
++                       bool allowGeneralEntities = false)
+ {
+     output.clear();
+     while(!input.empty()) {
+@@ -644,34 +1222,8 @@ inline bool decodeText(std::string_view input, std::string& output)
+             unsigned int cp;
+             if(!parseInteger(input, cp, base))
+                 return false;
+-            char c[5] = {0, 0, 0, 0, 0};
+-            if(cp < 0x80) {
+-                c[1] = 0;
+-                c[0] = char(cp);
+-            } else if(cp < 0x800) {
+-                c[2] = 0;
+-                c[1] = char((cp & 0x3F) | 0x80);
+-                cp >>= 6;
+-                c[0] = char(cp | 0xC0);
+-            } else if(cp < 0x10000) {
+-                c[3] = 0;
+-                c[2] = char((cp & 0x3F) | 0x80);
+-                cp >>= 6;
+-                c[1] = char((cp & 0x3F) | 0x80);
+-                cp >>= 6;
+-                c[0] = char(cp | 0xE0);
+-            } else if(cp < 0x200000) {
+-                c[4] = 0;
+-                c[3] = char((cp & 0x3F) | 0x80);
+-                cp >>= 6;
+-                c[2] = char((cp & 0x3F) | 0x80);
+-                cp >>= 6;
+-                c[1] = char((cp & 0x3F) | 0x80);
+-                cp >>= 6;
+-                c[0] = char(cp | 0xF0);
+-            }
+-
+-            output.append(c);
++            if(!appendXmlCharacter(cp, output))
++                return false;
+         } else {
+             if(skipString(input, "amp")) {
+                 output.push_back('&');
+@@ -683,6 +1235,20 @@ inline bool decodeText(std::string_view input, std::string& output)
+                 output.push_back('\"');
+             } else if(skipString(input, "apos")) {
+                 output.push_back('\'');
++            } else if(allowGeneralEntities) {
++                const auto delimiter = input.find(';');
++                if(delimiter == std::string_view::npos || delimiter == 0)
++                    return false;
++                for(size_t index = 0; index < delimiter; ++index) {
++                    const char value = input[index];
++                    const bool valid = IS_ALPHA(value) || IS_NUM(value)
++                        || value == '_' || value == ':' || value == '-'
++                        || value == '.';
++                    if(!valid || (index == 0 && IS_NUM(value)))
++                        return false;
++                }
++                input.remove_prefix(delimiter);
++                output.push_back('?');
+             } else {
+                 return false;
+             }
+@@ -699,35 +1265,176 @@ inline bool decodeText(std::string_view input, std::string& output)
+ constexpr bool IS_STARTNAMECHAR(int c) { return IS_ALPHA(c) ||  c == '_' || c == ':'; }
+ constexpr bool IS_NAMECHAR(int c) { return IS_STARTNAMECHAR(c) || IS_NUM(c) || c == '-' || c == '.'; }
+ 
++constexpr bool isXmlNameStartCodePoint(uint32_t codepoint)
++{
++    return (codepoint < 0x80 && IS_STARTNAMECHAR(codepoint))
++        || (codepoint >= 0xC0 && codepoint <= 0xD6)
++        || (codepoint >= 0xD8 && codepoint <= 0xF6)
++        || (codepoint >= 0xF8 && codepoint <= 0x2FF)
++        || (codepoint >= 0x370 && codepoint <= 0x37D)
++        || (codepoint >= 0x37F && codepoint <= 0x1FFF)
++        || (codepoint >= 0x200C && codepoint <= 0x200D)
++        || (codepoint >= 0x2070 && codepoint <= 0x218F)
++        || (codepoint >= 0x2C00 && codepoint <= 0x2FEF)
++        || (codepoint >= 0x3001 && codepoint <= 0xD7FF)
++        || (codepoint >= 0xF900 && codepoint <= 0xFDCF)
++        || (codepoint >= 0xFDF0 && codepoint <= 0xFFFD)
++        || (codepoint >= 0x10000 && codepoint <= 0xEFFFF);
++}
++
++constexpr bool isXmlNameCodePoint(uint32_t codepoint)
++{
++    return isXmlNameStartCodePoint(codepoint)
++        || (codepoint < 0x80
++            && (IS_NUM(codepoint) || codepoint == '-' || codepoint == '.'))
++        || codepoint == 0xB7
++        || (codepoint >= 0x300 && codepoint <= 0x36F)
++        || (codepoint >= 0x203F && codepoint <= 0x2040);
++}
++
++inline bool decodeUtf8CodePoint(std::string_view input, uint32_t& codepoint,
++                                size_t& length)
++{
++    if(input.empty())
++        return false;
++    const auto lead = static_cast<uint8_t>(input.front());
++    uint32_t minimum = 0;
++    if(lead <= 0x7F) {
++        codepoint = lead;
++        length = 1;
++    } else if(lead >= 0xC2 && lead <= 0xDF) {
++        codepoint = lead & 0x1F;
++        length = 2;
++        minimum = 0x80;
++    } else if(lead >= 0xE0 && lead <= 0xEF) {
++        codepoint = lead & 0x0F;
++        length = 3;
++        minimum = 0x800;
++    } else if(lead >= 0xF0 && lead <= 0xF4) {
++        codepoint = lead & 0x07;
++        length = 4;
++        minimum = 0x10000;
++    } else {
++        return false;
++    }
++    if(length > input.size())
++        return false;
++    for(size_t offset = 1; offset < length; ++offset) {
++        const auto continuation = static_cast<uint8_t>(input[offset]);
++        if((continuation & 0xC0) != 0x80)
++            return false;
++        codepoint = (codepoint << 6) | (continuation & 0x3F);
++    }
++    return codepoint >= minimum;
++}
++
+ inline bool readIdentifier(std::string_view& input, std::string& output)
+ {
+-    if(input.empty() || !IS_STARTNAMECHAR(input.front()))
++    uint32_t codepoint = 0;
++    size_t length = 0;
++    if(!decodeUtf8CodePoint(input, codepoint, length)
++            || !isXmlNameStartCodePoint(codepoint))
+         return false;
+     output.clear();
+     do {
+-        output.push_back(input.front());
+-        input.remove_prefix(1);
+-    } while(!input.empty() && IS_NAMECHAR(input.front()));
++        output.append(input.substr(0, length));
++        input.remove_prefix(length);
++        if(!decodeUtf8CodePoint(input, codepoint, length))
++            break;
++    } while(isXmlNameCodePoint(codepoint));
+     return true;
+ }
+ 
++inline bool isValidXmlDeclaration(std::string_view input)
++{
++    bool foundVersion = false;
++    bool foundEncoding = false;
++    bool foundStandalone = false;
++    skipOptionalSpaces(input);
++    while(!input.empty()) {
++        std::string name;
++        if(!readIdentifier(input, name))
++            return false;
++        skipOptionalSpaces(input);
++        if(!skipDelimiter(input, '='))
++            return false;
++        skipOptionalSpaces(input);
++        if(input.empty() || (input.front() != '\'' && input.front() != '"'))
++            return false;
++        const char quote = input.front();
++        input.remove_prefix(1);
++        const auto end = input.find(quote);
++        if(end == std::string_view::npos)
++            return false;
++        const auto value = input.substr(0, end);
++        input.remove_prefix(end + 1);
++        if(name == "version") {
++            if(foundVersion || foundEncoding || foundStandalone
++                    || (value != "1.0" && value != "1.1"))
++                return false;
++            foundVersion = true;
++        } else if(name == "encoding") {
++            if(!foundVersion || foundEncoding || foundStandalone)
++                return false;
++            std::string normalized(value);
++            std::transform(
++                normalized.begin(), normalized.end(), normalized.begin(),
++                [](unsigned char character) {
++                    return static_cast<char>(std::tolower(character));
++                });
++            if(normalized != "utf-8")
++                return false;
++            foundEncoding = true;
++        } else if(name == "standalone") {
++            if(!foundVersion || foundStandalone
++                    || (value != "yes" && value != "no"))
++                return false;
++            foundStandalone = true;
++        } else {
++            return false;
++        }
++        if(!skipOptionalSpaces(input) && !input.empty())
++            return false;
++    }
++    return foundVersion;
++}
++
+ bool Document::parse(const char* data, size_t length)
+ {
++    if(data == nullptr || !isValidXmlUtf8(std::string_view(data, length)))
++        return false;
+     std::string buffer;
+     std::string styleSheet;
++    std::vector<std::string> elementNames;
+     SVGElement* currentElement = nullptr;
+     int ignoring = 0;
+-    auto handleText = [&](std::string_view text, bool in_cdata) {
+-        if(text.empty() || currentElement == nullptr || ignoring > 0)
+-            return;
+-        if(currentElement->id() != ElementID::Text && currentElement->id() != ElementID::Tspan && currentElement->id() != ElementID::Style) {
+-            return;
+-        }
+-
++    bool hasDoctype = false;
++    const auto insideDescription = [&]() {
++        return currentElement != nullptr
++            && isDescriptiveElement(currentElement->id());
++    };
++    const auto retainAttribute = [&](SVGElement* element, PropertyID id) {
++        if(id == PropertyID::Id && !buffer.empty()
++                && !m_rootElement->addElementById(buffer, element))
++            addCapabilityIssue("unsupported_duplicate_id");
++        element->setAttribute(0x1, id, buffer);
++    };
++    auto handleText = [&](std::string_view text, bool in_cdata) -> bool {
++        if(text.empty())
++            return true;
++        if(!in_cdata && text.find("]]>") != std::string_view::npos)
++            return false;
+         if(in_cdata) {
+             buffer.assign(text);
+-        } else {
+-            decodeText(text, buffer);
++        } else if(!decodeText(text, buffer, hasDoctype)) {
++            return false;
++        }
++
++        if(currentElement == nullptr || ignoring > 0)
++            return true;
++        currentElement->markUnrepresentedChild();
++        if(currentElement->id() != ElementID::Text && currentElement->id() != ElementID::Tspan && currentElement->id() != ElementID::Style) {
++            return true;
+         }
+ 
+         if(currentElement->id() == ElementID::Style) {
+@@ -738,9 +1445,12 @@ bool Document::parse(const char* data, size_t length)
+             node->setData(buffer);
+             currentElement->addChild(std::move(node));
+         }
++        return true;
+     };
+ 
+     std::string_view input(data, length);
++    bool xmlDeclarationAllowed = true;
++    bool hasXmlDeclaration = false;
+     if(length >= 3) {
+         auto buffer = (const uint8_t*)(data);
+ 
+@@ -755,12 +1465,16 @@ bool Document::parse(const char* data, size_t length)
+     while(!input.empty()) {
+         if(currentElement) {
+             auto text = input.substr(0, input.find('<'));
+-            handleText(text, false);
++            if(!handleText(text, false))
++                return false;
+             input.remove_prefix(text.length());
+         } else {
++            const auto sizeBeforeSpaces = input.size();
+             if(!skipOptionalSpaces(input)) {
+                 break;
+             }
++            if(input.size() != sizeBeforeSpaces)
++                xmlDeclarationAllowed = false;
+         }
+ 
+         if(!skipDelimiter(input, '<'))
+@@ -771,6 +1485,18 @@ bool Document::parse(const char* data, size_t length)
+             auto n = input.find("?>");
+             if(n == std::string_view::npos)
+                 return false;
++            if(buffer == "xml") {
++                if(!xmlDeclarationAllowed || hasXmlDeclaration
++                        || currentElement != nullptr
++                        || !isValidXmlDeclaration(input.substr(0, n)))
++                    return false;
++                hasXmlDeclaration = true;
++            } else if(!insideDescription()) {
++                addCapabilityIssue(buffer == "xml-stylesheet"
++                    ? "unsupported_external_resource"
++                    : "unsupported_processing_instruction");
++            }
++            xmlDeclarationAllowed = false;
+             input.remove_prefix(n + 2);
+             continue;
+         }
+@@ -780,21 +1506,36 @@ bool Document::parse(const char* data, size_t length)
+                 auto n = input.find("-->");
+                 if(n == std::string_view::npos)
+                     return false;
+-                handleText(input.substr(0, n), false);
++                const auto comment = input.substr(0, n);
++                if(comment.find("--") != std::string_view::npos
++                        || (!comment.empty() && comment.back() == '-'))
++                    return false;
++                xmlDeclarationAllowed = false;
+                 input.remove_prefix(n + 3);
+                 continue;
+             }
+ 
+             if(skipString(input, "[CDATA[")) {
++                xmlDeclarationAllowed = false;
+                 auto n = input.find("]]>");
+-                if(n == std::string_view::npos)
++                if(n == std::string_view::npos || currentElement == nullptr)
++                    return false;
++                if(!handleText(input.substr(0, n), true))
+                     return false;
+-                handleText(input.substr(0, n), true);
+                 input.remove_prefix(n + 3);
+                 continue;
+             }
+ 
+             if(skipString(input, "DOCTYPE")) {
++                xmlDeclarationAllowed = false;
++                hasDoctype = true;
++                auto headerEnd = std::min(input.find('['), input.find('>'));
++                const auto header = input.substr(0, headerEnd);
++                addCapabilityIssue(
++                    header.find("SYSTEM") != std::string_view::npos
++                            || header.find("PUBLIC") != std::string_view::npos
++                        ? "unsupported_external_resource"
++                        : "unsupported_doctype");
+                 while(!input.empty() && input.front() != '>') {
+                     if(input.front() == '[') {
+                         int depth = 1;
+@@ -818,13 +1559,15 @@ bool Document::parse(const char* data, size_t length)
+         }
+ 
+         if(skipDelimiter(input, '/')) {
+-            if(currentElement == nullptr && ignoring == 0)
++            if(elementNames.empty())
+                 return false;
+             if(!readIdentifier(input, buffer))
+                 return false;
++            if(buffer != elementNames.back())
++                return false;
++            elementNames.pop_back();
+             if(ignoring == 0) {
+-                auto id = elementid(buffer);
+-                if(id != currentElement->id())
++                if(currentElement == nullptr)
+                     return false;
+                 currentElement = currentElement->parentElement();
+             } else {
+@@ -839,11 +1582,23 @@ bool Document::parse(const char* data, size_t length)
+ 
+         if(!readIdentifier(input, buffer))
+             return false;
++        const std::string elementName(buffer);
++        const auto localName = localElementName(elementName);
++        if(localName.empty())
++            return false;
+         SVGElement* element = nullptr;
+-        if(ignoring > 0) {
++        if(insideDescription()) {
++            currentElement->markUnrepresentedChild();
++            ++ignoring;
++        } else if(ignoring > 0) {
+             ++ignoring;
+         } else {
+-            auto id = elementid(buffer);
++            const auto id = elementid(localName);
++            if(!isDescriptiveElement(id) && hasNonAscii(elementName))
++                addCapabilityIssue("unsupported_xml_name");
++            auto capabilityReason = capabilityReasonForElement(localName, id);
++            if(!capabilityReason.empty())
++                addCapabilityIssue(capabilityReason);
+             if(id == ElementID::Unknown) {
+                 ignoring = 1;
+             } else {
+@@ -863,7 +1618,14 @@ bool Document::parse(const char* data, size_t length)
+         }
+ 
+         skipOptionalSpaces(input);
++        std::unordered_set<std::string> attributeNames;
++        bool hasHref = false;
+         while(readIdentifier(input, buffer)) {
++            const std::string attributeName(buffer);
++            if(localElementName(attributeName).empty())
++                return false;
++            if(!attributeNames.insert(attributeName).second)
++                return false;
+             skipOptionalSpaces(input);
+             if(!skipDelimiter(input, '='))
+                 return false;
+@@ -875,32 +1637,69 @@ bool Document::parse(const char* data, size_t length)
+             auto n = input.find(quote);
+             if(n == std::string_view::npos)
+                 return false;
+-            auto id = PropertyID::Unknown;
+-            if(element != nullptr)
+-                id = propertyid(buffer);
+-            if(id != PropertyID::Unknown) {
+-                decodeText(input.substr(0, n), buffer);
++            if(input.substr(0, n).find('<') != std::string_view::npos)
++                return false;
++            if(!consumeXmlAttribute(attributeName.size(), n))
++                throw std::length_error("svg_attribute_capacity");
++            if(!decodeText(input.substr(0, n), buffer, hasDoctype))
++                return false;
++            input.remove_prefix(n + 1);
++            skipOptionalSpaces(input);
++            if(element == nullptr)
++                continue;
++            const auto id = propertyid(attributeName);
++            if(isDescriptiveElement(element->id())) {
++                // Retain the node and its selector attributes. Its children
++                // and inline declarations do not enter the rendering tree.
++                if(id != PropertyID::Unknown)
++                    retainAttribute(element, id);
++                continue;
++            }
++            if(hasNonAscii(attributeName))
++                addCapabilityIssue("unsupported_xml_name");
++            const bool shadowedXlinkHref =
++                attributeName == "xlink:href" && hasHref;
++            if(attributeName == "href")
++                hasHref = true;
++            if(element == m_rootElement.get()
++                    && attributeName == "data-lumina-origin"
++                    && buffer == "image-vectorizer")
++                m_imageVectorizerOrigin = true;
++            auto capabilityReason = capabilityReasonForAttribute(
++                attributeName, buffer, id != PropertyID::Unknown,
++                element->id(), element == m_rootElement.get());
++            const bool deferredCssCapability = attributeName != "style"
++                && !capabilityReason.empty()
++                && isDeferredRenderCapabilityProperty(attributeName)
++                && element->id() != ElementID::Style;
++            if(!capabilityReason.empty() && !deferredCssCapability)
++                addCapabilityIssue(capabilityReason);
++            if(deferredCssCapability) {
++                element->setDeferredCapability(
++                    0x1, attributeName, capabilityReason);
++            }
++            if(id != PropertyID::Unknown && capabilityReason.empty()
++                    && !shadowedXlinkHref) {
+                 if(id == PropertyID::Style) {
+                     removeStyleComments(buffer);
+-                    parseInlineStyle(buffer, element);
++                    if(!parseInlineStyle(buffer, element, this))
++                        addCapabilityIssue("unsupported_css_rule");
+                 } else {
+-                    if(id == PropertyID::Id)
+-                        m_rootElement->addElementById(buffer, element);
+-                    element->setAttribute(0x1, id, buffer);
++                    retainAttribute(element, id);
+                 }
+             }
+-
+-            input.remove_prefix(n + 1);
+-            skipOptionalSpaces(input);
+         }
+ 
+         if(skipDelimiter(input, '>')) {
++            xmlDeclarationAllowed = false;
++            elementNames.push_back(elementName);
+             if(element != nullptr)
+                 currentElement = element;
+             continue;
+         }
+ 
+         if(skipDelimiter(input, '/')) {
++            xmlDeclarationAllowed = false;
+             if(!skipDelimiter(input, '>'))
+                 return false;
+             if(ignoring > 0)
+@@ -911,7 +1710,9 @@ bool Document::parse(const char* data, size_t length)
+         return false;
+     }
+ 
+-    if(m_rootElement == nullptr || ignoring > 0 || !input.empty())
++    if(m_rootElement == nullptr || currentElement != nullptr
++            || !elementNames.empty()
++            || ignoring > 0 || !input.empty())
+         return false;
+     applyStyleSheet(styleSheet);
+     m_rootElement->build();
+@@ -920,14 +1721,41 @@ bool Document::parse(const char* data, size_t length)
+ 
+ void Document::applyStyleSheet(const std::string& content)
+ {
+-    auto rules = parseStyleSheet(content);
++    auto rules = parseStyleSheet(content, this);
+     if(!rules.empty()) {
+         std::sort(rules.begin(), rules.end());
+-        m_rootElement->transverse([&rules](SVGElement* element) {
++        if(applySimpleClassRules(rules, m_rootElement.get(), this))
++            return;
++        CssMatchBudget matchBudget;
++        bool complexityExceeded = false;
++        m_rootElement->transverse([&](SVGElement* element) {
++            if(complexityExceeded)
++                return;
+             for(const auto& rule : rules) {
+-                if(rule.match(element)) {
++                const bool matches = rule.match(element, &matchBudget);
++                if(matchBudget.exceeded()) {
++                    addCapabilityIssue("unsupported_complexity");
++                    complexityExceeded = true;
++                    return;
++                }
++                if(matches) {
+                     for(const auto& declaration : rule.declarations()) {
+-                        element->setAttribute(declaration.specificity, declaration.id, declaration.value);
++                        if(!matchBudget.consume()
++                                || !matchBudget.consume(
++                                    declaration.value.size())) {
++                            addCapabilityIssue("unsupported_complexity");
++                            complexityExceeded = true;
++                            return;
++                        }
++                        if(element->setDeferredCapability(
++                                declaration.specificity, declaration.name,
++                                declaration.capabilityReason)
++                                && declaration.capabilityReason.empty()
++                                && declaration.id != PropertyID::Unknown) {
++                            element->setAttribute(
++                                declaration.specificity, declaration.id,
++                                declaration.value);
++                        }
+                     }
+                 }
+             }
+diff --git a/source/svgproperty.cpp b/source/svgproperty.cpp
+index 51c7ecc..5d27fbf 100644
+--- a/source/svgproperty.cpp
++++ b/source/svgproperty.cpp
+@@ -109,6 +109,7 @@ PropertyID csspropertyid(std::string_view name)
+         {"stroke-width", PropertyID::Stroke_Width},
+         {"text-anchor", PropertyID::Text_Anchor},
+         {"text-orientation", PropertyID::Text_Orientation},
++        {"vector-effect", PropertyID::Vector_Effect},
+         {"visibility", PropertyID::Visibility},
+         {"white-space", PropertyID::White_Space},
+         {"word-spacing", PropertyID::Word_Spacing},
+diff --git a/source/svgproperty.h b/source/svgproperty.h
+index 74a23a8..ab74699 100644
+--- a/source/svgproperty.h
++++ b/source/svgproperty.h
+@@ -84,6 +84,7 @@ enum class PropertyID : uint8_t {
+     Transform,
+     ViewBox,
+     Visibility,
++    Vector_Effect,
+     White_Space,
+     Width,
+     Word_Spacing,
+diff --git a/source/svgrenderstate.cpp b/source/svgrenderstate.cpp
+index 550d389..58bba24 100644
+--- a/source/svgrenderstate.cpp
++++ b/source/svgrenderstate.cpp
+@@ -1,11 +1,272 @@
+ #include "svgrenderstate.h"
++#include "svgparserutils.h"
++#include "lumina_svg_core/recorder/exact_path.h"
++#include "lumina_svg_core/recorder/numeric.h"
++
++#include <array>
++#include <cctype>
++#include <cmath>
++#include <string_view>
++#include <utility>
+ 
+ namespace lunasvg {
+ 
++namespace recorder = lumina_svg_core::recorder;
++using recorder::appendExactMove;
++using recorder::appendExactLine;
++using recorder::appendExactEllipse;
++using recorder::parseExactTransform;
++
++namespace {
++
++bool parseExactLengthAttribute(const SVGElement* source, PropertyID property,
++                               LengthDirection direction,
++                               double defaultValue, bool required,
++                               double& value)
++{
++    recorder::ExactLengthUnits units;
++    if(!recorder::parseExactLength(source->getAttribute(property),
++            defaultValue, required, value, units))
++        return false;
++    if(units == recorder::ExactLengthUnits::Em)
++        value *= static_cast<double>(source->font_size());
++    else if(units == recorder::ExactLengthUnits::Ex)
++        value *= static_cast<double>(source->font_size()) / 2.0;
++    else if(units == recorder::ExactLengthUnits::Percent) {
++        const auto viewport = source->currentViewportSize();
++        double dimension = 0.0;
++        switch(direction) {
++        case LengthDirection::Horizontal: dimension = viewport.w; break;
++        case LengthDirection::Vertical: dimension = viewport.h; break;
++        case LengthDirection::Diagonal:
++            dimension = std::hypot(static_cast<double>(viewport.w),
++                                   static_cast<double>(viewport.h)) / std::sqrt(2.0);
++            break;
++        }
++        value *= dimension / 100.0;
++    }
++    return std::isfinite(value);
++}
++
++bool recordExactPrimitive(const SVGElement* source,
++                          PaintCommand& command,
++                          bool& containsArc,
++                          double& loweringPrecisionError)
++{
++    const auto read = [&](PropertyID property, double defaultValue,
++                          bool required, LengthDirection direction,
++                          double& value) {
++        return parseExactLengthAttribute(
++            source, property, direction, defaultValue, required, value);
++    };
++    if(source->id() == ElementID::Line) {
++        double x1 = 0;
++        double y1 = 0;
++        double x2 = 0;
++        double y2 = 0;
++        if(!read(PropertyID::X1, 0.0, false,
++                    LengthDirection::Horizontal, x1)
++                || !read(PropertyID::Y1, 0.0, false,
++                    LengthDirection::Vertical, y1)
++                || !read(PropertyID::X2, 0.0, false,
++                    LengthDirection::Horizontal, x2)
++                || !read(PropertyID::Y2, 0.0, false,
++                    LengthDirection::Vertical, y2))
++            return false;
++        appendExactMove(command, x1, y1);
++        appendExactLine(command, x2, y2);
++        return true;
++    }
++    if(source->id() == ElementID::Circle
++            || source->id() == ElementID::Ellipse) {
++        double centerX = 0;
++        double centerY = 0;
++        double radiusX = 0;
++        double radiusY = 0;
++        if(!read(PropertyID::Cx, 0.0, false,
++                    LengthDirection::Horizontal, centerX)
++                || !read(PropertyID::Cy, 0.0, false,
++                    LengthDirection::Vertical, centerY))
++            return false;
++        if(source->id() == ElementID::Circle) {
++            if(!read(PropertyID::R, 0.0, true,
++                    LengthDirection::Diagonal, radiusX))
++                return false;
++            radiusY = radiusX;
++        } else if(!read(PropertyID::Rx, 0.0, true,
++                    LengthDirection::Horizontal, radiusX)
++                || !read(PropertyID::Ry, 0.0, true,
++                    LengthDirection::Vertical, radiusY)) {
++            return false;
++        }
++        containsArc = true;
++        return appendExactEllipse(
++            command, centerX, centerY, radiusX, radiusY,
++            loweringPrecisionError);
++    }
++    if(source->id() == ElementID::Rect) {
++        double x = 0;
++        double y = 0;
++        double width = 0;
++        double height = 0;
++        double radiusX = 0;
++        double radiusY = 0;
++        const bool hasRadiusX = source->hasAttribute(PropertyID::Rx);
++        const bool hasRadiusY = source->hasAttribute(PropertyID::Ry);
++        if(!read(PropertyID::X, 0.0, false,
++                    LengthDirection::Horizontal, x)
++                || !read(PropertyID::Y, 0.0, false,
++                    LengthDirection::Vertical, y)
++                || !read(PropertyID::Width, 0.0, true,
++                    LengthDirection::Horizontal, width)
++                || !read(PropertyID::Height, 0.0, true,
++                    LengthDirection::Vertical, height)
++                || (hasRadiusX
++                    && !read(PropertyID::Rx, 0.0, true,
++                        LengthDirection::Horizontal, radiusX))
++                || (hasRadiusY
++                    && !read(PropertyID::Ry, 0.0, true,
++                        LengthDirection::Vertical, radiusY))
++                || !(width > 0.0 && height > 0.0))
++            return false;
++        return recorder::appendExactRect(
++            command, x, y, width, height, radiusX, radiusY,
++            hasRadiusX, hasRadiusY, containsArc, loweringPrecisionError);
++    }
++    if(source->id() == ElementID::Polyline
++            || source->id() == ElementID::Polygon) {
++        return recorder::recordExactPointList(
++            source->getAttribute(PropertyID::Points),
++            source->id() == ElementID::Polygon, command);
++    }
++    return false;
++}
++
++bool isExactPrimitiveSource(ElementID id)
++{
++    return id == ElementID::Line || id == ElementID::Circle
++        || id == ElementID::Ellipse || id == ElementID::Rect
++        || id == ElementID::Polyline || id == ElementID::Polygon;
++}
++
++bool recordExactSourcePath(const SVGElement* source,
++                           PaintCommand& command,
++                           bool& containsArc,
++                           double& loweringPrecisionError)
++{
++    if(source->id() == ElementID::Path)
++        return recorder::recordExactPath(source->getAttribute(PropertyID::D),
++                                        command, containsArc, loweringPrecisionError);
++    containsArc = false;
++    loweringPrecisionError = 0.0;
++    PaintCommand exact;
++    if(!recordExactPrimitive(source, exact, containsArc, loweringPrecisionError))
++        return false;
++    command.path_verbs = std::move(exact.path_verbs);
++    command.path_points = std::move(exact.path_points);
++    return true;
++}
++
++bool rejectRecorderComplexity(PaintCommandList* recorder,
++                              const SVGElement* source)
++{
++    if(recorder->complexity_exceeded)
++        return true;
++    recorder->complexity_exceeded = true;
++    if(source)
++        source->document()->addCapabilityIssue("unsupported_complexity");
++    return true;
++}
++
++} // namespace
++
++bool sourcePathMatchesRecordedFloat(
++    const SVGElement* source, const Path& path)
++{
++    if(source == nullptr)
++        return false;
++    PaintCommand exact;
++    bool containsArc = false;
++    double loweringPrecisionError = 0.0;
++    if(!recordExactSourcePath(
++            source, exact, containsArc, loweringPrecisionError))
++        return false;
++
++    PathIterator iterator(path);
++    std::array<Point, 3> points;
++    size_t verbIndex = 0;
++    size_t pointIndex = 0;
++    const auto pointMatches = [&](const Point& point) {
++        if(pointIndex >= exact.path_points.size())
++            return false;
++        const auto& exactPoint = exact.path_points[pointIndex++];
++        return exactPoint.x == static_cast<double>(point.x)
++            && exactPoint.y == static_cast<double>(point.y);
++    };
++    while(!iterator.isDone()) {
++        if(verbIndex >= exact.path_verbs.size())
++            return false;
++        const auto segment = iterator.currentSegment(points);
++        const auto expected = exact.path_verbs[verbIndex++];
++        if(segment == PathCommand::MoveTo) {
++            if(expected != PaintPathVerb::MoveTo || !pointMatches(points[0]))
++                return false;
++        } else if(segment == PathCommand::LineTo) {
++            if(expected != PaintPathVerb::LineTo || !pointMatches(points[0]))
++                return false;
++        } else if(segment == PathCommand::CubicTo) {
++            if(expected != PaintPathVerb::CubicTo
++                    || !pointMatches(points[0])
++                    || !pointMatches(points[1])
++                    || !pointMatches(points[2]))
++                return false;
++        } else if(expected != PaintPathVerb::Close) {
++            return false;
++        }
++        iterator.next();
++    }
++    return verbIndex == exact.path_verbs.size()
++        && pointIndex == exact.path_points.size();
++}
++
++PaintTransform recordingTransformFrom(const Transform& transform)
++{
++    const auto& matrix = transform.matrix();
++    return {
++        matrix.a, matrix.b, matrix.c,
++        matrix.d, matrix.e, matrix.f,
++    };
++}
++
++PaintTransform recordingLocalTransform(
++    const SVGElement* element, const Transform& localTransform)
++{
++    const auto fallback = recordingTransformFrom(localTransform);
++    if(element == nullptr || !element->isGraphicsElement()
++            || !element->hasAttribute(PropertyID::Transform))
++        return fallback;
++    // LunaSVG still uses this layout matrix for renderability and clipping.
++    // Propagate overflow so the kernel can reject the incomplete recording.
++    if(!std::isfinite(fallback.a) || !std::isfinite(fallback.b)
++            || !std::isfinite(fallback.c) || !std::isfinite(fallback.d)
++            || !std::isfinite(fallback.e) || !std::isfinite(fallback.f))
++        return fallback;
++    const auto* graphics = static_cast<const SVGGraphicsElement*>(element);
++    PaintTransform exactExplicit;
++    if(!parseExactTransform(
++            element->getAttribute(PropertyID::Transform), exactExplicit))
++        return fallback;
++    // Extract the layout contribution directly. A float inverse multiplied
++    // by its original matrix is already enough to perturb exact rotations.
++    return composeRecordingTransforms(
++        exactExplicit, recordingTransformFrom(graphics->contentTransform()));
++}
++
+ SVGBlendInfo::SVGBlendInfo(const SVGElement* element)
+     : m_clipper(element->clipper())
+     , m_masker(element->masker())
+     , m_opacity(element->opacity())
++    , m_recordingOpacity(element->recordingOpacity())
+ {
+ }
+ 
+@@ -27,6 +288,44 @@ bool SVGRenderState::hasCycleReference(const SVGElement* element) const
+ 
+ void SVGRenderState::beginGroup(const SVGBlendInfo& blendInfo)
+ {
++    if(m_recorder) {
++        if(m_recordingSuppressed)
++            return;
++        const double recordingOpacity = blendInfo.recordingOpacity();
++        if(recordingOpacity <= 0.0) {
++            m_recordingSuppressed = true;
++            return;
++        }
++        if(blendInfo.masker()) {
++            recordCapabilityIssue("unsupported_mask");
++            m_recordingSuppressed = true;
++        }
++        if(blendInfo.clipper() && blendInfo.clipper()->requiresMasking()) {
++            recordCapabilityIssue("unsupported_complex_clip");
++            m_recordingSuppressed = true;
++        }
++        if(m_recordingSuppressed)
++            return;
++        if(recordingOpacity < 1.0) {
++            m_recordedGroupStart = m_recorder->commands.size();
++            recordBoundary(
++                PaintCommandKind::GroupBegin, m_element,
++                recordingOpacity);
++            m_recordedGroupBoundary =
++                m_recorder->commands.size() > m_recordedGroupStart;
++        }
++        if(blendInfo.clipper()) {
++            const auto commandCount = m_recorder->commands.size();
++            blendInfo.clipper()->applyClipPath(*this);
++            m_recordedClipBoundary = m_recorder->commands.size() > commandCount;
++            if(!m_recordedClipBoundary) {
++                recordCapabilityIssue("unsupported_empty_clip");
++                m_recordingSuppressed = true;
++            }
++        }
++        return;
++    }
++
+     auto requiresCompositing = blendInfo.requiresCompositing(m_mode);
+     if(requiresCompositing) {
+         auto boundingBox = m_currentTransform.mapRect(m_element->paintBoundingBox());
+@@ -43,6 +342,29 @@ void SVGRenderState::beginGroup(const SVGBlendInfo& blendInfo)
+ 
+ void SVGRenderState::endGroup(const SVGBlendInfo& blendInfo)
+ {
++    if(m_recorder) {
++        if(m_recordedClipBoundary)
++            recordBoundary(PaintCommandKind::ClipEnd);
++        if(m_recordedGroupBoundary) {
++            const auto begin = m_recorder->commands.begin()
++                + static_cast<std::ptrdiff_t>(m_recordedGroupStart + 1);
++            const bool hasPaint = std::any_of(
++                begin, m_recorder->commands.end(),
++                [](const PaintCommand& command) {
++                    return command.kind == PaintCommandKind::Fill
++                        || command.kind == PaintCommandKind::Stroke;
++                });
++            if(hasPaint) {
++                recordBoundary(
++                    PaintCommandKind::GroupEnd, m_element,
++                    blendInfo.recordingOpacity());
++            } else {
++                m_recorder->commands.resize(m_recordedGroupStart);
++            }
++        }
++        return;
++    }
++
+     if(m_canvas == m_parent->canvas()) {
+         m_canvas->restore();
+         return;
+@@ -58,4 +380,228 @@ void SVGRenderState::endGroup(const SVGBlendInfo& blendInfo)
+     m_parent->m_canvas->blendCanvas(*m_canvas, BlendMode::Src_Over, opacity);
+ }
+ 
++void SVGRenderState::recordCapabilityIssue(const std::string& reason,
++                                           const SVGElement* sourceElement)
++{
++    if(!m_recorder)
++        return;
++    auto source = sourceElement ? sourceElement : m_element;
++    if(source)
++        source->document()->addCapabilityIssue(reason);
++}
++
++bool SVGRenderState::recordDeferredCapabilities()
++{
++    if(!m_recorder || m_recordingSuppressed)
++        return false;
++    for(const auto* state = this; state != nullptr; state = state->parent()) {
++        const auto* element = state->element();
++        if(element == nullptr)
++            continue;
++        for(const auto& item : element->deferredCapabilities()) {
++            const auto& capability = item.second;
++            if(capability.reason.empty())
++                continue;
++            recordCapabilityIssue(capability.reason, element);
++            m_recordingSuppressed = true;
++        }
++    }
++    return !m_recordingSuppressed;
++}
++
++void SVGRenderState::recordBoundary(PaintCommandKind kind,
++                                    const SVGElement* sourceElement,
++                                    double groupOpacity)
++{
++    if(!m_recorder || m_recordingSuppressed)
++        return;
++    auto source = sourceElement ? sourceElement : m_element;
++    if(m_recorder->complexity_exceeded) {
++        rejectRecorderComplexity(m_recorder, source);
++        return;
++    }
++    PaintCommand command;
++    command.kind = kind;
++    command.transform = m_recordingTransform;
++    command.transform_coordinates_exact = true;
++    command.group_opacity = groupOpacity;
++    command.source_index = source ? source->sourceIndex() : -1;
++    command.source_kind = kind == PaintCommandKind::ClipEnd ? "clip_end" : "group";
++    m_recorder->commands.emplace_back(std::move(command));
++}
++
++void SVGRenderState::recordPath(PaintCommandKind kind, const Path& path,
++                                FillRule fillRule,
++                                const StrokeData* strokeData,
++                                const SVGElement* sourceElement)
++{
++    if(!m_recorder || m_recordingSuppressed)
++        return;
++    auto source = sourceElement ? sourceElement : m_element;
++    if(!source)
++        return;
++    if(m_recorder->complexity_exceeded) {
++        rejectRecorderComplexity(m_recorder, source);
++        return;
++    }
++    if(!m_canvas->hasSolidPaint()) {
++        recordCapabilityIssue("unsupported_paint_server", source);
++        return;
++    }
++
++    const double paintOpacity = kind == PaintCommandKind::Fill
++        ? source->recordingFillPaintOpacity()
++        : kind == PaintCommandKind::Stroke
++            ? source->recordingStrokePaintOpacity() : 1.0;
++    const bool hasPartialAlpha = paintOpacity > 0.0
++        && paintOpacity < 1.0;
++    const auto& color = m_canvas->solidPaint();
++    if(paintOpacity <= 0.0)
++        return;
++    if(!recordDeferredCapabilities())
++        return;
++    PaintCommand command;
++    command.kind = kind;
++    command.transform = m_recordingTransform;
++    command.rgba = {{color.red(), color.green(), color.blue(), color.alpha()}};
++    command.fill_rule = fillRule == FillRule::EvenOdd
++        ? PaintFillRule::EvenOdd : PaintFillRule::NonZero;
++    command.has_partial_alpha = hasPartialAlpha;
++    command.paint_opacity = paintOpacity;
++    command.source_index = source->sourceIndex();
++    command.relative_path_operation_count = source->relativePathOperationCount();
++    command.transform_operation_count = m_transformOperationCount;
++    command.path_input_precision_error = source->relativePathPrecisionError();
++    command.path_input_precision_error_x = source->relativePathPrecisionErrorX();
++    command.path_input_precision_error_y = source->relativePathPrecisionErrorY();
++    command.source_has_lowered_curve = source->sourceHasLoweredCurve();
++    bool exactPathContainsArc = false;
++    double exactPathLoweringPrecisionError = 0.0;
++    const bool recordedExactSourcePath = recordExactSourcePath(
++        source, command, exactPathContainsArc,
++        exactPathLoweringPrecisionError);
++    if(!recordedExactSourcePath && isExactPrimitiveSource(source->id())) {
++        recordCapabilityIssue("unsupported_input_precision", source);
++        return;
++    }
++    command.path_coordinates_exact = recordedExactSourcePath;
++    command.transform_coordinates_exact = true;
++    if(recordedExactSourcePath) {
++        command.path_input_precision_error = 0;
++        command.path_input_precision_error_x = 0;
++        command.path_input_precision_error_y = 0;
++        command.path_lowering_precision_error =
++            exactPathLoweringPrecisionError;
++        command.source_has_lowered_curve = exactPathContainsArc;
++    }
++    if(source->id() == ElementID::Rect) {
++        const auto sourceFillBounds = source->fillBoundingBox();
++        const auto magnitudeUpperBound = [](float value) {
++            const double magnitude = std::abs(static_cast<double>(value));
++            const double upward = std::abs(
++                static_cast<double>(std::nextafter(
++                    value, std::numeric_limits<float>::infinity()))
++                - value);
++            const double downward = std::abs(
++                static_cast<double>(value)
++                - std::nextafter(
++                    value, -std::numeric_limits<float>::infinity()));
++            return magnitude + 4.0 * std::max(upward, downward);
++        };
++        command.source_fill_area_upper_bound =
++            magnitudeUpperBound(sourceFillBounds.w)
++            * magnitudeUpperBound(sourceFillBounds.h);
++    }
++    command.stroke_direction_input_ambiguous =
++        !recordedExactSourcePath && source->strokeDirectionInputAmbiguous();
++    command.isolated_stroke_direction_input_ambiguous =
++        !recordedExactSourcePath
++        && source->isolatedStrokeDirectionInputAmbiguous();
++    command.transform_linear_precision_error = 0;
++    command.transform_translation_precision_error = 0;
++    command.source_kind = kind == PaintCommandKind::Stroke ? "stroke"
++        : kind == PaintCommandKind::ClipBegin ? "clip" : "fill";
++
++    const auto& declaredSubpaths = source->sourceSubpathAreaPotential();
++    const bool defaultAreaPotential = !source->fillBoundingBox().isEmpty();
++    size_t sourceSubpathIndex = 0;
++
++    if(strokeData) {
++        auto vectorEffect = std::string_view(
++            source->getAttribute(PropertyID::Vector_Effect));
++        stripLeadingAndTrailingSpaces(vectorEffect);
++        command.non_scaling_stroke = vectorEffect == "non-scaling-stroke";
++        command.stroke.width = strokeData->recordingLineWidth();
++        command.stroke.miter_limit = strokeData->recordingMiterLimit();
++        command.stroke.dash_offset = strokeData->recordingDashOffset();
++        command.stroke.line_cap = static_cast<PaintLineCap>(strokeData->lineCap());
++        command.stroke.line_join = static_cast<PaintLineJoin>(strokeData->lineJoin());
++        const auto& dashArray = strokeData->recordingDashArray();
++        command.stroke.dash_array.assign(
++            dashArray.begin(), dashArray.end());
++        m_recorder->recorded_dash_value_count += dashArray.size();
++    }
++
++    if(recordedExactSourcePath) {
++        m_recorder->recorded_path_verb_count += command.path_verbs.size();
++        m_recorder->recorded_path_point_count += command.path_points.size();
++        for(const auto verb : command.path_verbs) {
++            if(verb != PaintPathVerb::MoveTo)
++                continue;
++            command.source_subpath_area_potential.push_back(
++                sourceSubpathIndex < declaredSubpaths.size()
++                    ? declaredSubpaths[sourceSubpathIndex]
++                    : static_cast<uint8_t>(defaultAreaPotential));
++            ++sourceSubpathIndex;
++        }
++    } else {
++        PathIterator iterator(path);
++        std::array<Point, 3> points;
++        while(!iterator.isDone()) {
++        auto pathCommand = iterator.currentSegment(points);
++        const size_t additionalPoints = pathCommand == PathCommand::CubicTo
++            ? 3 : pathCommand == PathCommand::Close ? 0 : 1;
++        if(m_recorder->recorded_path_verb_count
++                == std::numeric_limits<size_t>::max()) {
++            rejectRecorderComplexity(m_recorder, source);
++            return;
++        }
++        if(additionalPoints > std::numeric_limits<size_t>::max()
++                - m_recorder->recorded_path_point_count) {
++            rejectRecorderComplexity(m_recorder, source);
++            return;
++        }
++        ++m_recorder->recorded_path_verb_count;
++        m_recorder->recorded_path_point_count += additionalPoints;
++        switch(pathCommand) {
++        case PathCommand::MoveTo:
++            command.source_subpath_area_potential.push_back(
++                sourceSubpathIndex < declaredSubpaths.size()
++                    ? declaredSubpaths[sourceSubpathIndex]
++                    : static_cast<uint8_t>(defaultAreaPotential));
++            ++sourceSubpathIndex;
++            command.path_verbs.push_back(PaintPathVerb::MoveTo);
++            command.path_points.push_back({points[0].x, points[0].y});
++            break;
++        case PathCommand::LineTo:
++            command.path_verbs.push_back(PaintPathVerb::LineTo);
++            command.path_points.push_back({points[0].x, points[0].y});
++            break;
++        case PathCommand::CubicTo:
++            command.path_verbs.push_back(PaintPathVerb::CubicTo);
++            command.path_points.push_back({points[0].x, points[0].y});
++            command.path_points.push_back({points[1].x, points[1].y});
++            command.path_points.push_back({points[2].x, points[2].y});
++            break;
++        case PathCommand::Close:
++            command.path_verbs.push_back(PaintPathVerb::Close);
++            break;
++        }
++            iterator.next();
++        }
++    }
++
++    m_recorder->commands.emplace_back(std::move(command));
++}
++
+ } // namespace lunasvg
+diff --git a/source/svgrenderstate.h b/source/svgrenderstate.h
+index 1e0d434..ad3783d 100644
+--- a/source/svgrenderstate.h
++++ b/source/svgrenderstate.h
+@@ -2,9 +2,22 @@
+ #define LUNASVG_SVGRENDERSTATE_H
+ 
+ #include "svgelement.h"
++#include "lumina_svg_core/recorder/transform.h"
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <limits>
+ 
+ namespace lunasvg {
+ 
++PaintTransform recordingTransformFrom(const Transform& transform);
++PaintTransform recordingLocalTransform(
++    const SVGElement* element, const Transform& localTransform);
++using lumina_svg_core::recorder::composeRecordingTransforms;
++bool sourcePathMatchesRecordedFloat(
++    const SVGElement* source, const Path& path);
++
+ enum class SVGRenderMode {
+     Painting,
+     Clipping
+@@ -15,28 +28,48 @@ public:
+     explicit SVGBlendInfo(const SVGElement* element);
+     SVGBlendInfo(const SVGClipPathElement* clipper, const SVGMaskElement* masker, float opacity)
+         : m_clipper(clipper), m_masker(masker), m_opacity(opacity)
++        , m_recordingOpacity(opacity)
+     {}
+ 
+     bool requiresCompositing(SVGRenderMode mode) const;
+     const SVGClipPathElement* clipper() const { return m_clipper; }
+     const SVGMaskElement* masker() const { return m_masker; }
+     float opacity() const { return m_opacity; }
++    double recordingOpacity() const { return m_recordingOpacity; }
+ 
+ private:
+     const SVGClipPathElement* m_clipper;
+     const SVGMaskElement* m_masker;
+     const float m_opacity;
++    const double m_recordingOpacity;
+ };
+ 
+ class SVGRenderState {
+ public:
+     SVGRenderState(const SVGElement* element, const SVGRenderState& parent, const Transform& localTransform)
++        : SVGRenderState(
++            element, parent, localTransform, parent.mode())
++    {}
++
++    SVGRenderState(const SVGElement* element, const SVGRenderState& parent,
++                   const Transform& localTransform, SVGRenderMode mode)
+         : m_element(element), m_parent(&parent), m_currentTransform(parent.currentTransform() * localTransform)
+-        , m_mode(parent.mode()), m_canvas(parent.canvas())
++        , m_mode(mode), m_canvas(parent.canvas()), m_recorder(parent.recorder())
++        , m_recordingTransform(composeRecordingTransforms(
++            parent.recordingTransform(),
++            recordingLocalTransform(element, localTransform)))
++        , m_transformOperationCount(combinedTransformOperationCount(element, &parent, localTransform))
++        , m_transformLinearPrecisionError(combinedLinearPrecisionError(element, &parent, localTransform))
++        , m_transformTranslationPrecisionError(combinedTranslationPrecisionError(element, &parent, localTransform))
++        , m_recordingSuppressed(parent.recordingSuppressed())
+     {}
+ 
+-    SVGRenderState(const SVGElement* element, const SVGRenderState* parent, const Transform& currentTransform, SVGRenderMode mode, std::shared_ptr<Canvas> canvas)
+-        : m_element(element), m_parent(parent), m_currentTransform(currentTransform), m_mode(mode), m_canvas(std::move(canvas))
++    SVGRenderState(const SVGElement* element, const SVGRenderState* parent, const Transform& currentTransform, SVGRenderMode mode, std::shared_ptr<Canvas> canvas, PaintCommandList* recorder = nullptr)
++        : m_element(element), m_parent(parent), m_currentTransform(currentTransform), m_mode(mode), m_canvas(std::move(canvas)), m_recorder(recorder)
++        , m_recordingTransform(recordingTransformFrom(currentTransform))
++        , m_transformOperationCount(combinedTransformOperationCount(element, parent, currentTransform))
++        , m_transformLinearPrecisionError(combinedLinearPrecisionError(element, parent, currentTransform))
++        , m_transformTranslationPrecisionError(combinedTranslationPrecisionError(element, parent, currentTransform))
+     {}
+ 
+     Canvas& operator*() const { return *m_canvas; }
+@@ -45,8 +78,14 @@ public:
+     const SVGElement* element() const { return m_element; }
+     const SVGRenderState* parent() const { return m_parent; }
+     const Transform& currentTransform() const { return m_currentTransform; }
++    const PaintTransform& recordingTransform() const { return m_recordingTransform; }
+     const SVGRenderMode mode() const { return m_mode; }
+     const std::shared_ptr<Canvas>& canvas() const { return m_canvas; }
++    PaintCommandList* recorder() const { return m_recorder; }
++    bool recordingSuppressed() const { return m_recordingSuppressed; }
++    uint32_t transformOperationCount() const { return m_transformOperationCount; }
++    double transformLinearPrecisionError() const { return m_transformLinearPrecisionError; }
++    double transformTranslationPrecisionError() const { return m_transformTranslationPrecisionError; }
+ 
+     Rect fillBoundingBox() const { return m_element->fillBoundingBox(); }
+     Rect paintBoundingBox() const { return m_element->paintBoundingBox(); }
+@@ -55,13 +94,104 @@ public:
+ 
+     void beginGroup(const SVGBlendInfo& blendInfo);
+     void endGroup(const SVGBlendInfo& blendInfo);
++    void recordPath(PaintCommandKind kind, const Path& path, FillRule fillRule,
++                    const StrokeData* strokeData = nullptr,
++                    const SVGElement* sourceElement = nullptr);
++    void recordBoundary(PaintCommandKind kind,
++                        const SVGElement* sourceElement = nullptr,
++                        double groupOpacity = 1.0);
++    void recordCapabilityIssue(const std::string& reason,
++                               const SVGElement* sourceElement = nullptr);
++    bool recordDeferredCapabilities();
+ 
+ private:
++    static double linearMagnitude(const Transform& transform)
++    {
++        const auto& matrix = transform.matrix();
++        return std::max(
++            std::abs(static_cast<double>(matrix.a))
++                + std::abs(static_cast<double>(matrix.c)),
++            std::abs(static_cast<double>(matrix.b))
++                + std::abs(static_cast<double>(matrix.d)));
++    }
++
++    static double translationMagnitude(const Transform& transform)
++    {
++        const auto& matrix = transform.matrix();
++        return std::max(
++            std::abs(static_cast<double>(matrix.e)),
++            std::abs(static_cast<double>(matrix.f)));
++    }
++
++    static double combinedLinearPrecisionError(
++        const SVGElement* element, const SVGRenderState* parent,
++        const Transform& localTransform)
++    {
++        const double parentError = parent
++            ? parent->transformLinearPrecisionError() : 0;
++        const double localError = element
++            ? element->transformLinearPrecisionError() : 0;
++        const double parentMagnitude = parent
++            ? linearMagnitude(parent->currentTransform()) : 1;
++        const double localMagnitude = linearMagnitude(localTransform);
++        return parentError * localMagnitude
++            + localError * parentMagnitude
++            + parentError * localError;
++    }
++
++    static double combinedTranslationPrecisionError(
++        const SVGElement* element, const SVGRenderState* parent,
++        const Transform& localTransform)
++    {
++        const double parentLinearError = parent
++            ? parent->transformLinearPrecisionError() : 0;
++        const double parentTranslationError = parent
++            ? parent->transformTranslationPrecisionError() : 0;
++        const double localLinearError = element
++            ? element->transformLinearPrecisionError() : 0;
++        const double localTranslationError = element
++            ? element->transformTranslationPrecisionError() : 0;
++        const double parentMagnitude = parent
++            ? linearMagnitude(parent->currentTransform()) : 1;
++        const double localTranslation = translationMagnitude(localTransform);
++        return parentTranslationError
++            + parentMagnitude * localTranslationError
++            + parentLinearError * localTranslation
++            + parentLinearError * localTranslationError
++            + localLinearError * localTranslation;
++    }
++
++    static uint32_t combinedTransformOperationCount(
++        const SVGElement* element, const SVGRenderState* parent,
++        const Transform& localTransform)
++    {
++        uint64_t count = parent ? parent->transformOperationCount() : 0;
++        if(element)
++            count += element->transformOperationCount();
++        const auto& matrix = localTransform.matrix();
++        const bool nonIdentity = matrix.a != 1.f || matrix.b != 0.f
++            || matrix.c != 0.f || matrix.d != 1.f
++            || matrix.e != 0.f || matrix.f != 0.f;
++        if(nonIdentity && (!element || element->transformOperationCount() == 0))
++            ++count;
++        return static_cast<uint32_t>(std::min<uint64_t>(
++            count, std::numeric_limits<uint32_t>::max()));
++    }
++
+     const SVGElement* m_element;
+     const SVGRenderState* m_parent;
+     const Transform m_currentTransform;
+     const SVGRenderMode m_mode;
+     std::shared_ptr<Canvas> m_canvas;
++    PaintCommandList* m_recorder{nullptr};
++    PaintTransform m_recordingTransform;
++    uint32_t m_transformOperationCount{0};
++    double m_transformLinearPrecisionError{0};
++    double m_transformTranslationPrecisionError{0};
++    bool m_recordingSuppressed{false};
++    bool m_recordedClipBoundary{false};
++    bool m_recordedGroupBoundary{false};
++    size_t m_recordedGroupStart{0};
+ };
+ 
+ } // namespace lunasvg
