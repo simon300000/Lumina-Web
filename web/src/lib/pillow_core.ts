@@ -88,7 +88,9 @@ export function withBombWarningAsError<T>(body: () => T): T {
 }
 
 /** Image._decompression_bomb_check(); call it before allocating pixels. */
-export function decompressionBombCheck(width: number, height: number, errorOnly = false): void {
+export function decompressionBombCheck(
+  width: number, height: number, errorOnly = false, warningIsError = bombWarningIsError,
+): void {
   const pixels = BigInt(Math.max(1, width)) * BigInt(Math.max(1, height));
   if (pixels > 2n * BigInt(MAX_IMAGE_PIXELS)) {
     throw new DecompressionBombError(
@@ -96,7 +98,7 @@ export function decompressionBombCheck(width: number, height: number, errorOnly 
         'could be decompression bomb DOS attack.',
     );
   }
-  if (!errorOnly && bombWarningIsError && pixels > BigInt(MAX_IMAGE_PIXELS)) {
+  if (!errorOnly && warningIsError && pixels > BigInt(MAX_IMAGE_PIXELS)) {
     throw new DecompressionBombWarning(
       `Image size (${pixels} pixels) exceeds limit of ${MAX_IMAGE_PIXELS} pixels, ` +
         'could be decompression bomb DOS attack.',

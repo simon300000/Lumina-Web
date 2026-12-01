@@ -3,9 +3,7 @@
 // Ported from Image.open() in Pillow 13.0.0 src/PIL/Image.py
 // (MIT-CMU, https://github.com/python-pillow/Pillow).
 
-import {
-  EOFError, IndexError, KeyError, PySyntaxError, PyTypeError, StructError, UnidentifiedImageError,
-} from '../engine/errors.ts';
+import { IndexError, PySyntaxError, PyTypeError, StructError, UnidentifiedImageError } from '../engine/errors.ts';
 import { initImageCodec } from '../wasm/imagecodec.ts';
 import { decompressionBombCheck } from './pillow_core.ts';
 import type { ImagePlugin } from './pillow_file.ts';
@@ -17,39 +15,122 @@ import { tiffPlugin } from './pillow_tiff.ts';
 
 export { initImageCodec };
 
-const plugins: ImagePlugin[] = [bmpPlugin, gifPlugin, jpegPlugin, pngPlugin, tiffPlugin, webpPlugin];
+/**
+ * Pillow's order when the first file that the process opens is opened from bytes: HEIF, which the product
+ * registers at the start, and then the plugins of preinit() and init(). Other orders are not implemented.
+ */
+const ORDER = [
+  'HEIF', 'BMP', 'DIB', 'GIF', 'JPEG', 'PPM', 'PNG', 'AVIF', 'BLP', 'BUFR', 'CUR', 'PCX', 'DCX', 'DDS', 'EPS',
+  'FITS', 'FLI', 'FTEX', 'GBR', 'GRIB', 'HDF5', 'JPEG2000', 'ICNS', 'ICO', 'IM', 'IMT', 'IPTC', 'MCIDAS', 'MPEG',
+  'TIFF', 'MSP', 'PCD', 'PIXAR', 'PSD', 'QOI', 'SGI', 'SPIDER', 'SUN', 'TGA', 'WEBP', 'WMF', 'XBM', 'XPM',
+  'XVTHUMB',
+];
 
-/** Image.register_open(), for formats such as HEIF. Registering a format again replaces it. */
-export function registerImagePlugin(plugin: ImagePlugin): void {
-  const index = plugins.findIndex((p) => p.format === plugin.format);
-  if (index < 0) plugins.push(plugin);
-  else plugins[index] = plugin;
+const plugins: ImagePlugin[] = [];
+
+/** Plugins with formats that are not in the list come last. */
+function position(plugin: ImagePlugin): number {
+  const index = ORDER.indexOf(plugin.format.toUpperCase());
+  return index < 0 ? ORDER.length : index;
 }
 
-// ImageFile.__init__() turns these into SyntaxError; Image.open() then tries the next format.
-const NOT_THIS_FORMAT = [PySyntaxError, IndexError, PyTypeError, KeyError, EOFError, StructError];
+/**
+ * Image.register_open(). The order of the calls does not matter (see ORDER). Registering a format again
+ * replaces it.
+ */
+export function registerImagePlugin(plugin: ImagePlugin): void {
+  const index = plugins.findIndex((p) => p.format === plugin.format);
+  if (index >= 0) plugins[index] = plugin;
+  else plugins.push(plugin);
+  plugins.sort((a, b) => position(a) - position(b));
+}
+
+for (const plugin of [bmpPlugin, gifPlugin, jpegPlugin, pngPlugin, tiffPlugin, webpPlugin]) registerImagePlugin(plugin);
+
+/** The errors after which Image.open() tries the next plugin. initImageFile() makes some others SyntaxError. */
+function isNotThisFormat(error: unknown): boolean {
+  return (
+    error instanceof PySyntaxError || error instanceof IndexError || error instanceof PyTypeError ||
+    error instanceof StructError
+  );
+}
+
+/** Runs one step of Image.open(). Returns undefined if the next plugin is to be tried. */
+function step<T>(run: () => T): T | undefined {
+  try {
+    return run();
+  } catch (error) {
+    if (isNotThisFormat(error)) return undefined;
+    throw error;
+  }
+}
+
+const accepts = (plugin: ImagePlugin, prefix: Uint8Array): boolean =>
+  step(() => plugin.accept === null || plugin.accept(prefix)) ?? false;
+
+const isReady = (plugin: ImagePlugin, bytes: Uint8Array): boolean => !plugin.ready || plugin.ready(bytes);
+
+function unidentified(filename: string | undefined): UnidentifiedImageError {
+  const name = filename === undefined ? '<_io.BytesIO object>' : pyRepr(filename);
+  return new UnidentifiedImageError(`cannot identify image file ${name}`);
+}
+
+export interface OpenOptions {
+  /** Only appears in the error message. */
+  filename?: string;
+  /**
+   * Raises DecompressionBombWarning, as `warnings.simplefilter("error", Image.DecompressionBombWarning)` does.
+   * Do not call openImageAsync() inside withBombWarningAsError(), which ends at the first `await`.
+   */
+  bombWarningIsError?: boolean;
+}
+
+/**
+ * Image.open(BytesIO(bytes)) for all formats. It loads the modules of a plugin only when Pillow would open the
+ * file with it. An error of this loading is thrown unchanged, and the next call tries again. Otherwise like
+ * `openImage()`. Call `await initImageCodec()` first.
+ */
+export async function openImageAsync(bytes: Uint8Array, options: OpenOptions = {}): Promise<Image> {
+  const { filename, bombWarningIsError = false } = options;
+  const prefix = bytes.subarray(0, 16);
+  for (const plugin of [...plugins]) {
+    if (!accepts(plugin, prefix)) continue;
+    // Not inside step(): no error of the loading says anything about the file.
+    if (!isReady(plugin, bytes)) await plugin.prepare!(bytes);
+    const image = step(() => {
+      const opened = plugin.open(bytes);
+      decompressionBombCheck(opened.width, opened.height, false, bombWarningIsError);
+      return opened;
+    });
+    if (image) return image;
+  }
+  throw unidentified(filename);
+}
 
 /**
  * Image.open(BytesIO(bytes)), or Image.open(filename) when `filename` is given; it only appears in the
  * error message. Call `await initImageCodec()` first. Reads the header and checks the size limit.
  * Do not change `bytes` before the pixels are loaded.
+ *
+ * Only use this function if the modules for the file are certainly loaded, for example for PNG data that the
+ * program has made. Otherwise use `openImageAsync()`. If a module is missing, this function throws an
+ * internal error, which is not a Python error, and does not try other plugins.
  */
 export function openImage(bytes: Uint8Array, filename?: string): Image {
   const prefix = bytes.subarray(0, 16);
   for (const plugin of plugins) {
-    if (!plugin.accept(prefix)) continue;
-    let image: Image;
-    try {
-      image = plugin.open(bytes);
-    } catch (error) {
-      if (NOT_THIS_FORMAT.some((errorClass) => error instanceof errorClass)) continue;
-      throw error;
+    if (!accepts(plugin, prefix)) continue;
+    if (!isReady(plugin, bytes)) {
+      throw new Error(`The modules of the ${plugin.format} plugin are not loaded: use openImageAsync()`);
     }
-    decompressionBombCheck(image.width, image.height);
-    return image;
+    const image = step(() => {
+      const opened = plugin.open(bytes);
+      decompressionBombCheck(opened.width, opened.height);
+      return opened;
+    });
+    if (image) return image;
   }
-  const name = filename === undefined ? '<_io.BytesIO object>' : pyRepr(filename);
-  throw new UnidentifiedImageError(`cannot identify image file ${name}`);
+  throw unidentified(filename);
 }
 
 /** repr(str) for file names */
