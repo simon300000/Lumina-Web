@@ -13,17 +13,18 @@ case "$(uname -s)-$(uname -m)" in
   *) echo "Unsupported build host: $(uname -sm)" >&2; exit 1 ;;
 esac
 # env.sh must have set both, or rustup would install into the home directory.
+mkdir -p "$T/dl/rustup-tmp"; export TMPDIR="$T/dl/rustup-tmp"
 [ "$RUSTUP_HOME" = "$T/rustup" ] && [ "$CARGO_HOME" = "$T/cargo" ]
 
 if [ "$("$CARGO_HOME/bin/rustup" --version 2>/dev/null | cut -d' ' -f2)" != "$RUSTUP" ]; then
   # rustup-init decides what to do from its file name, so it has its own fixed directory.
   dir="$T/dl/rustup-$RUSTUP-$HOST"
-  mkdir -p "$dir/tmp"
+  mkdir -p "$dir"
   [ -f "$dir/rustup-init" ] || curl -fL --retry 3 -o "$dir/rustup-init" \
     "https://static.rust-lang.org/rustup/archive/$RUSTUP/$HOST/rustup-init"
   echo "$SHA  $dir/rustup-init" | shasum -a 256 -c - >/dev/null || { echo "checksum mismatch: $dir/rustup-init" >&2; exit 1; }
   chmod +x "$dir/rustup-init"
-  RUSTUP_INIT_SKIP_PATH_CHECK=yes TMPDIR="$dir/tmp" "$dir/rustup-init" -y --no-modify-path --profile minimal --default-toolchain none
+  RUSTUP_INIT_SKIP_PATH_CHECK=yes "$dir/rustup-init" -y --no-modify-path --profile minimal --default-toolchain none
 fi
 "$CARGO_HOME/bin/rustup" set auto-self-update disable
 "$CARGO_HOME/bin/rustup" toolchain install "$RUST" --profile minimal --target "$TARGET" --no-self-update
