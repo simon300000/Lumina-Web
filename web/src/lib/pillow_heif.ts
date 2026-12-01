@@ -7,7 +7,6 @@ import { type HeifFile, type HeifModule, isSupportedHeif, loadHeif, openHeif } f
 import type { Raster } from './pillow_core.ts';
 import { type ImagePlugin, initImageFile } from './pillow_file.ts';
 import { Image } from './pillow_image.ts';
-import { registerImagePlugin } from './pillow_open.ts';
 
 let heif: HeifModule | undefined;
 
@@ -56,6 +55,10 @@ class HeifImageFile extends Image {
   }
 }
 
+/**
+ * Product code must not register this plugin. All tasks of a Worker share one list of plugins, and upstream
+ * does not register HEIF in all of its processes, for example not in the vectorizer process.
+ */
 export const heifPlugin: ImagePlugin = {
   format: 'HEIF',
   accept: isSupportedHeif,
@@ -66,8 +69,3 @@ export const heifPlugin: ImagePlugin = {
     heif = await loadHeif();
   },
 };
-
-/** register_heif_opener(), for modules where upstream calls it. It does not load libheif. */
-export function registerHeifOpener(): void {
-  registerImagePlugin(heifPlugin);
-}
