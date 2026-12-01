@@ -55,6 +55,7 @@ export interface ColorMapping {
   pixel_count: number;
 }
 
+const INT64_MIN = -(2n ** 63n);
 const INT64_MAX = 2n ** 63n - 1n;
 
 const int64 = (value: bigint) => BigInt.asIntN(64, value);
@@ -64,7 +65,7 @@ function toInt64(value: number | bigint): bigint {
   if (typeof value === "bigint") return int64(value);
   if (Number.isNaN(value)) return 0n;
   if (value >= 2 ** 63) return INT64_MAX;
-  if (value <= -(2 ** 63)) return -(2n ** 63n);
+  if (value <= -(2 ** 63)) return INT64_MIN;
   return BigInt(Math.trunc(value));
 }
 
@@ -155,7 +156,7 @@ function nearestRow({ data, shape }: RecipeArray): (rgb: readonly Int[]) => numb
 
   return (rgb) => {
     for (const value of rgb) {
-      if (value > INT64_MAX) throw new OverflowError("Python int too large to convert to C long");
+      if (value > INT64_MAX || value < INT64_MIN) throw new OverflowError("Python int too large to convert to C long");
     }
     if (rows === 0) throw new ValueError("attempt to get argmin of an empty sequence");
     let best = 0;
