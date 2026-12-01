@@ -59,9 +59,8 @@
 //   including lossy JPEG files. Failed files stay E failures. HEIC/HEIF is not covered (no plugin).
 //
 // Not covered until other modules are in main, and to be reported as unfinished: boundary geometry
-// (GEOS), Trimesh/Scene and export parts (threemf), source_kind (config.ts), the statistics of
-// height maps and validate_output=True (np_reduce, fsum), and the wire mask and image decoding
-// (OpenCV/codec WASM). Their references are already in the fixtures.
+// (GEOS), Trimesh/Scene and export parts (threemf), source_kind (config.ts), and HEIC/HEIF height
+// maps (a Pillow plugin). hifi_large has references, but its arrays are not in Git.
 import { describe, expect, it } from "vitest";
 import { ReservedArrays } from "../../src/lib/reserve.ts";
 import {

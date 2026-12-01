@@ -1,15 +1,60 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// The wire mask and the steps of height maps against upstream. The rules are in rastermesh.test.ts.
-// These tests need build/wasm/opencv.
+// The wire mask and height maps against upstream. The rules are in rastermesh.test.ts.
+// These tests need build/wasm/opencv and build/wasm/imagecodec.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { checkAspectRatio, mapGrayscaleToHeight, resizeToTarget, toGrayscale } from "../../src/core/heightmap_loader.ts";
+import { checkAspectRatio, loadAndProcess, loadAndValidate } from "../../src/core/heightmap_loader.ts";
 import { extractWireframeMask } from "../../src/core/pipeline/processing_ops/wireframe_extractor.ts";
-import { IMREAD_UNCHANGED, loadOpenCV } from "../../src/wasm/opencv.ts";
+import { openFileWriter } from "../../src/engine/storage.ts";
+import { Cv2Error, loadOpenCV } from "../../src/wasm/opencv.ts";
 import { Fixture, type Json } from "./rastermesh_support.ts";
 
 const images = new Fixture("images");
+const formats = new Fixture("formats");
 const cv = await loadOpenCV();
+
+/** Copy a file of the fixtures to the storage of the engine, unless it does not exist. */
+async function store(folder: string, file: string): Promise<string> {
+  const path = `${folder}/${file}`;
+  if (file === "absent.png") return path;
+  const writer = await openFileWriter(path);
+  writer.write(new Uint8Array(readFileSync(new URL(`../../../tests/fixtures/rastermesh/${path}`, import.meta.url))));
+  await writer.close();
+  return path;
+}
+
+/** Only the path of the OpenCV build may differ. */
+const withoutBuildPath = (text: string | null): string | null =>
+  text && text.replace(/(OpenCV\(5\.1\.0\) )\S*(?=modules\/)/, "$1");
+
+function expectSameText(actual: Json, expected: Json, folder: string): void {
+  expect([actual.success, actual.warnings]).toEqual([expected.success, expected.warnings]);
+  expect(withoutBuildPath(actual.error)).toBe(withoutBuildPath(expected.error?.replaceAll("<heightmaps>", folder) ?? null));
+}
+
+async function expectValidation(path: string, entry: Json, fixture: Fixture): Promise<void> {
+  const expected = entry.result;
+  const actual = await loadAndValidate(path, cv);
+  expectSameText(actual, expected, path.split("/")[0]);
+  expect(actual.original_size).toEqual(expected.original_size);
+  for (const key of ["grayscale", "thumbnail"] as const) {
+    const image = actual[key];
+    if (expected[key] === null) expect(image).toBeNull();
+    else fixture.expectArray(image!.data, [image!.height, image!.width], expected[key]);
+  }
+}
+
+async function expectHeights(
+  path: string, [targetW, targetH]: number[], maxReliefHeight: number, baseThickness: number, entry: Json,
+  fixture: Fixture,
+): Promise<void> {
+  const expected = entry.result;
+  const actual = await loadAndProcess({ heightmapPath: path, targetW, targetH, maxReliefHeight, baseThickness }, cv);
+  expectSameText(actual, expected, path.split("/")[0]);
+  expect(actual.stats).toEqual(expected.stats);
+  if (expected.height_matrix === null) expect(actual.height_matrix).toBeNull();
+  else fixture.expectArray(actual.height_matrix!, [targetH, targetW], expected.height_matrix, "float32");
+}
 
 describe("images", () => {
   it("extracts wire masks", async () => {
@@ -21,32 +66,40 @@ describe("images", () => {
     }
   });
 
-  const readable: string[] = images.index.heightmaps
-    .filter((entry: Json) => entry.validate.result?.success).map((entry: Json) => entry.file);
-  it.each(readable)("decodes, resizes and maps %s", (file) => {
-    const entry = images.index.heightmaps.find((item: Json) => item.file === file);
-      const url = new URL(`../../../tests/fixtures/rastermesh/heightmaps/${file}`, import.meta.url);
-      const gray = toGrayscale(cv, cv.imdecode(new Uint8Array(readFileSync(url)), IMREAD_UNCHANGED)!);
-      const { grayscale, original_size } = entry.validate.result;
-      images.expectArray(gray.data, [gray.height, gray.width], grayscale);
-      expect([gray.width, gray.height]).toEqual(original_size);
-      for (const { target: [width, height], max, base, result } of entry.process) {
-        const warning = checkAspectRatio(gray.width, gray.height, width, height);
-        expect(warning === null || result.warnings[0] === warning).toBe(true);
-        const resized = resizeToTarget(cv, gray, width, height);
-        const heights = mapGrayscaleToHeight(resized.data, Math.max(max, base), base);
-        images.expectArray(heights, [height, width], result.height_matrix);
-      }
-    });
+  it.each(images.index.heightmaps as Json[])("loads the height map $file", async (entry) => {
+    const path = await store("heightmaps", entry.file);
+    await expectValidation(path, entry.validate, images);
+    for (const item of entry.process) await expectHeights(path, item.target, item.max, item.base, item, images);
+  });
 
-  it("checks aspect ratios", () => {
-    for (const { args, result, error } of images.index.aspect) {
-      const [a, b, c, d] = args;
-      // Every caller checks the target size before this division by zero.
-      if (error) expect(() => checkAspectRatio(a, b, c, d)).toThrow();
-      else expect(checkAspectRatio(a, b, c, d)).toBe(result);
+  it.each(formats.index.files as Json[])("loads the format of $file", async (entry) => {
+    const path = await store("heightmap_formats", entry.file);
+    await expectValidation(path, entry.validate, formats);
+    await expectHeights(path, [24, 20], 5, 1.2, entry.process, formats);
+  });
+
+  it("covers files that only Pillow can read", () => {
+    const files = formats.index.files.filter((entry: Json) => entry.opencv === null && entry.validate.result.success);
+    expect(files.map((entry: Json) => entry.file)).toEqual(["no_end.gif", "no_end.png"]);
+  });
+
+  it("fails for empty targets", async () => {
+    const path = await store("heightmap_formats", "palette.png");
+    for (const { target: [targetW, targetH], error, message } of formats.index.zero_target) {
+      const caught: Json = await loadAndProcess(
+        { heightmapPath: path, targetW, targetH, maxReliefHeight: 5, baseThickness: 1.2 }, cv,
+      ).then(() => null, (reason: unknown) => reason);
+      if (error === "error") expect(caught).toBeInstanceOf(Cv2Error);
+      else expect(caught.name).toBe(error);
+      expect(withoutBuildPath(caught.message)).toBe(withoutBuildPath(message));
     }
   });
 
-  it.todo("loads files, with thumbnails, HEIC/HEIF, errors, contrast warnings and average heights");
+  it("checks aspect ratios", () => {
+    for (const { args, result, error, message } of images.index.aspect) {
+      const [a, b, c, d] = args;
+      if (error) expect(() => checkAspectRatio(a, b, c, d)).toThrow(expect.objectContaining({ name: error, message }));
+      else expect(checkAspectRatio(a, b, c, d)).toBe(result);
+    }
+  });
 });

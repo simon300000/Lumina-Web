@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // S06 against upstream. The rules are in rastermesh.test.ts.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { type NdArray, buildLabeledSurfaceMesh } from "../../src/core/layered_meshing.ts";
 import {
@@ -8,6 +9,7 @@ import {
 } from "../../src/core/pipeline/s06_voxel_building.ts";
 import { TaskCancelled, taskCancellationScope } from "../../src/core/task_cancellation.ts";
 import { MemoryError } from "../../src/engine/errors.ts";
+import { openFileWriter } from "../../src/engine/storage.ts";
 import type { ImageArray } from "../../src/lib/types.ts";
 import { Fixture, type Json, MemoryTracker, expectResult } from "./rastermesh_support.ts";
 
@@ -37,12 +39,10 @@ function expectMetadata(metadata: BackingMetadata, entry: Json): void {
 const expectVolume = ({ data, shape, dtype }: LabelVolume, entry: Json): void =>
   voxels.expectArray(data, shape, entry, dtype);
 
-// Needs std() and mean() of np_reduce and the image decoders.
-const unfinished = ["relief_missing_heightmap"];
-
 describe("S06", () => {
-  it.each(Object.keys(voxels.index.cases).filter((name) => !unfinished.includes(name)))("builds %s", async (name) => {
-    const entry = voxels.index.cases[name];
+  it.each(Object.keys(voxels.index.cases))("builds %s", async (name) => {
+    // The storage of the engine only accepts paths like "data/missing.png".
+    const entry = JSON.parse(JSON.stringify(voxels.index.cases[name]).replaceAll("<data>", "data"));
     const ctx = context(entry.input);
     const tracker = new MemoryTracker();
     if (entry.error) {
@@ -69,11 +69,35 @@ describe("S06", () => {
     expect(tracker.used).toBe(ctx.full_matrix!.data.byteLength + min.data.byteLength + max.data.byteLength);
   });
 
-  it("does not hide missing heightmap support", async () => {
-    const entry = voxels.index.cases.relief_missing_heightmap;
-    await expect(run(context(entry.input))).rejects.toThrow("not in main yet");
+  // Upstream's heights of this file are the input of the relief, which has its own references below.
+  it("loads height maps", async () => {
+    const images = new Fixture("images");
+    const { process } = images.index.heightmaps.find((entry: Json) => entry.file === "gray.png");
+    const { target: [width, height], max, base, result } = process[0];
+    expect([width, height, max, base]).toEqual([24, 20, 5, 1.2]);
+    const writer = await openFileWriter("heightmaps/s06.png");
+    writer.write(new Uint8Array(readFileSync(
+      new URL("../../../tests/fixtures/rastermesh/heightmaps/gray.png", import.meta.url),
+    )));
+    await writer.close();
+    const ctx = context(voxels.index.cases.relief_missing_heightmap.input);
+    ctx.heightmap_path = "heightmaps/s06.png";
+    await run(ctx);
+    expect(ctx.error ?? null).toBeNull();
+    expect(ctx.heightmap_stats).toEqual(result.stats);
+    const { volume, metadata } = buildReliefVoxelMatrix({
+      matchedRgb: ctx.matched_rgb,
+      material: ctx.material_matrix,
+      solid: ctx.mask_solid,
+      colorHeightMap: {},
+      defaultHeight: base,
+      backingColorId: ctx.backing_color_id!,
+      heightMatrix: images.array(result.height_matrix).data as Float32Array,
+      layerHeightMm: ctx.layer_height_mm as number,
+    });
+    expect(ctx.full_matrix).toEqual(volume);
+    expect(ctx.backing_metadata).toEqual(metadata);
   });
-  it.todo("loads height maps");
 
   it("builds reliefs from height matrices", () => {
     for (const entry of voxels.index.relief_heights) {

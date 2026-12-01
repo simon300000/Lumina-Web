@@ -6,13 +6,34 @@
  * Load a grayscale heightmap and turn it into heights. Black (0) is the base thickness, white (255) is
  * the maximum relief height.
  *
- * Unfinished: the contrast check and the average height need NumPy's std() and mean(), and HEIC/HEIF
- * files need Pillow's decoder. None of these are in main yet, so loading a file fails explicitly.
+ * Files that OpenCV cannot decode are opened like in Pillow. To do: HEIC/HEIF works once its plugin is in
+ * main and registered (pillow_open.ts). Until then, such files are reported as unreadable.
  */
 
+import { getLogger } from "../api/structured_logging.ts";
+import { OSError, PyTypeError, ValueError, ZeroDivisionError } from "../engine/errors.ts";
+import { readFileBytes } from "../engine/storage.ts";
+import { mean, std } from "../lib/np_reduce.ts";
 import { rint } from "../lib/np_round.ts";
+import { initImageCodec, openImageAsync } from "../lib/pillow_open.ts";
+import { formatFixed } from "../lib/py_builtins.ts";
+import { floatRepr } from "../lib/python_json.ts";
 import type { ImageArray, NumberArray } from "../lib/types.ts";
-import { COLOR_BGR2GRAY, COLOR_RGBA2BGR, type OpenCV } from "../wasm/opencv.ts";
+import {
+  COLOR_BGR2GRAY, COLOR_RGB2BGR, COLOR_RGBA2BGR, Cv2Error, IMREAD_UNCHANGED, type OpenCV, loadOpenCV,
+} from "../wasm/opencv.ts";
+
+const log = getLogger("core.heightmap_loader");
+const THUMBNAIL_MAX_SIZE = 200;
+
+export interface HeightmapValidation {
+  success: boolean;
+  grayscale: ImageArray | null;
+  original_size: [width: number, height: number] | null;
+  thumbnail: ImageArray | null;
+  warnings: string[];
+  error: string | null;
+}
 
 export interface HeightmapStats {
   min_mm: number;
@@ -71,8 +92,7 @@ export function checkAspectRatio(
     return "[WARNING] ⚠️ Invalid dimensions: height cannot be zero for aspect-ratio check.";
   }
   const ratio = targetW / targetH;
-  // Upstream divides by zero here. Every caller checks the target size first.
-  if (ratio === 0) throw new Error("The target width must not be zero");
+  if (ratio === 0) throw new ZeroDivisionError("float division by zero");
   const deviation = Math.abs(heightmapW / heightmapH - ratio) / ratio;
   if (deviation <= 0.2) return null;
   return `⚠️ Aspect ratio deviation is ${formatPercent(deviation)}; this may distort relief details ` +
@@ -84,8 +104,91 @@ function formatPercent(value: number): string {
   return `${rint(value * 100)}%`;
 }
 
+/** Warn when the standard deviation is below 1. */
+function checkContrast(grayscale: ImageArray): string | null {
+  const value = std(grayscale.data);
+  if (value >= 1) return null;
+  return `[WARNING] Heightmap contrast is very low (std=${formatFixed(value, 2)}); relief effect may be weak.`;
+}
+
+/** Image.open(path).convert("RGB") as BGR, or null for the errors that upstream ignores. */
+async function decodeWithPillow(cv: OpenCV, bytes: Uint8Array, filename: string): Promise<ImageArray | null> {
+  await initImageCodec();
+  try {
+    const image = await openImageAsync(bytes, { filename });
+    return cv.cvtColor(image.convert("RGB").toUint8Array(), COLOR_RGB2BGR);
+  } catch (error) {
+    if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError) return null;
+    throw error;
+  }
+}
+
+/** Load a file as grayscale, with a thumbnail of at most 200 pixels. */
+export async function loadAndValidate(heightmapPath: string, cv?: OpenCV): Promise<HeightmapValidation> {
+  const failed = (details = ""): HeightmapValidation => ({
+    success: false, grayscale: null, original_size: null, thumbnail: null, warnings: [],
+    error: `无法读取高度图文件: ${heightmapPath}${details}`,
+  });
+  cv ??= await loadOpenCV();
+  let bytes: Uint8Array;
+  let image: ImageArray<NumberArray> | null;
+  try {
+    bytes = await readFileBytes(heightmapPath);
+    image = cv.imdecode(bytes, IMREAD_UNCHANGED);
+  } catch (error) {
+    if (error instanceof OSError || error instanceof ValueError || error instanceof Cv2Error) {
+      return failed(` (${error.message})`);
+    }
+    throw error;
+  }
+  image ??= await decodeWithPillow(cv, bytes, heightmapPath);
+  if (image === null) return failed();
+
+  const { width, height } = image;
+  log.debug("Heightmap image decoded");
+  const grayscale = toGrayscale(cv, image);
+  const largest = Math.max(height, width);
+  let thumbnail: ImageArray = { ...grayscale, data: grayscale.data.slice() };
+  if (largest > THUMBNAIL_MAX_SIZE) {
+    const scale = THUMBNAIL_MAX_SIZE / largest;
+    thumbnail = cv.resize(grayscale, [Math.max(1, Math.trunc(width * scale)), Math.max(1, Math.trunc(height * scale))]);
+  }
+  return { success: true, grayscale, original_size: [width, height], thumbnail, warnings: [], error: null };
+}
+
 /** Load a file and map it to heights (float32, in mm). */
-export async function loadAndProcess(_options: HeightmapOptions): Promise<HeightmapResult> {
-  // To do: decode with OpenCV (and Pillow for HEIC/HEIF), then use np_reduce for std() and mean().
-  throw new Error("Height maps need the shared NumPy reductions and image decoding, which are not in main yet");
+export async function loadAndProcess(options: HeightmapOptions, cv?: OpenCV): Promise<HeightmapResult> {
+  const { heightmapPath, targetW, targetH, baseThickness } = options;
+  let { maxReliefHeight } = options;
+  cv ??= await loadOpenCV();
+  const validated = await loadAndValidate(heightmapPath, cv);
+  if (!validated.success) {
+    return {
+      success: false, height_matrix: null, stats: null, warnings: validated.warnings, error: validated.error,
+    };
+  }
+  const warnings = [...validated.warnings];
+  const [width, height] = validated.original_size!;
+  const aspectWarning = checkAspectRatio(width, height, targetW, targetH);
+  if (aspectWarning !== null) warnings.push(aspectWarning);
+  const grayscale = resizeToTarget(cv, validated.grayscale!, targetW, targetH);
+  const contrastWarning = checkContrast(grayscale);
+  if (contrastWarning !== null) warnings.push(contrastWarning);
+  if (maxReliefHeight < baseThickness) {
+    warnings.push(
+      `WARNING: max_relief_height (${floatRepr(maxReliefHeight)}mm) < base_thickness ` +
+      `(${floatRepr(baseThickness)}mm), clamping to base_thickness`,
+    );
+    maxReliefHeight = baseThickness;
+  }
+
+  const heights = mapGrayscaleToHeight(grayscale.data, maxReliefHeight, baseThickness);
+  const stats = { min_mm: Infinity, max_mm: -Infinity, avg_mm: mean(heights) };
+  for (let index = 0; index < heights.length; index++) {
+    stats.min_mm = Math.min(stats.min_mm, heights[index]);
+    stats.max_mm = Math.max(stats.max_mm, heights[index]);
+  }
+  const [low, high, average] = [stats.min_mm, stats.max_mm, stats.avg_mm].map((value) => formatFixed(value, 2));
+  log.info(`高度图映射完成: min=${low}mm, max=${high}mm, avg=${average}mm`);
+  return { success: true, height_matrix: heights, stats, warnings, error: null };
 }
