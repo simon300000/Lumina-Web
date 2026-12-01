@@ -87,7 +87,10 @@ export function withBombWarningAsError<T>(body: () => T): T {
   }
 }
 
-/** Image._decompression_bomb_check(); call it before allocating pixels. */
+/**
+ * Image._decompression_bomb_check(); call it before allocating pixels. A warning goes to the console every
+ * time, while Python's default filters can hide repeated ones. `errorOnly` leaves out the warning.
+ */
 export function decompressionBombCheck(width: number, height: number, errorOnly = false): void {
   const pixels = BigInt(Math.max(1, width)) * BigInt(Math.max(1, height));
   if (pixels > 2n * BigInt(MAX_IMAGE_PIXELS)) {
@@ -96,11 +99,12 @@ export function decompressionBombCheck(width: number, height: number, errorOnly 
         'could be decompression bomb DOS attack.',
     );
   }
-  if (!errorOnly && bombWarningIsError && pixels > BigInt(MAX_IMAGE_PIXELS)) {
-    throw new DecompressionBombWarning(
+  if (!errorOnly && pixels > BigInt(MAX_IMAGE_PIXELS)) {
+    const message =
       `Image size (${pixels} pixels) exceeds limit of ${MAX_IMAGE_PIXELS} pixels, ` +
-        'could be decompression bomb DOS attack.',
-    );
+      'could be decompression bomb DOS attack.';
+    if (bombWarningIsError) throw new DecompressionBombWarning(message);
+    console.warn(`DecompressionBombWarning: ${message}`);
   }
 }
 
