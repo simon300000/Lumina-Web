@@ -17,7 +17,9 @@
  *
  * Each test uses a new directory below build/script-tests/ with a copy of the script. Commands that could
  * write are replaced by programs that record their arguments. The replacements of rm and mv do nothing else,
- * so no test can delete a file.
+ * so no test can delete a file. The others only write to absolute paths without ".." in the directory of the
+ * test case. For any other path they write nothing and fail, which stops the script. The script creates its
+ * output directory with mkdir before it writes anything else, so even a script without checks stops there.
  */
 import { spawnSync } from "node:child_process";
 import {
@@ -34,15 +36,29 @@ const DEFAULT_OUT = "build/wasm/opencv";
 const REVISION = /^OPENCV_REVISION=([0-9a-f]{40})$/m.exec(readFileSync(join(ROOT, SCRIPT_DIR, "build.sh"), "utf8"))![1];
 
 const RECORD = 'printf "%s" "$(basename "$0")" >> "$TEST_LOG"; for arg in "$@"; do printf "\\t%s" "$arg" >> "$TEST_LOG"; done; printf "\\n" >> "$TEST_LOG"';
+/** Stop unless every path argument is in the directory of the test case. */
+const ONLY_INSIDE = `for arg in "$@"; do
+  case "$arg" in
+    -*) ;;
+    */../*|*/..) echo "test: refused $arg" >&2; exit 97 ;;
+    "$TEST_CASE"/?*) ;;
+    *) echo "test: refused $arg" >&2; exit 97 ;;
+  esac
+done`;
 const COMMANDS: Record<string, string> = {
   rm: "", mv: "", patch: "/bin/cat > /dev/null", tar: "/bin/cat > /dev/null",
-  mkdir: 'exec /bin/mkdir "$@"', cp: 'exec /bin/cp "$@"',
+  mkdir: `${ONLY_INSIDE}\nexec /bin/mkdir "$@"`, cp: `${ONLY_INSIDE}\nexec /bin/cp "$@"`,
   emcc: "echo emcc-test",
   git: `case " $* " in *" rev-parse HEAD "*) echo ${REVISION} ;; esac`,
   cmake: "",
   // Creates what the script expects from CMake, in the directory after -B.
   emcmake: `while [ $# -gt 0 ]; do
   if [ "$1" = -B ]; then
+    case "$2" in
+      */../*|*/..) exit 97 ;;
+      "$TEST_CASE"/?*) ;;
+      *) exit 97 ;;
+    esac
     /bin/mkdir -p "$2/modules/core"
     echo mjs > "$2/opencv.mjs"; echo wasm > "$2/opencv.wasm"
   fi
@@ -120,6 +136,7 @@ class Checkout {
     const env: Record<string, string> = {
       PATH: `${join(this.tools, "bin")}:/usr/bin:/bin`,
       HOME: join(this.tools, "tmp"), TMPDIR: join(this.tools, "tmp"), TEST_LOG: join(this.tools, "log"),
+      TEST_CASE: join(this.base, "case"),
     };
     if (out !== undefined) env.LUMINA_OPENCV_OUT = out;
     const result = spawnSync("/bin/bash", [script], { cwd, env, encoding: "utf8" });
