@@ -6,10 +6,13 @@
 // be ended when the request is cancelled.
 import { OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
 import { readFileBytes, writeFile } from "../../engine/storage";
+import { registerHeifOpener } from "../../lib/pillow_heif";
 import { Image } from "../../lib/pillow_image";
-import { initImageCodec } from "../../lib/pillow_open";
+import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
 import { encodePng } from "../../lib/pillow_png";
 import { LibRawError, type LibRawModule, loadLibRaw, withRaw } from "../../wasm/libraw";
+
+registerHeifOpener();
 
 const RAW_UNREADABLE_DETAIL = "RAW 文件解码失败: 请重新上传有效的 RAW 图片，或先转换为 PNG/JPEG 后再试。";
 
@@ -40,21 +43,30 @@ export function decodeRawToPil(libraw: LibRawModule, data: Uint8Array): Image {
 }
 
 /**
- * The RAW part of `ensure_png_tempfile`. Returns the path of a PNG file, or null where upstream answers that
- * the file cannot be decoded. This is decided here, around the same steps as in upstream, and not from the
- * error of the task: when a decoder cannot be loaded, or a Worker or the pool fails, the file may be fine.
+ * The rest of `ensure_png_tempfile` after `decode`. Returns the path of a PNG file, or null where upstream
+ * answers that the file cannot be decoded. This is decided here, around the same steps as in upstream, and
+ * not from the error of the task: when a Worker or the pool fails, the file may be fine. Errors of loading a
+ * decoder are JavaScript errors, so they are never null either.
  */
-export async function workerRawToPng({ path }: { path: string }): Promise<string | null> {
-  const libraw = await loadLibRaw();
-  await initImageCodec();
+async function toPng(decode: () => Promise<Image>): Promise<string | null> {
   try {
-    let image = decodeRawToPil(libraw, await readFileBytes(path));
-    // The decoded image has no EXIF data, so _normalize_pil_orientation does nothing. LibRaw has already
-    // applied the orientation.
+    let image = (await decode()).exifTranspose(); // _normalize_pil_orientation
     if (image.mode !== "RGB") image = image.convert("RGB");
     return await writeFile(encodePng(image), ".png");
   } catch (error) {
     if (error instanceof OSError || error instanceof ValueError || error instanceof RuntimeError) return null;
     throw error;
   }
+}
+
+export async function workerRawToPng({ path }: { path: string }): Promise<string | null> {
+  const libraw = await loadLibRaw();
+  await initImageCodec();
+  return toPng(async () => decodeRawToPil(libraw, await readFileBytes(path)));
+}
+
+/** The content decides the format. libheif is only loaded for a file that the HEIF plugin accepts. */
+export async function workerHeicToPng({ path }: { path: string }): Promise<string | null> {
+  await initImageCodec();
+  return toPng(async () => openImageAsync(await readFileBytes(path), { filename: path }));
 }
