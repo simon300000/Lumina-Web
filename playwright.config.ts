@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
-// Firefox needs a folder in the home directory. Use a separate one, so that tests never touch the user's data.
-const firefoxHome = resolve(import.meta.dirname, "build/e2e-firefox-home");
-mkdirSync(firefoxHome, { recursive: true });
+// tools/e2e.sh gives this process and all browsers their own folders. Never run with the user's folders.
+const e2eDir = resolve(import.meta.dirname, "build/e2e");
+for (const name of ["HOME", "CFFIXED_USER_HOME", "TMPDIR"]) {
+  if (!process.env[name]?.startsWith(`${e2eDir}/`)) throw new Error(`${name} is not in ${e2eDir}. Use \`pnpm test:e2e\`.`);
+}
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -17,15 +18,7 @@ export default defineConfig({
   use: { trace: "retain-on-failure" },
   projects: [
     { name: "chromium", use: devices["Desktop Chrome"] },
-    {
-      name: "firefox",
-      use: {
-        ...devices["Desktop Firefox"],
-        launchOptions: {
-          env: { ...process.env, HOME: firefoxHome, CFFIXED_USER_HOME: firefoxHome } as Record<string, string>,
-        },
-      },
-    },
+    { name: "firefox", use: devices["Desktop Firefox"] },
     { name: "webkit", use: devices["Desktop Safari"] },
   ],
 });
