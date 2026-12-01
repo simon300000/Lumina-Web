@@ -69,6 +69,11 @@ target_compile_options(vectorizer PRIVATE -Wall -Wno-unknown-pragmas -Wno-unused
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include iterator>")
 target_link_libraries(vectorizer PRIVATE opencv_imgproc opencv_core ${JPEG_DIR}/lib/libjpeg.a)
 
+if(NV_PROFILE)
+  target_compile_definitions(vectorizer PRIVATE NV_STAGE_LOG=1)
+  target_link_options(vectorizer PRIVATE --profiling-funcs)
+endif()
+
 if(EMSCRIPTEN)
   set_target_properties(vectorizer PROPERTIES SUFFIX ".js")
   target_link_options(vectorizer PRIVATE

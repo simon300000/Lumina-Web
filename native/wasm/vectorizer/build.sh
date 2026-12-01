@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only
-# Builds the image-to-SVG module. Usage: build.sh [wasm|native|wasm-upstream]
+# Builds the image-to-SVG module. Usage: build.sh [wasm|native|wasm-upstream|wasm-profile]
 #   wasm           build/wasm/vectorizer/vectorizer.{js,wasm} (default)
 #   native         the same sources with this computer's default compiler options (shared library)
 #   wasm-upstream  wasm from the unmodified 0.2.0 sources, to test that our changes keep the output
+#   wasm-profile   wasm with function names that prints the time of each step (for measurements)
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
 cd "$root"; . tools/env.sh
@@ -32,8 +33,9 @@ fetch() { # name url sha256 destination
 case "$variant" in
   wasm) configure="emcmake cmake"; target=wasm; out=build/wasm/vectorizer ;;
   wasm-upstream) configure="emcmake cmake"; target=wasm; out=build/test/vectorizer-upstream ;;
+  wasm-profile) configure="emcmake cmake"; target=wasm; out=build/test/vectorizer-profile ;;
   native) configure=cmake; target=native; out=build/native/vectorizer ;;
-  *) echo "usage: build.sh [wasm|native|wasm-upstream]" >&2; exit 2 ;;
+  *) echo "usage: build.sh [wasm|native|wasm-upstream|wasm-profile]" >&2; exit 2 ;;
 esac
 deps="$root/build/deps/vectorizer-$target"; work="$root/build/deps/vectorizer-$variant-cmake"
 out="$root/$out"; mkdir -p "$deps" "$work" "$out"
@@ -103,7 +105,7 @@ if [ "$variant" = wasm-upstream ]; then
   git archive "$NV_REVISION" | tar -x -C "$source"
 fi
 $configure -S "$here" -B "$work/build" "${common[@]}" ${launcher[@]+"${launcher[@]}"} \
-  -DNV_SOURCE_DIR="$source" -DCLIPPER2_DIR="$root/third_party/Clipper2" \
+  -DNV_PROFILE=$([ "$variant" = wasm-profile ] && echo ON || echo OFF) -DNV_SOURCE_DIR="$source" -DCLIPPER2_DIR="$root/third_party/Clipper2" \
   -DPOTRACE_DIR="$deps/potrace" -DLCMS2_DIR="$deps/lcms2" -DJPEG_DIR="$deps/jpeg-install" \
   -DOPENCV_CONFIG_DIR="$deps/opencv-install/cmake" > "$work/configure.log"
 cmake --build "$work/build" -j "$jobs"
