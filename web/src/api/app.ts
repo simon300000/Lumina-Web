@@ -12,6 +12,7 @@ import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
 import * as t from "../engine/schema";
 import { cleanupAbandonedFiles } from "../engine/storage";
 import { tryLock } from "../engine/db";
+import { startMaterialSyncAutoRefreshTasks } from "./material_sync_scheduler";
 import { fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { toHttpException } from "./errors";
 import { serveFile } from "./file_response";
@@ -19,6 +20,7 @@ import { createE2eRouter } from "./routers/e2e";
 import { router as healthRouter } from "./routers/health";
 import { router as lutRegistryRouter } from "./routers/lut_registry";
 import { router as materialSyncRouter } from "./routers/material_sync";
+import { router as resourcesRouter } from "./routers/resources";
 import { router as sessionRouter } from "./routers/session";
 import { router as vectorizerRouter } from "./routers/vectorizer";
 import { type LogExtra, getLogger } from "./structured_logging";
@@ -123,6 +125,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 const ROUTERS: APIRouter[] = [
   healthRouter,
   lutRegistryRouter,
+  resourcesRouter,
   materialSyncRouter,
   sessionRouter,
   vectorizerRouter,
@@ -211,7 +214,10 @@ export async function runCleanupPass(): Promise<void> {
  * Startup tasks of other modules, like the upstream `lifespan` function. They start after the database is
  * ready, must not delay startup, and must catch their own errors.
  */
-const STARTUP_TASKS: (() => void)[] = [];
+const STARTUP_TASKS: (() => void)[] = [
+  () => void startMaterialSyncAutoRefreshTasks().catch((error: unknown) =>
+    log.error("Material sync auto refresh failed to start", { event: "material_sync_auto_refresh_start_failed", error })),
+];
 
 export function startApp(): void {
   workerPool.start();
