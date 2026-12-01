@@ -16,6 +16,9 @@
 
 #ifdef __wasm_simd128__
 #    include <opencv2/core/hal/intrin.hpp>
+#    if !CV_WASM_SIMD
+#        error "Define CV_WASM_SIMD=1, or OpenCV uses slow replacements for its intrinsics"
+#    endif
 #endif
 
 namespace neroued::vectorizer::detail {

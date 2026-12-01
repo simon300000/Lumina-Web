@@ -67,6 +67,11 @@ target_compile_definitions(vectorizer PRIVATE
 target_compile_options(vectorizer PRIVATE -Wall -Wno-unknown-pragmas -Wno-unused-function
   # Clipper2 2.0.1 uses std::back_inserter without including <iterator>.
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include iterator>")
+if(EMSCRIPTEN)
+  # Outside its own build, OpenCV only uses WebAssembly SIMD with this definition.
+  set_source_files_properties(${NV}/segment/slic.cpp PROPERTIES
+    COMPILE_FLAGS "-DCV_WASM_SIMD=1 -include wasm_simd128.h")
+endif()
 target_link_libraries(vectorizer PRIVATE opencv_imgproc opencv_core ${JPEG_DIR}/lib/libjpeg.a)
 
 if(NV_PROFILE)
