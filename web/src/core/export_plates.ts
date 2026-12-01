@@ -4,7 +4,8 @@
 
 /** Original-size independent print projects for explicitly separated backing. */
 
-import { pyBool, pyRepr, pyStr, pyValueError } from "../lib/py_builtins.ts";
+import { ValueError } from "../engine/errors.ts";
+import { pyBool, pyRepr, pyStr } from "../lib/py_builtins.ts";
 import { compareCodePoints } from "../lib/python_json.ts";
 import { Scene, Trimesh } from "../lib/trimesh.ts";
 
@@ -60,7 +61,7 @@ function withZipSuffix(path: string): string {
   const parts = path.split("/").filter((part) => part && part !== ".");
   const name = parts.pop();
   if (name === undefined) {
-    throw pyValueError(`PosixPath(${pyRepr(path || ".")}) has an empty name`);
+    throw new ValueError(`PosixPath(${pyRepr(path || ".")}) has an empty name`);
   }
   const dot = name.lastIndexOf(".");
   const stem = dot > 0 && dot < name.length - 1 ? name.slice(0, dot) : name;
@@ -98,7 +99,7 @@ export async function exportSeparateBackingProjects<T>(
     (isBacking ? backingMeshes : modelMeshes).push(entry);
   }
   if (!backingMeshes.length || !modelMeshes.length) {
-    throw pyValueError("Independent backing output requires both a model and an explicit backing part");
+    throw new ValueError("Independent backing output requires both a model and an explicit backing part");
   }
   const target = withZipSuffix(outputPath);
   const entries: OuterZipEntry<T>[] = [];

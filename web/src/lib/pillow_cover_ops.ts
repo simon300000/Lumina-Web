@@ -10,9 +10,10 @@
  * Pixels are exact; PNG bytes are not (the zlib stream differs), which only matters for byte comparisons.
  */
 
+import { DecompressionBombError, OSError, PySyntaxError, UnidentifiedImageError, ValueError } from "../engine/errors.ts";
 import { unzlibSync, zlibSync } from "fflate";
 import { crc32 } from "./crc32.ts";
-import { PyException, pyRepr } from "./py_builtins.ts";
+import { pyRepr } from "./py_builtins.ts";
 
 /** Pillow modes this module can hold. `data` holds one byte per band; `I;16` holds 16-bit values. */
 export type PillowMode = "1" | "L" | "LA" | "P" | "RGB" | "RGBA" | "RGBa" | "I;16" | "I" | "CMYK";
@@ -50,7 +51,7 @@ export function newRgb(width: number, height: number, color: readonly [number, n
   return newPillowImage("RGB", width, height, data);
 }
 
-const conversionError = (from: string, to: string) => new PyException("ValueError", `conversion from ${from} to ${to} not supported`);
+const conversionError = (from: string, to: string) => new ValueError(`conversion from ${from} to ${to} not supported`);
 
 /** `Image.convert("RGBA")` for the supported modes. */
 export function convertToRgba(image: PillowImage): PillowImage {
@@ -175,10 +176,10 @@ const ALPHA_PRECISION_BITS = 7;
 /** `Image.alpha_composite(destination, source)` (both RGBA, same size). */
 export function alphaComposite(destination: PillowImage, source: PillowImage): PillowImage {
   if (destination.mode !== "RGBA" || source.mode !== "RGBA") {
-    throw new PyException("ValueError", "images do not match");
+    throw new ValueError("images do not match");
   }
   if (destination.width !== source.width || destination.height !== source.height) {
-    throw new PyException("ValueError", "images do not match");
+    throw new ValueError("images do not match");
   }
   const dst = destination.data as Uint8Array;
   const src = source.data as Uint8Array;
@@ -377,7 +378,7 @@ export function resizeLanczos(image: PillowImage, width: number, height: number)
     return unpremultiply(scaled);
   }
   if (image.mode !== "RGB" && image.mode !== "RGBa" && image.mode !== "L") {
-    throw new PyException("ValueError", `resize of mode ${image.mode} is not supported here`);
+    throw new ValueError(`resize of mode ${image.mode} is not supported here`);
   }
   const channels = BANDS[image.mode];
   return newPillowImage(image.mode, width, height, resampleBytes(image.data as Uint8Array, image.width, image.height, channels, width, height));
@@ -420,7 +421,7 @@ const PNG_OUT: Partial<Record<PillowMode, [bands: number, colorType: number]>> =
 /** `image.save(buffer, format="PNG", optimize=...)` for 8-bit L / LA / RGB / RGBA images. */
 export function encodePng(image: PillowImage, options: { optimize?: boolean } = {}): Uint8Array {
   const spec = PNG_OUT[image.mode];
-  if (spec === undefined) throw new PyException("OSError", `cannot write mode ${image.mode} as PNG`);
+  if (spec === undefined) throw new OSError(`cannot write mode ${image.mode} as PNG`);
   const [bands, colorType] = spec;
   const { width, height } = image;
   const header = new Uint8Array(13);
@@ -483,8 +484,8 @@ function readChunks(bytes: Uint8Array, verifyOnly = false, name?: string): PngCh
   }
 }
 
-function unidentified(name?: string): PyException {
-  return new PyException("UnidentifiedImageError", `cannot identify image file ${name === undefined ? "<_io.BytesIO object>" : pyRepr(name)}`);
+function unidentified(name?: string): UnidentifiedImageError {
+  return new UnidentifiedImageError(`cannot identify image file ${name === undefined ? "<_io.BytesIO object>" : pyRepr(name)}`);
 }
 
 function readChunksInner(bytes: Uint8Array, verifyOnly: boolean, seen: (type: string) => void): PngChunk[] {
@@ -492,15 +493,15 @@ function readChunksInner(bytes: Uint8Array, verifyOnly: boolean, seen: (type: st
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let offset = 8;
   for (;;) {
-    if (offset + 8 > bytes.length) throw new PyException("OSError", "image file is truncated");
+    if (offset + 8 > bytes.length) throw new OSError("image file is truncated");
     const length = u32(view, offset);
     const type = String.fromCharCode(...bytes.subarray(offset + 4, offset + 8));
     seen(type);
-    if (offset + 12 + length > bytes.length) throw new PyException("OSError", "image file is truncated");
+    if (offset + 12 + length > bytes.length) throw new OSError("image file is truncated");
     const body = bytes.subarray(offset + 8, offset + 8 + length);
     const expected = u32(view, offset + 8 + length);
     if (crc32(bytes.subarray(offset + 4, offset + 8 + length)) !== expected) {
-      throw new PyException("SyntaxError", `broken PNG file (bad header checksum in ${bytesRepr(type)})`);
+      throw new PySyntaxError(`broken PNG file (bad header checksum in ${bytesRepr(type)})`);
     }
     chunks.push({ type, data: verifyOnly ? new Uint8Array(0) : body });
     offset += 12 + length;
@@ -527,7 +528,7 @@ export function decodePng(bytes: Uint8Array, options: { path?: string } = {}): P
   if (!hasPngSignature(bytes)) throw unidentified(options.path);
   const chunks = readChunks(bytes, false, options.path);
   const ihdr = chunks.find((item) => item.type === "IHDR")?.data;
-  if (!ihdr || ihdr.length < 13) throw new PyException("SyntaxError", "broken PNG file (missing IHDR)");
+  if (!ihdr || ihdr.length < 13) throw new PySyntaxError("broken PNG file (missing IHDR)");
   const header = new DataView(ihdr.buffer, ihdr.byteOffset, ihdr.byteLength);
   const width = header.getUint32(0);
   const height = header.getUint32(4);
@@ -535,14 +536,12 @@ export function decodePng(bytes: Uint8Array, options: { path?: string } = {}): P
   const colorType = ihdr[9]!;
   const interlace = ihdr[12]!;
   if (width * height > MAX_IMAGE_PIXELS * 2) {
-    throw new PyException(
-      "DecompressionBombError",
-      `Image size (${width * height} pixels) exceeds limit of ${MAX_IMAGE_PIXELS * 2} pixels, could be decompression bomb DOS attack.`,
+    throw new DecompressionBombError(`Image size (${width * height} pixels) exceeds limit of ${MAX_IMAGE_PIXELS * 2} pixels, could be decompression bomb DOS attack.`,
     );
   }
   const channelsByType: Record<number, number> = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 };
   const channels = channelsByType[colorType];
-  if (channels === undefined || ![1, 2, 4, 8, 16].includes(depth)) throw new PyException("OSError", "unsupported PNG image mode");
+  if (channels === undefined || ![1, 2, 4, 8, 16].includes(depth)) throw new OSError("unsupported PNG image mode");
   const idat = chunks.filter((item) => item.type === "IDAT");
   const joined = new Uint8Array(idat.reduce((total, item) => total + item.data.length, 0));
   let cursor = 0;
@@ -551,7 +550,7 @@ export function decodePng(bytes: Uint8Array, options: { path?: string } = {}): P
   try {
     inflated = unzlibSync(joined);
   } catch (error) {
-    throw new PyException("OSError", `broken data stream when reading image file: ${(error as Error).message}`);
+    throw new OSError(`broken data stream when reading image file: ${(error as Error).message}`);
   }
   const bitsPerPixel = channels * depth;
   const bytesPerPixel = Math.max(1, bitsPerPixel >> 3);
@@ -565,7 +564,7 @@ export function decodePng(bytes: Uint8Array, options: { path?: string } = {}): P
     const stride = Math.ceil((passWidth * bitsPerPixel) / 8);
     let previous = new Uint8Array(stride);
     for (let row = 0; row < passHeight; row += 1) {
-      if (position + 1 + stride > inflated.length) throw new PyException("OSError", "image file is truncated");
+      if (position + 1 + stride > inflated.length) throw new OSError("image file is truncated");
       const filter = inflated[position]!;
       const line = inflated.slice(position + 1, position + 1 + stride);
       position += 1 + stride;
@@ -581,7 +580,7 @@ export function decodePng(bytes: Uint8Array, options: { path?: string } = {}): P
           const p = left + up - upLeft;
           const pa = Math.abs(p - left); const pb = Math.abs(p - up); const pc = Math.abs(p - upLeft);
           predictor = pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft;
-        } else if (filter !== 0) throw new PyException("OSError", "unknown filter type");
+        } else if (filter !== 0) throw new OSError("unknown filter type");
         line[x] = (line[x]! + predictor) & 255;
       }
       for (let column = 0; column < passWidth; column += 1) {

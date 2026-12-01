@@ -2,26 +2,14 @@
 // Ported from Lumina-Layers (Lumina Studio) core/machine_registry.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
+import { KeyError, PyTypeError, ValueError, registerError } from "../engine/errors.ts";
 import {
   PRINTER_PROFILES,
   formatNativeNozzleSize,
   normalizePrinterProfileId,
   normalizeSlicerSoftwareId,
 } from "../config/printers.ts";
-import {
-  PyException,
-  pyBool,
-  pyCasefold,
-  pyInt,
-  pyKeyError,
-  pyRepr,
-  pyGetItem,
-  pyIterate,
-  pyStr,
-  pyStrip,
-  pyTypeError,
-  pyValueError,
-} from "../lib/py_builtins.ts";
+import { pyBool, pyCasefold, pyInt, pyRepr, pyGetItem, pyIterate, pyStr, pyStrip } from "../lib/py_builtins.ts";
 import { PyFloat, pyJsonLoads } from "../lib/python_json.ts";
 import { nativeProjectSourceCatalog } from "../utils/fatcat_metadata.ts";
 
@@ -78,10 +66,10 @@ export class MachineRegistry {
     this.buildPlatesByDeviceId = buildPlatesByDeviceId;
   }
 
-  /** Raises a Python `KeyError` (`PyException`) for an unknown ID. */
+  /** Raises a Python `KeyError`  for an unknown ID. */
   getDeviceProfile(deviceProfileId: string): DeviceProfile {
     const device = this.devicesById.get(deviceProfileId);
-    if (device === undefined) throw pyKeyError(deviceProfileId);
+    if (device === undefined) throw new KeyError(deviceProfileId);
     return device;
   }
 
@@ -92,24 +80,18 @@ export class MachineRegistry {
   resolveBuildPlate(deviceProfileId: string, buildPlateId?: string | null): BuildPlateProfile {
     const device = this.getDeviceProfile(deviceProfileId);
     const selectedId = pyStrip(pyBool(buildPlateId) ? pyStr(buildPlateId) : device.defaultBuildPlateId);
-    if (!selectedId) throw pyKeyError(`Device profile has no build plate default: ${deviceProfileId}`);
+    if (!selectedId) throw new KeyError(`Device profile has no build plate default: ${deviceProfileId}`);
     const plate = this.buildPlatesByDeviceId.get(deviceProfileId)?.get(selectedId);
     if (plate === undefined) {
-      throw pyKeyError(`Unsupported build plate ${pyRepr(selectedId)} for ${deviceProfileId}`);
+      throw new KeyError(`Unsupported build plate ${pyRepr(selectedId)} for ${deviceProfileId}`);
     }
     return plate;
   }
 }
 
 /** Raised when an export device selection conflicts with the registry (a `ValueError`). */
-export class MachineRegistrySelectionError extends Error {
-  readonly isValueError = true;
-
-  constructor(message: string) {
-    super(message);
-    this.name = "MachineRegistrySelectionError";
-  }
-}
+export class MachineRegistrySelectionError extends ValueError {}
+registerError("MachineRegistrySelectionError", MachineRegistrySelectionError);
 
 /**
  * Where the runtime machine-registry data comes from. A static site has no file
@@ -174,7 +156,7 @@ export function validateDeviceProfileSelection(
   try {
     profile = registry.getDeviceProfile(deviceProfileId);
   } catch (error) {
-    if (error instanceof PyException && error.pyType === "KeyError") {
+    if (error instanceof KeyError) {
       throw new MachineRegistrySelectionError(`Unknown machine registry device profile: ${deviceProfileId}`);
     }
     throw error;
@@ -220,7 +202,7 @@ export function validateDeviceProfileSelection(
     try {
       plate = registry.resolveBuildPlate(deviceProfileId, selectedPlateId);
     } catch (error) {
-      if (error instanceof PyException && error.pyType === "KeyError") {
+      if (error instanceof KeyError) {
         throw new MachineRegistrySelectionError(pyStrip(error.message, "'"));
       }
       throw error;
@@ -235,7 +217,7 @@ const hasOwn = (target: object, key: string): boolean => Object.prototype.hasOwn
 
 function requireMapping(value: any, label: string): Mapping {
   if (value === null || typeof value !== "object" || Array.isArray(value) || value instanceof PyFloat) {
-    throw pyValueError(`Machine registry ${label} must be an object`);
+    throw new ValueError(`Machine registry ${label} must be an object`);
   }
   return value as Mapping;
 }
@@ -288,7 +270,7 @@ function parseMachineRegistry(source: MachineRegistrySource): MachineRegistry {
         revision: pyStr(item(plate, "revision")),
       };
       if (slicerBuildPlates.has(buildPlate.id)) {
-        throw pyValueError(`Duplicate machine registry build plate: ${slicerId}:${buildPlate.id}`);
+        throw new ValueError(`Duplicate machine registry build plate: ${slicerId}:${buildPlate.id}`);
       }
       slicerBuildPlates.set(buildPlate.id, buildPlate);
     });
@@ -297,13 +279,13 @@ function parseMachineRegistry(source: MachineRegistrySource): MachineRegistry {
       const supportedPlateIds = iterate(get(machine, "supported_build_plate_ids", [])).map(pyStr);
       for (const buildPlateId of supportedPlateIds) {
         if (!slicerBuildPlates.has(buildPlateId)) {
-          throw pyValueError(`Unknown machine registry build plate: ${slicerId}:${buildPlateId}`);
+          throw new ValueError(`Unknown machine registry build plate: ${slicerId}:${buildPlateId}`);
         }
       }
       const rawDefault = get(machine, "default_build_plate_id");
       const defaultBuildPlateId = pyBool(rawDefault) ? pyStr(rawDefault) : "";
       if (defaultBuildPlateId && !supportedPlateIds.includes(defaultBuildPlateId)) {
-        throw pyValueError(
+        throw new ValueError(
           "Machine registry default build plate is not supported: " +
             `${pyStr(get(machine, "machine_profile_id"))}:${defaultBuildPlateId}`,
         );
@@ -333,7 +315,7 @@ function parseMachineRegistry(source: MachineRegistrySource): MachineRegistry {
           defaultBuildPlateId,
         };
         if (devices.has(device.deviceProfileId)) {
-          throw pyValueError(`Duplicate machine registry device profile: ${device.deviceProfileId}`);
+          throw new ValueError(`Duplicate machine registry device profile: ${device.deviceProfileId}`);
         }
         devices.set(device.deviceProfileId, device);
         buildPlatesByDeviceId.set(
@@ -415,7 +397,7 @@ function addPrusaDevices(
 
 function requireIndex(value: any): Mapping {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
-    throw pyTypeError("list indices must be integers or slices, not str");
+    throw new PyTypeError("list indices must be integers or slices, not str");
   }
   return value as Mapping;
 }

@@ -11,8 +11,9 @@
  * drifting apart.
  */
 
+import { PyTypeError, ValueError } from "../engine/errors.ts";
 import { PrinterConfig } from "../config/printer_config.ts";
-import { PyException, pyFloatValue, pyRepr, pyStrip, pyValueError } from "../lib/py_builtins.ts";
+import { pyFloatValue, pyRepr, pyStrip } from "../lib/py_builtins.ts";
 
 const VALID_FACES: readonly string[] = ["down", "up", "double"];
 
@@ -25,15 +26,15 @@ export function normalizeBackingInfillDensityPercent(value: unknown): number {
   try {
     if (typeof value !== "boolean") density = pyFloatValue(value);
   } catch (error) {
-    if (!(error instanceof PyException)) throw error;
+    if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
   }
   if (!Number.isInteger(density)) {
-    throw pyValueError("Backing infill density must be an integer percentage.");
+    throw new ValueError("Backing infill density must be an integer percentage.");
   }
   const minimum = PrinterConfig.BACKING_INFILL_DENSITY_MIN_PERCENT;
   const maximum = PrinterConfig.BACKING_INFILL_DENSITY_MAX_PERCENT;
   if (density < minimum || density > maximum) {
-    throw pyValueError(`Backing infill density must be between ${minimum}% and ${maximum}%.`);
+    throw new ValueError(`Backing infill density must be between ${minimum}% and ${maximum}%.`);
   }
   return density;
 }
@@ -41,7 +42,7 @@ export function normalizeBackingInfillDensityPercent(value: unknown): number {
 function normalizeFace(face: string): string {
   const normalized = pyStrip(face).toLowerCase();
   if (!VALID_FACES.includes(normalized)) {
-    throw pyValueError(`Unsupported viewing-surface orientation: ${pyRepr(face)}`);
+    throw new ValueError(`Unsupported viewing-surface orientation: ${pyRepr(face)}`);
   }
   return normalized;
 }
@@ -61,7 +62,7 @@ export function resolveEffectiveBackingInfillDensityPercent(
   const requested = normalizeBackingInfillDensityPercent(requestedDensityPercent);
   const baseHeight = options.baseHeightMm;
   if (!Number.isFinite(baseHeight) || baseHeight < 0) {
-    throw pyValueError("Backing height must be a finite non-negative value.");
+    throw new ValueError("Backing height must be a finite non-negative value.");
   }
   const face = normalizeFace(options.face);
   const depth = resolveSolidDepthMm(options.solidDepthMm);
@@ -91,7 +92,7 @@ export function getViewingSurfaceSolidZRanges(options: {
   const colorHeight = options.colorHeightMm;
   if (!Number.isFinite(baseHeight) || baseHeight <= 0) return [];
   if (!Number.isFinite(colorHeight) || colorHeight < 0) {
-    throw pyValueError("Color height must be a finite non-negative value.");
+    throw new ValueError("Color height must be a finite non-negative value.");
   }
   const face = normalizeFace(options.face);
   const depth = Math.min(resolveSolidDepthMm(options.solidDepthMm), baseHeight);
@@ -108,7 +109,7 @@ export function getViewingSurfaceSolidZRanges(options: {
 function resolveSolidDepthMm(value: number | null | undefined): number {
   const depth = value ?? PrinterConfig.VIEWING_SURFACE_SOLID_DEPTH_MM;
   if (!Number.isFinite(depth) || depth <= 0) {
-    throw pyValueError("Viewing-surface solid depth must be a positive value.");
+    throw new ValueError("Viewing-surface solid depth must be a positive value.");
   }
   return depth;
 }

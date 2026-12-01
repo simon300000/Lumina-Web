@@ -8,6 +8,7 @@
  * 单件、批量与拼图 3MF 导出共用的设备和布局事实。
  */
 
+import { KeyError, ValueError } from "../engine/errors.ts";
 import { formatNativeNozzleSize, getPrinterProfile, normalizeNozzleSize } from "../config/printers.ts";
 import {
   type BuildPlateProfile,
@@ -24,16 +25,7 @@ import {
   type WipeTowerPlacementResult,
   createWipeTowerPlacementRequest,
 } from "../core/wipe_tower_placement.ts";
-import {
-  PyException,
-  pyBool,
-  pyFloatValue,
-  pyGetItem,
-  pyInt,
-  pyIterate,
-  pyStrip,
-  pyValueError,
-} from "../lib/py_builtins.ts";
+import { pyBool, pyFloatValue, pyGetItem, pyInt, pyIterate, pyStrip } from "../lib/py_builtins.ts";
 import { PyFloat, pyFloat, toNumber } from "../lib/python_json.ts";
 
 /** The part of the structured logger this module uses. */
@@ -92,7 +84,7 @@ function validateRegistryDeviceProfile(options: {
     const [profile] = validateDeviceProfileSelection(registry, options);
     return profile;
   } catch (error) {
-    if (error instanceof MachineRegistrySelectionError) throw pyValueError(error.message);
+    if (error instanceof MachineRegistrySelectionError) throw new ValueError(error.message);
     throw error;
   }
 }
@@ -137,13 +129,13 @@ export function resolveExportDevice(options: {
   let buildPlate: BuildPlateProfile | null = null;
   if (buildPlateId) {
     if (deviceProfile === null || !deviceProfileId) {
-      throw pyValueError("Build plate selection requires a machine registry device profile");
+      throw new ValueError("Build plate selection requires a machine registry device profile");
     }
     try {
       buildPlate = loadMachineRegistry().resolveBuildPlate(deviceProfileId, buildPlateId);
     } catch (error) {
-      if (error instanceof PyException && error.pyType === "KeyError") {
-        throw pyValueError(pyStrip(error.message, "'"));
+      if (error instanceof KeyError) {
+        throw new ValueError(pyStrip(error.message, "'"));
       }
       throw error;
     }

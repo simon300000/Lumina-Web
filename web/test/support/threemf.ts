@@ -16,7 +16,7 @@ export interface Outcome {
 }
 
 export function errorTypeOf(error: any): string {
-  return error?.pyType ?? error?.name ?? "Error";
+  return error?.name ?? "Error";
 }
 
 /** Run `fn` and compare against a reference `{output}` or `{error: {type, message}}`. */

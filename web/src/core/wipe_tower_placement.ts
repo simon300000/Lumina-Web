@@ -2,9 +2,9 @@
 // Ported from Lumina-Layers (Lumina Studio) core/wipe_tower_placement.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
+import { ValueError } from "../engine/errors.ts";
 /** Geometry-only wipe-tower placement for generated slicer projects. */
 
-import { pyValueError } from "../lib/py_builtins.ts";
 
 export type Point2D = readonly [x: number, y: number];
 export type Polygon2D = readonly Point2D[];
@@ -108,7 +108,7 @@ export class Rect {
 
   constructor(left: number, bottom: number, right: number, top: number) {
     if (right < left || top < bottom) {
-      throw pyValueError("rectangle bounds must be ordered");
+      throw new ValueError("rectangle bounds must be ordered");
     }
     this.left = left;
     this.bottom = bottom;

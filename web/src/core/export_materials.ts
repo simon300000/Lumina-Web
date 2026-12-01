@@ -4,7 +4,8 @@
 
 /** Shared product palette lookup for scene and puzzle exports. */
 
-import { isPyNumber, pyIntNumber, pyKeyError, pyStrip, pyValueError } from "../lib/py_builtins.ts";
+import { KeyError, ValueError } from "../engine/errors.ts";
+import { isPyNumber, pyIntNumber, pyStrip } from "../lib/py_builtins.ts";
 
 export type RGB = [red: number, green: number, blue: number];
 
@@ -64,8 +65,8 @@ export interface CoatingMaterialContext {
  */
 export function configureCoatingMaterial(ctx: CoatingMaterialContext): ExportMaterial | null {
   if (!ctx.enable_coating) return null;
-  if (!ctx.slot_names) throw pyKeyError("slot_names");
-  if (!ctx.preview_colors) throw pyKeyError("preview_colors");
+  if (!ctx.slot_names) throw new KeyError("slot_names");
+  if (!ctx.preview_colors) throw new KeyError("preview_colors");
   const material = resolveCoatingMaterial(ctx.coating_material, {
     slotNames: ctx.slot_names,
     previewColors: ctx.preview_colors,
@@ -92,10 +93,10 @@ export function coercePreviewRgb(value: unknown): RGB {
   else if (ArrayBuffer.isView(value) && !(value instanceof DataView)) {
     channels = value as Uint8Array;
   } else {
-    throw pyValueError(`Unsupported preview color value: <class '${pythonTypeName(value)}'>`);
+    throw new ValueError(`Unsupported preview color value: <class '${pythonTypeName(value)}'>`);
   }
   if (channels.length < 3) {
-    throw pyValueError("Preview color value must have at least 3 channels.");
+    throw new ValueError("Preview color value must have at least 3 channels.");
   }
   return [pyIntNumber(channels[0]), pyIntNumber(channels[1]), pyIntNumber(channels[2])];
 }

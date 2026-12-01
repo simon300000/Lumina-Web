@@ -20,8 +20,8 @@ describe("prepareTemplateForExport", () => {
           if (!(error instanceof TemplateMaterialMappingError)) throw error;
           return {
             __error__: {
-              type: error.name, message: String(error), errorType: error.errorType, field: error.field,
-              materialCount: error.materialCount, valueCount: error.valueCount, mappingMode: error.mappingMode,
+              type: error.name, message: error.message, errorType: error.error_type, field: error.field,
+              materialCount: error.material_count, valueCount: error.value_count, mappingMode: error.mapping_mode,
             },
           };
         }

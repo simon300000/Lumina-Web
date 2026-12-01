@@ -10,38 +10,8 @@
  * {@link PyFloat} = integral float).
  */
 
+import { AttributeError, InvalidOperation, KeyError, OverflowError, PyTypeError, ValueError } from "../engine/errors.ts";
 import { PyFloat, floatRepr, isPyNumber } from "./python_json.ts";
-
-/** A Python exception whose type name is part of the behavior (`KeyError`, `ValueError`, ...). */
-export class PyException extends Error {
-  readonly pyType: string;
-  /** Python `args[0]` for exceptions that carry a key (KeyError) rather than a message. */
-  readonly arg: unknown;
-
-  constructor(pyType: string, message: string, arg?: unknown) {
-    super(message);
-    this.pyType = pyType;
-    this.name = pyType;
-    this.arg = arg;
-  }
-
-  isInstance(...types: string[]): boolean {
-    return types.includes(this.pyType);
-  }
-}
-
-export function pyKeyError(key: unknown): PyException {
-  // str(KeyError(key)) is repr(key).
-  return new PyException("KeyError", pyRepr(key), key);
-}
-
-export function pyValueError(message: string): PyException {
-  return new PyException("ValueError", message);
-}
-
-export function pyTypeError(message: string): PyException {
-  return new PyException("TypeError", message);
-}
 
 // Characters for which Python's str.isspace() is true.
 const PY_SPACE = "\t\n\u000b\u000c\r\u001c\u001d\u001e\u001f \u0085                 　";
@@ -202,7 +172,7 @@ function pyIntFromString(text: string, base: number, original: string): bigint {
   const alphabet = "0123456789abcdefghijklmnopqrstuvwxyz".slice(0, base);
   const valid = body.length > 0 && !body.startsWith("_") && !body.endsWith("_") && !body.includes("__") &&
     Array.from(body.replace(/_/g, "").toLowerCase()).every((char) => alphabet.includes(char));
-  if (!valid) throw pyValueError(`invalid literal for int() with base ${base}: ${reprString(original)}`);
+  if (!valid) throw new ValueError(`invalid literal for int() with base ${base}: ${reprString(original)}`);
   let result = 0n;
   for (const char of body.replace(/_/g, "").toLowerCase()) result = result * BigInt(base) + BigInt(alphabet.indexOf(char));
   return negative ? -result : result;
@@ -211,7 +181,7 @@ function pyIntFromString(text: string, base: number, original: string): bigint {
 /** Python `int(value)` / `int(string, base)`; returns a bigint. */
 export function pyInt(value: unknown, base?: number): bigint {
   if (base !== undefined) {
-    if (typeof value !== "string") throw pyTypeError("int() can't convert non-string with explicit base");
+    if (typeof value !== "string") throw new PyTypeError("int() can't convert non-string with explicit base");
     return pyIntFromString(value, base, value);
   }
   if (typeof value === "boolean") return value ? 1n : 0n;
@@ -219,11 +189,11 @@ export function pyInt(value: unknown, base?: number): bigint {
   if (typeof value === "string") return pyIntFromString(value, 10, value);
   if (typeof value === "number" || value instanceof PyFloat) {
     const number = value instanceof PyFloat ? value.value : value;
-    if (Number.isNaN(number)) throw pyValueError("cannot convert float NaN to integer");
-    if (!Number.isFinite(number)) throw new PyException("OverflowError", "cannot convert float infinity to integer");
+    if (Number.isNaN(number)) throw new ValueError("cannot convert float NaN to integer");
+    if (!Number.isFinite(number)) throw new OverflowError("cannot convert float infinity to integer");
     return BigInt(Math.trunc(number));
   }
-  throw pyTypeError(
+  throw new PyTypeError(
     `int() argument must be a string, a bytes-like object or a real number, not '${pyTypeName(value)}'`,
   );
 }
@@ -244,7 +214,7 @@ export function pyFloatFromString(text: string): number {
     if (special[2]!.toLowerCase() === "nan") return NaN;
     return special[1] === "-" ? -Infinity : Infinity;
   }
-  if (!FLOAT_TEXT.test(body)) throw pyValueError(`could not convert string to float: ${reprString(text)}`);
+  if (!FLOAT_TEXT.test(body)) throw new ValueError(`could not convert string to float: ${reprString(text)}`);
   return Number(body.replace(/_/g, ""));
 }
 
@@ -255,7 +225,7 @@ export function pyFloatValue(value: unknown): number {
   if (typeof value === "bigint") return Number(value);
   if (value instanceof PyFloat) return value.value;
   if (typeof value === "string") return pyFloatFromString(value);
-  throw pyTypeError(`float() argument must be a string or a real number, not '${pyTypeName(value)}'`);
+  throw new PyTypeError(`float() argument must be a string or a real number, not '${pyTypeName(value)}'`);
 }
 
 /** `format(x, f".{digits}f")` for a float, rounding half to even on the exact binary value. */
@@ -299,7 +269,7 @@ export function decimalNormalizedFixed(text: string): string | null {
   if (special) {
     const kind = special[2]!.toLowerCase();
     const sign = special[1] === "-" ? "-" : "";
-    if (kind === "snan") throw new PyException("InvalidOperation", "[<class 'decimal.InvalidOperation'>]");
+    if (kind === "snan") throw new InvalidOperation("[<class 'decimal.InvalidOperation'>]");
     if (kind === "nan") return `${sign}NaN`;
     if (special[3] !== "") return null;
     return `${sign}Infinity`;
@@ -353,26 +323,26 @@ export function deepcopyJson<T>(value: T): T {
 export function pyIterate(value: any): any[] {
   if (Array.isArray(value)) return value;
   if (typeof value === "string") return Array.from(value);
-  if (value instanceof PyFloat) throw pyTypeError("'float' object is not iterable");
+  if (value instanceof PyFloat) throw new PyTypeError("'float' object is not iterable");
   if (value !== null && typeof value === "object") return value instanceof Map ? [...value.keys()] : Object.keys(value);
-  throw pyTypeError(`'${pyTypeName(value)}' object is not iterable`);
+  throw new PyTypeError(`'${pyTypeName(value)}' object is not iterable`);
 }
 
 /** `value[key]` with a string key: KeyError when missing, Python's TypeError for non-mappings. */
 export function pyGetItem(mapping: any, key: string): any {
   if (mapping !== null && typeof mapping === "object" && !Array.isArray(mapping) && !(mapping instanceof PyFloat)) {
-    if (!Object.prototype.hasOwnProperty.call(mapping, key)) throw pyKeyError(key);
+    if (!Object.prototype.hasOwnProperty.call(mapping, key)) throw new KeyError(key);
     return mapping[key];
   }
-  if (Array.isArray(mapping)) throw pyTypeError("list indices must be integers or slices, not str");
-  if (typeof mapping === "string") throw pyTypeError("string indices must be integers, not 'str'");
-  throw pyTypeError(`'${pyTypeName(mapping)}' object is not subscriptable`);
+  if (Array.isArray(mapping)) throw new PyTypeError("list indices must be integers or slices, not str");
+  if (typeof mapping === "string") throw new PyTypeError("string indices must be integers, not 'str'");
+  throw new PyTypeError(`'${pyTypeName(mapping)}' object is not subscriptable`);
 }
 
 /** `mapping.get(key, fallback)`; AttributeError for non-mappings. */
 export function pyGet(mapping: any, key: string, fallback: any = null): any {
   if (mapping === null || typeof mapping !== "object" || Array.isArray(mapping) || mapping instanceof PyFloat) {
-    throw new PyException("AttributeError", `'${pyTypeName(mapping)}' object has no attribute 'get'`);
+    throw new AttributeError(`'${pyTypeName(mapping)}' object has no attribute 'get'`);
   }
   return Object.prototype.hasOwnProperty.call(mapping, key) ? mapping[key] : fallback;
 }

@@ -4,7 +4,7 @@
 
 /** Bounded float32 preparation for canonical indexed shell meshes. */
 
-import { pyValueError } from "../lib/py_builtins.ts";
+import { ValueError } from "../engine/errors.ts";
 import type { FaceArray, Trimesh, VertexArray } from "../lib/trimesh.ts";
 import type { MeshExportPartRange } from "./mesh_export_parts.ts";
 import { copyMeshArray } from "./vector_mesh_spill.ts";
@@ -37,7 +37,7 @@ function orthogonalNormalBit(x: number, y: number, z: number, frameAxes: Vector3
     || frameAxes.some((axis) =>
       Math.abs(x * axis[0] + y * axis[1] + z * axis[2]) > FRAME_NORMAL_TOLERANCE)
   ) {
-    throw pyValueError("Canonical contact faces do not share an orthogonal frame");
+    throw new ValueError("Canonical contact faces do not share an orthogonal frame");
   }
   frameAxes.push([x, y, z]);
   // The axis now matches itself, as in the next pass of the original loop.
@@ -101,14 +101,14 @@ function duplicateVertexDirections(
     // Each check covers the whole chunk before the next one, which decides the error.
     for (let index = 0; index < selectedCount; index += 1) {
       if (faceNormal(writerVertices, faces, selectedFaces[index]!, normals, index * 3) <= 0.0) {
-        throw pyValueError("Canonical mesh contains a degenerate contact face");
+        throw new ValueError("Canonical mesh contains a degenerate contact face");
       }
     }
     for (let index = 0; index < selectedCount; index += 1) {
       const offset = index * 3;
       const length = faceNormal(sourceVertices, faces, selectedFaces[index]!, normals, offset);
       if (length <= 0.0) {
-        throw pyValueError("Canonical mesh contains a degenerate contact face");
+        throw new ValueError("Canonical mesh contains a degenerate contact face");
       }
       normals[offset] = normals[offset]! / length;
       normals[offset + 1] = normals[offset + 1]! / length;
@@ -145,7 +145,7 @@ function duplicateVertexDirections(
     }
     const length = Math.sqrt(x * x + y * y + z * z);
     if (length <= DIRECTION_EPSILON) {
-      throw pyValueError("Canonical mesh contact has no bounded inward direction");
+      throw new ValueError("Canonical mesh contact has no bounded inward direction");
     }
     directions[index * 3] = x / length;
     directions[index * 3 + 1] = y / length;
@@ -169,7 +169,7 @@ function validatePartRanges(
     for (let index = part.faceStart * 3; valid && index < part.faceStop * 3; index += 1) {
       valid = faces[index]! >= part.vertexStart && faces[index]! < part.vertexStop;
     }
-    if (!valid) throw pyValueError("Canonical mesh export part range is invalid");
+    if (!valid) throw new ValueError("Canonical mesh export part range is invalid");
   }
 }
 
@@ -234,13 +234,13 @@ export function prepareIndexedShellsForFloat32Export(
   partRanges: readonly MeshExportPartRange[],
 ): { vertices: Float32Array; faces: Uint32Array } {
   if (!mesh.vertices.length || !mesh.faces.length || !partRanges.length) {
-    throw pyValueError("Canonical mesh export arrays are invalid");
+    throw new ValueError("Canonical mesh export arrays are invalid");
   }
 
   const vertices = copyMeshArray(mesh.vertices, Float32Array);
   const faces = copyMeshArray(mesh.faces, Uint32Array);
   if (!vertices.every(Number.isFinite)) {
-    throw pyValueError("Canonical mesh export coordinates are not finite");
+    throw new ValueError("Canonical mesh export coordinates are not finite");
   }
   validatePartRanges(vertices.length / 3, faces, partRanges);
 
@@ -267,5 +267,5 @@ export function prepareIndexedShellsForFloat32Export(
     }
     if (!findDuplicateVertices(candidate)) return { vertices: candidate, faces };
   }
-  throw pyValueError("Canonical mesh contacts exceed the bounded repair grid");
+  throw new ValueError("Canonical mesh contacts exceed the bounded repair grid");
 }

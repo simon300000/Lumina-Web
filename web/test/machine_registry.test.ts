@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { expectOutcome, fixtureLoads, fixtureText } from "./support/threemf.ts";
+import { ValueError } from "../src/engine/errors.ts";
 import { pyJsonDumps } from "../src/lib/python_json.ts";
 
 vi.mock("../src/utils/fatcat_metadata.ts", () => ({
@@ -90,7 +91,7 @@ describe("bundled registry", () => {
       expect.unreachable();
     } catch (error) {
       expect(error).toBeInstanceOf(MachineRegistrySelectionError);
-      expect((error as any).isValueError).toBe(true);
+      expect(error).toBeInstanceOf(ValueError);
     }
   });
 

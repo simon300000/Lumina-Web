@@ -7,7 +7,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { fixtureBytes, fixtureLoads } from "./support/threemf.ts";
 import { PyFloat, pyJsonDumps, pyJsonLoads } from "../src/lib/python_json.ts";
-import { pyGetItem, pyKeyError, pyStr, pyValueError } from "../src/lib/py_builtins.ts";
+import { ValueError } from "../src/engine/errors.ts";
+import { pyGetItem } from "../src/lib/py_builtins.ts";
 
 vi.mock("../src/utils/fatcat_metadata.ts", () => {
   const importParts = (slicerId: string) =>
@@ -26,7 +27,7 @@ vi.mock("../src/utils/fatcat_metadata.ts", () => {
     templateImportParts: importParts,
     detectTemplateSource: (sourceModel: string | null, sliceInfo: string | null) => {
       const text = (sourceModel ?? "") + (sliceInfo ?? "");
-      if (text.includes("invalid-source")) throw pyValueError("Invalid template source");
+      if (text.includes("invalid-source")) throw new ValueError("Invalid template source");
       if (text.includes("OrcaSlicer")) return { source_slicer: "OrcaSlicer" };
       if (text.includes("Bambu")) return { source_slicer: "BambuStudio" };
       return { source_slicer: null };
@@ -36,7 +37,7 @@ vi.mock("../src/utils/fatcat_metadata.ts", () => {
       sidecar: string | null, options: { slicerId: string; explicitSlicerHint: boolean },
     ) => {
       const settings: any = pyJsonLoads(projectSettingsJson);
-      if (settings["invalid"]) throw pyValueError("Invalid project input");
+      if (settings["invalid"]) throw new ValueError("Invalid project input");
       const sidecarValue: any = sidecar ? pyJsonLoads(sidecar) : null;
       const has = (key: string) => Object.prototype.hasOwnProperty.call(settings, key);
       return {
@@ -73,21 +74,19 @@ vi.mock("../src/utils/fatcat_metadata.ts", () => {
 
 const templates = await import("../src/core/custom_3mf_templates.ts");
 const { MemoryTemplateStore } = templates;
-void pyKeyError;
-void pyStr;
 
 const cases = fixtureLoads("templates/template_cases.json");
 
 const normalizePath = (text: string): string => text.replace(/'[^']*\/([0-9a-f]{32}\.json)'/g, "'<dir>/$1'");
 
 function errorEntry(error: any): Record<string, unknown> {
-  const entry: Record<string, unknown> = { type: error?.pyType ?? error?.name, message: normalizePath(String(error?.message)) };
+  const entry: Record<string, unknown> = { type: error?.name, message: normalizePath(String(error?.message)) };
   const extras: Record<string, string> = {
-    error_type: "errorType", layout: "layout", required_slots: "requiredSlots", available_slots: "availableSlots",
-    field: "field", material_count: "materialCount", value_count: "valueCount", mapping_mode: "mappingMode",
+    error_type: "error_type", layout: "layout", required_slots: "required_slots", available_slots: "available_slots",
+    field: "field", material_count: "material_count", value_count: "value_count", mapping_mode: "mapping_mode",
   };
   for (const [python, camel] of Object.entries(extras)) if (camel in error) entry[python] = error[camel];
-  if (error?.errorType === undefined) delete entry["error_type"];
+  if (error?.error_type === undefined) delete entry["error_type"];
   return entry;
 }
 

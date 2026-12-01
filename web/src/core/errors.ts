@@ -2,30 +2,19 @@
 // Ported from Lumina-Layers (Lumina Studio) core/errors.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-/**
- * Core-layer domain exceptions.
- *
- * Core modules should raise these exceptions instead of API-specific errors.
- * Python's `RuntimeError` / `ValueError` bases are kept as the marker
- * properties `isRuntimeError` / `isValueError`.
- */
+import { RuntimeError, ValueError, registerError } from "../engine/errors";
 
-/** Base exception for core-layer failures. `str(error)` is `detail`. */
+// Core modules should raise these errors instead of API-specific errors.
+
+/** Base error for core-layer failures. */
 export class CoreError extends Error {
-  detail: string;
-  errorType: string;
-  readonly isRuntimeError: boolean = false;
-  readonly isValueError: boolean = false;
+  readonly detail: string;
+  error_type: string;
 
-  constructor(detail: string, errorType: string = "core_error") {
+  constructor(detail: string, errorType = "core_error") {
     super(detail);
-    this.name = new.target.name;
     this.detail = detail;
-    this.errorType = errorType;
-  }
-
-  override toString(): string {
-    return this.detail;
+    this.error_type = errorType;
   }
 }
 
@@ -37,34 +26,34 @@ export class CoreValidationError extends CoreError {
 }
 
 export class MaterialSyncBusyError extends CoreError {
-  override readonly isRuntimeError = true;
-
-  constructor(detail: string = "耗材库正在入库，请稍候重试。 / The material library is busy; please retry shortly.") {
+  constructor(detail = "耗材库正在入库，请稍候重试。 / The material library is busy; please retry shortly.") {
     super(detail, "material_sync_busy");
   }
 }
 
 export class MaterialRegistryNetworkError extends CoreError {
-  override readonly isRuntimeError = true;
-
-  constructor(detail: string = "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry.") {
+  constructor(
+    detail = "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry.",
+  ) {
     super(detail, "material_registry_network");
   }
 }
 
 export class MaterialRegistryTimeoutError extends MaterialRegistryNetworkError {
-  constructor(detail: string = "耗材下载连接超时，请检查网络后重试。 / Material download timed out; check your network and retry.") {
+  constructor(
+    detail = "耗材下载连接超时，请检查网络后重试。 / Material download timed out; check your network and retry.",
+  ) {
     super(detail);
-    this.errorType = "material_registry_timeout";
+    this.error_type = "material_registry_timeout";
   }
 }
 
 export class MaterialRegistryPackageError extends CoreValidationError {
-  override readonly isValueError = true;
-
-  constructor(detail: string = "耗材包完整性校验失败，请重新下载。 / Material package validation failed; download it again.") {
+  constructor(
+    detail = "耗材包完整性校验失败，请重新下载。 / Material package validation failed; download it again.",
+  ) {
     super(detail);
-    this.errorType = "material_registry_package_invalid";
+    this.error_type = "material_registry_package_invalid";
   }
 }
 
@@ -92,14 +81,14 @@ export class KeychainPlacementError extends CoreValidationError {
 export class MaterialArchiveUnavailableError extends CoreValidationError {
   constructor(detail: string) {
     super(detail);
-    this.errorType = "material_archive_unavailable";
+    this.error_type = "material_archive_unavailable";
   }
 }
 
 /** The imported template cannot hold every material used by the model. */
 export class TemplateSlotCapacityError extends CoreValidationError {
-  requiredSlots: number;
-  availableSlots: number;
+  readonly required_slots: number;
+  readonly available_slots: number;
 
   constructor(requiredSlots: number, availableSlots: number) {
     super(
@@ -107,18 +96,18 @@ export class TemplateSlotCapacityError extends CoreValidationError {
         `3MF template has ${availableSlots}. Choose a template with at least ` +
         `${requiredSlots} slots or use fewer materials.`,
     );
-    this.requiredSlots = requiredSlots;
-    this.availableSlots = availableSlots;
-    this.errorType = "template_slot_capacity";
+    this.required_slots = requiredSlots;
+    this.available_slots = availableSlots;
+    this.error_type = "template_slot_capacity";
   }
 }
 
 /** An imported template has unresolved material-to-nozzle assignments. */
 export class TemplateMaterialMappingError extends CoreValidationError {
-  field: string;
-  materialCount: number;
-  valueCount: number;
-  mappingMode: string;
+  readonly field: string;
+  readonly material_count: number;
+  readonly value_count: number;
+  readonly mapping_mode: string;
 
   constructor(field: string, materialCount: number, valueCount: number, mappingMode: string) {
     super(
@@ -129,52 +118,46 @@ export class TemplateMaterialMappingError extends CoreValidationError {
         "in Bambu Studio before saving and importing the template.",
     );
     this.field = field;
-    this.materialCount = materialCount;
-    this.valueCount = valueCount;
-    this.mappingMode = mappingMode;
-    this.errorType = "template_material_mapping";
+    this.material_count = materialCount;
+    this.value_count = valueCount;
+    this.mapping_mode = mappingMode;
+    this.error_type = "template_material_mapping";
   }
 }
 
-const TEMPLATE_LAYOUT_KEYS = [
+const TEMPLATE_LAYOUT_FIELDS = [
   "field", "domain", "source_slots", "target_slots", "actual_length",
   "source_slicer", "source_version", "reason",
-] as const;
+];
 
 /** A source project's native settings cannot be projected without data loss. */
 export class TemplateLayoutError extends CoreValidationError {
-  layout: Record<string, any>;
+  readonly layout: Record<string, unknown>;
 
-  constructor(layout: Readonly<Record<string, any>>) {
-    const picked: Record<string, any> = {};
-    for (const key of TEMPLATE_LAYOUT_KEYS) {
-      if (Object.prototype.hasOwnProperty.call(layout, key)) picked[key] = layout[key];
-    }
-    // Python formats the value with str(): a missing field falls back to "settings".
-    const field = Object.prototype.hasOwnProperty.call(picked, "field") ? picked["field"] : "settings";
+  constructor(layout: Record<string, unknown>) {
+    const projected: Record<string, unknown> = {};
+    for (const key of TEMPLATE_LAYOUT_FIELDS) if (key in layout) projected[key] = layout[key];
+    const field = "field" in projected ? projected.field : "settings";
     super(
       `自定义 3MF 模板的 ${field} 无法对应到本次导出的耗材槽位。` +
         "请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / " +
         `The custom 3MF template field ${field} cannot be mapped to the exported material slots. ` +
         "Check the material and nozzle settings in the original slicer, then save and import the template again.",
     );
-    this.layout = picked;
-    this.errorType = "template_layout_error";
+    this.layout = projected;
+    this.error_type = "template_layout_error";
   }
 }
 
 /** Report a native preset or plate choice the user must resolve. */
 export class NativeMaterialSelectionError extends CoreValidationError {
-  materialSelection: Record<string, any>;
+  readonly material_selection: Record<string, unknown>;
 
-  constructor(materialSelection: Readonly<Record<string, any>>) {
-    const selection = { ...materialSelection };
-    const issues = selection["issues"];
-    // `issues or []`: falsy values (null, 0, "", empty list) fall back to the default.
-    const hasIssues = Array.isArray(issues) ? issues.length > 0 : Boolean(issues);
-    super(hasIssues ? String(issues[0]["message"]) : "Resolve native material selections.");
-    this.materialSelection = selection;
-    this.errorType = "native_material_selection_required";
+  constructor(materialSelection: Record<string, unknown>) {
+    const issues = materialSelection.issues as { message: unknown }[] | null | undefined;
+    super(issues?.length ? String(issues[0].message) : "Resolve native material selections.");
+    this.material_selection = { ...materialSelection };
+    this.error_type = "native_material_selection_required";
   }
 }
 
@@ -185,7 +168,7 @@ export class ExternalSpoolSelectionError extends CoreValidationError {}
 export class WipeTowerLayoutError extends CoreValidationError {
   constructor(detail: string) {
     super(detail);
-    this.errorType = "wipe_tower_layout_unavailable";
+    this.error_type = "wipe_tower_layout_unavailable";
   }
 }
 
@@ -205,55 +188,61 @@ export class CoreProcessingError extends CoreError {
 
 /** The temporary volume could not accommodate a preview cache artifact. */
 export class PreviewCacheStorageError extends CoreError {
-  static readonly code: string = "preview_cache_insufficient_storage";
-  static readonly message: string =
-    "预览缓存所在磁盘空间不足。请在该磁盘释放空间后重试。 / " +
-    "There is not enough disk space for the preview cache. " +
-    "Free up space on the drive that stores temporary files and try again.";
+  readonly code: string;
+  readonly field: string;
+  readonly requested_bytes: number | null;
+  readonly free_bytes: number | null;
 
-  field: string;
-  requestedBytes: number | null;
-  freeBytes: number | null;
-
-  constructor(field: string, requestedBytes: number | null, freeBytes: number | null) {
-    const cls = new.target as typeof PreviewCacheStorageError;
-    super(cls.message, cls.code);
+  constructor(
+    field: string,
+    requestedBytes: number | null,
+    freeBytes: number | null,
+    message =
+      "预览缓存所在磁盘空间不足。请在该磁盘释放空间后重试。 / " +
+      "There is not enough disk space for the preview cache. " +
+      "Free up space on the drive that stores temporary files and try again.",
+    code = "preview_cache_insufficient_storage",
+  ) {
+    super(message, code);
+    this.code = code;
     this.field = field;
-    this.requestedBytes = requestedBytes;
-    this.freeBytes = freeBytes;
-  }
-
-  get code(): string {
-    return (this.constructor as typeof PreviewCacheStorageError).code;
+    this.requested_bytes = requestedBytes;
+    this.free_bytes = freeBytes;
   }
 }
 
 /** The writer reported an incomplete array without confirming the reason. */
 export class PreviewCacheShortWriteError extends PreviewCacheStorageError {
-  static override readonly code: string = "preview_cache_short_write";
-  static override readonly message: string =
-    "预览缓存未能写完。请检查临时目录所在磁盘的可用空间、配额及目录的写入权限，然后重试。 / " +
-    "The preview cache could not be written in full. Check free space, disk quota, " +
-    "and write access to the temporary directory, then try again.";
+  constructor(field: string, requestedBytes: number | null, freeBytes: number | null) {
+    super(
+      field,
+      requestedBytes,
+      freeBytes,
+      "预览缓存未能写完。请检查临时目录所在磁盘的可用空间、配额及目录的写入权限，然后重试。 / " +
+        "The preview cache could not be written in full. Check free space, disk quota, " +
+        "and write access to the temporary directory, then try again.",
+      "preview_cache_short_write",
+    );
+  }
 }
 
 /** Report deterministic invalid input from the native SVG boundary. */
 export class NativeSvgInvalidError extends CoreValidationError {
-  reasonCode: string;
+  readonly reason_code: string;
 
-  constructor(detail: string, options: { reasonCode: string }) {
+  constructor(detail: string, reasonCode: string) {
     super(detail);
-    this.reasonCode = String(options.reasonCode);
+    this.reason_code = reasonCode;
   }
 }
 
 /** Report a native SVG ABI or processing failure without legacy retry. */
 export class NativeSvgInternalError extends CoreProcessingError {
-  reasonCode: string;
+  readonly reason_code: string;
 
-  constructor(detail: string, options: { reasonCode: string }) {
+  constructor(detail: string, reasonCode: string) {
     super(detail);
-    this.reasonCode = String(options.reasonCode);
+    this.reason_code = reasonCode;
   }
 }
 
@@ -263,3 +252,17 @@ export class CachedPreviewAnalysisError extends CoreError {
     super(detail, "cached_preview_analysis_error");
   }
 }
+
+for (const [name, errorClass] of Object.entries({
+  CoreError, CoreValidationError, MaterialRegistryTimeoutError, CoatingLayerHeightError,
+  KeychainPlacementError, MaterialArchiveUnavailableError, TemplateSlotCapacityError,
+  TemplateMaterialMappingError, TemplateLayoutError, NativeMaterialSelectionError,
+  ExternalSpoolSelectionError, WipeTowerLayoutError, CoreDependencyError, CoreProcessingError,
+  PreviewCacheStorageError, PreviewCacheShortWriteError, NativeSvgInvalidError,
+  NativeSvgInternalError, CachedPreviewAnalysisError,
+})) registerError(name, errorClass);
+
+// These have a second Python base class. MaterialRegistryTimeoutError inherits it.
+registerError("MaterialSyncBusyError", MaterialSyncBusyError, RuntimeError);
+registerError("MaterialRegistryNetworkError", MaterialRegistryNetworkError, RuntimeError);
+registerError("MaterialRegistryPackageError", MaterialRegistryPackageError, ValueError);

@@ -12,20 +12,12 @@
  * JSON document with the same id. The engine backs it with IndexedDB in the user-data area.
  */
 
-import { SUPPORTED_SLICERS, normalizeSlicerSoftwareId } from "../config/printers.ts";
-import { compareCodePoints, JSONDecodeError, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json.ts";
 import {
-  PyException,
-  pyBool,
-  pyGet,
-  pyGetItem,
-  pyInt,
-  pyKeyError,
-  pyStr,
-  pyTypeName,
-  pyStrip,
-  pyValueError,
-} from "../lib/py_builtins.ts";
+  BadZipFile, FileNotFoundError, JSONDecodeError, KeyError, OSError, PyTypeError, UnicodeDecodeError, ValueError,
+} from "../engine/errors.ts";
+import { SUPPORTED_SLICERS, normalizeSlicerSoftwareId } from "../config/printers.ts";
+import { compareCodePoints, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json.ts";
+import { pyBool, pyGet, pyGetItem, pyInt, pyStr, pyTypeName, pyStrip } from "../lib/py_builtins.ts";
 import { ZipReader } from "../lib/zip.ts";
 import {
   type MetadataTarget,
@@ -102,11 +94,11 @@ interface TemplateLocation {
 
 /** Python `UUID(text).hex`; throws ValueError for anything `uuid.UUID` rejects. */
 function uuidHex(text: unknown): string {
-  if (typeof text !== "string") throw pyValueError("badly formed hexadecimal UUID string");
+  if (typeof text !== "string") throw new ValueError("badly formed hexadecimal UUID string");
   const hex = text.replaceAll("urn:", "").replaceAll("uuid:", "").replace(/^[{}]+|[{}]+$/g, "").replaceAll("-", "");
-  if (Array.from(hex).length !== 32) throw pyValueError("badly formed hexadecimal UUID string");
+  if (Array.from(hex).length !== 32) throw new ValueError("badly formed hexadecimal UUID string");
   const value = pyInt(hex, 16);
-  if (value < 0n || value >= 1n << 128n) throw pyValueError("int is out of range (need a 128-bit value)");
+  if (value < 0n || value >= 1n << 128n) throw new ValueError("int is out of range (need a 128-bit value)");
   return value.toString(16).padStart(32, "0");
 }
 
@@ -121,7 +113,7 @@ function templateLocation(templateId: string): TemplateLocation {
   try {
     canonical = uuidHex(rest);
   } catch {
-    throw pyValueError("Invalid custom 3MF template ID");
+    throw new ValueError("Invalid custom 3MF template ID");
   }
   return { scope, id: canonical };
 }
@@ -133,15 +125,11 @@ function documentPath(location: TemplateLocation): string {
 
 const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
-class UnicodeDecodeError extends Error {
-  override name = "UnicodeDecodeError";
-}
-
 function decodeUtf8(bytes: Uint8Array): string {
   try {
     return utf8.decode(bytes);
   } catch {
-    throw new UnicodeDecodeError("'utf-8' codec can't decode bytes");
+    throw new UnicodeDecodeError("utf-8", bytes, 0, 1, "invalid start byte");
   }
 }
 
@@ -152,9 +140,8 @@ function optionalText(package_: ZipReader, part: string): string | null {
 
 /** The Python exception types `import_template` turns into one friendly `ValueError`. */
 function isGeometryOnlyError(error: unknown): boolean {
-  if (error instanceof JSONDecodeError || error instanceof UnicodeDecodeError) return true;
-  const type = (error as { pyType?: unknown } | null)?.pyType;
-  return type === "BadZipFile" || type === "KeyError" || type === "JSONDecodeError" || type === "UnicodeDecodeError";
+  return error instanceof BadZipFile || error instanceof KeyError ||
+    error instanceof JSONDecodeError || error instanceof UnicodeDecodeError;
 }
 
 function newTemplateId(): string {
@@ -172,7 +159,7 @@ export async function importTemplate(
   if (slicerHint) {
     selected = normalizeSlicerSoftwareId(slicerHint);
     if (!SUPPORTED_SLICERS.some((item) => item.id === selected)) {
-      throw pyValueError("Selected slicer is not supported for custom templates");
+      throw new ValueError("Selected slicer is not supported for custom templates");
     }
   }
   let result: Record<string, any>;
@@ -186,10 +173,10 @@ export async function importTemplate(
     const sourceSlicer = source["source_slicer"];
     const targetSlicer = selected || sourceSlicer;
     if (targetSlicer === null || targetSlicer === undefined) {
-      throw pyValueError("Save the template as a project in a supported slicer first");
+      throw new ValueError("Save the template as a project in a supported slicer first");
     }
     const paths = templateImportParts(targetSlicer);
-    if (package_.get(paths["project_settings"]!) === undefined) throw pyKeyError(paths["project_settings"]);
+    if (package_.get(paths["project_settings"]!) === undefined) throw new KeyError(paths["project_settings"]);
     result = importTemplateMetadata(
       decodeUtf8(package_.read(paths["project_settings"]!)),
       optionalText(package_, paths["source_model"]!),
@@ -203,7 +190,7 @@ export async function importTemplate(
     if (result["sidecar_bed"] !== null) settings["_lumina_template_sidecar_bed"] = result["sidecar_bed"];
   } catch (error) {
     if (isGeometryOnlyError(error)) {
-      throw pyValueError("Import a project 3MF containing printer and material settings, not a geometry-only 3MF");
+      throw new ValueError("Import a project 3MF containing printer and material settings, not a geometry-only 3MF");
     }
     throw error;
   }
@@ -241,7 +228,9 @@ export async function listTemplates(options: { store?: TemplateStore } = {}): Pr
         continue;
       }
       result.push(document["metadata"]);
-    } catch {
+    } catch (error) {
+      if (!(error instanceof OSError || error instanceof ValueError || error instanceof KeyError ||
+        error instanceof PyTypeError)) throw error;
       continue;
     }
   }
@@ -251,7 +240,7 @@ export async function listTemplates(options: { store?: TemplateStore } = {}): Pr
 async function readDocument(location: TemplateLocation, store: TemplateStore): Promise<any> {
   const text = await store.read(location.scope, location.id);
   if (text === null) {
-    throw new PyException("FileNotFoundError", `[Errno 2] No such file or directory: '${documentPath(location)}'`);
+    throw new FileNotFoundError(2, "No such file or directory", documentPath(location));
   }
   return pyJsonLoads(text);
 }
@@ -269,7 +258,7 @@ export async function loadTemplate(
 
 function settingsWithSource(settings: any, metadata: any): Record<string, any> {
   if (settings === null || typeof settings !== "object" || Array.isArray(settings) || settings instanceof PyFloat) {
-    throw new PyException("TypeError", `'${pyTypeName(settings)}' object is not a mapping`);
+    throw new PyTypeError(`'${pyTypeName(settings)}' object is not a mapping`);
   }
   const result: Record<string, any> = { ...settings };
   Object.defineProperty(result, "_lumina_template_slicer", {
@@ -334,7 +323,7 @@ export function buildTemplateProjectRequest(
   );
   const indices = options.sourceSlotIndices ?? {};
   const material = (item: Readonly<Record<string, any>>, key: string): any => {
-    if (!hasOwn(item, key)) throw pyKeyError(key);
+    if (!hasOwn(item, key)) throw new KeyError(key);
     return item[key];
   };
   const sourceSlots = materials.map((item, index) => {
@@ -389,6 +378,6 @@ export async function deleteTemplate(templateId: string, options: { store?: Temp
   const location = templateLocation(templateId);
   const removed = await resolveStore(options.store).delete(location.scope, location.id);
   if (!removed) {
-    throw new PyException("FileNotFoundError", `[Errno 2] No such file or directory: '${documentPath(location)}'`);
+    throw new FileNotFoundError(2, "No such file or directory", documentPath(location));
   }
 }

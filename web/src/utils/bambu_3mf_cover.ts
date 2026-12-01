@@ -20,6 +20,7 @@
  * ({@link setCoverImageDecoder}, {@link setCoverFileSystem}). The default decoder reads PNG.
  */
 
+import { isMemoryError, RuntimeError } from "../engine/errors.ts";
 import {
   type PillowImage,
   alphaComposite,
@@ -33,7 +34,7 @@ import {
   resizeLanczos,
   verifyPng,
 } from "../lib/pillow_cover_ops.ts";
-import { PyException, pyRoundInt, pyTypeName } from "../lib/py_builtins.ts";
+import { pyRoundInt, pyTypeName } from "../lib/py_builtins.ts";
 import { metadataResourceSpecs } from "./fatcat_metadata.ts";
 
 /** Single cover or plate PNG specification. */
@@ -104,7 +105,7 @@ export interface CoverPngBundle {
 /** `str` path, encoded bytes, a decoded image, or null (silent placeholder). */
 export type CoverSource = string | Uint8Array | PillowImage | null;
 
-/** Decode an image file like `PIL.Image.open(...).load()`; throw a {@link PyException} on failure. */
+/** Decode an image file like `PIL.Image.open(...).load()`; throw a Python error on failure. */
 /** `options.path` is given for path sources so error messages can name the file. */
 export type CoverImageDecoder = (bytes: Uint8Array, options?: { path?: string }) => PillowImage;
 
@@ -199,6 +200,7 @@ function decodeSource(source: unknown): [PillowImage | null, CoverWarning | null
       }
       return [compositeToWhite(opened), null];
     } catch (error) {
+      if (isMemoryError(error)) throw error;
       return [null, makeWarning("source_decode_error", exceptionText(error))];
     }
   }
@@ -213,6 +215,7 @@ function decodeSource(source: unknown): [PillowImage | null, CoverWarning | null
       }
       return [compositeToWhite(opened), null];
     } catch (error) {
+      if (isMemoryError(error)) throw error;
       return [null, makeWarning("source_decode_error", exceptionText(error))];
     }
   }
@@ -224,6 +227,7 @@ function decodeSource(source: unknown): [PillowImage | null, CoverWarning | null
       }
       return [compositeToWhite(source), null];
     } catch (error) {
+      if (isMemoryError(error)) throw error;
       return [null, makeWarning("source_decode_error", exceptionText(error))];
     }
   }
@@ -255,7 +259,8 @@ function encodeVerifiedPng(image: PillowImage): Uint8Array {
   try {
     verifyPng(payload);
   } catch (error) {
-    throw new PyException("RuntimeError", `PNG verify() failed: ${exceptionText(error)}`);
+    if (isMemoryError(error)) throw error;
+    throw new RuntimeError(`PNG verify() failed: ${exceptionText(error)}`);
   }
   return payload;
 }
@@ -340,6 +345,7 @@ function buildCoverBundleUncached(source: unknown): CoverPngBundle {
       warning: null,
     };
   } catch (error) {
+    if (isMemoryError(error)) throw error;
     return buildPlaceholderBundle({
       error_type: truncate("cover_encode_error", 256),
       error_message: truncate(exceptionText(error), 2048),

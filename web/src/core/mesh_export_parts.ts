@@ -2,9 +2,9 @@
 // Ported from Lumina-Layers (Lumina Studio) core/mesh_export_parts.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
+import { ValueError } from "../engine/errors.ts";
 /** Lightweight contracts for preserving independent 3MF mesh leaves. */
 
-import { pyValueError } from "../lib/py_builtins.ts";
 
 /** The mesh sizes needed here; satisfied by `Trimesh`. */
 export interface ExportPartMesh {
@@ -36,7 +36,7 @@ const contracts = new WeakMap<ExportPartMesh, ExportPartContract>();
 function coercePartRange(value: MeshExportPartRangeInput): MeshExportPartRange {
   if (!Array.isArray(value)) return value as MeshExportPartRange;
   if (value.length !== 4 || !value.every((item) => Number.isFinite(item))) {
-    throw pyValueError("Invalid 3MF mesh part range");
+    throw new ValueError("Invalid 3MF mesh part range");
   }
   const [vertexStart, vertexStop, faceStart, faceStop] = value.map(Math.trunc) as
     [number, number, number, number];
@@ -55,7 +55,7 @@ function validateRanges(mesh: ExportPartMesh, ranges: readonly MeshExportPartRan
       || part.vertexStop > mesh.vertexCount
       || part.faceStop > mesh.faceCount
     ) {
-      throw pyValueError("3MF mesh part ranges must be contiguous and non-empty");
+      throw new ValueError("3MF mesh part ranges must be contiguous and non-empty");
     }
     expectedVertexStart = part.vertexStop;
     expectedFaceStart = part.faceStop;
@@ -65,7 +65,7 @@ function validateRanges(mesh: ExportPartMesh, ranges: readonly MeshExportPartRan
     || expectedVertexStart !== mesh.vertexCount
     || expectedFaceStart !== mesh.faceCount
   ) {
-    throw pyValueError("3MF mesh part ranges must cover the complete mesh");
+    throw new ValueError("3MF mesh part ranges must cover the complete mesh");
   }
 }
 
@@ -128,7 +128,7 @@ export function setConcatenatedMeshExportPartRanges(
 ): void {
   const normalizedSources = [...sources];
   if (!normalizedSources.length) {
-    throw pyValueError("Concatenated 3MF mesh sources must not be empty");
+    throw new ValueError("Concatenated 3MF mesh sources must not be empty");
   }
 
   const ranges: MeshExportPartRange[] = [];
@@ -138,7 +138,7 @@ export function setConcatenatedMeshExportPartRanges(
   for (const source of normalizedSources) {
     const { vertexCount, faceCount } = source;
     if (vertexCount <= 0 || faceCount <= 0) {
-      throw pyValueError("Concatenated 3MF mesh sources must be non-empty");
+      throw new ValueError("Concatenated 3MF mesh sources must be non-empty");
     }
 
     const sourceRanges = getMeshExportPartRanges(source);
@@ -166,7 +166,7 @@ export function setConcatenatedMeshExportPartRanges(
   }
 
   if (vertexOffset !== combined.vertexCount || faceOffset !== combined.faceCount) {
-    throw pyValueError("Concatenated 3MF mesh arrays do not match their sources");
+    throw new ValueError("Concatenated 3MF mesh arrays do not match their sources");
   }
   setMeshExportPartRanges(combined, ranges, { onlyWhenCombinedUnsafe: allConditional });
 }

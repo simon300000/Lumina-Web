@@ -1,0 +1,522 @@
+{
+ "classes": {
+  "ValueError": {
+   "name": "ValueError",
+   "bases": []
+  },
+  "TypeError": {
+   "name": "TypeError",
+   "bases": []
+  },
+  "SyntaxError": {
+   "name": "SyntaxError",
+   "bases": []
+  },
+  "AttributeError": {
+   "name": "AttributeError",
+   "bases": []
+  },
+  "LookupError": {
+   "name": "LookupError",
+   "bases": []
+  },
+  "KeyError": {
+   "name": "KeyError",
+   "bases": [
+    "LookupError"
+   ]
+  },
+  "IndexError": {
+   "name": "IndexError",
+   "bases": [
+    "LookupError"
+   ]
+  },
+  "ArithmeticError": {
+   "name": "ArithmeticError",
+   "bases": []
+  },
+  "OverflowError": {
+   "name": "OverflowError",
+   "bases": [
+    "ArithmeticError"
+   ]
+  },
+  "RuntimeError": {
+   "name": "RuntimeError",
+   "bases": []
+  },
+  "NotImplementedError": {
+   "name": "NotImplementedError",
+   "bases": [
+    "RuntimeError"
+   ]
+  },
+  "RecursionError": {
+   "name": "RecursionError",
+   "bases": [
+    "RuntimeError"
+   ]
+  },
+  "MemoryError": {
+   "name": "MemoryError",
+   "bases": []
+  },
+  "EOFError": {
+   "name": "EOFError",
+   "bases": []
+  },
+  "ImportError": {
+   "name": "ImportError",
+   "bases": []
+  },
+  "ModuleNotFoundError": {
+   "name": "ModuleNotFoundError",
+   "bases": [
+    "ImportError"
+   ]
+  },
+  "OSError": {
+   "name": "OSError",
+   "bases": []
+  },
+  "FileNotFoundError": {
+   "name": "FileNotFoundError",
+   "bases": [
+    "OSError"
+   ]
+  },
+  "FileExistsError": {
+   "name": "FileExistsError",
+   "bases": [
+    "OSError"
+   ]
+  },
+  "NotADirectoryError": {
+   "name": "NotADirectoryError",
+   "bases": [
+    "OSError"
+   ]
+  },
+  "PermissionError": {
+   "name": "PermissionError",
+   "bases": [
+    "OSError"
+   ]
+  },
+  "TimeoutError": {
+   "name": "TimeoutError",
+   "bases": [
+    "OSError"
+   ]
+  },
+  "UnicodeError": {
+   "name": "UnicodeError",
+   "bases": [
+    "ValueError"
+   ]
+  },
+  "UnicodeDecodeError": {
+   "name": "UnicodeDecodeError",
+   "bases": [
+    "UnicodeError",
+    "ValueError"
+   ]
+  },
+  "UnicodeEncodeError": {
+   "name": "UnicodeEncodeError",
+   "bases": [
+    "UnicodeError",
+    "ValueError"
+   ]
+  },
+  "JSONDecodeError": {
+   "name": "JSONDecodeError",
+   "bases": [
+    "ValueError"
+   ]
+  },
+  "InvalidOperation": {
+   "name": "InvalidOperation",
+   "bases": [
+    "ArithmeticError"
+   ]
+  },
+  "BadZipFile": {
+   "name": "BadZipFile",
+   "bases": []
+  },
+  "ParseError": {
+   "name": "ParseError",
+   "bases": [
+    "SyntaxError"
+   ]
+  },
+  "LinAlgError": {
+   "name": "LinAlgError",
+   "bases": [
+    "ValueError"
+   ]
+  },
+  "UnidentifiedImageError": {
+   "name": "UnidentifiedImageError",
+   "bases": [
+    "OSError"
+   ]
+  },
+  "DecompressionBombError": {
+   "name": "DecompressionBombError",
+   "bases": []
+  },
+  "DecompressionBombWarning": {
+   "name": "DecompressionBombWarning",
+   "bases": []
+  },
+  "binascii.Error": {
+   "name": "Error",
+   "bases": [
+    "ValueError"
+   ]
+  },
+  "zlib.error": {
+   "name": "error",
+   "bases": []
+  }
+ },
+ "messages": [
+  {
+   "type": "KeyError",
+   "args": [],
+   "message": ""
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    "a"
+   ],
+   "message": "'a'"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    "a",
+    1
+   ],
+   "message": "('a', 1)"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    "it's"
+   ],
+   "message": "\"it's\""
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    "say \"x\""
+   ],
+   "message": "'say \"x\"'"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    "it's \"x\""
+   ],
+   "message": "'it\\'s \"x\"'"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    "中\n\r\t\\\u0000 　​😀"
+   ],
+   "message": "'中\\n\\r\\t\\\\\\x00\\x7f\\x85\\xa0\\u3000\\u200b😀'"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    5
+   ],
+   "message": "5"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    -1.5
+   ],
+   "message": "-1.5"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    true
+   ],
+   "message": "True"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    null
+   ],
+   "message": "None"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    [
+     "a",
+     1
+    ]
+   ],
+   "message": "('a', 1)"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    [
+     "a"
+    ]
+   ],
+   "message": "('a',)"
+  },
+  {
+   "type": "KeyError",
+   "args": [
+    ""
+   ],
+   "message": "''"
+  },
+  {
+   "type": "OSError",
+   "args": [
+    "plain"
+   ],
+   "message": "plain",
+   "fields": {
+    "errno": null,
+    "strerror": null,
+    "filename": null
+   }
+  },
+  {
+   "type": "PermissionError",
+   "args": [
+    "plain"
+   ],
+   "message": "plain",
+   "fields": {
+    "errno": null,
+    "strerror": null,
+    "filename": null
+   }
+  },
+  {
+   "type": "OSError",
+   "args": [
+    28,
+    "No space left on device"
+   ],
+   "message": "[Errno 28] No space left on device",
+   "fields": {
+    "errno": 28,
+    "strerror": "No space left on device",
+    "filename": null
+   }
+  },
+  {
+   "type": "PermissionError",
+   "args": [
+    28,
+    "No space left on device"
+   ],
+   "message": "[Errno 28] No space left on device",
+   "fields": {
+    "errno": 28,
+    "strerror": "No space left on device",
+    "filename": null
+   }
+  },
+  {
+   "type": "PermissionError",
+   "args": [
+    2,
+    "No such file or directory",
+    "dir/it's.txt"
+   ],
+   "message": "[Errno 2] No such file or directory: \"dir/it's.txt\"",
+   "fields": {
+    "errno": 2,
+    "strerror": "No such file or directory",
+    "filename": "dir/it's.txt"
+   }
+  },
+  {
+   "type": "FileNotFoundError",
+   "args": [
+    2,
+    "No such file or directory",
+    "dir/it's.txt"
+   ],
+   "message": "[Errno 2] No such file or directory: \"dir/it's.txt\"",
+   "fields": {
+    "errno": 2,
+    "strerror": "No such file or directory",
+    "filename": "dir/it's.txt"
+   }
+  },
+  {
+   "type": "JSONDecodeError",
+   "args": [
+    "Expecting value",
+    "",
+    0
+   ],
+   "message": "Expecting value: line 1 column 1 (char 0)",
+   "fields": {
+    "msg": "Expecting value",
+    "doc": "",
+    "pos": 0,
+    "lineno": 1,
+    "colno": 1
+   }
+  },
+  {
+   "type": "JSONDecodeError",
+   "args": [
+    "Expecting value",
+    "{\"a\":\n x}",
+    7
+   ],
+   "message": "Expecting value: line 2 column 2 (char 7)",
+   "fields": {
+    "msg": "Expecting value",
+    "doc": "{\"a\":\n x}",
+    "pos": 7,
+    "lineno": 2,
+    "colno": 2
+   }
+  },
+  {
+   "type": "JSONDecodeError",
+   "args": [
+    "Expecting value",
+    "😀\n\n😀x",
+    4
+   ],
+   "message": "Expecting value: line 3 column 2 (char 4)",
+   "fields": {
+    "msg": "Expecting value",
+    "doc": "😀\n\n😀x",
+    "pos": 4,
+    "lineno": 3,
+    "colno": 2
+   }
+  },
+  {
+   "type": "JSONDecodeError",
+   "args": [
+    "Expecting value",
+    "a\n",
+    1
+   ],
+   "message": "Expecting value: line 1 column 2 (char 1)",
+   "fields": {
+    "msg": "Expecting value",
+    "doc": "a\n",
+    "pos": 1,
+    "lineno": 1,
+    "colno": 2
+   }
+  },
+  {
+   "type": "JSONDecodeError",
+   "args": [
+    "Expecting value",
+    "a\n",
+    2
+   ],
+   "message": "Expecting value: line 2 column 1 (char 2)",
+   "fields": {
+    "msg": "Expecting value",
+    "doc": "a\n",
+    "pos": 2,
+    "lineno": 2,
+    "colno": 1
+   }
+  },
+  {
+   "type": "UnicodeDecodeError",
+   "args": [
+    "utf-8",
+    [
+     97,
+     98,
+     255
+    ],
+    2,
+    3,
+    "invalid start byte"
+   ],
+   "message": "'utf-8' codec can't decode byte 0xff in position 2: invalid start byte"
+  },
+  {
+   "type": "UnicodeDecodeError",
+   "args": [
+    "utf-8",
+    [
+     97,
+     98,
+     255
+    ],
+    0,
+    2,
+    "invalid start byte"
+   ],
+   "message": "'utf-8' codec can't decode bytes in position 0-1: invalid start byte"
+  },
+  {
+   "type": "UnicodeEncodeError",
+   "args": [
+    "ascii",
+    "aé",
+    1,
+    2,
+    "ordinal not in range(128)"
+   ],
+   "message": "'ascii' codec can't encode character '\\xe9' in position 1: ordinal not in range(128)"
+  },
+  {
+   "type": "UnicodeEncodeError",
+   "args": [
+    "ascii",
+    "中",
+    0,
+    1,
+    "ordinal not in range(128)"
+   ],
+   "message": "'ascii' codec can't encode character '\\u4e2d' in position 0: ordinal not in range(128)"
+  },
+  {
+   "type": "UnicodeEncodeError",
+   "args": [
+    "ascii",
+    "a😀",
+    1,
+    2,
+    "ordinal not in range(128)"
+   ],
+   "message": "'ascii' codec can't encode character '\\U0001f600' in position 1: ordinal not in range(128)"
+  },
+  {
+   "type": "UnicodeEncodeError",
+   "args": [
+    "ascii",
+    "é中",
+    0,
+    2,
+    "ordinal not in range(128)"
+   ],
+   "message": "'ascii' codec can't encode characters in position 0-1: ordinal not in range(128)"
+  }
+ ]
+}

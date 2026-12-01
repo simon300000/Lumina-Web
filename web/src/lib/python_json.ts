@@ -2,6 +2,8 @@
 // Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio)
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
+import { JSONDecodeError, PyTypeError, ValueError } from "../engine/errors.ts";
+
 /**
  * Python-compatible `json.loads` / `json.dumps`.
  *
@@ -76,11 +78,6 @@ export function floatRepr(value: number): string {
   return `${sign}${digits.slice(0, exponent + 1)}.${digits.slice(exponent + 1)}`;
 }
 
-/** Raised for malformed JSON, like `json.JSONDecodeError` (a `ValueError`). */
-export class JSONDecodeError extends Error {
-  override name = "JSONDecodeError";
-}
-
 const WHITESPACE = /[ \t\n\r]*/y;
 const NUMBER = /(-?(?:0|[1-9][0-9]*))(\.[0-9]+)?([eE][-+]?[0-9]+)?/y;
 
@@ -112,10 +109,7 @@ class Parser {
   }
 
   private error(message: string, position: number): JSONDecodeError {
-    const before = this.text.slice(0, position);
-    const line = before.split("\n").length;
-    const column = position - before.lastIndexOf("\n");
-    return new JSONDecodeError(`${message}: line ${line} column ${column} (char ${position})`);
+    return new JSONDecodeError(message, this.text, [...this.text.slice(0, position)].length);
   }
 
   private skipWhitespace(): void {
@@ -164,19 +158,25 @@ class Parser {
       const code = text.charCodeAt(index);
       if (Number.isNaN(code)) throw this.error("Unterminated string starting at", start);
       if (code === 0x22) break;
-      if (code === 0x5c) {
-        index += 2;
+      if (code < 0x20) throw this.error("Invalid control character at", index);
+      if (code !== 0x5c) {
+        index += 1;
         continue;
       }
-      if (code < 0x20) throw this.error("Invalid control character at", index);
-      index += 1;
+      const escape = text[index + 1];
+      if (escape === undefined) throw this.error("Unterminated string starting at", start);
+      if (escape === "u") {
+        if (!/^[0-9a-fA-F]{4}$/.test(text.slice(index + 2, index + 6))) {
+          throw this.error("Invalid \\uXXXX escape", index + 1);
+        }
+        index += 6;
+      } else {
+        if (!'"\\/bfnrt'.includes(escape)) throw this.error("Invalid \\escape", index);
+        index += 2;
+      }
     }
     this.position = index + 1;
-    try {
-      return JSON.parse(text.slice(start, index + 1)) as string;
-    } catch {
-      throw this.error("Invalid \\escape", start);
-    }
+    return JSON.parse(text.slice(start, index + 1)) as string;
   }
 
   private parseArray(): JsonValue[] {
@@ -291,7 +291,7 @@ export function pyJsonDumps(value: unknown, options: DumpsOptions = {}): string 
   const dumpFloat = (number: number): string => {
     if (Number.isFinite(number)) return floatRepr(number);
     if (!allowNan) {
-      throw new RangeError(`Out of range float values are not JSON compliant: ${floatRepr(number)}`);
+      throw new ValueError(`Out of range float values are not JSON compliant: ${floatRepr(number)}`);
     }
     return Number.isNaN(number) ? "NaN" : number > 0 ? "Infinity" : "-Infinity";
   };
@@ -311,7 +311,7 @@ export function pyJsonDumps(value: unknown, options: DumpsOptions = {}): string 
       case "object":
         break;
       default:
-        throw new TypeError(`Object of type ${typeof item} is not JSON serializable`);
+        throw new PyTypeError(`Object of type ${typeof item} is not JSON serializable`);
     }
     if (item instanceof PyFloat) return dumpFloat(item.value);
     if (Array.isArray(item)) return `[${item.map(dump).join(itemSeparator)}]`;
@@ -320,7 +320,7 @@ export function pyJsonDumps(value: unknown, options: DumpsOptions = {}): string 
     else {
       const prototype: unknown = Object.getPrototypeOf(item);
       if (prototype !== Object.prototype && prototype !== null) {
-        throw new TypeError(`Object of type ${item!.constructor.name} is not JSON serializable`);
+        throw new PyTypeError(`Object of type ${item!.constructor.name} is not JSON serializable`);
       }
       entries = Object.entries(item as object);
     }
