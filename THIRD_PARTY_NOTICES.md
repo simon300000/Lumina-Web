@@ -21,6 +21,7 @@ Each component keeps its own license files. Notices for the original application
 | [Sobol' direction numbers](https://web.maths.unsw.edu.au/~fkuo/sobol/) | `new-joe-kuo-6`, dimensions 1 to 30, from the SciPy 1.18.1 source archive | `web/src/lib/sobol.ts` | BSD-3-Clause ([text](web/src/lib/licenses/joe-kuo.txt)). Copyright (c) 2008 Frances Y. Kuo and Stephen Joe |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 17.0.6 behavior, ported from the copy in Emscripten 7.0.1 | `nth_element` and the helpers it uses, ported to TypeScript in `web/src/lib/kdtree.ts` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
 | [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median` and `percentile` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts` and `np_stats.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| [colormath](https://github.com/gtaylor/python-colormath) | 3.0.0 (reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | sRGB/Lab conversion and CIEDE2000 ported to TypeScript in `web/src/lib/color_diff.ts` | BSD-3-Clause |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
