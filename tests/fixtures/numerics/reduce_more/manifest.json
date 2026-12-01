@@ -1,0 +1,12 @@
+{
+ "generator": "gen_numerics_reduce_more.py",
+ "source": "synthetic: formulas",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 31882,
+   "sha256": "1b1cfc3742b6e3d7df7e95b57ba994a02766f2a7c15a0046deb7fc23a0b93460"
+  }
+ }
+}
