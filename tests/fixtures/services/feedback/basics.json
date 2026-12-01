@@ -1,0 +1,869 @@
+{
+ "times": [
+  {
+   "ms": 1780243199123,
+   "ticket_date": "20260531",
+   "received": "2026-05-31T23:59:59.123000+08:00",
+   "utc": "2026-05-31T15:59:59.123000Z",
+   "dir": "feedback/2026-05/LUM-202605-0123abcd"
+  },
+  {
+   "ms": 1767196800000,
+   "ticket_date": "20260101",
+   "received": "2026-01-01T00:00:00+08:00",
+   "utc": "2025-12-31T16:00:00Z",
+   "dir": "feedback/2026-01/LUM-202605-0123abcd"
+  },
+  {
+   "ms": 1767196799999,
+   "ticket_date": "20251231",
+   "received": "2025-12-31T23:59:59.999000+08:00",
+   "utc": "2025-12-31T15:59:59.999000Z",
+   "dir": "feedback/2025-12/LUM-202605-0123abcd"
+  },
+  {
+   "ms": 1767196800000,
+   "ticket_date": "20260101",
+   "received": "2026-01-01T00:00:00+08:00",
+   "utc": "2025-12-31T16:00:00Z",
+   "dir": "feedback/2026-01/LUM-202605-0123abcd"
+  },
+  {
+   "ms": 1709247600001,
+   "ticket_date": "20240301",
+   "received": "2024-03-01T07:00:00.001000+08:00",
+   "utc": "2024-02-29T23:00:00.001000Z",
+   "dir": "feedback/2024-03/LUM-202605-0123abcd"
+  }
+ ],
+ "reserved": [
+  "LUM-202605-00000001",
+  "LUM-202605-deadbeef"
+ ],
+ "ids": [
+  {
+   "id": "LUM-202605-0123abcd",
+   "result": "feedback/2026-05/LUM-202605-0123abcd"
+  },
+  {
+   "id": "LUM-202613-0123abcd",
+   "result": "feedback/2026-13/LUM-202613-0123abcd"
+  },
+  {
+   "id": "LUM-202605-0123ABCD",
+   "result": {
+    "error": "Invalid ticket id"
+   }
+  },
+  {
+   "id": "LUM-202605-0123abc",
+   "result": {
+    "error": "Invalid ticket id"
+   }
+  },
+  {
+   "id": "../LUM-202605-0123abcd",
+   "result": {
+    "error": "Invalid ticket id"
+   }
+  },
+  {
+   "id": "LUM-202605-0123abcd\n",
+   "result": {
+    "error": "Invalid ticket id"
+   }
+  },
+  {
+   "id": "LUM-２０２６05-0123abcd",
+   "result": {
+    "error": "Invalid ticket id"
+   }
+  },
+  {
+   "id": "",
+   "result": {
+    "error": "Invalid ticket id"
+   }
+  }
+ ],
+ "settings": [
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": null,
+   "value": 30,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "0",
+   "value": 0,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "7",
+   "value": 7,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": " +1_0\t",
+   "value": 10,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "-0",
+   "value": 0,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "-3",
+   "value": 30,
+   "logs": [
+    {
+     "message": "Negative value for LUMINA_FEEDBACK_TICKET_TTL_DAYS; falling back to default 30.",
+     "level": "WARNING",
+     "event": "feedback_config_negative_env",
+     "env_name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+     "raw_value": "-3",
+     "default_value": 30,
+     "error_type": "NegativeValue",
+     "error_message": "value -3 is negative; must be >= 0",
+     "purpose": "ticket bulky attachment TTL (days)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "",
+   "value": 30,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_TICKET_TTL_DAYS; falling back to default 30.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+     "raw_value": "",
+     "default_value": 30,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: ''",
+     "purpose": "ticket bulky attachment TTL (days)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "abc",
+   "value": 30,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_TICKET_TTL_DAYS; falling back to default 30.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+     "raw_value": "abc",
+     "default_value": 30,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: 'abc'",
+     "purpose": "ticket bulky attachment TTL (days)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "1.5",
+   "value": 30,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_TICKET_TTL_DAYS; falling back to default 30.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+     "raw_value": "1.5",
+     "default_value": 30,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: '1.5'",
+     "purpose": "ticket bulky attachment TTL (days)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "1__0",
+   "value": 30,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_TICKET_TTL_DAYS; falling back to default 30.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+     "raw_value": "1__0",
+     "default_value": 30,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: '1__0'",
+     "purpose": "ticket bulky attachment TTL (days)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "value": 30,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_TICKET_TTL_DAYS; falling back to default 30.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+     "raw_value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+     "default_value": 30,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'",
+     "purpose": "ticket bulky attachment TTL (days)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+   "raw": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "value": 30,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_TICKET_TTL_DAYS; falling back to default 30.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_TICKET_TTL_DAYS",
+     "raw_value": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀...",
+     "default_value": 30,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: '😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀'",
+     "purpose": "ticket bulky attachment TTL (days)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": null,
+   "value": 0,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "0",
+   "value": 0,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "7",
+   "value": 7,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": " +1_0\t",
+   "value": 10,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "-0",
+   "value": 0,
+   "logs": []
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "-3",
+   "value": 0,
+   "logs": [
+    {
+     "message": "Negative value for LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S; falling back to default 0.",
+     "level": "WARNING",
+     "event": "feedback_config_negative_env",
+     "env_name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+     "raw_value": "-3",
+     "default_value": 0,
+     "error_type": "NegativeValue",
+     "error_message": "value -3 is negative; must be >= 0",
+     "purpose": "materials bundle timeout (s)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "",
+   "value": 0,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S; falling back to default 0.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+     "raw_value": "",
+     "default_value": 0,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: ''",
+     "purpose": "materials bundle timeout (s)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "abc",
+   "value": 0,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S; falling back to default 0.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+     "raw_value": "abc",
+     "default_value": 0,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: 'abc'",
+     "purpose": "materials bundle timeout (s)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "1.5",
+   "value": 0,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S; falling back to default 0.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+     "raw_value": "1.5",
+     "default_value": 0,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: '1.5'",
+     "purpose": "materials bundle timeout (s)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "1__0",
+   "value": 0,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S; falling back to default 0.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+     "raw_value": "1__0",
+     "default_value": 0,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: '1__0'",
+     "purpose": "materials bundle timeout (s)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "value": 0,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S; falling back to default 0.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+     "raw_value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+     "default_value": 0,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'",
+     "purpose": "materials bundle timeout (s)"
+    }
+   ]
+  },
+  {
+   "name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+   "raw": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "value": 0,
+   "logs": [
+    {
+     "message": "Invalid integer for LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S; falling back to default 0.",
+     "level": "WARNING",
+     "event": "feedback_config_invalid_env",
+     "env_name": "LUMINA_FEEDBACK_MATERIALS_BUNDLE_TIMEOUT_S",
+     "raw_value": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀...",
+     "default_value": 0,
+     "error_type": "ValueError",
+     "error_message": "invalid literal for int() with base 10: '😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀'",
+     "purpose": "materials bundle timeout (s)"
+    }
+   ]
+  }
+ ],
+ "urls": [
+  {
+   "raw": null,
+   "url": "https://launcher.luminastudio.com.cn"
+  },
+  {
+   "raw": "",
+   "url": "https://launcher.luminastudio.com.cn"
+  },
+  {
+   "raw": "  ",
+   "url": "https://launcher.luminastudio.com.cn"
+  },
+  {
+   "raw": "off",
+   "url": null
+  },
+  {
+   "raw": " OFF ",
+   "url": null
+  },
+  {
+   "raw": "Disabled",
+   "url": null
+  },
+  {
+   "raw": "FALSE",
+   "url": null
+  },
+  {
+   "raw": "0",
+   "url": null
+  },
+  {
+   "raw": "none",
+   "url": null
+  },
+  {
+   "raw": "no",
+   "url": "no"
+  },
+  {
+   "raw": "http://127.0.0.1:1",
+   "url": "http://127.0.0.1:1"
+  },
+  {
+   "raw": " http://127.0.0.1:1/base/// ",
+   "url": "http://127.0.0.1:1/base"
+  },
+  {
+   "raw": "/",
+   "url": ""
+  }
+ ],
+ "timeouts": [
+  {
+   "raw": null,
+   "seconds": 180.0
+  },
+  {
+   "raw": "",
+   "seconds": 180.0
+  },
+  {
+   "raw": "5",
+   "seconds": 5.0
+  },
+  {
+   "raw": " 2.5e1 ",
+   "seconds": 25.0
+  },
+  {
+   "raw": "-1",
+   "seconds": 180.0
+  },
+  {
+   "raw": "0",
+   "seconds": 180.0
+  },
+  {
+   "raw": "nan",
+   "seconds": 180.0
+  },
+  {
+   "raw": "abc",
+   "seconds": 180.0
+  },
+  {
+   "raw": "1_000",
+   "seconds": 1000.0
+  },
+  {
+   "raw": ".5",
+   "seconds": 0.5
+  }
+ ],
+ "mime": {
+  "a.png": "image/png",
+  "a.PNG": "image/png",
+  "a.jpg": "image/jpeg",
+  "a.jfif": "application/octet-stream",
+  "a.JPEG": "image/jpeg",
+  "a.webp": "image/webp",
+  "a.heic": "image/heic",
+  "a.heif": "image/heif",
+  "a.svg": "image/svg+xml",
+  "a.svgz": "image/svg+xml",
+  "a.bmp": "image/bmp",
+  "a.gif": "image/gif",
+  "a.tif": "image/tiff",
+  "a.tiff": "image/tiff",
+  "a.dng": "application/octet-stream",
+  "a.cr2": "application/octet-stream",
+  "a.3mf": "model/3mf",
+  "a.npy": "application/x-numpy",
+  "a.npz": "application/zip",
+  "a.msgpack": "application/x-msgpack",
+  "a.zip": "application/zip",
+  "a.json": "application/json",
+  "a.tar.gz": "application/x-tar",
+  "a.tgz": "application/x-tar",
+  "a.gz": "application/octet-stream",
+  "a.Z": "application/octet-stream",
+  "a.txt": "text/plain",
+  "a.bin": "application/octet-stream",
+  "a": "application/octet-stream",
+  ".png": "application/octet-stream",
+  "a.": "application/octet-stream",
+  "a.b.PnG": "image/png",
+  "a.xyz": "application/octet-stream",
+  "文件.pdf": "application/pdf"
+ },
+ "download_urls": [
+  [
+   "/api/files/abc",
+   "abc"
+  ],
+  [
+   " /api/files/abc ",
+   "abc"
+  ],
+  [
+   "/api/files/abc?x=1#y",
+   "abc"
+  ],
+  [
+   "/api/files/abc;p=1",
+   "abc"
+  ],
+  [
+   "/api/files/a;b/c",
+   null
+  ],
+  [
+   "/api/files/",
+   null
+  ],
+  [
+   "/api/files/..",
+   null
+  ],
+  [
+   "/api/files/a/b",
+   null
+  ],
+  [
+   "/api/files/a\\b",
+   null
+  ],
+  [
+   "/api/files/a b",
+   null
+  ],
+  [
+   "http://x/api/files/abc",
+   null
+  ],
+  [
+   "//x/api/files/abc",
+   null
+  ],
+  [
+   "///api/files/abc",
+   "abc"
+  ],
+  [
+   "/api/file/abc",
+   null
+  ],
+  [
+   "api/files/abc",
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   null,
+   null
+  ],
+  [
+   5,
+   null
+  ],
+  [
+   "/api/files/a\tb",
+   "ab"
+  ],
+  [
+   "/api/files/a%2Fb",
+   "a%2Fb"
+  ],
+  [
+   "/api/files/abc;p?q=/x",
+   "abc"
+  ]
+ ],
+ "screenshots": [
+  [
+   "data:image/png;base64,QUJD",
+   {
+    "extension": ".png",
+    "data": "QUJD"
+   }
+  ],
+  [
+   "data: IMAGE/PNG ;base64,QUJD",
+   {
+    "extension": ".png",
+    "data": "QUJD"
+   }
+  ],
+  [
+   "data:image/jpg;base64,QUI=",
+   {
+    "extension": ".jpg",
+    "data": "QUI="
+   }
+  ],
+  [
+   "data:image/webp;base64,QQ==",
+   {
+    "extension": ".webp",
+    "data": "QQ=="
+   }
+  ],
+  [
+   "data:image/gif;base64,QUJD\n",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/png;base64,",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/svg+xml;base64,QUJD",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/png,QUJD",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/png;charset=x;base64,QUJD",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "x",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,=",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,====",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,Q",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,Q=",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QQ",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QQ=",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QQ===",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUI",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUI=",
+   {
+    "extension": ".bmp",
+    "data": "QUI="
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUI==",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUJD=",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUJD====",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUJD=QUJD",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QQ==QQ==",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QQ=Q",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,Q=Q=",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUJDQ",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,Q-_D",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUJD QUJD",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QUJé",
+   {
+    "status": 400,
+    "detail": "Invalid screenshot data URL"
+   }
+  ],
+  [
+   "data:image/bmp;base64,QR==",
+   {
+    "extension": ".bmp",
+    "data": "QQ=="
+   }
+  ],
+  [
+   "data:image/bmp;base64,+/+/",
+   {
+    "extension": ".bmp",
+    "data": "+/+/"
+   }
+  ]
+ ],
+ "created_at": [
+  [
+   0,
+   "1970-01-01T00:00:00Z"
+  ],
+  [
+   1780243199.123,
+   "2026-05-31T15:59:59.123000Z"
+  ],
+  [
+   1780243199.5,
+   "2026-05-31T15:59:59.500000Z"
+  ],
+  [
+   1780243199.000001,
+   "2026-05-31T15:59:59.000001Z"
+  ],
+  [
+   -1.25,
+   "1969-12-31T23:59:58.750000Z"
+  ]
+ ]
+}

@@ -1,0 +1,1424 @@
+{
+ "bundle": {
+  "payload": "{\n  \"schema_version\": 3,\n  \"ticket_id\": \"LUM-202605-0123abcd\",\n  \"received_at_cst\": \"2026-05-31T23:59:59.123000+08:00\",\n  \"description\": \"颜色 | 不对\\n第二行 <b>\",\n  \"user_email\": \"a_b@example.com\",\n  \"user_contact\": \"a_b@example.com\",\n  \"needs_reply\": true,\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"source_version\": \"material\",\n    \"color_mode\": \"8-Color\",\n    \"lut_name\": \"l|ut\",\n    \"selected_material_dir_names\": [\n      \"PLA 'A'\",\n      \"B\"\n    ],\n    \"material_layer_count\": 5,\n    \"material_dynamic_layer_count_enabled\": true,\n    \"material_min_layer_count\": 5,\n    \"material_max_layer_count\": 12,\n    \"material_delta_e00_tolerance\": 1.0,\n    \"material_layer_height_mm\": 0.08,\n    \"material_backing_material_dir_name\": \"B\",\n    \"preserve_upload_filename_for_3mf\": true,\n    \"enable_wipe_tower_auto_placement\": false,\n    \"enable_smooth_vector_preview\": true,\n    \"vector_preview_renderer\": \"vector_analytic\",\n    \"vector_preview_fallback_reason\": \"gl|x\",\n    \"custom_3mf_template_id\": \"tpl|1\",\n    \"action_history\": [\n      {\n        \"timestamp\": 1780243199000.0,\n        \"action_type\": \"set_lut\",\n        \"changed_fields\": {\n          \"lut_name\": {\n            \"from\": null,\n            \"to\": \"a|b\"\n          },\n          \"bad\": 3\n        },\n        \"snapshot\": {\n          \"lut_name\": \"x\"\n        }\n      },\n      {\n        \"timestamp\": 1780243260000.5,\n        \"action_type\": \"set_size\",\n        \"changed_fields\": {\n          \"w\": {\n            \"from\": 1,\n            \"to\": 2.0\n          },\n          \"on\": {\n            \"from\": true,\n            \"to\": [\n              1.5,\n              \"it's\",\n              {\n                \"k\": \"\\n\\\"'\"\n              }\n            ]\n          }\n        },\n        \"snapshot\": {\n          \"source_version\": \"material\",\n          \"color_mode\": \"8-Color\",\n          \"lut_name\": \"\",\n          \"active_tab\": \"converter\"\n        }\n      },\n      {\n        \"timestamp\": 1780243321001.0,\n        \"action_type\": \"api_error\",\n        \"changed_fields\": {},\n        \"snapshot\": null,\n        \"error\": {\n          \"status_code\": 500,\n          \"request_id\": \"r|1\",\n          \"path\": \"/api/x\",\n          \"error_message\": \"\"\n        }\n      },\n      {\n        \"timestamp\": 1780243382001.5,\n        \"action_type\": \"api_error\",\n        \"changed_fields\": null,\n        \"snapshot\": {},\n        \"error\": null\n      },\n      {\n        \"timestamp\": 1780243443002.0,\n        \"action_type\": \"api_error\",\n        \"changed_fields\": {\n          \"w\": {}\n        },\n        \"snapshot\": {},\n        \"error\": {\n          \"status_code\": 0,\n          \"path\": \"/api/y\",\n          \"error_message\": \"多|行\"\n        }\n      }\n    ],\n    \"session_history\": [\n      {\n        \"workstream\": \"converter\",\n        \"session_id\": \"s1\",\n        \"last_seen_at\": 1.0\n      },\n      3,\n      {},\n      {\n        \"session_id\": null\n      },\n      {},\n      {},\n      {}\n    ],\n    \"workshop\": {\n      \"module_id\": \"m|x\",\n      \"module_version\": \"1.0\",\n      \"install_source\": \"seed\",\n      \"audit_status\": \"official\",\n      \"runtime_mode\": \"browser-restricted\",\n      \"error_code\": null,\n      \"secret\": \"not shown\"\n    },\n    \"advanced_params\": {\n      \"dimensions\": {\n        \"target_width_mm\": 60.0,\n        \"target_height_mm\": 45.25,\n        \"spacer_thick\": 1.2,\n        \"backing_infill_density_percent\": null\n      },\n      \"generation\": {\n        \"structure_mode\": \"Double-sided\",\n        \"modeling_mode\": \"\",\n        \"svg_pixels_per_mm\": 1e-07,\n        \"enable_wipe_tower_auto_placement\": false,\n        \"svg_hole_compensation_enabled\": true,\n        \"svg_hole_max_area_mm2\": 1e+16,\n        \"backing_output\": null,\n        \"wipe_tower_warning_codes\": [\n          \"a\",\n          \"b\",\n          \"c\",\n          \"d\",\n          \"e\",\n          \"f\",\n          \"g\",\n          \"h\",\n          \"i\",\n          \"j\"\n        ]\n      },\n      \"relief\": {\n        \"enable_relief\": true\n      },\n      \"outline\": {\n        \"enable_outline\": false\n      },\n      \"cloisonne\": {},\n      \"coating\": {\n        \"enable_coating\": true,\n        \"coating_material\": {\n          \"source\": \"x\",\n          \"key\": 1.0\n        }\n      },\n      \"loop\": [],\n      \"fridge_magnet\": {\n        \"enable_fridge_magnet\": 1\n      },\n      \"puzzle\": {\n        \"puzzleEnabled\": true\n      },\n      \"color_replacement\": {\n        \"spatial_edit_count\": 0\n      }\n    },\n    \"big\": 1180591620717411303424,\n    \"emoji\": \"😀 \",\n    \"ﬁ\": 1,\n    \"😀\": 1e+21,\n    \"small\": 5e-324,\n    \"zero\": -0.0\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 0,\n      \"capture_source\": \"browser_upload\",\n      \"direct_upload_status\": \"attached\"\n    },\n    \"final_artifact\": {\n      \"status\": \"failed\",\n      \"error_message\": \"x\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"preset\",\n      \"preset_relative_path\": \"lut-preset/a.npy\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 12\n    },\n    \"materials_bundle\": {\n      \"status\": \"attached\",\n      \"filename\": \"materials.zip\",\n      \"compressed_size_bytes\": 99,\n      \"entry_count\": 3,\n      \"included_dirs\": [\n        \"A\",\n        \"B\"\n      ]\n    },\n    \"screenshot\": \"bad\",\n    \"session_data\": {\n      \"status\": \"failed\",\n      \"error_type\": \"KeyError\"\n    },\n    \"source_files\": [\n      {\n        \"status\": \"attached\",\n        \"filename\": \"source_0000.svg\",\n        \"size_bytes\": 4,\n        \"original_filename\": \"图|1.svg\"\n      },\n      {}\n    ]\n  },\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 2\n  }\n}",
+  "texts": {
+   "index.md": "# 标题\n",
+   "summary.txt": "摘要\n"
+  },
+  "files": {
+   "original.png": "iVBORwD/",
+   "final.3mf": "M21m",
+   "lut.npy": "bHV0",
+   "lut_2.json": "e30=",
+   "lut_x.npy": "eA==",
+   "materials.zip": "emlw",
+   "screenshot.jpg": "",
+   "source_0000.svg": "PHN2Zy8+",
+   "source_0001.a\"\\\u0001é": "cXVvdGVk",
+   "session-data.zip": "c3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzcw==",
+   "Z.bin": "Wg=="
+  },
+  "document": "{\"schema\": \"lumina-feedback-bundle/1\", \"ticket_id\": \"LUM-202605-0123abcd\", \"ticket\": {\"schema_version\": 3, \"ticket_id\": \"LUM-202605-0123abcd\", \"received_at_cst\": \"2026-05-31T23:59:59.123000+08:00\", \"description\": \"颜色 | 不对\\n第二行 <b>\", \"user_email\": \"a_b@example.com\", \"user_contact\": \"a_b@example.com\", \"needs_reply\": true, \"context\": {\"active_tab\": \"converter\", \"source_version\": \"material\", \"color_mode\": \"8-Color\", \"lut_name\": \"l|ut\", \"selected_material_dir_names\": [\"PLA 'A'\", \"B\"], \"material_layer_count\": 5, \"material_dynamic_layer_count_enabled\": true, \"material_min_layer_count\": 5, \"material_max_layer_count\": 12, \"material_delta_e00_tolerance\": 1.0, \"material_layer_height_mm\": 0.08, \"material_backing_material_dir_name\": \"B\", \"preserve_upload_filename_for_3mf\": true, \"enable_wipe_tower_auto_placement\": false, \"enable_smooth_vector_preview\": true, \"vector_preview_renderer\": \"vector_analytic\", \"vector_preview_fallback_reason\": \"gl|x\", \"custom_3mf_template_id\": \"tpl|1\", \"action_history\": [{\"timestamp\": 1780243199000.0, \"action_type\": \"set_lut\", \"changed_fields\": {\"lut_name\": {\"from\": null, \"to\": \"a|b\"}, \"bad\": 3}, \"snapshot\": {\"lut_name\": \"x\"}}, {\"timestamp\": 1780243260000.5, \"action_type\": \"set_size\", \"changed_fields\": {\"w\": {\"from\": 1, \"to\": 2.0}, \"on\": {\"from\": true, \"to\": [1.5, \"it's\", {\"k\": \"\\n\\\"'\"}]}}, \"snapshot\": {\"source_version\": \"material\", \"color_mode\": \"8-Color\", \"lut_name\": \"\", \"active_tab\": \"converter\"}}, {\"timestamp\": 1780243321001.0, \"action_type\": \"api_error\", \"changed_fields\": {}, \"snapshot\": null, \"error\": {\"status_code\": 500, \"request_id\": \"r|1\", \"path\": \"/api/x\", \"error_message\": \"\"}}, {\"timestamp\": 1780243382001.5, \"action_type\": \"api_error\", \"changed_fields\": null, \"snapshot\": {}, \"error\": null}, {\"timestamp\": 1780243443002.0, \"action_type\": \"api_error\", \"changed_fields\": {\"w\": {}}, \"snapshot\": {}, \"error\": {\"status_code\": 0, \"path\": \"/api/y\", \"error_message\": \"多|行\"}}], \"session_history\": [{\"workstream\": \"converter\", \"session_id\": \"s1\", \"last_seen_at\": 1.0}, 3, {}, {\"session_id\": null}, {}, {}, {}], \"workshop\": {\"module_id\": \"m|x\", \"module_version\": \"1.0\", \"install_source\": \"seed\", \"audit_status\": \"official\", \"runtime_mode\": \"browser-restricted\", \"error_code\": null, \"secret\": \"not shown\"}, \"advanced_params\": {\"dimensions\": {\"target_width_mm\": 60.0, \"target_height_mm\": 45.25, \"spacer_thick\": 1.2, \"backing_infill_density_percent\": null}, \"generation\": {\"structure_mode\": \"Double-sided\", \"modeling_mode\": \"\", \"svg_pixels_per_mm\": 1e-07, \"enable_wipe_tower_auto_placement\": false, \"svg_hole_compensation_enabled\": true, \"svg_hole_max_area_mm2\": 1e+16, \"backing_output\": null, \"wipe_tower_warning_codes\": [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\"]}, \"relief\": {\"enable_relief\": true}, \"outline\": {\"enable_outline\": false}, \"cloisonne\": {}, \"coating\": {\"enable_coating\": true, \"coating_material\": {\"source\": \"x\", \"key\": 1.0}}, \"loop\": [], \"fridge_magnet\": {\"enable_fridge_magnet\": 1}, \"puzzle\": {\"puzzleEnabled\": true}, \"color_replacement\": {\"spatial_edit_count\": 0}}, \"big\": 1180591620717411303424, \"emoji\": \"😀 \", \"ﬁ\": 1, \"😀\": 1e+21, \"small\": 5e-324, \"zero\": -0.0}, \"attachments\": {\"original_image\": {\"status\": \"attached\", \"filename\": \"original.png\", \"size_bytes\": 0, \"capture_source\": \"browser_upload\", \"direct_upload_status\": \"attached\"}, \"final_artifact\": {\"status\": \"failed\", \"error_message\": \"x\"}, \"lut\": {\"status\": \"attached\", \"kind\": \"preset\", \"preset_relative_path\": \"lut-preset/a.npy\", \"filename\": \"lut.npy\", \"size_bytes\": 12}, \"materials_bundle\": {\"status\": \"attached\", \"filename\": \"materials.zip\", \"compressed_size_bytes\": 99, \"entry_count\": 3, \"included_dirs\": [\"A\", \"B\"]}, \"screenshot\": \"bad\", \"session_data\": {\"status\": \"failed\", \"error_type\": \"KeyError\"}, \"source_files\": [{\"status\": \"attached\", \"filename\": \"source_0000.svg\", \"size_bytes\": 4, \"original_filename\": \"图|1.svg\"}, {}]}}, \"index_md\": \"# 标题\\n\", \"summary_txt\": \"摘要\\n\", \"attachments\": [{\"name\": \"Z.bin\", \"kind\": \"attachment\", \"size_bytes\": 1, \"sha256\": \"bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83\"}, {\"name\": \"final.3mf\", \"kind\": \"final_artifact\", \"size_bytes\": 3, \"sha256\": \"e859bfe69acbc1107c9181360bd395939fecdefb6651a656ddc3b3d37d94f902\"}, {\"name\": \"lut.npy\", \"kind\": \"lut\", \"size_bytes\": 3, \"sha256\": \"ceac666aa4a77ab17ad8dbd7dc40f730d5dff8f2c070228471e4e27703652d20\"}, {\"name\": \"lut_2.json\", \"kind\": \"lut\", \"size_bytes\": 2, \"sha256\": \"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\"}, {\"name\": \"lut_x.npy\", \"kind\": \"attachment\", \"size_bytes\": 1, \"sha256\": \"2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\"}, {\"name\": \"materials.zip\", \"kind\": \"materials_bundle\", \"size_bytes\": 3, \"sha256\": \"4a70fe9aa6436e02c2dea340fbd1e352e4ef2d8ce6ca52ad25d4b95471fc8bf2\"}, {\"name\": \"original.png\", \"kind\": \"original_image\", \"size_bytes\": 6, \"sha256\": \"ffdb519b788f33bddc8647611c3a24cc5e1a9ef5780c1f6f828a637c309ad8f1\"}, {\"name\": \"screenshot.jpg\", \"kind\": \"screenshot\", \"size_bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, {\"name\": \"session-data.zip\", \"kind\": \"attachment\", \"size_bytes\": 130, \"sha256\": \"15247da7a5c185bee95c1f11a9f7e23cb4571d5962175d12ea637cc20a29d717\"}, {\"name\": \"source_0000.svg\", \"kind\": \"attachment\", \"size_bytes\": 6, \"sha256\": \"d4dc56669143034f31aa309635d4113d9ad76a02b1739da22c965ed2049be9e6\"}, {\"name\": \"source_0001.a\\\"\\\\\\u0001é\", \"kind\": \"attachment\", \"size_bytes\": 6, \"sha256\": \"b3a2bd470cb2c4f99e2421d9fa793a89f1b537b6a2447810c431b5a04e141529\"}]}",
+  "empty_document": "{\"schema\": \"lumina-feedback-bundle/1\", \"ticket_id\": \"None\", \"ticket\": {}, \"index_md\": null, \"summary_txt\": null, \"attachments\": []}"
+ },
+ "proofs": [
+  {
+   "challenge": "c",
+   "ticket_id": "LUM-202605-0123abcd",
+   "bits": 0,
+   "nonce": "0"
+  },
+  {
+   "challenge": "challenge",
+   "ticket_id": "LUM-202605-0123abcd",
+   "bits": 1,
+   "nonce": "2"
+  },
+  {
+   "challenge": "v1.abc.def",
+   "ticket_id": "LUM-202605-0123abcd",
+   "bits": 8,
+   "nonce": "96"
+  },
+  {
+   "challenge": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ticket_id": "LUM-202605-0123abcd",
+   "bits": 12,
+   "nonce": "6546"
+  },
+  {
+   "challenge": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ticket_id": "LUM-202605-0123abcd",
+   "bits": 12,
+   "nonce": "1612"
+  },
+  {
+   "challenge": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ticket_id": "",
+   "bits": 13,
+   "nonce": "176"
+  },
+  {
+   "challenge": "",
+   "ticket_id": "None",
+   "bits": 16,
+   "nonce": "22544"
+  },
+  {
+   "challenge": "base64+/=.",
+   "ticket_id": "LUM-202605-0123abcd",
+   "bits": 18,
+   "nonce": "287450"
+  }
+ ],
+ "too_hard": [
+  {
+   "bits": -1,
+   "error_type": "ProofOfWorkTooHard",
+   "message": "Server requested an unsupported difficulty."
+  },
+  {
+   "bits": 27,
+   "error_type": "ProofOfWorkTooHard",
+   "message": "Server requested an unsupported difficulty."
+  }
+ ],
+ "upload": {
+  "requests": [
+   {
+    "method": "POST",
+    "path": "/base/v2/feedback/challenges",
+    "headers": {
+     "content-length": "0"
+    },
+    "body": ""
+   },
+   {
+    "method": "POST",
+    "path": "/base/v2/feedback/bundles",
+    "headers": {
+     "x-lumina-ticket": "LUM-202605-0123abcd",
+     "x-lumina-challenge": "v1.test",
+     "x-lumina-proof": "771",
+     "x-lumina-bundle-sha256": "2bebf75dfd07b1fe6d15f92ba9f7fa2087928e75c40618b72bb5854ac82f59fc",
+     "content-length": "7576",
+     "content-type": "multipart/form-data; boundary=000102030405060708090a0b0c0d0e0f"
+    },
+    "body": "LS0wMDAxMDIwMzA0MDUwNjA3MDgwOTBhMGIwYzBkMGUwZg0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJyZXBvcnQiDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCg0KeyJzY2hlbWEiOiAibHVtaW5hLWZlZWRiYWNrLWJ1bmRsZS8xIiwgInRpY2tldF9pZCI6ICJMVU0tMjAyNjA1LTAxMjNhYmNkIiwgInRpY2tldCI6IHsic2NoZW1hX3ZlcnNpb24iOiAzLCAidGlja2V0X2lkIjogIkxVTS0yMDI2MDUtMDEyM2FiY2QiLCAicmVjZWl2ZWRfYXRfY3N0IjogIjIwMjYtMDUtMzFUMjM6NTk6NTkuMTIzMDAwKzA4OjAwIiwgImRlc2NyaXB0aW9uIjogIuminOiJsiB8IOS4jeWvuVxu56ys5LqM6KGMIDxiPiIsICJ1c2VyX2VtYWlsIjogImFfYkBleGFtcGxlLmNvbSIsICJ1c2VyX2NvbnRhY3QiOiAiYV9iQGV4YW1wbGUuY29tIiwgIm5lZWRzX3JlcGx5IjogdHJ1ZSwgImNvbnRleHQiOiB7ImFjdGl2ZV90YWIiOiAiY29udmVydGVyIiwgInNvdXJjZV92ZXJzaW9uIjogIm1hdGVyaWFsIiwgImNvbG9yX21vZGUiOiAiOC1Db2xvciIsICJsdXRfbmFtZSI6ICJsfHV0IiwgInNlbGVjdGVkX21hdGVyaWFsX2Rpcl9uYW1lcyI6IFsiUExBICdBJyIsICJCIl0sICJtYXRlcmlhbF9sYXllcl9jb3VudCI6IDUsICJtYXRlcmlhbF9keW5hbWljX2xheWVyX2NvdW50X2VuYWJsZWQiOiB0cnVlLCAibWF0ZXJpYWxfbWluX2xheWVyX2NvdW50IjogNSwgIm1hdGVyaWFsX21heF9sYXllcl9jb3VudCI6IDEyLCAibWF0ZXJpYWxfZGVsdGFfZTAwX3RvbGVyYW5jZSI6IDEuMCwgIm1hdGVyaWFsX2xheWVyX2hlaWdodF9tbSI6IDAuMDgsICJtYXRlcmlhbF9iYWNraW5nX21hdGVyaWFsX2Rpcl9uYW1lIjogIkIiLCAicHJlc2VydmVfdXBsb2FkX2ZpbGVuYW1lX2Zvcl8zbWYiOiB0cnVlLCAiZW5hYmxlX3dpcGVfdG93ZXJfYXV0b19wbGFjZW1lbnQiOiBmYWxzZSwgImVuYWJsZV9zbW9vdGhfdmVjdG9yX3ByZXZpZXciOiB0cnVlLCAidmVjdG9yX3ByZXZpZXdfcmVuZGVyZXIiOiAidmVjdG9yX2FuYWx5dGljIiwgInZlY3Rvcl9wcmV2aWV3X2ZhbGxiYWNrX3JlYXNvbiI6ICJnbHx4IiwgImN1c3RvbV8zbWZfdGVtcGxhdGVfaWQiOiAidHBsfDEiLCAiYWN0aW9uX2hpc3RvcnkiOiBbeyJ0aW1lc3RhbXAiOiAxNzgwMjQzMTk5MDAwLjAsICJhY3Rpb25fdHlwZSI6ICJzZXRfbHV0IiwgImNoYW5nZWRfZmllbGRzIjogeyJsdXRfbmFtZSI6IHsiZnJvbSI6IG51bGwsICJ0byI6ICJhfGIifSwgImJhZCI6IDN9LCAic25hcHNob3QiOiB7Imx1dF9uYW1lIjogIngifX0sIHsidGltZXN0YW1wIjogMTc4MDI0MzI2MDAwMC41LCAiYWN0aW9uX3R5cGUiOiAic2V0X3NpemUiLCAiY2hhbmdlZF9maWVsZHMiOiB7InciOiB7ImZyb20iOiAxLCAidG8iOiAyLjB9LCAib24iOiB7ImZyb20iOiB0cnVlLCAidG8iOiBbMS41LCAiaXQncyIsIHsiayI6ICJcblwiJyJ9XX19LCAic25hcHNob3QiOiB7InNvdXJjZV92ZXJzaW9uIjogIm1hdGVyaWFsIiwgImNvbG9yX21vZGUiOiAiOC1Db2xvciIsICJsdXRfbmFtZSI6ICIiLCAiYWN0aXZlX3RhYiI6ICJjb252ZXJ0ZXIifX0sIHsidGltZXN0YW1wIjogMTc4MDI0MzMyMTAwMS4wLCAiYWN0aW9uX3R5cGUiOiAiYXBpX2Vycm9yIiwgImNoYW5nZWRfZmllbGRzIjoge30sICJzbmFwc2hvdCI6IG51bGwsICJlcnJvciI6IHsic3RhdHVzX2NvZGUiOiA1MDAsICJyZXF1ZXN0X2lkIjogInJ8MSIsICJwYXRoIjogIi9hcGkveCIsICJlcnJvcl9tZXNzYWdlIjogIiJ9fSwgeyJ0aW1lc3RhbXAiOiAxNzgwMjQzMzgyMDAxLjUsICJhY3Rpb25fdHlwZSI6ICJhcGlfZXJyb3IiLCAiY2hhbmdlZF9maWVsZHMiOiBudWxsLCAic25hcHNob3QiOiB7fSwgImVycm9yIjogbnVsbH0sIHsidGltZXN0YW1wIjogMTc4MDI0MzQ0MzAwMi4wLCAiYWN0aW9uX3R5cGUiOiAiYXBpX2Vycm9yIiwgImNoYW5nZWRfZmllbGRzIjogeyJ3Ijoge319LCAic25hcHNob3QiOiB7fSwgImVycm9yIjogeyJzdGF0dXNfY29kZSI6IDAsICJwYXRoIjogIi9hcGkveSIsICJlcnJvcl9tZXNzYWdlIjogIuWkmnzooYwifX1dLCAic2Vzc2lvbl9oaXN0b3J5IjogW3sid29ya3N0cmVhbSI6ICJjb252ZXJ0ZXIiLCAic2Vzc2lvbl9pZCI6ICJzMSIsICJsYXN0X3NlZW5fYXQiOiAxLjB9LCAzLCB7fSwgeyJzZXNzaW9uX2lkIjogbnVsbH0sIHt9LCB7fSwge31dLCAid29ya3Nob3AiOiB7Im1vZHVsZV9pZCI6ICJtfHgiLCAibW9kdWxlX3ZlcnNpb24iOiAiMS4wIiwgImluc3RhbGxfc291cmNlIjogInNlZWQiLCAiYXVkaXRfc3RhdHVzIjogIm9mZmljaWFsIiwgInJ1bnRpbWVfbW9kZSI6ICJicm93c2VyLXJlc3RyaWN0ZWQiLCAiZXJyb3JfY29kZSI6IG51bGwsICJzZWNyZXQiOiAibm90IHNob3duIn0sICJhZHZhbmNlZF9wYXJhbXMiOiB7ImRpbWVuc2lvbnMiOiB7InRhcmdldF93aWR0aF9tbSI6IDYwLjAsICJ0YXJnZXRfaGVpZ2h0X21tIjogNDUuMjUsICJzcGFjZXJfdGhpY2siOiAxLjIsICJiYWNraW5nX2luZmlsbF9kZW5zaXR5X3BlcmNlbnQiOiBudWxsfSwgImdlbmVyYXRpb24iOiB7InN0cnVjdHVyZV9tb2RlIjogIkRvdWJsZS1zaWRlZCIsICJtb2RlbGluZ19tb2RlIjogIiIsICJzdmdfcGl4ZWxzX3Blcl9tbSI6IDFlLTA3LCAiZW5hYmxlX3dpcGVfdG93ZXJfYXV0b19wbGFjZW1lbnQiOiBmYWxzZSwgInN2Z19ob2xlX2NvbXBlbnNhdGlvbl9lbmFibGVkIjogdHJ1ZSwgInN2Z19ob2xlX21heF9hcmVhX21tMiI6IDFlKzE2LCAiYmFja2luZ19vdXRwdXQiOiBudWxsLCAid2lwZV90b3dlcl93YXJuaW5nX2NvZGVzIjogWyJhIiwgImIiLCAiYyIsICJkIiwgImUiLCAiZiIsICJnIiwgImgiLCAiaSIsICJqIl19LCAicmVsaWVmIjogeyJlbmFibGVfcmVsaWVmIjogdHJ1ZX0sICJvdXRsaW5lIjogeyJlbmFibGVfb3V0bGluZSI6IGZhbHNlfSwgImNsb2lzb25uZSI6IHt9LCAiY29hdGluZyI6IHsiZW5hYmxlX2NvYXRpbmciOiB0cnVlLCAiY29hdGluZ19tYXRlcmlhbCI6IHsic291cmNlIjogIngiLCAia2V5IjogMS4wfX0sICJsb29wIjogW10sICJmcmlkZ2VfbWFnbmV0IjogeyJlbmFibGVfZnJpZGdlX21hZ25ldCI6IDF9LCAicHV6emxlIjogeyJwdXp6bGVFbmFibGVkIjogdHJ1ZX0sICJjb2xvcl9yZXBsYWNlbWVudCI6IHsic3BhdGlhbF9lZGl0X2NvdW50IjogMH19LCAiYmlnIjogMTE4MDU5MTYyMDcxNzQxMTMwMzQyNCwgImVtb2ppIjogIvCfmIDigKh/IiwgIu+sgSI6IDEsICLwn5iAIjogMWUrMjEsICJzbWFsbCI6IDVlLTMyNCwgInplcm8iOiAtMC4wfSwgImF0dGFjaG1lbnRzIjogeyJvcmlnaW5hbF9pbWFnZSI6IHsic3RhdHVzIjogImF0dGFjaGVkIiwgImZpbGVuYW1lIjogIm9yaWdpbmFsLnBuZyIsICJzaXplX2J5dGVzIjogMCwgImNhcHR1cmVfc291cmNlIjogImJyb3dzZXJfdXBsb2FkIiwgImRpcmVjdF91cGxvYWRfc3RhdHVzIjogImF0dGFjaGVkIn0sICJmaW5hbF9hcnRpZmFjdCI6IHsic3RhdHVzIjogImZhaWxlZCIsICJlcnJvcl9tZXNzYWdlIjogIngifSwgImx1dCI6IHsic3RhdHVzIjogImF0dGFjaGVkIiwgImtpbmQiOiAicHJlc2V0IiwgInByZXNldF9yZWxhdGl2ZV9wYXRoIjogImx1dC1wcmVzZXQvYS5ucHkiLCAiZmlsZW5hbWUiOiAibHV0Lm5weSIsICJzaXplX2J5dGVzIjogMTJ9LCAibWF0ZXJpYWxzX2J1bmRsZSI6IHsic3RhdHVzIjogImF0dGFjaGVkIiwgImZpbGVuYW1lIjogIm1hdGVyaWFscy56aXAiLCAiY29tcHJlc3NlZF9zaXplX2J5dGVzIjogOTksICJlbnRyeV9jb3VudCI6IDMsICJpbmNsdWRlZF9kaXJzIjogWyJBIiwgIkIiXX0sICJzY3JlZW5zaG90IjogImJhZCIsICJzZXNzaW9uX2RhdGEiOiB7InN0YXR1cyI6ICJmYWlsZWQiLCAiZXJyb3JfdHlwZSI6ICJLZXlFcnJvciJ9LCAic291cmNlX2ZpbGVzIjogW3sic3RhdHVzIjogImF0dGFjaGVkIiwgImZpbGVuYW1lIjogInNvdXJjZV8wMDAwLnN2ZyIsICJzaXplX2J5dGVzIjogNCwgIm9yaWdpbmFsX2ZpbGVuYW1lIjogIuWbvnwxLnN2ZyJ9LCB7fV19fSwgImluZGV4X21kIjogIiMg5qCH6aKYXG4iLCAic3VtbWFyeV90eHQiOiAi5pGY6KaBXG4iLCAiYXR0YWNobWVudHMiOiBbeyJuYW1lIjogIlouYmluIiwgImtpbmQiOiAiYXR0YWNobWVudCIsICJzaXplX2J5dGVzIjogMSwgInNoYTI1NiI6ICJiYmVlYmQ4NzllMWRmZjY5MTg1NDZkYzBjMTc5ZmRkZTUwNWYyYTIxNTkxYzlhOWM5NmUzNmIwNTRlYzVhZjgzIn0sIHsibmFtZSI6ICJmaW5hbC4zbWYiLCAia2luZCI6ICJmaW5hbF9hcnRpZmFjdCIsICJzaXplX2J5dGVzIjogMywgInNoYTI1NiI6ICJlODU5YmZlNjlhY2JjMTEwN2M5MTgxMzYwYmQzOTU5MzlmZWNkZWZiNjY1MWE2NTZkZGMzYjNkMzdkOTRmOTAyIn0sIHsibmFtZSI6ICJsdXQubnB5IiwgImtpbmQiOiAibHV0IiwgInNpemVfYnl0ZXMiOiAzLCAic2hhMjU2IjogImNlYWM2NjZhYTRhNzdhYjE3YWQ4ZGJkN2RjNDBmNzMwZDVkZmY4ZjJjMDcwMjI4NDcxZTRlMjc3MDM2NTJkMjAifSwgeyJuYW1lIjogImx1dF8yLmpzb24iLCAia2luZCI6ICJsdXQiLCAic2l6ZV9ieXRlcyI6IDIsICJzaGEyNTYiOiAiNDQxMzZmYTM1NWIzNjc4YTExNDZhZDE2ZjdlODY0OWU5NGZiNGZjMjFmZTc3ZTgzMTBjMDYwZjYxY2FhZmY4YSJ9LCB7Im5hbWUiOiAibHV0X3gubnB5IiwgImtpbmQiOiAiYXR0YWNobWVudCIsICJzaXplX2J5dGVzIjogMSwgInNoYTI1NiI6ICIyZDcxMTY0MmI3MjZiMDQ0MDE2MjdjYTlmYmFjMzJmNWM4NTMwZmIxOTAzY2M0ZGIwMjI1ODcxNzkyMWE0ODgxIn0sIHsibmFtZSI6ICJtYXRlcmlhbHMuemlwIiwgImtpbmQiOiAibWF0ZXJpYWxzX2J1bmRsZSIsICJzaXplX2J5dGVzIjogMywgInNoYTI1NiI6ICI0YTcwZmU5YWE2NDM2ZTAyYzJkZWEzNDBmYmQxZTM1MmU0ZWYyZDhjZTZjYTUyYWQyNWQ0Yjk1NDcxZmM4YmYyIn0sIHsibmFtZSI6ICJvcmlnaW5hbC5wbmciLCAia2luZCI6ICJvcmlnaW5hbF9pbWFnZSIsICJzaXplX2J5dGVzIjogNiwgInNoYTI1NiI6ICJmZmRiNTE5Yjc4OGYzM2JkZGM4NjQ3NjExYzNhMjRjYzVlMWE5ZWY1NzgwYzFmNmY4MjhhNjM3YzMwOWFkOGYxIn0sIHsibmFtZSI6ICJzY3JlZW5zaG90LmpwZyIsICJraW5kIjogInNjcmVlbnNob3QiLCAic2l6ZV9ieXRlcyI6IDAsICJzaGEyNTYiOiAiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9LCB7Im5hbWUiOiAic2Vzc2lvbi1kYXRhLnppcCIsICJraW5kIjogImF0dGFjaG1lbnQiLCAic2l6ZV9ieXRlcyI6IDEzMCwgInNoYTI1NiI6ICIxNTI0N2RhN2E1YzE4NWJlZTk1YzFmMTFhOWY3ZTIzY2I0NTcxZDU5NjIxNzVkMTJlYTYzN2NjMjBhMjlkNzE3In0sIHsibmFtZSI6ICJzb3VyY2VfMDAwMC5zdmciLCAia2luZCI6ICJhdHRhY2htZW50IiwgInNpemVfYnl0ZXMiOiA2LCAic2hhMjU2IjogImQ0ZGM1NjY2OTE0MzAzNGYzMWFhMzA5NjM1ZDQxMTNkOWFkNzZhMDJiMTczOWRhMjJjOTY1ZWQyMDQ5YmU5ZTYifSwgeyJuYW1lIjogInNvdXJjZV8wMDAxLmFcIlxcXHUwMDAxw6kiLCAia2luZCI6ICJhdHRhY2htZW50IiwgInNpemVfYnl0ZXMiOiA2LCAic2hhMjU2IjogImIzYTJiZDQ3MGNiMmM0Zjk5ZTI0MjFkOWZhNzkzYTg5ZjFiNTM3YjZhMjQ0NzgxMGM0MzFiNWEwNGUxNDE1MjkifV19DQotLTAwMDEwMjAzMDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmDQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImF0dGFjaG1lbnQiOyBmaWxlbmFtZT0iWi5iaW4iDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbQ0KDQpaDQotLTAwMDEwMjAzMDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmDQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImF0dGFjaG1lbnQiOyBmaWxlbmFtZT0iZmluYWwuM21mIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KM21mDQotLTAwMDEwMjAzMDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmDQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImF0dGFjaG1lbnQiOyBmaWxlbmFtZT0ibHV0Lm5weSINCkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtDQoNCmx1dA0KLS0wMDAxMDIwMzA0MDUwNjA3MDgwOTBhMGIwYzBkMGUwZg0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJhdHRhY2htZW50IjsgZmlsZW5hbWU9Imx1dF8yLmpzb24iDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbQ0KDQp7fQ0KLS0wMDAxMDIwMzA0MDUwNjA3MDgwOTBhMGIwYzBkMGUwZg0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJhdHRhY2htZW50IjsgZmlsZW5hbWU9Imx1dF94Lm5weSINCkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtDQoNCngNCi0tMDAwMTAyMDMwNDA1MDYwNzA4MDkwYTBiMGMwZDBlMGYNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0iYXR0YWNobWVudCI7IGZpbGVuYW1lPSJtYXRlcmlhbHMuemlwIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KemlwDQotLTAwMDEwMjAzMDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmDQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImF0dGFjaG1lbnQiOyBmaWxlbmFtZT0ib3JpZ2luYWwucG5nIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KiVBORwD/DQotLTAwMDEwMjAzMDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmDQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImF0dGFjaG1lbnQiOyBmaWxlbmFtZT0ic2NyZWVuc2hvdC5qcGciDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbQ0KDQoNCi0tMDAwMTAyMDMwNDA1MDYwNzA4MDkwYTBiMGMwZDBlMGYNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0iYXR0YWNobWVudCI7IGZpbGVuYW1lPSJzZXNzaW9uLWRhdGEuemlwIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0Kc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzcw0KLS0wMDAxMDIwMzA0MDUwNjA3MDgwOTBhMGIwYzBkMGUwZg0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJhdHRhY2htZW50IjsgZmlsZW5hbWU9InNvdXJjZV8wMDAwLnN2ZyINCkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtDQoNCjxzdmcvPg0KLS0wMDAxMDIwMzA0MDUwNjA3MDgwOTBhMGIwYzBkMGUwZg0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJhdHRhY2htZW50IjsgZmlsZW5hbWU9InNvdXJjZV8wMDAxLmElMjJcXCUwMcOpIg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0NCg0KcXVvdGVkDQotLTAwMDEwMjAzMDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmLS0NCg=="
+   }
+  ],
+  "section": {
+   "status": "submitted",
+   "server_status": "received",
+   "attempts": 3,
+   "last_attempt_at_utc": "T",
+   "submitted_at_utc": "T",
+   "error_type": null,
+   "http_status": null,
+   "uploaded_attachments": [
+    "Z.bin",
+    "final.3mf",
+    "lut.npy",
+    "lut_2.json",
+    "lut_x.npy",
+    "materials.zip",
+    "original.png",
+    "screenshot.jpg",
+    "session-data.zip",
+    "source_0000.svg",
+    "source_0001.a\"\\\u0001é"
+   ],
+   "held_back_attachments": []
+  }
+ },
+ "answers": [
+  {
+   "name": "challenge_400",
+   "challenge": {
+    "status": 400,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ServerRejected",
+    "http_status": 400,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "bundle_400",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 400,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ServerRejected",
+    "http_status": 400,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_403",
+   "challenge": {
+    "status": 403,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ProofRejected",
+    "http_status": 403,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null,
+    null
+   ]
+  },
+  {
+   "name": "bundle_403",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 403,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ProofRejected",
+    "http_status": 403,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles",
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771",
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_404",
+   "challenge": {
+    "status": 404,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ServerRejected",
+    "http_status": 404,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "bundle_404",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 404,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ServerRejected",
+    "http_status": 404,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_408",
+   "challenge": {
+    "status": 408,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "UploadTimeout",
+    "http_status": 408,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null,
+    null
+   ]
+  },
+  {
+   "name": "bundle_408",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 408,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "UploadTimeout",
+    "http_status": 408,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles",
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771",
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_409",
+   "challenge": {
+    "status": 409,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "TicketConflict",
+    "http_status": 409,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "bundle_409",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 409,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "TicketConflict",
+    "http_status": 409,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_413",
+   "challenge": {
+    "status": 413,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "BundleTooLarge",
+    "http_status": 413,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "bundle_413",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 413,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "BundleTooLarge",
+    "http_status": 413,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_422",
+   "challenge": {
+    "status": 422,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "BundleRejected",
+    "http_status": 422,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "bundle_422",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 422,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "BundleRejected",
+    "http_status": 422,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_429",
+   "challenge": {
+    "status": 429,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "RateLimited",
+    "http_status": 429,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "bundle_429",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 429,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "RateLimited",
+    "http_status": 429,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_500",
+   "challenge": {
+    "status": 500,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ServerUnavailable",
+    "http_status": 500,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null,
+    null
+   ]
+  },
+  {
+   "name": "bundle_500",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 500,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ServerUnavailable",
+    "http_status": 500,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles",
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771",
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_503",
+   "challenge": {
+    "status": 503,
+    "body": "{}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ServerUnavailable",
+    "http_status": 503,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null,
+    null
+   ]
+  },
+  {
+   "name": "bundle_503",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 503,
+    "body": "{}"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ServerUnavailable",
+    "http_status": 503,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles",
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771",
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_redirect",
+   "challenge": {
+    "status": 302,
+    "body": "",
+    "location": "/elsewhere"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "bundle_redirect",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 307,
+    "body": "",
+    "location": "/elsewhere"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidReceipt",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "challenge_not_json",
+   "challenge": {
+    "status": 200,
+    "body": "<html>"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_empty",
+   "challenge": {
+    "status": 200,
+    "body": ""
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_list",
+   "challenge": {
+    "status": 200,
+    "body": "[]"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_string",
+   "challenge": {
+    "status": 200,
+    "body": "\"x\""
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_null",
+   "challenge": {
+    "status": 200,
+    "body": "null"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_no_challenge",
+   "challenge": {
+    "status": 200,
+    "body": "{\"difficulty_bits\": 1}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_no_bits",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"c\"}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_no_algorithm",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"c\", \"difficulty_bits\": 1}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_other_algorithm",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"c\", \"difficulty_bits\": 1, \"algorithm\": \"scrypt\"}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_null_bits",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"c\", \"difficulty_bits\": null}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_bad_bits",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"c\", \"difficulty_bits\": \"x\"}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_not_ascii",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"é\", \"difficulty_bits\": 1, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidChallenge",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_too_hard",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"c\", \"difficulty_bits\": 27, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ProofOfWorkTooHard",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "challenge_negative",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"c\", \"difficulty_bits\": -1, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": null,
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "ProofOfWorkTooHard",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges"
+   ],
+   "proofs": [
+    null
+   ]
+  },
+  {
+   "name": "accepted_text_bits",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"c\", \"difficulty_bits\": \" 4 \", \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "{\"status\": \"ok\"}"
+   },
+   "result": {
+    "status": "submitted",
+    "server_status": "ok",
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": "T",
+    "error_type": null,
+    "http_status": null,
+    "uploaded_attachments": [
+     "original.png"
+    ],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "13"
+   ]
+  },
+  {
+   "name": "accepted_float_bits",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": 12.0, \"difficulty_bits\": 3.9, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "{\"status\": \"ok\"}"
+   },
+   "result": {
+    "status": "submitted",
+    "server_status": "ok",
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": "T",
+    "error_type": null,
+    "http_status": null,
+    "uploaded_attachments": [
+     "original.png"
+    ],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "4"
+   ]
+  },
+  {
+   "name": "accepted_bool_bits",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": true, \"difficulty_bits\": true, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "{\"status\": \"ok\"}"
+   },
+   "result": {
+    "status": "submitted",
+    "server_status": "ok",
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": "T",
+    "error_type": null,
+    "http_status": null,
+    "uploaded_attachments": [
+     "original.png"
+    ],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "0"
+   ]
+  },
+  {
+   "name": "receipt_not_json",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "<html>"
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidReceipt",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "receipt_empty",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": ""
+   },
+   "result": {
+    "status": "failed",
+    "server_status": null,
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": null,
+    "error_type": "InvalidReceipt",
+    "http_status": null,
+    "uploaded_attachments": [],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "receipt_list",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "[]"
+   },
+   "result": {
+    "raised": "AttributeError"
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "receipt_null",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "null"
+   },
+   "result": {
+    "raised": "AttributeError"
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "receipt_no_status",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "{}"
+   },
+   "result": {
+    "status": "submitted",
+    "server_status": "None",
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": "T",
+    "error_type": null,
+    "http_status": null,
+    "uploaded_attachments": [
+     "original.png"
+    ],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "receipt_null_status",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "{\"status\": null}"
+   },
+   "result": {
+    "status": "submitted",
+    "server_status": "None",
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": "T",
+    "error_type": null,
+    "http_status": null,
+    "uploaded_attachments": [
+     "original.png"
+    ],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  },
+  {
+   "name": "receipt_number_status",
+   "challenge": {
+    "status": 200,
+    "body": "{\"challenge\": \"v1.test\", \"difficulty_bits\": 8, \"algorithm\": \"sha256-leading-zero-bits\"}"
+   },
+   "bundle": {
+    "status": 200,
+    "body": "{\"status\": 1.0}"
+   },
+   "result": {
+    "status": "submitted",
+    "server_status": "1.0",
+    "attempts": 1,
+    "last_attempt_at_utc": "T",
+    "submitted_at_utc": "T",
+    "error_type": null,
+    "http_status": null,
+    "uploaded_attachments": [
+     "original.png"
+    ],
+    "held_back_attachments": []
+   },
+   "requests": [
+    "/base/v2/feedback/challenges",
+    "/base/v2/feedback/bundles"
+   ],
+   "proofs": [
+    null,
+    "771"
+   ]
+  }
+ ],
+ "disabled": {
+  "status": "disabled",
+  "server_status": null,
+  "attempts": 2,
+  "last_attempt_at_utc": null,
+  "submitted_at_utc": null,
+  "error_type": null,
+  "http_status": null,
+  "uploaded_attachments": [],
+  "held_back_attachments": []
+ }
+}

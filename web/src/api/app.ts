@@ -14,8 +14,10 @@ import { cleanupAbandonedFiles } from "../engine/storage";
 import { tryLock } from "../engine/db";
 import { fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { toHttpException } from "./errors";
+import { startFeedbackCleanup } from "./feedback_assembler";
 import { serveFile } from "./file_response";
 import { createE2eRouter } from "./routers/e2e";
+import { router as feedbackRouter } from "./routers/feedback";
 import { router as healthRouter } from "./routers/health";
 import { router as sessionRouter } from "./routers/session";
 import { type LogExtra, getLogger } from "./structured_logging";
@@ -118,6 +120,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 
 /** Routers in upstream's order. Routes are matched from top to bottom. */
 const ROUTERS: APIRouter[] = [
+  feedbackRouter,
   healthRouter,
   sessionRouter,
   appRouter,
@@ -175,6 +178,8 @@ async function respond(request: EngineRequest, context: LogExtra): Promise<HttpR
 /** Handle one API request. Errors become responses, so this never rejects. */
 export async function handleRequest(request: EngineRequest): Promise<HttpResponse> {
   const requestId = request.headers.get("x-request-id") || crypto.randomUUID().replaceAll("-", "");
+  // Like `request.state.request_id`.
+  request.headers.set("x-request-id", requestId);
   const response = await respond(request, {
     request_id: requestId, path: request.path, method: request.method,
   });
@@ -205,7 +210,7 @@ export async function runCleanupPass(): Promise<void> {
  * Startup tasks of other modules, like the upstream `lifespan` function. They start after the database is
  * ready, must not delay startup, and must catch their own errors.
  */
-const STARTUP_TASKS: (() => void)[] = [];
+const STARTUP_TASKS: (() => void)[] = [startFeedbackCleanup];
 
 export function startApp(): void {
   workerPool.start();

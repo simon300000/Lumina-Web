@@ -33,6 +33,9 @@ export interface TaskContext {
  *   "vectorizer.run": async () => (await import("../api/workers/vectorizer_worker")).workerVectorize,
  */
 export const TASKS = {
+  "feedback.archive": async () => (await import("../api/workers/feedback_worker")).writeArchive,
+  "feedback.hash": async () => (await import("../api/workers/feedback_worker")).hashFiles,
+  "feedback.proof_of_work": async () => (await import("../api/workers/feedback_worker")).solveProofOfWork,
   ...e2eTasks,
 };
 
