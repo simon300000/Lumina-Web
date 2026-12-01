@@ -13,7 +13,7 @@ PYTHON=3.12.16
 V="${LUMINA_ORACLE_VENV:-$LUMINA_TOOLCHAIN_DIR/oracle}"
 command -v uv >/dev/null || { echo "run tools/setup-toolchain.sh first" >&2; exit 1; }
 [ "${1:-}" != "--force" ] || rm -rf "$V"
-uv python install "$PYTHON"
+uv python install --no-bin "$PYTHON"
 [ "$("$V/bin/python" -c 'import platform; print(platform.python_version())' 2>/dev/null || true)" = "$PYTHON" ] || \
   uv venv --clear --managed-python --python "$PYTHON" "$V"
 VIRTUAL_ENV="$V" uv pip sync --require-hashes --only-binary :all: --no-binary colormath \
