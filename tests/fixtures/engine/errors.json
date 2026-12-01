@@ -205,6 +205,10 @@
   "zlib.error": {
    "name": "error",
    "bases": []
+  },
+  "_lzma.LZMAError": {
+   "name": "LZMAError",
+   "bases": []
   }
  },
  "messages": [

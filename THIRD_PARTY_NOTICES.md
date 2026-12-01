@@ -6,6 +6,8 @@ Each component keeps its own license files. Notices for the original application
 | Component | Version | Used for | License |
 |---|---|---|---|
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
+| [bzip2](https://sourceware.org/bzip2/) (libbzip2) | 1.0.8 | Decoder, changed and rewritten in TypeScript in `web/src/lib/bz2.ts`, for bzip2 data in ZIP files. The random table is also in `tools/oracle/zip_streams.py`. | bzip2 ([text](web/licenses/bzip2.txt)). Copyright (c) 1996-2019 Julian R Seward |
+| [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4, archive SHA-256 `0014c788…f55b2591d9` | LZMA decoder, rewritten in TypeScript in `web/src/lib/lzma.ts`, for LZMA data in ZIP files. This software includes code from XZ Utils. | 0BSD ([text](web/licenses/xz-0BSD.txt)). Copyright (C) The XZ Utils authors and contributors |
 | [OpenCV](https://github.com/opencv/opencv) `core`, `imgproc` | 4.13.0 (`third_party/opencv4`) | image to SVG | Apache-2.0 (`LICENSE`, `COPYRIGHT`) |
 | [Clipper2](https://github.com/AngusJohnson/Clipper2) | 2.0.1 (`third_party/Clipper2`, unpatched) | image to SVG | BSL-1.0 |
 | [Potrace](https://potrace.sourceforge.net/) (`potracelib`) | 1.16, archive SHA-256 `be8248a1…5eb7acc` | image to SVG | GPL-2.0-or-later, used under GPL-3.0-or-later (`COPYING`, `README`). Copyright (C) 2001-2019 Peter Selinger |

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Generate the inheritance and messages of the Python errors in ``web/src/engine/errors.ts``.
 
-Run with the oracle Python: ``$LUMINA_TOOLCHAIN_DIR/oracle/bin/python tools/oracle/gen_errors.py``.
+Run with ``tools/oracle/run.sh python tools/oracle/gen_errors.py``.
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ from __future__ import annotations
 import binascii
 import decimal
 import json
+import lzma
 import struct
 import xml.etree.ElementTree as ET
 import zipfile
@@ -33,7 +34,10 @@ CLASSES: dict[str, type[BaseException]] = {
         UnboundLocalError, ET.ParseError, np.linalg.LinAlgError,
         PIL.UnidentifiedImageError, Image.DecompressionBombError, Image.DecompressionBombWarning,
     )
-} | {"binascii.Error": binascii.Error, "struct.error": struct.error, "zlib.error": zlib.error}
+} | {
+    "binascii.Error": binascii.Error, "struct.error": struct.error, "zlib.error": zlib.error,
+    "_lzma.LZMAError": lzma.LZMAError,
+}
 
 
 def message_cases() -> list[dict[str, Any]]:

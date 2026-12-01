@@ -333,6 +333,10 @@ registerError("LargeZipFile", LargeZipFile);
 export class ZlibError extends BuiltinError {}
 registerError("zlib.error", ZlibError);
 
+/** `lzma.LZMAError`. */
+export class LZMAError extends BuiltinError {}
+registerError("_lzma.LZMAError", LZMAError);
+
 /** `PIL.UnidentifiedImageError`. */
 export class UnidentifiedImageError extends OSError {}
 registerError("UnidentifiedImageError", UnidentifiedImageError);
