@@ -14,7 +14,8 @@
 #                use e.g. HEAD:upstream for a local copy)
 #   ORACLE_DATA  name of the data directory below build/oracle/data (default: mode name);
 #                one name made of letters, digits, "_", "-" and "."
-#   ORACLE_THREADS  native thread count (default 1, as upstream)
+#   ORACLE_THREADS  OpenMP and BLAS thread count (default 1, as upstream); it does not set
+#                OpenCV threads, see deterministic() in oracle_common.py
 #   ORACLE_VENV  absolute path of another, separately built environment (for example x86_64).
 #                It and its base Python must be in this checkout or the shared toolchain, but
 #                not in build/oracle. The arm64 environment stays the reference, so this mode
@@ -53,7 +54,7 @@ data="$build/data/${ORACLE_DATA:-$mode}$variant"
 case "$mode" in
   python|server) copy="$build/upstream" ;;
   pytest) copy="$build/upstream-tests" ;;
-  *) sed -n '3,28s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+  *) sed -n '3,29s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac
 # Check names and links before creating anything: this part still runs outside the sandbox.
 name="$(basename "$data")"
