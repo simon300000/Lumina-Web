@@ -12,6 +12,9 @@ export class HTTPStatusError extends HTTPError {
     super(message);
   }
 }
+/** The response is larger than `maxBytes`. It is not an httpx error. */
+export class ResponseTooLarge extends Error {}
+registerError("ResponseTooLarge", ResponseTooLarge);
 registerError("httpx.HTTPError", HTTPError);
 registerError("httpx.TransportError", TransportError);
 registerError("httpx.TimeoutException", TimeoutException);
@@ -26,10 +29,20 @@ export interface HttpxRequest {
   body?: Uint8Array | Blob | FormData | string;
   /** Milliseconds for the whole request. */
   timeoutMs?: number;
+  /**
+   * Milliseconds without receiving response data, like httpx's read timeout. A browser cannot show how
+   * much of the body was sent, so `uploadMs` is added to the wait for the response headers.
+   */
+  idleTimeoutMs?: number;
+  uploadMs?: number;
+  /** Stop with `ResponseTooLarge` as soon as the response body is larger. */
+  maxBytes?: number;
   signal?: AbortSignal;
   credentials?: RequestCredentials;
   redirect?: RequestRedirect;
   referrerPolicy?: ReferrerPolicy;
+  /** With `no-store`, browsers add `Cache-Control` and `Pragma` headers. */
+  cache?: RequestCache;
 }
 
 export interface HttpxResponse {
@@ -41,6 +54,28 @@ export interface HttpxResponse {
   readonly is_success: boolean;
 }
 
+async function readBody(
+  response: Response, maxBytes: number | undefined, onData: () => void,
+): Promise<Uint8Array<ArrayBuffer>> {
+  onData();
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  const reader = response.body?.getReader();
+  for (let part = await reader?.read(); part && !part.done; part = await reader!.read()) {
+    onData();
+    size += part.value.length;
+    if (maxBytes !== undefined && size > maxBytes) throw new ResponseTooLarge("The response is too large");
+    chunks.push(part.value);
+  }
+  const content = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    content.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return content;
+}
+
 /** Perform one request. Throws TimeoutException, ConnectError (network error, CORS block) or the caller's abort. */
 export async function request(options: HttpxRequest): Promise<HttpxResponse> {
   const controller = new AbortController();
@@ -48,6 +83,12 @@ export async function request(options: HttpxRequest): Promise<HttpxResponse> {
   const timer = options.timeoutMs && options.timeoutMs > 0
     ? setTimeout(() => { timedOut = true; controller.abort(); }, options.timeoutMs)
     : null;
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const waitForData = (extraMs = 0) => {
+    clearTimeout(idleTimer);
+    if (!options.idleTimeoutMs) return;
+    idleTimer = setTimeout(() => { timedOut = true; controller.abort(); }, options.idleTimeoutMs + extraMs);
+  };
   const onAbort = () => controller.abort(options.signal?.reason);
   if (options.signal?.aborted) onAbort();
   options.signal?.addEventListener("abort", onAbort, { once: true });
@@ -58,16 +99,19 @@ export async function request(options: HttpxRequest): Promise<HttpxResponse> {
     if (!Object.keys(headers).some((key) => key.toLowerCase() === "content-type")) headers["Content-Type"] = "application/json";
   }
   try {
+    waitForData(options.uploadMs);
     const response = await fetch(options.url, {
       method: options.method,
       headers,
       body,
       signal: controller.signal,
+      // httpx has no cache. This also keeps account data out of the browser's cache.
+      cache: options.cache ?? "no-store",
       credentials: options.credentials ?? "omit",
       redirect: options.redirect ?? "error",
       referrerPolicy: options.referrerPolicy ?? "no-referrer",
     });
-    const content = new Uint8Array(await response.arrayBuffer());
+    const content = await readBody(response, options.maxBytes, waitForData);
     return {
       status_code: response.status,
       headers: response.headers,
@@ -77,11 +121,16 @@ export async function request(options: HttpxRequest): Promise<HttpxResponse> {
       is_success: response.status >= 200 && response.status < 300,
     };
   } catch (error) {
+    if (error instanceof ResponseTooLarge) {
+      controller.abort();
+      throw error;
+    }
     if (timedOut) throw new TimeoutException("The request timed out");
     if (options.signal?.aborted) throw error;
     throw new ConnectError(error instanceof Error ? error.message : String(error));
   } finally {
     if (timer) clearTimeout(timer);
+    clearTimeout(idleTimer);
     options.signal?.removeEventListener("abort", onAbort);
   }
 }

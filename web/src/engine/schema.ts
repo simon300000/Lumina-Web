@@ -183,7 +183,10 @@ class AnySchema extends Schema<unknown> {
 }
 
 class StringSchema extends Schema<string> {
-  readonly tag = "str";
+  get tag(): string {
+    return this.min === null && this.max === null && this.regex === null ? "str" : "constrained-str";
+  }
+
   private min: number | null = null;
   private max: number | null = null;
   private regex: RegExp | null = null;
