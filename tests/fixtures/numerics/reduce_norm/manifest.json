@@ -1,0 +1,17 @@
+{
+ "generator": "gen_numerics_reduce_norm.py",
+ "source": "synthetic: seeded random numbers and constants",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "system": "macOS 27.2.1 arm64",
+ "files": {
+  "cases.json": {
+   "bytes": 97623,
+   "sha256": "a4c82106f7d19e35cb4369737114c5a7a0c89f19972eeb2393b78120e9c197e8"
+  },
+  "expected.npz": {
+   "bytes": 26442,
+   "sha256": "73cfce303896a1ecac9c749a1bc938e72e02afe4462ff929dd19be8589617311"
+  }
+ }
+}

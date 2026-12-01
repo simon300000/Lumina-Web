@@ -1,0 +1,15 @@
+--- a/modules/core/src/stat_parallel.hpp
++++ b/modules/core/src/stat_parallel.hpp
+@@ -25,9 +25,9 @@
+     const size_t total = src.total(), work = total*src.channels();
+     if (work < ((size_t)1 << 18))
+         return false;
+-    const int nthreads = getNumThreads();
+-    if (nthreads <= 1)
+-        return false;
++    // Lumina-Web: floating-point sums depend on the pieces, so split like the reference wheel on an
++    // 18-core computer. Up to 500,000 elements (the k-means limit) any 4 or more threads give the same.
++    const int nthreads = 18;
+     const int n = (int)std::min((size_t)nthreads*2, work >> 16);
+     if (n < 2)
+         return false;

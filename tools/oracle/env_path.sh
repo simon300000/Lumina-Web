@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Sourced by setup.sh and test_env_path.sh.
+# Sourced by setup.sh.
 #
 # check_env_path ENVIRONMENT ROOT TOOLCHAIN  (absolute paths without links)
 # Fails unless setup.sh may delete, clear or write ENVIRONMENT. It must be TOOLCHAIN/oracle or

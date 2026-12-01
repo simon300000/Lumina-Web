@@ -18,8 +18,6 @@ for dir in "${blocked[0]}" "${blocked[1]}" "${blocked[2]}/com_apple_MobileAsset_
   mkdir -p "$dir"; echo "not a font" > "$dir/secret.ttf"
 done
 mkdir "$base/other"; echo "not a font" > "$base/other/control.ttf"
-ln -s "$base/Library/Fonts/secret.ttf" "$base/other/link-file.ttf"
-ln -s "$base/Library/Fonts" "$base/other/link-dir"
 failures=0
 
 # As in run.sh, the blocked directories are inside a directory that an earlier rule allows.

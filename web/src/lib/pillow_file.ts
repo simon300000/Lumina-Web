@@ -3,8 +3,10 @@
 // Ported from Pillow 13.0.0 src/PIL/ImageFile.py
 // (MIT-CMU, https://github.com/python-pillow/Pillow). LOAD_TRUNCATED_IMAGES is always False.
 
+import {
+  EOFError, IndexError, KeyError, OSError, PySyntaxError, PyTypeError, StructError, ValueError,
+} from '../engine/errors.ts';
 import { CoreImage, ImageCodec, type CodecSpec } from '../wasm/imagecodec.ts';
-import { PyError } from './types.ts';
 import { type Raster } from './pillow_core.ts';
 import { ByteReader } from './pillow_exif.ts';
 import { Image, newPalette } from './pillow_image.ts';
@@ -20,9 +22,9 @@ const CODEC_STATUS: Record<number, string> = {
 };
 
 /** ImageFile._get_oserror() */
-export function codecError(code: number, encoder: boolean): PyError {
+export function codecError(code: number, encoder: boolean): OSError {
   const message = CODEC_STATUS[code] ?? `${encoder ? 'encoder' : 'decoder'} error ${code}`;
-  return new PyError('OSError', `${message} when ${encoder ? 'writing' : 'reading'} image file`);
+  return new OSError(`${message} when ${encoder ? 'writing' : 'reading'} image file`);
 }
 
 type WithoutMode<T> = T extends unknown ? Omit<T, 'mode'> : never;
@@ -79,7 +81,7 @@ export class ImageFile extends Image {
     const { rawMode, bytes } = this.rawPalette;
     const step = rawMode === 'BGRX' ? 4 : 3;
     const size = Math.floor(bytes.length / step);
-    if (size > 256) throw new PyError('ValueError', 'invalid palette size');
+    if (size > 256) throw new ValueError('invalid palette size');
     this.palette.size = size;
     for (let i = 0; i < size; i++) {
       for (let c = 0; c < 3; c++) {
@@ -126,7 +128,7 @@ export class ImageFile extends Image {
     return this.raster;
   }
 
-  /** Sets pixels that the decoder may leave unchanged. */
+  /** Runs after the palette is set and before decoding, for example to set pixels that stay unchanged. */
   protected initPixels(_core: CoreImage): void {}
 
   private decodeTile(decoder: ImageCodec, tile: Tile, nextOffset: number | undefined): number {
@@ -135,7 +137,7 @@ export class ImageFile extends Image {
       const size = nextOffset !== undefined && nextOffset > tile.offset ? nextOffset - tile.offset : MAXBLOCK;
       const block = this.readBlock(size);
       if (!block.length) {
-        throw new PyError('OSError', `image file is truncated (${pending.length} bytes not processed)`);
+        throw new OSError(`image file is truncated (${pending.length} bytes not processed)`);
       }
       if (pending.length) {
         const joined = new Uint8Array(pending.length + block.length);
@@ -155,18 +157,47 @@ export class ImageFile extends Image {
     try {
       return this.loadRead(size);
     } catch (error) {
-      if (error instanceof PyError && (error.pyType === 'IndexError' || error.pyType === 'struct.error')) {
-        throw new PyError('OSError', 'image file is truncated');
+      if (error instanceof IndexError || error instanceof StructError) {
+        throw new OSError('image file is truncated');
       }
       throw error;
     }
   }
 }
 
+/** The arguments of Image.register_open(), and the WebAssembly modules that the plugin needs. */
 export interface ImagePlugin {
   format: string;
-  accept(prefix: Uint8Array): boolean;
-  /** Throws a PyError such as SyntaxError when the file is not valid. Returns an unloaded image. */
+  /** Gets the first 16 bytes. Plugins without accept() are always tried. */
+  accept: ((prefix: Uint8Array) => boolean) | null;
+  /**
+   * Returns an image that is not loaded. Use `initImageFile()` for what ImageFile.__init__() does. Throws
+   * a Python error such as PySyntaxError when the file is not valid.
+   */
   open(bytes: Uint8Array): Image;
+  /**
+   * Tells whether the modules for `open()` and the later `load()` of this file are loaded, also those for
+   * images inside it. Plugins that need such modules have both `ready()` and `prepare()`, which loads them.
+   */
+  ready?(bytes: Uint8Array): boolean;
+  prepare?(bytes: Uint8Array): Promise<void>;
+}
+
+/** ImageFile.__init__(): runs `create` as `_open()`. Only these Python errors become SyntaxError. */
+export function initImageFile<T extends Image>(create: () => T): T {
+  let image: T;
+  try {
+    image = create();
+  } catch (error) {
+    if (
+      error instanceof IndexError || error instanceof PyTypeError || error instanceof KeyError ||
+      error instanceof EOFError || error instanceof StructError
+    ) {
+      throw new PySyntaxError(error.message, { cause: error });
+    }
+    throw error;
+  }
+  if (!image.mode || Math.min(image.width, image.height) <= 0) throw new PySyntaxError('not identified by this driver');
+  return image;
 }
 

@@ -1,0 +1,596 @@
+{
+ "limit": 89478485,
+ "cases": [
+  {
+   "inner": null,
+   "outer": 2,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "size": [
+     2,
+     1
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": null,
+   "outer": 89478486,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "size": [
+     89478486,
+     1
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": null,
+   "outer": 178956971,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478485,
+   "outer": 2,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "size": [
+     2,
+     1
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478485,
+   "outer": 89478486,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "size": [
+     89478486,
+     1
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478485,
+   "outer": 178956971,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478486,
+   "outer": 2,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "size": [
+     2,
+     1
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478486,
+   "outer": 89478486,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "size": [
+     89478486,
+     1
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ],
+    [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478486,
+   "outer": 178956971,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956970,
+   "outer": 2,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "size": [
+     2,
+     1
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (178956970 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956970,
+   "outer": 89478486,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "size": [
+     89478486,
+     1
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (178956970 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ],
+    [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956970,
+   "outer": 178956971,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (178956970 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956971,
+   "outer": 2,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956971,
+   "outer": 89478486,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956971,
+   "outer": 178956971,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": null,
+   "outer": 2,
+   "bomb": "error",
+   "result": {
+    "format": "A",
+    "size": [
+     2,
+     1
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": null,
+   "outer": 89478486,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": null,
+   "outer": 178956971,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478485,
+   "outer": 2,
+   "bomb": "error",
+   "result": {
+    "format": "A",
+    "size": [
+     2,
+     1
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478485,
+   "outer": 89478486,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478485,
+   "outer": 178956971,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478486,
+   "outer": 2,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478486,
+   "outer": 89478486,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 89478486,
+   "outer": 178956971,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956970,
+   "outer": 2,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (178956970 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956970,
+   "outer": 89478486,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (178956970 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956970,
+   "outer": 178956971,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (178956970 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956971,
+   "outer": 2,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956971,
+   "outer": 89478486,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "inner": 178956971,
+   "outer": 178956971,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  }
+ ],
+ "default_filter": {
+  "same_size_twice": [
+   "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+  ],
+  "two_sizes": [
+   "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.",
+   "Image size (89478487 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+  ]
+ },
+ "classes": [
+  {
+   "name": "builtins.SystemError",
+   "mro": [
+    "SystemError",
+    "Exception",
+    "BaseException",
+    "object"
+   ],
+   "str": [
+    "",
+    "a text"
+   ]
+  },
+  {
+   "name": "builtins.UserWarning",
+   "mro": [
+    "UserWarning",
+    "Warning",
+    "Exception",
+    "BaseException",
+    "object"
+   ],
+   "str": [
+    "",
+    "a text"
+   ]
+  },
+  {
+   "name": "PIL.Image.DecompressionBombWarning",
+   "mro": [
+    "DecompressionBombWarning",
+    "RuntimeWarning",
+    "Warning",
+    "Exception",
+    "BaseException",
+    "object"
+   ],
+   "str": [
+    "",
+    "a text"
+   ]
+  }
+ ]
+}

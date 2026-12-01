@@ -2,7 +2,7 @@
 // Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio)
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-import { JSONDecodeError, PyTypeError, ValueError } from "../engine/errors.ts";
+import { JSONDecodeError, PyTypeError, RecursionError, ValueError } from "../engine/errors.ts";
 
 /**
  * Python-compatible `json.loads` / `json.dumps`.
@@ -89,12 +89,47 @@ function setOwn(target: Record<string, JsonValue>, key: string, value: JsonValue
   }
 }
 
+export interface LoadsOptions {
+  /**
+   * Python `object_pairs_hook`. It is called when an object ends, so inner objects come first. The pairs keep
+   * their order and include duplicate keys. Its errors are not changed.
+   */
+  objectPairsHook?: (pairs: [string, JsonValue][]) => JsonValue;
+}
+
+/**
+ * Measured with CPython 3.12.16 on macOS arm64. This is not a fixed rule: it depends on the platform and build,
+ * and on the C functions that call `json.loads`. See `tools/oracle/probe_json_depth.py`.
+ */
+const MAX_DEPTH = 9997;
+/** A hook written in Python needs a little more of the same stack. */
+const MAX_HOOK_DEPTH = 9995;
+/** `sys.int_info.default_max_str_digits`. It only applies to integers. */
+const MAX_INTEGER_DIGITS = 4300;
+
+/** The error of Python for an integer in a text with too many digits. */
+export function checkIntegerDigits(digits: number): void {
+  if (digits > MAX_INTEGER_DIGITS) {
+    throw new ValueError(
+      `Exceeds the limit (${MAX_INTEGER_DIGITS} digits) for integer string conversion: value has ${digits} ` +
+        "digits; use sys.set_int_max_str_digits() to increase the limit",
+    );
+  }
+}
+
+/** An array or object that has not ended yet. */
+type Container =
+  | { kind: "array"; items: JsonValue[] }
+  | { kind: "object"; key: string; result: Record<string, JsonValue>; pairs: [string, JsonValue][] | null };
+
 class Parser {
   private position = 0;
   private readonly text: string;
+  private readonly hook: LoadsOptions["objectPairsHook"];
 
-  constructor(text: string) {
+  constructor(text: string, options: LoadsOptions) {
     this.text = text;
+    this.hook = options.objectPairsHook;
   }
 
   parseDocument(): JsonValue {
@@ -118,19 +153,87 @@ class Parser {
     this.position = WHITESPACE.lastIndex;
   }
 
+  /** Not recursive, so that deep input cannot overflow the JavaScript stack. */
   private parseValue(): JsonValue {
+    const open: Container[] = [];
+    for (;;) {
+      let value: JsonValue;
+      const char = this.text[this.position];
+      if (char === "[" || char === "{") {
+        const container = this.open(char, open.length);
+        if (!this.take(char === "[" ? "]" : "}")) {
+          if (container.kind === "object") this.readKey(container);
+          open.push(container);
+          continue;
+        }
+        value = this.finish(container, open.length + 1);
+      } else {
+        value = this.parseScalar();
+      }
+
+      // Add the value, and end every container that ends here.
+      for (;;) {
+        const container = open.at(-1);
+        if (container === undefined) return value;
+        if (container.kind === "array") container.items.push(value);
+        else if (container.pairs !== null) container.pairs.push([container.key, value]);
+        else setOwn(container.result, container.key, value);
+        this.skipWhitespace();
+        if (!this.take(container.kind === "array" ? "]" : "}")) {
+          if (!this.take(",")) throw this.error("Expecting ',' delimiter", this.position);
+          this.skipWhitespace();
+          if (container.kind === "object") this.readKey(container);
+          break;
+        }
+        value = this.finish(container, open.length);
+        open.pop();
+      }
+    }
+  }
+
+  private take(char: string): boolean {
+    if (this.text[this.position] !== char) return false;
+    this.position += 1;
+    return true;
+  }
+
+  private open(char: "[" | "{", depth: number): Container {
+    if (depth >= MAX_DEPTH) {
+      throw new RecursionError(
+        `maximum recursion depth exceeded while decoding a JSON ${char === "[" ? "array" : "object"} ` +
+          "from a unicode string",
+      );
+    }
+    this.position += 1;
+    this.skipWhitespace();
+    return char === "["
+      ? { kind: "array", items: [] }
+      : { kind: "object", key: "", result: {}, pairs: this.hook ? [] : null };
+  }
+
+  /** Read the name and the colon before an object's next value. */
+  private readKey(container: Extract<Container, { kind: "object" }>): void {
+    if (this.text[this.position] !== '"') {
+      throw this.error("Expecting property name enclosed in double quotes", this.position);
+    }
+    container.key = this.parseString();
+    this.skipWhitespace();
+    if (!this.take(":")) throw this.error("Expecting ':' delimiter", this.position);
+    this.skipWhitespace();
+  }
+
+  private finish(container: Container, depth: number): JsonValue {
+    if (container.kind === "array") return container.items;
+    if (container.pairs === null) return container.result;
+    if (depth > MAX_HOOK_DEPTH) throw new RecursionError("maximum recursion depth exceeded");
+    return this.hook!(container.pairs);
+  }
+
+  private parseScalar(): JsonValue {
     const start = this.position;
     const text = this.text;
-    switch (text[start]) {
-      case '"':
-        return this.parseString();
-      case "{":
-        return this.parseObject();
-      case "[":
-        return this.parseArray();
-      case undefined:
-        throw this.error("Expecting value", start);
-    }
+    if (text[start] === '"') return this.parseString();
+    if (text[start] === undefined) throw this.error("Expecting value", start);
     for (const [word, value] of [
       ["null", null], ["true", true], ["false", false],
       ["NaN", NaN], ["Infinity", Infinity], ["-Infinity", -Infinity],
@@ -145,6 +248,7 @@ class Parser {
     if (!match) throw this.error("Expecting value", start);
     this.position = NUMBER.lastIndex;
     if (match[2] !== undefined || match[3] !== undefined) return pyFloat(Number(match[0]));
+    checkIntegerDigits(match[1]!.length - (match[1]!.startsWith("-") ? 1 : 0));
     const integer = Number(match[1]);
     if (!Number.isSafeInteger(integer)) return BigInt(match[1]!);
     return integer === 0 ? 0 : integer;
@@ -178,62 +282,10 @@ class Parser {
     this.position = index + 1;
     return JSON.parse(text.slice(start, index + 1)) as string;
   }
-
-  private parseArray(): JsonValue[] {
-    const result: JsonValue[] = [];
-    this.position += 1;
-    this.skipWhitespace();
-    if (this.text[this.position] === "]") {
-      this.position += 1;
-      return result;
-    }
-    for (;;) {
-      result.push(this.parseValue());
-      this.skipWhitespace();
-      const next = this.text[this.position];
-      if (next === "]") {
-        this.position += 1;
-        return result;
-      }
-      if (next !== ",") throw this.error("Expecting ',' delimiter", this.position);
-      this.position += 1;
-      this.skipWhitespace();
-    }
-  }
-
-  private parseObject(): { [key: string]: JsonValue } {
-    const result: { [key: string]: JsonValue } = {};
-    this.position += 1;
-    this.skipWhitespace();
-    if (this.text[this.position] === "}") {
-      this.position += 1;
-      return result;
-    }
-    for (;;) {
-      if (this.text[this.position] !== '"') {
-        throw this.error("Expecting property name enclosed in double quotes", this.position);
-      }
-      const key = this.parseString();
-      this.skipWhitespace();
-      if (this.text[this.position] !== ":") throw this.error("Expecting ':' delimiter", this.position);
-      this.position += 1;
-      this.skipWhitespace();
-      setOwn(result, key, this.parseValue());
-      this.skipWhitespace();
-      const next = this.text[this.position];
-      if (next === "}") {
-        this.position += 1;
-        return result;
-      }
-      if (next !== ",") throw this.error("Expecting ',' delimiter", this.position);
-      this.position += 1;
-      this.skipWhitespace();
-    }
-  }
 }
 
-export function pyJsonLoads(text: string): JsonValue {
-  return new Parser(text).parseDocument();
+export function pyJsonLoads(text: string, options: LoadsOptions = {}): JsonValue {
+  return new Parser(text, options).parseDocument();
 }
 
 export interface DumpsOptions {

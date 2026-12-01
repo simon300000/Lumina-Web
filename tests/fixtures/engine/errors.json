@@ -146,6 +146,34 @@
    "name": "BadZipFile",
    "bases": []
   },
+  "LargeZipFile": {
+   "name": "LargeZipFile",
+   "bases": []
+  },
+  "ZeroDivisionError": {
+   "name": "ZeroDivisionError",
+   "bases": [
+    "ArithmeticError"
+   ]
+  },
+  "NameError": {
+   "name": "NameError",
+   "bases": []
+  },
+  "UnboundLocalError": {
+   "name": "UnboundLocalError",
+   "bases": [
+    "NameError"
+   ]
+  },
+  "SystemError": {
+   "name": "SystemError",
+   "bases": []
+  },
+  "UserWarning": {
+   "name": "UserWarning",
+   "bases": []
+  },
   "ParseError": {
    "name": "ParseError",
    "bases": [
@@ -178,8 +206,16 @@
     "ValueError"
    ]
   },
+  "struct.error": {
+   "name": "error",
+   "bases": []
+  },
   "zlib.error": {
    "name": "error",
+   "bases": []
+  },
+  "_lzma.LZMAError": {
+   "name": "LZMAError",
    "bases": []
   }
  },
