@@ -3,7 +3,9 @@
 // Ported from Pillow 13.0.0 src/PIL/ImageFile.py
 // (MIT-CMU, https://github.com/python-pillow/Pillow). LOAD_TRUNCATED_IMAGES is always False.
 
-import { IndexError, OSError, StructError, ValueError } from '../engine/errors.ts';
+import {
+  EOFError, IndexError, KeyError, OSError, PySyntaxError, PyTypeError, StructError, ValueError,
+} from '../engine/errors.ts';
 import { CoreImage, ImageCodec, type CodecSpec } from '../wasm/imagecodec.ts';
 import { type Raster } from './pillow_core.ts';
 import { ByteReader } from './pillow_exif.ts';
@@ -163,10 +165,39 @@ export class ImageFile extends Image {
   }
 }
 
+/** The arguments of Image.register_open(), and the WebAssembly modules that the plugin needs. */
 export interface ImagePlugin {
   format: string;
-  accept(prefix: Uint8Array): boolean;
-  /** Throws a Python error such as PySyntaxError when the file is not valid. Returns an unloaded image. */
+  /** Gets the first 16 bytes. Plugins without accept() are always tried. */
+  accept: ((prefix: Uint8Array) => boolean) | null;
+  /**
+   * Returns an image that is not loaded. Use `initImageFile()` for what ImageFile.__init__() does. Throws
+   * a Python error such as PySyntaxError when the file is not valid.
+   */
   open(bytes: Uint8Array): Image;
+  /**
+   * Tells whether the modules for `open()` and the later `load()` of this file are loaded, also those for
+   * images inside it. Plugins that need such modules have both `ready()` and `prepare()`, which loads them.
+   */
+  ready?(bytes: Uint8Array): boolean;
+  prepare?(bytes: Uint8Array): Promise<void>;
+}
+
+/** ImageFile.__init__(): runs `create` as `_open()`. Only these Python errors become SyntaxError. */
+export function initImageFile<T extends Image>(create: () => T): T {
+  let image: T;
+  try {
+    image = create();
+  } catch (error) {
+    if (
+      error instanceof IndexError || error instanceof PyTypeError || error instanceof KeyError ||
+      error instanceof EOFError || error instanceof StructError
+    ) {
+      throw new PySyntaxError(error.message, { cause: error });
+    }
+    throw error;
+  }
+  if (!image.mode || Math.min(image.width, image.height) <= 0) throw new PySyntaxError('not identified by this driver');
+  return image;
 }
 

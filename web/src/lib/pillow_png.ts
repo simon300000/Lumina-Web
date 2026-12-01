@@ -10,7 +10,7 @@ import { CoreImage, ImageCodec, deflate, inflate } from '../wasm/imagecodec.ts';
 import { crc32 } from './crc32.ts';
 import { type Mode, bytesRepr } from './pillow_core.ts';
 import { byteAt, i16be, i32be, latin1, safeRead, startsWith } from './pillow_exif.ts';
-import { ImageFile, type ImagePlugin, codecError } from './pillow_file.ts';
+import { ImageFile, type ImagePlugin, codecError, initImageFile } from './pillow_file.ts';
 import type { Image } from './pillow_image.ts';
 
 const MAGIC = '\x89PNG\r\n\x1a\n';
@@ -401,7 +401,7 @@ class PngImageFile extends ImageFile {
 export const pngPlugin: ImagePlugin = {
   format: 'PNG',
   accept: (prefix) => startsWith(prefix, MAGIC),
-  open: (bytes) => new PngImageFile(bytes),
+  open: (bytes) => initImageFile(() => new PngImageFile(bytes)),
 };
 
 // --------------------------------------------------------------------- writer
