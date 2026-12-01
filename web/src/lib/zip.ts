@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
 // In-memory ZIP reader/writer covering what the original uses Python's zipfile for
-// (stored/deflated entries, ZIP64 on reading). Checks and errors follow zipfile in CPython 3.12.16.
+// (stored/deflated entries; bzip2, LZMA and ZIP64 on reading). Checks and errors follow zipfile in CPython 3.12.16.
 
 import { deflateSync } from 'fflate';
 import {
   BadZipFile, EOFError, KeyError, LargeZipFile, NotImplementedError, RuntimeError, UnicodeDecodeError,
   ValueError,
 } from '../engine/errors.ts';
+import { decompressBzip2 } from './bz2.ts';
 import { crc32 } from './crc32.ts';
 import { inflateRaw } from './inflate.ts';
+import { decompressZipLzma } from './lzma.ts';
 
 export interface ZipEntry {
   /** `ZipInfo.filename`. It ends before the first NUL and may come from the Unicode Path field (0x7075). */
@@ -252,7 +254,9 @@ export class ZipReader {
   /**
    * `ZipFile.read()`: decompress an entry and check its CRC. As in Python, the result has at most the declared
    * size. If the data ends early and its CRC is correct, the result is shorter. Memory use is limited by the
-   * declared size, so check `entry.size` before reading files that are not trusted.
+   * declared size, so check `entry.size` before reading files that are not trusted. LZMA also keeps its
+   * dictionary, which is up to 4 GiB. It is never larger than the real size. Also as in Python, all data up to
+   * 1 GiB is decompressed, even if the declared size is smaller.
    */
   read(entryOrName: ZipEntry | string): Uint8Array {
     const entry = typeof entryOrName === 'string' ? this.get(entryOrName) : entryOrName;
@@ -284,17 +288,20 @@ export class ZipReader {
       const given = typeof entryOrName === 'string' ? repr(entryOrName) : reprInfo(entry);
       throw new RuntimeError('File ' + given + ' is encrypted, password required for extraction');
     }
-    if (entry.method !== 0 && entry.method !== 8) {
+    if (![0, 8, 12, 14].includes(entry.method)) {
       throw new NotImplementedError('That compression method is not supported');
     }
     const raw = this.bytes.subarray(start, start + entry.compressedSize);
+    // As in Python, this is an error even if the declared size is 0.
+    if (raw.length === 0 && entry.compressedSize > 0) throw new EOFError();
     let out: Uint8Array;
     let finished: boolean;
     if (entry.method === 0) {
       out = raw.subarray(0, entry.size);
       finished = raw.length >= Math.min(entry.compressedSize, entry.size);
     } else {
-      const result = inflateRaw(raw, entry.size);
+      const decompress = entry.method === 8 ? inflateRaw : entry.method === 12 ? decompressBzip2 : decompressZipLzma;
+      const result = decompress(raw, entry.size);
       out = result.data;
       finished = result.finished || out.length >= entry.size || raw.length === entry.compressedSize;
     }
