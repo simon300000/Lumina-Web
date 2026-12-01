@@ -166,6 +166,14 @@
     "NameError"
    ]
   },
+  "SystemError": {
+   "name": "SystemError",
+   "bases": []
+  },
+  "UserWarning": {
+   "name": "UserWarning",
+   "bases": []
+  },
   "ParseError": {
    "name": "ParseError",
    "bases": [
