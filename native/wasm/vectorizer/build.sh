@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# Builds the image-to-SVG module. Usage: build.sh [wasm|native|wasm-upstream]
+#   wasm           build/wasm/vectorizer/vectorizer.{mjs,wasm} (default)
+#   native         the same sources and flags for this computer (shared library, for comparison)
+#   wasm-upstream  wasm from the unmodified 0.2.0 sources, to test that our changes keep the output
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
+cd "$root"; . tools/env.sh
+variant="${1:-wasm}"; jobs="${JOBS:-6}"
+NV_REVISION=6ff007337d61fa757fce60a584125307687b78ba
+OPENCV_REVISION=fe38fc608f6acb8b68953438a62305d8318f4fcd
+CLIPPER2_REVISION=21ebba05db8894f0c7217ad35ea518080f324946
+
+check_submodule() { # path revision
+  [ "$(git -C "$root/$1" rev-parse HEAD)" = "$2" ] || { echo "$1 is not at $2" >&2; exit 1; }
+  [ -z "$(git -C "$root/$1" status --porcelain)" ] || { echo "$1 has local changes" >&2; exit 1; }
+}
+check_submodule third_party/opencv4 "$OPENCV_REVISION"
+check_submodule third_party/Clipper2 "$CLIPPER2_REVISION"
+
+fetch() { # name url sha256 destination
+  local file="$LUMINA_TOOLCHAIN_DIR/dl/$1"
+  if [ ! -f "$file" ]; then
+    mkdir -p "$(dirname "$file")"
+    curl -fL --retry 3 -o "$file.$$" "$2" && mv "$file.$$" "$file"
+  fi
+  echo "$3  $file" | shasum -a 256 -c - >/dev/null || { echo "checksum mismatch: $file" >&2; exit 1; }
+  rm -rf "$4"; mkdir -p "$4"; tar -xzf "$file" -C "$4" --strip-components=1
+}
+
+case "$variant" in
+  wasm) configure="emcmake cmake"; out=build/wasm/vectorizer ;;
+  wasm-upstream) configure="emcmake cmake"; out=build/wasm/vectorizer-upstream ;;
+  native) configure="cmake"; out=build/native/vectorizer ;;
+  *) echo "usage: build.sh [wasm|native|wasm-upstream]" >&2; exit 2 ;;
+esac
+case "$variant" in native) target=native ;; *) target=wasm ;; esac
+deps="$root/build/deps/vectorizer-$target"; out="$root/$out"; mkdir -p "$deps" "$out"
+
+fetch potrace-1.16.tar.gz https://potrace.sourceforge.net/download/1.16/potrace-1.16.tar.gz \
+  be8248a17dedd6ccbaab2fcc45835bb0502d062e40fbded3bc56028ce5eb7acc "$deps/potrace"
+# lcms2 and libjpeg-turbo: the versions in the macOS wheel
+fetch lcms2-2.19.tar.gz https://github.com/mm2/Little-CMS/releases/download/lcms2.19/lcms2-2.19.tar.gz \
+  49e7e134e4299733dd0eda434fa468997a28ab3d33fa397c642b03644f552216 "$deps/lcms2"
+
+# No FMA contraction, fast-math, SIMD or threads: the result only depends on the input.
+# Without posix_memalign, a freed image leaves a gap that the next image of that size fits into.
+flags="-ffp-contract=off -fno-fast-math -ffile-prefix-map=$root=."
+if [ "$target" = wasm ]; then flags="$flags -fwasm-exceptions"; fi
+common=(-G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags")
+
+# OpenCV and libjpeg-turbo are built once, and again from scratch when this script changes.
+stamp="$(shasum -a 256 "$here/build.sh" | cut -d' ' -f1)"
+if [ "$(cat "$deps/opencv-install/.complete" 2>/dev/null || true)" != "$stamp" ]; then
+  rm -rf "$deps/opencv" "$deps/opencv-install"
+  $configure -S third_party/opencv4 -B "$deps/opencv" "${common[@]}" \
+    -DCMAKE_INSTALL_PREFIX="$deps/opencv-install" -DOPENCV_DOWNLOAD_PATH="$deps/opencv-downloads" \
+    -DOPENCV_CONFIG_INSTALL_PATH=cmake -DOPENCV_TIMESTAMP=none \
+    -DBUILD_LIST=core,imgproc -DBUILD_SHARED_LIBS=OFF -DENABLE_PIC=$([ "$target" = native ] && echo ON || echo OFF) \
+    -DCPU_BASELINE= -DCPU_DISPATCH= -DCV_ENABLE_INTRINSICS=OFF -DCV_DISABLE_OPTIMIZATION=OFF \
+    -DOPENCV_ENABLE_MEMALIGN=OFF -DCV_TRACE=OFF -DENABLE_CCACHE=OFF -DENABLE_PRECOMPILED_HEADERS=OFF \
+    -DOPENCV_DISABLE_FILESYSTEM_SUPPORT=ON \
+    -DWITH_PTHREADS_PF=OFF -DWITH_TBB=OFF -DWITH_OPENMP=OFF -DWITH_GCD=OFF -DWITH_HPX=OFF \
+    -DWITH_OPENCL=OFF -DWITH_IPP=OFF -DWITH_ITT=OFF -DWITH_LAPACK=OFF -DWITH_EIGEN=OFF -DWITH_ADE=OFF \
+    -DWITH_CAROTENE=OFF -DWITH_KLEIDICV=OFF -DWITH_PROTOBUF=OFF -DWITH_FLATBUFFERS=OFF -DWITH_QUIRC=OFF \
+    -DWITH_JPEG=OFF -DWITH_PNG=OFF -DWITH_TIFF=OFF -DWITH_WEBP=OFF -DWITH_OPENJPEG=OFF -DWITH_JASPER=OFF \
+    -DWITH_OPENEXR=OFF -DWITH_AVIF=OFF -DWITH_JPEGXL=OFF \
+    -DWITH_VULKAN=OFF -DWITH_OPENGL=OFF -DWITH_OPENVX=OFF -DWITH_DIRECTX=OFF -DWITH_VA=OFF \
+    -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_DOCS=OFF -DBUILD_opencv_apps=OFF \
+    -DBUILD_opencv_js=OFF -DBUILD_JAVA=OFF -DBUILD_opencv_python3=OFF -DBUILD_ZLIB=OFF -DWITH_AVFOUNDATION=OFF \
+    > "$deps/opencv-configure.log"
+  cmake --build "$deps/opencv" -j "$jobs" > "$deps/opencv-build.log"
+  cmake --install "$deps/opencv" > "$deps/opencv-install.log"
+
+  fetch libjpeg-turbo-3.1.4.1.tar.gz \
+    https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.1.4.1/libjpeg-turbo-3.1.4.1.tar.gz \
+    ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022 "$deps/jpeg-source"
+  rm -rf "$deps/jpeg" "$deps/jpeg-install"
+  $configure -S "$deps/jpeg-source" -B "$deps/jpeg" "${common[@]}" \
+    -DCMAKE_INSTALL_PREFIX="$deps/jpeg-install" -DCMAKE_INSTALL_LIBDIR=lib -DENABLE_SHARED=OFF \
+    -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DWITH_SIMD=OFF -DWITH_TURBOJPEG=OFF -DWITH_JPEG8=ON \
+    -DWITH_TOOLS=OFF -DWITH_TESTS=OFF > "$deps/jpeg-build.log"
+  cmake --build "$deps/jpeg" -j "$jobs" --target install >> "$deps/jpeg-build.log"
+  echo "$stamp" > "$deps/opencv-install/.complete"
+fi
+check_submodule third_party/opencv4 "$OPENCV_REVISION" # the build must not write into the source
+
+source="$root/native/neroued_vectorizer"; extra=()
+if [ "$variant" = wasm-upstream ]; then
+  source="$out/source"; rm -rf "$source"; mkdir -p "$source"
+  git archive "$NV_REVISION" | tar -x -C "$source"
+fi
+$configure -S "$here" -B "$out/cmake" "${common[@]}" \
+  -DNV_SOURCE_DIR="$source" -DCLIPPER2_DIR="$root/third_party/Clipper2" \
+  -DPOTRACE_DIR="$deps/potrace" -DLCMS2_DIR="$deps/lcms2" -DJPEG_DIR="$deps/jpeg-install" \
+  -DOPENCV_CONFIG_DIR="$deps/opencv-install/cmake" > "$out/configure.log"
+cmake --build "$out/cmake" -j "$jobs"
+if [ "$target" = native ]; then
+  cp "$out"/cmake/libvectorizer.* "$out/"
+else
+  cp "$out/cmake/vectorizer.mjs" "$out/cmake/vectorizer.wasm" "$out/"
+fi
+ls -l "$out" | grep -E 'vectorizer\.' || true
+(cd "$out" && shasum -a 256 *vectorizer.*)

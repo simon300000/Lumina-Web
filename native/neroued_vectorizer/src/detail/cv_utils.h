@@ -7,6 +7,7 @@
 
 #include <opencv2/imgproc.hpp>
 
+#include <algorithm>
 #include <cstdint>
 
 namespace neroued::vectorizer::detail {
@@ -104,10 +105,17 @@ inline float LabDist(const cv::Vec3f& a, const cv::Vec3f& b) { return std::sqrt(
 /// Returns an empty Mat if input is empty.
 inline cv::Mat BgrToLab(const cv::Mat& bgr) {
     if (bgr.empty()) { return cv::Mat(); }
+    // Convert a few rows at a time: each pixel is independent, and this avoids a second
+    // full-size float image.
+    constexpr int kRows = 64;
+    cv::Mat lab(bgr.rows, bgr.cols, CV_32FC3);
     cv::Mat bgr_float;
-    bgr.convertTo(bgr_float, CV_32F, 1.0 / 255.0);
-    cv::Mat lab;
-    cv::cvtColor(bgr_float, lab, cv::COLOR_BGR2Lab);
+    for (int r = 0; r < bgr.rows; r += kRows) {
+        const cv::Range rows(r, std::min(bgr.rows, r + kRows));
+        bgr.rowRange(rows).convertTo(bgr_float, CV_32F, 1.0 / 255.0);
+        cv::Mat lab_rows = lab.rowRange(rows);
+        cv::cvtColor(bgr_float, lab_rows, cv::COLOR_BGR2Lab);
+    }
     return lab;
 }
 
