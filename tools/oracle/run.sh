@@ -53,6 +53,11 @@ profile="(version 1)(allow default)
 (allow file-read-data (subpath \"$root\") (subpath \"$tools\") (literal \"/Users\"))
 (deny process-exec (literal \"/usr/bin/mdfind\"))"
 
+# Python falls back to the macOS proxy settings, and that proxy may listen on loopback.
+for port in $(scutil --proxy 2>/dev/null | awk '/Port :/ {print $3}' | sort -u); do
+  profile="$profile(deny network-outbound (remote ip \"localhost:$port\"))"
+done
+
 threads="${ORACLE_THREADS:-1}"
 settings=(
   PATH="$tools/oracle/bin:/usr/bin:/bin:/usr/sbin:/sbin" LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 TZ=UTC
@@ -61,6 +66,7 @@ settings=(
 )
 if [ "$mode" != pytest ]; then
   settings+=(
+    no_proxy='*' NO_PROXY='*'
     OMP_NUM_THREADS="$threads" OMP_THREAD_LIMIT="$threads" OPENBLAS_NUM_THREADS="$threads"
     MKL_NUM_THREADS="$threads" VECLIB_MAXIMUM_THREADS="$threads" NUMEXPR_NUM_THREADS="$threads"
     PYTHONPATH="$root/tools/oracle:$copy" ORACLE_ROOT="$root" ORACLE_UPSTREAM="$copy" ORACLE_DATA_DIR="$data"
