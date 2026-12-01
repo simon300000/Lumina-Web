@@ -7,7 +7,8 @@ Writes tests/fixtures/numerics/opencv/{inputs.npz,outputs.npz,cases.json}.
 Every case is one cv2 call with OpenCV's default settings. A case lists the arguments of the
 TypeScript function; arrays are replaced by references:
   {"a": name}                         an array in inputs.npz
-  {"tile": name, "h": h, "w": w}      a large image made from a stored one (see ``tiled``)
+  {"tile": name, "h": h, "w": w}      a large image made from a stored one (see ``tiled``);
+                                      with "samples": 1, one float32 sample per row
   {"cube": 1}                         every RGB color, as a 4096 x 4096 image
 Results are {"a": name} (an array in outputs.npz), {"sha": digest, "shape": ...} or a plain value.
 The calls are repeated with setNumThreads(0) and with setUseOptimized(False); cases.json and the
@@ -61,6 +62,11 @@ def A(name: str) -> Ref:
 
 def T(name: str, h: int, w: int) -> Ref:
     return Ref({"tile": name, "h": h, "w": w}, tiled(inputs[name], h, w))
+
+
+def samples(ref: Ref) -> Ref:
+    """One float32 sample per pixel, as upstream passes images to kmeans."""
+    return Ref({**ref.key, "samples": 1}, ref.array.reshape(-1, 3).astype(np.float32))
 
 
 def flat(value) -> list:
@@ -286,6 +292,12 @@ for name in ("f32_photo", "f32_3"):
     for sigma in (0.3, 0.75, 1.0, 2.2, 6.5):
         case("GaussianBlur", [A(name), (0, 0), sigma, sigma, cv2.BORDER_REFLECT_101], gaussian, level="blur32f")
 
+# Large float images are compared by hash, which is stricter than the N levels.
+for sigma in (0.75, 2.2):
+    case("GaussianBlur", [T("f32_photo", 700, 900), (0, 0), sigma, sigma, cv2.BORDER_REFLECT_101], gaussian)
+for code in (cv2.COLOR_RGB2LAB, cv2.COLOR_BGR2Lab, cv2.COLOR_Lab2BGR):
+    case("cvtColor", [T("f32_photo", 700, 900), code], cv2.cvtColor)
+
 # ---- k-means ----
 
 
@@ -310,6 +322,12 @@ for name, ks in {"samples_photo": (1, 2, 8, 64), "samples_noise": (3, 16, 200), 
         case("kmeans", [42, A(name), k, None, SMALL, 10, cv2.KMEANS_PP_CENTERS], kmeans, level="kmeans")
 case("kmeans", [42, A("samples_photo"), 24, None, LARGE_IMAGE, 5, cv2.KMEANS_PP_CENTERS], kmeans, level="kmeans")
 case("kmeans", [7, A("samples_photo"), 24, None, LARGE_IMAGE, 5, cv2.KMEANS_PP_CENTERS], kmeans, level="kmeans")
+
+case("kmeans", [42, samples(T("photo", 250, 240)), 32, None, LARGE_IMAGE, 5, cv2.KMEANS_PP_CENTERS],
+     kmeans, level="kmeans")
+
+# More than 2**18 samples: cv::sum adds the distances in pieces. Exact, labels and centers included.
+case("kmeans", [42, samples(T("photo", 560, 500)), 6, None, LARGE_IMAGE, 5, cv2.KMEANS_PP_CENTERS], kmeans)
 
 # ---- components and contours ----
 

@@ -2,7 +2,8 @@
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
 // Follows Pillow 13.0.0 (MIT-CMU, https://github.com/python-pillow/Pillow): libImaging/Storage.c, Image.py.
 
-import { PyError } from './types.ts';
+
+import { DecompressionBombError, DecompressionBombWarning, MemoryError } from '../engine/errors.ts';
 
 export type Mode =
   | '1' | 'L' | 'LA' | 'La' | 'P' | 'PA' | 'RGB' | 'RGBA' | 'RGBa' | 'RGBX'
@@ -33,7 +34,7 @@ export const bandNames = (mode: Mode): readonly string[] => BANDS[mode];
 export function newPixels(mode: Mode, width: number, height: number): PixelData {
   const size = width * height;
   // Pillow's overflow checks use its own row size: 4 bytes for every multi-band pixel.
-  if (width > 0x7fffffff / 4 - 1) throw new PyError('MemoryError', '');
+  if (width > 0x7fffffff / 4 - 1) throw new MemoryError();
   try {
     switch (mode) {
       case 'I':
@@ -47,7 +48,7 @@ export function newPixels(mode: Mode, width: number, height: number): PixelData 
         return new Uint8Array(size * BANDS[mode].length);
     }
   } catch (e) {
-    if (e instanceof RangeError) throw new PyError('MemoryError', '');
+    if (e instanceof RangeError) throw new MemoryError();
     throw e;
   }
 }
@@ -55,25 +56,6 @@ export function newPixels(mode: Mode, width: number, height: number): PixelData 
 export const newRaster = (mode: Mode, width: number, height: number): Raster => ({
   mode, width, height, data: newPixels(mode, width, height),
 });
-
-/** Python base classes of the exceptions that Pillow raises (other types derive from Exception only). */
-const BASES: Record<string, string> = {
-  UnidentifiedImageError: 'OSError',
-  FileNotFoundError: 'OSError',
-  UnicodeDecodeError: 'ValueError',
-  IndexError: 'LookupError',
-  KeyError: 'LookupError',
-  DecompressionBombWarning: 'RuntimeWarning',
-};
-
-/** `isinstance(error, types)` for a Python exception. */
-export function isPyError(error: unknown, ...types: string[]): error is PyError {
-  if (!(error instanceof PyError)) return false;
-  for (let type: string | undefined = error.pyType; type; type = BASES[type]) {
-    if (types.includes(type)) return true;
-  }
-  return types.includes('Exception');
-}
 
 /** repr(bytes) */
 export function bytesRepr(bytes: Uint8Array): string {
@@ -109,15 +91,13 @@ export function withBombWarningAsError<T>(body: () => T): T {
 export function decompressionBombCheck(width: number, height: number, errorOnly = false): void {
   const pixels = BigInt(Math.max(1, width)) * BigInt(Math.max(1, height));
   if (pixels > 2n * BigInt(MAX_IMAGE_PIXELS)) {
-    throw new PyError(
-      'DecompressionBombError',
+    throw new DecompressionBombError(
       `Image size (${pixels} pixels) exceeds limit of ${2 * MAX_IMAGE_PIXELS} pixels, ` +
         'could be decompression bomb DOS attack.',
     );
   }
   if (!errorOnly && bombWarningIsError && pixels > BigInt(MAX_IMAGE_PIXELS)) {
-    throw new PyError(
-      'DecompressionBombWarning',
+    throw new DecompressionBombWarning(
       `Image size (${pixels} pixels) exceeds limit of ${MAX_IMAGE_PIXELS} pixels, ` +
         'could be decompression bomb DOS attack.',
     );

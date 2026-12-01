@@ -6,6 +6,12 @@ Each component keeps its own license files. Notices for the original application
 | Component | Version | Used for | License |
 |---|---|---|---|
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
+| [bzip2](https://sourceware.org/bzip2/) (libbzip2) | 1.0.8 | Decoder, changed and rewritten in TypeScript in `web/src/lib/bz2.ts`, for bzip2 data in ZIP files. The random table is also in `tools/oracle/zip_streams.py`. | bzip2 ([text](web/licenses/bzip2.txt)). Copyright (c) 1996-2019 Julian R Seward |
+| [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4, archive SHA-256 `0014c788…f55b2591d9` | LZMA decoder, rewritten in TypeScript in `web/src/lib/lzma.ts`, for LZMA data in ZIP files. This software includes code from XZ Utils. | 0BSD ([text](web/licenses/xz-0BSD.txt)). Copyright (C) The XZ Utils authors and contributors |
+| [zlib](https://zlib.net/) | 1.3.2 license text | Checks and error texts of `inflate()`, followed in `web/src/lib/inflate.ts` | Zlib (`third_party/opencv5/3rdparty/zlib/LICENSE`). (C) 1995-2026 Jean-loup Gailly and Mark Adler |
+| [CPython](https://github.com/python/cpython/tree/v3.12.16) | 3.12.16 | Ported to TypeScript: `urllib.parse` and parts of `ipaddress` in `web/src/lib/python_url.ts`, and `math.fsum` in `py_fsum.ts`. The behavior and error texts of `json`, `zipfile`, `bz2`, `lzma`, `random` and built-in types are followed in `python_json.ts`, `zip.ts`, `bz2.ts`, `lzma.ts`, `python_random.ts` and `py_builtins.ts` | PSF-2.0 ([text](web/src/lib/licenses/cpython.txt)). Copyright (c) 2001 Python Software Foundation. All Rights Reserved |
+| [Unicode Character Database](https://www.unicode.org/Public/15.0.0/) | 15.0.0, read through CPython 3.12.16 by `tools/oracle/gen_lib_text.py` | Lower case, case folding and decimal digits in `web/src/lib/unicode15.json` | Unicode-3.0 ([text](web/licenses/unicode-3.0.txt)). Copyright © 1991-2026 Unicode, Inc. |
+| [Lumina Workshop SDK](https://github.com/lumina-layer-studio/Lumina-Workshop-SDK) (npm `@lumina/workshop-sdk`) | 1.0.1, see [below](#lumina-workshop-sdk) | Workshop host in the original interface, unchanged | GPL-3.0-or-later ([text](upstream/third_party/interface-assets/GPL-3.0.txt)). Copyright (C) Lumina Layer Studio contributors |
 | [OpenCV](https://github.com/opencv/opencv) `core`, `imgproc` | 4.13.0 (`third_party/opencv4`) | image to SVG | Apache-2.0 (`LICENSE`, `COPYRIGHT`) |
 | [Clipper2](https://github.com/AngusJohnson/Clipper2) | 2.0.1 (`third_party/Clipper2`, unpatched) | image to SVG | BSL-1.0 |
 | [Potrace](https://potrace.sourceforge.net/) (`potracelib`) | 1.16, archive SHA-256 `be8248a1…5eb7acc` | image to SVG | GPL-2.0-or-later, used under GPL-3.0-or-later (`COPYING`, `README`). Copyright (C) 2001-2019 Peter Selinger |
@@ -20,10 +26,41 @@ Each component keeps its own license files. Notices for the original application
 | [SciPy](https://github.com/scipy/scipy) | 1.18.1 (PyPI source archive) | `KDTree`, `ndimage` labels and distance transform, `cdist` and `qmc.Sobol` ported to TypeScript in `web/src/lib/{kdtree,label,cdist,sobol}.ts` | BSD-3-Clause ([text](web/src/lib/licenses/scipy.txt)) |
 | [Sobol' direction numbers](https://web.maths.unsw.edu.au/~fkuo/sobol/) | `new-joe-kuo-6`, dimensions 1 to 30, from the SciPy 1.18.1 source archive | `web/src/lib/sobol.ts` | BSD-3-Clause ([text](web/src/lib/licenses/joe-kuo.txt)). Copyright (c) 2008 Frances Y. Kuo and Stephen Joe |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 17.0.6 behavior, ported from the copy in Emscripten 7.0.1 | `nth_element` and the helpers it uses, ported to TypeScript in `web/src/lib/kdtree.ts` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
+| [FreeType](https://freetype.org) | 2.14.3 (release archive, SHA-256 in build.sh; module list reduced by [this patch](native/wasm/imagecodec/patches/freetype-modules.patch)) | Text drawing in `imagecodec.wasm`. Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved. | FTL ([text](native/wasm/imagecodec/licenses/freetype-FTL.txt)) |
+| [Little CMS](https://github.com/mm2/Little-CMS) | 2.19.1 (release archive, SHA-256 in build.sh) | LAB to sRGB conversion in `imagecodec.wasm` | MIT ([text](native/wasm/imagecodec/licenses/lcms2.txt)) |
+| [Aileron Regular](https://dotcolon.net/fonts/aileron/) | 1.102, the subset embedded in Pillow 13.0.0 ([file](native/wasm/imagecodec/fonts/Aileron-Regular-Pillow.ttf), SHA-256 `69853909b940023570964e29cffe30da95aea8de3627736b5cd15ab30143169f`) | Default text font, as in `ImageFont.load_default()` | CC0 1.0 ("No Rights Reserved" in the font and on its page) |
+| [OpenCV](https://github.com/opencv/opencv) (submodule `third_party/opencv5`, e4f78fb) | 5.1.0 | image processing in `opencv.wasm`; `native/wasm/opencv/patches/` is applied to a build copy | Apache-2.0, `third_party/opencv5/LICENSE` and `COPYRIGHT` |
+| Berkeley SoftFloat (in OpenCV core) | bundled with OpenCV 5.1.0 | `opencv.wasm` | BSD-3-Clause, `third_party/opencv5/modules/core/3rdparty/SoftFloat/COPYING.txt` |
+| [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) (in OpenCV) | 3.1.2 | JPEG in `opencv.wasm`. This software is based in part on the work of the Independent JPEG Group | IJG and BSD-3-Clause, `third_party/opencv5/3rdparty/libjpeg-turbo/LICENSE.md` and `README.ijg` |
+| [libpng](http://www.libpng.org/) (in OpenCV) | 1.6.57 | PNG in `opencv.wasm` | libpng-2.0, `third_party/opencv5/3rdparty/libpng/LICENSE` |
+| [zlib](https://zlib.net/) (in OpenCV) | 1.3.2 | PNG, TIFF and the built-in font in `opencv.wasm` | Zlib, `third_party/opencv5/3rdparty/zlib/LICENSE` |
+| [LibTIFF](https://libtiff.gitlab.io/libtiff/) (in OpenCV) | 4.7.2 | TIFF in `opencv.wasm` | libtiff, `third_party/opencv5/3rdparty/libtiff/LICENSE.md` |
+| [libwebp](https://chromium.googlesource.com/webm/libwebp) (in OpenCV) | 1.6.0 | WebP in `opencv.wasm` | BSD-3-Clause, `third_party/opencv5/3rdparty/libwebp/COPYING` |
+| [OpenJPEG](https://www.openjpeg.org/) (in OpenCV) | 2.5.4 | JPEG 2000 in `opencv.wasm` | BSD-2-Clause, `third_party/opencv5/3rdparty/openjpeg/LICENSE` |
+| [HarfBuzz](https://harfbuzz.github.io/) (in OpenCV) | 14.2.1 | `putText` in `opencv.wasm` | Old MIT, `third_party/opencv5/3rdparty/harfbuzz/COPYING` |
+| Rubik font (in OpenCV) | bundled with OpenCV 5.1.0 | `putText` in `opencv.wasm` | OFL-1.1, `third_party/opencv5/modules/imgproc/fonts/Rubik_OFL.txt` |
+| [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
+| Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
 | [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average` and `norm` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts` and `np_reduce.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
-| [CPython](https://github.com/python/cpython) | 3.12.16 | `math.fsum` ported to TypeScript in `web/src/lib/py_fsum.ts`. Copyright (c) 2001 Python Software Foundation | PSF-2.0 ([text](web/src/lib/licenses/cpython.txt)) |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
+
+## Lumina Workshop SDK
+
+`@lumina/workshop-sdk` 1.0.1 is a dependency of `upstream/frontend`. It is not changed.
+
+- Package: https://github.com/lumina-layer-studio/Lumina-Workshop-SDK/releases/download/v1.0.1/lumina-workshop-sdk-1.0.1.tgz,
+  `sha512-liqxZUwMMrKcUjlvhz7P2jkQprP25J+tAmUWmutyNA3hh111gI6GeCEsMIInm6PExhidWzn2413S80qy0hvjCw==`
+- Source: tag `v1.0.1`, commit `584aaff39b09dc3945992e04771a8dcea76cf7e9` of
+  https://github.com/lumina-layer-studio/Lumina-Workshop-SDK
+- License: GPL-3.0-or-later. Copyright (C) Lumina Layer Studio contributors. The package only has a short notice
+  with a link, so the full text is in [GPL-3.0.txt](upstream/third_party/interface-assets/GPL-3.0.txt).
+- Use in the site (built at `ff3f1fa4`): its list of permissions is in the main JavaScript file. Its
+  `WorkshopClientError` class and license text were not found. The text `lumina.workshop.connect` was found, but
+  the host code also has it. It was not checked whether other parts of the SDK are in the site. The notice
+  applies in any case.
+- Workshop modules are separate packages and can contain another version of the SDK. They are not part of this
+  repository or the site.
 
 ## NumPy licenses
 

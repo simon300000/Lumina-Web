@@ -13,7 +13,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import type { ImageArray, NumberArray } from '../../src/lib/types.ts';
-import { loadOpenCV } from '../../src/wasm/opencv.ts';
+import { Cv2Error, loadOpenCV } from '../../src/wasm/opencv.ts';
 import { fixtureJson, fixtureNpz } from '../lib/fixtures.ts';
 
 const TOLERANCE: Record<string, { absolute: number; relative: number }> = {
@@ -48,7 +48,7 @@ function stored(name: string): ImageArray<NumberArray> {
 function tiled(name: string, height: number, width: number): ImageArray<NumberArray> {
   const base = stored(name);
   const { channels } = base;
-  const data = new Uint8Array(height * width * channels);
+  const data = new (base.data.constructor as new (length: number) => NumberArray)(height * width * channels);
   for (let y = 0, i = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const row = (y + Math.floor(x / base.width) * 13) % base.height;
@@ -76,7 +76,11 @@ function argument(value: any, fn: string): any {
   if (value === null || typeof value !== 'object') return value;
   if ('polygons' in value) return value.polygons.map((p: number[]) => Int32Array.from(p));
   if ('cube' in value) return cube();
-  if ('tile' in value) return tiled(value.tile, value.h, value.w);
+  if ('tile' in value) {
+    const image = tiled(value.tile, value.h, value.w);
+    if (!value.samples) return image;
+    return { data: Float32Array.from(image.data), height: value.h * value.w, width: 3, channels: 1 };
+  }
   if (POINT_LISTS.has(fn) || value.a.startsWith('matrix_')) return stored(value.a).data;
   return fn === 'imdecode' ? (stored(value.a).data as Uint8Array) : stored(value.a);
 }
@@ -107,7 +111,7 @@ function call(fn: string, args: any[]): any[] {
     if (fn === 'minAreaRect') return result.flat();
     return Array.isArray(result) ? result : [result];
   } catch (error) {
-    if ((error as any).pyType === 'cv2.error') return [`cv2.error: ${(error as Error).message}`];
+    if (error instanceof Cv2Error) return [`cv2.error: ${error.message}`];
     throw error;
   }
 }
@@ -188,3 +192,68 @@ for (const fn of new Set(cases.map((c) => c.fn))) {
     }, 300_000);
   });
 }
+
+describe('wrapper', () => {
+  const picture = () => stored('picture') as ImageArray;
+
+  it('draws on a Mat like on an array, and keeps the input of other functions', () => {
+    const image = picture();
+    const before = image.data.slice();
+    const mat = cv.mat(image);
+    cv.circle(mat, [30, 30], 12, [1, 2, 3], -1);
+    cv.fillPoly(mat, [Int32Array.of(5, 5, 60, 9, 30, 70)], [9, 8, 7]);
+    expect(image.data).toEqual(before);
+    const lab = cv.cvtColor(mat, 45);
+    const result = mat.toImage();
+    mat.free();
+    cv.circle(image, [30, 30], 12, [1, 2, 3], -1);
+    cv.fillPoly(image, [Int32Array.of(5, 5, 60, 9, 30, 70)], [9, 8, 7]);
+    expect(result).toEqual(image);
+    expect(lab).toEqual(cv.cvtColor(image, 45));
+    expect(() => cv.cvtColor(mat, 45)).toThrow('This Mat was freed');
+  });
+
+  it('works on a view with an offset and changes only that view', () => {
+    const { data, ...shape } = picture();
+    const buffer = new Uint8Array(data.length + 14).fill(77);
+    buffer.set(data, 7);
+    const view = { data: buffer.subarray(7, 7 + data.length), ...shape };
+    expect(cv.medianBlur(view, 3)).toEqual(cv.medianBlur(picture(), 3));
+    cv.rectangle(view, [0, 0], [5, 5], [0, 0, 0], -1);
+    expect(view.data[0]).toBe(0);
+    expect([...buffer.slice(0, 7), ...buffer.slice(-7)]).toEqual(Array(14).fill(77));
+  });
+
+  it('rejects arrays that do not match their shape', () => {
+    expect(() => cv.medianBlur({ ...picture(), width: 5 }, 3)).toThrow(RangeError);
+  });
+
+  it('keeps working after an error and after the memory grows, and frees its memory', async () => {
+    const fresh = await loadOpenCV();
+    const image = picture();
+    const expected = cv.bilateralFilter(image, 9, 10, 10);
+    expect(() => fresh.medianBlur(image, 2)).toThrow('ksize % 2 == 1');
+    const mat = fresh.mat(image);
+    const start = fresh.memoryBytes;
+    const large = { data: new Uint8Array(6000 * 4000 * 3).fill(9), height: 4000, width: 6000, channels: 3 };
+    for (let i = 0; i < 3; i++) fresh.cvtColor(large, 4); // the heap settles after two calls
+    const grown = fresh.memoryBytes;
+    expect(grown).toBeGreaterThan(start);
+    expect(fresh.bilateralFilter(mat, 9, 10, 10)).toEqual(expected);
+    for (let i = 0; i < 20; i++) fresh.cvtColor(large, 4);
+    expect(fresh.memoryBytes).toBe(grown);
+    expect(mat.toImage()).toEqual(image);
+    mat.free();
+  });
+
+  it('gives each instance its own random state', async () => {
+    const other = await loadOpenCV();
+    const data = stored('samples_noise') as ImageArray<Float32Array>;
+    const run = (instance: typeof cv) => instance.kmeans(data, 8, null, [3, 50, 0.5], 3, 2);
+    cv.setRNGSeed(5);
+    other.setRNGSeed(5);
+    const first = run(cv);
+    run(cv);
+    expect(run(other)).toEqual(first);
+  });
+});

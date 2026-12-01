@@ -3,14 +3,13 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Not needed here: `_native_image_input` works around Windows paths. The file bytes are always used.
-import { RuntimeError, isMemoryError } from "../../engine/errors";
+import { DecompressionBombError, OSError, RuntimeError, isMemoryError } from "../../engine/errors";
 import { readFileBytes, removeFile, writeFile } from "../../engine/storage";
-import { isPyError } from "../../lib/pillow_core";
 import type { Image } from "../../lib/pillow_image";
 import { initImageCodec, openImage } from "../../lib/pillow_open";
 import { encodePng } from "../../lib/pillow_png";
 import { TiffImageFile } from "../../lib/pillow_tiff";
-import { IMREAD_COLOR, IMREAD_UNCHANGED, loadOpenCV } from "../../wasm/opencv";
+import { Cv2Error, IMREAD_COLOR, IMREAD_UNCHANGED, loadOpenCV } from "../../wasm/opencv";
 import {
   type VectorizerImage, type VectorizerModule, type VectorizerResult, VectorizerJob, checkVectorizerMemory,
   jpegIccAction, loadVectorizer,
@@ -59,7 +58,7 @@ export async function transcodeForNativeLoader(file: Uint8Array): Promise<Uint8A
     if (image.format !== "WEBP" && image.format !== "TIFF") return null;
     image.load();
   } catch (error) {
-    if (isPyError(error, "DecompressionBombError", "OSError")) return null;
+    if (error instanceof DecompressionBombError || error instanceof OSError) return null;
     throw error;
   }
   if (image.format === "TIFF" && image.mode === "I" && tagEquals(image, 258, 16) && tagEquals(image, 339, 2)) {
@@ -137,7 +136,7 @@ export async function vectorizeFile(
     // The desktop binding reports OpenCV errors, including failed allocations, as RuntimeError.
     if (
       isMemoryError(error) || error instanceof WebAssembly.RuntimeError ||
-      isPyError(error, "cv2.error")
+      error instanceof Cv2Error
     ) {
       throw new RuntimeError((error as Error).message);
     }

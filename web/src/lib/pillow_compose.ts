@@ -3,10 +3,10 @@
 // Ported from Pillow 13.0.0 src/libImaging/{AlphaComposite,Crop,Paste,Fill}.c
 // (MIT-CMU, https://github.com/python-pillow/Pillow).
 
-import { PyError } from './types.ts';
+import { ValueError } from '../engine/errors.ts';
 import { type Raster, bandNames, newRaster } from './pillow_core.ts';
 
-const mismatch = () => new PyError('ValueError', 'images do not match');
+const mismatch = () => new ValueError('images do not match');
 
 /** Blends two bytes: BLEND(mask, in1, in2). */
 export const blend = (mask: number, in1: number, in2: number): number => {
@@ -16,7 +16,7 @@ export const blend = (mask: number, in1: number, in2: number): number => {
 
 /** ImagingAlphaComposite(): RGBA or LA `src` over `dst`. */
 export function alphaCompositePixels(dst: Raster, src: Raster): Raster {
-  if (dst.mode !== 'RGBA' && dst.mode !== 'LA') throw new PyError('ValueError', 'image has wrong mode');
+  if (dst.mode !== 'RGBA' && dst.mode !== 'LA') throw new ValueError('image has wrong mode');
   if (dst.mode !== src.mode || dst.width !== src.width || dst.height !== src.height) throw mismatch();
   const out = newRaster(dst.mode, dst.width, dst.height);
   const bands = dst.mode === 'RGBA' ? 4 : 2;
@@ -50,7 +50,7 @@ export function pastePixels(dst: Raster, src: Raster, x0: number, y0: number, ma
     throw mismatch();
   }
   if (mask && (mask.width !== src.width || mask.height !== src.height)) throw mismatch();
-  if (mask && mask.mode !== 'L') throw new PyError('ValueError', 'bad transparency mask');
+  if (mask && mask.mode !== 'L') throw new ValueError('bad transparency mask');
   const sx = Math.max(0, -x0);
   const sy = Math.max(0, -y0);
   const dx = Math.max(0, x0);
