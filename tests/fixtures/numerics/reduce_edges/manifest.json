@@ -1,0 +1,12 @@
+{
+ "generator": "gen_numerics_reduce_edges.py",
+ "source": "synthetic: formulas",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 22209,
+   "sha256": "85d3cd15f376448953d5a59e8cfcbb2862235ce569e3ad4c41d8da2035e04d73"
+  }
+ }
+}

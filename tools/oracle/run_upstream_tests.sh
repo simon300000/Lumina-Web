@@ -10,7 +10,10 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 root="$(pwd -P)"
 out="$root/build/oracle/results/pytest"
-rm -rf "$out"; mkdir -p "$out"
+for path in "$root/build" "$root/build/oracle" "$root/build/oracle/results" "$out"; do
+  [ ! -L "$path" ] || { echo "$path must not be a symbolic link" >&2; exit 1; }
+done
+rm -rf "${out:?}"; mkdir -p "$out"
 tools/oracle/run.sh pytest --version >/dev/null
 for file in build/oracle/upstream-tests/tests/test_*.py; do
   name="$(basename "$file" .py)"

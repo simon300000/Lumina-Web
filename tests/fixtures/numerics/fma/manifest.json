@@ -1,0 +1,15 @@
+{
+ "generator": "gen_numerics_fma.py",
+ "source": "synthetic (gen_numerics_fma.py)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 600,
+   "sha256": "6f81c6f4825aab5eee9f70dfcaa043ebdb59032c07650fa53366e4c1f4feef01"
+  },
+  "cases.npz": {
+   "bytes": 204197,
+   "sha256": "f593ac333359df250940d20c88d670752dcde23e29773c60bf62378d05e64595"
+  }
+ }
+}
