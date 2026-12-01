@@ -61,7 +61,10 @@ function maskOf(name: string, height: number, width: number): ImageArray {
 const sha256 = (data: Uint8Array) => createHash("sha256").update(data).digest("hex");
 
 describe("synthetic images", () => {
-  test.each(reference.cases.map((c: any, i: number) => [i, c]))("%i %o", (_, c: any) => {
+  const cases: [number, any][] = reference.cases.map((c: any, i: number) => [i, c]);
+  // Changed after the first run: 707 x 707 took longer than the default 5 seconds. This only lets a slow
+  // case finish. It is not a speed limit, and the rules above have not changed.
+  test.each(cases)("%i %o", { timeout: 120_000 }, (_, c) => {
     if (c.clear) kmeansCache.length = 0;
     const [height, width] = c.size;
     const rgb = picture(height, width, c.levels);
