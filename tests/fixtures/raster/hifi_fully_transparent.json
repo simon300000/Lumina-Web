@@ -1,0 +1,1458 @@
+{
+ "generate": {
+  "error": "[ERROR] Mesh generation failed: No valid meshes generated",
+  "steps": [
+   {
+    "step": "input",
+    "changed": {
+     "image_path": "common/images/fully_transparent.png",
+     "lut_path": "common/luts/rybw4.npy",
+     "target_width_mm": 2.0,
+     "spacer_thick": 1.2,
+     "structure_mode": "双面",
+     "color_mode": "4-Color (RYBW)",
+     "add_loop": false,
+     "loop_width": 4.0,
+     "loop_length": 8.0,
+     "loop_hole": 2.5,
+     "loop_pos": null,
+     "modeling_mode": "high-fidelity",
+     "color_layers": null,
+     "layer_height_mm": null,
+     "model_enable": false,
+     "model_only": false,
+     "model_threshold": null,
+     "model_margin": null,
+     "quantize_colors": 48,
+     "blur_kernel": 0,
+     "smooth_sigma": 10,
+     "color_replacements": null,
+     "replacement_regions": null,
+     "recipe_overrides": null,
+     "recipe_override_masks_path": null,
+     "backing_color_id": 0,
+     "separate_backing_color_id": null,
+     "separate_backing": false,
+     "enable_relief": false,
+     "color_height_map": null,
+     "height_mode": "color",
+     "heightmap_path": null,
+     "heightmap_max_height": null,
+     "enable_cleanup": true,
+     "enable_outline": false,
+     "outline_width": 2.0,
+     "enable_cloisonne": false,
+     "wire_width_mm": 0.4,
+     "wire_height_mm": 0.4,
+     "free_color_set": null,
+     "enable_coating": false,
+     "coating_height_mm": 0.08,
+     "coating_material": null,
+     "backing_output": "same_project",
+     "hue_weight": 0.0,
+     "chroma_gate": 15.0,
+     "matched_rgb_path": null,
+     "mask_solid_path": null,
+     "backing_mask": null,
+     "quantized_image_path": null,
+     "material_matrix_path": null,
+     "reuse_preview_analysis": false,
+     "cached_raster_pixel_scale": null,
+     "preview_glb_path": null,
+     "vector_parse_clip_cache_path": null,
+     "piece_boundary_geometry_path": null,
+     "disable_material_dilation": true,
+     "loop_angle": 0.0,
+     "loop_offset_x": 0.0,
+     "loop_offset_y": 0.0,
+     "loop_position_preset": "top-center",
+     "printer_id": "bambu-h2d",
+     "slicer": "BambuStudio",
+     "nozzle_size": "0.4",
+     "device_profile_id": null,
+     "build_plate_id": null,
+     "external_spool_material": null,
+     "native_filament_profiles": {},
+     "custom_3mf_template_id": null,
+     "enable_base_layer_height_modifier": true,
+     "center_on_bed": true,
+     "relief_global_max_height": null,
+     "enable_fridge_magnet": false,
+     "fridge_magnets": null,
+     "material_source": "lut",
+     "selected_materials": null,
+     "materials_dir": null,
+     "material_layer_count": null,
+     "material_layer_height_mm": null,
+     "material_grid_resolution": null,
+     "material_backing_material_index": null,
+     "use_lut_constrained": false,
+     "auto_dynamic_range": false,
+     "high_precision_3d_preview": false,
+     "svg_pixels_per_mm": 10.0,
+     "backing_infill_density_percent": 100,
+     "enable_wipe_tower_auto_placement": true,
+     "height_identity_rgb_path": null,
+     "original_matched_rgb_path": null,
+     "original_material_matrix_path": null,
+     "edit_projection": null,
+     "final_material_matrix_is_authoritative": false,
+     "final_material_matrix_authority_mask_path": null,
+     "cover_source_path": "common/images/fully_transparent.png",
+     "export_transform_metadata": null,
+     "export_only_3mf_path": null,
+     "material_dynamic_layer_count_enabled": false,
+     "material_min_layer_count": 5,
+     "material_max_layer_count": 10,
+     "material_delta_e00_tolerance": 0.5,
+     "svg_hole_compensation_enabled": false,
+     "svg_hole_max_area_mm2": 0.5,
+     "svg_hole_max_width_mm": 0.1,
+     "batch_preview": false,
+     "need_2d_preview": false
+    }
+   },
+   {
+    "step": "S01",
+    "changed": {
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "separate_backing_color_id": 0,
+     "is_svg_vector": false,
+     "actual_lut_path": "common/luts/rybw4.npy",
+     "color_conf": {
+      "name": "RYBW",
+      "slots": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ],
+      "preview": {
+       "0": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "1": [
+        220,
+        20,
+        60,
+        255
+       ],
+       "2": [
+        255,
+        230,
+        0,
+        255
+       ],
+       "3": [
+        0,
+        100,
+        240,
+        255
+       ]
+      },
+      "map": {
+       "White": 0,
+       "Red": 1,
+       "Yellow": 2,
+       "Blue": 3
+      },
+      "corner_labels": [
+       "左上",
+       "右上",
+       "右下",
+       "左下"
+      ],
+      "corner_labels_en": [
+       "Top-Left",
+       "Top-Right",
+       "Bottom-Right",
+       "Bottom-Left"
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ],
+     "preview_colors": {
+      "0": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "1": [
+       193,
+       46,
+       31,
+       255
+      ],
+      "2": [
+       244,
+       238,
+       42,
+       255
+      ],
+      "3": [
+       10,
+       41,
+       137,
+       255
+      ]
+     },
+     "material_types": {
+      "White": "PLA Basic",
+      "Red": "PLA Basic",
+      "Yellow": "PLA Basic",
+      "Blue": "PLA Basic"
+     }
+    }
+   },
+   {
+    "step": "op:_load_and_resize_image",
+    "values": {
+     "rgba": {
+      "array": "42f1e9b6b4b69c77",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       4
+      ],
+      "sha256": "42f1e9b6b4b69c77e108688cd32309570533ee0c5492ca01054ebdb2cf7dc94b"
+     },
+     "target_w": 20,
+     "target_h": 20,
+     "pixel_scale": 0.1,
+     "blur_kernel": 0,
+     "smooth_sigma": 10
+    }
+   },
+   {
+    "step": "op:apply_bilateral_filter",
+    "values": {
+     "rgb": {
+      "array": "e62b69cd1733a31c",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+     }
+    }
+   },
+   {
+    "step": "op:apply_median_filter",
+    "values": {
+     "rgb": {
+      "array": "e62b69cd1733a31c",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+     }
+    }
+   },
+   {
+    "step": "op:kmeans_quantize",
+    "values": {
+     "rgb": {
+      "array": "e62b69cd1733a31c",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+     }
+    }
+   },
+   {
+    "step": "op:_unique_rgb_rows_fast",
+    "values": {
+     "unique_colors": {
+      "array": "8da941dc19168ef1",
+      "dtype": "|u1",
+      "shape": [
+       1,
+       3
+      ],
+      "sha256": "8da941dc19168ef16755dee1417464518b75010cd800bc82abad22d9d7dcd27c"
+     }
+    }
+   },
+   {
+    "step": "op:match_colors_to_lut",
+    "values": {
+     "indices": {
+      "array": "4cc0b7beccd3abbf",
+      "dtype": "<i4",
+      "shape": [
+       1
+      ],
+      "sha256": "4cc0b7beccd3abbfc640b9844f80038131e45759388c4938ef79cfa3127eaadc"
+     }
+    }
+   },
+   {
+    "step": "S02",
+    "changed": {
+     "lut_metadata": {
+      "palette": {
+       "White": {
+        "material": "PLA Basic"
+       },
+       "Red": {
+        "material": "PLA Basic"
+       },
+       "Yellow": {
+        "material": "PLA Basic"
+       },
+       "Blue": {
+        "material": "PLA Basic"
+       }
+      },
+      "manufacturer": "",
+      "type": "",
+      "max_color_layers": 5,
+      "layer_height_mm": 0.08,
+      "line_width_mm": 0.42,
+      "base_layers": 10,
+      "base_channel_idx": 0,
+      "layer_order": "Top2Bottom",
+      "color_mode": "4-Color (RYBW)"
+     },
+     "matched_rgb": {
+      "array": "d35d77b47e56e1a9",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+     },
+     "material_matrix": {
+      "array": "04d9166b56495640",
+      "dtype": "<i8",
+      "shape": [
+       20,
+       20,
+       5
+      ],
+      "sha256": "04d9166b564956403b403b4f1ad20451787e3dc2845faf9ff1166129d96b14d2"
+     },
+     "mask_solid": {
+      "array": "6b4dc795097c936f",
+      "dtype": "|b1",
+      "shape": [
+       20,
+       20
+      ],
+      "sha256": "6b4dc795097c936f40edfbdd3807489eacb6c736614e2591e0c98c2f33966df4"
+     },
+     "target_w": 20,
+     "target_h": 20,
+     "pixel_scale": 0.1,
+     "mode_info": {
+      "mode": "high-fidelity",
+      "lut_match_mode": "legacy"
+     },
+     "debug_data": {
+      "quantized_image": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "num_colors": 1,
+      "bilateral_filtered": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "sharpened": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "filter_settings": {
+       "blur_kernel": 0,
+       "smooth_sigma": 10
+      }
+     },
+     "lut_match_info": {
+      "match_mode": "legacy",
+      "source_kind": "legacy_lookup",
+      "native_reference_source": false,
+      "predictive_modes": [],
+      "supported_modes": [],
+      "requested_color_layers": 5,
+      "requested_layer_height_mm": 0.08,
+      "warnings": [],
+      "predictive_threshold": null,
+      "predictive_margin": null,
+      "model_enable": false,
+      "model_only": false
+     }
+    }
+   },
+   {
+    "step": "S03",
+    "changed": {
+     "height_identity_rgb": {
+      "array": "d35d77b47e56e1a9",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+     }
+    }
+   },
+   {
+    "step": "S04",
+    "changed": {}
+   },
+   {
+    "step": "S05",
+    "changed": {
+     "preview_rgba": {
+      "array": "42f1e9b6b4b69c77",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       4
+      ],
+      "sha256": "42f1e9b6b4b69c77e108688cd32309570533ee0c5492ca01054ebdb2cf7dc94b"
+     },
+     "preview_img": {
+      "mode": "RGBA",
+      "pixels": {
+       "array": "42f1e9b6b4b69c77",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        4
+       ],
+       "sha256": "42f1e9b6b4b69c77e108688cd32309570533ee0c5492ca01054ebdb2cf7dc94b"
+      }
+     },
+     "loop_info": null
+    }
+   },
+   {
+    "step": "S06",
+    "changed": {
+     "full_matrix": {
+      "array": "6ee977ea3ce607e1",
+      "dtype": "<i8",
+      "shape": [
+       11,
+       20,
+       20
+      ],
+      "sha256": "6ee977ea3ce607e16e90e9549a8286af76a08b6cda73e8b458317d477fa8b3cb"
+     },
+     "voxel_z_edges": {
+      "array": "46b59d4f8159d482",
+      "dtype": "<i8",
+      "shape": [
+       12
+      ],
+      "sha256": "46b59d4f8159d482f411d7d12eead9a30d3a4983837f0d86192542183dda571c"
+     },
+     "backing_metadata": {
+      "backing_color_id": 0,
+      "backing_z_range": [
+       5,
+       19
+      ],
+      "backing_z_min_map": {
+       "array": "64eb51d20e9e0af8",
+       "dtype": "<i8",
+       "shape": [
+        20,
+        20
+       ],
+       "sha256": "64eb51d20e9e0af8b6051af295984c3e6bb67d81e395545b1709dbd32e284b4a"
+      },
+      "backing_z_max_map": {
+       "array": "64eb51d20e9e0af8",
+       "dtype": "<i8",
+       "shape": [
+        20,
+        20
+       ],
+       "sha256": "64eb51d20e9e0af8b6051af295984c3e6bb67d81e395545b1709dbd32e284b4a"
+      },
+      "voxel_z_edges": {
+       "array": "46b59d4f8159d482",
+       "dtype": "<i8",
+       "shape": [
+        12
+       ],
+       "sha256": "46b59d4f8159d482f411d7d12eead9a30d3a4983837f0d86192542183dda571c"
+      }
+     },
+     "total_layers": 25,
+     "heightmap_stats": null,
+     "bambu_base_height_mm": 1.2,
+     "bambu_color_height_mm": 0.4,
+     "bambu_face_orientation": "double"
+    }
+   },
+   {
+    "step": "S07",
+    "changed": {
+     "scene": {
+      "scene": []
+     },
+     "valid_slot_names": [],
+     "transform": {
+      "array": "92f32303b7cb6b85",
+      "dtype": "<f8",
+      "shape": [
+       4,
+       4
+      ],
+      "sha256": "92f32303b7cb6b8520b64a1cc3b5b5d820b13a2fe48ca7d5e1a021ff59e873c2"
+     }
+    }
+   },
+   {
+    "step": "S08",
+    "changed": {
+     "loop_added": false,
+     "outline_added": false
+    }
+   }
+  ]
+ },
+ "preview": {
+  "error": null,
+  "steps": [
+   {
+    "step": "input",
+    "changed": {
+     "materials_dir": null,
+     "image_path": "common/images/fully_transparent.png",
+     "lut_path": "common/luts/rybw4.npy",
+     "target_width_mm": 2.0,
+     "color_mode": "4-Color (RYBW)",
+     "modeling_mode": "high-fidelity",
+     "color_layers": null,
+     "layer_height_mm": null,
+     "model_enable": false,
+     "model_only": false,
+     "model_threshold": null,
+     "model_margin": null,
+     "quantize_colors": 48,
+     "backing_color_id": 0,
+     "enable_cleanup": true,
+     "enable_outline": false,
+     "outline_width": 2.0,
+     "is_dark": true,
+     "hue_weight": 0.0,
+     "chroma_gate": 15.0,
+     "material_source": "lut",
+     "selected_materials": null,
+     "material_layer_count": null,
+     "material_layer_height_mm": null,
+     "material_grid_resolution": null,
+     "use_lut_constrained": false,
+     "auto_dynamic_range": false,
+     "high_precision_3d_preview": false,
+     "svg_pixels_per_mm": 10.0,
+     "replacement_regions": null,
+     "material_backing_material_index": null,
+     "material_dynamic_layer_count_enabled": false,
+     "material_min_layer_count": 5,
+     "material_max_layer_count": 10,
+     "material_delta_e00_tolerance": 0.5,
+     "svg_hole_compensation_enabled": false,
+     "svg_hole_max_area_mm2": 0.5,
+     "svg_hole_max_width_mm": 0.1
+    }
+   },
+   {
+    "step": "P01",
+    "changed": {
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "is_svg_vector": false,
+     "actual_lut_path": "common/luts/rybw4.npy",
+     "preview_colors": {
+      "0": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "1": [
+       193,
+       46,
+       31,
+       255
+      ],
+      "2": [
+       244,
+       238,
+       42,
+       255
+      ],
+      "3": [
+       10,
+       41,
+       137,
+       255
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ]
+    }
+   },
+   {
+    "step": "P02",
+    "changed": {
+     "color_conf": {
+      "name": "RYBW",
+      "slots": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ],
+      "preview": {
+       "0": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "1": [
+        220,
+        20,
+        60,
+        255
+       ],
+       "2": [
+        255,
+        230,
+        0,
+        255
+       ],
+       "3": [
+        0,
+        100,
+        240,
+        255
+       ]
+      },
+      "map": {
+       "White": 0,
+       "Red": 1,
+       "Yellow": 2,
+       "Blue": 3
+      },
+      "corner_labels": [
+       "左上",
+       "右上",
+       "右下",
+       "左下"
+      ],
+      "corner_labels_en": [
+       "Top-Left",
+       "Top-Right",
+       "Bottom-Right",
+       "Bottom-Left"
+      ]
+     },
+     "lut_metadata": {
+      "palette": {
+       "White": {
+        "material": "PLA Basic"
+       },
+       "Red": {
+        "material": "PLA Basic"
+       },
+       "Yellow": {
+        "material": "PLA Basic"
+       },
+       "Blue": {
+        "material": "PLA Basic"
+       }
+      },
+      "manufacturer": "",
+      "type": "",
+      "max_color_layers": 5,
+      "layer_height_mm": 0.08,
+      "line_width_mm": 0.42,
+      "base_layers": 10,
+      "base_channel_idx": 0,
+      "layer_order": "Top2Bottom",
+      "color_mode": "4-Color (RYBW)"
+     }
+    }
+   },
+   {
+    "step": "P03",
+    "changed": {
+     "matched_rgb": {
+      "array": "d35d77b47e56e1a9",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+     },
+     "material_matrix": {
+      "array": "04d9166b56495640",
+      "dtype": "<i8",
+      "shape": [
+       20,
+       20,
+       5
+      ],
+      "sha256": "04d9166b564956403b403b4f1ad20451787e3dc2845faf9ff1166129d96b14d2"
+     },
+     "original_matched_rgb": {
+      "array": "d35d77b47e56e1a9",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+     },
+     "height_identity_rgb": {
+      "array": "d35d77b47e56e1a9",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+     },
+     "original_material_matrix": {
+      "array": "04d9166b56495640",
+      "dtype": "<i8",
+      "shape": [
+       20,
+       20,
+       5
+      ],
+      "sha256": "04d9166b564956403b403b4f1ad20451787e3dc2845faf9ff1166129d96b14d2"
+     },
+     "mask_solid": {
+      "array": "6b4dc795097c936f",
+      "dtype": "|b1",
+      "shape": [
+       20,
+       20
+      ],
+      "sha256": "6b4dc795097c936f40edfbdd3807489eacb6c736614e2591e0c98c2f33966df4"
+     },
+     "target_w": 20,
+     "target_h": 20,
+     "pixel_scale": 0.1,
+     "debug_data": {
+      "quantized_image": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "num_colors": 1,
+      "bilateral_filtered": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "sharpened": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "filter_settings": {
+       "blur_kernel": 0,
+       "smooth_sigma": 10
+      }
+     },
+     "quantized_image": {
+      "array": "e62b69cd1733a31c",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+     },
+     "original_quantized_image": {
+      "array": "e62b69cd1733a31c",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       3
+      ],
+      "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+     },
+     "lut_match_info": {
+      "match_mode": "legacy",
+      "source_kind": "legacy_lookup",
+      "native_reference_source": false,
+      "predictive_modes": [],
+      "supported_modes": [],
+      "requested_color_layers": 5,
+      "requested_layer_height_mm": 0.08,
+      "warnings": [],
+      "predictive_threshold": null,
+      "predictive_margin": null,
+      "model_enable": false,
+      "model_only": false
+     }
+    }
+   },
+   {
+    "step": "P04",
+    "changed": {
+     "preview_rgba": {
+      "array": "42f1e9b6b4b69c77",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       4
+      ],
+      "sha256": "42f1e9b6b4b69c77e108688cd32309570533ee0c5492ca01054ebdb2cf7dc94b"
+     },
+     "cache": {
+      "target_w": 20,
+      "target_h": 20,
+      "target_width_mm": 2.0,
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "model_enable": false,
+      "model_only": false,
+      "model_threshold": null,
+      "model_margin": null,
+      "mask_solid": {
+       "array": "6b4dc795097c936f",
+       "dtype": "|b1",
+       "shape": [
+        20,
+        20
+       ],
+       "sha256": "6b4dc795097c936f40edfbdd3807489eacb6c736614e2591e0c98c2f33966df4"
+      },
+      "material_matrix": {
+       "array": "04d9166b56495640",
+       "dtype": "<i8",
+       "shape": [
+        20,
+        20,
+        5
+       ],
+       "sha256": "04d9166b564956403b403b4f1ad20451787e3dc2845faf9ff1166129d96b14d2"
+      },
+      "matched_rgb": {
+       "array": "d35d77b47e56e1a9",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+      },
+      "original_matched_rgb": {
+       "array": "d35d77b47e56e1a9",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+      },
+      "height_identity_rgb": {
+       "array": "d35d77b47e56e1a9",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+      },
+      "original_material_matrix": {
+       "array": "04d9166b56495640",
+       "dtype": "<i8",
+       "shape": [
+        20,
+        20,
+        5
+       ],
+       "sha256": "04d9166b564956403b403b4f1ad20451787e3dc2845faf9ff1166129d96b14d2"
+      },
+      "preview_rgba": {
+       "array": "42f1e9b6b4b69c77",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        4
+       ],
+       "sha256": "42f1e9b6b4b69c77e108688cd32309570533ee0c5492ca01054ebdb2cf7dc94b"
+      },
+      "color_conf": {
+       "name": "RYBW",
+       "slots": [
+        "White",
+        "Red",
+        "Yellow",
+        "Blue"
+       ],
+       "preview": {
+        "0": [
+         255,
+         255,
+         255,
+         255
+        ],
+        "1": [
+         220,
+         20,
+         60,
+         255
+        ],
+        "2": [
+         255,
+         230,
+         0,
+         255
+        ],
+        "3": [
+         0,
+         100,
+         240,
+         255
+        ]
+       },
+       "map": {
+        "White": 0,
+        "Red": 1,
+        "Yellow": 2,
+        "Blue": 3
+       },
+       "corner_labels": [
+        "左上",
+        "右上",
+        "右下",
+        "左下"
+       ],
+       "corner_labels_en": [
+        "Top-Left",
+        "Top-Right",
+        "Bottom-Right",
+        "Bottom-Left"
+       ]
+      },
+      "color_mode": "4-Color (RYBW)",
+      "modeling_mode": "high-fidelity",
+      "quantize_colors": 48,
+      "enable_cleanup": true,
+      "svg_pixels_per_mm": 10.0,
+      "hue_weight": 0.0,
+      "chroma_gate": 15.0,
+      "use_lut_constrained": false,
+      "auto_dynamic_range": false,
+      "material_source": "lut",
+      "backing_color_id": 0,
+      "is_dark": true,
+      "bed_label": "256×256 mm",
+      "lut_metadata": {
+       "palette": {
+        "White": {
+         "material": "PLA Basic"
+        },
+        "Red": {
+         "material": "PLA Basic"
+        },
+        "Yellow": {
+         "material": "PLA Basic"
+        },
+        "Blue": {
+         "material": "PLA Basic"
+        }
+       },
+       "manufacturer": "",
+       "type": "",
+       "max_color_layers": 5,
+       "layer_height_mm": 0.08,
+       "line_width_mm": 0.42,
+       "base_layers": 10,
+       "base_channel_idx": 0,
+       "layer_order": "Top2Bottom",
+       "color_mode": "4-Color (RYBW)"
+      },
+      "lut_match_info": {
+       "match_mode": "legacy",
+       "source_kind": "legacy_lookup",
+       "native_reference_source": false,
+       "predictive_modes": [],
+       "supported_modes": [],
+       "requested_color_layers": 5,
+       "requested_layer_height_mm": 0.08,
+       "warnings": [],
+       "predictive_threshold": null,
+       "predictive_margin": null,
+       "model_enable": false,
+       "model_only": false
+      },
+      "preview_colors": {
+       "0": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "1": [
+        193,
+        46,
+        31,
+        255
+       ],
+       "2": [
+        244,
+        238,
+        42,
+        255
+       ],
+       "3": [
+        10,
+        41,
+        137,
+        255
+       ]
+      },
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ],
+      "pixel_scale": 0.1,
+      "debug_data": {
+       "quantized_image": {
+        "array": "e62b69cd1733a31c",
+        "dtype": "|u1",
+        "shape": [
+         20,
+         20,
+         3
+        ],
+        "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+       },
+       "num_colors": 1,
+       "bilateral_filtered": {
+        "array": "e62b69cd1733a31c",
+        "dtype": "|u1",
+        "shape": [
+         20,
+         20,
+         3
+        ],
+        "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+       },
+       "sharpened": {
+        "array": "e62b69cd1733a31c",
+        "dtype": "|u1",
+        "shape": [
+         20,
+         20,
+         3
+        ],
+        "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+       },
+       "filter_settings": {
+        "blur_kernel": 0,
+        "smooth_sigma": 10
+       }
+      },
+      "quantized_image": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "original_quantized_image": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      }
+     }
+    }
+   },
+   {
+    "step": "P05",
+    "changed": {
+     "cache": {
+      "target_w": 20,
+      "target_h": 20,
+      "target_width_mm": 2.0,
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "model_enable": false,
+      "model_only": false,
+      "model_threshold": null,
+      "model_margin": null,
+      "mask_solid": {
+       "array": "6b4dc795097c936f",
+       "dtype": "|b1",
+       "shape": [
+        20,
+        20
+       ],
+       "sha256": "6b4dc795097c936f40edfbdd3807489eacb6c736614e2591e0c98c2f33966df4"
+      },
+      "material_matrix": {
+       "array": "04d9166b56495640",
+       "dtype": "<i8",
+       "shape": [
+        20,
+        20,
+        5
+       ],
+       "sha256": "04d9166b564956403b403b4f1ad20451787e3dc2845faf9ff1166129d96b14d2"
+      },
+      "matched_rgb": {
+       "array": "d35d77b47e56e1a9",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+      },
+      "original_matched_rgb": {
+       "array": "d35d77b47e56e1a9",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+      },
+      "height_identity_rgb": {
+       "array": "d35d77b47e56e1a9",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "d35d77b47e56e1a984be8c5b5d11c6be66eaf6a0396d6563282319c7e7a7da52"
+      },
+      "original_material_matrix": {
+       "array": "04d9166b56495640",
+       "dtype": "<i8",
+       "shape": [
+        20,
+        20,
+        5
+       ],
+       "sha256": "04d9166b564956403b403b4f1ad20451787e3dc2845faf9ff1166129d96b14d2"
+      },
+      "preview_rgba": {
+       "array": "42f1e9b6b4b69c77",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        4
+       ],
+       "sha256": "42f1e9b6b4b69c77e108688cd32309570533ee0c5492ca01054ebdb2cf7dc94b"
+      },
+      "color_conf": {
+       "name": "RYBW",
+       "slots": [
+        "White",
+        "Red",
+        "Yellow",
+        "Blue"
+       ],
+       "preview": {
+        "0": [
+         255,
+         255,
+         255,
+         255
+        ],
+        "1": [
+         220,
+         20,
+         60,
+         255
+        ],
+        "2": [
+         255,
+         230,
+         0,
+         255
+        ],
+        "3": [
+         0,
+         100,
+         240,
+         255
+        ]
+       },
+       "map": {
+        "White": 0,
+        "Red": 1,
+        "Yellow": 2,
+        "Blue": 3
+       },
+       "corner_labels": [
+        "左上",
+        "右上",
+        "右下",
+        "左下"
+       ],
+       "corner_labels_en": [
+        "Top-Left",
+        "Top-Right",
+        "Bottom-Right",
+        "Bottom-Left"
+       ]
+      },
+      "color_mode": "4-Color (RYBW)",
+      "modeling_mode": "high-fidelity",
+      "quantize_colors": 48,
+      "enable_cleanup": true,
+      "svg_pixels_per_mm": 10.0,
+      "hue_weight": 0.0,
+      "chroma_gate": 15.0,
+      "use_lut_constrained": false,
+      "auto_dynamic_range": false,
+      "material_source": "lut",
+      "backing_color_id": 0,
+      "is_dark": true,
+      "bed_label": "256×256 mm",
+      "lut_metadata": {
+       "palette": {
+        "White": {
+         "material": "PLA Basic"
+        },
+        "Red": {
+         "material": "PLA Basic"
+        },
+        "Yellow": {
+         "material": "PLA Basic"
+        },
+        "Blue": {
+         "material": "PLA Basic"
+        }
+       },
+       "manufacturer": "",
+       "type": "",
+       "max_color_layers": 5,
+       "layer_height_mm": 0.08,
+       "line_width_mm": 0.42,
+       "base_layers": 10,
+       "base_channel_idx": 0,
+       "layer_order": "Top2Bottom",
+       "color_mode": "4-Color (RYBW)"
+      },
+      "lut_match_info": {
+       "match_mode": "legacy",
+       "source_kind": "legacy_lookup",
+       "native_reference_source": false,
+       "predictive_modes": [],
+       "supported_modes": [],
+       "requested_color_layers": 5,
+       "requested_layer_height_mm": 0.08,
+       "warnings": [],
+       "predictive_threshold": null,
+       "predictive_margin": null,
+       "model_enable": false,
+       "model_only": false
+      },
+      "preview_colors": {
+       "0": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "1": [
+        193,
+        46,
+        31,
+        255
+       ],
+       "2": [
+        244,
+        238,
+        42,
+        255
+       ],
+       "3": [
+        10,
+        41,
+        137,
+        255
+       ]
+      },
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ],
+      "pixel_scale": 0.1,
+      "debug_data": {
+       "quantized_image": {
+        "array": "e62b69cd1733a31c",
+        "dtype": "|u1",
+        "shape": [
+         20,
+         20,
+         3
+        ],
+        "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+       },
+       "num_colors": 1,
+       "bilateral_filtered": {
+        "array": "e62b69cd1733a31c",
+        "dtype": "|u1",
+        "shape": [
+         20,
+         20,
+         3
+        ],
+        "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+       },
+       "sharpened": {
+        "array": "e62b69cd1733a31c",
+        "dtype": "|u1",
+        "shape": [
+         20,
+         20,
+         3
+        ],
+        "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+       },
+       "filter_settings": {
+        "blur_kernel": 0,
+        "smooth_sigma": 10
+       }
+      },
+      "quantized_image": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "original_quantized_image": {
+       "array": "e62b69cd1733a31c",
+       "dtype": "|u1",
+       "shape": [
+        20,
+        20,
+        3
+       ],
+       "sha256": "e62b69cd1733a31ccb1b370061a0a26ee1f7f199be8c4bad185604c1ac3be812"
+      },
+      "color_palette": []
+     }
+    }
+   },
+   {
+    "step": "P06",
+    "changed": {
+     "display_image": {
+      "array": "42f1e9b6b4b69c77",
+      "dtype": "|u1",
+      "shape": [
+       20,
+       20,
+       4
+      ],
+      "sha256": "42f1e9b6b4b69c77e108688cd32309570533ee0c5492ca01054ebdb2cf7dc94b"
+     },
+     "status_msg": "[OK] Preview (20x20px, 0 colors) | Click image to place loop"
+    }
+   }
+  ]
+ }
+}

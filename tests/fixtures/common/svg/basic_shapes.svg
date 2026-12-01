@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="60mm" height="40mm" viewBox="0 0 60 40">
+  <rect x="2" y="2" width="20" height="14" rx="3" fill="#d22630"/>
+  <circle cx="36" cy="10" r="7" fill="#124ebe"/>
+  <ellipse cx="50" cy="28" rx="8" ry="5" fill="rgb(244,220,60)"/>
+  <polygon points="4,36 14,20 24,36" fill="green"/>
+  <path d="M28 36 C30 20 40 20 42 36 Q35 30 28 36 Z" fill="#181425"/>
+</svg>

@@ -1,0 +1,166 @@
+{
+ "alpha.png": {
+  "format": "PNG",
+  "mode": "RGBA",
+  "size": [
+   96,
+   96
+  ],
+  "orientation": null,
+  "array_sha256": "a942c65418dcaf45842654a9c80652c92717d81270dca2be97b66a79a70cbd85",
+  "file_sha256": "1a495d07a1927d33a0019ad5389af81931e2c2472da92ff89f289d47022aa439"
+ },
+ "bad_empty.png": {
+  "error": {
+   "type": "UnidentifiedImageError"
+  }
+ },
+ "bad_truncated.png": {
+  "error": {
+   "type": "OSError"
+  }
+ },
+ "fully_transparent.png": {
+  "format": "PNG",
+  "mode": "RGBA",
+  "size": [
+   16,
+   16
+  ],
+  "orientation": null,
+  "array_sha256": "c4bc44b769444ab00fa2931610f9f5782bcbe002eb10a9689fec8b22e8d111c5",
+  "file_sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+ },
+ "gray16.png": {
+  "format": "PNG",
+  "mode": "I;16",
+  "size": [
+   64,
+   64
+  ],
+  "orientation": null,
+  "array_sha256": "77bab1aae09f4feda6fa919ab5f8f5254a057a0ee9dd49327880727216fca304",
+  "file_sha256": "15534a3102d861e1698ee363a115a8b718850aafe33c95edf59d6ca804ae4343"
+ },
+ "gray8.png": {
+  "format": "PNG",
+  "mode": "L",
+  "size": [
+   64,
+   64
+  ],
+  "orientation": null,
+  "array_sha256": "49a95ff1742bebb69e239a0eeea34753ff33e1ad6cde2250f53666e5f31b9cb8",
+  "file_sha256": "bdeb41ef6964fa96597a27ac710e90b92f1b68420014955bd380819c2189e4a2"
+ },
+ "heightmap.png": {
+  "format": "PNG",
+  "mode": "L",
+  "size": [
+   64,
+   64
+  ],
+  "orientation": null,
+  "array_sha256": "a64701fa083205508a4030e5f2c9202d74939803c9c2bbff1a04fb4e6ef44fa8",
+  "file_sha256": "61bd375ef0822138215618bf8ef0f37902380fba284279723033b8b466ae889a"
+ },
+ "one_pixel.png": {
+  "format": "PNG",
+  "mode": "RGB",
+  "size": [
+   1,
+   1
+  ],
+  "orientation": null,
+  "array_sha256": "4200fd3226b4345ac90a01f05520642c792ea6eefea8e075f0ebe3b07b569fcf",
+  "file_sha256": "243f343ec667166536108577cf434f1f4b2741e5258ae65076db2bd8ee30b9b5"
+ },
+ "photo.bmp": {
+  "format": "BMP",
+  "mode": "RGB",
+  "size": [
+   80,
+   60
+  ],
+  "orientation": null,
+  "array_sha256": "a472e5df4c6f35747151c595ad2c9dd23e7cc5e4c05bbc050acde23207d3a332",
+  "file_sha256": "acb5c24dbf9a90b7fd8f507d77d543eb10cc7a8cb1450bc5ae87a79115e3a60d"
+ },
+ "photo.jpg": {
+  "format": "JPEG",
+  "mode": "RGB",
+  "size": [
+   160,
+   120
+  ],
+  "orientation": null,
+  "array_sha256": "9c324f5f76c4413f6143288e243127803c7668a7f5bc0c1f0c656615b590f6a2",
+  "file_sha256": "d7dc3823677d2a85316c3b1af0659da3f857efaa777743f24dbbeca80e88ee3e"
+ },
+ "photo.png": {
+  "format": "PNG",
+  "mode": "RGB",
+  "size": [
+   320,
+   240
+  ],
+  "orientation": null,
+  "array_sha256": "d24b5062de256237a0b1f2632c7f690317f4e9d37b694fc4e494f8fbc7732e49",
+  "file_sha256": "34016cff6cee9be2c06c9831d04f57fb06cfe1f6813b04dc97f36770b36eb084"
+ },
+ "photo_exif6.jpg": {
+  "format": "JPEG",
+  "mode": "RGB",
+  "size": [
+   100,
+   60
+  ],
+  "orientation": 6,
+  "array_sha256": "bf4e35163072b5cb62f63ace7cc5ea4ee34aaaeabc815852324004bd94350b53",
+  "file_sha256": "7353ab86cad12d5c0046fcb81848d1856aec3ef81656eefb5d6bb6f6630d0803"
+ },
+ "photo_lossless.webp": {
+  "format": "WEBP",
+  "mode": "RGB",
+  "size": [
+   160,
+   120
+  ],
+  "orientation": null,
+  "array_sha256": "15246cbb341b7761053b3f1f4c5273cc82c0f95339c9c43f08f07e22bf6d1e17",
+  "file_sha256": "be6dab10e08cdd6cf6daf4fc0d62192df33900144fb1d50e4f19831553303b20"
+ },
+ "pixel_art.png": {
+  "format": "PNG",
+  "mode": "RGBA",
+  "size": [
+   16,
+   16
+  ],
+  "orientation": null,
+  "array_sha256": "fc093a21d9f0654c95aaf6562e6962821b1677275c458fca1a698c23eb9d967c",
+  "file_sha256": "b92c0deaab1314b9047f3c3d7cc781f601c9711a344fffd7faf7fb6a61b20286"
+ },
+ "pixel_art_palette.png": {
+  "format": "PNG",
+  "mode": "P",
+  "size": [
+   16,
+   16
+  ],
+  "orientation": null,
+  "array_sha256": "c618ac4c5dc076fb72dc0d319a68500bc2e4413ad0b98f4cff6eaea0ad96a128",
+  "file_sha256": "c47f77d55f8764886a2162875b97c95b9ae72ed02d2be4ae80b84da6eb9d0164"
+ },
+ "photo_large.png": {
+  "format": "PNG",
+  "mode": "RGB",
+  "size": [
+   1024,
+   768
+  ],
+  "orientation": null,
+  "array_sha256": "497d764ed30fcd34fb8de1112850f56b406eebce5a359a1738faebc3ed2e943f",
+  "file_sha256": "61e8590635c44ea4a46acea332de169fbc63dddab0b51f83aa5fe9898725a21d"
+ }
+}
