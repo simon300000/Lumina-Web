@@ -1,0 +1,25 @@
+Use the 64-bit Huffman bit buffer on wasm32, as 64-bit builds such as the Pillow wheel do.
+The buffer size decides how far damaged and truncated files are decoded.
+--- a/src/jdhuff.h
++++ b/src/jdhuff.h
+@@ -82,7 +82,7 @@
+ typedef size_t bit_buf_type;            /* type of bit-extraction buffer */
+ #define BIT_BUF_SIZE  64                /* size of buffer in bits */
+ 
+-#elif defined(__x86_64__) && defined(__ILP32__)
++#elif (defined(__x86_64__) && defined(__ILP32__)) || defined(__wasm32__)
+ 
+ typedef unsigned long long bit_buf_type; /* type of bit-extraction buffer */
+ #define BIT_BUF_SIZE  64                 /* size of buffer in bits */
+--- a/src/jdhuff.c
++++ b/src/jdhuff.c
+@@ -408,7 +408,8 @@
+   } \
+ }
+ 
+-#if SIZEOF_SIZE_T == 8 || defined(_WIN64) || (defined(__x86_64__) && defined(__ILP32__))
++#if SIZEOF_SIZE_T == 8 || defined(_WIN64) || (defined(__x86_64__) && defined(__ILP32__)) || \
++    defined(__wasm32__)
+ 
+ /* Pre-fetch 48 bytes, because the holding register is 64-bit */
+ #define FILL_BIT_BUFFER_FAST \

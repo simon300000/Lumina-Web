@@ -12,8 +12,9 @@
 
 namespace neroued::vectorizer::detail {
 
-VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
-                             const cv::Mat& opaque_mask = cv::Mat());
+/// Takes the images by value so a caller can move them in and they can be freed early.
+VectorizerResult RunPipeline(cv::Mat bgr, const VectorizerConfig& cfg,
+                             cv::Mat opaque_mask = cv::Mat());
 
 VectorizerResult RunPipelineV2(const cv::Mat& bgr, const VectorizerConfig& cfg,
                                const cv::Mat& opaque_mask = cv::Mat());

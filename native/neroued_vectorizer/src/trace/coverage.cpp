@@ -51,6 +51,7 @@ cv::Mat RasterizeCoverage(const std::vector<VectorizedShape>& shapes, int width,
 struct GapInfo {
     cv::Mat coverage;
     cv::Mat cc_labels;
+    std::vector<cv::Rect> boxes; ///< Bounding box of each component.
     int ncc                   = 0;
     int source_px             = 0;
     int covered_px            = 0;
@@ -73,6 +74,7 @@ bool FindCoverageGaps(const std::vector<VectorizedShape>& shapes, const cv::Mat&
 
     out.source_px  = cv::countNonZero(source_mask);
     out.covered_px = cv::countNonZero(covered);
+    covered.release();
     if (out.source_px <= 0) {
         spdlog::debug("CoverageGuard skipped: source pixels are zero");
         return false;
@@ -83,6 +85,7 @@ bool FindCoverageGaps(const std::vector<VectorizedShape>& shapes, const cv::Mat&
     cv::Mat missing;
     cv::bitwise_not(out.coverage, missing);
     cv::bitwise_and(missing, source_mask, missing);
+    source_mask.release();
 
     cv::Mat stats;
     cv::Mat centroids;
@@ -92,9 +95,13 @@ bool FindCoverageGaps(const std::vector<VectorizedShape>& shapes, const cv::Mat&
         return false;
     }
 
+    out.boxes.resize(out.ncc);
     for (int cid = 1; cid < out.ncc; ++cid) {
         out.max_missing_component =
             std::max(out.max_missing_component, stats.at<int>(cid, cv::CC_STAT_AREA));
+        out.boxes[cid] =
+            cv::Rect(stats.at<int>(cid, cv::CC_STAT_LEFT), stats.at<int>(cid, cv::CC_STAT_TOP),
+                     stats.at<int>(cid, cv::CC_STAT_WIDTH), stats.at<int>(cid, cv::CC_STAT_HEIGHT));
     }
 
     const bool global_trigger = out.ratio < min_ratio;
@@ -259,9 +266,10 @@ void AddVerticalBoundaryRuns(std::vector<VectorizedShape>& shapes, PatchStats& s
 }
 
 PatchStats AddBoundaryUnderpaintShapes(std::vector<VectorizedShape>& shapes, const cv::Mat& labels,
-                                       const std::vector<Rgb>& palette, const GapInfo& gaps) {
+                                       const std::vector<Rgb>& palette,
+                                       const cv::Mat& cc_labels) {
     PatchStats stats;
-    if (labels.empty() || palette.empty() || gaps.cc_labels.empty()) return stats;
+    if (labels.empty() || palette.empty() || cc_labels.empty()) return stats;
 
     constexpr int kBoundaryUnderpaintPx = 4;
     const int width                     = labels.cols;
@@ -270,12 +278,12 @@ PatchStats AddBoundaryUnderpaintShapes(std::vector<VectorizedShape>& shapes, con
 
     for (int y = 0; y < band; ++y) {
         AddHorizontalBoundaryRuns(shapes, stats, labels, palette, y, static_cast<float>(y),
-                                  static_cast<float>(y + 1), gaps.cc_labels);
+                                  static_cast<float>(y + 1), cc_labels);
     }
     for (int y = height - band; y < height; ++y) {
         if (y >= band) {
             AddHorizontalBoundaryRuns(shapes, stats, labels, palette, y, static_cast<float>(y),
-                                      static_cast<float>(y + 1), gaps.cc_labels);
+                                      static_cast<float>(y + 1), cc_labels);
         }
     }
 
@@ -285,13 +293,13 @@ PatchStats AddBoundaryUnderpaintShapes(std::vector<VectorizedShape>& shapes, con
         for (int x = 0; x < band; ++x) {
             AddVerticalBoundaryRuns(shapes, stats, labels, palette, x, vertical_y_begin,
                                     vertical_y_end, static_cast<float>(x),
-                                    static_cast<float>(x + 1), gaps.cc_labels);
+                                    static_cast<float>(x + 1), cc_labels);
         }
         for (int x = width - band; x < width; ++x) {
             if (x >= band) {
                 AddVerticalBoundaryRuns(shapes, stats, labels, palette, x, vertical_y_begin,
                                         vertical_y_end, static_cast<float>(x),
-                                        static_cast<float>(x + 1), gaps.cc_labels);
+                                        static_cast<float>(x + 1), cc_labels);
             }
         }
     }
@@ -310,22 +318,7 @@ PatchStats PatchMissingRegions(std::vector<VectorizedShape>& shapes, const GapIn
 
 #pragma omp parallel for schedule(dynamic)
     for (int cid = 1; cid < ncc; ++cid) {
-        cv::Rect roi;
-        {
-            int rmin = h, rmax = 0, cmin = w, cmax = 0;
-            for (int r = 0; r < h; ++r) {
-                const int* cc_row = gaps.cc_labels.ptr<int>(r);
-                for (int c = 0; c < w; ++c) {
-                    if (cc_row[c] != cid) continue;
-                    rmin = std::min(rmin, r);
-                    rmax = std::max(rmax, r);
-                    cmin = std::min(cmin, c);
-                    cmax = std::max(cmax, c);
-                }
-            }
-            if (rmin > rmax) continue;
-            roi = cv::Rect(cmin, rmin, cmax - cmin + 1, rmax - rmin + 1);
-        }
+        const cv::Rect roi = gaps.boxes[cid];
 
         std::unordered_map<int, int> label_hist;
 
@@ -441,30 +434,35 @@ void ApplyCoverageGuard(std::vector<VectorizedShape>& shapes, const cv::Mat& lab
     constexpr int kMaxPatchPasses = 3;
     PatchStats total_stats;
     GapInfo last_gaps;
-    GapInfo initial_gaps;
+    cv::Mat initial_cc_labels;
     bool has_initial_gaps = false;
     int passes            = 0;
 
     for (int pass = 0; pass < kMaxPatchPasses; ++pass) {
         GapInfo gaps;
         if (!FindCoverageGaps(shapes, labels, min_ratio, max_unpatched_gap_area, w, h, gaps)) {
+            gaps.coverage.release();
+            gaps.cc_labels.release();
             last_gaps = std::move(gaps);
             break;
         }
         if (!has_initial_gaps) {
-            initial_gaps     = gaps;
-            has_initial_gaps = true;
+            initial_cc_labels = gaps.cc_labels;
+            has_initial_gaps  = true;
         }
-        last_gaps = gaps;
 
         auto stats = PatchMissingRegions(shapes, gaps, labels, palette, tracing_epsilon,
                                          min_patch_area, w, h);
+        // Only the numbers are needed from now on, for the log.
+        gaps.coverage.release();
+        gaps.cc_labels.release();
+        last_gaps = std::move(gaps);
         AccumulatePatchStats(total_stats, stats);
         ++passes;
         if (stats.added <= 0) break;
     }
     if (has_initial_gaps) {
-        auto boundary_stats = AddBoundaryUnderpaintShapes(shapes, labels, palette, initial_gaps);
+        auto boundary_stats = AddBoundaryUnderpaintShapes(shapes, labels, palette, initial_cc_labels);
         AccumulatePatchStats(total_stats, boundary_stats);
     }
 
