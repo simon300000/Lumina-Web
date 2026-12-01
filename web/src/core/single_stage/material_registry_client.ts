@@ -30,7 +30,7 @@ import { mapPackageUrl, readWithFallback } from "../registry_transport";
 import * as materialFiles from "./material_files";
 import * as materialLibrary from "./material_library";
 import * as materialPackage from "./material_package";
-import { filamentDisplayPort } from "./material_ports";
+import { catalogThumbnailMetadata } from "../filament_display";
 import * as materialSync from "./material_sync";
 import { MaterialTree, joinPath, relativeTo } from "./material_tree";
 import {
@@ -168,7 +168,7 @@ function catalogEntries(payload: unknown): Dict[] {
   if (!Array.isArray(entries)) throw new ValueError("Material registry catalog response is missing materials");
   return entries.map((entry: unknown) => {
     if (!isDict(entry)) throw new ValueError("Material registry catalog contains invalid entry");
-    return filamentDisplayPort().catalogThumbnailMetadata(entry);
+    return catalogThumbnailMetadata(entry);
   });
 }
 

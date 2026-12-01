@@ -11,10 +11,10 @@ import { FileNotFoundError } from "../engine/errors";
 import { listUserFiles } from "../engine/user_files";
 import type { Dict } from "../core/single_stage/python_support";
 import { ALLOWED_LUT_EXTENSIONS, CLOUD_LUT_SYNC_DIR, LUT_PRESET_DIR } from "./services/lut_registry_sync";
-import { resourceSeedPort } from "./services/lut_registry_ports";
+import { initializeSeed, readSeedState } from "../core/resource_seed";
 
 export async function lutSeedStatus(): Promise<Dict> {
-  return { ...(await resourceSeedPort().readSeedState(CLOUD_LUT_SYNC_DIR)), available: false };
+  return { ...(await readSeedState(CLOUD_LUT_SYNC_DIR)), available: false };
 }
 
 /** Custom and Cloud are inside `LUT_PRESET_DIR`, so this covers all three directories. */
@@ -41,11 +41,11 @@ export function installLutSeedRevision(_resourceId: string, _revisionId: string)
 const install = (): Promise<Dict | null> => Promise.resolve(null);
 
 export function installLutSeedIfNeeded(): Promise<Dict | null> {
-  return resourceSeedPort().initializeSeed({ stateDir: CLOUD_LUT_SYNC_DIR, hasContent: hasUserLuts, install });
+  return initializeSeed({ stateDir: CLOUD_LUT_SYNC_DIR, hasContent: hasUserLuts, install });
 }
 
 export async function restoreLutSeed(): Promise<Dict> {
-  const result = await resourceSeedPort().initializeSeed({
+  const result = await initializeSeed({
     stateDir: CLOUD_LUT_SYNC_DIR,
     hasContent: hasUserLuts,
     install,

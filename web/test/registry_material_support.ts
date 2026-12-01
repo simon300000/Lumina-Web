@@ -5,7 +5,6 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { vi } from "vitest";
 import {
-  setFilamentDisplay,
   setMaterialLutSynthesis,
   setMaterialRuns,
 } from "../src/core/single_stage/material_ports";
@@ -73,10 +72,6 @@ async function fileHash(tree: MaterialTree, path: string): Promise<string | null
 }
 
 export function connectReferencePorts(): void {
-  setFilamentDisplay({
-    filamentDisplay: (value) => replay("filament_display", [value]) as Dict,
-    catalogThumbnailMetadata: (item) => replay("catalog_thumbnail_metadata", [item]) as Dict,
-  });
   setMaterialLutSynthesis({
     loadMaterialParams: async (directoryName, { tree, materialsDir }) => {
       const directory = joinPath(materialsDir, directoryName === "." ? "" : directoryName);

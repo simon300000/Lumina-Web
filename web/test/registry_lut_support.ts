@@ -2,17 +2,17 @@
 // Small working versions of the modules that other parts of the port own, for the LUT registry tests.
 // They are not used by the app. They follow upstream for the data in these tests.
 import { readFileSync } from "node:fs";
-import { type FilamentDisplayPort, setFilamentDisplay, setResourceContribution } from "../src/core/single_stage/material_ports";
+import { setResourceContribution } from "../src/core/single_stage/material_ports";
 import {
-  type Dict, dumpJson, get, isDict, isPyInt, isoformatUtc, pyJsonLoads, toPlainJson,
+  type Dict, get, isDict, pyJsonLoads, toPlainJson,
 } from "../src/core/single_stage/python_support";
 import {
-  type ArrayView, setLutManager, setLutRouter, setMsgpack, setNativeReference, setResourceSeed,
+  type ArrayView, setLutManager, setLutRouter, setMsgpack, setNativeReference,
 } from "../src/api/services/lut_registry_ports";
 import { toFloat } from "../src/api/services/lut_registry_libs";
-import { transaction, withLock } from "../src/engine/db";
+import { transaction } from "../src/engine/db";
 import { ValueError } from "../src/engine/errors";
-import { changeUserFiles, getUserFile, listUserFiles, readUserFileText } from "../src/engine/user_files";
+import { listUserFiles } from "../src/engine/user_files";
 import { PyFloat } from "../src/lib/python_json";
 
 export const FIXTURES = new URL("../../tests/fixtures/registry_lut/", import.meta.url);
@@ -23,97 +23,6 @@ export function fixture(name: string): any {
 }
 
 export const fromBase64 = (text: string): Uint8Array<ArrayBuffer> => new Uint8Array(Buffer.from(text, "base64"));
-
-// --- core/filament_display.py and published_lut_board() ---
-
-function previewRgb(value: unknown, bgr = false): number[] | null {
-  if (isDict(value)) {
-    const key = ["hex_color", "hex", "rgb", "bgr"].find((name) => Object.hasOwn(value as Dict, name));
-    if (key) {
-      value = get(value, key);
-      bgr = key === "bgr";
-    }
-  }
-  if (typeof value === "string" && /^#?[0-9a-fA-F]{6}$/.test(value)) {
-    const raw = value.replace("#", "");
-    return [0, 2, 4].map((at) => parseInt(raw.slice(at, at + 2), 16));
-  }
-  if (Array.isArray(value) && value.length === 3 && value.every((c) => isPyInt(c) && c >= 0 && c <= 255)) {
-    return bgr ? [...value].reverse() : [...value];
-  }
-  return null;
-}
-
-function steps(count: number, limit: number): number[] {
-  if (count > limit) throw new Error("not needed by these tests");
-  return Array.from({ length: count }, (_, index) => index);
-}
-
-function publishedBoard(value: unknown): Dict {
-  if (!isDict(value) || !["five", "eight", "full", "board", "index"].includes(value.family)) return {};
-  if (!isPyInt(value.set_size) || !Array.isArray(value.pages) || value.pages.length === 0) return {};
-  const pages: Dict[] = [];
-  for (const { number, rows, cols, padding, count, png } of value.pages) {
-    const header = fromBase64(png);
-    const view = new DataView(header.buffer);
-    if (view.getUint32(16) !== Math.min(cols, 48) || view.getUint32(20) !== Math.min(rows, 48)) return {};
-    pages.push({ number, rows, cols, padding, count, png });
-  }
-  const board: Dict = { family: value.family, set_size: value.set_size, pages };
-  if (typeof value.block_fraction === "number") board.block_fraction = value.block_fraction;
-  return { lut_board_preview: board };
-}
-
-function filamentPreview(value: unknown): Dict {
-  if (!isDict(value)) return {};
-  const result = publishedBoard(get(value, "lut_board_preview"));
-  const swatches: unknown = get(value, "preview_swatches");
-  if (isDict(swatches) && Array.isArray(swatches.black) && Array.isArray(swatches.white)) {
-    const rows = (colors: unknown[]) => steps(colors.length, 18).map((index) => previewRgb(colors[index]));
-    result.preview_swatches = { source: swatches.source, black: rows(swatches.black), white: rows(swatches.white) };
-    if (get(swatches, "board_thickness_mm") !== null) {
-      result.preview_swatches.board_thickness_mm = swatches.board_thickness_mm;
-    }
-  }
-  const palette: unknown = get(value, "palette_rgb");
-  if (Array.isArray(palette) && palette.length > 0) {
-    const colors = steps(palette.length, 16).map((index) => previewRgb(palette[index]));
-    if (!colors.includes(null)) result.palette_rgb = colors;
-  }
-  return result;
-}
-
-const PREVIEW_FIELDS = ["preview_swatches", "palette_rgb", "lut_board_preview"];
-const DISPLAY_KEYS = [
-  "brand", "manufacturer", "vendor", "material_name", "name", "display_name", "lut_name", "title", "material_type",
-  "color_name", "market_names", "localized_names", "aliases", "sku", "color_code", "fila_color_code", "brand_identity",
-  "series", "description", "contributor_name", "author", "license", "original_name",
-];
-
-const filamentDisplay: FilamentDisplayPort = {
-  filamentDisplay(value) {
-    if (!isDict(value)) return {};
-    return {
-      ...Object.fromEntries(DISPLAY_KEYS.filter((key) => Object.hasOwn(value, key)).map((key) => [key, value[key]])),
-      ...filamentPreview(value),
-    };
-  },
-  catalogThumbnailMetadata(item) {
-    const row = { ...item };
-    const projected = filamentPreview(item);
-    for (const key of PREVIEW_FIELDS) delete row[key];
-    for (const key of ["card_metadata", "compatibility", "display"]) {
-      const block: unknown = get(row, key);
-      if (!isDict(block)) continue;
-      Object.assign(projected, filamentPreview(block));
-      if (PREVIEW_FIELDS.some((field) => Object.hasOwn(block, field))) {
-        row[key] = Object.fromEntries(Object.entries(block).filter(([field]) => !PREVIEW_FIELDS.includes(field)));
-      }
-    }
-    if (Object.keys(projected).length > 0) row.display = { ...(isDict(row.display) ? row.display : {}), ...projected };
-    return row;
-  },
-};
 
 // --- utils/lut_manager.py ---
 
@@ -194,24 +103,9 @@ function buildModelPackageRuntimePayload(_path: string, payload: unknown): unkno
   return { modes: usable };
 }
 
-// --- core/resource_seed.py ---
-
-async function readSeedState(directory: string): Promise<Dict> {
-  const path = `${directory}/seed.json`;
-  if (!(await getUserFile(path))) return { state: "uninitialized" };
-  const payload: unknown = pyJsonLoads(await readUserFileText(path));
-  if (isDict(payload) && ["initializing", "ready", "failed"].includes(payload.state)) return payload;
-  return { state: "failed", error: "Resource initialization record is unreadable", needs_restore: true };
-}
-
-const writeSeedState = (directory: string, fields: Dict): Promise<void> =>
-  changeUserFiles((files) =>
-    files.write(`${directory}/seed.json`, dumpJson({ schema_version: 1, updated_at: isoformatUtc(), ...fields })));
-
 export const calls = { invalidations: 0, downloads: [] as unknown[][] };
 
 export function connectPorts(): void {
-  setFilamentDisplay(filamentDisplay);
   setLutManager({
     getAllLutFiles,
     invalidatePresetCache: () => undefined,
@@ -222,24 +116,6 @@ export function connectPorts(): void {
   });
   setNativeReference({ buildModelPackageRuntimePayload });
   setMsgpack({ unpackb, isUnpackException: (error) => error instanceof UnpackException });
-  setResourceSeed({
-    readSeedState,
-    initializeSeed: ({ stateDir, hasContent, install, restore = false }) =>
-      withLock("test-seed", async () => {
-        const state = await readSeedState(stateDir);
-        if (!restore) {
-          if (state.state === "ready" || state.needs_restore) return null;
-          if (state.state === "uninitialized" && (await hasContent())) {
-            await writeSeedState(stateDir, { state: "ready", reason: "existing_library" });
-            return null;
-          }
-        }
-        await writeSeedState(stateDir, { state: "initializing" });
-        const result = await install();
-        await writeSeedState(stateDir, { state: "ready", reason: "no_bundled_seed" });
-        return result;
-      }),
-  });
   setLutRouter({ invalidateLutDetailsServiceCache: () => (calls.invalidations += 1) });
   setResourceContribution({
     recordDownload: async (...args) => {

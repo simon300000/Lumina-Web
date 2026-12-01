@@ -15,7 +15,7 @@ import { getUserFile } from "../../engine/user_files";
 import { MaterialSyncBusyError } from "../errors";
 import * as materialFiles from "./material_files";
 import * as materialPackage from "./material_package";
-import { filamentDisplayPort } from "./material_ports";
+import { filamentDisplay } from "../filament_display";
 import { MaterialTree, baseName, joinPath } from "./material_tree";
 import {
   type Dict,
@@ -358,7 +358,7 @@ export async function materialSyncMetadataByDirectory(
       sync_channel: channel,
       sync_official: channel === "official",
     };
-    const display = filamentDisplayPort().filamentDisplay(get(rawEntry, "display"));
+    const display = filamentDisplay(get(rawEntry, "display"));
     if (Object.keys(display).length > 0) {
       item.display = display;
       item.display_hash = get(rawEntry, "content_hash");
@@ -387,7 +387,6 @@ export async function recordMaterialSyncEntries(
   source = "package",
 ): Promise<void> {
   if (installedPackages.length === 0) return;
-  const { filamentDisplay } = filamentDisplayPort();
   const now = materialFiles.nowIso();
   const index = await loadMaterialSyncIndex(tree, targetRoot);
   const installed = ensureDict(index, "installed");

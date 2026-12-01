@@ -8,7 +8,7 @@ import { BadZipFile, FileExistsError, FileNotFoundError, ValueError } from "../.
 import { ZipReader } from "../../lib/zip";
 import { sha256Hex } from "../download";
 import * as materialFiles from "./material_files";
-import { filamentDisplayPort } from "./material_ports";
+import { filamentDisplay } from "../filament_display";
 import { MaterialTree, baseName, joinPath, parentPath, relativeTo } from "./material_tree";
 import {
   type Dict,
@@ -109,7 +109,6 @@ export function displayPayloadFromMaterialArchive(archivePayload: Dict, relative
   const parts = relativeDirectoryName === "." ? [] : relativeDirectoryName.split("/");
   const fallbackBrand = parts.length > 1 ? parts[0] : "";
   const fallbackName = parts.at(-1) ?? relativeDirectoryName;
-  const { filamentDisplay } = filamentDisplayPort();
   const display: Dict = {
     ...filamentDisplay(archivePayload),
     ...filamentDisplay(get(archivePayload, "display")),

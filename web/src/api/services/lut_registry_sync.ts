@@ -16,7 +16,7 @@
  *   the browser releases when its tab closes, so it can never be stale. The LUT and the index are written in
  *   one transaction, which replaces the temporary and backup files.
  */
-import { filamentDisplayPort } from "../../core/single_stage/material_ports";
+import { catalogThumbnailMetadata, filamentDisplay } from "../../core/filament_display";
 import {
   type Dict,
   compareCodePoints,
@@ -268,7 +268,7 @@ export async function installedLutDisplays(): Promise<Map<string, Dict>> {
   const displays = new Map<string, Dict>();
   for (const item of Object.values((await readInstalledIndexSafe()).luts as Dict) as unknown[]) {
     if (!isDict(item)) continue;
-    const display = filamentDisplayPort().filamentDisplay(get(item, "display"));
+    const display = filamentDisplay(get(item, "display"));
     if (Object.keys(display).length === 0) continue;
     const path = await safeIndexInstalledPath(item);
     if (path !== null && (await localLutMatches(path, item))) displays.set(path, display);
@@ -362,7 +362,7 @@ async function localLutMatches(path: string, item: Dict): Promise<boolean> {
 }
 
 async function normalizeCatalogItem(item: Dict, index: Dict): Promise<Dict> {
-  const normalized = filamentDisplayPort().catalogThumbnailMetadata(item);
+  const normalized = catalogThumbnailMetadata(item);
   const display: unknown = get(normalized, "display");
   const displayRecord: Dict = isDict(display) ? { ...display } : {};
   const displayName = catalogItemDisplayName(normalized);
@@ -543,7 +543,7 @@ function* requestedRows(
 }
 
 function boardRow(row: Dict): Dict | null {
-  const display: unknown = get(filamentDisplayPort().catalogThumbnailMetadata(row), "display");
+  const display: unknown = get(catalogThumbnailMetadata(row), "display");
   if (!isDict(display) || !Object.hasOwn(display, "lut_board_preview")) return null;
   return {
     lut_id: row.lut_id as unknown,

@@ -5,26 +5,8 @@ import { expect, it } from "vitest";
 import {
   installMaterialSeedRevision, materialSeedCatalog, materialSeedStatus, restoreMaterialSeed,
 } from "../src/api/material_seed";
-import { setResourceSeed } from "../src/api/services/lut_registry_ports";
-import type { Dict } from "../src/core/single_stage/python_support";
 import { FileNotFoundError } from "../src/engine/errors";
-import { changeUserFiles, getUserFile, listUserFiles, readUserFileText } from "../src/engine/user_files";
-
-// The part of core/resource_seed.py that a restore without a collection uses.
-setResourceSeed({
-  readSeedState: async (stateDir) =>
-    (await getUserFile(`${stateDir}/seed.json`))
-      ? (JSON.parse(await readUserFileText(`${stateDir}/seed.json`)) as Dict)
-      : { state: "uninitialized" },
-  initializeSeed: async ({ stateDir, install, restore }) => {
-    if (!restore) throw new Error("Only a restore can start this");
-    const result = await install();
-    if (result !== null) throw new Error("There is no collection");
-    const state = JSON.stringify({ schema_version: 1, state: "ready", reason: "no_bundled_seed" });
-    await changeUserFiles((files) => files.write(`${stateDir}/seed.json`, state));
-    return null;
-  },
-});
+import { changeUserFiles, listUserFiles } from "../src/engine/user_files";
 
 it("reports that there is no offline collection, and never changes materials", async () => {
   expect(await materialSeedStatus()).toEqual({ state: "uninitialized", available: false });
@@ -38,7 +20,8 @@ it("reports that there is no offline collection, and never changes materials", a
   expect(restore).toBeInstanceOf(FileNotFoundError);
   expect((restore as Error).message).toBe("No material starter resource is available");
   expect(await materialSeedStatus()).toEqual({
-    schema_version: 1, state: "ready", reason: "no_bundled_seed", available: false,
+    schema_version: 1, updated_at: expect.stringMatching(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{6}\+00:00$/),
+    state: "ready", reason: "no_bundled_seed", available: false,
   });
   expect((await listUserFiles("materials")).map((file) => file.path)).toEqual([
     "materials/_sync/seed.json", "materials/a/material.json",

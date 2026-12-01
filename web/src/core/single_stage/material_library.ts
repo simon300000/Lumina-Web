@@ -19,7 +19,8 @@ import { type ZipInput, writeZip } from "../../lib/zip";
 import { getLogger } from "../../api/structured_logging";
 import * as materialFiles from "./material_files";
 import * as materialPackage from "./material_package";
-import { filamentDisplayPort, materialLutSynthesisPort, materialRunsPort } from "./material_ports";
+import { filamentDisplay } from "../filament_display";
+import { materialLutSynthesisPort, materialRunsPort } from "./material_ports";
 import { applyOfficialRegistryMetadata } from "./material_registry_client";
 import * as materialSync from "./material_sync";
 import { MaterialTree, baseName, joinPath, parentPath, relativeTo } from "./material_tree";
@@ -144,7 +145,6 @@ async function savedMaterialLibraryItemFromArchive(
   savedPayload: Dict,
 ): Promise<Dict> {
   const runsModule = materialRunsPort();
-  const { filamentDisplay } = filamentDisplayPort();
   const stageAPath = materialFiles.resolveStageAParamsPath(materialDir, savedPayload);
   const payload = { ...savedPayload };
   for (const field of ["fit_summary", "material_summary"]) {
@@ -584,7 +584,6 @@ export class PreparedMaterialArchive {
       await copyTree(staging, this.publicationDirs[index], tree, destinationDir);
       if (packageManifest !== undefined) {
         if (selectedMaterialId) {
-          const { filamentDisplay } = filamentDisplayPort();
           if (pyBool(options.selectedDisplay)) {
             packageManifest = {
               ...packageManifest,

@@ -4,3 +4,6 @@
 
 /** Directory of the material library in `engine/user_files.ts`. */
 export const MATERIALS_DIR = "materials";
+
+/** `config.PrinterConfig`. Only the field that `core/lut_board_preview.py` reads is ported. */
+export const PrinterConfig = { NOZZLE_WIDTH: 0.42 } as const;

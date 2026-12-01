@@ -4,8 +4,8 @@
 
 /**
  * Functions of other modules that the public LUT registry needs. Each module calls its `set…` function
- * once, for example when it is loaded. Using a function that is not connected is an error. The ports
- * of `core/filament_display.py` and `api/services/resource_contribution.py` are in
+ * once, for example when it is loaded. Using a function that is not connected is an error. The port
+ * of `api/services/resource_contribution.py` is in
  * `core/single_stage/material_ports.ts`.
  *
  * Paths are relative to the user's library, such as `lut-preset/Custom/x.npy`. JSON and msgpack values
@@ -74,20 +74,6 @@ export interface MsgpackPort {
   isUnpackException(error: unknown): boolean;
 }
 export const [msgpackPort, setMsgpack] = port<MsgpackPort>("msgpack");
-
-/** `core/resource_seed.py` */
-export interface ResourceSeedPort {
-  /** `read_seed_state(state_dir)` */
-  readSeedState(stateDir: string): Promise<Dict>;
-  /** `initialize_seed(…)`. `install` returns null when there is no offline collection. */
-  initializeSeed(options: {
-    stateDir: string;
-    hasContent: () => Promise<boolean>;
-    install: () => Promise<Dict | null>;
-    restore?: boolean;
-  }): Promise<Dict | null>;
-}
-export const [resourceSeedPort, setResourceSeed] = port<ResourceSeedPort>("core/resource_seed");
 
 /** `api/routers/lut.py` */
 export interface LutRouterPort {

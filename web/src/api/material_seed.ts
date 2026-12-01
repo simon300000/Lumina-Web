@@ -11,7 +11,7 @@ import { INTERNAL_MATERIAL_ROOT_NAMES } from "../core/single_stage/material_file
 import { MaterialTree, joinPath } from "../core/single_stage/material_tree";
 import { type Dict, pyCasefold } from "../core/single_stage/python_support";
 import { FileNotFoundError } from "../engine/errors";
-import { resourceSeedPort } from "./services/lut_registry_ports";
+import { initializeSeed, readSeedState } from "../core/resource_seed";
 
 const STATE_DIR = joinPath(MATERIALS_DIR, "_sync");
 
@@ -22,7 +22,7 @@ async function materialsRootHasUserContent(): Promise<boolean> {
 
 /** Restore the materials of the offline collection. It always reports that there is none. */
 export async function restoreMaterialSeed(): Promise<Dict> {
-  const result = await resourceSeedPort().initializeSeed({
+  const result = await initializeSeed({
     stateDir: STATE_DIR,
     hasContent: materialsRootHasUserContent,
     install: () => Promise.resolve(null),
@@ -34,7 +34,7 @@ export async function restoreMaterialSeed(): Promise<Dict> {
 
 /** Report whether there is an offline collection. */
 export async function materialSeedStatus(): Promise<Dict> {
-  return { ...(await resourceSeedPort().readSeedState(STATE_DIR)), available: false };
+  return { ...(await readSeedState(STATE_DIR)), available: false };
 }
 
 export function materialSeedCatalog(): { items: Dict[]; dataset_version: string | null } {

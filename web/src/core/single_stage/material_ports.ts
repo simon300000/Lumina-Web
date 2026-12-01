@@ -22,15 +22,6 @@ function port<T extends object>(module: string): [get: () => T, set: (implementa
   ];
 }
 
-/** `core/filament_display.py` */
-export interface FilamentDisplayPort {
-  /** `filament_display(value)` */
-  filamentDisplay(value: unknown): Dict;
-  /** `catalog_thumbnail_metadata(item)` */
-  catalogThumbnailMetadata(item: Dict): Dict;
-}
-export const [filamentDisplayPort, setFilamentDisplay] = port<FilamentDisplayPort>("core/filament_display");
-
 /** `core/material_lut_synthesis.py`. Invalid data throws `ValueError`, missing files `FileNotFoundError`. */
 export interface MaterialLutSynthesisPort {
   /** `load_material_params(directory_name, materials_dir=…)`, reading from a directory of `tree`. */
