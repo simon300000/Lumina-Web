@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Verifies the pinned oracle versions and records the environment in <venv>/oracle-env.json."""
+"""Verifies the pinned oracle versions and writes what it finds to the new file argv[1].
+
+Runs only in the sandbox (run.sh check-env). install_env_json.py checks and installs the result.
+"""
 import hashlib
 import importlib.metadata as md
 import json
@@ -90,11 +93,11 @@ def main() -> None:
         "installed_artifacts": artifacts,
         "native_library_sha256": native,
     }
-    out = Path(sys.prefix) / "oracle-env.json"
-    out.write_text(json.dumps(info, indent=1) + "\n")
-    print(f"Python {platform.python_version()} on {platform.platform()}, GEOS {geos}; wrote {out}")
     if errors:
         raise SystemExit("oracle environment mismatch:\n  " + "\n  ".join(errors))
+    with open(sys.argv[1], "x", encoding="utf-8") as out:
+        out.write(json.dumps(info, indent=1) + "\n")
+    print(f"Python {platform.python_version()} on {platform.platform()}, GEOS {geos}")
 
 
 if __name__ == "__main__":
