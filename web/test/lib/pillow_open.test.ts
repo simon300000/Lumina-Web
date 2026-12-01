@@ -236,6 +236,6 @@ describe('plugins that need a module', () => {
     await expect(strict).rejects.toBeInstanceOf(errors.DecompressionBombWarning);
     expect((await normal).format).toBe('A');
     // The setting of the first call is not left behind.
-    expect(openImageAsync(DATA)).resolves.toBeInstanceOf(Image);
+    await expect(openImageAsync(DATA)).resolves.toBeInstanceOf(Image);
   });
 });
