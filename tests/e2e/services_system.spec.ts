@@ -6,7 +6,7 @@ import { api, apiJson, expect, openApp, test, type Page } from "./services_fixtu
 async function closeStartupDialogs(page: Page) {
   const startup = page.locator('[aria-labelledby="tutorial-welcome-title"], [aria-label="版本更新"], [aria-label="What\'s New"]');
   for (let i = 0; i < 3; i += 1) {
-    if ((await startup.count()) === 0) await page.waitForTimeout(300);
+    if ((await startup.count()) === 0) await page.waitForTimeout(1500);
     if ((await startup.count()) === 0) break;
     await page.keyboard.press("Escape");
     await page.waitForTimeout(200);
