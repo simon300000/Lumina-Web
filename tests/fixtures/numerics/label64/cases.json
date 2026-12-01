@@ -1,0 +1,872 @@
+{
+ "types": [
+  {
+   "shape": [
+    0,
+    3,
+    3
+   ],
+   "dtype": "int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  {
+   "shape": [
+    4,
+    5,
+    6
+   ],
+   "dtype": "int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    2147483645
+   ],
+   "dtype": "int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    2147483646
+   ],
+   "dtype": "int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    2147483647
+   ],
+   "dtype": "int64"
+  },
+  {
+   "shape": [
+    1,
+    2147483646,
+    1
+   ],
+   "dtype": "int64"
+  },
+  {
+   "shape": [
+    2147483646,
+    1,
+    1
+   ],
+   "dtype": "int64"
+  },
+  {
+   "shape": [
+    62,
+    49981,
+    693
+   ],
+   "dtype": "int64"
+  },
+  {
+   "shape": [
+    313,
+    2560,
+    2560
+   ],
+   "dtype": "int32"
+  },
+  {
+   "shape": [
+    313,
+    2620,
+    2620
+   ],
+   "dtype": "int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    4294967294
+   ],
+   "dtype": "int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    4294967295
+   ],
+   "dtype": "int64"
+  },
+  {
+   "shape": [
+    1,
+    99990,
+    99990
+   ],
+   "dtype": "int64"
+  }
+ ],
+ "messages": [
+  {
+   "shape": [
+    0,
+    3,
+    3
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 0 bytes for an array with shape (0, 3, 3) and data type int32"
+  },
+  {
+   "shape": [
+    0,
+    3,
+    3
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 0 bytes for an array with shape (0, 3, 3) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    1
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 4 bytes for an array with shape (1, 1, 1) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    1
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 8 bytes for an array with shape (1, 1, 1) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    255
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 1020 bytes for an array with shape (1, 1, 255) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    255
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 1.99 KiB for an array with shape (1, 1, 255) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    256
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 1.00 KiB for an array with shape (1, 1, 256) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    256
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 2.00 KiB for an array with shape (1, 1, 256) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    257
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 1.00 KiB for an array with shape (1, 1, 257) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    257
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 2.01 KiB for an array with shape (1, 1, 257) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    2559
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 10.0 KiB for an array with shape (1, 1, 2559) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    2559
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 20.0 KiB for an array with shape (1, 1, 2559) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    2561
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 10.0 KiB for an array with shape (1, 1, 2561) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    2561
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 20.0 KiB for an array with shape (1, 1, 2561) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    255,
+    1024
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 1020. KiB for an array with shape (1, 255, 1024) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    255,
+    1024
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 1.99 MiB for an array with shape (1, 255, 1024) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    255873
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 1000. KiB for an array with shape (1, 1, 255873) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    255873
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 1.95 MiB for an array with shape (1, 1, 255873) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    262015
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 1023. KiB for an array with shape (1, 1, 262015) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    262015
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 2.00 MiB for an array with shape (1, 1, 262015) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    262016
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 1.00 MiB for an array with shape (1, 1, 262016) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    262016
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 2.00 MiB for an array with shape (1, 1, 262016) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    262144
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 1.00 MiB for an array with shape (1, 1, 262144) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    1,
+    262144
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 2.00 MiB for an array with shape (1, 1, 262144) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    13,
+    160
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 8.12 KiB for an array with shape (1, 13, 160) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    13,
+    160
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 16.2 KiB for an array with shape (1, 13, 160) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    65,
+    32768
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 8.12 MiB for an array with shape (1, 65, 32768) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    65,
+    32768
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 16.2 MiB for an array with shape (1, 65, 32768) and data type int64"
+  },
+  {
+   "shape": [
+    313,
+    2560,
+    2560
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 7.64 GiB for an array with shape (313, 2560, 2560) and data type int32"
+  },
+  {
+   "shape": [
+    313,
+    2560,
+    2560
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 15.3 GiB for an array with shape (313, 2560, 2560) and data type int64"
+  },
+  {
+   "shape": [
+    313,
+    2620,
+    2620
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 8.00 GiB for an array with shape (313, 2620, 2620) and data type int32"
+  },
+  {
+   "shape": [
+    313,
+    2620,
+    2620
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 16.0 GiB for an array with shape (313, 2620, 2620) and data type int64"
+  },
+  {
+   "shape": [
+    62,
+    49981,
+    693
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 8.00 GiB for an array with shape (62, 49981, 693) and data type int32"
+  },
+  {
+   "shape": [
+    62,
+    49981,
+    693
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 16.0 GiB for an array with shape (62, 49981, 693) and data type int64"
+  },
+  {
+   "shape": [
+    1,
+    99990,
+    99990
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 37.2 GiB for an array with shape (1, 99990, 99990) and data type int32"
+  },
+  {
+   "shape": [
+    1,
+    99990,
+    99990
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 74.5 GiB for an array with shape (1, 99990, 99990) and data type int64"
+  },
+  {
+   "shape": [
+    65,
+    32768,
+    1024
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 8.12 GiB for an array with shape (65, 32768, 1024) and data type int32"
+  },
+  {
+   "shape": [
+    65,
+    32768,
+    1024
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 16.2 GiB for an array with shape (65, 32768, 1024) and data type int64"
+  },
+  {
+   "shape": [
+    32768,
+    32768,
+    32768
+   ],
+   "dtype": "int32",
+   "message": "Unable to allocate 128. TiB for an array with shape (32768, 32768, 32768) and data type int32"
+  },
+  {
+   "shape": [
+    32768,
+    32768,
+    32768
+   ],
+   "dtype": "int64",
+   "message": "Unable to allocate 256. TiB for an array with shape (32768, 32768, 32768) and data type int64"
+  }
+ ],
+ "real_error": {
+  "shape": [
+   131072,
+   131072,
+   131072
+  ],
+  "module": "numpy._core._exceptions",
+  "name": "MemoryError",
+  "bases": [
+   "MemoryError",
+   "Exception",
+   "BaseException",
+   "object"
+  ],
+  "message": "Unable to allocate 16.0 PiB for an array with shape (131072, 131072, 131072) and data type int64"
+ },
+ "labelings": [
+  {
+   "name": "checkerboard_1_11_23",
+   "shape": [
+    1,
+    11,
+    23
+   ],
+   "count": 127,
+   "provisional": 127
+  },
+  {
+   "name": "checkerboard_1_2_127",
+   "shape": [
+    1,
+    2,
+    127
+   ],
+   "count": 127,
+   "provisional": 127
+  },
+  {
+   "name": "checkerboard_3_5_17",
+   "shape": [
+    3,
+    5,
+    17
+   ],
+   "count": 128,
+   "provisional": 128
+  },
+  {
+   "name": "checkerboard_4_8_8",
+   "shape": [
+    4,
+    8,
+    8
+   ],
+   "count": 128,
+   "provisional": 128
+  },
+  {
+   "name": "checkerboard_1_1_257",
+   "shape": [
+    1,
+    1,
+    257
+   ],
+   "count": 129,
+   "provisional": 129
+  },
+  {
+   "name": "checkerboard_9_13_15",
+   "shape": [
+    9,
+    13,
+    15
+   ],
+   "count": 878,
+   "provisional": 878
+  },
+  {
+   "name": "checkerboard_1_1_5000",
+   "shape": [
+    1,
+    1,
+    5000
+   ],
+   "count": 2500,
+   "provisional": 2500
+  },
+  {
+   "name": "joined_last_row",
+   "shape": [
+    1,
+    6,
+    601
+   ],
+   "count": 1,
+   "provisional": 301
+  },
+  {
+   "name": "joined_last_layer",
+   "shape": [
+    3,
+    5,
+    401
+   ],
+   "count": 1,
+   "provisional": 201
+  },
+  {
+   "name": "joined_chain",
+   "shape": [
+    1,
+    170,
+    340
+   ],
+   "count": 1,
+   "provisional": 170
+  },
+  {
+   "name": "joined_tree",
+   "shape": [
+    1,
+    9,
+    601
+   ],
+   "count": 38,
+   "provisional": 301
+  },
+  {
+   "name": "random_0",
+   "shape": [
+    10,
+    20,
+    20
+   ],
+   "count": 278,
+   "provisional": 435
+  },
+  {
+   "name": "random_1",
+   "shape": [
+    6,
+    30,
+    30
+   ],
+   "count": 73,
+   "provisional": 414
+  },
+  {
+   "name": "random_2",
+   "shape": [
+    30,
+    60,
+    60
+   ],
+   "count": 8522,
+   "provisional": 11619
+  },
+  {
+   "name": "line_0_126",
+   "shape": [
+    126,
+    1,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_1_126",
+   "shape": [
+    1,
+    126,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_2_126",
+   "shape": [
+    1,
+    1,
+    126
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_0_127",
+   "shape": [
+    127,
+    1,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_1_127",
+   "shape": [
+    1,
+    127,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_2_127",
+   "shape": [
+    1,
+    1,
+    127
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_0_128",
+   "shape": [
+    128,
+    1,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_1_128",
+   "shape": [
+    1,
+    128,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_2_128",
+   "shape": [
+    1,
+    1,
+    128
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_0_129",
+   "shape": [
+    129,
+    1,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_1_129",
+   "shape": [
+    1,
+    129,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_2_129",
+   "shape": [
+    1,
+    1,
+    129
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_0_300",
+   "shape": [
+    300,
+    1,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_1_300",
+   "shape": [
+    1,
+    300,
+    1
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "line_2_300",
+   "shape": [
+    1,
+    1,
+    300
+   ],
+   "count": 4,
+   "provisional": 4
+  },
+  {
+   "name": "one_far_voxel",
+   "shape": [
+    1,
+    1,
+    300
+   ],
+   "count": 1,
+   "provisional": 1
+  },
+  {
+   "name": "none",
+   "shape": [
+    3,
+    4,
+    5
+   ],
+   "count": 0,
+   "provisional": 0
+  },
+  {
+   "name": "full",
+   "shape": [
+    7,
+    8,
+    9
+   ],
+   "count": 1,
+   "provisional": 1
+  },
+  {
+   "name": "empty_0_3_3",
+   "shape": [
+    0,
+    3,
+    3
+   ],
+   "count": 0,
+   "provisional": 0
+  },
+  {
+   "name": "empty_3_0_3",
+   "shape": [
+    3,
+    0,
+    3
+   ],
+   "count": 0,
+   "provisional": 0
+  },
+  {
+   "name": "empty_3_3_0",
+   "shape": [
+    3,
+    3,
+    0
+   ],
+   "count": 0,
+   "provisional": 0
+  }
+ ],
+ "objects": [
+  {
+   "name": "sparse",
+   "shape": [
+    2,
+    3,
+    150
+   ]
+  },
+  {
+   "name": "negative",
+   "shape": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "zero",
+   "shape": [
+    2,
+    2,
+    2
+   ]
+  }
+ ]
+}
