@@ -88,8 +88,8 @@ test("clear cache from the settings panel, and its statistics in the answer", as
   }>(page, "POST", "/api/system/clear-cache");
   expect(direct.status).toBe("success");
   expect(direct.details.sessions_cleaned).toBeGreaterThanOrEqual(1);
-  expect(direct.deleted_files).toBe(
-    direct.details.registry_cleaned + direct.details.sessions_cleaned + direct.details.output_files_cleaned);
+  // Only files count, and the session had none.
+  expect(direct.deleted_files).toBe(direct.details.registry_cleaned + direct.details.output_files_cleaned);
   expect(direct.message).toBe(`Cache cleared: ${direct.deleted_files} files deleted`);
   // Settings and statistics are not cache.
   const saved = await apiJson<SettingsResponse>(page, "GET", "/api/system/settings");
@@ -105,6 +105,71 @@ test("clear cache from the settings panel, and its statistics in the answer", as
   expect(after.settings.last_lut).toBe("kept");
   const stats = await apiJson<Record<string, number>>(page, "GET", "/api/system/stats");
   expect(stats).toEqual({ calibrations: 0, extractions: 0, conversions: 0 });
+});
+
+/** The size of every file in the real file storage, by path. */
+function storedFiles(page: Page): Promise<Record<string, number>> {
+  return page.evaluate(async () => {
+    const files: Record<string, number> = {};
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle("lumina", { create: true });
+    for await (const [directory, handle] of root.entries()) {
+      for await (const [name, file] of (handle as FileSystemDirectoryHandle).entries()) {
+        files[`${directory}/${name}`] = (await (file as FileSystemFileHandle).getFile()).size;
+      }
+    }
+    return files;
+  });
+}
+
+test("clear cache reports exactly the files that left the storage, with two tabs that write files", async ({ page, context, site }) => {
+  await openApp(page, site);
+  const second = await context.newPage();
+  await openApp(second, site);
+  // Every file has its own size, so that also files that are written and deleted during the cleanup are known.
+  const create = (tab: Page, size: number, query = "") =>
+    apiJson<{ file_id: string }>(tab, "POST", `/api/e2e/files?filename=f.3mf&size=${size}${query}`);
+  const { session_id: session } = await apiJson<{ session_id: string }>(page, "POST", "/api/e2e/session");
+  await create(page, 1001, `&session_id=${session}`);
+  await create(page, 1002, "&ttl=3600");
+  // Without a session, only files with a TTL can be downloaded.
+  const busy = await create(page, 1003, "&ttl=3600");
+  const other = await create(second, 1004, "&ttl=3600");
+  await apiJson(page, "PUT", `/api/e2e/large/kept?text=${"x".repeat(1005)}`);
+  await apiJson(page, "POST", "/api/e2e/library", { "materials/kept/material.json": "{}" });
+  const before = await storedFiles(page);
+  const busyPath = Object.keys(before).find((path) => before[path] === 1003)!;
+  await second.evaluate((path) => new Promise<void>((started) => {
+    void navigator.locks.request(`lumina-file:${path}`, { mode: "shared" }, () => {
+      started();
+      return new Promise(() => undefined);
+    });
+  }), busyPath);
+  const clear = () => apiJson<{ deleted_files: number; freed_bytes: number; message: string }>(
+    page, "POST", "/api/system/clear-cache");
+  const settings = (await apiJson<SettingsResponse>(page, "GET", "/api/system/settings")).settings;
+  const newSizes = Array.from({ length: 12 }, (_, index) => 2000 + index);
+  const [first, next] = await Promise.all([
+    clear(), clear(),
+    ...newSizes.map((size) => create(size % 2 === 0 ? page : second, size)),
+    ...newSizes.map((size) =>
+      apiJson(size % 2 === 0 ? page : second, "POST", "/api/system/settings", { ...settings, last_lut: "kept" })),
+  ]) as Awaited<ReturnType<typeof clear>>[];
+  const last = await clear();
+  const left = new Set(Object.values(await storedFiles(page)));
+  const gone = [...Object.values(before), ...newSizes].filter((size) => !left.has(size));
+  expect(gone).toEqual(expect.arrayContaining([1001, 1002]));
+  expect([...left]).toEqual(expect.arrayContaining([1003, 1004, 1005, ...newSizes.filter((size) => size % 2 === 1)]));
+  const answers = [first, next, last];
+  expect(answers.reduce((sum, answer) => sum + answer.deleted_files, 0)).toBe(gone.length);
+  expect(answers.reduce((sum, answer) => sum + answer.freed_bytes, 0)).toBe(gone.reduce((sum, size) => sum + size, 0));
+  for (const answer of answers) expect(answer.message).toBe(`Cache cleared: ${answer.deleted_files} files deleted`);
+  // Files in use, files of the other tab and user data still work.
+  expect((await api(page, "GET", `/api/files/${busy.file_id}`)).status).toBe(200);
+  expect((await api(second, "GET", `/api/files/${other.file_id}`)).status).toBe(200);
+  expect((await apiJson<{ text: string }>(page, "GET", "/api/e2e/large/kept")).text).toHaveLength(1005);
+  expect((await apiJson<{ text: string }>(page, "GET", "/api/e2e/library?path=materials/kept/material.json")).text).toBe("{}");
+  expect((await apiJson<SettingsResponse>(page, "GET", "/api/system/settings")).settings.last_lut).toBe("kept");
+  await second.close();
 });
 
 test("a browser has no slicer: the answers are those of an environment without one", async ({ page, site }) => {
