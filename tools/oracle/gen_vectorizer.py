@@ -6,8 +6,9 @@ program is from itself: Windows and Linux keep a worker for 20 tasks, so k-means
 later RNG state. ``variants`` has a later run of the same image in one process, if it differs.
 
 Options:
-  --repeat  instead run every image with the default parameters, 5 times each with 1, 2, 8 and
-            18 OpenCV threads, and show whether the results stay the same (nothing is written).
+  --repeat  instead run every image with the default parameters, 5 times each with the default, 1, 2,
+            8 and 18 OpenCV threads, and show whether the results stay the same (nothing is written).
+            This only compares results. gen_vectorizer_large.py --measure shows which threads worked.
 """
 from __future__ import annotations
 
@@ -22,15 +23,48 @@ from pathlib import Path
 OUT_NAME = "vectorizer"
 
 
-def set_threads(threads: int | None) -> int:
-    """Sets the thread count of the wheel's own OpenCV and returns the count in use.
+def wheel_opencv():
+    """The OpenCV core library that the wheel uses, for cv::setNumThreads. Only for measurements.
 
-    The wheel does not read OPENCV_FOR_THREADS_NUM: OpenCV only uses it after setNumThreads(-1).
+    Checks with dyld that exactly one libopencv_core is loaded, that _core loaded it before ctypes did,
+    and that the function ctypes finds is inside that image.
     """
     import ctypes
+    import os
     import neroued_vectorizer as nv
 
-    core = ctypes.CDLL(str(Path(nv.__file__).parent / ".dylibs" / "libopencv_core.4.13.0.dylib"))
+    libc = ctypes.CDLL(None)
+    libc._dyld_get_image_name.restype = ctypes.c_char_p
+    libc._dyld_get_image_header.restype = ctypes.c_void_p
+
+    def loaded() -> list[tuple[str, int]]:
+        images = ((libc._dyld_get_image_name(i), libc._dyld_get_image_header(i))
+                  for i in range(libc._dyld_image_count()))
+        return [(os.path.realpath(name.decode()), base) for name, base in images
+                if name and b"libopencv_core" in name]
+
+    path = os.path.realpath(Path(nv.__file__).parent / ".dylibs" / "libopencv_core.4.13.0.dylib")
+    before = loaded()
+    core = ctypes.CDLL(path)
+    assert len(before) == 1 and before[0][0] == path and loaded() == before, (before, loaded())
+
+    class DlInfo(ctypes.Structure):
+        _fields_ = [("name", ctypes.c_char_p), ("base", ctypes.c_void_p),
+                    ("symbol", ctypes.c_char_p), ("address", ctypes.c_void_p)]
+
+    info = DlInfo()
+    function = ctypes.cast(core._ZN2cv13setNumThreadsEi, ctypes.c_void_p)
+    assert libc.dladdr(function, ctypes.byref(info)) and info.base == before[0][1]
+    return core
+
+
+def set_threads(threads: int | None) -> int:
+    """Sets the thread count of the wheel's OpenCV and returns the count it reports.
+
+    The wheel does not read OPENCV_FOR_THREADS_NUM: OpenCV only uses it after setNumThreads(-1). The
+    reported count is only a setting. gen_vectorizer_large.py measures what the threads really do.
+    """
+    core = wheel_opencv()
     if threads is not None:
         core._ZN2cv13setNumThreadsEi(threads)
     actual = core._ZN2cv13getNumThreadsEv()
@@ -247,7 +281,7 @@ def main() -> None:
                 expected = run(path, {})["1"]
                 same = {
                     threads: all(run(path, {}, threads=threads)["1"] == expected for _ in range(5))
-                    for threads in (1, 2, 8, 18)
+                    for threads in (None, 1, 2, 8, 18)
                 }
                 print(name, same, flush=True)
             return

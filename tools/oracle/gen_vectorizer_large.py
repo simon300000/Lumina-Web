@@ -1,20 +1,29 @@
-"""Large vectorizer cases for tests/local-data/vectorizer-large (not in Git).
+"""Large vectorizer cases.
+
+The images go to tests/local-data/vectorizer-large (not in Git). Their hashes, the parameters and the
+wheel's results go to tests/fixtures/vectorizer-large/cases.json, so that vectorizer_large.test.ts
+notices missing or different data.
 
 * ``earlier``: every case that was removed from, or made smaller in, gen_vectorizer.py to keep the
   committed data small: the sizes and parameters of cb4de66e, d11e44f1, 3bb754d7 and the versions
   between them.
-* ``bench``: smooth images for the time budget in tests/fixtures/tolerances.json. 1400x1400 with 256
-  colors is the slowest known case (k-means on every pixel).
+* ``bench``: images for time measurements. 1400x1400 with 256 colors is the slowest known case for its
+  size (k-means on every pixel).
 * ``complex``: noise, checkerboards and many holes, for the memory that depends on the contours.
 
-The wheel runs in a new process every time, like the macOS desktop worker. ``bench`` cases run
-3 times each with the default, 18 and 1 OpenCV threads, and the fastest is kept. A setting is not
-proof: cpu_s counts every thread of the process, and os_threads_* are the native threads before the
-call and their highest number during it. ``one_thread_confirmed`` is only true if the wheel started no
-threads and cpu_s is not above wall_s. ``stages`` has the times of the wheel's own log lines, from
-one more run with debug logging. Times measured while the computer is busy are only a first result.
-
-Usage: run.sh python gen_vectorizer_large.py [earlier|bench|complex]... [--case=<name>]
+Usage:
+  run.sh python gen_vectorizer_large.py
+      Writes everything. The wheel runs in a new process for each case, like the macOS desktop worker.
+  run.sh python gen_vectorizer_large.py --measure=<case> --threads=<number or default> --mode=<mode>
+      One run in a new process. Prints one line: MEASURE {json}. tools/bench/vectorizer.mjs uses it to
+      run the wheel and the Web version in turns. Setting a thread count does not prove that it
+      works, and a busy computer can hide parallel work in the total times, so there are three modes:
+      time   wall_s; cpu_s of the whole process; and other_cpu_s, which is cpu_s minus the CPU time of
+             the calling thread. other_cpu_s is clearly above 0 when other threads did work. Nothing
+             else runs during this time. Compare it with the default thread count.
+      count  the highest number of native threads, sampled every 2 ms. The sampler uses CPU time, so
+             its times do not count. Threads that live for less than 2 ms can be missed.
+      debug  the times of the wheel's own log lines.
 """
 from __future__ import annotations
 
@@ -43,63 +52,70 @@ def native_threads() -> int:
 
 
 def worker() -> None:
+    import os
     import resource
     import threading
     import numpy as np
     import neroued_vectorizer as nv
-
     from gen_vectorizer import set_threads
 
     job = json.loads(sys.stdin.read())
-    threads = set_threads(job["threads"])
-    if job["debug"]:
+    reported = set_threads(job["threads"])
+    if job["mode"] == "debug":
         nv.set_log_level("debug")
     image = np.load(job["image"])
     config = nv.VectorizerConfig()
     for key, value in job["params"].items():
         assert hasattr(config, key), key
         setattr(config, key, value)
-    usage = lambda: resource.getrusage(resource.RUSAGE_SELF)
-    # The wheel releases the GIL while it works. The sampling thread itself is counted in both numbers.
-    done, highest = threading.Event(), [0]
 
-    def sample() -> None:
-        while not done.wait(0.02):
-            highest[0] = max(highest[0], native_threads())
+    out = {"mode": job["mode"], "threads_setting": job["threads"], "threads_reported": reported,
+           "load": [round(v, 2) for v in os.getloadavg()]}
+    if job["mode"] == "count":
+        done, highest = threading.Event(), [0]
 
-    sampler = threading.Thread(target=sample)
-    sampler.start()
-    threads_before = native_threads()
-    before, wall = usage(), time.perf_counter()
-    r = nv.vectorize(image, config)
-    wall, after = time.perf_counter() - wall, usage()
-    highest[0] = max(highest[0], native_threads())
-    done.set()
-    sampler.join()
-    Path(job["out"] + ".svg").write_text(r.svg_content, encoding="utf-8")
-    Path(job["out"] + ".json").write_text(json.dumps({
+        def sample() -> None:
+            while not done.wait(0.002):
+                highest[0] = max(highest[0], native_threads())
+
+        sampler = threading.Thread(target=sample)
+        sampler.start()
+        out["os_threads_before"] = native_threads()  # includes the sampler
+        r = nv.vectorize(image, config)  # releases the GIL
+        highest[0] = max(highest[0], native_threads())
+        done.set()
+        sampler.join()
+        out["os_threads_highest"] = highest[0]
+    else:
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss  # bytes on macOS
+        process, thread, wall = time.process_time(), time.thread_time(), time.perf_counter()
+        r = nv.vectorize(image, config)
+        wall = time.perf_counter() - wall
+        thread, process = time.thread_time() - thread, time.process_time() - process
+        out.update(wall_s=round(wall, 4), cpu_s=round(process, 4), other_cpu_s=round(process - thread, 4),
+                   # The peak since the process started, minus the peak before the call.
+                   peak_rss_increase_mib=round((resource.getrusage(resource.RUSAGE_SELF).ru_maxrss - rss) / 2**20, 1))
+    out["expected"] = {
         "width": r.width, "height": r.height, "num_shapes": r.num_shapes,
         "num_colors": r.resolved_num_colors,
         "palette": ["#%02x%02x%02x" % tuple(c.to_rgb255()) for c in r.palette],
-        "threads": threads, "wall_s": wall,
-        "os_threads_before": threads_before, "os_threads_highest": highest[0],
-        "cpu_s": after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
-        # Bytes on macOS. The peak since the process started, minus the peak before the call.
-        "peak_rss_increase": after.ru_maxrss - before.ru_maxrss,
-    }), encoding="utf-8")
+    }
+    out["svg_sha256"] = hashlib.sha256(r.svg_content.encode()).hexdigest()
+    out["svg_bytes"] = len(r.svg_content.encode())
+    Path(job["out"]).write_text(json.dumps(out), encoding="utf-8")
 
 
-if "--worker" in sys.argv:
+if __name__ == "__main__" and "--worker" in sys.argv:
     worker()
     raise SystemExit
 
 import numpy as np
 
 import gen_vectorizer as base
-from oracle_common import DATA, LOCAL
+from oracle_common import DATA, FIXTURES, LOCAL, sha256_file
 
 OUT = LOCAL / "vectorizer-large"
-RESULT_FIELDS = ("width", "height", "num_shapes", "num_colors", "palette")
+CASES = FIXTURES / "vectorizer-large" / "cases.json"
 
 
 def plain(w: int, h: int, channels: int = 3) -> np.ndarray:
@@ -204,7 +220,7 @@ def cases() -> list[dict]:
 
 
 def stages(log: str) -> list[dict]:
-    """The time of each log line, in seconds after the first one. Lines for each label or mask are left out."""
+    """The time of each log line, in seconds after the first one, without lines for each label or mask."""
     out: list[dict] = []
     first = None
     for h, m, s, text in re.findall(r"\[[\d-]+ (\d+):(\d+):([\d.]+)\] \[\w+\] (.*)", log):
@@ -216,62 +232,48 @@ def stages(log: str) -> list[dict]:
     return out
 
 
-def run(image: Path, params: dict, threads: int | None, debug: bool = False) -> tuple[dict, str, str]:
-    """One run in a new process: result, SVG and log."""
-    out = DATA / "large-result"
+def image_path(name: str) -> Path:
+    path = OUT / f"{name}.npy"
+    if not path.exists():
+        OUT.mkdir(parents=True, exist_ok=True)
+        np.save(path, IMAGES[name]())
+    return path
+
+
+def run(case: dict, threads: int | None = None, mode: str = "time") -> dict:
+    """One run in a new process."""
+    out = DATA / "large-result.json"
+    out.unlink(missing_ok=True)
     done = subprocess.run(
         [sys.executable, __file__, "--worker"], check=True, capture_output=True, text=True,
-        input=json.dumps({"image": str(image), "params": params, "out": str(out), "threads": threads,
-                          "debug": debug}),
+        input=json.dumps({"image": str(image_path(case["image"])), "params": case["params"],
+                          "out": str(out), "threads": threads, "mode": mode}),
     )
-    result = json.loads(Path(f"{out}.json").read_text(encoding="utf-8"))
-    return result, Path(f"{out}.svg").read_text(encoding="utf-8"), done.stdout
+    result = json.loads(out.read_text(encoding="utf-8"))
+    if mode == "debug":
+        result["stages"] = stages(done.stdout)
+    return result
 
 
 def main() -> None:
-    groups = [a for a in sys.argv[1:] if not a.startswith("--")] or ["earlier", "bench", "complex"]
-    only = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--case=")), None)
-    OUT.mkdir(parents=True, exist_ok=True)
+    options = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
+    if "measure" in options:
+        case = next(c for c in cases() if c["name"] == options["measure"])
+        threads = None if options["threads"] == "default" else int(options["threads"])
+        print("MEASURE", json.dumps({"name": case["name"], **run(case, threads, options["mode"])}))
+        return
+
+    out = []
     for case in cases():
-        if case["group"] not in groups or (only and case["name"] != only):
-            continue
-        image = OUT / f"{case['image']}.npy"
-        if not image.exists():
-            np.save(image, IMAGES[case["image"]]())
-        timing = {}
-        svgs = set()
-        for label, threads in (("one_thread", 1), ("18_threads", 18), ("default_threads", None)):
-            if case["group"] == "bench":
-                runs = [run(image, case["params"], threads) for _ in range(3)]
-            elif threads is None:
-                runs = [run(image, case["params"], None)]
-            else:
-                continue
-            svgs |= {svg for _, svg, _ in runs}
-            result, svg, _ = min(runs, key=lambda r: r[0]["wall_s"])
-            if case["group"] == "bench":
-                log = run(image, case["params"], threads, debug=True)[2]
-            timing[label] = {
-                "threads_setting": threads, "threads_reported": result["threads"],
-                "os_threads_before": result["os_threads_before"],
-                "os_threads_highest": max(r["os_threads_highest"] for r, _, _ in runs), "wall_s": round(result["wall_s"], 3), "cpu_s": round(result["cpu_s"], 3),
-                "all_wall_s": [round(r["wall_s"], 3) for r, _, _ in runs],
-                "peak_rss_increase_mib": round(max(r["peak_rss_increase"] for r, _, _ in runs) / 2**20),
-                **({"stages": stages(log)} if case["group"] == "bench" else {}),
-            }
-            if threads == 1:
-                timing[label]["one_thread_confirmed"] = all(
-                    r["os_threads_highest"] == r["os_threads_before"] and r["cpu_s"] <= r["wall_s"] * 1.03
-                    for r, _, _ in runs)
-        assert len(svgs) == 1, f"{case['name']}: the wheel's results differ"
-        (OUT / f"{case['name']}.svg").write_text(svg, encoding="utf-8")
-        (OUT / f"{case['name']}.json").write_text(json.dumps({
-            **case, "expected": {k: result[k] for k in RESULT_FIELDS},
-            "svg_sha256": hashlib.sha256(svg.encode()).hexdigest(), "upstream": timing,
-        }, indent=1), encoding="utf-8")
-        print(case["name"], result["num_shapes"], len(svg),
-              {k: (v["wall_s"], v["cpu_s"], f'{v["os_threads_before"]}->{v["os_threads_highest"]}',
-                   v["peak_rss_increase_mib"], v.get("one_thread_confirmed")) for k, v in timing.items()}, flush=True)
+        result = run(case)
+        out.append({**case, "image_sha256": sha256_file(image_path(case["image"])),
+                    "expected": result["expected"], "svg_bytes": result["svg_bytes"],
+                    "svg_sha256": result["svg_sha256"],
+                    "upstream_peak_rss_increase_mib": result["peak_rss_increase_mib"]})
+        print(case["name"], result["expected"]["num_shapes"], result["svg_bytes"], result["wall_s"],
+              result["peak_rss_increase_mib"], flush=True)
+    CASES.parent.mkdir(parents=True, exist_ok=True)
+    CASES.write_text("[\n" + ",\n".join(json.dumps(c) for c in out) + "\n]\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
