@@ -1,0 +1,27 @@
+{
+ "groups": {
+  "special": 27436,
+  "cancel": 1600,
+  "cancel_tiny": 3200,
+  "ties": 6000,
+  "overflow": 480
+ },
+ "formulas": {
+  "any": {
+   "count": 200000,
+   "sha256": "7861b31b88da8b93f8aa91331b4e1059713fb555c2664fa3aed6fdcc1ab430d3"
+  },
+  "near": {
+   "count": 200000,
+   "sha256": "77d775ca66b8ab3356214342fb5825fada7153266d1335a37829d2dd7bf86717"
+  },
+  "tiny": {
+   "count": 200000,
+   "sha256": "6d7acb0f716f2e39184a5392b47965d9d9cdba6769521aa2e8a909ae8f874b83"
+  },
+  "huge": {
+   "count": 200000,
+   "sha256": "2406061176b6c515c635632cc7ef56a6955dbadc56c0aabc0a0aaefbfbb7a65b"
+  }
+ }
+}
