@@ -109,6 +109,8 @@ if [ "$(cat "$deps/opencv-install/.complete" 2>/dev/null || true)" != "$stamp" ]
     -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_DOCS=OFF -DBUILD_opencv_apps=OFF \
     -DBUILD_opencv_js=OFF -DBUILD_JAVA=OFF -DBUILD_opencv_python3=OFF -DBUILD_ZLIB=OFF -DWITH_AVFOUNDATION=OFF \
     > "$deps/opencv-configure.log"
+  # The text of getBuildInformation() contains local paths.
+  echo '"OpenCV 4.13.0, built for Lumina-Web\n"' > "$deps/opencv/modules/core/version_string.inc"
   cmake --build "$deps/opencv" -j "$jobs" > "$deps/opencv-build.log"
   cmake --install "$deps/opencv" > "$deps/opencv-install.log"
 
