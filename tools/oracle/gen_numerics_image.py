@@ -758,6 +758,26 @@ def make_lab() -> None:
         basic_tags(17, 13, (8,) * 3, 8, compression=8), [zlib.compress(noise((13, 17, 3)).tobytes())]))
 
 
+def make_regressions() -> None:
+    """Header errors that random changes to the other files found in earlier versions of the port."""
+    data = files["jpeg_gray_prog"].tobytes()
+    at = data.index(b"\xff\xc2")
+    add("jpeg_scan_before_frame", data[:at] + data[data.index(b"\xff\xda"):], full=False)
+    # XResolution as bytes or text, which Pillow indexes
+    small = Image.fromarray(photo(9, 14))
+    for name, kind, value in [
+        ("byte1", 1, b"\x07"), ("byte2", 1, b"\x07\x02"), ("byte_zero", 1, b"\x07\0"), ("text0", 2, b"\0"),
+        ("text1", 2, b"7"), ("text2", 2, b"72"), ("text_letter", 2, b"x"), ("undefined", 7, b"\x07"),
+    ]:
+        entries = struct.pack("<HHL4s", 0x011A, kind, len(value), value) + struct.pack("<HHLHH", 0x0128, 3, 1, 3, 0)
+        exif = b"Exif\0\0II*\0" + struct.pack("<LH", 8, 2) + entries + bytes(4)
+        jpeg = encoded(small, "JPEG")
+        at = jpeg.index(b"\xff\xe0")
+        app1 = b"\xff\xe1" + struct.pack(">H", len(exif) + 2) + exif
+        add(f"jpeg_resolution_{name}", jpeg[:at] + app1 + jpeg[at + 18:], full=False)
+    add("bmp_rle8_palette", bmp(11, 5, 8, b"\5\1\0\1", compression=1, palette=noise((300, 4)).tobytes(), colors=300))
+
+
 def make_other() -> None:
     for name, data in {
         "empty": b"", "short": b"B", "text": b"this is not an image file", "zeros": bytes(64),
@@ -1034,6 +1054,7 @@ def main() -> None:
     make_draw()
     make_text()
     make_lab()
+    make_regressions()
     save_npz(OUT / "files.npz", **files)
     save_json(OUT / "decode.json", decode)
     save_npz(OUT / "arrays.npz", **arrays)

@@ -42537,5 +42537,323 @@
     "cannot write mode LAB as PNG"
    ]
   }
+ },
+ {
+  "file": "jpeg_scan_before_frame",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "file": "jpeg_resolution_byte1",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "file": "jpeg_resolution_byte2",
+  "open": {
+   "format": "JPEG",
+   "mode": "RGB",
+   "size": [
+    14,
+    9
+   ],
+   "info": {
+    "dpi": [
+     8.89,
+     8.89
+    ],
+    "exif": {
+     "bytes": 44,
+     "sha256": "7e49607d82256891a9a6d071"
+    }
+   }
+  },
+  "load": [
+   "RGB",
+   14,
+   9,
+   "85748637dd74200a951e040c",
+   {
+    "dpi": [
+     8.89,
+     8.89
+    ],
+    "exif": {
+     "bytes": 44,
+     "sha256": "7e49607d82256891a9a6d071"
+    }
+   }
+  ],
+  "verify": null
+ },
+ {
+  "file": "jpeg_resolution_byte_zero",
+  "open": {
+   "format": "JPEG",
+   "mode": "RGB",
+   "size": [
+    14,
+    9
+   ],
+   "info": {
+    "dpi": [
+     72,
+     72
+    ],
+    "exif": {
+     "bytes": 44,
+     "sha256": "9df9c76210a4dedd565d4ba3"
+    }
+   }
+  },
+  "load": [
+   "RGB",
+   14,
+   9,
+   "85748637dd74200a951e040c",
+   {
+    "dpi": [
+     72,
+     72
+    ],
+    "exif": {
+     "bytes": 44,
+     "sha256": "9df9c76210a4dedd565d4ba3"
+    }
+   }
+  ],
+  "verify": null
+ },
+ {
+  "file": "jpeg_resolution_text0",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "file": "jpeg_resolution_text1",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "file": "jpeg_resolution_text2",
+  "open": {
+   "format": "JPEG",
+   "mode": "RGB",
+   "size": [
+    14,
+    9
+   ],
+   "info": {
+    "dpi": [
+     72,
+     72
+    ],
+    "exif": {
+     "bytes": 44,
+     "sha256": "25bbc153de52159cf2600364"
+    }
+   }
+  },
+  "load": [
+   "RGB",
+   14,
+   9,
+   "85748637dd74200a951e040c",
+   {
+    "dpi": [
+     72,
+     72
+    ],
+    "exif": {
+     "bytes": 44,
+     "sha256": "25bbc153de52159cf2600364"
+    }
+   }
+  ],
+  "verify": null
+ },
+ {
+  "file": "jpeg_resolution_text_letter",
+  "open": {
+   "format": "JPEG",
+   "mode": "RGB",
+   "size": [
+    14,
+    9
+   ],
+   "info": {
+    "dpi": [
+     72,
+     72
+    ],
+    "exif": {
+     "bytes": 44,
+     "sha256": "0ef8698c8cc1db7c944a421b"
+    }
+   }
+  },
+  "load": [
+   "RGB",
+   14,
+   9,
+   "85748637dd74200a951e040c",
+   {
+    "dpi": [
+     72,
+     72
+    ],
+    "exif": {
+     "bytes": 44,
+     "sha256": "0ef8698c8cc1db7c944a421b"
+    }
+   }
+  ],
+  "verify": null
+ },
+ {
+  "file": "jpeg_resolution_undefined",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "file": "bmp_rle8_palette",
+  "open": {
+   "format": "BMP",
+   "mode": "P",
+   "size": [
+    11,
+    5
+   ],
+   "info": {
+    "compression": 1,
+    "dpi": [
+     96.01194815354799,
+     96.01194815354799
+    ]
+   }
+  },
+  "load": {
+   "error": [
+    "ValueError",
+    "invalid palette size"
+   ]
+  },
+  "verify": null,
+  "RGB": {
+   "error": [
+    "ValueError",
+    "invalid palette size"
+   ]
+  },
+  "RGBA": {
+   "error": [
+    "ValueError",
+    "invalid palette size"
+   ]
+  },
+  "L": {
+   "error": [
+    "ValueError",
+    "invalid palette size"
+   ]
+  },
+  "transpose": {
+   "error": [
+    "ValueError",
+    "invalid palette size"
+   ]
+  },
+  "png": {
+   "error": [
+    "ValueError",
+    "invalid palette size"
+   ]
+  },
+  "crop": {
+   "error": [
+    "ValueError",
+    "invalid palette size"
+   ]
+  }
  }
 ]
