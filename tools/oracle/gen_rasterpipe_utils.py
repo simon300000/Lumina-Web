@@ -763,6 +763,107 @@ def p05() -> None:
     run_step("p05.run", "after p04, nothing solid", p05_palette_extraction, chained)
 
 
+# ---------------------------------------------------------------------------------------------- casts
+# Added after the first version, for tests/fixtures/rasterpipe/utils/casts.json. cases.json is not changed.
+# An image that is not uint8 goes through np.asarray(x, dtype=np.uint8) in P04 (original_matched_rgb and
+# height_identity_rgb) and in extract_color_palette, and through preview_rgba[mask, :3] = matched_rgb[mask]
+# in P04. Casts of NaN, infinities and values out of range are undefined in C, so the reference is what
+# NumPy does on THIS machine (macOS arm64, the oracle's NumPy). It must not be taken for x86.
+CAST_INTS = {
+    "uint8": [0, 1, 127, 128, 254, 255],
+    "int8": [-128, -127, -1, 0, 1, 127],
+    "uint16": [0, 1, 255, 256, 257, 65535],
+    "int16": [-32768, -257, -256, -255, -129, -1, 0, 255, 256, 257, 32767],
+    "uint32": [0, 255, 256, 65535, 65536, 2**31, 2**32 - 256, 2**32 - 1],
+    "int32": [-(2**31), -65537, -257, -256, -1, 0, 255, 256, 65536, 2**31 - 1],
+    "uint64": [0, 255, 256, 2**32, 2**32 + 5, 2**63, 2**64 - 256, 2**64 - 1],
+    "int64": [-(2**63), -(2**40) - 1, -257, -1, 0, 255, 256, 2**32, 2**32 + 5, 2**40 + 7, 2**63 - 1],
+}
+CAST_FLOATS = [0.0, -0.0, 0.5, 0.99, 1.0, 1.5, 2.5, 127.5, 254.9, 255.0, 255.5, 255.99, 256.0, 256.5, 257.0, 300.7,
+               511.9, -0.5, -0.99, -1.0, -1.5, -1.9, -2.0, -127.9, -128.0, -129.0, -255.0, -256.0, -300.5, 65535.0,
+               65536.0, 1e5, -1e5, 2147483647.0, 2147483648.0, -2147483648.0, -2147483649.0, 4294967295.0,
+               4294967296.0, 4294967297.0, 1e10, -1e10, 1e19, -1e19, 3e38, float("nan"), float("inf"), float("-inf")]
+
+
+def enc2(value: Any) -> Any:
+    """enc() that also writes the NaN and infinities in float arrays."""
+    if isinstance(value, np.ndarray):
+        data = value.ravel()
+        data = data.astype(np.uint8) if data.dtype == np.bool_ else data
+        items = data.tolist()
+        if data.dtype.kind == "f":
+            items = [x if math.isfinite(x) else {"$float": str(x)} for x in items]
+        return {"$array": {"dtype": value.dtype.name, "shape": list(value.shape), "data": items}}
+    if isinstance(value, (list, tuple)):
+        return [enc2(v) for v in value]
+    if isinstance(value, dict):
+        return {"$dict": [[k, enc2(v)] for k, v in value.items()]}
+    return enc(value)
+
+
+def cast_image(dtype: str) -> np.ndarray:
+    values = CAST_INTS.get(dtype, CAST_FLOATS)
+    values = values + [values[-1]] * (-len(values) % 3)
+    return np.array(values, dtype=dtype).reshape(1, len(values) // 3, 3)
+
+
+def cast_case(name: str, module: Any, ctx: dict[str, Any], fn: str) -> None:
+    import warnings
+
+    before = pool("in", ctx)
+    case: dict[str, Any] = {"fn": fn, "name": name, "args": [enc2(ctx)]}
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        try:
+            result = module.run(ctx) if hasattr(module, "run") else module(ctx)
+        except Exception as error:
+            case["error"] = {"type": type(error).__name__, "message": str(error)}
+            case["args_after"] = enc2(ctx)
+        else:
+            if fn == "p04.run":
+                result["_preview_timings"] = {k: SECONDS for k in result["_preview_timings"]}
+                after = pool("out", {"preview_rgba": result["preview_rgba"]})
+                after.update(pool("cache", result["cache"]))
+                case["identity"] = groups({**before, **after})
+            case["result"] = enc2(result)
+    case["warnings"] = sorted({f"{w.category.__name__}: {w.message}" for w in caught})
+    cases_cast.append(case)
+
+
+cases_cast: list[dict[str, Any]] = []
+
+
+def casts() -> None:
+    for dtype in [*CAST_INTS, "float32", "float64"]:
+        image_ = cast_image(dtype)
+        k = image_.shape[1]
+        small = np.random.default_rng(1).integers(0, 256, (1, k, 3), dtype=np.uint8)
+        base = dict(material_matrix=np.zeros((1, k, 5), np.int32), mask_solid=np.ones((1, k), bool),
+                    target_w=k, target_h=1, target_width_mm=60.0, color_conf={"n": 1}, color_mode="m", quantize_colors=4)
+        cast_case(f"p04 matched_rgb {dtype}", p04_cache_building, {"matched_rgb": image_, **base}, "p04.run")
+        cast_case(f"p04 original_matched_rgb {dtype}", p04_cache_building,
+                  {"matched_rgb": small, "original_matched_rgb": image_, **base}, "p04.run")
+        cast_case(f"p04 height_identity_rgb {dtype}", p04_cache_building,
+                  {"matched_rgb": small, "height_identity_rgb": image_, **base}, "p04.run")
+        cast_case(f"palette {dtype}", pipeline_utils.extract_color_palette,
+                  {"matched_rgb": image_, "mask_solid": np.ones((1, k), bool)}, "extract_color_palette")
+        # Only a part of the image is solid: the other pixels are not cast to the preview.
+        half = np.zeros((1, k), bool)
+        half[:, ::2] = True
+        cast_case(f"p04 half solid {dtype}", p04_cache_building, {"matched_rgb": image_, **{**base, "mask_solid": half}}, "p04.run")
+        cast_case(f"palette half solid {dtype}", pipeline_utils.extract_color_palette,
+                  {"matched_rgb": image_, "mask_solid": half}, "extract_color_palette")
+    # Shapes of the other dimensions with a float image: three channels are the only ones the product has.
+    f = np.arange(12, dtype=np.float32).reshape(2, 2, 3) * 30.5
+    cast_case("p04 float32 2x2", p04_cache_building,
+              dict(matched_rgb=f, material_matrix=np.zeros((2, 2, 5), np.int32), mask_solid=np.array([[1, 0], [1, 1]], bool),
+                   target_w=2, target_h=2, target_width_mm=60.0, color_conf={}, color_mode="m", quantize_colors=4), "p04.run")
+    OUT.mkdir(parents=True, exist_ok=True)
+    lines = ",\n".join(json.dumps(case, ensure_ascii=False, allow_nan=False) for case in cases_cast)
+    (OUT / "casts.json").write_text(f'{{"seconds": {json.dumps(SECONDS)}, "cases": [\n{lines}\n]}}\n', encoding="utf-8")
+    print(len(cases_cast), "cast cases")
+
+
 def main() -> None:
     colours()
     heights()
@@ -777,6 +878,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     lines = ",\n".join(json.dumps(case, ensure_ascii=False, allow_nan=False) for case in cases)
     (OUT / "cases.json").write_text(f'{{"seconds": {json.dumps(SECONDS)}, "cases": [\n{lines}\n]}}\n', encoding="utf-8")
+    casts()
     write_manifest(OUT, source="Upstream ec3df716 results for synthetic input", license="AGPL-3.0-only")
     print(len(cases), "cases,", (OUT / "cases.json").stat().st_size, "bytes")
 

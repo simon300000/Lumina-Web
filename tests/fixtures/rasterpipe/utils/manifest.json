@@ -6,6 +6,10 @@
   "cases.json": {
    "bytes": 1865824,
    "sha256": "9a455e55a22716c83ca0951ab90dbe6131835920539f64f7b2751fc893caae69"
+  },
+  "casts.json": {
+   "bytes": 185950,
+   "sha256": "4bbb31b0dce80fb6dc30f3476e2889b3cb0e5edadedefc5e422c23600cc239bb"
   }
  }
 }

@@ -17,12 +17,18 @@ export interface Case {
   alias?: string[][];
   identity?: string[][];
   args_after?: unknown;
+  warnings?: string[];
 }
 
-const url = new URL("../../../tests/fixtures/rasterpipe/utils/cases.json", import.meta.url);
-const reference = pyJsonLoads(readFileSync(url, "utf8")) as unknown as { seconds: string; cases: Case[] };
+function load(file: string): { seconds: string; cases: Case[] } {
+  const url = new URL(`../../../tests/fixtures/rasterpipe/utils/${file}`, import.meta.url);
+  return pyJsonLoads(readFileSync(url, "utf8")) as unknown as { seconds: string; cases: Case[] };
+}
+const reference = load("cases.json");
 export const SECONDS = reference.seconds;
 export const cases = reference.cases;
+/** Added later: images that are not uint8. cases.json was not changed. */
+export const castCases = load("casts.json").cases;
 
 /** A NumPy array in the reference: the dtype is kept, because TypeScript images cannot say "bool". */
 export class Nd {
@@ -52,7 +58,9 @@ export function expected(value: any): any {
   if (isTagged(value, "$float")) return SPECIAL[value.$float];
   if (isTagged(value, "$array")) {
     const { dtype, shape, data } = value.$array;
-    const items = dtype === "int64" || dtype === "uint64" ? data.map((x: any) => BigInt(x)) : data.map(Number);
+    // Float arrays in casts.json can hold NaN and infinities as {"$float"}.
+    const one = (x: any) => (isTagged(x, "$float") ? SPECIAL[x.$float] : x);
+    const items = dtype === "int64" || dtype === "uint64" ? data.map((x: any) => BigInt(x)) : data.map((x: any) => Number(one(x)));
     return new Nd(dtype, shape, TYPES[dtype].from(items));
   }
   if (isTagged(value, "$dict")) return new Map(value.$dict.map(([k, v]: [string, any]) => [k, expected(v)]));
@@ -67,7 +75,10 @@ export function input(value: any, key = ""): any {
   if (isTagged(value, "$array")) {
     const nd = expected(value) as Nd;
     if (nd.shape.length === 1) return nd.data;
-    if (MATERIAL_KEYS.has(key)) return { dtype: nd.dtype, shape: [...nd.shape], data: nd.data };
+    // Material matrices, and images that are not uint8, are { dtype, shape, data }: the dtype is the field.
+    if (MATERIAL_KEYS.has(key) || (nd.dtype !== "uint8" && nd.dtype !== "bool")) {
+      return { dtype: nd.dtype, shape: [...nd.shape], data: nd.data };
+    }
     const [height, width, channels = 1] = nd.shape;
     return { data: nd.data, height, width, channels };
   }
