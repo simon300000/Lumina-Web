@@ -25,8 +25,11 @@ export interface VectorizerImage {
   width: number;
   height: number;
   channels: 1 | 3 | 4;
-  data: Uint8Array | Uint8ClampedArray | Uint16Array;
+  data: Uint8Array | Int8Array | Uint16Array | Int16Array | Int32Array | Float32Array | Float64Array;
 }
+
+/** The index is the OpenCV depth (CV_8U, CV_8S, ...). */
+const DEPTHS = [Uint8Array, Int8Array, Uint16Array, Int16Array, Int32Array, Float32Array, Float64Array];
 
 export interface VectorizerResult {
   svg_content: string;
@@ -170,11 +173,12 @@ export class VectorizerJob {
   static create(module: VectorizerModule, image: VectorizerImage): VectorizerJob {
     const { width, height, channels, data } = image;
     if (data.length !== width * height * channels) throw new ValueError("Image data does not match its size");
+    const depth = DEPTHS.findIndex((type) => data instanceof type);
     const bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
     const rowBytes = width * channels * data.BYTES_PER_ELEMENT;
     const blockRows = Math.max(1, Math.min(height, Math.floor(ROW_BLOCK_BYTES / rowBytes)));
 
-    const pointer = module._nv_create(width, height, channels, data.BYTES_PER_ELEMENT * 8);
+    const pointer = module._nv_create(width, height, channels, depth);
     if (pointer === 0) throw new RuntimeError(module.UTF8ToString(module._nv_error()));
     const job = new VectorizerJob(module, pointer, width, height);
     try {

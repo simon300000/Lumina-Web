@@ -17,6 +17,7 @@ import { serveFile } from "./file_response";
 import { router as e2eRouter } from "./routers/e2e";
 import { router as healthRouter } from "./routers/health";
 import { router as sessionRouter } from "./routers/session";
+import { router as vectorizerRouter } from "./routers/vectorizer";
 import { type LogExtra, getLogger } from "./structured_logging";
 
 const log = getLogger("api.app");
@@ -114,6 +115,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 const ROUTERS: APIRouter[] = [
   healthRouter,
   sessionRouter,
+  vectorizerRouter,
   appRouter,
   ...(__LUMINA_E2E__ ? [e2eRouter] : []),
 ];

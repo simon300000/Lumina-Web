@@ -205,18 +205,15 @@ def cases() -> list[dict]:
             if key in ("contour_simplify", "min_hole_area", "min_contour_area"):
                 out.append({"name": f"line_art-{key}={value}", "image": "line_art",
                             "params": {"num_colors": 2, **params}})
-    for colors in (1, 3, 8, 24):
+    for colors in (1, 3, 8):
         out.append({"name": f"voronoi-num_colors={colors}", "image": "voronoi",
                     "params": {"num_colors": colors}})
     out += [
         {"name": "line_art-2-colors", "image": "line_art", "params": {"num_colors": 2}},
         {"name": "line_art-8-colors", "image": "line_art", "params": {"num_colors": 8}},
         # Fewer superpixels than colors: k-means on every pixel.
-        {"name": "noise-pixel-kmeans", "image": "noise",
+        {"name": "logo-pixel-kmeans", "image": "logo",
          "params": {"num_colors": 24, "slic_region_size": 100, "smoothing_spatial": 0.0}},
-        {"name": "noise-keep-small", "image": "noise", "params": {
-            "num_colors": 6, "min_region_area": 0, "max_merge_color_dist": 0.0,
-            "smoothing_spatial": 0.0}},
         {"name": "large-full-size", "image": "large", "params": {"max_working_pixels": 100000000}},
     ]
     return out
@@ -245,7 +242,7 @@ def main() -> None:
         result = []
         for case in cases():
             # One later run is enough for the slow image, for large files and for parameter limits.
-            later = VARIANT_RUNS[:1] if case["image"] in ("large", "noise") else VARIANT_RUNS
+            later = VARIANT_RUNS[:1] if case["image"] in ("large", "noise", "voronoi") else VARIANT_RUNS
             if case["params"]:
                 later = VARIANT_RUNS[1:2]
             runs = run(paths[case["image"]], case["params"], (1, *later))

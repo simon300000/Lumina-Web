@@ -35,7 +35,7 @@ struct Job {
     int width    = 0;
     int height   = 0;
     int channels = 0;
-    int depth    = 0; // 8 or 16 bits per sample
+    int depth    = CV_8U;
     cv::Mat bgr;
     cv::Mat opaque_mask;
     nv::VectorizerResult result;
@@ -112,6 +112,7 @@ void InitOpenCv() {
 NV_EXPORT const char* nv_error() { return g_error.c_str(); }
 
 // channels: 1 = gray, 3 = BGR, 4 = BGRA (not premultiplied), as returned by IMREAD_UNCHANGED.
+// depth: an OpenCV depth (CV_8U, CV_16U, ...).
 NV_EXPORT Job* nv_create(int width, int height, int channels, int depth) {
     Job* job = nullptr;
     const int status = Guard([&] {
@@ -140,7 +141,7 @@ NV_EXPORT int nv_put_rows(Job* job, const void* data, int first_row, int rows) {
     return Guard([&] {
         if (first_row < 0 || rows < 0 || first_row > job->height - rows)
             throw nv::InputError("Row range is outside the image");
-        const int type = CV_MAKETYPE(job->depth == 16 ? CV_16U : CV_8U, job->channels);
+        const int type = CV_MAKETYPE(job->depth, job->channels);
         const cv::Mat src(rows, job->width, type, const_cast<void*>(data));
         const cv::Range range(first_row, first_row + rows);
         if (job->channels == 4)
@@ -173,7 +174,6 @@ NV_EXPORT Job* nv_create_from_cmyk_jpeg(const uint8_t* data, size_t size) {
         job->width    = bgr.cols;
         job->height   = bgr.rows;
         job->channels = 3;
-        job->depth    = 8;
         job->bgr      = std::move(bgr);
     });
     if (status == kOk) return job;
