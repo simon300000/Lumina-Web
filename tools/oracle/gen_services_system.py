@@ -218,6 +218,133 @@ reset = Stats.reset_all()
 save_json(OUT / "stats.json", {"cases": stats_cases, "reset": reset,
                                "reset_file": stats_file.read_text(encoding="utf-8")})
 
+# stats_more.json: more file contents, and failures to read or write the file. Rules, set before any Web result:
+# - Returned values must be equal. No call may raise, print or log anything (the original does none of this).
+# - "load" cases: the stored text must also be equal.
+# - Failed writes: IndexedDB keeps the old row. That equals the original when the file cannot be opened. When
+#   the disk is full, the original has already emptied the file. A browser transaction cannot do that, so
+#   "file_after" of "write_error" and "close_error" is only recorded, not compared. The browser must keep "file".
+# - "read_error" (the read fails but the write works) has no browser equivalent: a failed request ends its
+#   transaction. Only its values are compared. The browser must keep "file", like "both_errors".
+# - "next_increment" is compared where "file_after" is. Otherwise, it must be one more than in "file".
+import builtins  # noqa: E402
+import contextlib  # noqa: E402
+import errno  # noqa: E402
+import io  # noqa: E402
+import logging  # noqa: E402
+
+import utils.stats as stats_module  # noqa: E402
+
+
+def fresh_stats_file(text: str | None) -> None:
+    shutil.rmtree(stats_file.parent, ignore_errors=True)
+    stats_file.parent.mkdir(parents=True)
+    if text is not None:
+        stats_file.write_bytes(text.encode("utf-8"))
+
+
+class FailingFile:
+    """A file opened by the original code. Writing to it or closing it reports a full disk."""
+
+    def __init__(self, file, when: str):
+        self.file, self.when = file, when
+
+    def __enter__(self):
+        return self
+
+    def write(self, text: str):
+        if self.when == "write":
+            raise OSError(errno.ENOSPC, "No space left on device")
+        return len(text)
+
+    def __exit__(self, *_exc):
+        self.file.close()
+        if self.when == "close":
+            raise OSError(errno.ENOSPC, "No space left on device")
+        return False
+
+
+def failing_open(failure: str):
+    def opener(path, mode="r", *args, **kwargs):
+        writing = "w" in mode
+        if (writing and failure in ("open_error", "both_errors")) or (
+                not writing and failure in ("read_error", "both_errors")):
+            raise PermissionError(errno.EACCES, "Permission denied", str(path))
+        file = builtins.open(path, mode, *args, **kwargs)
+        if writing and failure in ("write_error", "close_error"):
+            return FailingFile(file, failure.removesuffix("_error"))
+        return file
+    return opener
+
+
+def recorded(function):
+    """The result and everything that was printed or logged."""
+    log_lines: list[str] = []
+    handler = logging.Handler()
+    handler.emit = lambda record: log_lines.append(record.getMessage())
+    root = logging.getLogger()
+    level = root.level
+    root.addHandler(handler)
+    root.setLevel(logging.DEBUG)
+    out, err = io.StringIO(), io.StringIO()
+    entry = {}
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            entry["result"] = function()
+    except Exception as exc:  # recorded as is
+        entry["error"] = type(exc).__name__
+    finally:
+        root.removeHandler(handler)
+        root.setLevel(level)
+    return {**entry, "printed": out.getvalue() + err.getvalue(), "logged": log_lines}
+
+
+LOAD_FILES = {
+    "carriage_return": "calibrations:1\rconversions:2\n", "duplicate_key": "conversions:1\nconversions:8\n",
+    "object_property_names": "constructor:4\n__proto__:5\ntoString:6\n",
+    "integer_keys_keep_their_order": "conversions:1\n10:2\n9:3\n", "empty_key": ":7\n",
+    "one_bad_line": "conversions:5\ncalibrations:x\n", "other_line_separators": "a conversions:5\n",
+}
+load_cases = []
+for name, text in LOAD_FILES.items():
+    fresh_stats_file(text)
+    entry = {"name": name, "file": text, "all": list(Stats.get_all().items())}
+    keys = ["conversions", "constructor", "__proto__", "toString", "conversions"]
+    entry["keys"] = keys
+    entry["increments"] = [recorded(lambda key=key: Stats.increment(key)) for key in keys]
+    entry["file_after"] = stats_file.read_bytes().decode("utf-8")
+    load_cases.append(entry)
+
+failure_cases = []
+for failure in ["open_error", "write_error", "close_error", "read_error", "both_errors"]:
+    for text in [None, "calibrations:3\nextractions:4\nconversions:5\n"]:
+        entry = {"failure": failure, "file": text, "calls": {}}
+        for name, function in {
+            "increment_conversions": lambda: Stats.increment("conversions"),
+            "increment_other": lambda: Stats.increment("other"),
+            "get_all": Stats.get_all,
+            "reset_all": Stats.reset_all,
+        }.items():
+            fresh_stats_file(text)
+            stats_module.open = failing_open(failure)
+            try:
+                call = recorded(function)
+            finally:
+                del stats_module.open
+            call["file_after"] = stats_file.read_text(encoding="utf-8") if stats_file.exists() else None
+            # The next call works again: nothing of the failed one is remembered or counted later.
+            call["next_increment"] = Stats.increment("conversions")
+            entry["calls"][name] = call
+        # The same failure seen by the route.
+        fresh_stats_file(text)
+        stats_module.open = failing_open(failure)
+        try:
+            entry["route"] = answer(client.get("/api/system/stats"))
+        finally:
+            del stats_module.open
+        failure_cases.append(entry)
+save_json(OUT / "stats_more.json", {"load": load_cases, "failures": failure_cases})
+
 # --------------------------------------------------------------------------------------------------- printers
 registry_dir = Path(UPSTREAM_DIR := os.environ["ORACLE_UPSTREAM"]) / "machine_registry"
 

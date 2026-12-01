@@ -38,6 +38,10 @@
   "stats.json": {
    "bytes": 4584,
    "sha256": "1d2f696001b07763be9cb461dd33bdbdba2f9daaaa5c8117cd534444250e612a"
+  },
+  "stats_more.json": {
+   "bytes": 15234,
+   "sha256": "a31f5872139d9aa358c8ec31e0098101f7bc4de56c0a16d2a881fcad2616da63"
   }
  }
 }
