@@ -3,6 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { ValueError } from "../engine/errors.ts";
+import { sum } from "../lib/np_reduce.ts";
 import {
   type Bounds,
   type Geometry,
@@ -329,7 +330,7 @@ function overlapMetrics(
   const overlaps = area(intersection(left, right, 1));
   return {
     overlapPairCount: overlaps.filter((value) => value > 0).length,
-    overlapAreaMm2: overlaps.reduce((total, value) => total + value, 0) * gridMm ** 2,
+    overlapAreaMm2: sum(overlaps) * gridMm ** 2,
   };
 }
 

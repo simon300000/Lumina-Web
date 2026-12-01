@@ -14,6 +14,8 @@
  */
 
 import { Trimesh } from "../lib/trimesh.ts";
+import { sum } from "../lib/np_reduce.ts";
+import { fsum } from "../lib/py_fsum.ts";
 import { forEachEdgeGroup, sortFaceEdges } from "../lib/trimesh_ops.ts";
 import { ValueError } from "../engine/errors.ts";
 import { triangulateFloat64 } from "../wasm/earcut.ts";
@@ -127,22 +129,49 @@ interface PhysicalLayerSlab {
 
 // ---------------------------------------------------------- integer arithmetic
 
+/**
+ * An exact integer: a number if it is a safe integer, otherwise a bigint. `===`, `<` and `>` are
+ * then exact, also between the two types. Print-grid coordinates normally stay below 2^24, so
+ * almost everything is a number. Pass coordinates (which can be larger numbers) to `subtract` first.
+ */
 type Int = number | bigint;
 
-/**
- * NumPy int64 `a * b + c * d`. Print-grid coordinates normally stay below
- * 2^24, so doubles are exact. Larger products use BigInt with int64 wrapping.
- */
-function sumOfProducts(a: Int, b: Int, c: Int, d: Int): number {
-  const first = Number(a) * Number(b);
-  const second = Number(c) * Number(d);
-  if (Math.abs(first) <= 2 ** 52 && Math.abs(second) <= 2 ** 52) return first + second;
-  return Number(BigInt.asIntN(64, BigInt(a) * BigInt(b) + BigInt(c) * BigInt(d)));
+// If a rounded result is a safe integer, the operation was exact.
+const toInt = (value: bigint): Int => (Number.isSafeInteger(Number(value)) ? Number(value) : value);
+
+/** `a - b` for integer coordinates, without any limit, like Python integers. */
+function subtract(a: number, b: number): Int {
+  const result = a - b;
+  return Number.isSafeInteger(result) ? result : BigInt(a) - BigInt(b);
 }
 
-export const int64Cross = (ax: Int, ay: Int, bx: Int, by: Int): number => sumOfProducts(ax, by, -ay, bx);
-export const int64Dot = (ax: Int, ay: Int, bx: Int, by: Int): number => sumOfProducts(ax, bx, ay, by);
-export const int64Abs = (value: Int): number => Math.abs(Number(value));
+/** `a * b + c * d` without any limit, like Python integers. */
+function sumOfProducts(a: Int, b: Int, c: Int, d: Int): Int {
+  if (typeof a === "number" && typeof b === "number" && typeof c === "number" && typeof d === "number") {
+    const first = a * b;
+    const second = c * d;
+    const result = first + second;
+    if (Number.isSafeInteger(first) && Number.isSafeInteger(second) && Number.isSafeInteger(result)) return result;
+  }
+  return toInt(BigInt(a) * BigInt(b) + BigInt(c) * BigInt(d));
+}
+
+/** Wraps around like a NumPy int64. Sums and products only need this once, at the end. */
+const wrap = (value: Int): Int => (typeof value === "number" ? value : toInt(BigInt.asIntN(64, value)));
+
+const cross = (ax: Int, ay: Int, bx: Int, by: Int): Int => sumOfProducts(ax, by, -ay, bx);
+const dot = (ax: Int, ay: Int, bx: Int, by: Int): Int => sumOfProducts(ax, bx, ay, by);
+
+/** NumPy int64 `ax * by - ay * bx`. */
+export const int64Cross = (ax: Int, ay: Int, bx: Int, by: Int): Int => wrap(cross(ax, ay, bx, by));
+/** NumPy int64 `ax * bx + ay * by`. */
+export const int64Dot = (ax: Int, ay: Int, bx: Int, by: Int): Int => wrap(dot(ax, ay, bx, by));
+/** Python `abs`. */
+const abs = (value: Int): Int => (value < 0 ? -value : value);
+/** NumPy int64 `np.abs`: the result for -2^63 is -2^63. */
+export const int64Abs = (value: Int): Int => wrap(abs(value));
+/** Python `a + b`. */
+const add = (a: Int, b: Int): Int => sumOfProducts(a, 1, b, 1);
 
 /** `np.rint`. */
 function rint(value: number): number {
@@ -153,23 +182,23 @@ function rint(value: number): number {
   return floor % 2 === 0 ? floor : floor + 1;
 }
 
-export function signedTwiceTriangle(units: Float64Array, faces: ArrayLike<number>, face: number): number {
+export function signedTwiceTriangle(units: Float64Array, faces: ArrayLike<number>, face: number): Int {
   const a = faces[3 * face]! * 2;
   const b = faces[3 * face + 1]! * 2;
   const c = faces[3 * face + 2]! * 2;
   return int64Cross(
-    units[b]! - units[a]!, units[b + 1]! - units[a + 1]!,
-    units[c]! - units[a]!, units[c + 1]! - units[a + 1]!,
+    subtract(units[b]!, units[a]!), subtract(units[b + 1]!, units[a + 1]!),
+    subtract(units[c]!, units[a]!), subtract(units[c + 1]!, units[a + 1]!),
   );
 }
 
 export function signedTwiceRingArea(ring: Float64Array): number {
-  let total = 0;
+  const terms = new Float64Array(ring.length / 2);
   for (let i = 0; i < ring.length; i += 2) {
     const next = (i + 2) % ring.length;
-    total += ring[i]! * ring[next + 1]! - ring[i + 1]! * ring[next]!;
+    terms[i / 2] = ring[i]! * ring[next + 1]! - ring[i + 1]! * ring[next]!;
   }
-  return total;
+  return sum(terms);
 }
 
 function concatRings(rings: readonly Float64Array[]): Float64Array {
@@ -203,7 +232,7 @@ function coordinateIds(units: Float64Array): { ids: Uint32Array; order: Uint32Ar
 
 // ------------------------------------------------------- contacts between rings
 
-/** Insert exact point contacts into every ring segment they lie on. */
+/** Insert exact point contacts into every ring segment they lie on. Nothing wraps: upstream uses Python integers. */
 export function ringWithContactNodes(ring: Float64Array, contacts: ReadonlyMap<string, readonly [number, number]>): Float64Array {
   if (contacts.size === 0) return ring;
   const output: number[] = [];
@@ -212,19 +241,19 @@ export function ringWithContactNodes(ring: Float64Array, contacts: ReadonlyMap<s
     const startX = ring[i]!;
     const startY = ring[i + 1]!;
     output.push(startX, startY);
-    const deltaX = ring[next]! - startX;
-    const deltaY = ring[next + 1]! - startY;
-    const squaredLength = deltaX * deltaX + deltaY * deltaY;
-    const interior: { projection: number; point: readonly [number, number] }[] = [];
+    const deltaX = subtract(ring[next]!, startX);
+    const deltaY = subtract(ring[next + 1]!, startY);
+    const squaredLength = dot(deltaX, deltaY, deltaX, deltaY);
+    const interior: { projection: Int; point: readonly [number, number] }[] = [];
     for (const point of contacts.values()) {
-      const relativeX = point[0] - startX;
-      const relativeY = point[1] - startY;
-      const projection = int64Dot(relativeX, relativeY, deltaX, deltaY);
-      if (int64Cross(relativeX, relativeY, deltaX, deltaY) === 0 && projection > 0 && projection < squaredLength) {
+      const relativeX = subtract(point[0], startX);
+      const relativeY = subtract(point[1], startY);
+      const projection = dot(relativeX, relativeY, deltaX, deltaY);
+      if (cross(relativeX, relativeY, deltaX, deltaY) === 0 && projection > 0 && projection < squaredLength) {
         interior.push({ projection, point });
       }
     }
-    interior.sort((a, b) => a.projection - b.projection);
+    interior.sort((a, b) => (a.projection < b.projection ? -1 : 1));
     for (const { point } of interior) output.push(point[0], point[1]);
   }
   return Float64Array.from(output);
@@ -285,7 +314,7 @@ function polygonParts(geometry: Geometry): Polygon[] {
 
 export function indexedPolygonAreaMm2(polygon: IndexedPolygon, gridMm: number): number {
   let twiceAreaUnits = Math.abs(signedTwiceRingArea(polygon.exteriorUnits));
-  twiceAreaUnits -= polygon.holeUnits.reduce((total, ring) => total + Math.abs(signedTwiceRingArea(ring)), 0);
+  twiceAreaUnits -= fsum(polygon.holeUnits.map((ring) => Math.abs(signedTwiceRingArea(ring))));
   if (!Number.isFinite(twiceAreaUnits) || twiceAreaUnits <= 0) {
     throw new ValueError("Vector canonical polygon has non-positive area");
   }
@@ -383,8 +412,8 @@ export function straightRingChain(
   const { units, ids } = vertices;
   const startX = units[2 * startIndex]!;
   const startY = units[2 * startIndex + 1]!;
-  const deltaX = units[2 * endIndex]! - startX;
-  const deltaY = units[2 * endIndex + 1]! - startY;
+  const deltaX = subtract(units[2 * endIndex]!, startX);
+  const deltaY = subtract(units[2 * endIndex + 1]!, startY);
   const squaredLength = int64Dot(deltaX, deltaY, deltaX, deltaY);
   let ringStart = 0;
   for (const ringEnd of ringEnds) {
@@ -402,11 +431,11 @@ export function straightRingChain(
           const length = ((((last - first) * step) % size) + size) % size + 1;
           if (length <= 2) continue;
           const chain: number[] = [];
-          let previous = -Infinity;
+          let previous: Int = -1; // a projection is never negative
           for (let i = 0; i < length; i += 1) {
             const vertex = ringStart + ((((first + i * step) % size) + size) % size);
-            const relativeX = units[2 * vertex]! - startX;
-            const relativeY = units[2 * vertex + 1]! - startY;
+            const relativeX = subtract(units[2 * vertex]!, startX);
+            const relativeY = subtract(units[2 * vertex + 1]!, startY);
             const projection = int64Dot(relativeX, relativeY, deltaX, deltaY);
             if (
               int64Cross(relativeX, relativeY, deltaX, deltaY) !== 0
@@ -593,21 +622,20 @@ export function validateCapIndices(
     }
   }
   const areas = new Float64Array(faces.length / 3);
+  const reversed: number[] = [];
   for (let face = 0; face < areas.length; face += 1) {
-    areas[face] = signedTwiceTriangle(vertices.units, faces, face);
-    if (areas[face] === 0) throw new ValueError("Vector canonical cap triangulation is coordinate-degenerate");
+    const area = signedTwiceTriangle(vertices.units, faces, face);
+    if (area === 0) throw new ValueError("Vector canonical cap triangulation is coordinate-degenerate");
+    if (area < 0) reversed.push(face);
+    areas[face] = Number(int64Abs(area));
   }
-  let twiceAreaUnits = 0;
-  areas.forEach((value, face) => {
-    if (value < 0) {
-      const second = faces[3 * face + 1]!;
-      faces[3 * face + 1] = faces[3 * face + 2]!;
-      faces[3 * face + 2] = second;
-    }
-    twiceAreaUnits += Math.abs(value);
-  });
+  for (const face of reversed) {
+    const second = faces[3 * face + 1]!;
+    faces[3 * face + 1] = faces[3 * face + 2]!;
+    faces[3 * face + 2] = second;
+  }
   const { gridMm } = vertices;
-  const capArea = twiceAreaUnits * gridMm * gridMm * 0.5;
+  const capArea = fsum(areas) * gridMm * gridMm * 0.5;
   if (Math.abs(capArea - expectedAreaMm2) > Math.max(1e-9, expectedAreaMm2 * 1e-9)) {
     throw new ValueError("Vector canonical cap triangulation changed coverage");
   }
@@ -659,18 +687,21 @@ export function expandWriterDegenerateCapFaces(vertices: CapVertices, capFaces: 
       const middleX = units[2 * middle]!;
       const middleY = units[2 * middle + 1]!;
       if (int64Dot(
-        middleX - units[2 * first]!, middleY - units[2 * first + 1]!,
-        middleX - units[2 * second]!, middleY - units[2 * second + 1]!,
+        subtract(middleX, units[2 * first]!), subtract(middleY, units[2 * first + 1]!),
+        subtract(middleX, units[2 * second]!), subtract(middleY, units[2 * second + 1]!),
       ) > 0) continue;
       for (const adjacent of facesWithEdge(output, first, second)) {
         if (adjacent === zeroFace || flags[adjacent]) continue;
         const opposite = oppositeVertex(output, adjacent, first, second);
         const replacement = [first, middle, opposite, middle, second, opposite];
         if (isDegenerate(replacement, 0) || isDegenerate(replacement, 1)) continue;
-        const before = int64Abs(signedTwiceTriangle(units, output, adjacent))
-          + int64Abs(signedTwiceTriangle(units, output, zeroFace));
-        const after = int64Abs(signedTwiceTriangle(units, replacement, 0))
-          + int64Abs(signedTwiceTriangle(units, replacement, 1));
+        // Upstream adds the old areas as Python integers, but the new ones as int64.
+        const before = add(
+          abs(signedTwiceTriangle(units, output, adjacent)), abs(signedTwiceTriangle(units, output, zeroFace)),
+        );
+        const after = wrap(add(
+          int64Abs(signedTwiceTriangle(units, replacement, 0)), int64Abs(signedTwiceTriangle(units, replacement, 1)),
+        ));
         if (before === after) return { adjacent, replacement };
       }
     }
@@ -882,10 +913,10 @@ export function removeRedundantRingUnits(units: Float64Array): Float64Array {
       const following = 2 * ((i + 1) % n);
       const x = output[2 * i]!;
       const y = output[2 * i + 1]!;
-      const incomingX = x - output[previous]!;
-      const incomingY = y - output[previous + 1]!;
-      const outgoingX = output[following]! - x;
-      const outgoingY = output[following + 1]! - y;
+      const incomingX = subtract(x, output[previous]!);
+      const incomingY = subtract(y, output[previous + 1]!);
+      const outgoingX = subtract(output[following]!, x);
+      const outgoingY = subtract(output[following + 1]!, y);
       const removable = int64Cross(incomingX, incomingY, outgoingX, outgoingY) === 0
         && int64Dot(incomingX, incomingY, -outgoingX, -outgoingY) <= 0;
       if (!removable) kept.push(x, y);
