@@ -19,8 +19,8 @@ type ArrayType<T> = { new (length: number): T; readonly BYTES_PER_ELEMENT: numbe
  */
 export class ReservedArrays {
   readonly #reserve: ReserveMemory | undefined;
-  /** In the order in which they were added. */
-  readonly #arrays = new Set<ArrayBufferView>();
+  /** Sizes in bytes, in the order in which the arrays were added. byteLength is 0 after a transfer. */
+  readonly #arrays = new Map<ArrayBufferView, number>();
 
   constructor(reserve: ReserveMemory | undefined) {
     this.#reserve = reserve;
@@ -39,7 +39,7 @@ export class ReservedArrays {
       // The length is a valid integer, so a RangeError can only mean that the engine cannot provide the array.
       throw e instanceof RangeError ? error() : e;
     }
-    this.#arrays.add(array);
+    this.#arrays.set(array, bytes);
     return array;
   }
 
@@ -48,7 +48,9 @@ export class ReservedArrays {
    * caller must not use it again and should drop its own references.
    */
   release(array: ArrayBufferView): void {
-    if (this.#arrays.delete(array)) this.#released(array.byteLength);
+    const bytes = this.#arrays.get(array);
+    this.#arrays.delete(array);
+    if (bytes !== undefined) this.#released(bytes);
   }
 
   /** Forgets an array that stays reserved, usually because it is returned. Its new owner must release it. */
@@ -56,16 +58,19 @@ export class ReservedArrays {
     this.#arrays.delete(array);
   }
 
-  /** Registers an array that is already reserved and that no other registry holds. */
+  /**
+   * Registers an array that is already reserved and that no other registry holds. Call this before the
+   * buffer is transferred, or in the receiver for the new array. The engine keeps track across Workers.
+   */
   adopt(array: ArrayBufferView): void {
-    this.#arrays.add(array);
+    if (!this.#arrays.has(array)) this.#arrays.set(array, array.byteLength);
   }
 
   /** Releases everything after an error, newest first. That error must stay the one that is thrown. */
   releaseAll(): void {
     while (this.#arrays.size) {
       let newest!: ArrayBufferView;
-      for (const array of this.#arrays) newest = array;
+      for (const array of this.#arrays.keys()) newest = array;
       this.#quietly(() => this.release(newest));
     }
   }
