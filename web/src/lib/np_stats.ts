@@ -10,20 +10,66 @@ import { IndexError } from "../engine/errors.ts";
 
 type MedianInput = Uint8Array | Float32Array | Float64Array;
 
-/** Median of an array that is already sorted, with NaN last. `single` is for float32 arithmetic. */
-function sortedMedian(sorted: MedianInput, single: boolean): number {
-  const n = sorted.length;
+function hasNaN(a: Float64Array): boolean {
+  for (let i = 0; i < a.length; i++) if (a[i] !== a[i]) return true;
+  return false;
+}
+
+/**
+ * Reorders `a`, which must not contain NaN, so that a[k] is the value that sorting would put there,
+ * with nothing larger before it and nothing smaller after it. Much faster than sorting a whole image.
+ */
+function select(a: Float64Array, k: number): void {
+  let low = 0;
+  let high = a.length - 1;
+  let depth = 2 * (32 - Math.clz32(a.length));
+  while (high - low > 16) {
+    // Avoids quadratic time when the pivots are bad.
+    if (depth-- === 0) break;
+    const x = a[low];
+    const y = a[(low + high) >>> 1];
+    const z = a[high];
+    const pivot = Math.max(Math.min(x, y), Math.min(Math.max(x, y), z));
+    let i = low;
+    let j = high;
+    while (i <= j) {
+      while (a[i] < pivot) i++;
+      while (pivot < a[j]) j--;
+      if (i <= j) {
+        const value = a[i];
+        a[i++] = a[j];
+        a[j--] = value;
+      }
+    }
+    if (k <= j) high = j;
+    else if (k >= i) low = i;
+    else return;
+  }
+  a.subarray(low, high + 1).sort();
+}
+
+/** The smallest value from position `start` on. */
+function minFrom(a: Float64Array, start: number): number {
+  let min = a[start];
+  for (let i = start + 1; i < a.length; i++) if (a[i] < min) min = a[i];
+  return min;
+}
+
+/** Reorders `a`. `single` is for float32 arithmetic. */
+function medianOf(a: Float64Array, single: boolean): number {
+  const n = a.length;
   // numpy.mean() of nothing is NaN.
-  if (n === 0 || Number.isNaN(sorted[n - 1])) return NaN;
-  const middle = n >> 1;
-  if (n % 2 === 1) return sorted[middle];
-  const sum = sorted[middle - 1] + sorted[middle];
+  if (n === 0 || hasNaN(a)) return NaN;
+  const lower = (n - 1) >> 1;
+  select(a, lower);
+  if (n % 2 === 1) return a[lower];
+  const sum = a[lower] + minFrom(a, lower + 1);
   return single ? Math.fround(Math.fround(sum) / 2) : sum / 2;
 }
 
 /** numpy.median(a), flattened. Float32 input gives a float32 value. */
 export function median(a: MedianInput): number {
-  return sortedMedian(a.slice().sort(), a instanceof Float32Array);
+  return medianOf(new Float64Array(a), a instanceof Float32Array);
 }
 
 /** The results have the type NumPy gives them: float32 for float32, otherwise float64. */
@@ -32,11 +78,10 @@ function medians(
 ): Float32Array | Float64Array {
   const single = a instanceof Float32Array;
   const out = single ? new Float32Array(count) : new Float64Array(count);
-  const values = a.slice(0, length);
+  const values = new Float64Array(length);
   for (let i = 0; i < count; i++) {
     for (let j = 0; j < length; j++) values[j] = a[i * start + j * stride];
-    values.sort();
-    out[i] = sortedMedian(values, single);
+    out[i] = medianOf(values, single);
   }
   return out;
 }
@@ -51,20 +96,18 @@ export function medianRows(a: MedianInput, rows: number, cols: number): Float32A
   return medians(a, rows, cols, cols, 1);
 }
 
-function sortedPercentile(sorted: Float64Array, q: number): number {
-  const n = sorted.length;
-  if (Number.isNaN(sorted[n - 1])) return NaN;
+/** Reorders `a`, which must not be empty. */
+function percentileOf(a: Float64Array, q: number): number {
+  if (hasNaN(a)) return NaN;
+  const n = a.length;
   const index = (n - 1) * (q / 100);
-  let previous = Math.floor(index);
-  let next = previous + 1;
-  let weight = index - previous;
-  if (index >= n - 1) {
-    // NumPy uses position -1 and computes the weight from it. Both values are the maximum.
-    previous = next = n - 1;
-    weight = index + 1;
-  }
-  const low = sorted[previous];
-  const high = sorted[next];
+  const last = index >= n - 1;
+  const previous = last ? n - 1 : Math.floor(index);
+  // At the end, NumPy uses position -1 and computes the weight from it. Both values are the maximum.
+  const weight = last ? index + 1 : index - previous;
+  select(a, previous);
+  const low = a[previous];
+  const high = last ? low : minFrom(a, previous + 1);
   const span = high - low;
   return weight >= 0.5 ? high - span * (1 - weight) : low + span * weight;
 }
@@ -76,7 +119,7 @@ function checkNotEmpty(n: number): void {
 /** numpy.percentile(a, q), flattened, for 0 <= q <= 100. */
 export function percentile(a: Float64Array, q: number): number {
   checkNotEmpty(a.length);
-  return sortedPercentile(a.slice().sort(), q);
+  return percentileOf(a.slice(), q);
 }
 
 /** numpy.percentile(a, q, axis=0) of a (rows, cols) array, for 0 <= q <= 100. */
@@ -86,8 +129,7 @@ export function percentileColumns(a: Float64Array, rows: number, cols: number, q
   const column = new Float64Array(rows);
   for (let c = 0; c < cols; c++) {
     for (let r = 0; r < rows; r++) column[r] = a[r * cols + c];
-    column.sort();
-    out[c] = sortedPercentile(column, q);
+    out[c] = percentileOf(column, q);
   }
   return out;
 }
