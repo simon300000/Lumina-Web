@@ -1,0 +1,377 @@
+// SPDX-License-Identifier: AGPL-3.0-only AND BSD-3-Clause
+// Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
+// numpy.sum, mean, std and average. Results are bit-identical to NumPy 2.5.5 on macOS arm64.
+//
+// The order of the additions is visible in the results. It depends on the memory layout of the
+// input, not only on the axis, so pass the layout that the array has in NumPy.
+//
+// Ported from NumPy 2.5.5 (https://github.com/numpy/numpy), numpy/_core/src/:
+// umath/{loops_utils.h.src,reduction.c} and multiarray/{nditer_constr.c,nditer_api.c};
+// numpy/_core/_methods.py and numpy/lib/_function_base_impl.py:
+// Copyright (c) 2005-2025, NumPy Developers. BSD-3-Clause, see THIRD_PARTY_NOTICES.md.
+
+import type { NumberArray } from "./types.ts";
+
+/** Strides and the offset count elements, not bytes. Without strides the array is in C order. */
+export interface NdArray<T extends NumberArray = NumberArray> {
+  data: T;
+  shape: readonly number[];
+  strides?: readonly number[];
+  offset?: number;
+}
+
+type FloatArray = Float32Array | Float64Array;
+
+// ------------------------------------------------------------------ pairwise summation
+
+/** NumPy's pairwise sum of float64 values: data[start], data[start + stride], ... */
+export function pairwiseSum(data: ArrayLike<number>, start = 0, n = data.length, stride = 1): number {
+  if (n < 8) {
+    let sum = -0;
+    for (let i = 0; i < n; i++) sum += data[start + i * stride];
+    return sum;
+  }
+  if (n > 128) {
+    const half = (n >>> 1) - ((n >>> 1) % 8);
+    return pairwiseSum(data, start, half, stride) + pairwiseSum(data, start + half * stride, n - half, stride);
+  }
+  let p = start;
+  let r0 = data[p];
+  let r1 = data[(p += stride)];
+  let r2 = data[(p += stride)];
+  let r3 = data[(p += stride)];
+  let r4 = data[(p += stride)];
+  let r5 = data[(p += stride)];
+  let r6 = data[(p += stride)];
+  let r7 = data[(p += stride)];
+  let i = 8;
+  for (; i < n - (n % 8); i += 8) {
+    r0 += data[(p += stride)];
+    r1 += data[(p += stride)];
+    r2 += data[(p += stride)];
+    r3 += data[(p += stride)];
+    r4 += data[(p += stride)];
+    r5 += data[(p += stride)];
+    r6 += data[(p += stride)];
+    r7 += data[(p += stride)];
+  }
+  let sum = r0 + r1 + (r2 + r3) + (r4 + r5 + (r6 + r7));
+  for (; i < n; i++) sum += data[(p += stride)];
+  return sum;
+}
+
+/** The same for float32: every addition is rounded to float32. */
+function pairwiseSum32(data: ArrayLike<number>, start: number, n: number, stride: number): number {
+  const f = Math.fround;
+  if (n < 8) {
+    let sum = -0;
+    for (let i = 0; i < n; i++) sum = f(sum + data[start + i * stride]);
+    return sum;
+  }
+  if (n > 128) {
+    const half = (n >>> 1) - ((n >>> 1) % 8);
+    return f(pairwiseSum32(data, start, half, stride)
+      + pairwiseSum32(data, start + half * stride, n - half, stride));
+  }
+  let p = start;
+  let r0 = f(data[p]);
+  let r1 = f(data[(p += stride)]);
+  let r2 = f(data[(p += stride)]);
+  let r3 = f(data[(p += stride)]);
+  let r4 = f(data[(p += stride)]);
+  let r5 = f(data[(p += stride)]);
+  let r6 = f(data[(p += stride)]);
+  let r7 = f(data[(p += stride)]);
+  let i = 8;
+  for (; i < n - (n % 8); i += 8) {
+    r0 = f(r0 + data[(p += stride)]);
+    r1 = f(r1 + data[(p += stride)]);
+    r2 = f(r2 + data[(p += stride)]);
+    r3 = f(r3 + data[(p += stride)]);
+    r4 = f(r4 + data[(p += stride)]);
+    r5 = f(r5 + data[(p += stride)]);
+    r6 = f(r6 + data[(p += stride)]);
+    r7 = f(r7 + data[(p += stride)]);
+  }
+  let sum = f(f(f(r0 + r1) + f(r2 + r3)) + f(f(r4 + r5) + f(r6 + r7)));
+  for (; i < n; i++) sum = f(sum + data[(p += stride)]);
+  return sum;
+}
+
+// ------------------------------------------------------------------ iteration order
+
+/** One iterator axis. `out` and `input` are the strides; `out` is 0 on a reduced axis. */
+interface Axis {
+  size: number;
+  out: number;
+  input: number;
+  reduced: boolean;
+  /** Position in the original shape. */
+  index: number;
+}
+
+const BUFFER_SIZE = 8192;
+
+/** npyiter_find_best_axis_ordering: the smallest stride first. Unclear cases stay in C order. */
+function sortAxes(axes: Axis[]): void {
+  for (let i = 1; i < axes.length; i++) {
+    const axis = axes[i];
+    let position = i;
+    for (let j = i - 1; j >= 0; j--) {
+      if (axis.input === 0 || axes[j].input === 0) continue;
+      if (Math.abs(axes[j].input) <= Math.abs(axis.input)) break;
+      position = j;
+    }
+    axes.splice(i, 1);
+    axes.splice(position, 0, axis);
+  }
+}
+
+/** npyiter_coalesce_axes. */
+function coalesceAxes(axes: readonly Axis[]): Axis[] {
+  const result = [{ ...axes[0] }];
+  for (const next of axes.slice(1)) {
+    const last = result[result.length - 1];
+    const fits = (a: number, b: number) =>
+      (last.size === 1 && a === 0) || (next.size === 1 && b === 0) || a * last.size === b;
+    if (fits(last.out, next.out) && fits(last.input, next.input)) {
+      last.size *= next.size;
+      last.out ||= next.out;
+      last.input ||= next.input;
+    } else {
+      result.push({ ...next });
+    }
+  }
+  return result;
+}
+
+/**
+ * npyiter_find_buffering_setup, for an output that never needs a buffer. `outer` is the axis that
+ * the inner loops are repeated along, and `core` is the number of elements below it.
+ */
+function planLoops(axes: readonly Axis[]) {
+  let cost = 1;
+  let size = axes[0].size;
+  let outer = 0;
+  let core = 1;
+  let bestCost = 1;
+  let bestSize = size;
+  let reduceAxis = 0;
+  let outSingle = 1; // the number of axes that one stride can cover
+  let inputSingle = 1;
+  for (let d = 1; d < axes.length && reduceAxis === 0 && (size < BUFFER_SIZE || cost === 1); d++) {
+    const previous = axes[d - 1];
+    const axis = axes[d];
+    if (outSingle === d && previous.out * previous.size === axis.out) {
+      outSingle++;
+    } else {
+      if (outSingle === d) cost++;
+      if (axis.out === 0 || previous.out === 0) reduceAxis = d;
+    }
+    if (inputSingle === d) {
+      if (previous.input * previous.size === axis.input) inputSingle++;
+      else cost++;
+    }
+    const below = size;
+    size *= axis.size;
+    const bufferSize = cost > 1 ? Math.min(size, BUFFER_SIZE) : size;
+    if (cost * bestSize <= bestCost * bufferSize) {
+      bestCost = cost;
+      core = below;
+      bestSize = size;
+      outer = d;
+    }
+  }
+  const usesReduce = reduceAxis !== 0 && outer === reduceAxis;
+  const inputRepeats = usesReduce
+    && (inputSingle === outer || (axes[outer].input === 0 && inputSingle <= outer));
+  const buffered = inputSingle + (inputRepeats ? 1 : 0) <= outer;
+  if (buffered && bestSize > BUFFER_SIZE) bestSize = core * Math.floor(BUFFER_SIZE / core);
+  return { core, outer, usesReduce, buffered, loopSize: bestSize };
+}
+
+// ------------------------------------------------------------------ reduction
+
+/** numpy.add.reduce. The result is in C order, without the reduced axes. */
+function addReduce(a: NdArray, reduced: readonly boolean[]): FloatArray {
+  const { data, shape } = a;
+  const ndim = shape.length;
+  const total = shape.reduce((product, n) => product * n, 1);
+  const length = shape.reduce((product, n, i) => (reduced[i] ? product : product * n), 1);
+  const single = data instanceof Float32Array;
+  const result = single ? new Float32Array(length) : new Float64Array(length);
+  if (total === 0) return result;
+
+  // The iterator starts with the last axis. Axes of size 1 have stride 0.
+  let axes: Axis[] = [];
+  for (let i = ndim - 1, step = 1; i >= 0; step *= shape[i--]) {
+    const input = shape[i] === 1 ? 0 : a.strides ? a.strides[i] : step;
+    axes.push({ size: shape[i], out: 0, input, reduced: reduced[i], index: i });
+  }
+  if (ndim === 0) axes = [{ size: 1, out: 0, input: 0, reduced: true, index: 0 }];
+  sortAxes(axes);
+  // NumPy allocates the result in the order of the iterator.
+  let step = 1;
+  for (const axis of axes) {
+    if (axis.reduced || axis.size === 1) continue;
+    axis.out = step;
+    step *= axis.size;
+  }
+  const kept = axes.filter((axis) => axis.out !== 0);
+
+  axes = coalesceAxes(axes);
+  const { core, outer, usesReduce, buffered, loopSize } = planLoops(axes);
+  const [inner] = axes;
+  const origin = a.offset ?? 0;
+  const inputAt = (index: number) => {
+    let position = origin;
+    for (const { size, input } of axes) {
+      position += (index % size) * input;
+      index = Math.floor(index / size);
+    }
+    return position;
+  };
+  const outAt = (index: number) => {
+    let position = 0;
+    for (const { size, out } of axes) {
+      position += (index % size) * out;
+      index = Math.floor(index / size);
+    }
+    return position;
+  };
+  const addLoop = (out: number, source: ArrayLike<number>, start: number, stride: number, n: number) => {
+    if (inner.out === 0) {
+      result[out] += single ? pairwiseSum32(source, start, n, stride) : pairwiseSum(source, start, n, stride);
+    } else {
+      for (let i = 0; i < n; i++) result[out + i * inner.out] += source[start + i * stride];
+    }
+  };
+
+  const buffer = buffered ? new Float64Array(Math.min(loopSize, total)) : undefined;
+  for (let index = 0; index < total;) {
+    const outerIndex = Math.floor(index / core) % axes[outer].size;
+    const count = Math.min(loopSize, core * (axes[outer].size - outerIndex));
+    // With usesReduce there is one inner loop for each core, otherwise one for all elements.
+    const n = usesReduce ? core : count;
+    const out = outAt(index);
+    if (buffer) {
+      for (let i = 0; i < count;) {
+        const run = Math.min(count - i, inner.size - ((index + i) % inner.size));
+        const start = inputAt(index + i);
+        for (let j = 0; j < run; j++) buffer[i + j] = data[start + j * inner.input];
+        i += run;
+      }
+      for (let i = 0, k = 0; i < count; i += n, k++) addLoop(out + k * axes[outer].out, buffer, i, 1, n);
+    } else {
+      const start = inputAt(index);
+      for (let i = 0, k = 0; i < count; i += n, k++) {
+        addLoop(out + k * axes[outer].out, data, start + k * axes[outer].input, inner.input, n);
+      }
+    }
+    index += count;
+  }
+
+  // Convert the result to C order if the iterator used another one.
+  if (kept.every((axis, i) => i === 0 || kept[i - 1].index > axis.index)) return result;
+  kept.sort((x, y) => y.index - x.index);
+  const ordered = result.slice();
+  for (let i = 0; i < length; i++) {
+    let position = 0;
+    let rest = i;
+    for (const { size, out } of kept) {
+      position += (rest % size) * out;
+      rest = Math.floor(rest / size);
+    }
+    ordered[i] = result[position];
+  }
+  return ordered;
+}
+
+type Axes = number | readonly number[] | undefined;
+type Result<A> = A extends undefined ? number : FloatArray;
+
+const asArray = (a: NumberArray | NdArray): NdArray => ("shape" in a ? a : { data: a, shape: [a.length] });
+
+function reducedAxes({ shape }: NdArray, axis: Axes): boolean[] {
+  const list = typeof axis === "number" ? [axis] : axis;
+  return shape.map((_, i) => list === undefined || list.includes(i) || list.includes(i - shape.length));
+}
+
+function meanOf(a: NdArray, reduced: readonly boolean[]): FloatArray {
+  const out = addReduce(a, reduced);
+  const count = a.shape.reduce((product, n, i) => (reduced[i] ? product * n : product), 1);
+  for (let i = 0; i < out.length; i++) out[i] /= count;
+  return out;
+}
+
+/** (a - mean)**2 as a new array, with the axes in the order that NumPy chooses. */
+function squaredDifferences(a: NdArray, reduced: readonly boolean[]): NdArray {
+  const { data, shape } = a;
+  const means = meanOf(a, reduced);
+  const total = shape.reduce((product, n) => product * n, 1);
+  const out = data instanceof Float32Array ? new Float32Array(total) : new Float64Array(total);
+  // From the last axis to the first, as in addReduce(). `out` is the stride in `means`.
+  const axes: Axis[] = [];
+  for (let i = shape.length - 1, step = 1, meanStep = 1; i >= 0; step *= shape[i--]) {
+    const input = shape[i] === 1 ? 0 : a.strides ? a.strides[i] : step;
+    axes.push({ size: shape[i], out: reduced[i] ? 0 : meanStep, input, reduced: reduced[i], index: i });
+    if (!reduced[i]) meanStep *= shape[i];
+  }
+  sortAxes(axes);
+  const strides = new Array<number>(shape.length);
+  let step = 1;
+  for (const { size, index } of axes) {
+    strides[index] = step;
+    step *= size;
+  }
+  const inner = axes[0] ?? { size: 1, out: 0, input: 0 };
+  for (let start = 0; start < total; start += inner.size) {
+    let position = a.offset ?? 0;
+    let meanPosition = 0;
+    let rest = start / inner.size;
+    for (const { size, input, out: meanStride } of axes.slice(1)) {
+      position += (rest % size) * input;
+      meanPosition += (rest % size) * meanStride;
+      rest = Math.floor(rest / size);
+    }
+    for (let i = 0; i < inner.size; i++) {
+      // Storing the difference first rounds it to float32 if that is the type.
+      out[start + i] = data[position + i * inner.input] - means[meanPosition + i * inner.out];
+      out[start + i] *= out[start + i];
+    }
+  }
+  return { data: out, shape, strides };
+}
+
+const toResult = <A extends Axes>(out: FloatArray, axis: A) => (axis === undefined ? out[0] : out) as Result<A>;
+
+/**
+ * numpy.sum(a, axis). A flat array is contiguous and one-dimensional. Without an axis the result is
+ * a number. Otherwise it is in C order: Float32Array for float32 input, Float64Array for the rest.
+ * Integer and bool (0 or 1) sums must stay below 2**53.
+ */
+export function sum<A extends Axes = undefined>(a: NumberArray | NdArray, axis?: A): Result<A> {
+  const array = asArray(a);
+  return toResult(addReduce(array, reducedAxes(array, axis)), axis as A);
+}
+
+/** numpy.mean(a, axis), with the same arguments and result types as sum(). Empty input gives NaN. */
+export function mean<A extends Axes = undefined>(a: NumberArray | NdArray, axis?: A): Result<A> {
+  const array = asArray(a);
+  return toResult(meanOf(array, reducedAxes(array, axis)), axis as A);
+}
+
+/** numpy.std(a, axis), with the same arguments and result types as sum(). Not for bool. Empty input gives NaN. */
+export function std<A extends Axes = undefined>(a: NumberArray | NdArray, axis?: A): Result<A> {
+  const array = asArray(a);
+  const reduced = reducedAxes(array, axis);
+  const out = meanOf(squaredDifferences(array, reduced), reduced);
+  for (let i = 0; i < out.length; i++) out[i] = Math.sqrt(out[i]);
+  return toResult(out, axis as A);
+}
+
+/** numpy.average(a, weights=weights) of two flat arrays. The weights must not sum to 0. */
+export function average(a: Float64Array, weights: Float64Array): number {
+  const total = sum(weights);
+  return sum(a.map((x, i) => x * weights[i])) / total;
+}
