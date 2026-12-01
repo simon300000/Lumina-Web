@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# neroued_vectorizer 0.2.0 V1 with a pixel interface. Emscripten builds produce vectorizer.mjs/.wasm;
+# neroued_vectorizer 0.2.0 V1 with a pixel interface. Emscripten builds produce vectorizer.js/.wasm;
 # native builds produce a shared library with the same C ABI for comparison.
 cmake_minimum_required(VERSION 3.24)
 project(lumina_vectorizer LANGUAGES C CXX)
@@ -70,7 +70,7 @@ target_compile_options(vectorizer PRIVATE -Wall -Wno-unknown-pragmas -Wno-unused
 target_link_libraries(vectorizer PRIVATE opencv_imgproc opencv_core ${JPEG_DIR}/lib/libjpeg.a)
 
 if(EMSCRIPTEN)
-  set_target_properties(vectorizer PROPERTIES SUFFIX ".mjs")
+  set_target_properties(vectorizer PROPERTIES SUFFIX ".js")
   target_link_options(vectorizer PRIVATE
     -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web,worker,node -sFILESYSTEM=0
     -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB -sINITIAL_MEMORY=16MB -sSTACK_SIZE=8MB

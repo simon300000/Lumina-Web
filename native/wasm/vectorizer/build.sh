@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only
 # Builds the image-to-SVG module. Usage: build.sh [wasm|native|wasm-upstream]
-#   wasm           build/wasm/vectorizer/vectorizer.{mjs,wasm} (default)
+#   wasm           build/wasm/vectorizer/vectorizer.{js,wasm} (default)
 #   native         the same sources and flags for this computer (shared library, for comparison)
 #   wasm-upstream  wasm from the unmodified 0.2.0 sources, to test that our changes keep the output
 set -euo pipefail
@@ -30,13 +30,13 @@ fetch() { # name url sha256 destination
 }
 
 case "$variant" in
-  wasm) configure="emcmake cmake"; out=build/wasm/vectorizer ;;
-  wasm-upstream) configure="emcmake cmake"; out=build/wasm/vectorizer-upstream ;;
-  native) configure="cmake"; out=build/native/vectorizer ;;
+  wasm) configure="emcmake cmake"; target=wasm; out=build/wasm/vectorizer ;;
+  wasm-upstream) configure="emcmake cmake"; target=wasm; out=build/test/vectorizer-upstream ;;
+  native) configure=cmake; target=native; out=build/native/vectorizer ;;
   *) echo "usage: build.sh [wasm|native|wasm-upstream]" >&2; exit 2 ;;
 esac
-case "$variant" in native) target=native ;; *) target=wasm ;; esac
-deps="$root/build/deps/vectorizer-$target"; out="$root/$out"; mkdir -p "$deps" "$out"
+deps="$root/build/deps/vectorizer-$target"; work="$root/build/deps/vectorizer-$variant-cmake"
+out="$root/$out"; mkdir -p "$deps" "$work" "$out"
 
 fetch potrace-1.16.tar.gz https://potrace.sourceforge.net/download/1.16/potrace-1.16.tar.gz \
   be8248a17dedd6ccbaab2fcc45835bb0502d062e40fbded3bc56028ce5eb7acc "$deps/potrace"
@@ -86,20 +86,20 @@ if [ "$(cat "$deps/opencv-install/.complete" 2>/dev/null || true)" != "$stamp" ]
 fi
 check_submodule third_party/opencv4 "$OPENCV_REVISION" # the build must not write into the source
 
-source="$root/native/neroued_vectorizer"; extra=()
+source="$root/native/neroued_vectorizer"
 if [ "$variant" = wasm-upstream ]; then
-  source="$out/source"; rm -rf "$source"; mkdir -p "$source"
+  source="$work/source"; rm -rf "$source"; mkdir -p "$source"
   git archive "$NV_REVISION" | tar -x -C "$source"
 fi
-$configure -S "$here" -B "$out/cmake" "${common[@]}" \
+$configure -S "$here" -B "$work/build" "${common[@]}" \
   -DNV_SOURCE_DIR="$source" -DCLIPPER2_DIR="$root/third_party/Clipper2" \
   -DPOTRACE_DIR="$deps/potrace" -DLCMS2_DIR="$deps/lcms2" -DJPEG_DIR="$deps/jpeg-install" \
-  -DOPENCV_CONFIG_DIR="$deps/opencv-install/cmake" > "$out/configure.log"
-cmake --build "$out/cmake" -j "$jobs"
+  -DOPENCV_CONFIG_DIR="$deps/opencv-install/cmake" > "$work/configure.log"
+cmake --build "$work/build" -j "$jobs"
+rm -f "$out"/*vectorizer.*
 if [ "$target" = native ]; then
-  cp "$out"/cmake/libvectorizer.* "$out/"
+  cp "$work"/build/libvectorizer.* "$out/"
 else
-  cp "$out/cmake/vectorizer.mjs" "$out/cmake/vectorizer.wasm" "$out/"
+  cp "$work/build/vectorizer.js" "$work/build/vectorizer.wasm" "$out/"
 fi
-ls -l "$out" | grep -E 'vectorizer\.' || true
-(cd "$out" && shasum -a 256 *vectorizer.*)
+(cd "$out" && ls -l && shasum -a 256 *vectorizer.*)

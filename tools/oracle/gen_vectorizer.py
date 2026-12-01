@@ -85,7 +85,7 @@ def logo(w: int = 240, h: int = 180) -> np.ndarray:
     return img
 
 
-def gradient(w: int = 320, h: int = 240) -> np.ndarray:
+def gradient(w: int = 240, h: int = 180) -> np.ndarray:
     y, x = np.mgrid[0:h, 0:w].astype(np.float64)
     img = np.stack([120 + 100 * np.sin(x / 70), 60 + 150 * y / h, 200 - 120 * x / w], -1)
     img += 25 * np.sin(x / 23 + y / 31)[..., None]
@@ -113,7 +113,7 @@ def alpha_shape(w: int = 256, h: int = 200) -> np.ndarray:
     return np.dstack([bgr, alpha])
 
 
-def voronoi(w: int = 420, h: int = 320, n: int = 90, seed: int = 3) -> np.ndarray:
+def voronoi(w: int = 300, h: int = 220, n: int = 45, seed: int = 3) -> np.ndarray:
     rng = np.random.default_rng(seed)
     pts = rng.uniform(0, 1, (n, 2)) * (w, h)
     colors = rng.integers(20, 236, (24, 3)).astype(np.uint8)
@@ -122,8 +122,20 @@ def voronoi(w: int = 420, h: int = 320, n: int = 90, seed: int = 3) -> np.ndarra
     return cv2.GaussianBlur(colors[index % 24], (3, 3), 0.7)
 
 
-def noise(w: int = 200, h: int = 150) -> np.ndarray:
-    return np.random.default_rng(5).integers(0, 256, (h, w, 3)).astype(np.uint8)
+def noise(w: int = 36, h: int = 33) -> np.ndarray:
+    small = np.random.default_rng(5).integers(0, 256, (h, w, 3)).astype(np.uint8)
+    return small.repeat(4, 0).repeat(4, 1)
+
+
+def speckles(w: int = 200, h: int = 150) -> np.ndarray:
+    """Flat areas with small spots, so the region, hole and coverage limits matter."""
+    rng = np.random.default_rng(11)
+    img = logo(w, h)
+    for _ in range(90):
+        center = (int(rng.integers(0, w)), int(rng.integers(0, h)))
+        color = tuple(int(v) for v in rng.integers(0, 256, 3))
+        cv2.circle(img, center, int(rng.integers(0, 4)), color, -1)
+    return img
 
 
 def images() -> dict[str, np.ndarray]:
@@ -140,6 +152,7 @@ def images() -> dict[str, np.ndarray]:
         "alpha": alpha_shape(),
         "voronoi": voronoi(),
         "noise": noise(),
+        "speckles": speckles(),
         "icon": icon,
         "gray": cv2.cvtColor(gradient(220, 160), cv2.COLOR_BGR2GRAY),
         "solid": np.full((90, 160, 3), (60, 140, 220), np.uint8),
@@ -147,7 +160,7 @@ def images() -> dict[str, np.ndarray]:
         "transparent": transparent,
         "one_pixel": tiny,
         "strip": strip,
-        "large": voronoi(2300, 1500, 60, 7),  # 3.45 MP: above the default working size
+        "large": voronoi(2300, 1500, 24, 7),  # 3.45 MP: above the default working size
     }
 
 
@@ -167,6 +180,13 @@ LIMITS = {
 }
 
 
+# These do nothing on the clean image above.
+SPECKLE_FIELDS = {
+    "enable_coverage_fix", "min_coverage_ratio", "min_region_area", "max_merge_color_dist",
+    "contour_simplify", "min_hole_area", "min_contour_area",
+}
+
+
 def cases() -> list[dict]:
     out = [{"name": name, "image": name, "params": {}} for name in images()]
     for key, values in LIMITS.items():
@@ -175,9 +195,16 @@ def cases() -> list[dict]:
             if key == "aa_tolerance":
                 params["enable_antialias_detect"] = True
             if key == "max_working_pixels" and value == 100000:
-                out.append({"name": f"voronoi-{key}={value}", "image": "voronoi", "params": params})
+                out.append({"name": f"large-{key}={value}", "image": "large", "params": params})
                 continue
             out.append({"name": f"alpha-{key}={value}", "image": "alpha", "params": params})
+            if key in SPECKLE_FIELDS:
+                out.append({"name": f"speckles-{key}={value}", "image": "speckles", "params": {
+                    "num_colors": 8, "smoothing_spatial": 0.0, "min_region_area": 4,
+                    "max_merge_color_dist": 2000.0, **params}})
+            if key in ("contour_simplify", "min_hole_area", "min_contour_area"):
+                out.append({"name": f"line_art-{key}={value}", "image": "line_art",
+                            "params": {"num_colors": 2, **params}})
     for colors in (1, 3, 8, 24):
         out.append({"name": f"voronoi-num_colors={colors}", "image": "voronoi",
                     "params": {"num_colors": colors}})
@@ -217,18 +244,26 @@ def main() -> None:
 
         result = []
         for case in cases():
-            # The large image is slow; its first later run is enough.
-            later = VARIANT_RUNS[:1] if case["image"] == "large" else VARIANT_RUNS
+            # One later run is enough for the slow image, for large files and for parameter limits.
+            later = VARIANT_RUNS[:1] if case["image"] in ("large", "noise") else VARIANT_RUNS
+            if case["params"]:
+                later = VARIANT_RUNS[1:2]
             runs = run(paths[case["image"]], case["params"], (1, *later))
+            # Identical variants are left out.
             result.append({**case, "expected": runs["1"],
-                           "variants": [runs[str(i)] for i in later]})
+                           "variants": [runs[str(i)] for i in later if runs[str(i)] != runs["1"]]})
             print(case["name"], runs["1"]["num_shapes"], runs["1"]["num_colors"], flush=True)
+    default = next(c for c in result if c["name"] == "logo")["expected"]["svg"]
     out.mkdir(parents=True, exist_ok=True)
     save_npz(out / "images.npz", **source)
-    text = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+    # Many limits give the same file, so each SVG is stored once: svg is an index into svgs.
+    svgs: dict[str, int] = {}
+    for case in result:
+        for output in (case["expected"], *case["variants"]):
+            output["svg"] = svgs.setdefault(output["svg"], len(svgs))
+    text = json.dumps({"svgs": list(svgs), "cases": result}, ensure_ascii=False, separators=(",", ":"))
     (out / "cases.json.gz").write_bytes(gzip.compress(text.encode(), 9, mtime=0))
     # Input for the legacy SVG parser task: the file exactly as the desktop worker returns it.
-    default = next(c for c in result if c["name"] == "logo")["expected"]["svg"]
     (out / "default-output.svg").write_text(
         default.replace("<svg", '<svg data-lumina-origin="image-vectorizer"', 1), encoding="utf-8")
     write_manifest(out, source="generated by this script", license="AGPL-3.0-only")
