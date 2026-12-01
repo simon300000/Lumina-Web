@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND BSD-3-Clause
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
-// numpy.sum, mean, std and average. Results are bit-identical to NumPy 2.5.5 on macOS arm64.
+// numpy.sum, mean, std, average, dot and linalg.norm. Results are bit-identical to NumPy 2.5.5 on
+// macOS arm64, except for long vectors in dot() and norm() without an axis.
 //
 // The order of the additions is visible in the results. It depends on the memory layout of the
 // input, not only on the axis, so pass the layout that the array has in NumPy.
 //
 // Ported from NumPy 2.5.5 (https://github.com/numpy/numpy), numpy/_core/src/:
 // umath/{loops_utils.h.src,reduction.c} and multiarray/{nditer_constr.c,nditer_api.c};
-// numpy/_core/_methods.py and numpy/lib/_function_base_impl.py:
+// numpy/_core/_methods.py, numpy/lib/_function_base_impl.py and numpy/linalg/_linalg.py:
 // Copyright (c) 2005-2025, NumPy Developers. BSD-3-Clause, see THIRD_PARTY_NOTICES.md.
 
 import type { NumberArray } from "./types.ts";
@@ -304,10 +305,9 @@ function meanOf(a: NdArray, reduced: readonly boolean[]): FloatArray {
   return out;
 }
 
-/** (a - mean)**2 as a new array, with the axes in the order that NumPy chooses. */
-function squaredDifferences(a: NdArray, reduced: readonly boolean[]): NdArray {
+/** (a - means)**2, or a**2, as a new array with the axes in the order that NumPy chooses. */
+function squares(a: NdArray, reduced: readonly boolean[], means?: FloatArray): NdArray {
   const { data, shape } = a;
-  const means = meanOf(a, reduced);
   const total = shape.reduce((product, n) => product * n, 1);
   const out = data instanceof Float32Array ? new Float32Array(total) : new Float64Array(total);
   // From the last axis to the first, as in addReduce(). `out` is the stride in `means`.
@@ -336,7 +336,7 @@ function squaredDifferences(a: NdArray, reduced: readonly boolean[]): NdArray {
     }
     for (let i = 0; i < inner.size; i++) {
       // Storing the difference first rounds it to float32 if that is the type.
-      out[start + i] = data[position + i * inner.input] - means[meanPosition + i * inner.out];
+      out[start + i] = data[position + i * inner.input] - (means ? means[meanPosition + i * inner.out] : 0);
       out[start + i] *= out[start + i];
     }
   }
@@ -365,7 +365,7 @@ export function mean<A extends Axes = undefined>(a: NumberArray | NdArray, axis?
 export function std<A extends Axes = undefined>(a: NumberArray | NdArray, axis?: A): Result<A> {
   const array = asArray(a);
   const reduced = reducedAxes(array, axis);
-  const out = meanOf(squaredDifferences(array, reduced), reduced);
+  const out = meanOf(squares(array, reduced, meanOf(array, reduced)), reduced);
   for (let i = 0; i < out.length; i++) out[i] = Math.sqrt(out[i]);
   return toResult(out, axis as A);
 }
@@ -374,4 +374,38 @@ export function std<A extends Axes = undefined>(a: NumberArray | NdArray, axis?:
 export function average(a: Float64Array, weights: Float64Array): number {
   const total = sum(weights);
   return sum(a.map((x, i) => x * weights[i])) / total;
+}
+
+/**
+ * numpy.dot(a, b) of two contiguous vectors, float32 if both are Float32Array. Vectors of 2 or 3 values
+ * are added in the order of Apple's Accelerate, which NumPy uses. Longer ones can differ in the last digits.
+ */
+export function dot(a: NumberArray, b: NumberArray): number {
+  if (a instanceof Float32Array && b instanceof Float32Array) {
+    const f = Math.fround;
+    if (a.length === 3) return f(f(f(a[0] * b[0]) + f(a[2] * b[2])) + f(a[1] * b[1]));
+    let total = 0;
+    for (let i = 0; i < a.length; i++) total = f(total + f(a[i] * b[i]));
+    return total;
+  }
+  let total = 0;
+  for (let i = 0; i < a.length; i++) total += a[i] * b[i];
+  return total;
+}
+
+/**
+ * numpy.linalg.norm(a) of a contiguous vector, as a number (see dot()), or numpy.linalg.norm(a, axis=axis)
+ * with the same result types as sum(). Not for bool. Squares of integers must stay below 2**53.
+ */
+export function norm(a: NumberArray): number;
+export function norm(a: NdArray, axis: number): FloatArray;
+export function norm(a: NumberArray | NdArray, axis?: number): number | FloatArray {
+  if (!("shape" in a)) {
+    const result = Math.sqrt(dot(a, a));
+    return a instanceof Float32Array ? Math.fround(result) : result;
+  }
+  const reduced = reducedAxes(a, axis);
+  const out = addReduce(squares(a, reduced), reduced);
+  for (let i = 0; i < out.length; i++) out[i] = Math.sqrt(out[i]);
+  return out;
 }
