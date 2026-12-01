@@ -18,7 +18,7 @@
  * `x, y`. Never modify the arrays that a geometry exposes.
  */
 
-import { MemoryError, PyTypeError, ValueError, registerError } from "../engine/errors.ts";
+import { MemoryError, PyTypeError, UnicodeDecodeError, ValueError, registerError } from "../engine/errors.ts";
 import { type EmscriptenModule, loadWasm } from "./loader.ts";
 
 // --------------------------------------------------------------------- errors
@@ -1178,7 +1178,15 @@ export function relatePattern(a: Geometry, b: Geometry, pattern: string): boolea
       try {
         m.HEAPU8.set(bytes, text + 1);
         m.HEAPU8[text + 1 + bytes.length] = 0;
-        checked(m, m._lg_relate_pattern!(left, right, text + 1, text));
+        if (m._lg_relate_pattern!(left, right, text + 1, text) === 0) {
+          // GEOS puts one byte of the pattern in its message. Python cannot decode it if it is the first
+          // byte of a longer character.
+          const start = m._lg_error() >>> 0;
+          const message = m.HEAPU8.slice(start, m.HEAPU8.indexOf(0, start));
+          const bad = message.findIndex((byte, i) => byte >= 0xc2 && message[i + 1] === 0x0a);
+          if (bad >= 0) throw new UnicodeDecodeError("utf-8", message, bad, bad + 1, "invalid continuation byte");
+          raise(m);
+        }
         return m.HEAPU8[text] === 1;
       } finally {
         m._free(text);
