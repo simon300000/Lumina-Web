@@ -24,6 +24,15 @@
 //   registered, never views.
 // Whether the registry still holds an array is tested by releasing it again inside the callback. No test
 // depends on garbage collection.
+//
+// Added after the review of 04b0ba7b, which had been implemented and tested with the rules above. No code
+// for this had been written yet. Transferring a buffer to a Worker detaches the array, and its byteLength
+// becomes 0, so the size must not be read when the array is released.
+// - create() and adopt() save the size in bytes. release() and releaseAll() use the saved size, also if
+//   the array has been detached since. Adopting an array again changes neither its place nor its size.
+// - adopt() must be called before the buffer is transferred, or by the receiver for the new array it
+//   gets. What is reserved across Workers is up to the engine; there is no protocol for it here.
+// These rules replace "-array.byteLength" in the rule for release() above; nothing else changes.
 import { describe, expect, it } from 'vitest';
 import { MemoryError } from '../../src/engine/errors.ts';
 import { ReservedArrays, type ReserveMemory } from '../../src/lib/reserve.ts';
@@ -237,6 +246,47 @@ describe('ReservedArrays', () => {
     arrays.releaseAll();
     expect(b.calls).toEqual([4, 8, 12, -12, -8, -4]);
     expect(b.total()).toBe(0);
+  });
+
+  describe('after the buffer has been transferred', () => {
+    /** Detaches the array, as postMessage() with a transfer list does. */
+    const detach = (array: Int32Array<ArrayBuffer>) => {
+      structuredClone(array, { transfer: [array.buffer] });
+      expect(array.byteLength).toBe(0);
+    };
+
+    it('create(), then release()', () => {
+      const b = budget();
+      const arrays = new ReservedArrays(b.reserve);
+      const x = arrays.create(Int32Array, 3) as Int32Array<ArrayBuffer>;
+      detach(x);
+      arrays.release(x);
+      arrays.release(x);
+      expect(b.calls).toEqual([12, -12]);
+    });
+
+    it('create(), then releaseAll()', () => {
+      const b = budget();
+      const arrays = new ReservedArrays(b.reserve);
+      const x = arrays.create(Int32Array, 3) as Int32Array<ArrayBuffer>;
+      arrays.create(Int32Array, 5);
+      detach(x);
+      arrays.releaseAll();
+      expect(b.calls).toEqual([12, 20, -20, -12]);
+    });
+
+    it('adopt(), then release(), also if it is adopted again when detached', () => {
+      const b = budget();
+      const arrays = new ReservedArrays(b.reserve);
+      b.reserve(12);
+      const x = new Int32Array(3);
+      arrays.adopt(x);
+      detach(x);
+      arrays.adopt(x);
+      arrays.release(x);
+      arrays.releaseAll();
+      expect(b.calls).toEqual([12, -12]);
+    });
   });
 
   it('no longer holds an array when reserve() is called for its release', () => {
