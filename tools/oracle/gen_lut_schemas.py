@@ -8,9 +8,10 @@ The comparison rules are at the start of web/test/lut_schemas.test.ts.
 """
 from __future__ import annotations
 
+import sys
 from typing import Any
 
-from oracle_common import FIXTURES, deterministic, save_json
+from oracle_common import DATA, FIXTURES, deterministic, save_json
 
 deterministic()
 
@@ -89,6 +90,7 @@ def run(model: type[LutSourceSelection], value: dict[str, Any]) -> dict[str, Any
     return case
 
 
-save_json(FIXTURES / "lut" / "source_selection.json", {
+# With --check, write to build/ (DATA) so that the result can be compared with the committed file.
+save_json((DATA if "--check" in sys.argv[1:] else FIXTURES) / "lut" / "source_selection.json", {
     "cases": [run(LutSourceSelection, value) for value in CASES] + [run(Child, value) for value in CHILD_CASES],
 })
