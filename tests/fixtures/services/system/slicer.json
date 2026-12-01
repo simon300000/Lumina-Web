@@ -1,0 +1,573 @@
+{
+ "detect": {
+  "status": 200,
+  "body": {
+   "slicers": []
+  }
+ },
+ "validate": [
+  {
+   "name": "empty",
+   "path": "",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "path"
+      ],
+      "msg": "String should have at least 1 character",
+      "type": "string_too_short"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing",
+   "path": "/no/such/Thing.app",
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "未识别到受支持的切片软件，请确认路径指向 .app 应用包。",
+    "slicer": null
+   }
+  },
+  {
+   "name": "not_app",
+   "path": "/Applications",
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "未识别到受支持的切片软件，请确认路径指向 .app 应用包。",
+    "slicer": null
+   }
+  },
+  {
+   "name": "dir_not_app",
+   "path": "<worktrees>/services/build/oracle/data/python/services_system/plain_dir",
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "未识别到受支持的切片软件，请确认路径指向 .app 应用包。",
+    "slicer": null
+   }
+  },
+  {
+   "name": "app_without_plist",
+   "path": "<worktrees>/services/build/oracle/data/python/services_system/NoPlist.app",
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "未识别到受支持的切片软件，请确认路径指向 .app 应用包。",
+    "slicer": null
+   }
+  },
+  {
+   "name": "relative",
+   "path": "x.app",
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "未识别到受支持的切片软件，请确认路径指向 .app 应用包。",
+    "slicer": null
+   }
+  },
+  {
+   "name": "tilde",
+   "path": "~/missing.app",
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "未识别到受支持的切片软件，请确认路径指向 .app 应用包。",
+    "slicer": null
+   }
+  },
+  {
+   "name": "spaces",
+   "path": "  ",
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "未识别到受支持的切片软件，请确认路径指向 .app 应用包。",
+    "slicer": null
+   }
+  },
+  {
+   "name": "no_body",
+   "path": null,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "path"
+      ],
+      "msg": "Field required",
+      "type": "missing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "path_number",
+   "path": 5,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "path"
+      ],
+      "msg": "Input should be a valid string",
+      "type": "string_type"
+     }
+    ]
+   }
+  }
+ ],
+ "launch": [
+  {
+   "name": "no_source",
+   "request": {
+    "slicer_id": "bambu_studio"
+   },
+   "web": true,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body"
+      ],
+      "msg": "Value error, Either file_path or download_url is required",
+      "type": "value_error"
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty_file_path",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "file_path": ""
+   },
+   "web": true,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "file_path"
+      ],
+      "msg": "String should have at least 1 character",
+      "type": "string_too_short"
+     }
+    ]
+   }
+  },
+  {
+   "name": "no_slicer_id",
+   "request": {
+    "file_path": "x.3mf"
+   },
+   "web": true,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "slicer_id"
+      ],
+      "msg": "Field required",
+      "type": "missing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "file_path_txt",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "file_path": "NOTE:note.txt"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "仅支持打开 Lumina 生成的 3MF 文件"
+   }
+  },
+  {
+   "name": "file_path_outside",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "file_path": "OUTSIDE:outside.3mf"
+   },
+   "web": false,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "只能打开 Lumina 输出目录中的 3MF 文件"
+   }
+  },
+  {
+   "name": "file_path_outside_garbage",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "file_path": "/etc/passwd.3mf"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "只能打开 Lumina 输出目录中的 3MF 文件"
+   }
+  },
+  {
+   "name": "file_path_missing",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "file_path": "OUT:nothere.3mf"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "file_path_ok",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "file_path": "OUT:ok.3mf"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: bambu_studio"
+   }
+  },
+  {
+   "name": "file_path_ok_upper",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "file_path": "OUT:UP.3MF"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: bambu_studio"
+   }
+  },
+  {
+   "name": "file_path_traversal",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "file_path": "OUT:../x.3mf"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "只能打开 Lumina 输出目录中的 3MF 文件"
+   }
+  },
+  {
+   "name": "url_public",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_PUBLIC}"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: bambu_studio"
+   }
+  },
+  {
+   "name": "url_upper",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_UPPER}"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: bambu_studio"
+   }
+  },
+  {
+   "name": "url_private",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_PRIVATE}"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_txt",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_TXT}"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "仅支持打开 Lumina 生成的 3MF 文件"
+   }
+  },
+  {
+   "name": "url_outside",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_OUTSIDE}"
+   },
+   "web": false,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "只能打开 Lumina 输出目录中的 3MF 文件"
+   }
+  },
+  {
+   "name": "url_gone",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_GONE}"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_unknown",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/00000000-0000-0000-0000-000000000000"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_absolute",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "http://x/api/files/{ID_PUBLIC}"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_scheme_relative",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "//x/api/files/{ID_PUBLIC}"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_query",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_PUBLIC}?x=1#y"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: bambu_studio"
+   }
+  },
+  {
+   "name": "url_params",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_PUBLIC};a=b"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: bambu_studio"
+   }
+  },
+  {
+   "name": "url_spaces",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "  /api/files/{ID_PUBLIC}  "
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: bambu_studio"
+   }
+  },
+  {
+   "name": "url_inner_space",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/a b"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_slash",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_PUBLIC}/x"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_dotdot",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/.."
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_dot",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/."
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_wrong_prefix",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/files/{ID_PUBLIC}"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_empty_id",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_backslash",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/a\\b"
+   },
+   "web": true,
+   "status": 400,
+   "body": {
+    "status": "error",
+    "message": "找不到要打开的 3MF 文件，请重新生成 3MF 后再试。"
+   }
+  },
+  {
+   "name": "url_wins_over_path",
+   "request": {
+    "slicer_id": "bambu_studio",
+    "download_url": "/api/files/{ID_PUBLIC}",
+    "file_path": "OUT:nothere.3mf"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: bambu_studio"
+   }
+  },
+  {
+   "name": "with_slicer_path",
+   "request": {
+    "slicer_id": "orca_slicer",
+    "download_url": "/api/files/{ID_PUBLIC}",
+    "slicer_path": "/Applications/OrcaSlicer.app"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: orca_slicer"
+   }
+  },
+  {
+   "name": "slicer_path_missing",
+   "request": {
+    "slicer_id": "orca_slicer",
+    "download_url": "/api/files/{ID_PUBLIC}",
+    "slicer_path": "/no/Orca.app"
+   },
+   "web": true,
+   "status": 404,
+   "body": {
+    "status": "error",
+    "message": "未找到切片软件: orca_slicer"
+   }
+  }
+ ]
+}

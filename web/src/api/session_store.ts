@@ -173,6 +173,11 @@ export class SessionStore {
     return [...(this.tempFiles.get(sessionId) ?? [])];
   }
 
+  /** The registered temporary files of every session. Used by the cache cleanup. */
+  getAllTempFilePaths(): string[] {
+    return [...this.tempFiles.values()].flat();
+  }
+
   /** IDs of closing sessions that still need cleanup. */
   getInactiveSessionIds(): string[] {
     this.pruneRetired();

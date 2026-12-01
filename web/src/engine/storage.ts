@@ -241,6 +241,11 @@ export async function writeFile(data: FileData, suffix = ""): Promise<string> {
   return writer.path;
 }
 
+/** Paths of all files of all engines (`<engine id>/<name>`). Used by the cache cleanup. */
+export function listFilePaths(): Promise<string[]> {
+  return backend.list();
+}
+
 /** The file as a Blob that is read on demand, or null if it does not exist. */
 export function readFile(path: string): Promise<File | null> {
   return backend.read(path);

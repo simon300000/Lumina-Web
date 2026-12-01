@@ -22,6 +22,8 @@ import { router as feedbackRouter } from "./routers/feedback";
 import { router as healthRouter } from "./routers/health";
 import { router as resourceActivityRouter } from "./routers/resource_activity";
 import { router as sessionRouter } from "./routers/session";
+import { router as slicerRouter } from "./routers/slicer";
+import { router as systemRouter } from "./routers/system";
 import { startContributionWorker } from "./services/contribution_queue";
 import { type LogExtra, getLogger } from "./structured_logging";
 
@@ -128,6 +130,8 @@ const ROUTERS: APIRouter[] = [
   contributionsRouter,
   resourceActivityRouter,
   sessionRouter,
+  slicerRouter,
+  systemRouter,
   appRouter,
   ...(__LUMINA_E2E__ ? [createE2eRouter()] : []),
 ];
