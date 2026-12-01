@@ -3,7 +3,8 @@
  "heif": {
   "E": ["size", "mode", "EXIF orientation and its effect", "alpha channel", "bit depth", "metadata kept in info", "primary image of a file with several images", "error class and message", "API status and detail"],
   "lossy_rgb": {"max_channel_diff": 1, "max_changed_channel_ratio": 0.005},
-  "lossless_rgb": {"max_channel_diff": 0}
+  "lossless_rgb": {"max_channel_diff": 0},
+  "open_errors": "Added on 2026-12-02 after the first HEIF comparison, but before the code for these calls, together with heif_open.json: whether a file opens is E, also when it depends on thumbnails, depth images or auxiliary images that Lumina does not use. The error class and message of HeifFile(), the number of images and the primary image are E. The pixels follow the rules above."
  },
  "raw": {
   "E": ["size", "8-bit preview pixels (rawpy postprocess)", "16-bit strict pixels and dtype", "every field of the strict metadata", "black and white levels", "error class and message", "API status and detail"],
