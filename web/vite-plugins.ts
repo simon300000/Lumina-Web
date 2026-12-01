@@ -97,16 +97,35 @@ export function entryPlugin(): Plugin {
   };
 }
 
+export const COMPUTE_ENTRY = join(WEB_DIR, "src/engine/compute_entry.ts");
+/** The only file that may use the URL of the entry. It gives it to the worker pool. */
+const COMPUTE_ENTRY_USER = join(WEB_DIR, "src/api/dependencies.ts");
+
 /**
- * Check that no file imports the entry of the compute Workers. Their URLs are all different, so an import
- * would run the entry and its code a second time in the same Worker.
+ * Check that nothing imports the entry of the compute Workers, except for its URL in `dependencies.ts`. All
+ * Workers have different URLs, so an import would run the entry and its code a second time in the same Worker.
+ * The source check also applies to the development server.
  */
 export function computeEntryPlugin(): Plugin {
   return {
     name: "lumina-web-compute-entry",
+    resolveId: {
+      order: "pre",
+      async handler(source, importer, options) {
+        if (!importer || !source.includes("compute_entry")) return null;
+        const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+        const [file, query = ""] = (resolved?.id ?? "").split("?");
+        if (file !== COMPUTE_ENTRY) return null;
+        const params = new URLSearchParams(query);
+        if (!params.has("worker") || !params.has("url") || importer.split("?")[0] !== COMPUTE_ENTRY_USER) {
+          this.error(`${importer} must not import compute_entry.ts. Only the worker pool may start it.`);
+        }
+        return null;
+      },
+    },
     generateBundle(_options, bundle) {
       const chunks = Object.values(bundle).filter((chunk) => chunk.type === "chunk");
-      const entry = chunks.find((chunk) => chunk.facadeModuleId?.endsWith("/engine/compute_entry.ts"));
+      const entry = chunks.find((chunk) => chunk.facadeModuleId?.split("?")[0] === COMPUTE_ENTRY);
       if (!entry) return; // another Worker
       const importers = chunks.filter((chunk) => [...chunk.imports, ...chunk.dynamicImports].includes(entry.fileName));
       if (importers.length > 0 || entry.exports.length > 0 || entry.imports.length > 0) {

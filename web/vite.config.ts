@@ -9,7 +9,7 @@ import { REPO_DIR, computeEntryPlugin, entryPlugin, sitePlugin } from "./vite-pl
 export default defineConfig({
   ...upstream,
   root: join(REPO_DIR, "upstream/frontend"),
-  plugins: [entryPlugin(), ...(upstream.plugins as Plugin[]), sitePlugin()],
+  plugins: [entryPlugin(), computeEntryPlugin(), ...(upstream.plugins as Plugin[]), sitePlugin()],
   define: {
     ...upstream.define,
     __LUMINA_E2E__: JSON.stringify(process.env.LUMINA_E2E === "1"),

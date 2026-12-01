@@ -90,10 +90,17 @@ let started: Promise<void> | null = null;
  */
 function watchThreads(): void {
   const NativeWorker = scope.Worker;
+  let crashed = false;
+  // This only changes `Worker` in this compute Worker, so it only sees threads that were created here.
   scope.Worker = class extends NativeWorker {
+    /** The module stopped this thread, so its late events do not matter. */
+    private terminated = false;
+
     constructor(url: string | URL, options?: WorkerOptions) {
       super(url, options);
       const fail = (event: Event) => {
+        if (this.terminated || crashed) return;
+        crashed = true;
         log.error("A thread of a WASM module failed", {
           event: "worker_thread_failed",
           url: String(url),
@@ -104,6 +111,11 @@ function watchThreads(): void {
       };
       this.addEventListener("error", fail);
       this.addEventListener("messageerror", fail);
+    }
+
+    override terminate(): void {
+      this.terminated = true;
+      super.terminate();
     }
   };
 }
