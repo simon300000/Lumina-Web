@@ -529,7 +529,7 @@
   ".png": "application/octet-stream",
   "a.": "application/octet-stream",
   "a.b.PnG": "image/png",
-  "a.xyz": "application/octet-stream",
+  "a.xyz": "chemical/x-xyz",
   "文件.pdf": "application/pdf"
  },
  "download_urls": [
