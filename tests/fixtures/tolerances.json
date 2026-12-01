@@ -3,7 +3,7 @@
  "E": {
   "rule": "Same shape, order and values. NaN must be at the same positions; -0 equals 0. JSON output keeps the 1 / 1.0 distinction. Integer arrays may use a smaller storage type if every value fits. Error text, status codes, fallbacks and reason codes are E.",
   "applies_to": ["LUT loading, recipes, stack order", "uint8 Lab from OpenCV", "lossless image decoding and nearest resize", "median filter, morphology, connected components", "nearest-colour indices including ties", "matched_rgb, material_matrix, mask_solid from a saved quantized image", "voxel matrix, z edges, backing metadata", "raster mesh faces, vertex order and vertex count", "edit history and business fields"],
-  "basis": "All raster reference outputs were byte-identical across fresh processes, with 1 and 6 native/OpenCV threads, another hash seed and parallel meshing (gen_raster.py --check)."
+  "basis": "All 19 raster cases were byte-identical across fresh processes (gen_raster.py --check) with OpenCV serial (setNumThreads(1), as used to create them, and setNumThreads(0)) and parallel (setNumThreads(-1) and 6; on macOS 6 is not a limit), another hash seed, and 1 or 6 OMP/BLAS threads. S07 used 4 workers in the 2 cases that are large enough (LUMINA_MAX_WORKERS=1) and 1 worker in the other 17. An earlier run meant to test parallel meshing used only 1 worker in every case. The cases contain no single-channel INTER_LINEAR resize, the only result known to change with setNumThreads(0)."
  },
  "N": {
   "float64_basic_ops": {"max_abs": 0, "use": "Only + - * / sqrt in the same order: compare exactly."},
@@ -43,7 +43,8 @@
   "min_step_time_budget_s": 0.5,
   "max_flow_time_factor": 3,
   "time_reference": "upstream.single_thread",
-  "time_basis": "Upstream with one OpenCV thread is comparable to one compute Worker. 3x covers WASM 128-bit SIMD and JS overhead versus native arm64. upstream.default_threads is what users of the original see and is recorded as the goal for later optimisation, not as a pass limit.",
+  "status": "PROVISIONAL: do not use these times to accept a result. They were measured on a busy machine and must be measured again when it is idle. New times may only make the limits stricter. The numbers and the 3x rule have not been changed since they were written.",
+  "time_basis": "single_thread means cv2.setNumThreads(1): OpenCV's parallel_for_ runs on the calling thread, while getNumThreads() still returns 18, so OpenCV chooses the same algorithms as with default threads. It is not a setting for the whole process. In later runs (tests/fixtures/oracle/cv_threads.json), other threads used no measurable CPU time in generate (S01-S08, all 4 cases) or preview (60 mm case only); the runs that gave these times did not record this, only a CPU/wall ratio of 0.97-1.00. Other threading, such as Accelerate, KleidiCV or S07's Python thread pool, is not limited by setNumThreads, and KleidiCV's source was not checked. S07 used 1 worker in both groups, because without the server's demand data upstream assumes 4 tasks (6 performance cores // 4). 3x covers WASM 128-bit SIMD and JS overhead versus native arm64. default_threads uses OpenCV's parallel mode but the same S07 limit of 1 worker, so its generate times may be slower than the real server's with a single task. It is for information only and is not a pass limit.",
   "max_peak_memory_factor": 1.5,
   "min_peak_memory_budget_mib": 512,
   "memory_basis": "The budget is 1.5 x (upstream peak RSS - RSS before the case) for all JS heaps, typed arrays and WASM memories together. 1.5x allows for WASM/JS copies and garbage. One wasm32 instance can never exceed 4096 MiB.",

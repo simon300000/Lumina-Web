@@ -1,0 +1,15 @@
+{
+ "generator": "gen_numerics_sobol.py",
+ "source": "Results of SciPy 1.18.1 (macOS arm64 wheel); direction numbers by S. Joe and F. Y. Kuo, from SciPy",
+ "license": "AGPL-3.0-only; direction numbers: see THIRD_PARTY_NOTICES.md",
+ "files": {
+  "cases.json": {
+   "bytes": 46100,
+   "sha256": "88b4eac2ff810effb679b4f8bb6d4aa38065fbfea97e3c5a33db33279f9f219d"
+  },
+  "expected.npz": {
+   "bytes": 59569,
+   "sha256": "d43d6fcd6494f67c6ad34b89f9730d6817435f5308bc969c56b4bfff138823ae"
+  }
+ }
+}

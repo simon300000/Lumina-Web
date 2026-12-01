@@ -72,7 +72,8 @@ PreprocessResult PreprocessForVectorize(const cv::Mat& bgr, bool enable_color_sm
         }
     }
 
-    result.unsmoothed_bgr = result.bgr.clone();
+    // Shared, not cloned: smoothing below writes to a new image.
+    result.unsmoothed_bgr = result.bgr;
 
     const float sp = std::max(0.0f, smoothing_spatial);
     const float sr = std::max(0.0f, smoothing_color);
