@@ -12,7 +12,7 @@ import { PyFloat, toNumber } from "../lib/python_json";
 import { publishedLutBoard } from "./lut_board_preview";
 import { normalizeAttribution } from "./resource_attribution";
 import { type Dict, get, hasKey, isDict, isPyInt, pyStrip, setKey } from "./single_stage/python_support";
-import { urlsplit } from "./urlsplit";
+import { urlsplit } from "../lib/python_url";
 
 /** `type(value) in (int, float)` (a bool is neither). */
 function isIntOrFloat(value: unknown): value is number | bigint | PyFloat {
