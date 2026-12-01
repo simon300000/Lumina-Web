@@ -83,7 +83,9 @@ function requireCheckedScript(): void {
     if (/^(check_output_path|check_no_links)\(\) \{$/.test(line)) inside = true;
     else if (line === "}") inside = false;
     else if (!inside) throw new Error(`output_path.sh has code outside its functions: ${line}`);
-    if (/`|\$\(|<\(|>\(|[^>&]>(?!&2)|\b(mkdir|rm|mv|cp|touch|tee|cat|ln|cd|eval|exec|source)\b/.test(line)) {
+    // "source" is also a directory name in the data, so this only looks for it where a command can start.
+    if (/`|\$\(|<\(|>\(|[^>&]>(?!&2)|\b(mkdir|rm|mv|cp|touch|tee|cat|ln|cd|eval|exec)\b/.test(line) ||
+      /(^\s*|[;&|({]\s*|\b(?:do|then|else|if|while)\s+)(source|\.)\s/.test(line)) {
       throw new Error(`output_path.sh may only compare text and test for links: ${line}`);
     }
   }
