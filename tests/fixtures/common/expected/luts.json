@@ -1,0 +1,1360 @@
+{
+ "bw.npy": {
+  "color_mode": "BW (Black & White)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "BW (Black & White)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Black",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    6,
+    6,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "rybw4.npy": {
+  "color_mode": "4-Color (RYBW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (RYBW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Blue",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    32,
+    32,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "cmyw4.npy": {
+  "color_mode": "4-Color (CMYW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    32,
+    32,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "cmyw6.npy": {
+  "color_mode": "6-Color (CMYWGK 1296)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    36,
+    36,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "rybw6.npy": {
+  "color_mode": "6-Color (RYBWGK 1296)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (RYBW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Blue",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    36,
+    36,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "ext5.npy": {
+  "color_mode": "5-Color Extended",
+  "layer_order": "Top2Bottom",
+  "layer_count": 6,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 6,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    2468,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "max8.npy": {
+  "color_mode": "8-Color Max",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    74,
+    37,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "cmyw4_remap.npy": {
+  "color_mode": "4-Color (CMYW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    32,
+    32,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "rybw4_outliers.npy": {
+  "color_mode": "4-Color (RYBW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (RYBW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Blue",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    32,
+    32,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "rybw4_keyed.json": {
+  "color_mode": "4-Color (RYBW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (RYBW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": "#FFFFFF",
+     "color_name": null
+    },
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": "#DC143C",
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": "#FFE600",
+     "color_name": null
+    },
+    {
+     "color": "Blue",
+     "material": "PLA Basic",
+     "hex_color": "#0064F0",
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    94,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": [
+    94,
+    5
+   ],
+   "stacks_dtype": "<i4"
+  }
+ },
+ "rybw4_keyed.msgpack": {
+  "color_mode": "4-Color (RYBW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (RYBW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": "#FFFFFF",
+     "color_name": null
+    },
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": "#DC143C",
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": "#FFE600",
+     "color_name": null
+    },
+    {
+     "color": "Blue",
+     "material": "PLA Basic",
+     "hex_color": "#0064F0",
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    94,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": [
+    94,
+    5
+   ],
+   "stacks_dtype": "<i4"
+  }
+ },
+ "rybw4_flat.json": {
+  "color_mode": "4-Color (RYBW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": null,
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Blue",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    24,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": [
+    24,
+    5
+   ],
+   "stacks_dtype": "<i4"
+  }
+ },
+ "merged.npz": {
+  "color_mode": "Merged",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "Merged",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "Slot 1 (White)",
+     "material": "PLA Basic",
+     "hex_color": "#FFFFFF",
+     "color_name": null
+    },
+    {
+     "color": "Slot 2 (Cyan)",
+     "material": "PLA Basic",
+     "hex_color": "#0086D6",
+     "color_name": null
+    },
+    {
+     "color": "Slot 3 (Magenta)",
+     "material": "PLA Basic",
+     "hex_color": "#EC008C",
+     "color_name": null
+    },
+    {
+     "color": "Slot 4 (Yellow)",
+     "material": "PLA Basic",
+     "hex_color": "#F4EE2A",
+     "color_name": null
+    },
+    {
+     "color": "Slot 5 (Black)",
+     "material": "PLA Basic",
+     "hex_color": "#000000",
+     "color_name": null
+    },
+    {
+     "color": "Slot 6 (Red)",
+     "material": "PLA Basic",
+     "hex_color": "#C12E1F",
+     "color_name": null
+    },
+    {
+     "color": "Slot 7 (Deep Blue)",
+     "material": "PLA Basic",
+     "hex_color": "#0A2989",
+     "color_name": null
+    },
+    {
+     "color": "Slot 8 (Green)",
+     "material": "PLA Basic",
+     "hex_color": "#00AE42",
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    155,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": [
+    155,
+    5
+   ],
+   "stacks_dtype": "<i4"
+  }
+ },
+ "merged_plain.npz": {
+  "color_mode": "Merged",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "Merged",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "Slot 1 (White)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 2 (Cyan)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 3 (Magenta)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 4 (Yellow)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 5 (Black)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 6 (Red)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 7 (Deep Blue)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 8 (Green)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    120,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": [
+    120,
+    5
+   ],
+   "stacks_dtype": "<i4"
+  }
+ },
+ "merged_placeholder.npy": {
+  "color_mode": "Merged",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    102,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "model_package.msgpack": {
+  "color_mode": "4-Color (RYBW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "predictive_package",
+  "native_reference_source": true,
+  "predictive_modes": [
+   "0.08x5",
+   "0.04x10"
+  ],
+  "predictive_threshold": 5.0,
+  "predictive_margin": 0.7,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": "0.08x5",
+  "metadata": {
+   "color_mode": "4-Color (RYBW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 0,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Blue",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": "2.0",
+   "capabilities": [
+    "custom_recipe",
+    "dynamic_layer_count",
+    "predictive_match"
+   ],
+   "rgb_shape": [
+    0,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "bad_empty.npy": {
+  "color_mode": "4-Color (RYBW)",
+  "error": {
+   "type": "ValueError",
+   "message": "LUT file is empty or corrupted: <luts>/bad_empty.npy"
+  },
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    0,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "bad_object.npy": {
+  "color_mode": "4-Color (RYBW)",
+  "error": {
+   "type": "ValueError",
+   "message": "LUT file is empty or corrupted: <luts>/bad_object.npy"
+  },
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    0,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "bad_object_stacks.npz": {
+  "color_mode": "4-Color (RYBW)",
+  "layer_order": "Top2Bottom",
+  "layer_count": 5,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_mode_key": null,
+  "metadata": {
+   "color_mode": "Merged",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "Slot 1 (White)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 2 (Cyan)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 3 (Magenta)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 4 (Yellow)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 5 (Black)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 6 (Red)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 7 (Deep Blue)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 8 (Green)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    8,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": [
+    8,
+    5
+   ],
+   "stacks_dtype": "<i8"
+  }
+ },
+ "bad_syntax.json": {
+  "color_mode": "4-Color (RYBW)",
+  "error": {
+   "type": "ValueError",
+   "message": "LUT file is empty or corrupted: <luts>/bad_syntax.json"
+  },
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    0,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "bad_truncated.msgpack": {
+  "color_mode": "4-Color (RYBW)",
+  "error": {
+   "type": "ValueError",
+   "message": "LUT file is empty or corrupted: <luts>/bad_truncated.msgpack"
+  },
+  "metadata": {
+   "color_mode": "Merged",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "Slot 1 (White)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 2 (Cyan)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 3 (Magenta)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 4 (Yellow)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 5 (Black)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 6 (Red)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 7 (Deep Blue)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Slot 8 (Green)",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    0,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ },
+ "bad_truncated.npy": {
+  "color_mode": "4-Color (RYBW)",
+  "error": {
+   "type": "ValueError",
+   "message": "LUT file is empty or corrupted: <luts>/bad_truncated.npy"
+  },
+  "metadata": {
+   "color_mode": "4-Color (CMYW)",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom",
+   "palette": [
+    {
+     "color": "White",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Cyan",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Magenta",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    },
+    {
+     "color": "Yellow",
+     "material": "PLA Basic",
+     "hex_color": null,
+     "color_name": null
+    }
+   ],
+   "schema_version": null,
+   "capabilities": [],
+   "rgb_shape": [
+    0,
+    3
+   ],
+   "rgb_dtype": "|u1",
+   "stacks_shape": null,
+   "stacks_dtype": null
+  }
+ }
+}
