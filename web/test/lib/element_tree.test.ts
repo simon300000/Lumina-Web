@@ -191,7 +191,7 @@ describe("documents", () => {
           fromstring: stored.fromstring ?? stored.parse,
           mutated: stored.mutated ?? stored.iterparse,
         };
-        expect(caseJson(inputBytes(input)), name).toEqual(expected);
+        expect.soft(caseJson(inputBytes(input)), name).toEqual(expected); // report every mismatch
       }
     });
   }
@@ -263,7 +263,9 @@ describe("recursion", () => {
   /** `depth` nested elements; the innermost one is `leaf`. */
   const nested = (shape: string, depth: number): Element => {
     const [open, leaf, close] = fixture.shapes[shape]!;
-    return fromstring(inputBytes([[open, depth - 1], [leaf, 1], [close, depth - 1]]));
+    const data = inputBytes([[open, depth - 1], [leaf, 1], [close, depth - 1]]);
+    // As in the generator: the last closing text of this shape would be outside the root.
+    return fromstring(shape === "namespaces" && depth > 1 ? data.subarray(0, -1) : data);
   };
   const run = (row: Row, root: Element): void => {
     if (row.function === "tostring") tostring(root, row.caller);
@@ -393,7 +395,10 @@ describe("memory", () => {
       attempt(() => parse(data).length);
       attempt(() => fromstring(data).length);
       attempt(() => [...iterparse(data)].length);
-      for (const _event of iterparse(data)) break;
+      attempt(() => {
+        for (const _event of iterparse(data)) break;
+        return null;
+      });
     }
   };
 
@@ -410,21 +415,23 @@ describe("memory", () => {
   it("raises MemoryError when native memory runs out, and works again afterwards", { timeout: 120_000 }, async () => {
     const module = await loadExpat();
     const before = module._lx_allocated_bytes();
-    const blocks: number[] = [];
+    const blocks: { block: number; size: number }[] = [];
     try {
       for (let size = 2 ** 30; size >= 16; size /= 2) {
-        for (let block = module._malloc(size); block !== 0; block = module._malloc(size)) blocks.push(block);
+        for (let block = module._malloc(size); block !== 0; block = module._malloc(size)) {
+          blocks.push({ block, size });
+        }
       }
       expect(() => parse(good)).toThrow(MemoryError);
       expect(() => fromstring(good)).toThrow(MemoryError);
       expect(() => [...iterparse(good)]).toThrow(MemoryError);
       // Enough memory to start, but not to finish.
-      for (const block of blocks.splice(-200)) module._free(block);
+      while (blocks.at(-1)!.size <= 2 ** 23) module._free(blocks.pop()!.block);
       const deep = inputBytes([["<a>", 2_000_000]]);
       expect(() => parse(deep)).toThrow(MemoryError);
       expect(() => [...iterparse(deep)]).toThrow(MemoryError);
     } finally {
-      for (const block of blocks) module._free(block);
+      for (const { block } of blocks) module._free(block);
     }
     expect(module._lx_allocated_bytes()).toBe(before);
     expect(parse(good).length).toBe(20_000);
