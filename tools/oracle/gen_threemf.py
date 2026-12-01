@@ -119,6 +119,8 @@ def describe(payload: bytes) -> dict[str, Any]:
                 # A PNG is stored or deflated depending on its compressed size.
                 del entry["method"]
             elif info.filename.lower().endswith(".3mf"):
+                # The outer ZIP has the current time, which the tests do not compare.
+                entry["time"] = [1980, 1, 1, 0, 0, 0]
                 entry["package"] = describe(data)
             else:
                 entry["size"] = len(data)
