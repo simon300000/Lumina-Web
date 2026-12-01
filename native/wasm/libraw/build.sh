@@ -43,6 +43,9 @@ flags="-O3 -fno-fast-math -ffile-prefix-map=$root=. -fwasm-exceptions -sWASM_LEG
 common=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS_RELEASE=-DNDEBUG -DCMAKE_CXX_FLAGS_RELEASE=-DNDEBUG
   "-DCMAKE_C_FLAGS=$flags" "-DCMAKE_CXX_FLAGS=$flags")
 
+# The patch corrects results of this version of Emscripten.
+"$here/gen_math.sh" --check-wasm
+
 clean "$deps/jpeg"; clean "$deps/jpeg-install"; clean "$deps/build"
 emcmake cmake -S "$deps/jpeg-source" -B "$deps/jpeg" "${common[@]}" \
   -DCMAKE_INSTALL_PREFIX="$deps/jpeg-install" -DCMAKE_INSTALL_LIBDIR=lib -DENABLE_SHARED=OFF \

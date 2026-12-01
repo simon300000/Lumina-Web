@@ -58,6 +58,15 @@ describe("generated DNG files", () => {
   });
 });
 
+test.each(Object.entries(readJson("raw.json").repeated))("two results from one open file: %s", (name, results) => {
+  withRaw(module, readBytes(new URL(`raw/${name}`, FIXTURES)), (raw) => {
+    for (const result of results as unknown[]) {
+      const image = raw.postprocess(MODES.preview);
+      expect(describeArray(image.data, [image.height, image.width, image.channels])).toEqual(result);
+    }
+  });
+});
+
 describe("camera files", () => {
   const cases = readJson("raw_samples_expected.json");
   for (const name of Object.keys(cases)) {
