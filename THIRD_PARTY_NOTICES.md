@@ -62,6 +62,19 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
 - Workshop modules are separate packages and can contain another version of the SDK. They are not part of this
   repository or the site.
 
+### Vector geometry
+
+- **GEOS 3.14.1** (`third_party/geos`, commit `c389f532d25fe6228861d9b19339f9cb57ca4bdb`,
+  https://libgeos.org) — LGPL-2.1, see `third_party/geos/COPYING`. Built as the separate WebAssembly module
+  `geos.wasm` by `native/wasm/geos/build.sh`. Our changes are in `native/wasm/geos/patches/` and are applied
+  only to the build copy. To use a modified GEOS, change the sources or patches, run the script again, and
+  replace `geos.js` and `geos.wasm`. GEOS also contains Ryu and nlohmann/json; their notices are in its source.
+- **Shapely 2.2.0** (https://github.com/shapely/shapely) — BSD-3-Clause, Copyright (c) 2007 Sean C. Gillies,
+  2019 Casper van der Wel, 2007-2022 Shapely Contributors. Parts of `native/wasm/geos/binding.cpp` and
+  `web/src/wasm/geos.ts` follow its code. License text: `native/wasm/geos/LICENSE.shapely`.
+- **earcut.hpp 3.2.3** (`third_party/earcut.hpp`, commit `c68c8835ccff2b7532d31d8fa8dfcf398f629498`,
+  https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
+
 ## NumPy licenses
 
 NumPy:
