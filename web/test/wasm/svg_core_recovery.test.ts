@@ -3,7 +3,7 @@
 /** After a failure inside WebAssembly, the instance must not be used again, and a new one must work. */
 
 import { afterAll, expect, it, vi } from "vitest";
-import { ImportError, MemoryError } from "../../src/engine/errors";
+import { ImportError, MemoryError, RuntimeError } from "../../src/engine/errors";
 import type { EmscriptenModule } from "../../src/wasm/loader";
 
 type Module = EmscriptenModule & { _lsc_analyze: (...args: number[]) => number; PThread: { terminateAllThreads(): void } };
@@ -25,6 +25,7 @@ vi.mock("../../src/wasm/loader", async (importOriginal) => {
 });
 
 const core = await import("../../src/wasm/svg_core");
+const { loadNativeModule } = await import("../../src/core/native_svg_adapter");
 afterAll(() => core.disposeSvgCore());
 
 const SVG = new TextEncoder().encode(
@@ -63,10 +64,22 @@ it("keeps the instance for the same thread limit and replaces it for another", a
   expect(analyze().length).toBeGreaterThan(0);
 });
 
-it("separates load failures from a lack of memory", async () => {
+// The site always contains svg-core, so a file that cannot be loaded (network, integrity check) never means
+// that it is not installed. Even an ImportError must not select the legacy parser.
+it("reports load failures as internal errors, and a lack of memory as such", async () => {
   core.disposeSvgCore();
-  loadError = new TypeError("Failed to fetch dynamically imported module");
-  await expect(core.initSvgCore({ threads: 1 })).rejects.toBeInstanceOf(ImportError);
+  for (const error of [
+    new TypeError("Failed to fetch dynamically imported module"),
+    new WebAssembly.CompileError("integrity check failed"),
+    new ImportError("not installed"),
+  ]) {
+    loadError = error;
+    const failure = await core.initSvgCore({ threads: 1 }).catch((caught: unknown) => caught);
+    expect(failure).toBeInstanceOf(RuntimeError);
+    expect(failure).not.toBeInstanceOf(ImportError);
+    expect((failure as Error).cause).toBe(error);
+    await expect(loadNativeModule(1)).rejects.toBeInstanceOf(RuntimeError);
+  }
   loadError = new RangeError("WebAssembly.Memory(): could not allocate memory");
   await expect(core.initSvgCore({ threads: 1 })).rejects.toBeInstanceOf(MemoryError);
   loadError = null;

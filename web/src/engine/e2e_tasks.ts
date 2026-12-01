@@ -66,6 +66,14 @@ const tasks = {
       hash: Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join(""),
     };
   },
+  /** Uses the adapter, which decides between svg-core and the legacy parser. */
+  "e2e.nativeSvg": async () => async (payload: { svg: string }, context: TaskContext): Promise<string> => {
+    const adapter = await import("../core/native_svg_adapter");
+    await (await import("../wasm/geos")).initGeos();
+    const native = await adapter.loadNativeModule(context.threads);
+    const outcome = adapter.analyzeNativeSvg(new TextEncoder().encode(payload.svg), 100, 0.02, { native });
+    return outcome instanceof adapter.NativeSvgFallback ? `fallback: ${outcome.reasonCode}` : "native";
+  },
   /** Reads a cached file and then keeps its Worker busy, so that the next task needs another Worker. */
   "e2e.fetch": async () => async (payload: { id: string; ms: number }) => {
     const response = await fetch(`/data/machine_registry/registry.json?id=${payload.id}`);
