@@ -9,7 +9,8 @@
  *   request for it, and the same must work offline. One request is enough to fail: such a Worker would also
  *   load WASM without the integrity check.
  * - If a thread of a WASM module cannot start, its task must end with the same 500 as other Worker crashes,
- *   even if the module's loading promise never settles. Later tasks must run, and sessions must not be lost.
+ *   even if the module's loading promise never settles, and even if the error came before the module set its
+ *   error handler. Later tasks must run, and sessions must not be lost.
  */
 import { api, expect, openApp, test, type Page, type Site } from "./fixtures";
 
@@ -74,7 +75,7 @@ test("the service worker controls new Workers after others were cancelled or cra
   await expectControlled(page, site);
 });
 
-for (const kind of ["missing", "throw", "messageerror"]) {
+for (const kind of ["missing", "missing-late", "throw", "messageerror"]) {
   test(`a thread that cannot start ends its task: ${kind}`, async ({ page, site }) => {
     await openApp(page, site);
     const session = JSON.parse((await api(page, "POST", "/api/e2e/session")).text) as { session_id: string };

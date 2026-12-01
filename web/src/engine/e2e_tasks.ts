@@ -50,12 +50,16 @@ const tasks = {
   ): Promise<{ ok: boolean; isolated: boolean }[]> =>
     context.map("e2e.fetch", payload.ids.map((id) => ({ id, ms: payload.ms }))),
   /** Like Emscripten when a thread cannot start: it throws again in `onerror` and never finishes loading. */
-  "e2e.threadFailure": async () => (payload: { kind: "missing" | "throw" | "messageerror" }): Promise<null> => {
-    const url = payload.kind === "missing" ? "/wasm/missing/missing.js"
+  "e2e.threadFailure": async () => async (
+    payload: { kind: "missing" | "missing-late" | "throw" | "messageerror" },
+  ): Promise<null> => {
+    const url = payload.kind.startsWith("missing") ? "/wasm/missing/missing.js"
       : URL.createObjectURL(new Blob(
         [payload.kind === "throw" ? 'throw new Error("thread failed")' : ""], { type: "text/javascript" },
       ));
     const worker = new Worker(url, { type: "module" });
+    // Emscripten creates its threads first and only sets `onerror` when the WASM module is ready.
+    if (payload.kind === "missing-late") await new Promise((resolve) => setTimeout(resolve, 1500));
     worker.onerror = (event) => {
       throw event;
     };
