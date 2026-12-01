@@ -1,0 +1,15 @@
+{
+ "generator": "gen_converter_projection.py",
+ "source": "Made from the formulas in gen_converter_projection.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 485207,
+   "sha256": "4d5d74be013c9c70e7d436ab931cf47e9df7d5835c51eba8cd7204b0bca24d5d"
+  },
+  "cases.json": {
+   "bytes": 572163,
+   "sha256": "bbc1fe151bcb7186508e015c8f697adeae349fe175ff0c7eb5530d290eecef4c"
+  }
+ }
+}
