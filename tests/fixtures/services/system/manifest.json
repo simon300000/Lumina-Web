@@ -11,6 +11,14 @@
    "bytes": 2621,
    "sha256": "24f3ef98aba44645afe55d8d57e7dd755a88a3067d57abd431a489d53281ea81"
   },
+  "clear_cache_full.json": {
+   "bytes": 6773,
+   "sha256": "1f53c848eb898357ada8b37686ba532e625703e0c1ba74ee467c932cfb57db27"
+  },
+  "env.json": {
+   "bytes": 2404,
+   "sha256": "14326df138fe30a7fecd08debdb637b731fe3a0bd95a641fd0f9bbb9ece36132"
+  },
   "printers.json": {
    "bytes": 1800227,
    "sha256": "f99bc9a8379d107a88f44742e90ca4b9c753db664d7ca51b52ca6b168fd537c8"

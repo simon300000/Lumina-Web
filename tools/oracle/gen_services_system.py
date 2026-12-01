@@ -506,6 +506,94 @@ for name, request, web in LAUNCH:
 slicer_cases["launch"] = launch_cases
 save_json(OUT / "slicer.json", slicer_cases)
 
+# --------------------------------------------------------------------------------------------------- environment
+# Only `resolve_settings_file` is ported. `web` is false where the result depends on a home folder, which a
+# browser does not have (`expanduser`). Rule (exact): the same text of the path, or the same error text.
+SETTINGS_PATHS = [
+    "0", "-1", "NaN", "\t\n", "/", "//", "//a", "///a", "/a//b/./c/", "/a/../b.json", "./a", ".", "..", "/ a /b ",
+    "\u00a0/abs/s.json\u3000", "\u001c/abs/s.json\u001f", "\u0085/abs/s.json", "\ufeff/abs/s.json",
+    "\u200b/abs/s.json", "\u001c\u001f", "\ufeff", "C:\\s.json", "file:///s.json", "/色彩/设置.json",
+]
+env_settings = []
+for value in SETTINGS_PATHS + ["~", "~/s.json", "~nobody-here/s.json"]:
+    case = {"value": value, "web": not value.startswith("~")}
+    if case["web"]:
+        try:
+            case["result"] = str(system_module.resolve_settings_file({"LUMINA_SETTINGS_PATH": value}))
+        except ValueError as exc:
+            case["error"] = str(exc)
+    env_settings.append(case)
+save_json(OUT / "env.json", {"LUMINA_SETTINGS_PATH": env_settings})
+
+# --------------------------------------------------------------------------------------------------- cache cleanup
+# The complete cleanup with the real FileRegistry and SessionStore. All files are in OUTPUT_DIR.
+# Rules (exact): status, the keys of the answer, `status`, `details` and the remaining files are the same.
+# `deleted_files` and `freed_bytes` of the Web version are `gone_files` and `gone_bytes` (the files that are
+# really missing afterwards; plan section 2.1), not the numbers of the original answer. The message has the
+# same form with the Web number.
+from api.session_store import SessionStore  # noqa: E402
+
+
+def full_cleanup(name, files, registry=(), sessions=(), fail=(), missing=()):
+    build_tree(root, files)
+    file_registry = FileRegistry()
+    for file in registry:
+        file_registry.register_path("s", str(root / file), file)
+    store = SessionStore()
+    for names in sessions:
+        session_id = store.create()
+        for file in names:
+            store.register_temp_file(session_id, str(root / file))
+    for file in missing:
+        (root / file).unlink()
+    before = {p.name: p.stat().st_size for p in root.iterdir()}
+    failing = {str(root / file) for file in fail}
+    saved_dir, saved_remove = system_module.config.OUTPUT_DIR, os.remove
+
+    def remove(path, *args, **kwargs):
+        if str(path) in failing:
+            raise PermissionError(13, "Permission denied", str(path))
+        return saved_remove(path, *args, **kwargs)
+
+    system_module.config.OUTPUT_DIR = str(root)
+    app.dependency_overrides[dependencies.get_file_registry] = lambda: file_registry
+    app.dependency_overrides[dependencies.get_session_store] = lambda: store
+    os.remove = remove
+    try:
+        result = answer(client.post("/api/system/clear-cache"))
+    finally:
+        os.remove = saved_remove
+        system_module.config.OUTPUT_DIR = saved_dir
+        app.dependency_overrides[dependencies.get_file_registry] = lambda: REGISTRY
+        del app.dependency_overrides[dependencies.get_session_store]
+    remaining = sorted(p.name for p in root.iterdir())
+    gone = [size for file, size in before.items() if file not in remaining]
+    return {
+        "name": name, "files": files, "registry": list(registry), "sessions": [list(s) for s in sessions],
+        "fail": list(fail), "missing": list(missing), **result, "remaining": remaining,
+        "gone_files": len(gone), "gone_bytes": sum(gone),
+    }
+
+
+save_json(OUT / "clear_cache_full.json", {"cases": [
+    full_cleanup("plain", {"a.3mf": 10, "b.png": 20, "c.txt": 30, "d.bin": 40}, ["a.3mf"], [["b.png"], []]),
+    full_cleanup("registered twice", {"a.3mf": 10}, ["a.3mf", "a.3mf"]),
+    full_cleanup("registry and session", {"a.3mf": 10, "b.png": 7}, ["a.3mf", "b.png"], [["a.3mf"]]),
+    full_cleanup("two sessions", {"a.3mf": 10}, [], [["a.3mf", "a.3mf"], ["a.3mf"]]),
+    full_cleanup("every source", {"a.3mf": 10}, ["a.3mf", "a.3mf"], [["a.3mf"], ["a.3mf"]]),
+    full_cleanup("registered file fails", {"a.3mf": 10, "b.3mf": 20}, ["a.3mf", "b.3mf"], fail=["a.3mf"]),
+    full_cleanup("session file fails", {"a.png": 10, "b.png": 20, "c.png": 40}, [], [["a.png", "b.png"], ["c.png"]],
+                 fail=["a.png"]),
+    full_cleanup("output file fails", {"a.png": 10, "b.png": 20}, fail=["a.png"]),
+    full_cleanup("shared file fails", {"a.3mf": 10, "b.3mf": 5}, ["a.3mf", "a.3mf", "b.3mf"], [["a.3mf"], ["b.3mf"]],
+                 fail=["a.3mf"]),
+    full_cleanup("everything fails", {"a.3mf": 10, "b.png": 20, "c.txt": 30}, ["a.3mf"], [["b.png"]],
+                 fail=["a.3mf", "b.png", "c.txt"]),
+    full_cleanup("missing files", {"a.3mf": 10, "b.png": 20, "c.png": 5}, ["a.3mf"], [["b.png"]],
+                 missing=["a.3mf", "b.png"]),
+    full_cleanup("empty file", {"a.3mf": 0, "b.png": 0}, ["a.3mf"]),
+]})
+
 write_manifest(OUT, source="Lumina-Layers ec3df716 api/routers/{system,slicer}.py run in the oracle sandbox",
                license="AGPL-3.0-only")
 print("done", {p.name: p.stat().st_size for p in OUT.iterdir()})
