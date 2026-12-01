@@ -4,6 +4,7 @@
 
 // Session fields whose keys are strings are plain objects. The functions here have no `await`. Hold
 // `selectionLock` around them where Python does, and take the replacement history lock first.
+import { parseHexColor } from "../core/color_similarity";
 import { type NdArray, isNdArray } from "../core/ndarray";
 import { IndexError, KeyError, NotImplementedError, PyTypeError, ValueError } from "../engine/errors";
 import { sessionLocks } from "../engine/session_lock";
@@ -67,15 +68,15 @@ export interface ColorSimilarity {
   ): Mask;
 }
 
-/** Until core/color_similarity.py is ported. Other ΔE00 formulas give different results. */
+/** Until `colors_within_delta_e` is ported. Other ΔE00 formulas give different results. */
 const colorSimilarityNotPorted: ColorSimilarity = {
-  parseHexColor() {
-    throw new NotImplementedError("core/color_similarity.py is not ported yet");
-  },
+  parseHexColor,
   colorsWithinDeltaE() {
-    throw new NotImplementedError("core/color_similarity.py is not ported yet");
+    throw new NotImplementedError("colors_within_delta_e in core/color_similarity.py is not ported yet");
   },
 };
+
+type HexColorParser = Pick<ColorSimilarity, "parseHexColor">;
 
 /** Per-session lock for selection changes. */
 export const selectionLock = sessionLocks();
@@ -331,7 +332,7 @@ export function mutateSameColorToggle(
   return toggleComponentGroup(cache, current, componentLabelsForColor(cache, referenceHex), referenceHex);
 }
 
-function normalizedHex(value: string, colors: ColorSimilarity): string {
+function normalizedHex(value: string, colors: HexColorParser): string {
   const [r, g, b] = colors.parseHexColor(value);
   return colorToHex((r << 16) | (g << 8) | b);
 }
@@ -341,7 +342,7 @@ export function mutateSameColorRemove(
   cache: VisibleRegionCache,
   current: Mask,
   reference: ColorReference,
-  colors = colorSimilarityNotPorted,
+  colors: HexColorParser = { parseHexColor },
 ): Mask {
   const color = normalizedHex(referenceColorHex(cache, reference), colors);
   return withPixels(current, componentUnionMask(cache, componentLabelsForColor(cache, color)), 0);
@@ -351,7 +352,7 @@ export function mutateSameColorRemove(
 export function mutateColorsSet(
   cache: VisibleRegionCache,
   colorHexes: readonly string[],
-  colors = colorSimilarityNotPorted,
+  colors: HexColorParser = { parseHexColor },
 ): Mask {
   const wanted = new Set(colorHexes.map((value) => normalizedHex(value, colors)));
   return componentUnionMask(cache, [...wanted].flatMap((color) => componentLabelsForColor(cache, color)));
