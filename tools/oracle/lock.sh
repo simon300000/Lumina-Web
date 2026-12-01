@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # Regenerates pylock.toml (hash-locked). Only needed when a pin changes.
 set -euo pipefail
 cd "$(dirname "$0")/../.."

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Shared helpers for gen_*.py. Run generators with ``tools/oracle/run.sh python``.
 
     from oracle_common import FIXTURES, deterministic, save_json, save_npz, write_manifest
@@ -28,7 +29,7 @@ LOCAL = ROOT / "tests" / "local-data"  # large, not committed
 
 
 def deterministic(seed: int = 0) -> None:
-    """Resets every random source and uses one OpenCV thread.
+    """Resets every random source and uses one OpenCV thread (or ORACLE_CV_THREADS).
 
     Upstream itself seeds cv2 before K-Means. Call this again before each case that uses
     another random source, so cases do not depend on their order.
@@ -36,7 +37,7 @@ def deterministic(seed: int = 0) -> None:
     random.seed(seed)
     np.random.seed(seed)
     cv2.setRNGSeed(seed)
-    cv2.setNumThreads(1)
+    cv2.setNumThreads(int(os.environ.get("ORACLE_CV_THREADS", "1")))
 
 
 def sha256_file(path: Path) -> str:

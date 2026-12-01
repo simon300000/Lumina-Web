@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # Builds the locked Python oracle environment in $LUMINA_TOOLCHAIN_DIR/oracle.
 # (LUMINA_ORACLE_VENV overrides the target, e.g. to verify a clean rebuild.) Lock covers macOS arm64 only.
 # Use --force to rebuild it from scratch.

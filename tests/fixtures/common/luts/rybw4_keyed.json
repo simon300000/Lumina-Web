@@ -1,0 +1,1912 @@
+{
+    "palette": {
+        "White": {
+            "material": "PLA Basic",
+            "hex_color": "#FFFFFF"
+        },
+        "Red": {
+            "material": "PLA Basic",
+            "hex_color": "#DC143C"
+        },
+        "Yellow": {
+            "material": "PLA Basic",
+            "hex_color": "#FFE600"
+        },
+        "Blue": {
+            "material": "PLA Basic",
+            "hex_color": "#0064F0"
+        }
+    },
+    "manufacturer": "Lumina-Web Test",
+    "type": "PLA",
+    "max_color_layers": 5,
+    "layer_height_mm": 0.08,
+    "line_width_mm": 0.42,
+    "base_layers": 10,
+    "base_channel_idx": 0,
+    "layer_order": "Top2Bottom",
+    "color_mode": "4-Color (RYBW)",
+    "name": "rybw4_keyed",
+    "entries": [
+        {
+            "rgb": [
+                254,
+                254,
+                254
+            ],
+            "hex": "#FEFEFE",
+            "lab": [
+                99.607843,
+                0.0,
+                0.0
+            ],
+            "recipe": [
+                "White",
+                "White",
+                "White",
+                "White",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                231,
+                236,
+                209
+            ],
+            "hex": "#E7ECD1",
+            "lab": [
+                92.54902,
+                -6.0,
+                13.0
+            ],
+            "recipe": [
+                "White",
+                "White",
+                "White",
+                "Yellow",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                242,
+                167,
+                165
+            ],
+            "hex": "#F2A7A5",
+            "lab": [
+                75.686275,
+                27.0,
+                12.0
+            ],
+            "recipe": [
+                "White",
+                "White",
+                "Red",
+                "Red",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                251,
+                227,
+                176
+            ],
+            "hex": "#FBE3B0",
+            "lab": [
+                90.980392,
+                1.0,
+                28.0
+            ],
+            "recipe": [
+                "White",
+                "White",
+                "Yellow",
+                "White",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                222,
+                229,
+                192
+            ],
+            "hex": "#DEE5C0",
+            "lab": [
+                89.803922,
+                -9.0,
+                17.0
+            ],
+            "recipe": [
+                "White",
+                "White",
+                "Yellow",
+                "Blue",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                172,
+                177,
+                225
+            ],
+            "hex": "#ACB1E1",
+            "lab": [
+                73.333333,
+                9.0,
+                -25.0
+            ],
+            "recipe": [
+                "White",
+                "White",
+                "Blue",
+                "Red",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                243,
+                174,
+                166
+            ],
+            "hex": "#F3AEA6",
+            "lab": [
+                77.254902,
+                24.0,
+                14.0
+            ],
+            "recipe": [
+                "White",
+                "Red",
+                "White",
+                "White",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                208,
+                140,
+                175
+            ],
+            "hex": "#D08CAF",
+            "lab": [
+                65.882353,
+                31.0,
+                -8.0
+            ],
+            "recipe": [
+                "White",
+                "Red",
+                "White",
+                "Blue",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                237,
+                132,
+                131
+            ],
+            "hex": "#ED8483",
+            "lab": [
+                66.666667,
+                40.0,
+                19.0
+            ],
+            "recipe": [
+                "White",
+                "Red",
+                "Red",
+                "Yellow",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                225,
+                162,
+                143
+            ],
+            "hex": "#E1A28F",
+            "lab": [
+                72.156863,
+                21.0,
+                19.0
+            ],
+            "recipe": [
+                "White",
+                "Red",
+                "Yellow",
+                "White",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                218,
+                156,
+                130
+            ],
+            "hex": "#DA9C82",
+            "lab": [
+                69.803922,
+                20.0,
+                23.0
+            ],
+            "recipe": [
+                "White",
+                "Red",
+                "Yellow",
+                "Blue",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                196,
+                134,
+                153
+            ],
+            "hex": "#C48699",
+            "lab": [
+                62.745098,
+                27.0,
+                0.0
+            ],
+            "recipe": [
+                "White",
+                "Red",
+                "Blue",
+                "Yellow",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                250,
+                216,
+                145
+            ],
+            "hex": "#FAD891",
+            "lab": [
+                87.843137,
+                3.0,
+                39.0
+            ],
+            "recipe": [
+                "White",
+                "Yellow",
+                "White",
+                "Red",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                204,
+                216,
+                167
+            ],
+            "hex": "#CCD8A7",
+            "lab": [
+                84.313725,
+                -12.0,
+                23.0
+            ],
+            "recipe": [
+                "White",
+                "Yellow",
+                "White",
+                "Blue",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                248,
+                201,
+                97
+            ],
+            "hex": "#F8C961",
+            "lab": [
+                83.137255,
+                5.0,
+                57.0
+            ],
+            "recipe": [
+                "White",
+                "Yellow",
+                "Red",
+                "Yellow",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                249,
+                207,
+                96
+            ],
+            "hex": "#F9CF60",
+            "lab": [
+                84.705882,
+                3.0,
+                59.0
+            ],
+            "recipe": [
+                "White",
+                "Yellow",
+                "Yellow",
+                "Red",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                209,
+                218,
+                167
+            ],
+            "hex": "#D1DAA7",
+            "lab": [
+                85.490196,
+                -11.0,
+                24.0
+            ],
+            "recipe": [
+                "White",
+                "Yellow",
+                "Blue",
+                "White",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                196,
+                208,
+                142
+            ],
+            "hex": "#C4D08E",
+            "lab": [
+                81.176471,
+                -15.0,
+                31.0
+            ],
+            "recipe": [
+                "White",
+                "Yellow",
+                "Blue",
+                "Yellow",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                166,
+                171,
+                207
+            ],
+            "hex": "#A6ABCF",
+            "lab": [
+                70.588235,
+                6.0,
+                -19.0
+            ],
+            "recipe": [
+                "White",
+                "Blue",
+                "White",
+                "Red",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                161,
+                145,
+                201
+            ],
+            "hex": "#A191C9",
+            "lab": [
+                63.529412,
+                17.0,
+                -27.0
+            ],
+            "recipe": [
+                "White",
+                "Blue",
+                "Red",
+                "White",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                139,
+                146,
+                213
+            ],
+            "hex": "#8B92D5",
+            "lab": [
+                62.352941,
+                13.0,
+                -35.0
+            ],
+            "recipe": [
+                "White",
+                "Blue",
+                "Red",
+                "Blue",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                154,
+                168,
+                185
+            ],
+            "hex": "#9AA8B9",
+            "lab": [
+                68.235294,
+                -1.0,
+                -10.0
+            ],
+            "recipe": [
+                "White",
+                "Blue",
+                "Yellow",
+                "Red",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                125,
+                174,
+                229
+            ],
+            "hex": "#7DAEE5",
+            "lab": [
+                69.803922,
+                -2.0,
+                -33.0
+            ],
+            "recipe": [
+                "White",
+                "Blue",
+                "Blue",
+                "White",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                98,
+                148,
+                235
+            ],
+            "hex": "#6294EB",
+            "lab": [
+                61.568627,
+                9.0,
+                -49.0
+            ],
+            "recipe": [
+                "White",
+                "Blue",
+                "Blue",
+                "Blue",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                238,
+                143,
+                132
+            ],
+            "hex": "#EE8F84",
+            "lab": [
+                69.019608,
+                35.0,
+                21.0
+            ],
+            "recipe": [
+                "Red",
+                "White",
+                "White",
+                "Yellow",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                215,
+                94,
+                129
+            ],
+            "hex": "#D75E81",
+            "lab": [
+                56.078431,
+                51.0,
+                4.0
+            ],
+            "recipe": [
+                "Red",
+                "White",
+                "Red",
+                "White",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                208,
+                88,
+                115
+            ],
+            "hex": "#D05873",
+            "lab": [
+                53.72549,
+                50.0,
+                9.0
+            ],
+            "recipe": [
+                "Red",
+                "White",
+                "Red",
+                "Blue",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                237,
+                127,
+                85
+            ],
+            "hex": "#ED7F55",
+            "lab": [
+                64.705882,
+                39.0,
+                41.0
+            ],
+            "recipe": [
+                "Red",
+                "White",
+                "Yellow",
+                "Yellow",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                190,
+                96,
+                143
+            ],
+            "hex": "#BE608F",
+            "lab": [
+                53.333333,
+                43.0,
+                -8.0
+            ],
+            "recipe": [
+                "Red",
+                "White",
+                "Blue",
+                "Red",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                155,
+                96,
+                160
+            ],
+            "hex": "#9B60A0",
+            "lab": [
+                49.411765,
+                34.0,
+                -25.0
+            ],
+            "recipe": [
+                "Red",
+                "White",
+                "Blue",
+                "Blue",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                230,
+                85,
+                79
+            ],
+            "hex": "#E6554F",
+            "lab": [
+                56.078431,
+                56.0,
+                34.0
+            ],
+            "recipe": [
+                "Red",
+                "Red",
+                "White",
+                "Yellow",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                221,
+                31,
+                69
+            ],
+            "hex": "#DD1F45",
+            "lab": [
+                47.843137,
+                70.0,
+                29.0
+            ],
+            "recipe": [
+                "Red",
+                "Red",
+                "Red",
+                "Red",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                230,
+                85,
+                82
+            ],
+            "hex": "#E65552",
+            "lab": [
+                56.078431,
+                56.0,
+                32.0
+            ],
+            "recipe": [
+                "Red",
+                "Red",
+                "Yellow",
+                "White",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                220,
+                77,
+                63
+            ],
+            "hex": "#DC4D3F",
+            "lab": [
+                52.941176,
+                55.0,
+                39.0
+            ],
+            "recipe": [
+                "Red",
+                "Red",
+                "Yellow",
+                "Yellow",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                193,
+                50,
+                91
+            ],
+            "hex": "#C1325B",
+            "lab": [
+                44.705882,
+                59.0,
+                11.0
+            ],
+            "recipe": [
+                "Red",
+                "Red",
+                "Blue",
+                "Red",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                236,
+                124,
+                88
+            ],
+            "hex": "#EC7C58",
+            "lab": [
+                64.313725,
+                40.0,
+                39.0
+            ],
+            "recipe": [
+                "Red",
+                "Yellow",
+                "White",
+                "White",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                214,
+                125,
+                100
+            ],
+            "hex": "#D67D64",
+            "lab": [
+                61.568627,
+                32.0,
+                28.0
+            ],
+            "recipe": [
+                "Red",
+                "Yellow",
+                "White",
+                "Blue",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                221,
+                86,
+                61
+            ],
+            "hex": "#DD563D",
+            "lab": [
+                54.509804,
+                51.0,
+                41.0
+            ],
+            "recipe": [
+                "Red",
+                "Yellow",
+                "Red",
+                "Red",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                239,
+                136,
+                54
+            ],
+            "hex": "#EF8836",
+            "lab": [
+                66.666667,
+                33.0,
+                58.0
+            ],
+            "recipe": [
+                "Red",
+                "Yellow",
+                "Yellow",
+                "White",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                219,
+                117,
+                59
+            ],
+            "hex": "#DB753B",
+            "lab": [
+                60.0,
+                35.0,
+                49.0
+            ],
+            "recipe": [
+                "Red",
+                "Yellow",
+                "Yellow",
+                "Blue",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                204,
+                118,
+                81
+            ],
+            "hex": "#CC7651",
+            "lab": [
+                58.431373,
+                30.0,
+                35.0
+            ],
+            "recipe": [
+                "Red",
+                "Yellow",
+                "Blue",
+                "Yellow",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                157,
+                97,
+                160
+            ],
+            "hex": "#9D61A0",
+            "lab": [
+                49.803922,
+                34.0,
+                -24.0
+            ],
+            "recipe": [
+                "Red",
+                "Blue",
+                "White",
+                "White",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                151,
+                92,
+                147
+            ],
+            "hex": "#975C93",
+            "lab": [
+                47.45098,
+                33.0,
+                -20.0
+            ],
+            "recipe": [
+                "Red",
+                "Blue",
+                "White",
+                "Blue",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                169,
+                66,
+                109
+            ],
+            "hex": "#A9426D",
+            "lab": [
+                43.529412,
+                46.0,
+                -3.0
+            ],
+            "recipe": [
+                "Red",
+                "Blue",
+                "Red",
+                "Yellow",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                173,
+                88,
+                113
+            ],
+            "hex": "#AD5871",
+            "lab": [
+                48.235294,
+                37.0,
+                2.0
+            ],
+            "recipe": [
+                "Red",
+                "Blue",
+                "Yellow",
+                "Red",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                147,
+                88,
+                125
+            ],
+            "hex": "#93587D",
+            "lab": [
+                45.098039,
+                30.0,
+                -10.0
+            ],
+            "recipe": [
+                "Red",
+                "Blue",
+                "Yellow",
+                "Blue",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                141,
+                85,
+                131
+            ],
+            "hex": "#8D5583",
+            "lab": [
+                43.921569,
+                31.0,
+                -16.0
+            ],
+            "recipe": [
+                "Red",
+                "Blue",
+                "Blue",
+                "Yellow",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                248,
+                196,
+                99
+            ],
+            "hex": "#F8C463",
+            "lab": [
+                81.960784,
+                8.0,
+                55.0
+            ],
+            "recipe": [
+                "Yellow",
+                "White",
+                "White",
+                "Red",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                248,
+                201,
+                102
+            ],
+            "hex": "#F8C966",
+            "lab": [
+                83.529412,
+                6.0,
+                55.0
+            ],
+            "recipe": [
+                "Yellow",
+                "White",
+                "Red",
+                "White",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                235,
+                191,
+                77
+            ],
+            "hex": "#EBBF4D",
+            "lab": [
+                79.215686,
+                4.0,
+                61.0
+            ],
+            "recipe": [
+                "Yellow",
+                "White",
+                "Red",
+                "Yellow",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                251,
+                215,
+                60
+            ],
+            "hex": "#FBD73C",
+            "lab": [
+                86.666667,
+                -2.0,
+                76.0
+            ],
+            "recipe": [
+                "Yellow",
+                "White",
+                "Yellow",
+                "Red",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                207,
+                199,
+                121
+            ],
+            "hex": "#CFC779",
+            "lab": [
+                79.215686,
+                -8.0,
+                40.0
+            ],
+            "recipe": [
+                "Yellow",
+                "White",
+                "Blue",
+                "White",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                184,
+                200,
+                133
+            ],
+            "hex": "#B8C885",
+            "lab": [
+                78.039216,
+                -16.0,
+                32.0
+            ],
+            "recipe": [
+                "Yellow",
+                "White",
+                "Blue",
+                "Blue",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                229,
+                154,
+                69
+            ],
+            "hex": "#E59A45",
+            "lab": [
+                69.803922,
+                20.0,
+                54.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Red",
+                "White",
+                "Red",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                241,
+                152,
+                50
+            ],
+            "hex": "#F19832",
+            "lab": [
+                70.588235,
+                26.0,
+                64.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Red",
+                "Red",
+                "White",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                222,
+                133,
+                54
+            ],
+            "hex": "#DE8536",
+            "lab": [
+                63.921569,
+                28.0,
+                55.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Red",
+                "Red",
+                "Blue",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                246,
+                180,
+                36
+            ],
+            "hex": "#F6B424",
+            "lab": [
+                77.647059,
+                13.0,
+                74.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Red",
+                "Yellow",
+                "Yellow",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                198,
+                156,
+                86
+            ],
+            "hex": "#C69C56",
+            "lab": [
+                67.058824,
+                7.0,
+                42.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Red",
+                "Blue",
+                "White",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                193,
+                152,
+                76
+            ],
+            "hex": "#C1984C",
+            "lab": [
+                65.098039,
+                7.0,
+                45.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Red",
+                "Blue",
+                "Blue",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                253,
+                222,
+                39
+            ],
+            "hex": "#FDDE27",
+            "lab": [
+                88.627451,
+                -6.0,
+                83.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Yellow",
+                "White",
+                "Yellow",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                247,
+                188,
+                34
+            ],
+            "hex": "#F7BC22",
+            "lab": [
+                79.607843,
+                9.0,
+                76.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Yellow",
+                "Red",
+                "Red",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                222,
+                188,
+                46
+            ],
+            "hex": "#DEBC2E",
+            "lab": [
+                77.254902,
+                -2.0,
+                70.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Yellow",
+                "Red",
+                "Blue",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                255,
+                231,
+                11
+            ],
+            "hex": "#FFE70B",
+            "lab": [
+                90.980392,
+                -10.0,
+                89.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Yellow",
+                "Yellow",
+                "Yellow",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                217,
+                190,
+                50
+            ],
+            "hex": "#D9BE32",
+            "lab": [
+                77.254902,
+                -4.0,
+                69.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Yellow",
+                "Blue",
+                "Red",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                191,
+                204,
+                133
+            ],
+            "hex": "#BFCC85",
+            "lab": [
+                79.607843,
+                -16.0,
+                34.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Blue",
+                "White",
+                "White",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                178,
+                194,
+                108
+            ],
+            "hex": "#B2C26C",
+            "lab": [
+                75.686275,
+                -19.0,
+                41.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Blue",
+                "White",
+                "Yellow",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                184,
+                155,
+                83
+            ],
+            "hex": "#B89B53",
+            "lab": [
+                65.098039,
+                2.0,
+                41.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Blue",
+                "Red",
+                "Red",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                190,
+                189,
+                89
+            ],
+            "hex": "#BEBD59",
+            "lab": [
+                74.901961,
+                -13.0,
+                50.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Blue",
+                "Yellow",
+                "White",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                173,
+                190,
+                98
+            ],
+            "hex": "#ADBE62",
+            "lab": [
+                74.117647,
+                -20.0,
+                44.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Blue",
+                "Yellow",
+                "Blue",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                145,
+                161,
+                117
+            ],
+            "hex": "#91A175",
+            "lab": [
+                63.921569,
+                -14.0,
+                21.0
+            ],
+            "recipe": [
+                "Yellow",
+                "Blue",
+                "Blue",
+                "Red",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                137,
+                181,
+                224
+            ],
+            "hex": "#89B5E0",
+            "lab": [
+                72.156863,
+                -4.0,
+                -26.0
+            ],
+            "recipe": [
+                "Blue",
+                "White",
+                "White",
+                "White",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                102,
+                147,
+                232
+            ],
+            "hex": "#6693E8",
+            "lab": [
+                61.176471,
+                9.0,
+                -48.0
+            ],
+            "recipe": [
+                "Blue",
+                "White",
+                "White",
+                "Blue",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                131,
+                139,
+                188
+            ],
+            "hex": "#838BBC",
+            "lab": [
+                58.823529,
+                9.0,
+                -26.0
+            ],
+            "recipe": [
+                "Blue",
+                "White",
+                "Red",
+                "Yellow",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                120,
+                168,
+                201
+            ],
+            "hex": "#78A8C9",
+            "lab": [
+                66.666667,
+                -8.0,
+                -22.0
+            ],
+            "recipe": [
+                "Blue",
+                "White",
+                "Yellow",
+                "White",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                113,
+                163,
+                187
+            ],
+            "hex": "#71A3BB",
+            "lab": [
+                64.313725,
+                -10.0,
+                -18.0
+            ],
+            "recipe": [
+                "Blue",
+                "White",
+                "Yellow",
+                "Blue",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                90,
+                141,
+                210
+            ],
+            "hex": "#5A8DD2",
+            "lab": [
+                58.039216,
+                3.0,
+                -41.0
+            ],
+            "recipe": [
+                "Blue",
+                "White",
+                "Blue",
+                "Yellow",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                125,
+                102,
+                180
+            ],
+            "hex": "#7D66B4",
+            "lab": [
+                48.627451,
+                27.0,
+                -38.0
+            ],
+            "recipe": [
+                "Blue",
+                "Red",
+                "White",
+                "Red",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                91,
+                102,
+                197
+            ],
+            "hex": "#5B66C5",
+            "lab": [
+                46.666667,
+                23.0,
+                -51.0
+            ],
+            "recipe": [
+                "Blue",
+                "Red",
+                "White",
+                "Blue",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                124,
+                91,
+                145
+            ],
+            "hex": "#7C5B91",
+            "lab": [
+                43.921569,
+                24.0,
+                -25.0
+            ],
+            "recipe": [
+                "Blue",
+                "Red",
+                "Red",
+                "Yellow",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                125,
+                96,
+                143
+            ],
+            "hex": "#7D608F",
+            "lab": [
+                45.098039,
+                21.0,
+                -21.0
+            ],
+            "recipe": [
+                "Blue",
+                "Red",
+                "Yellow",
+                "Red",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                94,
+                104,
+                197
+            ],
+            "hex": "#5E68C5",
+            "lab": [
+                47.45098,
+                22.0,
+                -50.0
+            ],
+            "recipe": [
+                "Blue",
+                "Red",
+                "Blue",
+                "White",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                85,
+                96,
+                178
+            ],
+            "hex": "#5560B2",
+            "lab": [
+                43.529412,
+                19.0,
+                -45.0
+            ],
+            "recipe": [
+                "Blue",
+                "Red",
+                "Blue",
+                "Yellow",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                134,
+                153,
+                152
+            ],
+            "hex": "#869998",
+            "lab": [
+                61.960784,
+                -7.0,
+                -2.0
+            ],
+            "recipe": [
+                "Blue",
+                "Yellow",
+                "White",
+                "Red",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                131,
+                133,
+                148
+            ],
+            "hex": "#838594",
+            "lab": [
+                55.686275,
+                2.0,
+                -8.0
+            ],
+            "recipe": [
+                "Blue",
+                "Yellow",
+                "Red",
+                "White",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                114,
+                134,
+                157
+            ],
+            "hex": "#72869D",
+            "lab": [
+                55.294118,
+                -2.0,
+                -15.0
+            ],
+            "recipe": [
+                "Blue",
+                "Yellow",
+                "Red",
+                "Blue",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                125,
+                151,
+                136
+            ],
+            "hex": "#7D9788",
+            "lab": [
+                60.0,
+                -12.0,
+                5.0
+            ],
+            "recipe": [
+                "Blue",
+                "Yellow",
+                "Yellow",
+                "Red",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                103,
+                155,
+                169
+            ],
+            "hex": "#679BA9",
+            "lab": [
+                61.176471,
+                -14.0,
+                -13.0
+            ],
+            "recipe": [
+                "Blue",
+                "Yellow",
+                "Blue",
+                "White",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                83,
+                136,
+                174
+            ],
+            "hex": "#5388AE",
+            "lab": [
+                54.509804,
+                -7.0,
+                -25.0
+            ],
+            "recipe": [
+                "Blue",
+                "Yellow",
+                "Blue",
+                "Blue",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                74,
+                142,
+                219
+            ],
+            "hex": "#4A8EDB",
+            "lab": [
+                58.039216,
+                3.0,
+                -46.0
+            ],
+            "recipe": [
+                "Blue",
+                "Blue",
+                "White",
+                "Yellow",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                56,
+                105,
+                217
+            ],
+            "hex": "#3869D9",
+            "lab": [
+                47.058824,
+                22.0,
+                -62.0
+            ],
+            "recipe": [
+                "Blue",
+                "Blue",
+                "Red",
+                "White",
+                "Blue"
+            ]
+        },
+        {
+            "rgb": [
+                51,
+                101,
+                207
+            ],
+            "hex": "#3365CF",
+            "lab": [
+                45.098039,
+                21.0,
+                -60.0
+            ],
+            "recipe": [
+                "Blue",
+                "Blue",
+                "Red",
+                "Blue",
+                "Yellow"
+            ]
+        },
+        {
+            "rgb": [
+                73,
+                131,
+                184
+            ],
+            "hex": "#4983B8",
+            "lab": [
+                52.941176,
+                -3.0,
+                -34.0
+            ],
+            "recipe": [
+                "Blue",
+                "Blue",
+                "Yellow",
+                "Yellow",
+                "Red"
+            ]
+        },
+        {
+            "rgb": [
+                37,
+                107,
+                228
+            ],
+            "hex": "#256BE4",
+            "lab": [
+                47.843137,
+                23.0,
+                -67.0
+            ],
+            "recipe": [
+                "Blue",
+                "Blue",
+                "Blue",
+                "Red",
+                "White"
+            ]
+        },
+        {
+            "rgb": [
+                11,
+                107,
+                240
+            ],
+            "hex": "#0B6BF0",
+            "lab": [
+                48.235294,
+                27.0,
+                -73.0
+            ],
+            "recipe": [
+                "Blue",
+                "Blue",
+                "Blue",
+                "Blue",
+                "Blue"
+            ]
+        }
+    ]
+}

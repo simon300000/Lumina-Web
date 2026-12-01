@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 40 20">
+  <style>.a{fill:#d22630}.b{fill:#124ebe;opacity:1}#c{display:none}rect.d{visibility:hidden}</style>
+  <rect class="a" x="1" y="1" width="8" height="18"/><rect class="b" x="11" y="1" width="8" height="18"/>
+  <rect id="c" x="21" y="1" width="8" height="18"/><rect class="d" x="31" y="1" width="8" height="8"/>
+  <rect class="a" style="fill: #28a046" x="31" y="11" width="8" height="8"/>
+</svg>
