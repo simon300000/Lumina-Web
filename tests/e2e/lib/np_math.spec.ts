@@ -71,7 +71,8 @@ function callOf(c: Case, inputs: Inputs): [string, ...unknown[]] {
     case "linspace_round":
       return ["linspaceRound", a.stop, a.num];
     case "interp":
-      return ["interp", inputs[a.x].data, inputs[a.xp].data, inputs[a.fp].data, a.left === undefined ? undefined : fromHex(a.left)];
+      return ["interp", inputs[a.x].data, inputs[a.xp].data, inputs[a.fp].data,
+        a.left === undefined ? undefined : fromHex(a.left), a.right === undefined ? undefined : fromHex(a.right)];
     case "isclose":
     case "allclose":
       return [c.op, operand(a.a, inputs), operand(a.b, inputs),
