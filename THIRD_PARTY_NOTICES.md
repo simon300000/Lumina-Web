@@ -17,7 +17,7 @@ Each component keeps its own license files. Notices for the original application
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4 (release archive, SHA-256 in build.sh) | TIFF LZMA decoding in `imagecodec.wasm` | 0BSD ([text](native/wasm/imagecodec/licenses/xz-0BSD.txt)) |
 | [libtiff](https://libtiff.gitlab.io/libtiff/) | 4.7.2, from `third_party/opencv5/3rdparty/libtiff` | TIFF decoding in `imagecodec.wasm` | libtiff (`third_party/opencv5/3rdparty/libtiff/LICENSE.md`) |
 | [libwebp](https://chromium.googlesource.com/webm/libwebp) | 1.6.0, from `third_party/opencv5/3rdparty/libwebp` | WebP decoding in `imagecodec.wasm` | BSD-3-Clause (`third_party/opencv5/3rdparty/libwebp/COPYING`) |
-| [SciPy](https://github.com/scipy/scipy) | 1.18.1 (PyPI source archive) | `KDTree` ported to TypeScript in `web/src/lib/kdtree.ts` | BSD-3-Clause ([text](web/src/lib/licenses/scipy.txt)) |
+| [SciPy](https://github.com/scipy/scipy) | 1.18.1 (PyPI source archive) | `KDTree`, `ndimage` labels and distance transform, and `cdist` ported to TypeScript in `web/src/lib/{kdtree,label,cdist}.ts` | BSD-3-Clause ([text](web/src/lib/licenses/scipy.txt)) |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 17.0.6 behavior, ported from the copy in Emscripten 7.0.1 | `nth_element` and the helpers it uses, ported to TypeScript in `web/src/lib/kdtree.ts` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
 | [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms ported to TypeScript in `web/src/lib/np_sort.ts` | BSD-3-Clause ([text](#numpy-license)) |
 
