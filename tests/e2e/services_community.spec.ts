@@ -282,11 +282,9 @@ test("submits a calibration and keeps the token out of all storage and logs", as
   }
 });
 
-test("needs only the CORS permissions of the original requests", async ({ page, context, community, browserName }) => {
-  // Playwright's WebKit never sends preflights, not even without interception. It does check the origin.
+test("needs only the CORS permissions of the original requests", async ({ page, community, browserName }) => {
+  // Playwright's WebKit never sends preflights. It does check the origin.
   const sendsPreflights = browserName !== "webkit";
-  // Playwright answers preflights itself while it intercepts requests. The `externalRequests` check stays.
-  await context.unrouteAll();
   await createMaterial(page);
   await login(page, community);
   const { body: prepared } = await call(page, "POST", `${API}/prepare`, { kind: "materials", key: KEY });
