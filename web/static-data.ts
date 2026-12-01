@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+/**
+ * Static upstream data published with the site.
+ *
+ * `from` is relative to `upstream/`. `to` is the URL it is served from: `/data/<upstream path>` for data read
+ * by the engine (see `readStaticData`), or the original API path for files that the UI loads by URL.
+ */
+export interface StaticDataEntry {
+  from: string;
+  to: string;
+  /** Only publish files with one of these extensions. */
+  extensions?: string[];
+}
+
+export const STATIC_DATA: StaticDataEntry[] = [
+  // GET /api/system/machine-registry/assets/{asset_path} (MACHINE_REGISTRY_ASSET_MEDIA_TYPES).
+  {
+    from: "machine_registry",
+    to: "/api/system/machine-registry/assets",
+    extensions: [".png", ".jpg", ".jpeg", ".webp", ".svg"],
+  },
+  { from: "machine_registry/registry.json", to: "/data/machine_registry/registry.json" },
+];

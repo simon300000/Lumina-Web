@@ -4,9 +4,19 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "packageManager": "pnpm@10.33.2",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
+    "install:frontend": "pnpm --dir upstream/frontend install --frozen-lockfile",
+    "dev": "pnpm install:frontend && pnpm --dir web dev",
+    "build": "pnpm install:frontend && pnpm --dir web build",
     "test": "pnpm --dir web test",
+    "test:e2e": "pnpm install:frontend && playwright test",
+    "test:frontend": "pnpm install:frontend && pnpm --dir upstream/frontend exec vitest run",
     "typecheck": "pnpm --dir web typecheck"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
   }
 }

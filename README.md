@@ -23,4 +23,20 @@ tools/setup-toolchain.sh   # pinned Node, pnpm, uv, CMake, Ninja, Emscripten →
 pnpm install --frozen-lockfile
 ```
 
+## Build, run and test
+
+```bash
+pnpm build            # static site in dist/ (also installs the upstream frontend's locked dependencies)
+pnpm dev              # development server on http://127.0.0.1:4174, without a backend
+pnpm typecheck        # run `pnpm install:frontend` once before this
+pnpm test             # unit and reference tests
+pnpm exec playwright install chromium firefox webkit   # into .toolchain/playwright
+pnpm test:e2e         # browser tests
+pnpm test:frontend    # tests of the upstream interface
+```
+
+Serve `dist/` over HTTPS (or from `localhost`) at the root of its own origin. The host does not need to set special
+headers: the service worker enables cross-origin isolation, so the first visit reloads the page once. The host must
+not change the files, because the service worker checks their hashes.
+
 See [LICENSING.md](LICENSING.md) for licenses.
