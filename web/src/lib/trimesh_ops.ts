@@ -11,6 +11,7 @@
 import { triangulateFloat64 } from "../wasm/earcut.ts";
 import type { Polygon } from "../wasm/geos.ts";
 import { ValueError } from "../engine/errors.ts";
+import { mean } from "./np_reduce.ts";
 import { type FaceArray, Trimesh } from "./trimesh.ts";
 
 /**
@@ -124,13 +125,14 @@ export function meshVolume(mesh: Trimesh): number {
 /** Row-major 4x4 matrix. */
 export type Matrix4 = readonly number[];
 
-const IDENTITY4: Matrix4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
-
 function checkMatrix(matrix: Matrix4): void {
   if (matrix.length !== 16) throw new ValueError("Transformation matrix must be (4, 4)!");
 }
 
-/** `transformations.flips_winding`. */
+/** `np.ptp`, as in `util.allclose`. NaN and `inf - inf` give NaN. */
+const peakToPeak = (values: readonly number[]): number => Math.max(...values) - Math.min(...values);
+
+/** `transformations.flips_winding`. Not exact yet: it still needs NumPy's determinant. */
 export function flipsWinding(m: Matrix4): boolean {
   const determinant =
     m[0]! * (m[5]! * m[10]! - m[6]! * m[9]!)
@@ -148,23 +150,29 @@ export function flipFaces(faces: FaceArray): void {
   }
 }
 
-/** `Trimesh.apply_transform`, including the winding flip for reflections. */
+/**
+ * `Trimesh.apply_transform`, including the winding flip for reflections. It has three different
+ * identity checks, and NaN makes each of them false. The product is not NumPy's `np.dot` yet.
+ */
 export function applyTransform(mesh: Trimesh, matrix: Matrix4): Trimesh {
   checkMatrix(matrix);
-  if (matrix.every((value, index) => Math.abs(value - IDENTITY4[index]!) < 1e-8)) return mesh;
-  const m = matrix;
-  const source = mesh.vertices;
-  const vertices = new Float64Array(source.length);
-  for (let i = 0; i < source.length; i += 3) {
-    const x = source[i]!;
-    const y = source[i + 1]!;
-    const z = source[i + 2]!;
-    for (let row = 0; row < 3; row += 1) {
-      vertices[i + row] = m[4 * row]! * x + m[4 * row + 1]! * y + m[4 * row + 2]! * z + m[4 * row + 3]!;
+  const difference = matrix.map((value, index) => value - (index % 5 === 0 ? 1 : 0));
+  if (peakToPeak(difference) < 1e-8) return mesh;
+  const vertices = Float64Array.from(mesh.vertices);
+  if (!(Math.max(...difference.map(Math.abs)) < 1e-8)) {
+    const m = matrix;
+    for (let i = 0; i < vertices.length; i += 3) {
+      const x = vertices[i]!;
+      const y = vertices[i + 1]!;
+      const z = vertices[i + 2]!;
+      for (let row = 0; row < 3; row += 1) {
+        vertices[i + row] = m[4 * row]! * x + m[4 * row + 1]! * y + m[4 * row + 2]! * z + m[4 * row + 3]!;
+      }
     }
   }
   const faces = mesh.faces.slice();
-  if (flipsWinding(matrix)) flipFaces(faces);
+  const hasRotation = !(peakToPeak(difference.filter((_, index) => index < 12 && index % 4 < 3)) < 1e-6);
+  if (hasRotation && flipsWinding(matrix)) flipFaces(faces);
   return new Trimesh(vertices, faces, mesh.metadata);
 }
 
@@ -292,13 +300,12 @@ export function extrudeTriangulation(flat: Float64Array, faces: Uint32Array, hei
   if (Math.abs(height) < 1e-8) throw new ValueError("Height must be nonzero!");
 
   // Make the first faces agree with the extrusion direction.
-  let signSum = 0;
-  const signCount = Math.min(10, faces.length / 3);
-  for (let face = 0; face < signCount; face += 1) {
+  const signs = new Float64Array(Math.min(10, faces.length / 3));
+  for (let face = 0; face < signs.length; face += 1) {
     const [a, b, c] = [faces[3 * face]! * 2, faces[3 * face + 1]! * 2, faces[3 * face + 2]! * 2];
-    signSum += (flat[a]! - flat[b]!) * (flat[b + 1]! - flat[c + 1]!) - (flat[a + 1]! - flat[b + 1]!) * (flat[b]! - flat[c]!);
+    signs[face] = (flat[a]! - flat[b]!) * (flat[b + 1]! - flat[c + 1]!) - (flat[a + 1]! - flat[b + 1]!) * (flat[b]! - flat[c]!);
   }
-  if (signCount > 0 && Math.sign(signSum / signCount) !== Math.sign(height)) flipFaces(faces);
+  if (signs.length > 0 && Math.sign(mean(signs)) !== Math.sign(height)) flipFaces(faces);
 
   const count = flat.length / 2;
   // trimesh sorts boundary edges by a hash: the high vertex first, then the low one.
