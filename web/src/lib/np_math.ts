@@ -61,23 +61,6 @@ export function linspaceInt64(start: number, stop: number, num = 50, endpoint = 
   return out;
 }
 
-/**
- * linspaceInt64 for results that are indices or counts: the same integers as Float64Array numbers. It throws a
- * RangeError (not a NumPy error) when a value is not a safe integer (|v| > 2**53 - 1), so it never returns a
- * rounded value. kmeans_quantizer.py:96 can only pass the pixel count of an array in memory and 500,000.
- */
-export function linspaceInt64Safe(start: number, stop: number, num = 50, endpoint = true): Float64Array {
-  const values = linspaceInt64(start, stop, num, endpoint);
-  const out = new Float64Array(values.length);
-  for (let i = 0; i < values.length; i++) {
-    if (values[i] > 9007199254740991n || values[i] < -9007199254740991n) {
-      throw new RangeError(`linspaceInt64Safe: ${values[i]} is not a safe integer`);
-    }
-    out[i] = Number(values[i]);
-  }
-  return out;
-}
-
 // ------------------------------------------------------------------ interp
 
 const LIKELY_IN_CACHE_SIZE = 8;
@@ -187,7 +170,12 @@ export function interp(
 
 // ------------------------------------------------------------------ isclose, allclose
 
-/** A Python float (a number), or a float64, float32 or int64 array. */
+/**
+ * A Python float (a `number`), or a float64, float32 or int64 array. `number` means a Python float only, which is weak:
+ * next to a float32 array it is a float32. A numpy.float64 scalar is not weak (float32 array and numpy.float64 are
+ * computed in float64): pass it as a Float64Array of length 1, as in `Float64Array.of(distances[row])`. The data of
+ * math/scalar/ show the difference.
+ */
 export type Operand = number | ArrayLike<number> | BigInt64Array;
 
 export interface CloseOptions {
