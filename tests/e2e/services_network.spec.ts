@@ -218,7 +218,11 @@ test("requests to other hosts always reach the proxy", async ({ browserName, lau
   const options = withLocalProxy(browserName, launchOptions, proxy.url);
   if (browserName === "chromium") options.args!.push(`--log-net-log=${logPath}`);
   if (browserName === "firefox") {
-    options.env = { ...options.env, MOZ_LOG: "sync,nsHostResolver:5,nsSocketTransport:5", MOZ_LOG_FILE: logPath };
+    // `env` replaces the whole environment. Keep the folders that tools/e2e.sh sets.
+    options.env = {
+      ...(process.env as Record<string, string>), ...options.env,
+      MOZ_LOG: "sync,nsHostResolver:5,nsSocketTransport:5", MOZ_LOG_FILE: logPath,
+    };
     // This dialog would block the form.
     options.firefoxUserPrefs!["security.warn_submit_secure_to_insecure"] = false;
   }
