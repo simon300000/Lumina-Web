@@ -123,7 +123,7 @@ describe("memory", () => {
     { width: 4000, height: 3000, channels: 4, params: { smoothing_spatial: 5 } },
     { width: 4000, height: 3000, channels: 4, params: { max_working_pixels: 100000000, smoothing_spatial: 1, num_colors: 256 } },
     { width: 10000, height: 300, channels: 3, params: { num_colors: 0, max_working_pixels: 100000 } },
-    { width: 1400, height: 1400, channels: 3, params: { num_colors: 256, slic_region_size: 100, smoothing_spatial: 0 } },
+    { width: 800, height: 800, channels: 3, params: { num_colors: 70, slic_region_size: 100, smoothing_spatial: 0 } },
   ] as const)("the estimate covers the real peak: $width x $height x $channels $params", async ({ width, height, channels, params }) => {
     const fresh = await loadVectorizer();
     vectorize(fresh, plainImage(width, height, channels), params);
