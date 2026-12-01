@@ -8,7 +8,7 @@
   "imagecodec_wasm_sha256": "0759ce3ec09cb5cc224d3bfd5694b211aeb94e9405f914c955bcf332eab16a02",
   "module_note": "The module was not built again. The wasm file is from 02:47:19, 22 seconds before 75c80482, the last commit up to 177646c1 that changed native/wasm/imagecodec, was made. Git does not prove that it was built from the committed files."
  },
- "scripts": "The files had been deleted. Their full text was still in the session record of the agent that wrote them and was extracted by a script. The only change is that fuzz.ts takes the directory of files.npz as an argument. Steps, seeds and counts are unchanged. The old case files no longer exist, so nothing proves that the inputs are identical to the old ones, but all counts are equal. The scripts are not in Git.",
+ "scripts": "The files had been deleted. Their full text was still in the session record of the agent that wrote them. That agent read only its own record and used it to find its own scripts and their earlier results. No other session was read. It copied the commands that contained the scripts to its build directory, and a script took the four files from that copy. Session records will not be read again: scripts that are needed later are kept in build/repeat with the SHA-256 values below. The only change is that fuzz.ts takes the directory of files.npz as an argument. Steps, seeds and counts are unchanged. The old case files no longer exist, so nothing proves that the inputs are identical to the old ones, but all counts are equal. The scripts are not in Git.",
  "sha256": {
   "fuzz.py": "74e88d7bb6bf12ee92207762a6bfea476bb32fa1910d5298d4efcf69ad7afeb5",
   "fuzz.ts": "00262d7e2b8ef0419e4f5c5232c6c6400edbb514b402530ceb92e191c61be8aa",
