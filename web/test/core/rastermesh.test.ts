@@ -43,8 +43,318 @@
 // (GEOS), Trimesh/Scene and export parts (threemf), source_kind (config.ts), the statistics of
 // height maps and validate_output=True (np_reduce, fsum), and the wire mask and image decoding
 // (OpenCV/codec WASM). Their references are already in the fixtures.
-import { describe, it } from "vitest";
+import { describe, expect, it } from "vitest";
+import { Allocations, MemoryTracker } from "../../src/core/allocations.ts";
+import {
+  GridKeys, buildLabeledSurfaceMesh, countSourceContacts, groupIdenticalMaterialLayers, mergeBooleanRectangles,
+  rectangleRingTriangleOffsets, splitPatchEdges, weightedExposedFaceCount,
+} from "../../src/core/layered_meshing.ts";
+import { mapDoubledLayerZ, validateLayerZEdges } from "../../src/core/layered_z.ts";
+import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../../src/core/print_layers.ts";
+import { MemoryError } from "../../src/engine/errors.ts";
+import { label } from "../../src/lib/label.ts";
+import { argsort } from "../../src/lib/np_sort.ts";
+import { Fixture, type Json, digest, expectClosed, expectResult } from "./rastermesh_support.ts";
 
-describe("S06 and S07", () => {
-  it.todo("match upstream");
+const kernels = new Fixture("kernels");
+const layers = new Fixture("layers");
+const meshes = new Fixture("mesh");
+
+describe("kernels", () => {
+  it("merges rectangles", () => {
+    const { exhaustive, masks, errors } = kernels.index.rectangles;
+    const all = kernels.array(exhaustive.masks);
+    const counts: number[] = [];
+    const rectangles: number[] = [];
+    for (let mask = 0; mask < 512; mask++) {
+      const data = all.data.subarray(mask * 9, mask * 9 + 9);
+      const result = mergeBooleanRectangles({ data, shape: [3, 3], dtype: "bool" });
+      counts.push(result.length / 4);
+      rectangles.push(...result);
+    }
+    kernels.expectArray(counts, [512], exhaustive.counts);
+    kernels.expectArray(rectangles, [rectangles.length / 4, 4], exhaustive.rectangles);
+    for (const entry of masks) {
+      expectResult(entry, () => mergeBooleanRectangles(kernels.array(entry.mask)), (result) => {
+        kernels.expectArray(result, [result.length / 4, 4], entry.result);
+      });
+    }
+    errors.forEach((entry: Json, index: number) => {
+      const shape = index === 0 ? [2] : [2, 2, 2];
+      const data = new Uint8Array(shape.length === 1 ? 2 : 8);
+      expectResult(entry, () => mergeBooleanRectangles({ data, shape, dtype: "bool" }), () => undefined);
+    });
+  });
+
+  it("splits edges", () => {
+    for (const entry of kernels.index.split) {
+      const [first, second, axis] = [entry.first, entry.second, entry.axis].map((item) => kernels.array(item).data);
+      expectResult(entry, () => splitPatchEdges(first as Int32Array, second as Int32Array, axis as Int32Array), (result) => {
+        const [start, end, counts] = entry.result;
+        kernels.expectArray(result.start, [result.start.length / 3, 3], start);
+        kernels.expectArray(result.end, [result.end.length / 3, 3], end);
+        kernels.expectArray(result.counts, [result.counts.length], counts);
+      });
+    }
+  });
+
+  it("triangulates split rectangles", () => {
+    for (const entry of kernels.index.rings) {
+      expectResult(entry, () => rectangleRingTriangleOffsets(entry.counts), (result) => {
+        kernels.expectArray(result, [result.length / 3, 3], entry.result);
+      });
+    }
+  });
+
+  it("packs segment keys", () => {
+    for (const entry of kernels.index.keys) {
+      const fields = kernels.array(entry.fields);
+      const [, count] = fields.shape;
+      const at = (field: number, index: number) => Number(fields.data[field * count + index]);
+      let keys: GridKeys | undefined;
+      expectResult(entry, () => {
+        keys = new GridKeys(entry.base, count);
+        for (let i = 0; i < count; i++) keys.set(i, at(0, i), at(1, i), at(2, i), at(3, i), at(4, i));
+        return keys.values;
+      }, (values) => {
+        kernels.expectArray(values, [count], entry.result);
+        expect(values instanceof Float64Array).toBe(entry.base <= 7402);
+        for (let i = 0; i < count; i++) expect(keys!.isEqual(0, i)).toBe(values[0] === values[i]);
+      });
+    }
+    for (const { base, largest, guard } of kernels.index.key_bounds) {
+      expect(BigInt(largest)).toBe(BigInt(guard) - 1n);
+      if (base > 49796) continue;
+      const keys = new GridKeys(base, 1);
+      keys.set(0, 2, base - 1, base - 1, base - 1, base - 1);
+      expect(BigInt(keys.values[0])).toBe(BigInt(largest));
+    }
+  });
+
+  it("sorts equal keys like upstream", () => {
+    for (const entry of kernels.index.ranks) {
+      const keys = kernels.array(entry.keys).data;
+      kernels.expectArray(argsort(keys), [keys.length], entry.result[3]);
+    }
+  });
+
+  it("uses the integer types of upstream", () => {
+    const { reductions } = kernels.index;
+    expect(reductions.reduceat_int32).toEqual({ dtype: "int64", values: ["1", "1", "1"] });
+    expect(reductions.reduceat_int32_large).toEqual({ dtype: "int64", values: ["4294967294", "2147483647"] });
+    // A box volume cannot wrap around, because it is never larger than the volume.
+    expect(reductions.prod_int64.values[1]).toBe(String(-(2n ** 63n)));
+  });
+
+  it("groups equal layers", () => {
+    for (const entry of kernels.index.layer_groups) {
+      const volume = kernels.array(entry.volume);
+      expectResult(entry, () => groupIdenticalMaterialLayers(volume, entry.material), (groups) => {
+        expect(groups.length).toBe(entry.result.length);
+        groups.forEach(({ startZ, endZ, mask }: Json, index: number) => {
+          const [start, end, expected] = entry.result[index];
+          expect([startZ, endZ]).toEqual([start, end]);
+          kernels.expectArray(mask, volume.shape.slice(1), expected);
+        });
+      });
+    }
+  });
+
+  it("counts contacts and exposed faces", () => {
+    for (const entry of kernels.index.contacts) {
+      const selected = kernels.array(entry.selected);
+      const shape = selected.shape as [number, number, number];
+      const widths = entry.widths === null ? null : kernels.array(entry.widths).data as BigInt64Array;
+      const { labels } = label(selected.data as Uint8Array, shape);
+      const { edges, points } = countSourceContacts(labels, shape, widths);
+      expect([edges, points]).toEqual(kernels.value(entry.contacts.result));
+      if (widths !== null) {
+        const exposed = weightedExposedFaceCount(selected.data as Uint8Array, shape, widths);
+        expect(exposed).toEqual(kernels.value(entry.exposed.result));
+      }
+    }
+  });
+});
+
+describe("layer heights", () => {
+  it("validates boundaries", () => {
+    for (const entry of layers.index.edges) {
+      const { data, dtype } = layers.array(entry.edges);
+      const edges = dtype === "bool" ? Array.from(data, Boolean) : data as ArrayLike<number | bigint>;
+      expectResult(entry, () => validateLayerZEdges(edges, entry.planes), (result) => {
+        layers.expectArray(result, [result.length], entry.result);
+      });
+    }
+  });
+
+  it("maps doubled positions", () => {
+    for (const entry of layers.index.doubled) {
+      const positions = Array.from(layers.array(entry.positions).data as ArrayLike<number | bigint>, Number);
+      const edges = layers.array(entry.edges).data as BigInt64Array;
+      expectResult(entry, () => mapDoubledLayerZ(positions, edges), (result) => {
+        layers.expectArray(result, [result.length], entry.result);
+      });
+    }
+  });
+
+  // Text needs the shared Python number parser (lib/py_builtins.ts), which is not in main yet.
+  it("resolves layer and coating heights", () => {
+    for (const entry of layers.index.layer_height) {
+      const ctx = layers.value(entry.ctx);
+      const run = () => resolveLayerHeightMm(ctx);
+      if (typeof ctx.layer_height_mm === "string" || typeof ctx.material_layer_height_mm === "string") {
+        expect(run).toThrow("not supported yet");
+      } else {
+        expect(run()).toBe(entry.result);
+      }
+    }
+    for (const entry of layers.index.coating_height) {
+      const value = layers.value(entry.value);
+      if (typeof value === "string") expect(() => resolveCoatingHeightMm(value)).toThrow("not supported yet");
+      else expect(resolveCoatingHeightMm(value)).toBe(entry.result);
+    }
+  });
+  it.todo("resolves heights given as text");
+});
+
+function surfaceOptions(entry: Json) {
+  return {
+    materialId: meshes.value(entry.material_id),
+    heightPx: Number(meshes.value(entry.height_px)),
+    zEdges: entry.z_edges ? meshes.array(entry.z_edges).data as BigInt64Array : null,
+  };
+}
+
+describe("surfaces", () => {
+  it.each(Object.keys(meshes.index.cases))("builds %s", (name) => {
+    const entry = meshes.index.cases[name];
+    const volume = meshes.array(entry.volume);
+    const tracker = new MemoryTracker();
+    expectResult(entry, () => buildLabeledSurfaceMesh(volume, { ...surfaceOptions(entry), reserve: tracker.reserve }), (mesh) => {
+      meshes.expectMesh(mesh, entry.mesh);
+      const bytes = mesh === null ? 0
+        : mesh.vertices.byteLength + mesh.faces.byteLength + mesh.exportPartRanges.byteLength;
+      expect(tracker.used).toBe(bytes);
+    });
+    if ("error" in entry) expect(tracker.used).toBe(0);
+  });
+
+  it("builds every 2x2x2 volume and small random volumes", () => {
+    for (const { volumes, results } of [meshes.index.all_2x2x2, meshes.index.random_3x4x4]) {
+      const all = meshes.array(volumes);
+      const shape = all.shape.slice(1);
+      const size = shape[0] * shape[1] * shape[2];
+      results.forEach((expected: Json, index: number) => {
+        const data = all.data.slice(index * size, (index + 1) * size) as Int8Array;
+        const mesh = buildLabeledSurfaceMesh({ data, shape, dtype: "int8" }, { materialId: 1, heightPx: shape[1] });
+        if (expected === null) {
+          expect(mesh).toBeNull();
+          return;
+        }
+        const { vertices, faces, exportPartRanges: ranges } = mesh!;
+        expect([
+          digest(vertices, [vertices.length / 3, 3], "float64"), digest(faces, [faces.length / 3, 3], "int64"),
+          digest(ranges, [ranges.length / 4, 4], "int64"), mesh!.metadata.layered_mesh_stats,
+        ]).toEqual(expected);
+      });
+    }
+  });
+
+  it.each(["at", "over"])("uses the size limit of templates (%s)", (name) => {
+    const entry = meshes.index.signature[`signature_${name}`];
+    const [, height, width] = entry.shape;
+    const data = new Int8Array(height * width);
+    for (const top of [0, 2050]) {
+      data.fill(1, top * width, (top + 1) * width);
+      for (let row = top; row < top + 2048; row++) data[row * width] = 1;
+    }
+    expect(digest(data, entry.shape, "int8")).toBe(entry.sha256);
+    const mesh = buildLabeledSurfaceMesh({ data, shape: entry.shape, dtype: "int8" }, surfaceOptions(entry));
+    meshes.expectMesh(mesh, entry.mesh);
+  });
+
+  // Not all outputs of upstream are closed: an edge where two voxels touch can keep four faces.
+  it("is closed, oriented and has the right volume", () => {
+    for (const name of ["ring_1", "checker_3d", "relief_contacts", "spiral", "templates", "one_voxel", "filled"]) {
+      const entry = meshes.index.cases[name];
+      const mesh = buildLabeledSurfaceMesh(meshes.array(entry.volume), surfaceOptions(entry))!;
+      expectClosed(mesh, entry.mesh.metadata.layered_mesh_stats.source_voxel_count);
+    }
+  });
+
+  it("keeps the orders of equal keys out of the result", () => {
+    expect(meshes.index.tie_order).toMatchObject({ changed: 0, groups: { two: { changed: 0 }, four: { changed: 0 } } });
+  });
+
+  it("stops explicitly where shared functions are missing", () => {
+    expect(() => buildLabeledSurfaceMesh({ data: new Uint8Array(1), shape: [1, 1, 1], dtype: "uint8" },
+      { materialId: 0, heightPx: 1, validateOutput: true })).toThrow("not in main yet");
+  });
+  it.todo("validates the output");
+});
+
+describe("memory accounting", () => {
+  it("passes on every reserve() error and releases everything", () => {
+    const entry = meshes.index.cases.noise_8_materials;
+    const volume = meshes.array(entry.volume);
+    const before = digest(volume.data as Int8Array, volume.shape, "int8");
+    let calls = 0;
+    buildLabeledSurfaceMesh(volume, { ...surfaceOptions(entry), reserve: (bytes) => {
+      expect(Number.isSafeInteger(bytes) && bytes !== 0).toBe(true);
+      if (bytes > 0) calls++;
+    } });
+    expect(calls).toBeGreaterThan(50);
+    for (let failing = 1; failing <= calls; failing += Math.ceil(calls / 60)) {
+      const failure = new MemoryError("reserve");
+      let used = 0;
+      let call = 0;
+      let error: unknown = null;
+      try {
+        buildLabeledSurfaceMesh(volume, { ...surfaceOptions(entry), reserve: (bytes) => {
+          if (bytes > 0 && ++call === failing) throw failure;
+          used += bytes;
+        } });
+      } catch (caught) {
+        error = caught;
+      }
+      expect(error).toBe(failure);
+      expect(call).toBe(failing);
+      expect(used).toBe(0);
+    }
+    expect(digest(volume.data as Int8Array, volume.shape, "int8")).toBe(before);
+  });
+
+  it("only converts failed allocations, and releases each array once", () => {
+    const tracker = new MemoryTracker();
+    const allocations = new Allocations(tracker.reserve);
+    const array = allocations.create(Int32Array, 10);
+    expect(tracker.used).toBe(40);
+    const larger = allocations.grow(array, 20);
+    expect([tracker.used, tracker.peak]).toEqual([80, 120]);
+    class Failing extends Uint8Array {
+      constructor(_length: number) {
+        super(0);
+        throw new RangeError("Array buffer allocation failed");
+      }
+    }
+    class Broken extends Uint8Array {
+      constructor(_length: number) {
+        super(0);
+        throw new TypeError("bug");
+      }
+    }
+    expect(() => allocations.create(Failing as unknown as Uint8ArrayConstructor, 7)).toThrow(MemoryError);
+    expect(() => allocations.create(Broken as unknown as Uint8ArrayConstructor, 7)).toThrow(TypeError);
+    expect(() => allocations.create(Float64Array, Number.MAX_SAFE_INTEGER)).toThrow(MemoryError);
+    expect(tracker.used).toBe(80);
+    allocations.release(larger, larger);
+    allocations.release(larger);
+    allocations.releaseAll();
+    expect(tracker.used).toBe(0);
+    const kept = new Allocations(tracker.reserve);
+    kept.keep(kept.create(Uint8Array, 5));
+    kept.releaseAll();
+    expect(tracker.used).toBe(5);
+    expect(() => new MemoryTracker(10).reserve(11)).toThrow(MemoryError);
+  });
 });
