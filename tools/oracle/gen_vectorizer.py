@@ -6,8 +6,8 @@ program is from itself: Windows and Linux keep a worker for 20 tasks, so k-means
 later RNG state. ``variants`` has a later run of the same image in one process, if it differs.
 
 Options:
-  --repeat  also repeat every reference with 1, 2, 8 and 18 OpenCV threads, 5 times each, and
-            check that the SVG stays the same (slow; nothing is written).
+  --repeat  instead run every image with the default parameters, 5 times each with 1, 2, 8 and
+            18 OpenCV threads, and show whether the results stay the same (nothing is written).
 """
 from __future__ import annotations
 
@@ -228,14 +228,13 @@ def main() -> None:
             np.save(paths[name], array)
 
         if "--repeat" in sys.argv:
-            for case in cases():
-                expected = run(paths[case["image"]], case["params"])["1"]
-                same = {}
-                for threads in (1, 2, 8, 18):
-                    same[threads] = all(
-                        run(paths[case["image"]], case["params"], threads=threads)["1"] == expected
-                        for _ in range(5))
-                print(case["name"], same, flush=True)
+            for name, path in paths.items():
+                expected = run(path, {})["1"]
+                same = {
+                    threads: all(run(path, {}, threads=threads)["1"] == expected for _ in range(5))
+                    for threads in (1, 2, 8, 18)
+                }
+                print(name, same, flush=True)
             return
 
         result = []

@@ -2,7 +2,8 @@
 // The /api/vectorize routes and the worker, compared with the original router and worker.
 // References: tools/oracle/gen_vectorizer_api.py and gen_vectorizer_files.py. Required:
 // * Routes: the status, response body and parameters that reach the worker are equal.
-// * Files: the size, the resolved colors and any error are equal; the SVG is within LIMITS (metrics.ts).
+// * Files: the size, the resolved colors and any error are equal; the SVG is within LIMITS (metrics.ts)
+//   and, as in vectorizer.test.ts, identical.
 
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -124,6 +125,8 @@ describe("files", () => {
         .filter((key) => difference[key] > LIMITS[key](expected))
         .map((key) => `${key}: ${difference[key]}`);
       expect(failures).toEqual([]);
+      expect(actual.svg === expected.svg, "the SVG is identical to the desktop worker").toBe(true);
+      expect(actual.palette).toEqual(expected.palette);
     }
     expect(await fileExists(path)).toBe(!expected.input_removed);
   }, 30_000);

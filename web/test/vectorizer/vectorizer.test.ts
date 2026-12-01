@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // The vectorizer WebAssembly module: comparison with the desktop wheel, repeatability and memory.
-// The comparison limits are in metrics.ts; they were fixed before the first Web result.
+// The comparison limits are in metrics.ts; they were fixed before the first Web result. Since the build
+// uses the arm64 wheel's rounding, every case has even become identical to the wheel, so that is
+// required too. The limits still show how large a new difference is.
 
 import { appendFileSync } from "node:fs";
 import { beforeAll, describe, expect, test, vi } from "vitest";
@@ -38,6 +40,8 @@ describe("comparison with the 0.2.0 wheel", () => {
       report({ name: `${image} ${JSON.stringify(params)}`, same: expected.svg === actual.svg, difference, desktop });
     }
     expect(failures).toEqual([]);
+    expect(actual.svg === expected.svg, "the SVG is identical to the wheel").toBe(true);
+    expect({ ...actual, svg: "" }).toEqual({ ...expected, svg: "" });
 
     // All path points stay inside the image.
     const { box } = pathStats(actual.svg);
