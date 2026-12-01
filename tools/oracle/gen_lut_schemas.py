@@ -91,6 +91,17 @@ def run(model: type[LutSourceSelection], value: dict[str, Any]) -> dict[str, Any
 
 
 # With --check, write to build/ (DATA) so that the result can be compared with the committed file.
-save_json((DATA if "--check" in sys.argv[1:] else FIXTURES) / "lut" / "source_selection.json", {
-    "cases": [run(LutSourceSelection, value) for value in CASES] + [run(Child, value) for value in CHILD_CASES],
-})
+OUT = (DATA if "--check" in sys.argv[1:] else FIXTURES) / "lut"
+INPUTS = [(LutSourceSelection, value) for value in CASES] + [(Child, value) for value in CHILD_CASES]
+save_json(OUT / "source_selection.json", {"cases": [run(model, value) for model, value in INPUTS]})
+
+
+def exclude_unset(model: type[LutSourceSelection], value: dict[str, Any]) -> dict[str, Any] | None:
+    try:
+        return model.model_validate(value).model_dump(exclude_unset=True)
+    except ValidationError:
+        return None
+
+
+# model_dump(exclude_unset=True) of the same cases, in the same order. null for rejected inputs.
+save_json(OUT / "source_selection_unset.json", {"cases": [exclude_unset(model, value) for model, value in INPUTS]})
