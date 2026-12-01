@@ -15,6 +15,7 @@ import gzip
 import hashlib
 import json
 import uuid
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Callable
@@ -35,6 +36,7 @@ from core.errors import CoreError, NativeMaterialSelectionError  # noqa: E402
 from core.machine_registry import _registry_printer_slug as registry_printer_slug  # noqa: E402
 from core.machine_registry import load_machine_registry, resolve_machine_registry_root  # noqa: E402
 from core.recipe_virtual_materials import build_virtual_material_registry  # noqa: E402
+from utils import fatcat_metadata  # noqa: E402
 from utils.fatcat_metadata import (  # noqa: E402
     build_builtin_project_settings_request,
     resolve_project_materials,
@@ -141,10 +143,33 @@ real_backing = converter._resolve_material_archive_backing_color_id
 class RecordedColorSystem:
     @staticmethod
     def get(mode: str) -> dict[str, Any]:
-        return record("getColorSystem", [mode], lambda: ColorSystem.get(mode), lambda value: {
+        def get() -> dict[str, Any]:
+            value = ColorSystem.get(mode)
+            if scenario.get("no_white"):
+                value = {**value, "map": {key: index for key, index in value["map"].items() if key != "White"}}
+            return value
+
+        return record("getColorSystem", [mode], get, lambda value: {
             "slots": value["slots"], "preview": colours_json(value["preview"]), "map": value["map"]})
 
 
+# The requests for FatCat. Template requests are only validated, so they do not change the result.
+requests: list[str] = []
+real_compose, real_resolve = fatcat_metadata.compose_project_settings, module.resolve_project_materials
+
+
+def recorded_compose(project: Any, request: Any) -> Any:
+    requests.append(dumps(request))
+    return real_compose(project, request)
+
+
+def recorded_resolve(request: Any) -> Any:
+    requests.append(dumps(request))
+    return real_resolve(request)
+
+
+fatcat_metadata.compose_project_settings = recorded_compose
+module.resolve_project_materials = recorded_resolve
 module.load_materials = load_materials
 module.LUTManager = FakeLUTManager
 module.ColorSystem = RecordedColorSystem
@@ -175,6 +200,7 @@ def execute(call: Callable[[Any, Any], Any], params: dict[str, Any], source: Any
     scenario.clear()
     scenario.update(options)
     calls.clear()
+    requests.clear()
     result: dict[str, Any] = {}
     frozen = dumps([params, source])
     try:
@@ -187,6 +213,7 @@ def execute(call: Callable[[Any, Any], Any], params: dict[str, Any], source: Any
             result["http"] = [response.status_code, dumps(response.detail)]
     assert dumps([params, source]) == frozen
     result["calls"] = copy.deepcopy(calls)
+    result["requests"] = list(requests)
     if "resolved" in options:
         name = options["resolved"]
         result["kept"] = Path(name.replace("<temp>", str(TEMP)).replace("<library>", str(LIBRARY))).exists()
@@ -365,6 +392,8 @@ for number, slicer in enumerate(DEVICES):
               ("one", ONE, None, {}), ("palette", {"lut_metadata": {"palette": PALETTE["palette"][:2]}}, None, {}),
               ("four", {}, CONTEXT, {"loaded": EMPTY}), ("archive", ARCHIVE, None, {}),
               ("no white", {"color_mode": "BW"}, {"lut_metadata": {"palette": PALETTE["palette"][1:2]}}, {}),
+              ("map without white", CONTEXT, None, {"loaded": EMPTY, "no_white": True}),
+              ("two, map without white", {}, {"lut_metadata": {"palette": PALETTE["palette"][:2]}}, {"no_white": True}),
               *((f"index {index!r}", {**ARCHIVE, "material_backing_material_index": index}, None, {})
                 for index in (0, 1, 2, -1, "1", "x", None)),
               ("short archive", {**ARCHIVE, "material_backing_material_index": 1}, None, {"materials": [["A", "PLA", [1, 2, 3]]]}),
@@ -381,8 +410,17 @@ raw = resolve_project_materials(build_builtin_project_settings_request(
     {}, [{"name": "A", "colour": "#102030", "material_type": "NOPE"}], target=target))
 
 
-def present_case(name: str, selection: dict[str, Any], identifier: str | None = None) -> None:
-    case: dict[str, Any] = {"name": name, "selection": dumps(selection), "device_profile_id": identifier}
+def present_case(name: str, selection: dict[str, Any], identifier: str | None = None, devices: str = "all") -> None:
+    case: dict[str, Any] = {"name": name, "selection": dumps(selection), "device_profile_id": identifier, "devices": devices}
+    # Every native target has exactly one device, so the other branches need a changed registry.
+    by_id = dict(registry.devices_by_id)
+    if devices == "none":
+        by_id = {}
+    elif devices == "copy":
+        for item in registry.devices_by_id.values():
+            by_id[f"copy:{item.device_profile_id}"] = replace(
+                item, device_profile_id=f"copy:{item.device_profile_id}", machine_profile_id="copy")
+    module.load_machine_registry = lambda _: SimpleNamespace(devices_by_id=by_id)
     frozen = dumps(selection)
     try:
         case["output"] = dumps(module.present_material_selection(selection, device_profile_id=identifier))
@@ -404,6 +442,9 @@ present_case("empty device", {"device_profile_id": "", **raw})
 present_case("other device", raw, "BambuStudio:bbl:bambu-lab-x2d:0.4")
 present_case("unknown device", raw, "unknown")
 present_case("same device", raw, "BambuStudio:bbl:bambu-lab-x1-carbon:0.4")
+present_case("no device", raw, devices="none")
+for identifier in (None, "unknown", "copy:BambuStudio:bbl:bambu-lab-x1-carbon:0.4", "BambuStudio:bbl:bambu-lab-x1-carbon:0.4"):
+    present_case(f"two devices {identifier}", raw, identifier, devices="copy")
 present_case("reversed plates", {**raw, "build_plates": [{**plate, "id": "native", "extra": 1.0} for plate in reversed(raw["build_plates"])]})
 present_case("no plates", {**raw, "build_plates": []})
 present_case("unknown plate", {**raw, "build_plates": [{"build_plate_uid": "plate:other"}]})

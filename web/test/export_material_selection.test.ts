@@ -10,12 +10,14 @@
 // - HTTP errors: same status and same JSON text of `detail`;
 // - the modules that are not ported yet are replaced by their recorded results: the calls, their order
 //   and their arguments must be the same, also when one of them fails;
+// - the requests for FatCat: the same JSON texts in the same order (template requests are only
+//   validated, so the results do not show them);
 // - a LUT file that was made for this call is deleted exactly when Python deletes it (only temporary
 //   files, also after an error). Other LUT files are kept;
 // - the parameters, the source context and the selections may not be changed.
 import { createHash } from "node:crypto";
 import { gunzipSync } from "fflate";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { toHttpException } from "../src/api/errors.ts";
 import { MemoryTemplateStore, importTemplate, setTemplateStore } from "../src/core/custom_3mf_templates.ts";
 import { CoreError, NativeMaterialSelectionError } from "../src/core/errors.ts";
@@ -33,6 +35,39 @@ import {
 import { loadFatcat } from "../src/wasm/fatcat.ts";
 import { fixtureBytes } from "./support/threemf.ts";
 import { installMachineRegistry } from "./support/threemf_package.ts";
+
+const requests = vi.hoisted(() => [] as unknown[]);
+vi.mock("../src/utils/fatcat_metadata.ts", async (importOriginal) => {
+  const original = await importOriginal<typeof import("../src/utils/fatcat_metadata.ts")>();
+  return {
+    ...original,
+    composeProjectSettings: (project: any, request: any) => {
+      requests.push(request);
+      return original.composeProjectSettings(project, request);
+    },
+    resolveProjectMaterials: (request: any) => {
+      requests.push(request);
+      return original.resolveProjectMaterials(request);
+    },
+  };
+});
+
+const devices = vi.hoisted(() => ({ value: "all" }));
+vi.mock("../src/core/machine_registry.ts", async (importOriginal) => {
+  const original = await importOriginal<typeof import("../src/core/machine_registry.ts")>();
+  return {
+    ...original,
+    loadMachineRegistry: (...args: []) => {
+      const registry = original.loadMachineRegistry(...args);
+      if (devices.value === "all") return registry;
+      const entries = devices.value === "none" ? [] : [...registry.devicesById];
+      const copies = entries.map(([id, device]) => [
+        `copy:${id}`, { ...device, deviceProfileId: `copy:${id}`, machineProfileId: "copy" },
+      ] as const);
+      return { devicesById: new Map([...entries, ...copies]) };
+    },
+  };
+});
 
 const reference = JSON.parse(
   new TextDecoder().decode(gunzipSync(fixtureBytes("material_selection/cases.json.gz"))),
@@ -120,6 +155,7 @@ async function execute(
   if (resolved) await (await openFileWriter(resolved)).close();
   const calls = structuredClone(item.calls);
   const result: any = {};
+  requests.length = 0;
   try {
     result.output = dumps(await call(params, source, replay(calls)));
   } catch (error: any) {
@@ -132,6 +168,7 @@ async function execute(
   }
   expect([params, source]).toEqual(frozen);
   expect(calls).toEqual([]);
+  result.requests = requests.map(dumps);
   if (resolved) result.kept = await fileExists(resolved);
   return result;
 }
@@ -139,6 +176,7 @@ async function execute(
 function expected(item: any): any {
   const result: any = item.error ? { error: expectedError(item.error) } : { output: item.output };
   if (item.http) result.http = item.http;
+  result.requests = item.requests;
   if ("kept" in item) result.kept = item.kept;
   return result;
 }
@@ -181,7 +219,7 @@ describe("complete selections", () => {
     groups.set(group, [...(groups.get(group) ?? []), item]);
   }
   it("has all cases", () => {
-    expect(reference.selections.length).toBe(246);
+    expect(reference.selections.length).toBe(262);
     for (const { slicer } of reference.templates) expect(groups.has(slicer) && groups.has(`template ${slicer}`)).toBe(true);
   });
   for (const [group, items] of groups) {
@@ -225,10 +263,11 @@ describe("presenter", () => {
   }, 600_000);
 
   it(`gives the same results and HTTP errors for changed selections (${reference.presented.length})`, () => {
-    expect(reference.presented.length).toBe(24);
+    expect(reference.presented.length).toBe(29);
     for (const item of reference.presented) {
       const selection = pyJsonLoads(item.selection) as any;
       const actual: any = {};
+      devices.value = item.devices;
       try {
         actual.output = dumps(presentMaterialSelection(selection, { deviceProfileId: item.device_profile_id }));
       } catch (error) {
@@ -243,7 +282,8 @@ describe("presenter", () => {
         if (!item.http_error) throw error;
         actual.http_error = describeError(error);
       }
-      const { name, selection: _, device_profile_id: __, ...result } = item;
+      devices.value = "all";
+      const { name, selection: _, device_profile_id: __, devices: ___, ...result } = item;
       expect({ name, ...actual }).toEqual({ name, ...result });
     }
   });
