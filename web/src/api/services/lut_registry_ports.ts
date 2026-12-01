@@ -48,7 +48,7 @@ export interface LutManagerPort {
     data: unknown[],
     displayName: string,
     filePath: string,
-  ): { rgb: ArrayView } | Promise<{ rgb: ArrayView }>;| Promise<{ rgb: ArrayView }>;
+  ): { rgb: ArrayView } | Promise<{ rgb: ArrayView }>;
   /** `_load_keyed_payload(data, display_name, file_path, skip_malformed_recipes=…)`, with the same path rule. */
   loadKeyedPayload(
     data: Dict,
