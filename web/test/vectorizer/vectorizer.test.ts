@@ -158,40 +158,55 @@ describe("memory", () => {
   // Real failed allocations in C++, with a small limit instead of a full computer. cv::Mat reports them as
   // cv::Exception (RuntimeError), and other C++ code as std::bad_alloc (MemoryError), as in the desktop binding.
   test("running out of memory at different points gives the desktop's errors, and the module still works", async () => {
-    const image = noiseImage(150);
-    const params = { num_colors: 6, smoothing_spatial: 0, min_region_area: 0, max_merge_color_dist: 0 };
-    const probe = await loadVectorizer();
-    const initial = probe.HEAPU8.byteLength;
-    const expected = vectorize(probe, image, params);
-    const peak = probe.HEAPU8.byteLength;
-    const expectedIcon = vectorize(probe, images.icon);
+    const cases: [string, VectorizerImage, Record<string, number>][] = [
+      // Small image, many contours: the arrays of contours need the most memory.
+      ["contours", noiseImage(150), { num_colors: 6, smoothing_spatial: 0, min_region_area: 0, max_merge_color_dist: 0 }],
+      // Large image, few contours: the images need the most memory.
+      ["images", plainImage(900, 700, 4), { num_colors: 6, smoothing_spatial: 0 }],
+    ];
+    const errors: Record<string, Record<string, number>> = {};
+    for (const [label, image, params] of cases) {
+      const probe = await loadVectorizer();
+      const initial = probe.HEAPU8.byteLength;
+      const expected = vectorize(probe, image, params);
+      const peak = probe.HEAPU8.byteLength;
+      const expectedIcon = vectorize(probe, images.icon);
+      expect(peak, label).toBeGreaterThan(initial + 2 ** 20);
 
-    const errors = new Map<string, number>();
-    let limit = initial;
-    for (; limit < peak; limit += 512 * 1024) {
-      const fresh = await loadVectorizer();
-      const error = withMemoryLimit(limit, () => {
-        try {
-          vectorize(fresh, image, params);
-          return null;
-        } catch (caught) {
-          return caught;
-        }
-      });
-      if (error === null) break;
-      // Anything else, such as WebAssembly.RuntimeError, would be a crash.
-      expect(error instanceof RuntimeError || error instanceof MemoryError, String(error)).toBe(true);
-      const { name, message } = error as Error;
-      expect(message).toMatch(name === "MemoryError" ? /^std::bad_alloc$/ : /Failed to allocate|potrace/);
-      errors.set(name, (errors.get(name) ?? 0) + 1);
-      // The limit is gone: the same module works, and the failed job has not changed its results.
-      expect(vectorize(fresh, images.icon)).toEqual(expectedIcon);
-      expect(vectorize(fresh, image, params)).toEqual(expected);
+      errors[label] = {};
+      for (let limit = initial; limit < peak; limit += 512 * 1024) {
+        const fresh = await loadVectorizer();
+        const error = withMemoryLimit(limit, () => {
+          try {
+            vectorize(fresh, image, params);
+            return null;
+          } catch (caught) {
+            return caught;
+          }
+        });
+        if (error === null) break;
+        // Anything else, such as WebAssembly.RuntimeError, would be a crash.
+        expect(error instanceof RuntimeError || error instanceof MemoryError, String(error)).toBe(true);
+        const { name, message } = error as Error;
+        expect(message).toMatch(name === "MemoryError" ? /^std::bad_alloc$/ : /Failed to allocate|potrace/);
+        errors[label][name] = (errors[label][name] ?? 0) + 1;
+        // Without the limit, the same module works, and the failed job has not changed its results.
+        expect(vectorize(fresh, images.icon)).toEqual(expectedIcon);
+        expect(vectorize(fresh, image, params)).toEqual(expected);
+      }
+      if (process.env.VECTORIZER_REPORT) report({ memory_failures: errors[label], label, initial, peak });
     }
-    if (process.env.VECTORIZER_REPORT) report({ memory_failures: Object.fromEntries(errors), initial, peak, enough: limit });
-    expect(errors.get("RuntimeError")).toBeGreaterThan(0);
-    expect(errors.get("MemoryError")).toBeGreaterThan(0);
+    expect(errors.contours.MemoryError).toBeGreaterThan(0);
+    expect(errors.images.RuntimeError).toBeGreaterThan(0);
   }, TIMEOUT);
+
+  test("a cv::Mat that cannot be allocated is a RuntimeError", async () => {
+    const fresh = await loadVectorizer();
+    const image: VectorizerImage = { width: 2000, height: 2000, channels: 3, data: new Uint8Array(12_000_000) };
+    const error = withMemoryLimit(fresh.HEAPU8.byteLength, () => catchError(() => vectorize(fresh, image)));
+    expect(error).toBeInstanceOf(RuntimeError);
+    expect((error as Error).message).toContain("Insufficient memory) Failed to allocate 12000000 bytes");
+  });
 });
 
 describe("other errors keep their type", () => {
@@ -210,7 +225,8 @@ describe("other errors keep their type", () => {
 
   test("a crash in WebAssembly is neither", async () => {
     const fresh = await loadVectorizer();
-    const error = catchError(() => fresh._nv_run(0xfffffff0, 0));
+    // Beyond the memory of this module, and adding the offset of a field does not wrap around.
+    const error = catchError(() => fresh._nv_run(0x70000000, 0));
     expect(error).toBeInstanceOf(WebAssembly.RuntimeError);
     expect(error instanceof RuntimeError || error instanceof MemoryError).toBe(false);
   });
