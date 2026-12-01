@@ -49,6 +49,10 @@ describe("settings", () => {
 
 test("text is stripped like in Python", () => {
   // U+FEFF is only a space in JavaScript. U+0085 is only one in Python.
-  const source = { relationship: "adapted", original_author: "\x85 A\ufeff\u3000", rights_basis: "b\x85" };
-  expect(normalizeAttribution(source)).toMatchObject({ original_author: "A\ufeff", rights_basis: "b" });
+  const source = {
+    relationship: "adapted", original_author: "\x85 A\ufeff\u3000", rights_basis: "b\x85", source_url: "\x85https://a/\xa0",
+  };
+  expect(normalizeAttribution(source)).toEqual({
+    relationship: "adapted", original_author: "A\ufeff", rights_basis: "b", source_url: "https://a/",
+  });
 });
