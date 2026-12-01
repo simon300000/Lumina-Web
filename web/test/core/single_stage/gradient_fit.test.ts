@@ -129,8 +129,8 @@
 // Where the references come from. Python runs only through tools/oracle/run.sh (sandboxed, no network
 // except loopback, unchanged upstream ec3df716). Error texts and saved files are those of the original
 // server. All photos, kits and archives are made by the generator. Each server has a new, empty data
-// directory and no user data. The driver fails if the server listens on anything but 127.0.0.1, or if
-// the server or one of its child processes still exists after it was stopped. It looks at nothing else.
+// directory and no user data. run.sh server sets 127.0.0.1 as the address. The driver fails if the
+// server's own process still exists after it was stopped. It does not look for child processes.
 //
 // LAPACK (tests/fixtures/numerics/lapack.json, made by tools/oracle/probe_lapack.py): SciPy 1.18.1 calls
 // gesdd for this SVD. Its build information names Accelerate, and its SVD module contains the names
