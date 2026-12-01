@@ -15,7 +15,7 @@ Under AGPL section 7(b), keep this attribution in source notices and in the soft
 | `native/neroued_vectorizer/` | 0.2.0 `6ff007337d61fa757fce60a584125307687b78ba` | GPL-3.0-or-later |
 | `third_party/fatcat-metadata/` | 0.1.11 `08cf5302a73326df0748c15ae265127a4d295798` | AGPL-3.0-only; bundled presets have their own notices |
 | `third_party/neroued_3mf/` | 0.4.2 `656f87c55caf742cef2e958a7fc5199cdba2c6f0` | AGPL-3.0-or-later (a commercial license is also offered; not used here) |
-| `third_party/lunasvg/`, `Clipper2/`, `spdlog/`, `geos/`, `opencv*/`, `emsdk/` | submodule commits | See each component's license files |
+| `third_party/lunasvg/`, `Clipper2/`, `spdlog/`, `geos/`, `earcut.hpp/`, `opencv*/`, `emsdk/` | submodule commits | See each component's license files |
 | npm `@lumina/workshop-sdk` (used by `upstream/frontend`, not changed) | 1.0.1, tag `v1.0.1`, `584aaff39b09dc3945992e04771a8dcea76cf7e9` | GPL-3.0-or-later; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#lumina-workshop-sdk) |
 
 Archives (not in Git) are pinned by URL and SHA-256 in the build scripts; npm packages are pinned in the lockfiles.

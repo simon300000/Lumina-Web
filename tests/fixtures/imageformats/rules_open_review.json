@@ -1,0 +1,16 @@
+{
+ "about": "More rules for opening images. They add to rules_open.json and only make it stricter. Added after the review of 1dfd8c82, which is known not to meet them: bombWarningIsError does not reach checks inside open() of a plugin, and warnings that are not errors are not given at all.",
+ "bombWarningIsError": {
+  "rule": "With openImageAsync(bytes, { bombWarningIsError: true }), the checks inside open() and the check after it raise DecompressionBombWarning. The setting covers only these two steps, which have no await between them. It does not cover accept(), prepare() or other calls at the same time, and it is restored after an error.",
+  "openImage": "openImage() inside withBombWarningAsError() behaves as before.",
+  "load": "Checks in load() depend on the caller, which puts the synchronous load() inside withBombWarningAsError() where upstream's filter covers it. Each product entry is checked when it is connected."
+ },
+ "warnings_that_are_not_errors": {
+  "rule": "Where Pillow calls warnings.warn() with DecompressionBombWarning, the port calls console.warn() once with one text: 'DecompressionBombWarning: ' and Pillow's text. Opening then continues, the result does not change, and users do not see it. Category, text, number and order are E against Pillow with the filter 'always', which shows every call of warnings.warn().",
+  "filters": "Searched in upstream/api, core, utils and the Python files in upstream/: contributions.py and converter/source_validation.py make DecompressionBombWarning an error, and core/vector_engine.py ignores RuntimeWarning, which includes it, around two pieces of code. Python's other default filters depend on the location, the text and what the process did before, and they can hide repeated warnings. This is not copied: how often the product's users see a repeated warning is not verified. The reference also keeps what the filter 'default' does with the same and with another text, only as information."
+ },
+ "classes": {
+  "rule": "SystemError and UserWarning are registered once, in web/src/engine/errors.ts. Their names, the Python classes they inherit from and their texts are compared with Python 3.12.16. Only classes that the product or a plugin needs are added. There is no general warning system."
+ },
+ "evidence": "These rules are committed first, then the references and the tests. The tests run once on the old implementation, and the failures are recorded. Only then is the implementation changed."
+}

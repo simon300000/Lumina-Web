@@ -31,7 +31,7 @@ CLASSES: dict[str, type[BaseException]] = {
         ModuleNotFoundError, OSError, FileNotFoundError, FileExistsError, NotADirectoryError, PermissionError,
         TimeoutError, UnicodeError, UnicodeDecodeError, UnicodeEncodeError, json.JSONDecodeError,
         decimal.InvalidOperation, zipfile.BadZipFile, zipfile.LargeZipFile, ZeroDivisionError, NameError,
-        UnboundLocalError, ET.ParseError, np.linalg.LinAlgError,
+        UnboundLocalError, SystemError, UserWarning, ET.ParseError, np.linalg.LinAlgError,
         PIL.UnidentifiedImageError, Image.DecompressionBombError, Image.DecompressionBombWarning,
     )
 } | {
