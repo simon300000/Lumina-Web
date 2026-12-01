@@ -25,6 +25,7 @@ from oracle_common import DATA, FIXTURES, array_digest, deterministic, save_json
 
 import cv2
 import numpy as np
+import shapely
 from PIL import Image
 
 from config import LUTMetadata, ModelingMode
@@ -1095,13 +1096,104 @@ def formats() -> Group:
     return g
 
 
+# ---------------------------------------------------------------- boundaries and the isclose() types
+
+def boundary() -> Group:
+    """Boundaries of the meshers and their files, and what validate_output passes to np.isclose()."""
+    g = Group("boundary")
+    size = {"height_px": 20, "width_px": 24}
+    shapes = {
+        "empty": "POLYGON EMPTY", "empty_collection": "GEOMETRYCOLLECTION EMPTY",
+        "point": "POINT (3 3)", "line": "LINESTRING (1 1, 9 9)",
+        "multi": "MULTIPOLYGON (((1 1, 8 1, 8 8, 1 8, 1 1)), ((10 10, 20 10, 20 18, 10 18, 10 10)))",
+        "overlapping_multi": "MULTIPOLYGON (((1 1, 12 1, 12 12, 1 12, 1 1)), ((6 6, 20 6, 20 18, 6 18, 6 6)))",
+        "bowtie": "POLYGON ((1 1, 22 18, 22 1, 1 18, 1 1))",
+        "touching_hole": "POLYGON ((1 1, 20 1, 20 18, 1 18, 1 1), (1 1, 10 5, 5 10, 1 1))",
+        "collection": "GEOMETRYCOLLECTION (POLYGON ((1 1, 12 1, 12 12, 1 12, 1 1)), LINESTRING (0 0, 23 19), "
+                      "POLYGON ((6 6, 20 6, 20 18, 6 18, 6 6)), POINT (22 2), MULTIPOLYGON (((14 1, 18 1, 18 4, 14 4, 14 1))))",
+        "collection_lines": "GEOMETRYCOLLECTION (POINT (1 1), LINESTRING (1 1, 5 5))",
+        "nested": "GEOMETRYCOLLECTION (GEOMETRYCOLLECTION (POLYGON ((1 1, 12 1, 12 12, 1 12, 1 1))))",
+        "center_edges": "POLYGON ((2.5 2.5, 18.5 2.5, 10.5 17.5, 2.5 2.5))",
+    }
+    for seed in range(12):
+        r = rng(900 + seed)
+        points = np.round(r.uniform((-3, -3), (27, 23), (int(r.integers(3, 12)), 2)) * 4) / (4 if seed % 2 else 3.7)
+        shapes[f"random_{seed}"] = shapely.Polygon(points).wkt
+    g.index["geometries"] = {}
+    for name, wkt in {"none": None, **shapes}.items():
+        geometry = None if wkt is None else shapely.from_wkt(wkt)
+        normalized = mg._normalize_polygonal_geometry(geometry)
+        # Web tests make the same geometry from these coordinates.
+        g.index["geometries"][name] = {
+            "geometry": None if geometry is None else shapely.geometry.mapping(geometry),
+            "normalized": None if normalized is None else normalized.geom_type,
+            "mask": g.call(mg.rasterize_boundary_geometry, geometry, **size)}
+
+    volume = rng(12).choice([-1, 0, 1], (5, 20, 24), p=[0.3, 0.5, 0.2]).astype(np.int8)
+    volume[3] = volume[2]
+    volume[4] = -1
+    g.index["volume"] = g.put(volume)
+    g.index["meshes"] = []
+    for own, call, shape in ((None, "multi", None), ("bowtie", None, (20, 24)), ("bowtie", None, None),
+                             ("bowtie", None, (7, 9)), ("bowtie", "collection", (20, 24)), ("bowtie", "point", (20, 24)),
+                             ("bowtie", "empty", (20, 24)), ("point", None, (20, 24))):
+        for setting, override in ((True, None), (False, None), (True, False), (False, True)):
+            def make(material, edges, own=own, call=call, shape=shape, setting=setting, override=override):
+                mesher = mg.HighFidelityMesher(setting, own and shapely.from_wkt(shapes[own]), boundary_shape=shape)
+                extra = {} if edges is None else {"z_edges": edges}
+                mesh = mesher.generate_mesh(volume, material, 20, call and shapely.from_wkt(shapes[call]), override, **extra)
+                return mesh_entry(g, mesh)
+            for material, edges in ((0, None), (1, np.array([0, 1, 4, 5, 7, 8])), (7, None)):
+                g.index["meshes"].append({
+                    "own": own, "call": call, "shape": shape, "disable": setting, "override": override,
+                    "material": material, "z_edges": g.put(edges), "mesh": make(material, edges)})
+
+    ring, hole = [[2, 2], [20, 2], [20, 18], [2, 18]], [[6, 6], [12, 6], [12, 12], [6, 12]]
+    files = {
+        "not_json": b"{", "empty_file": b"", "bom": b"\xef\xbb\xbf{}", "bad_utf8": b'{"polygon_px": "\xff"}',
+        "closed": {"polygon_px": [*ring, ring[0]], "holes_px": None}, "two_holes": {"polygon_px": ring, "holes_px": [
+            hole, [[14, 4], [18, 4], [18, 16]]]},
+        "hole_outside": {"polygon_px": ring, "holes_px": [[[30, 30], [33, 30], [33, 33]]]},
+        "hole_covers": {"polygon_px": ring, "holes_px": [[[1, 1], [21, 1], [21, 19], [1, 19]]]},
+        "floats": {"polygon_px": [[2.25, 2.5], [20.125, 1.75], [11, 18.5]]}, "null": {"polygon_px": None},
+        "collinear": {"polygon_px": [[1, 1], [2, 2], [3, 3], [4, 4]]},
+    }
+    g.index["files"] = []
+    for name, content in files.items():
+        data = content if isinstance(content, bytes) else json.dumps(content).encode()
+        path = DATA / "boundary_file.json"
+        path.write_bytes(data)
+        entry = {"name": name, "bytes": list(data)}
+        loaded = None
+        try:
+            loaded = s07._load_boundary_geometry(str(path))
+            entry["type"] = loaded.geom_type
+            entry["mask"] = g.call(mg.rasterize_boundary_geometry, loaded, **size)
+        except Exception as error:  # noqa: BLE001
+            entry |= {"error": type(error).__name__, "message": str(error)}
+        g.index["files"].append(entry)
+
+    cube = lm.build_labeled_surface_mesh(np.ones((1, 1, 1), int), material_id=1, height_px=1)
+    g.index["isclose"] = []
+    original = np.isclose
+    for scale in (1, 41, 42, 64, 256):
+        def spy(*args, scale=scale, **kwargs):
+            g.index["isclose"].append({"scale": scale, "arguments": [type(a).__name__ for a in args],
+                                       "options": {k: [type(v).__name__, float(v)] for k, v in kwargs.items()}})
+            return original(*args, **kwargs)
+        vertices = (np.asarray(cube.vertices) * scale).astype(np.float32)
+        with mock.patch.object(np, "isclose", spy):
+            lm._validate_component_arrays(vertices, np.asarray(cube.faces, np.uint32), expected_volume=scale**3)
+    return g
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--only", action="append")
     args = parser.parse_args()
     different = []
-    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats)}
+    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats, boundary)}
     for name in args.only or makers:
         deterministic()
         g = makers[name]()

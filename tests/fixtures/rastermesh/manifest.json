@@ -3,6 +3,14 @@
  "source": "Upstream ec3df716 outputs for inputs made by gen_rastermesh.py",
  "license": "AGPL-3.0-only",
  "files": {
+  "boundary.json": {
+   "bytes": 136525,
+   "sha256": "15a3a91de5a4484ea00d5d632a5fb8ebabe77de0366a9d534b411cc8e6fca387"
+  },
+  "boundary.npz": {
+   "bytes": 17539,
+   "sha256": "3877c967de03c97702e3d5bf352a2563818c8327b9aca8fb673cf43c1ce89534"
+  },
   "formats.json": {
    "bytes": 37382,
    "sha256": "2129a2deee9f0b84f4356349b3eace718dccd6928992a27e4d966b31f5e18ce7"

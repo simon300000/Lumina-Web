@@ -58,6 +58,13 @@
 //   files that OpenCV rejects but Pillow reads, and targets of size 0. All of these are E, too,
 //   including lossy JPEG files. Failed files stay E failures. HEIC/HEIF is not covered (no plugin).
 //
+// Boundaries (boundary.json, and the runs with a boundary in s07.json), written before their port.
+//   Everything is E: masks (also where cell centers are exactly on an edge), the kind of the normalized
+//   geometry, meshes, metadata, files, errors and their texts. Only GEOS decides what is inside. The
+//   parallel materials must give the same meshes and use one mask that was sampled before they start.
+// np.isclose() in validate_output gets Python floats, but `atol` is an np.float64 for large volumes
+//   (boundary.json, "isclose"). The Web call must use the same type: number or Float64Array.
+//
 // Not covered until other modules are in main, and to be reported as unfinished: boundary geometry
 // (GEOS), Trimesh/Scene and export parts (threemf), source_kind (config.ts), and HEIC/HEIF height
 // maps (a Pillow plugin). hifi_large has references, but its arrays are not in Git.
