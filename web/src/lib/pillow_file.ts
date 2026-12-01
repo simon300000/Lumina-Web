@@ -126,7 +126,7 @@ export class ImageFile extends Image {
     return this.raster;
   }
 
-  /** Sets pixels that the decoder may leave unchanged. */
+  /** Runs after the palette is set and before decoding, for example to set pixels that stay unchanged. */
   protected initPixels(_core: CoreImage): void {}
 
   private decodeTile(decoder: ImageCodec, tile: Tile, nextOffset: number | undefined): number {

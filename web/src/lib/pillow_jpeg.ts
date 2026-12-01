@@ -5,7 +5,7 @@
 
 import { PyError } from './types.ts';
 import {
-  ByteReader, TiffDirectory, byteAt, i16be, i32be, i16le, i32le, loadExif, safeRead, startsWith,
+  ByteReader, type TagValue, TiffDirectory, byteAt, i16be, i32be, i16le, i32le, loadExif, safeRead, startsWith,
 } from './pillow_exif.ts';
 import { ImageFile, type ImagePlugin } from './pillow_file.ts';
 
@@ -30,6 +30,22 @@ function compareBytes(a: Uint8Array, b: Uint8Array): number {
   return a.length - b.length;
 }
 
+/**
+ * Pillow first tries `float(value[0]) / value[1]`. That works for byte strings, and rejects the whole file
+ * (IndexError) when they or strings are too short. NaN stands for its other errors, which mean 72 dpi.
+ */
+function resolutionValue(value: TagValue): number {
+  if (typeof value === 'number') return value;
+  if (value instanceof Uint8Array) {
+    const denominator = byteAt(value, 1);
+    return denominator === 0 ? NaN : value[0] / denominator;
+  }
+  if (typeof value === 'string' && (value === '' || (/^[0-9]/.test(value) && value.length < 2))) {
+    throw new PyError('IndexError', 'string index out of range');
+  }
+  return NaN;
+}
+
 class JpegImageFile extends ImageFile {
   private hasMode = false;
   private iccParts: Uint8Array[] = [];
@@ -52,7 +68,6 @@ class JpegImageFile extends ImageFile {
       if (marker >= 0xffc0 && marker <= 0xfffe) {
         this.readMarker(marker);
         if (marker === 0xffda) {
-          if (!this.hasMode) throw new PyError('ValueError', 'unknown raw mode for given image mode');
           this.tiles = [
             {
               codec: { name: 'jpeg', rawMode: this.mode === 'CMYK' ? 'CMYK;I' : this.mode, jpegMode: '' },
@@ -190,8 +205,9 @@ class JpegImageFile extends ImageFile {
       const directory = loadExif(exif);
       const unit = directory?.get(0x0128);
       const resolution = directory?.get(0x011a);
-      if (unit !== undefined && typeof resolution === 'number' && !Number.isNaN(resolution)) {
-        dpi = unit === 3 ? resolution * 2.54 : resolution;
+      if (unit !== undefined && resolution !== undefined) {
+        const value = resolutionValue(resolution);
+        if (Number.isFinite(value)) dpi = unit === 3 ? value * 2.54 : value;
       }
     } catch (error) {
       if (!(error instanceof PyError && (error.pyType === 'SyntaxError' || error.pyType === 'struct.error'))) {

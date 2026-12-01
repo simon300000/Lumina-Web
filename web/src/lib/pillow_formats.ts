@@ -128,7 +128,7 @@ class BmpImageFile extends ImageFile {
     }
   }
 
-  protected override loadPrepare(): void {
+  protected override initPixels(): void {
     if (!this.rle) return;
     // BmpRleDecoder is written in Python: it expands the file and passes the pixels to the raw decoder.
     const rawMode = this.mode === '1' || this.mode === 'L' ? 'L' : 'P';

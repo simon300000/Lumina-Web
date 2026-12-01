@@ -5,11 +5,12 @@
  * Run native/wasm/imagecodec/build.sh first.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
+import { ImageDraw } from '../../src/lib/pillow_draw.ts';
 import { Image, alphaComposite, composite } from '../../src/lib/pillow_image.ts';
 import { initImageCodec, openImage } from '../../src/lib/pillow_open.ts';
 import { encodePng } from '../../src/lib/pillow_png.ts';
 import { fixtureJson, fixtureNpz } from './fixtures.ts';
-import { describeImage } from './pillow_support.ts';
+import { attempt, describeImage } from './pillow_support.ts';
 
 const arrays = fixtureNpz('image/arrays.npz');
 const ops: any[] = fixtureJson('image/ops.json');
@@ -64,12 +65,29 @@ const run: Record<string, (...args: any[]) => Image> = {
     return image;
   },
   savePng: (key) => openImage(encodePng(source(key))),
+  draw: (mode, w, h, background, commands) => {
+    const image = typeof background === 'string' ? source(background) : Image.new(mode, w, h, background);
+    const draw = new ImageDraw(image);
+    for (const [name, ...args] of commands) (drawCommands[name] as any)(draw, ...args);
+    return image;
+  },
 };
+
+const drawCommands = {
+  line: (d: ImageDraw, points: any, fill: any, width: number) => d.line(points, fill, width),
+  polygon: (d: ImageDraw, points: any, fill: any) => d.polygon(points, fill),
+  rectangle: (d: ImageDraw, box: any, options: any) => d.rectangle(box, options),
+  ellipse: (d: ImageDraw, box: any, options: any) => d.ellipse(box, options),
+  rounded_rectangle: (d: ImageDraw, box: any, radius: number, options: any) =>
+    d.roundedRectangle(box, radius, options),
+  text: (d: ImageDraw, x: number, y: number, text: string, fill: any) => d.text(x, y, text, fill),
+} as Record<string, (d: ImageDraw, ...args: any[]) => void>;
 
 beforeAll(() => initImageCodec());
 
 describe('image operations', () => {
   for (const name of new Set<string>(ops.map((o) => o.op))) {
+    if (!run[name]) continue;
     it(name, () => {
       const failures: string[] = [];
       for (const o of ops.filter((x) => x.op === name)) {
@@ -81,6 +99,24 @@ describe('image operations', () => {
       expect(failures).toEqual([]);
     });
   }
+});
+
+describe('drawing', () => {
+  it('textbbox', () => {
+    const draw = new ImageDraw(Image.new('RGB', 4, 4));
+    for (const { args, expected } of ops.filter((o) => o.op === 'textbbox')) {
+      expect(draw.textbbox(...(args as [number, number, string])), JSON.stringify(args)).toEqual(expected);
+    }
+  });
+
+  it('errors', () => {
+    const errors = ops.filter((o) => o.op === 'drawError');
+    expect(errors.length).toBeGreaterThan(5);
+    for (const { args, error } of errors) {
+      const [mode, w, h, commands] = args;
+      expect(attempt(() => run.draw(mode, w, h, 0, commands)), JSON.stringify(args)).toEqual({ error });
+    }
+  });
 });
 
 describe('encodePng', () => {

@@ -86,8 +86,8 @@ function swapBytes(data: Uint8Array): void {
 export class CoreImage {
   readonly pointer: number;
 
-  constructor(readonly mode: Mode, readonly width: number, readonly height: number) {
-    this.pointer = withNames([mode], (name) => codec()._ic_image_new(name, width, height));
+  constructor(readonly mode: Mode, readonly width: number, readonly height: number, pointer?: number) {
+    this.pointer = pointer ?? withNames([mode], (name) => codec()._ic_image_new(name, width, height));
     if (!this.pointer) {
       if (codec()._ic_last_error() === 2) throw new PyError('ValueError', 'unrecognized image mode');
       throw new PyError('MemoryError', '');
@@ -356,5 +356,70 @@ export class WebPFile {
       }
       return { raster, timestamp: codec().HEAPU32[scratch / 4] };
     });
+  }
+}
+
+/** Converts a LAB image to RGB or RGBA with Little CMS. Also returns the sRGB profile, which holds the time. */
+export function labToRgb(raster: Raster, mode: 'RGB' | 'RGBA'): { raster: Raster; profile: Uint8Array } {
+  const source = CoreImage.fromRaster(raster);
+  try {
+    const out = malloc(8);
+    try {
+      const pointer = withNames([mode], (name) => codec()._ic_lab_to_rgb(source.pointer, name, out));
+      const [profile, size] = codec().HEAPU32.slice(out / 4, out / 4 + 2);
+      if (!pointer) throw new PyError('MemoryError', '');
+      const bytes = codec().HEAPU8.slice(profile, profile + size);
+      codec()._free(profile);
+      const image = new CoreImage(mode, raster.width, raster.height, pointer);
+      try {
+        return { raster: image.toRaster(), profile: bytes };
+      } finally {
+        image.free();
+      }
+    } finally {
+      codec()._free(out);
+    }
+  } finally {
+    source.free();
+  }
+}
+
+function withText<T>(text: string, body: (pointer: number, count: number) => T): T {
+  // Python strings hold code points, including unpaired surrogates.
+  const points = Uint32Array.from(text, (c) => c.codePointAt(0)!);
+  const pointer = copyIn(new Uint8Array(points.buffer));
+  try {
+    return body(pointer, points.length);
+  } finally {
+    codec()._free(pointer);
+  }
+}
+
+function checkFreeType(error: number): void {
+  if (error) throw new PyError('OSError', `FreeType error ${error}`);
+}
+
+/** FreeTypeFont.getbbox() of ImageFont.load_default() as offsets and a size. */
+export function textSize(text: string): { width: number; height: number; left: number; top: number } {
+  const out = malloc(16);
+  try {
+    checkFreeType(withText(text, (pointer, count) => codec()._ic_text_size(pointer, count, out)));
+    const [width, height, left, top] = new Int32Array(codec().HEAPU8.slice(out, out + 16).buffer);
+    return { width, height, left, top };
+  } finally {
+    codec()._free(out);
+  }
+}
+
+/** The mask from FreeTypeFont.getmask2() of ImageFont.load_default(), for a size from `textSize()`. */
+export function renderText(text: string, width: number, height: number): Uint8Array {
+  const size = width * height;
+  const mask = malloc(size);
+  try {
+    codec().HEAPU8.fill(0, mask, mask + size);
+    checkFreeType(withText(text, (p, count) => codec()._ic_text_render(p, count, mask, width, height)));
+    return codec().HEAPU8.slice(mask, mask + size);
+  } finally {
+    codec()._free(mask);
   }
 }
