@@ -1,0 +1,16 @@
+{
+ "generator": "gen_py_fsum.py",
+ "source": "synthetic: seeded random numbers and constants",
+ "license": "AGPL-3.0-only",
+ "python": "3.12.16",
+ "files": {
+  "cases.json": {
+   "bytes": 21256,
+   "sha256": "156fd4b2d04f24c5ec91f432fcf11deeb11726edb25393c96014e02becabbe1c"
+  },
+  "values.npz": {
+   "bytes": 178631,
+   "sha256": "06befcc819d3f60b41769477e6b9d3aa126eb6b72b7e5cd6be993ef83056f198"
+  }
+ }
+}
