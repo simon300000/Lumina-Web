@@ -7,11 +7,11 @@ import { zlibSync } from "fflate";
 import { NotImplementedError } from "../engine/errors";
 import type { NdArray } from "./ndarray";
 
-export interface ColorScope {
+export type ColorScope = {
   shape: number[];
   /** The packed mask: zlib, then base64. */
   bits: string;
-}
+};
 
 // A multiple of 3, so that the parts can be joined.
 const BASE64_CHUNK = 3 * 8192;

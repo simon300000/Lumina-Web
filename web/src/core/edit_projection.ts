@@ -11,6 +11,7 @@ import { type MaterialMatrix, padMaterialMatrixLayers } from "./recipe_order";
 export const MAX_EDIT_PROJECTION_PIXELS = 64_000_000;
 
 type GridShape = readonly [height: number, width: number];
+type Writable = { [index: number]: number | bigint };
 type Mask = NdArray<"bool">;
 /** A mask. As with `np.asarray(x, dtype=bool)`, every value except 0 is true. */
 type MaskLike = NdArray;
@@ -94,7 +95,7 @@ export class EditProjectionGrid {
     const tail = values.shape.slice(2);
     const result = emptyLike(values, [...this.targetShape, ...tail]);
     const depth = size(tail);
-    const [from, to] = [values.data as Float64Array, result.data as Float64Array];
+    const [from, to] = [values.data as ArrayLike<number | bigint>, result.data as Writable];
     this.forEachPixel((target, source) => {
       for (let k = 0; k < depth; k++) to[target * depth + k] = from[source * depth + k];
     });
@@ -127,7 +128,7 @@ export class EditProjectionGrid {
     const tail = values.shape.slice(2);
     const result = emptyLike(values, [count, ...tail]);
     const depth = size(tail);
-    const [from, to] = [values.data as Float64Array, result.data as Float64Array];
+    const [from, to] = [values.data as ArrayLike<number | bigint>, result.data as Writable];
     let next = 0;
     this.forEachPixel((target, source) => {
       if (!isTrue(targetMask.data[target])) return;
@@ -190,7 +191,7 @@ export class EditProjectionGrid {
     const result = reuseFresh ? fresh : copyArray(fresh);
     const depth = size(edited.shape.slice(2));
     const write = (convert: (value: number | bigint) => number | bigint): void => {
-      const to = result.data as { [index: number]: number | bigint };
+      const to = result.data as Writable;
       this.forEachPixel((target, source) => {
         if (!changed.data[target]) return;
         for (let k = 0; k < depth; k++) to[target * depth + k] = convert(edited.data[source * depth + k]);
@@ -240,7 +241,7 @@ function sliceLayers(matrix: MaterialMatrix, range: [start: number, end?: number
   const kept = Array.from({ length: layers }, (_, layer) => layer).slice(...range);
   if (kept.length === layers) return matrix;
   const result = emptyLike(matrix, [height, width, kept.length]);
-  const [from, to] = [matrix.data as Float64Array, result.data as Float64Array];
+  const [from, to] = [matrix.data as ArrayLike<number | bigint>, result.data as Writable];
   let next = 0;
   for (let start = 0; start < from.length; start += layers) for (const layer of kept) to[next++] = from[start + layer];
   return result;
