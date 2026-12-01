@@ -6,7 +6,7 @@
 // status codes must be identical, and `index.json` and `seed.json` must match byte for byte. The only allowed
 // differences:
 // - A browser does not say why a connection failed, so only the text before the reason is compared.
-// - `engine/errors.ts` has no IsADirectoryError, so its base class OSError is used, and paths in errors are
+// - paths in errors are
 //   relative to the library.
 // - `source_scope` uses a random key, so only its form is compared.
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
@@ -113,7 +113,6 @@ test.each(fixture("scenarios.json") as { name: string; steps: Dict[] }[])("$name
       expect(result.message.slice(0, prefix.length), label).toBe(prefix);
       result.message = wanted.message;
     }
-    if (wanted.error === "IsADirectoryError") wanted.error = "OSError";
     expect(result, label).toEqual(wanted);
     expect(requests, label).toEqual(step.requests);
     expect(await libraryFiles(), label).toEqual(step.files);

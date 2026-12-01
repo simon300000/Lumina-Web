@@ -12,7 +12,7 @@
  * A new `MaterialTree` is empty and is also used for extracted archives. Paths are POSIX paths without a
  * leading slash, and "" is the top directory.
  */
-import { FileExistsError, FileNotFoundError, NotADirectoryError, OSError } from "../../engine/errors";
+import { FileExistsError, FileNotFoundError, NotADirectoryError, OSError, IsADirectoryError } from "../../engine/errors";
 import { type UserFile, changeUserFiles, listUserFiles } from "../../engine/user_files";
 import { compareCodePoints } from "./python_support";
 
@@ -144,7 +144,7 @@ export class MaterialTree {
   private file(path: string): FileNode {
     const node = this.find(path);
     if (node === undefined) throw new FileNotFoundError(2, "No such file or directory", path);
-    if (node instanceof DirectoryNode) throw new OSError(21, "Is a directory", path);
+    if (node instanceof DirectoryNode) throw new IsADirectoryError(21, "Is a directory", path);
     return node;
   }
 
@@ -172,7 +172,7 @@ export class MaterialTree {
     if (parent === undefined) throw new FileNotFoundError(2, "No such file or directory", path);
     if (parent instanceof FileNode) throw new NotADirectoryError(20, "Not a directory", path);
     const current = parent.children.get(baseName(path));
-    if (current instanceof DirectoryNode) throw new OSError(21, "Is a directory", path);
+    if (current instanceof DirectoryNode) throw new IsADirectoryError(21, "Is a directory", path);
     const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
     const time = nextTime();
     parent.children.set(baseName(path), new FileNode(bytes, current?.birthtime ?? time, time));

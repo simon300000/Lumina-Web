@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Tolerance (set before any web result was seen): none. Results, JSON fields, error types, error texts and
 // status codes must be identical to upstream ec3df716, and the index file must match byte for byte. The only
-// allowed differences: `engine/errors.ts` has no IsADirectoryError, so its base class OSError is used, and
-// paths in errors are relative to the library.
+// allowed difference: paths in errors are relative to the library.
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import type { Dict } from "../src/core/single_stage/python_support";
 import * as sync from "../src/api/services/lut_registry_sync";

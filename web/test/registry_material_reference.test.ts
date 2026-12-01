@@ -4,8 +4,7 @@
 // Limits (level E), written before any Web result was seen:
 // - Results must be equal in every field and type, where 1 and 1.0 are different. HTTP bodies must be equal
 //   as JSON, where 1 and 1.0 are the same. The status codes must be equal.
-// - Errors must have the same Python type and message. `IsADirectoryError` is an `OSError` here, because
-//   engine/errors.ts does not have that class. Its message must still be equal.
+// - Errors must have the same Python type and message.
 // - After each step, the library must have the same files, with the same bytes. This includes JSON spaces
 //   and key order.
 // - An exported ZIP file must have the same entries, in the same order, with the same modes, compression
@@ -168,7 +167,6 @@ describe("material library references", () => {
           expect(canonical(toPlainJson(await callApi(step))), label).toBe(canonical(toPlainJson(step.expected)));
         } else {
           const expected = { ...step.expected };
-          if (expected.error === "IsADirectoryError") expected.error = "OSError";
           const actual = await outcome(() => OPERATIONS[step.op!](camelCase(step.args ?? {})));
           expect(canonical(actual), label).toBe(canonical(expected));
         }

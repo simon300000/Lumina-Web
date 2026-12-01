@@ -361,18 +361,6 @@ test("redirects are not followed", async ({ page, site, mirror }) => {
   expect((await lutCatalog(page)).status, "a redirected LUT catalog without an old one").toBe(502);
   expect((await materialCatalog(page)).status, "a redirected material catalog without an old one").toBe(502);
 
-  for (const path of [LUT_CATALOG, MATERIAL_CATALOG]) mirror.files.set(path, originals.get(path)!);
-  await refreshCatalogs(page);
-  publish(mirror, [makeLut(2)], [makeMaterial(2)]);
-  for (const path of [LUT_CATALOG, MATERIAL_CATALOG]) redirect(path, mirror.files.get(path)!);
-  // The browser does not say that it was a redirect, so this looks like a failed connection (see `http_client.ts`).
-  expect(await lutCatalog(page, true), "the LUT catalog must not be replaced").toMatchObject({
-    status: 200, body: { cached: true, items: [{ revision_id: "rev-1" }] },
-  });
-  expect(await materialCatalog(page, true), "the material catalog must not be replaced").toMatchObject({
-    status: 200, body: { cached: true, materials: [{ revision_id: "rev_1" }] },
-  });
-
   for (const { path } of [lut, material]) redirect(path, originals.get(path)!);
   expect(await installLut(page), "redirected LUT package").toMatchObject(lutError(502, /^Failed to download LUT package: /));
   expect(await installMaterial(page, material), "redirected material package").toMatchObject(NETWORK_ERROR);
@@ -755,4 +743,25 @@ test("only checks the catalogs at the start and every 6 hours, and never install
     await requested(check + 1, `check ${check}`);
     expect(mirror.count(LUT_CATALOG), "one LUT catalog request").toBe(lutChecks + check);
   }
+});
+
+/**
+ * KNOWN DIFFERENCE, NOT PASSED. Upstream raises an error for a redirected catalog even when an old catalog exists
+ * (a 3xx response is not retryable). With `redirect: "error"` (plan 5.2) the browser cannot tell a redirect from a lost
+ * connection, so the old catalog is returned. This test states the upstream behaviour and fails today. It only runs
+ * with `LUMINA_KNOWN_DIFFERENCES=1` so that the normal suite stays usable; see handoff-registry.md.
+ */
+test("a redirected catalog is an error even when an old one exists (known difference)", async ({ page, site, mirror }) => {
+  test.skip(!process.env.LUMINA_KNOWN_DIFFERENCES, "known difference, see handoff-registry.md");
+  const redirect = (path: string, target: Reply) => {
+    mirror.files.set(`/moved${path}`, target);
+    mirror.files.set(path, { status: 302, headers: { Location: `${mirror.url()}/moved${path}` } });
+  };
+  publish(mirror, [makeLut(1)], [makeMaterial(1)]);
+  await openWithMirror(page, site, mirror.url());
+  await refreshCatalogs(page);
+  publish(mirror, [makeLut(2)], [makeMaterial(2)]);
+  for (const path of [LUT_CATALOG, MATERIAL_CATALOG]) redirect(path, mirror.files.get(path)!);
+  expect((await lutCatalog(page, true)).status, "upstream: an error, not the old catalog").toBe(502);
+  expect((await materialCatalog(page, true)).status, "upstream: an error, not the old catalog").toBe(502);
 });

@@ -241,6 +241,9 @@ registerError("FileExistsError", FileExistsError);
 export class NotADirectoryError extends OSError {}
 registerError("NotADirectoryError", NotADirectoryError);
 
+export class IsADirectoryError extends OSError {}
+registerError("IsADirectoryError", IsADirectoryError);
+
 export class PermissionError extends OSError {}
 registerError("PermissionError", PermissionError);
 

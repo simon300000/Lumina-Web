@@ -56,6 +56,7 @@ import {
   UnicodeDecodeError,
   ValueError,
   registerError,
+  IsADirectoryError,
 } from "../../engine/errors";
 import { changeUserFiles, getUserFile, listUserFiles } from "../../engine/user_files";
 import { NpzFile, ZipReader, type ZipEntry, decodeUtf8, loadNpy, npLoad, pyRepr, toFloat } from "./lut_registry_libs";
@@ -1383,7 +1384,7 @@ export async function installLutArchiveBytes(
 async function hasContent(path: string, expected: Uint8Array): Promise<boolean | null> {
   const bytes = await readLibraryFile(path);
   if (bytes !== null) return bytesEqual(bytes, expected);
-  if (await isDirectory(path)) throw new OSError(21, "Is a directory", path);
+  if (await isDirectory(path)) throw new IsADirectoryError(21, "Is a directory", path);
   return null;
 }
 
