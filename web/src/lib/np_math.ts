@@ -39,20 +39,43 @@ export function linspace(start: number, stop: number, num = 50, endpoint = true)
   return y;
 }
 
-const TWO_63 = 2 ** 63;
+const INT64_MAX = 2n ** 63n - 1n;
+const INT64_MIN = -(2n ** 63n);
 
 /**
- * np.linspace(start, stop, num, endpoint, dtype=np.int64): the floor of the float64 values, converted as arm64
- * converts them (NaN gives 0, out of range saturates). The integers are returned as float64 numbers, so they
- * are exact up to 2**53, as elsewhere in np_*.ts.
+ * np.linspace(start, stop, num, endpoint, dtype=np.int64): the floor of the float64 values, converted to int64
+ * as the arm64 reference does: NaN gives 0 and values out of range saturate to -2**63 or 2**63 - 1. (x86 gives
+ * -2**63 for both; NumPy also warns, which is not ported.) Python integers as ends must be converted with
+ * Number() first, which rounds to nearest like NumPy.
  */
-export function linspaceInt64(start: number, stop: number, num = 50, endpoint = true): Float64Array {
+export function linspaceInt64(start: number, stop: number, num = 50, endpoint = true): BigInt64Array {
   const y = linspace(start, stop, num, endpoint);
+  const out = new BigInt64Array(y.length);
   for (let i = 0; i < y.length; i++) {
     const value = Math.floor(y[i]);
-    y[i] = Number.isNaN(value) ? 0 : value >= TWO_63 ? TWO_63 : value < -TWO_63 ? -TWO_63 : value;
+    if (Number.isNaN(value)) out[i] = 0n;
+    else if (value >= 9223372036854775808) out[i] = INT64_MAX;
+    else if (value < -9223372036854775808) out[i] = INT64_MIN;
+    else out[i] = BigInt(value);
   }
-  return y;
+  return out;
+}
+
+/**
+ * linspaceInt64 for results that are indices or counts: the same integers as Float64Array numbers. It throws a
+ * RangeError (not a NumPy error) when a value is not a safe integer (|v| > 2**53 - 1), so it never returns a
+ * rounded value. kmeans_quantizer.py:96 can only pass the pixel count of an array in memory and 500,000.
+ */
+export function linspaceInt64Safe(start: number, stop: number, num = 50, endpoint = true): Float64Array {
+  const values = linspaceInt64(start, stop, num, endpoint);
+  const out = new Float64Array(values.length);
+  for (let i = 0; i < values.length; i++) {
+    if (values[i] > 9007199254740991n || values[i] < -9007199254740991n) {
+      throw new RangeError(`linspaceInt64Safe: ${values[i]} is not a safe integer`);
+    }
+    out[i] = Number(values[i]);
+  }
+  return out;
 }
 
 // ------------------------------------------------------------------ interp
