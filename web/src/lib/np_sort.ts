@@ -596,10 +596,22 @@ export function intersect1dUnique<T extends TypedArray>(a: T, b: T): T {
 /** numpy.isin(a, test) as 0 or 1. NaN is never found. */
 export function isin(a: TypedArray, test: TypedArray): Uint8Array {
   const [x, y] = comparable(a, test) as [Float64Array, Float64Array];
-  const found = new Set<number>();
-  for (let i = 0; i < y.length; i++) if (y[i] === y[i]) found.add(y[i]);
+  // Not a Set: V8 limits a Set to 2**24 elements.
+  const sorted = y.slice().sort();
+  let n = sorted.length;
+  while (n > 0 && sorted[n - 1] !== sorted[n - 1]) n--; // NaN is last
   const out = new Uint8Array(x.length);
-  for (let i = 0; i < out.length; i++) if (found.has(x[i])) out[i] = 1;
+  for (let i = 0; i < out.length; i++) {
+    const value = x[i];
+    let lo = 0;
+    let hi = n;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (sorted[mid] < value) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo < n && sorted[lo] === value) out[i] = 1;
+  }
   return out;
 }
 
