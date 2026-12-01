@@ -8,6 +8,10 @@ Each component keeps its own license files. Notices for the original application
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
 | [bzip2](https://sourceware.org/bzip2/) (libbzip2) | 1.0.8 | Decoder, changed and rewritten in TypeScript in `web/src/lib/bz2.ts`, for bzip2 data in ZIP files. The random table is also in `tools/oracle/zip_streams.py`. | bzip2 ([text](web/licenses/bzip2.txt)). Copyright (c) 1996-2019 Julian R Seward |
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4, archive SHA-256 `0014c788…f55b2591d9` | LZMA decoder, rewritten in TypeScript in `web/src/lib/lzma.ts`, for LZMA data in ZIP files. This software includes code from XZ Utils. | 0BSD ([text](web/licenses/xz-0BSD.txt)). Copyright (C) The XZ Utils authors and contributors |
+| [zlib](https://zlib.net/) | 1.3.2 license text | Checks and error texts of `inflate()`, followed in `web/src/lib/inflate.ts` | Zlib (`third_party/opencv5/3rdparty/zlib/LICENSE`). (C) 1995-2026 Jean-loup Gailly and Mark Adler |
+| [CPython](https://github.com/python/cpython/tree/v3.12.16) | 3.12.16 | `urllib.parse` and parts of `ipaddress` ported to TypeScript in `web/src/lib/python_url.ts`. Other files in `web/src/lib/` follow the behavior and error texts of its standard library | PSF-2.0 ([text](web/licenses/CPython-3.12.16-LICENSE.txt)). Copyright (c) 2001 Python Software Foundation. All Rights Reserved |
+| [Unicode Character Database](https://www.unicode.org/Public/15.0.0/) | 15.0.0, read through CPython 3.12.16 by `tools/oracle/gen_lib_text.py` | Lower case, case folding and decimal digits in `web/src/lib/unicode15.json` | Unicode-3.0 ([text](web/licenses/unicode-3.0.txt)). Copyright © 1991-2026 Unicode, Inc. |
+| [Lumina Workshop SDK](https://github.com/lumina-layer-studio/Lumina-Workshop-SDK) (npm `@lumina/workshop-sdk`) | 1.0.1, see [below](#lumina-workshop-sdk) | Workshop host in the original interface, unchanged | GPL-3.0-or-later ([text](upstream/third_party/interface-assets/GPL-3.0.txt)). Copyright (C) Lumina Layer Studio contributors |
 | [OpenCV](https://github.com/opencv/opencv) `core`, `imgproc` | 4.13.0 (`third_party/opencv4`) | image to SVG | Apache-2.0 (`LICENSE`, `COPYRIGHT`) |
 | [Clipper2](https://github.com/AngusJohnson/Clipper2) | 2.0.1 (`third_party/Clipper2`, unpatched) | image to SVG | BSL-1.0 |
 | [Potrace](https://potrace.sourceforge.net/) (`potracelib`) | 1.16, archive SHA-256 `be8248a1…5eb7acc` | image to SVG | GPL-2.0-or-later, used under GPL-3.0-or-later (`COPYING`, `README`). Copyright (C) 2001-2019 Peter Selinger |
@@ -40,6 +44,23 @@ Each component keeps its own license files. Notices for the original application
 | [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median` and `percentile` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts` and `np_stats.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
+
+## Lumina Workshop SDK
+
+`@lumina/workshop-sdk` 1.0.1 is a dependency of `upstream/frontend`. It is not changed.
+
+- Package: https://github.com/lumina-layer-studio/Lumina-Workshop-SDK/releases/download/v1.0.1/lumina-workshop-sdk-1.0.1.tgz,
+  `sha512-liqxZUwMMrKcUjlvhz7P2jkQprP25J+tAmUWmutyNA3hh111gI6GeCEsMIInm6PExhidWzn2413S80qy0hvjCw==`
+- Source: tag `v1.0.1`, commit `584aaff39b09dc3945992e04771a8dcea76cf7e9` of
+  https://github.com/lumina-layer-studio/Lumina-Workshop-SDK
+- License: GPL-3.0-or-later. Copyright (C) Lumina Layer Studio contributors. The package only has a short notice
+  with a link, so the full text is in [GPL-3.0.txt](upstream/third_party/interface-assets/GPL-3.0.txt).
+- Use in the site (built at `ff3f1fa4`): its list of permissions is in the main JavaScript file. Its
+  `WorkshopClientError` class and license text were not found. The text `lumina.workshop.connect` was found, but
+  the host code also has it. It was not checked whether other parts of the SDK are in the site. The notice
+  applies in any case.
+- Workshop modules are separate packages and can contain another version of the SDK. They are not part of this
+  repository or the site.
 
 ## NumPy licenses
 
