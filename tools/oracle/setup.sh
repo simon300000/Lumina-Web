@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only
 # Builds the locked Python oracle environment in $LUMINA_TOOLCHAIN_DIR/oracle.
-# (LUMINA_ORACLE_VENV overrides the target, e.g. to verify a clean rebuild.) Lock covers macOS arm64 only.
+# (LUMINA_ORACLE_VENV=build/oracle-env-<name> uses another directory, e.g. to verify a clean rebuild.) Lock covers macOS arm64 only.
 # Use --force to rebuild it from scratch.
 #
 # Python 3.12: every pinned package has a 3.12 wheel for this platform (also true for
@@ -12,18 +12,14 @@ cd "$(dirname "$0")/../.."
 PYTHON=3.12.16
 V="${LUMINA_ORACLE_VENV:-$LUMINA_TOOLCHAIN_DIR/oracle}"
 command -v uv >/dev/null || { echo "run tools/setup-toolchain.sh first" >&2; exit 1; }
-# This directory is deleted (--force) or cleared (uv venv), so it must be one of ours.
+# This directory is deleted (--force), cleared (uv venv) or written, so check it before anything
+# else: it must be new, or an environment made by this script.
 root="$(pwd -P)"; toolchain="$(cd "$LUMINA_TOOLCHAIN_DIR" && pwd -P)"
 parent="$(cd "$(dirname "$V")" && pwd -P)" || exit 1
-case "$parent/$(basename "$V")" in
-  */.|*/..) echo "invalid environment path: $V" >&2; exit 1 ;;
-  "$toolchain/oracle") variant="" ;;
-  "$root/build/oracle") echo "build/oracle is the sandbox's output directory: $V" >&2; exit 1 ;;
-  "$root/build/$(basename "$V")") variant="-$(basename "$V")" ;;
-  *) echo "the environment must be .toolchain/oracle or directly inside build/: $V" >&2; exit 1 ;;
-esac
 V="$parent/$(basename "$V")"
-[ ! -L "$V" ] || { echo "$V must not be a symbolic link" >&2; exit 1; }
+. tools/oracle/env_path.sh
+check_env_path "$V" "$root" "$toolchain" || exit 1
+variant=""; [ "$V" = "$toolchain/oracle" ] || variant="-$(basename "$V")"
 [ "${1:-}" != "--force" ] || rm -rf "${V:?}"
 # uv starts the base Python and builds colormath; keep its temporary files here.
 mkdir -p build/oracle/setup-tmp

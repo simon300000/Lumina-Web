@@ -149,6 +149,7 @@ refused("the backup directory is a link", case, "is a link or not a directory", 
 report("nothing was written behind the backup link", not list(elsewhere.iterdir()), done)
 
 for name, env in (("elsewhere", "other/env"), ("sandbox-output", "build/oracle"), ("nested", "build/a/b"),
+                  ("prefix", "build/other"),
                   ("parent", "toolchain/../toolchain/oracle")):
     case = Case(f"env-{name}").write()
     (case.root / env).mkdir(parents=True, exist_ok=True)

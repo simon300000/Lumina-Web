@@ -137,8 +137,8 @@ def install(root: Path, toolchain: Path, source: Path, environment: Path) -> str
     results, build = root / "build" / "oracle" / "data", root / "build"
     require(source.parent.parent == results and source.name == NAME, f"the result must be {results}/<name>/{NAME}")
     allowed = environment == toolchain / "oracle" or (
-        environment.parent == build and environment.name != "oracle")
-    require(allowed, f"the environment must be {toolchain}/oracle or directly inside {build}")
+        environment.parent == build and environment.name.startswith("oracle-env-"))
+    require(allowed, f"the environment must be {toolchain}/oracle or {build}/oracle-env-<name>")
     target = open_directory(environment)  # first, so that a link anywhere is refused before any other step
     folder = open_directory(source.parent)
     data = read_at(folder, NAME, "the result")
