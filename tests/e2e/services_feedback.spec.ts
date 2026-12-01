@@ -4,6 +4,7 @@
  * Bug reports with a mock server on 127.0.0.1. The address is set with a route that only exists in the test
  * build (`/api/e2e/env`). It is lost after a reload, so every test sets it again before it sends something.
  */
+import type { Fault } from "../../web/test/mocks/base";
 import { FEEDBACK_HEADERS, FeedbackServer } from "../../web/test/mocks/feedback_server";
 import { type Page, type Site, api, apiJson, expect, openApp, test as base } from "./services_fixtures";
 
@@ -35,8 +36,7 @@ const REPORT = {
 };
 
 /**
- * The block on requests to other hosts stays active in every test. While it is active, Playwright answers
- * preflights itself in Chromium, and its WebKit does not send any. Firefox sends them to the server.
+ * Playwright's WebKit does not send preflights. Chromium was not checked again since the tests use a local proxy.
  */
 const sendsPreflights = (browserName: string) => browserName === "firefox";
 
@@ -68,8 +68,8 @@ async function submit(page: Page): Promise<string> {
   return response.ticket_id;
 }
 
-/** Open the report form from the menu. The welcome tour and the announcement cover the page on a first visit. */
-async function openReportForm(page: Page) {
+/** The welcome tour and the announcement cover the page on a first visit. */
+async function closeStartupDialogs(page: Page): Promise<void> {
   const startup = page.locator('[aria-labelledby="tutorial-welcome-title"], [aria-label="版本更新"]');
   for (const remaining of [1, 0]) {
     await startup.first().waitFor({ timeout: 10_000 });
@@ -77,6 +77,10 @@ async function openReportForm(page: Page) {
     await expect(startup).toHaveCount(remaining, { timeout: 5_000 }).catch(() => undefined);
   }
   await expect(startup).toHaveCount(0);
+}
+
+/** Open the report form from the menu. */
+async function openReportForm(page: Page) {
   await page.getByTestId("header-menu-button").click();
   await page.getByRole("button", { name: "反馈问题" }).click();
   const dialog = page.getByRole("dialog", { name: "反馈问题" });
@@ -86,6 +90,7 @@ async function openReportForm(page: Page) {
 
 test("the report form sends a complete ticket", async ({ page, site, server, consoleText, browserName }) => {
   await open(page, site, server.url);
+  await closeStartupDialogs(page);
   const dialog = await openReportForm(page);
   await dialog.locator("#bug-report-description").fill("颜色不对 <b>");
   await dialog.locator("#bug-report-contact").fill("private-contact@example.com");
@@ -137,6 +142,7 @@ test("the report form sends a complete ticket", async ({ page, site, server, con
 test("a failed upload can be copied, sent by mail, and tried again", async ({ page, site, server }) => {
   server.inject({ kind: "status", status: 429 }, () => true, 1);
   await open(page, site, server.url);
+  await closeStartupDialogs(page);
   const dialog = await openReportForm(page);
   await dialog.locator("#bug-report-description").fill("上传失败");
   await dialog.getByText("需要人工回复 / 修复后通知我").click();
@@ -274,4 +280,110 @@ test("nothing is sent when uploads are off", async ({ page, site, server }) => {
     status: 503, text: JSON.stringify({ detail: "Feedback upload is disabled on this installation" }),
   });
   expect(server.requests).toEqual([]);
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// Time limits. They are not the same as upstream's (see `timeLimits`). Upstream's results are in `timeouts.json`.
+// The engine runs in a Worker, where `page.clock` has no effect, so these tests use a short setting.
+
+const LIMIT_S = 2;
+const RETRY_DELAY_MS = 2000;
+
+/** Send a ticket with an image of this size. */
+async function submitImage(page: Page, size: number): Promise<string> {
+  return page.evaluate(async ([report, bytes]) => {
+    const form = new FormData();
+    form.append("request_payload", JSON.stringify(report));
+    form.append("original_image", new File([new Uint8Array(bytes as number)], "image.png", { type: "image/png" }));
+    const response = await fetch("/api/feedback/bug-report", { method: "POST", body: form });
+    const ticket = await response.json() as { ticket_id: string };
+    if (response.status !== 200) throw new Error(JSON.stringify(ticket));
+    return ticket.ticket_id;
+  }, [REPORT, size] as const);
+}
+
+/** Make all requests to `path` fail. Returns the time of every request that arrives, with its size. */
+function failAll(server: FeedbackServer, path: string, fault: Fault) {
+  const arrived: { path: string; time: number; size: number }[] = [];
+  server.inject(fault, (request) => {
+    const name = request.path.split("/").at(-1)!;
+    arrived.push({ path: name, time: Date.now(), size: request.body.length });
+    return name === path;
+  }, Infinity);
+  return arrived;
+}
+
+async function openWithTimeout(page: Page, site: Site, url: string, seconds: number): Promise<void> {
+  await open(page, site, url);
+  await apiJson(page, "PUT", "/api/e2e/env", { LUMINA_FEEDBACK_SERVER_TIMEOUT_S: String(seconds) });
+}
+
+test("time limits: slow answers that continue are accepted", async ({ page, site, server }) => {
+  server.inject({ kind: "delay", ms: 1000 }, ({ path }) => path.endsWith("/challenges"));
+  // In total this takes longer than the limit.
+  const parts = ['{"sta', 'tus": "rec', 'eived"}'];
+  server.inject({ kind: "drip", parts, ms: 1000, end: true }, ({ path }) => path.endsWith("/bundles"));
+  await openWithTimeout(page, site, server.url, LIMIT_S);
+  const ticketId = await submitImage(page, 10);
+  const started = Date.now();
+  expect((await waitForUpload(page, ticketId)).submission_status).toBe("submitted");
+  expect(Date.now() - started).toBeGreaterThan(LIMIT_S * 1000);
+});
+
+for (const kind of ["drop", "truncate"] as const) {
+  test(`time limits: a lost connection (${kind}) fails without waiting`, async ({ page, site, server }) => {
+    failAll(server, "bundles", { kind });
+    await openWithTimeout(page, site, server.url, 60);
+    const ticketId = await submitImage(page, 10);
+    // Two attempts. Waiting for the limit would take longer than `waitForUpload` allows.
+    expect(await waitForUpload(page, ticketId)).toMatchObject({
+      submission_status: "failed", error_type: "ConnectError",
+    });
+    expect(server.bundles).toEqual([]);
+  });
+}
+
+// The time from the first request until the second attempt, which follows after a pause of 2 seconds.
+test("time limits: no answer, without a body", async ({ page, site, server }) => {
+  const arrived = failAll(server, "challenges", { kind: "hang" });
+  await openWithTimeout(page, site, server.url, LIMIT_S);
+  expect(await waitForUpload(page, await submit(page))).toMatchObject({
+    submission_status: "failed", error_type: "TimeoutException",
+  });
+  expect(arrived.map(({ path }) => path)).toEqual(["challenges", "challenges"]);
+  const milliseconds = arrived[1].time - arrived[0].time - RETRY_DELAY_MS;
+  expect(milliseconds).toBeGreaterThan(LIMIT_S * 1000 - 700);
+  expect(milliseconds).toBeLessThan(LIMIT_S * 1000 + 3000);
+});
+
+// With this image, the estimated time for the upload is at least 6 seconds. The real upload takes much less.
+const IMAGE_SIZE = 96 * 1024;
+
+test("time limits differ: no answer after an upload stops later than upstream", async ({ page, site, server }) => {
+  test.setTimeout(90_000);
+  const arrived = failAll(server, "bundles", { kind: "hang" });
+  await openWithTimeout(page, site, server.url, LIMIT_S);
+  expect(await waitForUpload(page, await submitImage(page, IMAGE_SIZE))).toMatchObject({
+    submission_status: "failed", error_type: "TimeoutException",
+  });
+  expect(arrived.map(({ path }) => path)).toEqual(["challenges", "bundles", "challenges", "bundles"]);
+  const milliseconds = arrived[2].time - arrived[1].time - RETRY_DELAY_MS;
+  // Upstream stops 2 seconds after the upload.
+  const limit = LIMIT_S * 1000 + arrived[1].size / 16.384;
+  expect(limit).toBeGreaterThan(8000);
+  expect(milliseconds).toBeGreaterThan(limit - 700);
+  expect(milliseconds).toBeLessThan(limit + 3000);
+});
+
+test("time limits: an answer that stops, also after an upload", async ({ page, site, server }) => {
+  const arrived = failAll(server, "bundles", { kind: "drip", parts: ['{"sta', "tus"], ms: 500, end: false });
+  await openWithTimeout(page, site, server.url, LIMIT_S);
+  expect(await waitForUpload(page, await submitImage(page, IMAGE_SIZE))).toMatchObject({
+    submission_status: "failed", error_type: "TimeoutException",
+  });
+  expect(arrived.map(({ path }) => path)).toEqual(["challenges", "bundles", "challenges", "bundles"]);
+  // The estimated time for the upload is not added. The limit starts again with the second part.
+  const milliseconds = arrived[2].time - arrived[1].time - 1000 - RETRY_DELAY_MS;
+  expect(milliseconds).toBeGreaterThan(LIMIT_S * 1000 - 700);
+  expect(milliseconds).toBeLessThan(LIMIT_S * 1000 + 3000);
 });

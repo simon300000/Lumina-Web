@@ -16,7 +16,9 @@ export type Fault =
   | { kind: "drop" }              // close the socket without a response
   | { kind: "hang" }              // never answer
   | { kind: "delay"; ms: number } // answer after a delay
-  | { kind: "truncate" };         // send part of the body, then close
+  | { kind: "truncate" }          // send part of the body, then close
+  // Send the headers and then the parts of the body, with a pause before each. Without `end`, never finish.
+  | { kind: "drip"; parts: string[]; ms: number; end: boolean };
 
 export type Handler = (request: RecordedRequest, response: ServerResponse) => void | Promise<void>;
 
@@ -101,6 +103,15 @@ export class MockServer {
       if (fault.kind === "hang") return;
       if (fault.kind === "status") { response.writeHead(fault.status, fault.headers).end(fault.body ?? ""); return; }
       if (fault.kind === "truncate") { response.writeHead(200, { "Content-Length": "1000" }); response.write("{\"par"); setTimeout(() => request.socket.destroy(), 20); return; }
+      if (fault.kind === "drip") {
+        response.writeHead(200, { "Content-Type": "application/json" }).flushHeaders();
+        for (const part of fault.parts) {
+          await new Promise((done) => setTimeout(done, fault.ms));
+          response.write(part);
+        }
+        if (fault.end) response.end();
+        return;
+      }
       await new Promise((done) => setTimeout(done, fault.ms));
     }
     const route = this.routes.find((r) => r.method === recorded.method && r.path.test(recorded.path.split("?")[0]!));
