@@ -16,6 +16,9 @@
  *  - "other URL": pthread Workers use another URL than import(), so no response can be used for both.
  *  - "COEP on all responses": the import() response can also be used for a Worker.
  *  - "blob": one blob URL for all pthreads of a module, from a script checked with Subresource Integrity.
+ *  - "different outer URLs": each outer Worker has its own ?instance=, and its pthreads still share one URL.
+ *    Added after the first run (54 tests, 15 failures, all in WebKit: every case that starts 6 outer Workers
+ *    at once). In those, only one outer Worker was controlled by the SW. The rules were not changed.
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -86,16 +89,17 @@ test.beforeAll(({}, testInfo) => {
   integrity = `sha256-${createHash("sha256").update(readFileSync(join(directory, "probe.js"))).digest("base64")}`;
 });
 
-const CASES: { name: string; mode: Mode; parallel: boolean; coep?: "all" }[] = [
+const CASES: { name: string; mode: Mode; parallel: boolean; coep?: "all"; instances?: boolean }[] = [
   { name: "plain nested Workers, 6 at once", mode: "plain", parallel: true },
   { name: "pthreads, one after another", mode: "url", parallel: false },
   { name: "pthreads, 6 at once", mode: "url", parallel: true },
   { name: "pthreads with another URL, 6 at once", mode: "other-url", parallel: true },
   { name: "pthreads with COEP on all responses, 6 at once", mode: "url", parallel: true, coep: "all" },
   { name: "pthreads from a blob, 6 at once", mode: "blob", parallel: true },
+  { name: "pthreads with different outer URLs, 6 at once", mode: "url", parallel: true, instances: true },
 ];
 
-for (const { name, mode, parallel, coep } of CASES) {
+for (const { name, mode, parallel, coep, instances } of CASES) {
   test(name, async ({ page, server, browserName }) => {
     test.setTimeout(150_000);
     const blocked: string[] = [];
@@ -116,9 +120,9 @@ for (const { name, mode, parallel, coep } of CASES) {
     expect(await page.evaluate(() => window.crossOriginIsolated)).toBe(true);
     const first = server.requests.length;
 
-    const reports: Report[] = await page.evaluate(async ({ list, task, together }) => {
+    const reports: Report[] = await page.evaluate(async ({ list, task, together, separate }) => {
       const run = (threads: number) => new Promise<Report>((resolve, reject) => {
-        const worker = new Worker("/host.js", { type: "module" });
+        const worker = new Worker(`/host.js${separate ? `?instance=${crypto.randomUUID()}` : ""}`, { type: "module" });
         worker.onmessage = ({ data }) => {
           resolve(data as Report);
           worker.terminate();
@@ -130,7 +134,7 @@ for (const { name, mode, parallel, coep } of CASES) {
       const results: Report[] = [];
       for (const threads of list) results.push(await run(threads));
       return results;
-    }, { list: THREADS, task: { mode, integrity }, together: parallel });
+    }, { list: THREADS, task: { mode, integrity }, together: parallel, separate: instances === true });
     const swLog = await page.evaluate(async () => (await fetch("/log")).json()) as {
       time: number; path: string; destination: string; mode: string; client: string;
     }[];
