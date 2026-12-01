@@ -1,0 +1,83 @@
+--- a/modules/core/src/kmeans.cpp
++++ b/modules/core/src/kmeans.cpp
+@@ -42,6 +42,8 @@
+ //M*/
+ 
+ #include "precomp.hpp"
++#include "opencv2/core/hal/intrin.hpp"
++#line 45
+ #include <opencv2/core/utils/configuration.private.hpp>
+ #include <opencv2/core/hal/hal.hpp>
+ 
+@@ -193,6 +195,71 @@
+         const int K = centers.rows;
+         const int dims = centers.cols;
+ 
++#if CV_SIMD128
++        // Lumina-Web: the loop below for 3 dimensions, with four centers at a time.
++        if (!onlyDistance && dims == 3)
++        {
++            const int padded = (K + 3) & ~3;
++            cv::AutoBuffer<float> buf(padded * 4);
++            float *soa = buf.data(), *dist = soa + padded * 3;
++            for (int k = 0; k < padded; k++)
++                for (int j = 0; j < 3; j++)
++                    soa[j * padded + k] = centers.ptr<float>(std::min(k, K - 1))[j];
++            const v_float32x4 limit = v_setall_f32(FLT_MAX);
++
++            for (int i = begin; i < end; ++i)
++            {
++                const float *sample = data.ptr<float>(i);
++                const v_float32x4 s0 = v_setall_f32(sample[0]), s1 = v_setall_f32(sample[1]), s2 = v_setall_f32(sample[2]);
++                v_float32x4 smallest = limit, valid = v_le(limit, limit);
++                for (int k = 0; k < padded; k += 4)
++                {
++                    const v_float32x4 t0 = v_sub(s0, v_load(soa + k));
++                    const v_float32x4 t1 = v_sub(s1, v_load(soa + padded + k));
++                    const v_float32x4 t2 = v_sub(s2, v_load(soa + padded * 2 + k));
++                    const v_float32x4 d = v_muladd(t2, t2, v_muladd(t1, t1, v_mul(t0, t0)));
++                    v_store(dist + k, d);
++                    smallest = v_min(smallest, d);
++                    valid = v_and(valid, v_le(d, limit));
++                }
++
++                int k_best = 0;
++                double min_dist = DBL_MAX;
++                if (v_check_all(valid))
++                {
++                    const float value = v_reduce_min(smallest);
++                    const v_float32x4 target = v_setall_f32(value);
++                    int k = 0;
++                    while (!v_check_any(v_eq(v_load(dist + k), target)))
++                        k += 4;
++                    while (dist[k] != value)
++                        k++;
++                    k_best = k;
++                    min_dist = value;
++                }
++                else
++                {
++                    for (int k = 0; k < K; k++)
++                    {
++                        if (!(dist[k] <= FLT_MAX))
++                        {
++                            min_dist = DBL_MAX;
++                            break;
++                        }
++                        if (min_dist > dist[k])
++                        {
++                            min_dist = dist[k];
++                            k_best = k;
++                        }
++                    }
++                }
++                distances[i] = min_dist;
++                labels[i] = k_best;
++            }
++            return;
++        }
++#endif
++#line 196
+         for (int i = begin; i < end; ++i)
+         {
+             const float *sample = data.ptr<float>(i);
