@@ -23,11 +23,10 @@ const tasks = {
     while (performance.now() < end);
     return "done";
   },
-  "e2e.crash": async () => (): null => {
+  /** Stops without an answer or an error event, like a Worker that the browser ended. */
+  "e2e.crash": async () => (): Promise<null> => {
     self.close();
-    const end = performance.now() + 100;
-    while (performance.now() < end);
-    return null;
+    return new Promise(() => undefined);
   },
   "e2e.memory": async () => (): number => new ArrayBuffer(Number.MAX_SAFE_INTEGER).byteLength,
   "e2e.map": async () => async (
