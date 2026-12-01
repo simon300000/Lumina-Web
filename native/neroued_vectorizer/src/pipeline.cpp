@@ -31,8 +31,8 @@
 
 namespace neroued::vectorizer::detail {
 
-VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
-                             const cv::Mat& opaque_mask) {
+VectorizerResult RunPipeline(cv::Mat bgr, const VectorizerConfig& cfg, cv::Mat opaque_mask) {
+    const cv::Size input_size = bgr.size();
     const auto pipeline_start = std::chrono::steady_clock::now();
     int resolved_colors       = (cfg.num_colors == 0) ? EstimateOptimalColors(bgr) : cfg.num_colors;
 
@@ -67,14 +67,18 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
     auto preproc          = PreprocessForVectorize(bgr, multicolor, adaptive_smoothing_spatial,
                                                    adaptive_smoothing_color, adaptive_upscale_short_edge,
                                                    cfg.max_working_pixels);
-    cv::Mat working       = preproc.bgr;
-    cv::Mat unsmoothed    = preproc.unsmoothed_bgr;
-    const float scale     = preproc.scale;
+    cv::Mat working       = std::move(preproc.bgr);
+    cv::Mat unsmoothed    = std::move(preproc.unsmoothed_bgr);
+    bgr.release();
+    const cv::Size working_size = working.size();
+    const float scale           = preproc.scale;
     const bool scaled     = std::abs(scale - 1.0f) > 1e-6f;
 
-    cv::Mat working_mask = opaque_mask;
-    if (scaled && !opaque_mask.empty()) {
-        cv::resize(opaque_mask, working_mask, working.size(), 0, 0, cv::INTER_NEAREST);
+    cv::Mat working_mask = std::move(opaque_mask);
+    if (scaled && !working_mask.empty()) {
+        cv::Mat resized;
+        cv::resize(working_mask, resized, working.size(), 0, 0, cv::INTER_NEAREST);
+        working_mask = std::move(resized);
     }
     spdlog::debug("V1: preprocess done: working={}x{}, scale={:.3f}, mask_present={}", working.cols,
                   working.rows, scale, !working_mask.empty());
@@ -90,6 +94,10 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
         multicolor ? SegmentMultiColor(lab, resolved_colors, cfg.slic_region_size,
                                        cfg.slic_compactness, edge_map, cfg.edge_sensitivity)
                    : SegmentBinary(working, lab);
+    edge_map.release();
+    // The Lab images are large and cheap to recreate, so only one is kept at a time from here on.
+    lab.release();
+    seg.lab.release();
     if (seg.labels.empty()) {
         spdlog::error("V1: segmentation failed: empty labels");
         throw std::runtime_error("RunPipeline: segmentation failed");
@@ -110,15 +118,12 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
         cv::compare(working_mask, 0, transparent, cv::CMP_EQ);
         const int transparent_px = cv::countNonZero(transparent);
         seg.labels.setTo(cv::Scalar(-1), transparent);
+        working_mask.release();
         spdlog::debug("V1: transparent mask applied: transparent_pixels={}", transparent_px);
     }
 
-    cv::Mat unsmoothed_lab;
-    if (multicolor && !unsmoothed.empty()) { unsmoothed_lab = BgrToLab(unsmoothed); }
-
-    if (multicolor && cfg.refine_passes > 0 && !unsmoothed_lab.empty() &&
-        !seg.centers_lab.empty()) {
-        RefineLabelsBoundary(seg.labels, unsmoothed_lab, seg.centers_lab, cfg.refine_passes);
+    if (multicolor && cfg.refine_passes > 0 && !unsmoothed.empty() && !seg.centers_lab.empty()) {
+        RefineLabelsBoundary(seg.labels, BgrToLab(unsmoothed), seg.centers_lab, cfg.refine_passes);
         spdlog::info("V1: label refinement applied: passes={}", cfg.refine_passes);
     }
 
@@ -129,8 +134,8 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
                   "effective={}",
                   cfg.min_region_area, adaptive_min_region, area_proportional_min,
                   effective_min_region);
-    MergeSmallComponents(seg.labels, seg.lab, seg.centers_lab, std::max(2, effective_min_region),
-                         cfg.max_merge_color_dist);
+    MergeSmallComponents(seg.labels, BgrToLab(working), seg.centers_lab,
+                         std::max(2, effective_min_region), cfg.max_merge_color_dist);
     if (multicolor) {
         MorphologicalCleanup(seg.labels, static_cast<int>(seg.centers_lab.size()), 1);
     }
@@ -139,27 +144,25 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
     spdlog::info("V1: labels compacted: num_labels={}, palette_size={}", num_labels,
                  palette.size());
 
-    struct LabelMask {
-        cv::Mat mask;
-        int pixel_count = 0;
-    };
+    // Only subpixel refinement still needs pixels.
+    if (unsmoothed.empty()) unsmoothed = working;
+    working.release();
+    if (!(cfg.enable_subpixel_refine && multicolor && num_labels > 2)) unsmoothed.release();
 
-    std::vector<LabelMask> label_masks(num_labels);
-    {
-        for (int rid = 0; rid < num_labels; ++rid) {
-            label_masks[rid].mask = cv::Mat::zeros(seg.labels.size(), CV_8UC1);
-        }
-        for (int r = 0; r < seg.labels.rows; ++r) {
-            const int* lrow = seg.labels.ptr<int>(r);
-            for (int c = 0; c < seg.labels.cols; ++c) {
-                int lid = lrow[c];
-                if (lid >= 0 && lid < num_labels) {
-                    label_masks[lid].mask.at<uint8_t>(r, c) = 255;
-                    label_masks[lid].pixel_count++;
-                }
-            }
+    // Masks are made one label at a time instead of keeping num_labels full-size images.
+    std::vector<int> label_pixels(num_labels, 0);
+    for (int r = 0; r < seg.labels.rows; ++r) {
+        const int* lrow = seg.labels.ptr<int>(r);
+        for (int c = 0; c < seg.labels.cols; ++c) {
+            int lid = lrow[c];
+            if (lid >= 0 && lid < num_labels) label_pixels[lid]++;
         }
     }
+    auto make_label_mask = [&](int rid) {
+        cv::Mat mask;
+        cv::compare(seg.labels, rid, mask, cv::CMP_EQ);
+        return mask;
+    };
 
     float effective_curve_fit_error  = cfg.curve_fit_error;
     float effective_contour_simplify = cfg.contour_simplify;
@@ -191,8 +194,8 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
                       boundary_graph.edges.size());
 
         if (cfg.enable_subpixel_refine) {
-            const cv::Mat& refine_lab =
-                unsmoothed_lab.empty() ? (unsmoothed_lab = BgrToLab(working)) : unsmoothed_lab;
+            const cv::Mat refine_lab = BgrToLab(unsmoothed);
+            unsmoothed.release();
             SubpixelRefineConfig sp_cfg;
             sp_cfg.max_displacement = cfg.subpixel_max_displacement;
 
@@ -259,8 +262,8 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
         for (int rid = 0; rid < num_labels; ++rid) {
             if (label_covered[rid]) continue;
             ++fallback_labels;
-            const cv::Mat& mask = label_masks[rid].mask;
-            if (label_masks[rid].pixel_count <= 0) continue;
+            if (label_pixels[rid] <= 0) continue;
+            const cv::Mat mask = make_label_mask(rid);
 
             auto traced = TraceMaskWithPotraceBezier(mask, turdsize, opttolerance);
             for (auto& g : traced) {
@@ -294,9 +297,8 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
 
 #pragma omp parallel for schedule(dynamic) reduction(+ : labels_traced, dilate_retry_count)
         for (int rid = 0; rid < num_labels; ++rid) {
-            const cv::Mat& mask = label_masks[rid].mask;
-            int px              = label_masks[rid].pixel_count;
-            if (px <= 0) continue;
+            if (label_pixels[rid] <= 0) continue;
+            const cv::Mat mask = make_label_mask(rid);
             ++labels_traced;
 
             auto traced = TraceMaskWithPotraceBezier(mask, turdsize, opttolerance);
@@ -341,7 +343,7 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
         const int fill_count       = static_cast<int>(shapes.size());
         const int max_stroke_count = fill_count * 2;
 
-        const int working_short_edge = std::min(working.cols, working.rows);
+        const int working_short_edge = std::min(working_size.width, working_size.height);
         const float adaptive_thin_radius =
             (working_short_edge <= 400) ? std::clamp(cfg.thin_line_max_radius * 0.6f, 0.1f, 50.0f)
                                         : std::clamp(cfg.thin_line_max_radius, 0.1f, 50.0f);
@@ -349,8 +351,8 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
         int labels_with_thin = 0;
         int stroke_added     = 0;
         for (int rid = 0; rid < num_labels && stroke_added < max_stroke_count; ++rid) {
-            const cv::Mat& mask = label_masks[rid].mask;
-            if (label_masks[rid].pixel_count <= 0) continue;
+            if (label_pixels[rid] <= 0) continue;
+            const cv::Mat mask = make_label_mask(rid);
 
             cv::Mat thin = DetectThinRegion(mask, adaptive_thin_radius);
             if (cv::countNonZero(thin) < 3) continue;
@@ -402,16 +404,18 @@ VectorizerResult RunPipeline(const cv::Mat& bgr, const VectorizerConfig& cfg,
         RescaleShapes(shapes, 1.0f / scale);
         spdlog::debug("V1: output rescaled by inverse factor={:.4f}", 1.0f / scale);
     }
-    ClampShapesToBounds(shapes, static_cast<float>(bgr.cols), static_cast<float>(bgr.rows), true);
+    ClampShapesToBounds(shapes, static_cast<float>(input_size.width),
+                        static_cast<float>(input_size.height), true);
 
     VectorizerResult result;
-    result.width               = bgr.cols;
-    result.height              = bgr.rows;
+    result.width               = input_size.width;
+    result.height              = input_size.height;
     result.num_shapes          = static_cast<int>(shapes.size());
     result.resolved_num_colors = resolved_colors;
     result.palette             = std::move(palette);
     result.svg_content =
-        WriteSvg(shapes, bgr.cols, bgr.rows, cfg.svg_enable_stroke, cfg.svg_stroke_width);
+        WriteSvg(shapes, input_size.width, input_size.height, cfg.svg_enable_stroke,
+                 cfg.svg_stroke_width);
     const auto elapsed_ms =
         std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - pipeline_start)
             .count();

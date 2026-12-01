@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/**
+ * CPU tasks that run in compute Workers, like Python's `api/workers/*`.
+ *
+ * A task is a function that takes one payload and returns one result. Both are copied between Workers, so
+ * they can contain plain data, typed arrays, Blobs and SharedArrayBuffers, but not functions or class
+ * instances. Registered errors keep their type. To avoid copying large arrays, list their buffers in
+ * `submit(…, { transfer })` and return `transferResult(value)`.
+ */
+import { e2eTasks } from "./e2e_tasks";
+
+export interface TaskContext {
+  /** How many threads this task may use in total, including its own: WASM pthreads plus this Worker. */
+  readonly threads: number;
+  /** Throws `TaskCancelled` after a cancellation. Same as `checkTaskCancelled()`. */
+  checkCancelled(): void;
+  /**
+   * Run a task for each payload, using up to `threads` helper Workers, like `ThreadPoolExecutor.map`.
+   * Results are in input order. With one thread, the tasks run here one by one.
+   * A task function that calls `map` needs an explicit return type.
+   */
+  map<K extends TaskName>(
+    name: K,
+    payloads: readonly TaskPayload<K>[],
+    transfer?: (payload: TaskPayload<K>) => Transferable[],
+  ): Promise<TaskResult<K>[]>;
+}
+
+/**
+ * Task name → loader. Use a dynamic import so each module is only loaded when needed:
+ *
+ *   "vectorizer.run": async () => (await import("../api/workers/vectorizer_worker")).workerVectorize,
+ */
+export const TASKS = {
+  ...e2eTasks,
+  "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
+};
+
+type Tasks = typeof TASKS;
+export type TaskName = keyof Tasks;
+type TaskFunction<K extends TaskName> = Awaited<ReturnType<Tasks[K]>>;
+export type TaskPayload<K extends TaskName> = Parameters<TaskFunction<K>>[0];
+export type TaskResult<K extends TaskName> = Awaited<ReturnType<TaskFunction<K>>>;
+
+const transferable = new WeakSet<object>();
+
+/**
+ * Move every ArrayBuffer in a task result instead of copying it. The task must not keep using these arrays
+ * (for example in a cache), and they must not be views of WASM memory. Returns the same value.
+ */
+export function transferResult<T extends object>(value: T): T {
+  transferable.add(value);
+  return value;
+}
+
+/** Find the ArrayBuffers in plain data. */
+export function collectBuffers(value: unknown): ArrayBuffer[] {
+  const buffers = new Set<ArrayBuffer>();
+  const seen = new Set<object>();
+  const visit = (item: unknown): void => {
+    if (item === null || typeof item !== "object" || seen.has(item)) return;
+    seen.add(item);
+    if (item instanceof ArrayBuffer) buffers.add(item);
+    else if (ArrayBuffer.isView(item)) {
+      if (item.buffer instanceof ArrayBuffer) buffers.add(item.buffer);
+    } else if (Array.isArray(item) || item instanceof Set) item.forEach(visit);
+    else if (item instanceof Map) {
+      for (const [key, entry] of item) {
+        visit(key);
+        visit(entry);
+      }
+    } else if (Object.getPrototypeOf(item) === Object.prototype) Object.values(item).forEach(visit);
+  };
+  visit(value);
+  return [...buffers];
+}
+
+/** @internal */
+export function resultTransferList(value: unknown): Transferable[] {
+  return value !== null && typeof value === "object" && transferable.has(value) ? collectBuffers(value) : [];
+}
+
+/** @internal */
+export async function loadTask(name: string): Promise<(payload: unknown, context: TaskContext) => unknown> {
+  const loader = (TASKS as Record<string, (() => Promise<unknown>) | undefined>)[name];
+  if (!loader) throw new Error(`Unknown task: ${name}`);
+  return (await loader()) as (payload: unknown, context: TaskContext) => unknown;
+}

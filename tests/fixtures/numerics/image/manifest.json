@@ -1,0 +1,24 @@
+{
+ "generator": "gen_numerics_image.py",
+ "source": "Synthetic samples made by this script with formulas and seeded random numbers",
+ "license": "AGPL-3.0-only",
+ "pillow": "13.0.0",
+ "files": {
+  "arrays.npz": {
+   "bytes": 549919,
+   "sha256": "188188fa55b398c99b331f3ca6866b27ecb026d0e1f2d13bde6293ab35dd1fb3"
+  },
+  "decode.json": {
+   "bytes": 543436,
+   "sha256": "9dc679a19d3e86e169cc273fdb04d23e5e5d9d49b7eb36c76899dd92ec7cf120"
+  },
+  "files.npz": {
+   "bytes": 361096,
+   "sha256": "8d149bf2e0edb6cdf5f591ed4d54bd244727f25135a1a7bf46b4becf1374a0f5"
+  },
+  "ops.json": {
+   "bytes": 87241,
+   "sha256": "445a4f07f1770450fe88668fd2c70a92be4e990c490e66db90dddd073010e3f0"
+  }
+ }
+}
