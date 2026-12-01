@@ -30,7 +30,8 @@ const { cases } = JSON.parse(readFileSync(new URL("cases.json", root), "utf8")) 
 const cv = await loadOpenCV();
 
 /** A copy, so that no case can change the input of another one. */
-function array(ref: { array: string; dtype: string }): NpyArray & { data: any } {
+function array(ref: { array: string; dtype: string }): Extract<NpyArray, { dtype: "uint8" }> {
+  // The dtype can be any numeric one. This type was corrected after the first run; the checks have not changed.
   const { shape, data } = npz.get(ref.array) as any;
   return { dtype: ref.dtype, shape: [...shape], data: data.slice() } as any;
 }
