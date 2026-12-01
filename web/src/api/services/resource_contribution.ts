@@ -82,6 +82,34 @@ function updateDict(target: Dict, value: unknown): void {
   else if (iterate(value).length > 0) throw new ValueError("dictionary update sequence element #0 has the wrong length");
 }
 
+/** The forms in which a server could repeat the token: URL-encoded, in JSON, or Base64, also inside other data. */
+function tokenForms(token: string): string[] {
+  const urlForms = [
+    encodeURIComponent(token), quote(token), new URLSearchParams([["", token]]).toString().slice(1),
+  ];
+  const forms = [
+    token, JSON.stringify(token).slice(1, -1), ...urlForms,
+    ...urlForms.map((form) => form.replace(/%../g, (code) => code.toLowerCase())),
+  ];
+  // Data before the token moves it to one of three positions. Only use the characters that depend on nothing else.
+  for (const before of [0, 1, 2]) {
+    const base64 = btoa("\0".repeat(before) + token)
+      .slice(before && before + 1, Math.floor((before + token.length) * 4 / 3));
+    if (base64.length < 12) continue; // Too short to be sure. Real tokens are longer.
+    forms.push(base64, encodeURIComponent(base64), base64.replaceAll("+", "-").replaceAll("/", "_"));
+  }
+  return [...new Set(forms)];
+}
+
+/** Replace the token in all texts of a reply, because replies can be shown, logged and saved. */
+function hideToken<T>(value: T, forms: string[]): T {
+  if (typeof value === "string") return forms.reduce((text, form) => text.replaceAll(form, "***"), value as string) as T;
+  if (Array.isArray(value)) return value.map((item: unknown) => hideToken(item, forms)) as T;
+  if (!isDict(value)) return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([name, item]) => [hideToken(name, forms), hideToken(item, forms)])) as T;
+}
+
 function idField(kind: ResourceKind): "material_id" | "lut_id" {
   return kind === "materials" ? "material_id" : "lut_id";
 }
@@ -146,7 +174,7 @@ export class ContributionConnection {
       this.#code = "";
       throw new ContributionError(401, "Reconnect your material account and try again.");
     }
-    const parse = () => jsonLoads(response.content as Bytes);
+    const parse = () => hideToken(jsonLoads(response.content as Bytes), token ? tokenForms(token) : []);
     if (status >= 300) {
       if (status === 404 && !options.preserveResourceErrors) {
         throw new ContributionError(503, "This material server needs the Studio community update.");
@@ -158,10 +186,9 @@ export class ContributionConnection {
       } catch (error) {
         if (!(error instanceof ValueError)) throw error;
       }
-      // API errors are logged, so a server that repeats the token must not put it there.
       throw new ContributionError(status < 500 ? status : 502, typeof detail !== "string"
         ? "The material server could not complete the request."
-        : [...(token ? detail.replaceAll(token, "***") : detail)].slice(0, 500).join(""));
+        : [...detail].slice(0, 500).join(""));
     }
     if (options.archive) return response.content;
     try {

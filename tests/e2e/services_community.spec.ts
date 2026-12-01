@@ -4,7 +4,9 @@
  * Community login, submissions and queue with a mock server on 127.0.0.1. The address is set with a route
  * that only exists in the test build (`/api/e2e/env`).
  */
+import { randomBytes } from "node:crypto";
 import { CommunityServer } from "../../web/test/mocks/community_server";
+import { encodedForms, findSecret } from "../../web/test/mocks/token_search";
 import { type Page, apiJson, expect, openApp, test as base } from "./services_fixtures";
 
 const API = "/api/contributions";
@@ -12,11 +14,14 @@ const KEY = "Brand/Red";
 /** A 1×1 PNG. */
 const PHOTO = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
 
+/** Unique in each run. The other characters of the token change when they are encoded. */
+const SECRET = randomBytes(16).toString("hex");
+
 const test = base.extend<{ community: CommunityServer; consoleText: string[] }>({
   // eslint-disable-next-line no-empty-pattern
   community: async ({}, use) => {
     const server = new CommunityServer();
-    server.tokenMarker = "TOKEN_SENTINEL_7d1f";
+    server.tokenMarker = `"${SECRET}" /+=&%~!*'()`;
     await server.start();
     await use(server);
     await server.stop();
@@ -223,6 +228,45 @@ test("submits a calibration and keeps the token out of all storage and logs", as
   // Browsers may repeat a request when the connection closes before a reply, so send part of one.
   community.inject({ kind: "truncate" });
   expect((await call(page, "GET", `${API}/history`)).status).toBe(502);
+  // The server may also repeat the token in other forms, in errors and in other replies.
+  const forms = encodedForms(token);
+  const replies: string[] = [];
+  for (const form of forms) {
+    community.inject({ kind: "status", status: 429, body: JSON.stringify({ detail: form }) });
+    const reply = await call(page, "GET", `${API}/history`);
+    expect(reply).toMatchObject({ status: 429, body: { detail: expect.stringContaining("***") as string } });
+    replies.push(JSON.stringify(reply));
+  }
+  community.materials.push({ revision_id: "echo", status: "pending", note: forms });
+  replies.push(JSON.stringify(await call(page, "GET", `${API}/history`)));
+  expect(replies.at(-1)).toContain('"note":["***"');
+  community.materials.pop();
+
+  // Redirects are not followed, not even to a server that allows everything.
+  const target = new CommunityServer();
+  await target.start();
+  for (const status of [301, 302, 303, 307, 308]) {
+    for (const [method, path, body] of [
+      ["GET", `${API}/connection`, undefined],
+      ["PUT", "/api/community/materials/activity", {
+        resource_id: "m", revision_id: "r", content_hash: "c", action: "liked", enabled: true, account_id: "maker",
+      }],
+    ] as const) {
+      const matches = (entry: { method: string; path: string }) =>
+        entry.method === method && /\/(status|activity)$/.test(entry.path);
+      const count = community.requests.length;
+      community.inject({ kind: "status", status, headers: { Location: `${target.baseUrl}/auth/studio/status` } }, matches);
+      const reply = await call(page, method, path, body);
+      expect(reply).toMatchObject({ status: 502 });
+      replies.push(JSON.stringify(reply));
+      const sent = community.requests.slice(count).filter(matches);
+      expect(sent.length).toBeGreaterThan(0);
+      expect(sent.every((entry) => entry.headers.authorization === `Bearer ${token}`)).toBe(true);
+    }
+  }
+  expect([target.requests, target.preflights]).toEqual([[], []]);
+  await target.stop();
+
   const { text } = await apiJson<{ text: string }>(page, "GET", "/api/e2e/community/connection-object");
   await page.waitForTimeout(1000); // Log lines are saved after half a second.
 
@@ -231,9 +275,9 @@ test("submits a calibration and keeps the token out of all storage and logs", as
   for (const control of ["Slow down, ***", "store lumina-web/contributions", "snapshot.json"]) {
     expect(stored).toContain(control);
   }
-  for (const content of [stored, consoleText.join("\n"), text]) {
-    expect(content).not.toContain(community.tokenMarker);
-    expect(content).not.toContain("Bearer");
+  for (const content of [stored, consoleText.join("\n"), text, replies.join("\n")]) {
+    expect(findSecret(content, SECRET)).toEqual([]);
+    expect(content).not.toContain("Bearer studio");
   }
 });
 

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /** Runs the community code with a mock server on 127.0.0.1: token safety, failures and recovery. */
+import { randomBytes } from "node:crypto";
+import { inspect } from "node:util";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { handleRequest } from "../src/api/app";
 import { resetEnv, setEnv } from "../src/api/environ";
@@ -16,11 +18,14 @@ import { serializeError } from "../src/engine/errors";
 import { changeUserFiles } from "../src/engine/user_files";
 import { sendJson } from "./mocks/base";
 import { COMMUNITY_PATH, CommunityServer } from "./mocks/community_server";
+import { encodedForms, findSecret } from "./mocks/token_search";
 
 const API = "/api/contributions";
 const KEY = "Brand/Red";
 const PHOTO = btoa("photo");
 let server: CommunityServer;
+/** The headers and bodies of all API replies. */
+const rawReplies: string[] = [];
 
 interface Reply {
   status: number;
@@ -34,6 +39,7 @@ async function api(method: string, path: string, body?: unknown, signal = new Ab
     headers: new Headers({ "X-Lumina-Contribution": "1", "Content-Type": "application/json" }),
     body: body === undefined ? null : { kind: "text", text: JSON.stringify(body) }, signal,
   });
+  rawReplies.push(`${JSON.stringify([...response.headers])} ${response.body as string}`);
   return { status: response.status, body: JSON.parse(response.body as string) as Record<string, unknown> };
 }
 
@@ -146,63 +152,183 @@ describe("the access token", () => {
     return parts.join("\n");
   }
 
+  /** Unique in each run. The other characters change when they are encoded. */
+  const secret = randomBytes(16).toString("hex");
+  const marker = `"${secret}" /+=&%~!*'()`;
+
+  function expectHidden(...texts: string[]): void {
+    for (const text of texts) expect(findSecret(text, secret)).toEqual([]);
+  }
+
+  test("is found by the search in all forms", () => {
+    const forms = encodedForms(`studio_${marker}_1`);
+    expect(forms).toHaveLength(40);
+    for (const form of forms) expect(findSecret(`before ${form} after`, secret), form).not.toEqual([]);
+    expect(findSecret(Buffer.from(secret).toString("hex"), secret)).toEqual(["hex"]);
+  });
+
   test("is never saved, logged, returned or added to errors", async () => {
-    server.tokenMarker = "TOKEN_SENTINEL_7d1f";
+    server.tokenMarker = marker;
     const output: string[] = [];
-    const remember = (...values: unknown[]) => { output.push(values.map(String).join(" ")); };
-    for (const level of ["error", "warn", "debug", "log", "info"] as const) vi.spyOn(console, level).mockImplementation(remember);
+    const remember = (...values: unknown[]) => { output.push(values.map((value) => inspect(value, { depth: 9 })).join(" ")); };
+    for (const level of ["error", "warn", "debug", "log", "info", "trace", "dir"] as const) {
+      vi.spyOn(console, level).mockImplementation(remember);
+    }
+    const fetched = vi.spyOn(globalThis, "fetch");
     setLogSink(databaseLogSink);
+    rawReplies.length = 0;
     try {
       getLogger("test").warning("LOG_CONTROL");
-      const replies: unknown[] = [];
-      const call = async (...args: Parameters<typeof api>) => { replies.push(await api(...args)); };
+      const other: string[] = [];
+      const current = () => [...server.tokens.keys()].at(-1)!;
 
+      // Login, the checks while waiting, and a reload.
       await login();
-      await call("GET", `${API}/connection`);
-      await call("PUT", `${API}/automatic`, { account_id: "maker", enabled: true, consent: true });
-      replies.push(await captureCalibration("materials", KEY, { printImages: [PHOTO] }));
+      await api("GET", `${API}/connection`);
+      forgetConnection();
+      await api("GET", `${API}/connection`);
+      await login();
+      await api("PUT", `${API}/automatic`, { account_id: "maker", enabled: true, consent: true });
+      other.push(inspect(await captureCalibration("materials", KEY, { printImages: [PHOTO] }), { depth: 9 }));
       await processOne();
-      await call("GET", `${API}/queue`);
-      await call("GET", `${API}/history`);
-      await call("POST", `${API}/submit`, await submission());
-      await call("PUT", "/api/community/materials/activity", {
+      await api("GET", `${API}/queue`);
+      await api("GET", `${API}/history`);
+      await api("POST", `${API}/submit`, await submission());
+      await api("PUT", "/api/community/materials/activity", {
         resource_id: "m", revision_id: "r", content_hash: "c", action: "liked", enabled: true, account_id: "maker",
       });
-      const token = [...server.tokens.keys()][0]!;
-      expect(token).toContain(server.tokenMarker);
-      expect(server.requests.some((request) => request.headers.authorization === `Bearer ${token}`)).toBe(true);
+      expect(current()).toContain(marker);
+      expect(server.requests.some((request) => request.headers.authorization === `Bearer ${current()}` &&
+        request.headers["x-csrf-token"] === current())).toBe(true);
 
-      // A server that repeats the token in an error, and network failures.
+      // A server that repeats the token in any form, in errors and in other replies.
       for (const status of [400, 403, 429, 500]) {
-        const current = [...server.tokens.keys()].at(-1)!;
-        server.inject({ kind: "status", status, body: JSON.stringify({ detail: `${"x".repeat(480)} Bearer ${current}!` }) });
-        await call("GET", `${API}/history`);
+        server.inject({ kind: "status", status, body: JSON.stringify({ detail: `${"x".repeat(480)} Bearer ${current()}!` }) });
+        await api("GET", `${API}/history`);
         if (status === 403) await login();
       }
-      for (const kind of ["drop", "truncate"] as const) {
-        server.inject({ kind });
-        await call("GET", `${API}/connection`);
+      expect(rawReplies.join()).toContain("Bearer ***!");
+      const forms = encodedForms(current());
+      for (const form of forms) {
+        server.inject({ kind: "status", status: 429, body: JSON.stringify({ detail: `before ${form} after` }) });
+        const { status, body } = await api("GET", `${API}/connection`);
+        expect([status, body.detail]).toEqual([429, expect.stringMatching(/^before .*\*\*\*.* after$/)]);
+      }
+      server.materials.push({ revision_id: "echo", status: "pending", note: forms, [current()]: { nested: [current()] } });
+      expect(JSON.stringify((await api("GET", `${API}/history`)).body)).toContain('"***":{"nested":["***"]}');
+      await saveReceiptWith(forms);
+      for (const body of ["not JSON", "[]", '"text"']) {
+        server.inject({ kind: "status", status: 200, body: `${body} ${forms.join()}` });
+        await api("GET", `${API}/connection`);
+      }
+
+      // Network failures, redirects and logging out.
+      for (const fault of [{ kind: "drop" }, { kind: "truncate" },
+        { kind: "status", status: 302, headers: { Location: "/other" } }] as const) {
+        server.inject(fault);
+        await api("GET", `${API}/connection`);
       }
       server.inject({ kind: "drop" });
       const error = await connection.history().then(() => null, (reason: unknown) => reason);
       expect(error).toBeInstanceOf(Error);
-      replies.push(serializeError(error), String((error as Error).stack));
-      replies.push({ ...connection }, structuredClone({ ...connection, lock: null }));
-      await call("DELETE", `${API}/connection`);
+      getLogger("test").error("ERROR_CONTROL", { error });
+      other.push(JSON.stringify(serializeError(error)), inspect(error, { depth: 9, showHidden: true }));
+      other.push(JSON.stringify(connection), inspect(connection, { depth: 9, showHidden: true }));
+      other.push(inspect(structuredClone({ ...connection, lock: null })));
+      await api("DELETE", `${API}/connection`);
+
+      // A new login whose reply cannot be used.
+      for (const body of [`{"token": "${secret}"}`, `{"token": ["${secret}"], "code": "a"}`, `{"token": "${secret}"`]) {
+        server.inject({ kind: "status", status: 200, body });
+        expect((await api("POST", `${API}/connection`, {})).status).toBeGreaterThanOrEqual(400);
+      }
+      // `fetch` refuses this header, and its error message contains the value.
+      server.inject({ kind: "status", status: 200, body: JSON.stringify({ token: `a\n${secret}`, code: "a" }) });
+      expect(await api("POST", `${API}/connection`, {})).toMatchObject({
+        status: 502, body: { detail: "The material server could not be reached. Please retry." },
+      });
 
       await flushLogs();
       const stored = await databaseText();
       expect(stored).toContain("LOG_CONTROL"); // The search covers logs,
+      expect(stored).toContain("ERROR_CONTROL");
       expect(stored).toContain("stage_A_parameters"); // saved snapshots and receipts.
       expect(stored).toContain("sub-1");
       expect((await indexedDB.databases()).map(({ name }) => name)).toContain(DB_NAME);
-      for (const text of [stored, output.join("\n"), JSON.stringify(replies)]) {
-        expect(text).not.toContain(server.tokenMarker);
-        expect(text).not.toContain("Bearer studio");
+      expectHidden(stored, output.join("\n"), rawReplies.join("\n"), ...other);
+      expect(`${stored}${output.join()}${rawReplies.join()}`).not.toContain("Bearer studio");
+      // The token is only in these two headers: not in an address, a body or another header.
+      for (const [url, options] of fetched.mock.calls) {
+        const { Authorization, "X-CSRF-Token": csrf, ...headers } = options!.headers as Record<string, string>;
+        expectHidden(String(url), JSON.stringify(headers));
+        expect(Authorization).toBe(csrf === undefined ? undefined : `Bearer ${csrf}`);
       }
-      expect(JSON.stringify(replies)).toContain("Bearer ***!");
+      for (const request of server.requests) expectHidden(request.path, request.body.toString("latin1"));
+      // There is no vault, so nothing asks for saved device credentials.
+      expect(server.requests.filter(({ path }) => /\/auth\/studio\/(refresh|device)/.test(path))).toEqual([]);
     } finally {
       setLogSink(() => undefined);
+    }
+  });
+
+  /** A queued upload whose receipt repeats the token. Receipts are saved. */
+  async function saveReceiptWith(forms: string[]): Promise<void> {
+    await changeUserFiles((files) =>
+      files.write(`materials/${KEY}/stage_A_parameters.json`, '{"parameters":{"k":2.0}}'));
+    await captureCalibration("materials", KEY, { newCalibration: true, printImages: [PHOTO] });
+    server.inject({ kind: "status", status: 200, body: JSON.stringify({ status: "pending", note: forms }) },
+      (request) => /\/me\/material-submissions\/[^/]+\/submit$/.test(request.path));
+    await processOne();
+    const receipts = (await queue()).map(({ receipt }) => String(receipt));
+    expect(receipts.some((receipt) => receipt.includes('"note": ["***"'))).toBe(true);
+    await changeUserFiles((files) =>
+      files.write(`materials/${KEY}/stage_A_parameters.json`, '{"parameters":{"k":1.0}}'));
+  }
+
+  test.each([301, 302, 303, 307, 308])("is not sent to the target of a redirect (%i)", async (status) => {
+    server.tokenMarker = marker;
+    const target = new CommunityServer();
+    await target.start();
+    try {
+      await login();
+      const body = await submission();
+      const before = server.requests.length;
+      const activity = {
+        resource_id: "m", revision_id: "r", content_hash: "c", action: "liked", enabled: true, account_id: "maker",
+      };
+      const attempts: [RegExp, () => Promise<Reply>][] = [
+        [/status$/, () => api("GET", `${API}/connection`)],
+        [/material-submissions$/, () => api("GET", `${API}/history`)],
+        [/activity$/, () => api("PUT", "/api/community/materials/activity", activity)],
+        [/material-submissions$/, () => api("POST", `${API}/submit`, body)],
+      ];
+      for (const location of [`${target.baseUrl}/auth/studio/status`, `${server.url}/redirected`, "//127.0.0.1:" + target.port]) {
+        for (const [path, attempt] of attempts) {
+          const upload = attempt === attempts[3]![1];
+          const count = server.requests.length;
+          server.inject({ kind: "status", status, headers: { Location: location } },
+            (request) => path.test(request.path) && (!upload || request.method === "POST"));
+          expect(await attempt()).toEqual({
+            status: 502, body: { detail: "The material server could not be reached. Please retry." },
+          });
+          // The redirected request is the last one. It had the token and was sent once.
+          expect(server.requests.slice(count).filter((request) => path.test(request.path) &&
+            (!upload || request.method === "POST"))).toHaveLength(1);
+          expect(server.requests.at(-1)!.headers.authorization).toContain(secret);
+        }
+      }
+      // The login itself, and logging out.
+      server.inject({ kind: "status", status, headers: { Location: `${target.baseUrl}/auth/studio/disconnect` } },
+        (request) => request.path.endsWith("/disconnect"));
+      expect((await api("DELETE", `${API}/connection`)).body).toMatchObject({ disconnect_incomplete: true });
+      server.inject({ kind: "status", status, headers: { Location: `${target.baseUrl}/auth/studio/start` } });
+      expect((await api("POST", `${API}/connection`, {})).status).toBe(502);
+      expect(server.requests.length).toBeGreaterThan(before + 12);
+      expect(server.requests.filter(({ path }) => path === "/redirected")).toEqual([]);
+      expect(server.uploads).toEqual([]);
+      expect([target.requests, target.preflights]).toEqual([[], []]);
+    } finally {
+      await target.stop();
     }
   });
 
