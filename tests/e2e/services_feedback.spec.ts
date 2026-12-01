@@ -4,8 +4,14 @@
  * Bug reports with a mock server on 127.0.0.1. The address is set with a route that only exists in the test
  * build (`/api/e2e/env`). It is lost after a reload, so every test sets it again before it sends something.
  */
-import type { Fault } from "../../web/test/mocks/base";
+import { randomBytes } from "node:crypto";
+import type { ServerResponse } from "node:http";
+import type { Fault, Handler } from "../../web/test/mocks/base";
+import { CommunityServer } from "../../web/test/mocks/community_server";
 import { FEEDBACK_HEADERS, FeedbackServer } from "../../web/test/mocks/feedback_server";
+import { encodedForms, findSecret } from "../../web/test/mocks/token_search";
+import { writeZip } from "../../web/src/lib/zip";
+import { type StoredItem, readBrowserStorage, unpack } from "./browser_storage";
 import { type Page, type Site, api, apiJson, expect, openApp, test as base } from "./services_fixtures";
 
 const test = base.extend<{ server: FeedbackServer; consoleText: string[] }>({
@@ -386,4 +392,290 @@ test("time limits: an answer that stops, also after an upload", async ({ page, s
   const milliseconds = arrived[2].time - arrived[1].time - 1000 - RETRY_DELAY_MS;
   expect(milliseconds).toBeGreaterThan(LIMIT_S * 1000 - 700);
   expect(milliseconds).toBeLessThan(LIMIT_S * 1000 + 3000);
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// The community token must not be in the browser's storage or in a report.
+
+/** Every answer repeats the newest token in all forms, sets it as a cookie and asks the browser to cache it. */
+class EchoServer extends CommunityServer {
+  echo = true;
+
+  override route(method: string, path: string | RegExp, handler: Handler): this {
+    return super.route(method, path, (request, response) => {
+      const end = response.end.bind(response) as (body: unknown) => ServerResponse;
+      response.setHeader("Cache-Control", "public, max-age=3600");
+      response.end = ((body: unknown) => end(this.addToken(body))) as typeof response.end;
+      const token = this.newestToken;
+      if (this.echo && token) response.setHeader("Set-Cookie", `studio=${encodeURIComponent(token)}; Max-Age=3600`);
+      return handler(request, response);
+    });
+  }
+
+  get newestToken(): string | undefined {
+    return [...this.tokens.keys()].at(-1);
+  }
+
+  private addToken(body: unknown): unknown {
+    if (!this.echo || !this.newestToken || typeof body !== "string" || !/^[[{]/.test(body)) return body;
+    const forms = encodedForms(this.newestToken);
+    const addTo = (value: unknown): unknown => {
+      if (Array.isArray(value)) return value.map(addTo);
+      if (value === null || typeof value !== "object") return value;
+      const items = "items" in value ? { items: addTo(value.items) } : {};
+      return { ...value, ...items, note: forms, [forms[0]]: "name" };
+    };
+    return JSON.stringify(addTo(JSON.parse(body)));
+  }
+}
+
+const COMMUNITY_API = "/api/contributions";
+/** A 1×1 PNG. */
+const PHOTO = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
+const tokenTest = test.extend<{ community: EchoServer; secret: string }>({
+  // eslint-disable-next-line no-empty-pattern
+  secret: async ({}, use) => use(randomBytes(16).toString("hex")),
+  community: async ({ secret }, use) => {
+    const community = new EchoServer();
+    // Unique in each run. The other characters change when they are encoded.
+    community.tokenMarker = `"${secret}" /+=&%~!*'()`;
+    await community.start();
+    await use(community);
+    await community.stop();
+  },
+});
+
+function callCommunity(page: Page, method: string, path: string, json?: unknown) {
+  return page.evaluate(async ([requestMethod, url, body]) => {
+    const response = await fetch(url as string, {
+      method: requestMethod as string,
+      headers: { "X-Lumina-Contribution": "1", "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return { status: response.status, body: await response.json() as Record<string, unknown> };
+  }, [method, path, json] as unknown[]);
+}
+
+/** Connect this page's engine to both servers. It must be called again after a reload. */
+async function connectServers(page: Page, community: EchoServer, feedback: FeedbackServer): Promise<void> {
+  await apiJson(page, "PUT", "/api/e2e/env", {
+    LUMINA_CONTRIBUTION_REGISTRY_URL: community.baseUrl, LUMINA_FEEDBACK_SERVER_URL: feedback.url,
+  });
+  await apiJson(page, "POST", "/api/e2e/community/setup");
+}
+
+const tokenForms = (contents: string, secret: string): string[] =>
+  [...findSecret(contents, secret), ...(/Bearer(\s|%20|\+)+"?studio_/i.test(contents) ? ["bearer"] : [])];
+
+const findTokens = (items: StoredItem[], secret: string): string[] =>
+  [...new Set(items.flatMap(([name, contents]) => tokenForms(contents, secret).map((form) => `${name}: ${form}`)))];
+
+/** Everything that was sent to the feedback server, with unpacked attachments. */
+function sentReports(server: FeedbackServer): StoredItem[] {
+  return [
+    ...[...server.requests, ...server.preflights].flatMap(({ path, headers, body }): StoredItem[] => [
+      [`request ${path}`, JSON.stringify([path, headers])], [`request ${path} body`, body.toString("latin1")],
+    ]),
+    ...server.bundles.flatMap(({ report, attachments }): StoredItem[] => [
+      ["sent document", JSON.stringify(report)],
+      ...[...attachments].flatMap(([name, data]) => unpack(`sent ${name}`, data)),
+    ]),
+  ];
+}
+
+tokenTest("the community token is not in the browser's storage, in reports or in copied text", async ({
+  page, site, server, community, consoleText, secret,
+}) => {
+  test.setTimeout(240_000);
+  await openApp(page, site);
+  await connectServers(page, community, server);
+  const materials = ["Sent", "Draft", "Failed", "Form"];
+  await apiJson(page, "POST", "/api/e2e/library", Object.fromEntries(materials.flatMap((name) => [
+    [`materials/Brand/${name}/material.json`, `{"material_name":"${name}","brand":"Brand","material_type":"PLA"}`],
+    [`materials/Brand/${name}/stage_A_parameters.json`, '{"parameters":{"k":1.0}}'],
+  ])));
+
+  // Log in on the settings page. One answer is an error that repeats the token, so the page logs it.
+  await closeStartupDialogs(page);
+  await page.addLocatorHandler(page.getByRole("button", { name: "本次不再提示" }), (button) => button.click());
+  await page.getByTestId("header-menu-button").click();
+  await page.getByRole("button", { name: "设置", exact: true }).click();
+  await page.getByRole("button", { name: "常规", exact: true }).click();
+  await page.getByRole("button", { name: "连接社区账号" }).click();
+  const account = page.getByRole("dialog", { name: "社区账号" });
+  await account.getByRole("button", { name: "连接社区账号" }).click();
+  await expect(account.getByText("CODE1")).toBeVisible();
+  const token = community.newestToken!;
+  const echo = JSON.stringify({ detail: `Slow down, ${encodedForms(token).slice(0, 3).join(", ")}` });
+  community.inject({ kind: "status", status: 429, body: echo }, ({ path }) => path.endsWith("/status"));
+  await expect(account.getByText("Slow down, ***").first()).toBeVisible({ timeout: 15_000 });
+  community.approve("CODE1");
+  await expect(account.getByText("Maker")).toBeVisible({ timeout: 15_000 });
+  expect(community.requests.some(({ headers }) =>
+    headers.authorization === `Bearer ${token}` && headers["x-csrf-token"] === token)).toBe(true);
+
+  // Save a sent contribution with its receipt, a draft, and one whose upload failed. Send another from the form.
+  const automatic = { account_id: "maker", enabled: true, consent: true };
+  expect((await callCommunity(page, "PUT", `${COMMUNITY_API}/automatic`, automatic)).status).toBe(200);
+  const capture = (name: string, images: string[]) => apiJson(page, "POST", "/api/e2e/community/capture", {
+    kind: "materials", key: `Brand/${name}`, print_images: images,
+  });
+  expect(await capture("Sent", [PHOTO])).toMatchObject({ state: "queued" });
+  await apiJson(page, "POST", "/api/e2e/community/process-one");
+  const draft = await capture("Draft", []) as { id: string; state: string };
+  expect(draft.state).toBe("needs_review");
+  expect(await callCommunity(page, "GET", `${COMMUNITY_API}/queue/${draft.id}/prepare`)).toMatchObject({ status: 200 });
+  expect(await capture("Failed", [PHOTO])).toMatchObject({ state: "queued" });
+  community.inject({ kind: "status", status: 429, body: echo }, ({ method, path }) =>
+    method === "POST" && path.endsWith("/me/material-submissions"));
+  await apiJson(page, "POST", "/api/e2e/community/process-one");
+  const { body: queue } = await callCommunity(page, "GET", `${COMMUNITY_API}/queue`);
+  const states = (queue.items as { name: string; state: string; reason: string }[])
+    .map(({ name, state, reason }) => [name, state, reason].join(" ")).sort();
+  expect(states).toEqual(["Draft needs_review print_photo", "Failed queued upload", "Sent received "]);
+  const { body: prepared } = await callCommunity(page, "POST", `${COMMUNITY_API}/prepare`, {
+    kind: "materials", key: "Brand/Form",
+  });
+  const sent = await callCommunity(page, "POST", `${COMMUNITY_API}/submit`, {
+    kind: "materials", key: "Brand/Form", fingerprint: prepared.fingerprint, name: "Form",
+    product: { brand: "Brand", material_type: "PLA" }, consent: true, account_id: "maker",
+    attribution: { relationship: "original" }, print_images: [PHOTO],
+  });
+  expect(sent).toMatchObject({ status: 200, body: { status: "pending", note: expect.arrayContaining(["***"]) as unknown } });
+
+  // Report a problem in the dialog. The upload fails first, so the report can also be copied.
+  await page.keyboard.press("Escape");
+  await expect(account).toBeHidden();
+  server.inject({ kind: "status", status: 429 });
+  const dialog = await openReportForm(page);
+  await dialog.locator("#bug-report-description").fill("登录后的问题");
+  await dialog.getByText("需要人工回复 / 修复后通知我").click();
+  await dialog.locator('button[type="submit"]').click();
+  const status = dialog.getByTestId("bug-report-upload-status");
+  await expect(status).toHaveAttribute("data-status", "failed", { timeout: 30_000 });
+  // The system clipboard is not used.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: (value: string) => {
+          (window as unknown as { copied: string }).copied = value;
+          return Promise.resolve();
+        },
+      },
+    });
+  });
+  await dialog.getByTestId("bug-report-copy-submitted-report").click();
+  const copied = await page.evaluate(() => (window as unknown as { copied: string }).copied);
+  const mail = (await dialog.locator('a[href^="mailto:"]').getAttribute("href"))!;
+  const shown = await page.evaluate(() => document.documentElement.outerHTML);
+  await dialog.getByTestId("bug-report-upload-retry").click();
+  await expect(status).toHaveAttribute("data-status", "submitted", { timeout: 30_000 });
+  const ticketId = (await dialog.getByTestId("bug-report-ticket-id").textContent())!;
+
+  const check = async (): Promise<Map<string, string>> => {
+    await page.waitForTimeout(1500); // Both logs are saved with a delay.
+    const items: StoredItem[] = [
+      ...await readBrowserStorage(page), ...sentReports(server),
+      ["console", consoleText.join("\n")], ["copied text", copied], ["mail", mail], ["page", shown],
+    ];
+    expect(findTokens(items, secret)).toEqual([]);
+    const contents = new Map<string, string>();
+    for (const [name, text] of items) contents.set(name, `${contents.get(name) ?? ""}\n${text}`);
+    return contents;
+  };
+  const found = await check();
+  // The search covers the places where the hidden token was saved, sent or shown.
+  for (const name of [
+    "sessionStorage/lumina-client-logs-v1", "lumina-web/logs",
+    "lumina-web/feedback_tickets", "sent document", "sent web-engine-logs.zip/logs/0000_lumina-web-engine.log",
+    "copied text", "page",
+  ]) expect(found.get(name), name).toContain("Slow down, ***");
+  expect(found.get("lumina-web/contributions")).toContain('"note": ["***"'); // the receipt
+  expect(decodeURIComponent(found.get("mail")!)).toContain("Slow down, ***");
+  expect(JSON.parse(copied)).toMatchObject({ description: "登录后的问题" });
+  const names = [...found.keys()];
+  const hasName = (pattern: RegExp) => expect(names.some((name) => pattern.test(name)), String(pattern)).toBe(true);
+  hasName(/^lumina-web\/contributions\/snapshot\.json$/);
+  hasName(/^OPFS\/.*\/session-values\.json$/);
+  hasName(/^OPFS\/.*\/logs\/0000_lumina-web-engine\.log$/);
+  expect(found.get("lumina-web/feedback_tickets")).toContain(ticketId);
+  expect(found.get("cached app files")).toContain("/assets/");
+  expect(found.get("localStorage key")).toContain("lumina-settings");
+
+  // After a real reload the old data stays, and the token of a new login is not saved either.
+  await page.reload();
+  await openApp(page, site);
+  await connectServers(page, community, server);
+  expect((await callCommunity(page, "GET", `${COMMUNITY_API}/connection`)).body).toMatchObject({ state: "disconnected" });
+  expect((await callCommunity(page, "GET", `${COMMUNITY_API}/queue`)).body.items).toHaveLength(3);
+  await check();
+  const { body: started } = await callCommunity(page, "POST", `${COMMUNITY_API}/connection`, {});
+  community.approve(started.code as string);
+  expect((await callCommunity(page, "GET", `${COMMUNITY_API}/connection`)).body.state).toBe("connected");
+  expect(community.newestToken).not.toBe(token);
+  expect((await callCommunity(page, "GET", `${COMMUNITY_API}/history`)).status).toBe(200);
+  expect((await waitForUpload(page, await submit(page))).submission_status).toBe("submitted");
+  expect(server.bundles).toHaveLength(2);
+  expect((await check()).get("sent web-engine-logs.zip/logs/0000_lumina-web-engine.log")).toContain("Slow down, ***");
+});
+
+tokenTest("answers with the community token are not in the HTTP cache", async ({
+  page, site, server, community, browserName,
+}) => {
+  tokenTest.skip(browserName === "webkit",
+    "NOT CONFIRMED: the cacheable answer at the end is not cached here either, so this proves nothing in WebKit");
+  await openApp(page, site);
+  await connectServers(page, community, server);
+  const { body } = await callCommunity(page, "POST", `${COMMUNITY_API}/connection`, {});
+  community.approve(body.code as string);
+  expect((await callCommunity(page, "GET", `${COMMUNITY_API}/connection`)).body.state).toBe("connected");
+  const load = async (url: string) => {
+    const before = community.requests.length;
+    const status = await page.evaluate((target) =>
+      fetch(target, { cache: "force-cache", credentials: "omit" }).then((response) => response.status), url);
+    return { status, fromServer: community.requests.length > before };
+  };
+  // Without the token, the server refuses the request. A cached answer would have the status 200.
+  expect(await load(`${community.baseUrl}/auth/studio/status`)).toEqual({ status: 401, fromServer: true });
+  // This answer has the same headers and is cached.
+  expect(await load(`${community.url}/`)).toEqual({ status: 200, fromServer: true });
+  expect(await load(`${community.url}/`)).toEqual({ status: 200, fromServer: false });
+});
+
+tokenTest("the search finds the token in all kinds of storage", async ({ page, site, community, secret }) => {
+  await openApp(page, site);
+  const token = `studio_${community.tokenMarker}_1`;
+  const forms = encodedForms(token);
+  expect(forms.filter((form) => tokenForms(form, secret).length === 0)).toEqual([]);
+  // Base64 also hides the word "Bearer".
+  const leak = Buffer.from(`Bearer ${token}`).toString("base64");
+  const inner = writeZip([{ name: "log.txt", data: Buffer.from(leak) }]);
+  const outer = Buffer.from(writeZip([{ name: "inner.zip", data: inner }])).toString("base64");
+  await page.evaluate(async ([text, zip]) => {
+    const bytes = Uint8Array.from(atob(zip), (char) => char.charCodeAt(0));
+    localStorage.setItem("leak", text);
+    sessionStorage.setItem(text, "leak");
+    document.cookie = `leak=${text}`;
+    await (await caches.open("leak")).put("/index.html", new Response(
+      await (await fetch("/index.html")).blob(), { headers: { "X-Leak": text } }));
+    const request = indexedDB.open("leak");
+    request.onupgradeneeded = () => request.result.createObjectStore("rows");
+    await new Promise((done) => { request.onsuccess = done; });
+    const transaction = request.result.transaction("rows", "readwrite");
+    transaction.objectStore("rows").put({ nested: [new Map([["field", text]])] }, "value");
+    transaction.objectStore("rows").put("value", text);
+    transaction.objectStore("rows").put(new Blob([bytes]), "blob");
+    await new Promise((done) => { transaction.oncomplete = done; });
+    request.result.close();
+    // Safari's pages cannot write OPFS files directly, so use the app's test route.
+    await fetch(`/api/e2e/large/leak?text=${encodeURIComponent(text)}`, { method: "PUT" });
+  }, [leak, outer] as const);
+  const names = findTokens((await readBrowserStorage(page)).map(([name, contents]): StoredItem =>
+    [name.replace(/^OPFS\/.*/, "OPFS/*"), contents]).filter(([name]) => name !== "cached app files"), secret);
+  for (const name of [
+    "localStorage/leak", "sessionStorage key", "document cookies", "all cookies", "cache leak", "leak/rows",
+    "leak/rows key", "leak/rows/inner.zip/log.txt", "OPFS/*",
+  ]) expect(names).toContain(`${name}: base64`);
 });
