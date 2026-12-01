@@ -5,6 +5,7 @@
 /** Optional hole compensation after SVG parsing and before material mapping. */
 
 import { ImportError, ValueError } from "../engine/errors";
+import { sum } from "../lib/np_reduce";
 import {
   type Geometry, GeometryCollection, MultiPolygon, Polygon, withSTRtree,
 } from "../wasm/geos";
@@ -120,31 +121,6 @@ function polygonRegions(regions: Region[]): [Region[], number[], Region[]] {
   return [retained, sourceIndices, fragments];
 }
 
-/**
- * `np.sum` of a contiguous float64 array (pairwise summation). The order matters here because the
- * sign of an almost zero area decides the ring direction.
- */
-function pairwiseSum(values: Float64Array, start = 0, n = values.length): number {
-  if (n < 8) {
-    let sum = -0;
-    for (let i = 0; i < n; i += 1) sum += values[start + i]!;
-    return sum;
-  }
-  if (n <= 128) {
-    const r = Array.from(values.subarray(start, start + 8));
-    let i = 8;
-    for (; i < n - (n % 8); i += 8) {
-      for (let k = 0; k < 8; k += 1) r[k]! += values[start + i + k]!;
-    }
-    let sum = ((r[0]! + r[1]!) + (r[2]! + r[3]!)) + ((r[4]! + r[5]!) + (r[6]! + r[7]!));
-    for (; i < n; i += 1) sum += values[start + i]!;
-    return sum;
-  }
-  let half = Math.floor(n / 2);
-  half -= half % 8;
-  return pairwiseSum(values, start, half) + pairwiseSum(values, start + half, n - half);
-}
-
 /** `sum()` of floats as done by CPython 3.12 (Neumaier compensation). */
 function floatSum(values: readonly number[]): number {
   let sum = 0;
@@ -165,7 +141,8 @@ function ringMm(coordinates: Float64Array, scaleFactor: number, options: { posit
   for (let i = 0; i < products.length; i += 1) {
     products[i] = edge(i + 1, 0) * edge(i + 2, 1) - edge(i + 1, 1) * edge(i + 2, 0);
   }
-  if ((pairwiseSum(products) > 0) === options.positive) return ring;
+  // NumPy's order of addition matters: the sign of an almost zero sum decides the direction.
+  if ((sum(products) > 0) === options.positive) return ring;
   const reversed = new Float64Array(ring.length);
   for (let i = 0; i < points; i += 1) {
     reversed[2 * i] = ring[2 * (points - 1 - i)]!;

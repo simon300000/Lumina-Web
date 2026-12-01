@@ -5,6 +5,7 @@
 /** Thin, fail-closed adapter for the native SVG geometry engine. */
 
 import { ImportError, OSError, ValueError } from "../engine/errors";
+import { sum } from "../lib/np_reduce";
 import {
   type Bounds, type Geometry, type MultiPolygon, type Polygon,
   box, geosVersionString, multipolygonsFromRaggedArray, setPrecision,
@@ -356,12 +357,10 @@ function collectionPaintMetadata(
     const kind = sourceKinds[index]!;
     const drawIndex = drawIndices[index]!;
     const sourceIndex = sourceIndices[index]!;
-    let weightSum = 0;
     for (let i = start; i < end; i += 1) {
       if (i > start && contributorDrawIndices[i]! <= contributorDrawIndices[i - 1]!) {
         throw internalError("The native SVG result returned unordered paint provenance.", "invalid_provenance_schema");
       }
-      weightSum += contributorWeights[i]!;
     }
     const identityIsValid = kind === SOURCE_KIND_COMPOSITE
       ? allowComposite && drawIndex === -1 && sourceIndex === -1 && end - start >= 2
@@ -369,7 +368,8 @@ function collectionPaintMetadata(
         && drawIndex === contributorDrawIndices[start]
         && sourceIndex === contributorSourceIndices[start]
         && kind === contributorSourceKinds[start];
-    // The tolerance is about 4,500 times the rounding error of this sum.
+    // NumPy's order of addition decides some cases at the limit.
+    const weightSum = sum(contributorWeights.subarray(start, end));
     const weightTolerance = 1e-12 * Math.max(1, end - start);
     if (!identityIsValid || !(Math.abs(weightSum - rgbaF64[4 * index + 3]!) <= weightTolerance)) {
       throw internalError("The native SVG result returned inconsistent paint provenance.", "invalid_provenance_schema");
