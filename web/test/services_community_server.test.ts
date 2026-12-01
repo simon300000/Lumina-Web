@@ -419,7 +419,7 @@ describe("queue", () => {
     const [job] = await queue();
     expect((job!.next_attempt as number) - Date.now() / 1000).toBeGreaterThan(55);
     await api("POST", `${API}/queue/${job!.id as string}`, { action: "retry", account_id: "maker" });
-    server.inject({ kind: "delay", ms: 50 }, uploadPath).inject({ kind: "drop" }, (request) => request.path.endsWith("/submit"));
+    server.inject({ kind: "delay", ms: 500 }, uploadPath).inject({ kind: "drop" }, (request) => request.path.endsWith("/submit"));
     const running = processOne();
     await vi.waitFor(async () => expect((await queue())[0]!.state).toBe("sending"));
     await queueStore().pause(server.baseUrl);

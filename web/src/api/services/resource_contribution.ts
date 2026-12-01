@@ -26,7 +26,16 @@ import { contributionDeps as catalog } from "../../core/resource_contribution_de
 import { getEnv } from "../environ";
 import { HTTPError, HTTPStatusError, ResponseTooLarge, request as httpRequest } from "../httpx";
 
-/** Upload speed that is assumed when waiting for a reply, because a browser cannot show upload progress. */
+/**
+ * This is not the original rule. httpx limits connecting (8 seconds), each write, and each read (12 or 45
+ * seconds). `fetch` does not tell when a connection is ready or how much of the body was sent, so one timer runs
+ * until the headers of the reply: the read limit plus, only for requests with a body, the upload time at 16 kB/s.
+ * - A slower upload can stop although it still makes progress.
+ * - After a faster or stopped upload, or without a connection, the error comes later.
+ * - Connecting slowly leaves less time for the reply.
+ * After the headers, each read has exactly the original limit. Nothing is added to it.
+ * `XMLHttpRequest` shows progress, but it always follows redirects, which could send the token elsewhere.
+ */
 const MIN_UPLOAD_BYTES_PER_MS = 16;
 
 export class ContributionError extends ValueError {
@@ -60,8 +69,11 @@ interface RequestOptions {
   form?: FormData;
 }
 
-function formSize(form: FormData): number {
-  return [...form.values()].reduce((total, value) => total + (typeof value === "string" ? value.length : value.size), 0);
+/** The number of bytes to send, without the small multipart headers. */
+function bodySize(body: string | FormData | undefined): number {
+  if (body === undefined) return 0;
+  if (typeof body === "string") return new Blob([body]).size;
+  return [...body.values()].reduce((total, value) => total + new Blob([value]).size, 0);
 }
 
 /** `dict.update(value)` for parsed JSON. */
@@ -107,7 +119,6 @@ export class ContributionConnection {
       ? `?${new URLSearchParams(Object.entries(options.params).map(([name, value]) => [name, String(value)])).toString()}`
       : "";
     const body = options.form ?? (options.json === undefined ? undefined : JSON.stringify(options.json));
-    const bodySize = body === undefined ? 0 : typeof body === "string" ? body.length : formSize(body);
     let response;
     try {
       response = await httpRequest({
@@ -119,7 +130,7 @@ export class ContributionConnection {
         },
         body,
         idleTimeoutMs: path.includes("/activity") || path === "/auth/studio/status" ? 12_000 : 45_000,
-        uploadMs: bodySize / MIN_UPLOAD_BYTES_PER_MS,
+        uploadMs: bodySize(body) / MIN_UPLOAD_BYTES_PER_MS,
         maxBytes: options.archive ? MAX_FILE_BYTES : undefined,
       });
     } catch (error) {

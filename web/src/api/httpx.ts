@@ -30,8 +30,11 @@ export interface HttpxRequest {
   /** Milliseconds for the whole request. */
   timeoutMs?: number;
   /**
-   * Milliseconds without receiving response data, like httpx's read timeout. A browser cannot show how
-   * much of the body was sent, so `uploadMs` is added to the wait for the response headers.
+   * Milliseconds without receiving response data. After the headers, this is httpx's read timeout.
+   *
+   * Until the headers, this is NOT the same as in httpx, which has separate limits for connecting, for each
+   * write and for waiting. `fetch` does not show these steps or the upload progress, so one timer covers all
+   * of them. `uploadMs` is added to it: an estimate for sending the body. Leave it out without a body.
    */
   idleTimeoutMs?: number;
   uploadMs?: number;
@@ -41,7 +44,11 @@ export interface HttpxRequest {
   credentials?: RequestCredentials;
   redirect?: RequestRedirect;
   referrerPolicy?: ReferrerPolicy;
-  /** With `no-store`, browsers add `Cache-Control` and `Pragma` headers. */
+  /**
+   * Default: `no-store`, because httpx has no cache. With it, browsers add `Cache-Control` and `Pragma` headers
+   * and never use a saved reply. Requests for resource catalogs must pass `no-cache` (the browser then asks
+   * the server whether its saved copy is still current).
+   */
   cache?: RequestCache;
 }
 
