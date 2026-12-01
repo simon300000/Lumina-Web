@@ -363,6 +363,11 @@ function canonicalCapFaceCount(rings: readonly Float64Array[], coordinateAliasCo
 /** One cap's vertices: print-grid units, their physical scale, and shared lookups. */
 export class CapVertices {
   readonly count: number;
+  /**
+   * Like upstream, the units are calculated back from the physical coordinates. At 2^51 and
+   * above, they can differ from the original units if the grid is not a power of two.
+   */
+  readonly units: Float64Array;
   /** Vertex → id of its distinct coordinate. */
   readonly ids: Uint32Array;
   /** Vertices sorted by coordinate. */
@@ -371,13 +376,14 @@ export class CapVertices {
   /** The float32 coordinates that the writer stores. */
   readonly writer: Float32Array;
 
-  constructor(readonly units: Float64Array, readonly gridMm: number) {
-    this.count = units.length / 2;
-    const { ids, order, count } = coordinateIds(units);
+  constructor(ringUnits: Float64Array, readonly gridMm: number) {
+    this.count = ringUnits.length / 2;
+    this.units = ringUnits.map((value) => rint((value * gridMm) / gridMm) + 0);
+    const { ids, order, count } = coordinateIds(this.units);
     this.ids = ids;
     this.order = order;
     this.distinct = count;
-    this.writer = Float32Array.from(units, (value) => value * gridMm);
+    this.writer = Float32Array.from(ringUnits, (value) => value * gridMm);
   }
 
   /** An undirected edge between two coordinates. Exact below about 94 million vertices. */
@@ -739,11 +745,11 @@ export function expandWriterDegenerateCapFaces(vertices: CapVertices, capFaces: 
 
 /** Triangulate canonical rings without changing their printable boundary. */
 function canonicalCapFaces(
-  polygon: IndexedPolygon, rings: readonly Float64Array[], vertices: CapVertices, ringEnds: readonly number[],
+  polygon: IndexedPolygon, rings: readonly Float64Array[], units: Float64Array, ringEnds: readonly number[],
 ): Uint32Array {
   if (polygon.holeUnits.length === 0) {
-    const faces = triangulateFloat64(vertices.units, ringEnds);
-    if (faces.length === 0 || faces.some((vertex) => vertex >= vertices.count)) {
+    const faces = triangulateFloat64(units, ringEnds);
+    if (faces.length === 0 || faces.some((vertex) => vertex >= units.length / 2)) {
       throw new ValueError("Vector canonical cap triangulation has invalid indices");
     }
     return faces;
@@ -769,7 +775,7 @@ function canonicalCapFaces(
   }
 
   // The first vertex stands for all vertices that share a coordinate.
-  const { units, order } = vertices;
+  const { order } = coordinateIds(units);
   const faces = new Uint32Array(3 * parts.length);
   parts.forEach((part, face) => {
     const { rings: [triangle] } = part as Polygon;
@@ -834,10 +840,11 @@ export function extrudeIndexedRunGroup(
   for (const { polygon, rings, vertexCount: localCount, capFaceCount } of items) {
     const ringEnds: number[] = [];
     for (const ring of rings) ringEnds.push((ringEnds.at(-1) ?? 0) + ring.length / 2);
-    const capVertices = new CapVertices(concatRings(rings), gridMm);
+    const units = concatRings(rings);
+    const capVertices = new CapVertices(units, gridMm);
     // Keep topology in print-grid units through triangulation. Physical
     // coordinates are only for writer-representability checks and output.
-    const rawFaces = canonicalCapFaces(polygon, rings, capVertices, ringEnds);
+    const rawFaces = canonicalCapFaces(polygon, rings, units, ringEnds);
     const expectedArea = indexedPolygonAreaMm2(polygon, gridMm);
     const { faces: capFaces, boundaryEdges } = validateCapIndices(
       capVertices, restoreNodedCapBoundary(capVertices, rawFaces, ringEnds), ringEnds,
@@ -853,8 +860,8 @@ export function extrudeIndexedRunGroup(
     const bottom = vertexCursor;
     const top = vertexCursor + localCount;
     for (let i = 0; i < localCount; i += 1) {
-      const x = capVertices.units[2 * i]! * gridMm;
-      const y = capVertices.units[2 * i + 1]! * gridMm;
+      const x = units[2 * i]! * gridMm;
+      const y = units[2 * i + 1]! * gridMm;
       vertices[3 * (bottom + i)] = x;
       vertices[3 * (bottom + i) + 1] = y;
       vertices[3 * (bottom + i) + 2] = zOffset;
