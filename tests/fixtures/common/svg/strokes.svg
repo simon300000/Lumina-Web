@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 40 30">
+  <g fill="none" stroke="#181425" stroke-width="2">
+    <path d="M4 5H36" stroke-linecap="round"/>
+    <path d="M4 12L18 22L36 12" stroke-linejoin="bevel"/>
+    <path d="M4 26H36" stroke-dasharray="4 2 1 2" stroke-dashoffset="1"/>
+  </g>
+</svg>
