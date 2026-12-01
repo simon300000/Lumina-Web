@@ -11,12 +11,13 @@
  * Same-material cells share one exposed surface; edge/point-only contacts retain independent closed index
  * domains. Puzzle boundaries are sampled onto that same printable pixel lattice before meshing.
  *
- * Unfinished: boundaries need GEOS (contains_xy, buffer and unary_union), which is not in main yet. Using
- * one fails explicitly.
+ * Call `await initGeos()` before using a boundary geometry. A mesher with only a mask does not need it.
  */
 
 import { getLogger } from "../api/structured_logging.ts";
+import { ValueError } from "../engine/errors.ts";
 import type { ReserveMemory } from "../lib/reserve.ts";
+import { type Geometry, GeometryCollection, MultiPolygon, Polygon, unionAll, withPrepared } from "../wasm/geos.ts";
 import {
   type LayerGroup, type LayeredMeshStats, MeshArrays, type NdArray, type SurfaceMesh, buildLabeledSurfaceMesh, equalMasks,
   groupIdenticalMaterialLayers, selectMaterial,
@@ -28,8 +29,21 @@ const log = getLogger("core.mesh_generators");
 /** `ModelingMode` of config.py. To do: use config.ts once it is in main. */
 export type ModelingMode = "high-fidelity" | "pixel" | "vector" | "color-card";
 
-/** To do: use the polygon type of wasm/geos.ts once it is in main. */
-export type BoundaryGeometry = unknown;
+/** A sampled boundary: 1 in cells whose center is inside. */
+export interface BoundaryMask {
+  data: Uint8Array;
+  height: number;
+  width: number;
+}
+
+export interface BoundaryOptions {
+  /** Height and width of the shared grid. The mesher then samples its boundary only once. */
+  boundaryShape?: readonly [height: number, width: number] | null;
+  /** The boundary of this mesher when another Worker has already sampled it. */
+  boundaryMask?: BoundaryMask | null;
+  /** Owns the mask that `boundaryShape` creates. */
+  allocations?: MeshArrays;
+}
 
 export interface MeshOptions {
   zEdges?: BigInt64Array | null;
@@ -37,7 +51,8 @@ export interface MeshOptions {
 }
 
 export interface HighFidelityMeshOptions extends MeshOptions {
-  boundaryGeometry?: BoundaryGeometry | null;
+  /** Replaces the boundary of the mesher. */
+  boundaryGeometry?: Geometry | null;
   /** Replaces the setting of the mesher. */
   disableMaterialDilation?: boolean | null;
 }
@@ -46,6 +61,7 @@ export interface HighFidelityMeshOptions extends MeshOptions {
 export interface MesherConfig {
   mode: ModelingMode;
   disableMaterialDilation: boolean;
+  boundaryMask: BoundaryMask | null;
 }
 
 export abstract class BaseMesher {
@@ -66,11 +82,41 @@ const meshType = (materialId: number): string => (materialId === -2 ? "Backing" 
 const patchCountOf = (mesh: SurfaceMesh): number =>
   (mesh.metadata.layered_mesh_stats as LayeredMeshStats).merged_patch_count;
 
-/** Sample a puzzle boundary at the cell centers of the printable lattice. */
+/** Normalize polygonal geometry and drop the other parts. */
+export function normalizePolygonalGeometry(geometry: Geometry | null): Polygon | MultiPolygon | null {
+  if (geometry === null || geometry.isEmpty) return null;
+  const candidate = geometry.isValid ? geometry : geometry.buffer(0);
+  if (candidate.isEmpty) return null;
+  if (candidate instanceof Polygon || candidate instanceof MultiPolygon) return candidate;
+  if (!(candidate instanceof GeometryCollection)) return null;
+  const parts = candidate.geoms.filter(
+    (part) => (part instanceof Polygon || part instanceof MultiPolygon) && !part.isEmpty,
+  );
+  return parts.length === 0 ? null : normalizePolygonalGeometry(unionAll(parts));
+}
+
+/**
+ * Sample a puzzle boundary, in pixels with y down, at the cell centers of the printable lattice (0 or 1).
+ * `allocations` owns the result.
+ */
 export function rasterizeBoundaryGeometry(
-  _geometry: BoundaryGeometry, _options: { heightPx: number; widthPx: number },
+  geometry: Geometry | null, options: { heightPx: number; widthPx: number }, allocations = new MeshArrays(),
 ): Uint8Array {
-  throw new Error("Boundary geometry needs GEOS, which is not in main yet");
+  const height = Math.trunc(options.heightPx);
+  const width = Math.trunc(options.widthPx);
+  if (height <= 0 || width <= 0) throw new ValueError("Boundary raster dimensions must be positive");
+  const normalized = normalizePolygonalGeometry(geometry);
+  const mask = allocations.create(Uint8Array, height * width);
+  if (normalized === null) return mask;
+  const xs = Float64Array.from({ length: width }, (_, x) => x + 0.5);
+  const ys = new Float64Array(width);
+  withPrepared(normalized, (prepared) => {
+    for (let y = 0; y < height; y++) {
+      checkTaskCancelled();
+      mask.set(prepared.containsXY(xs, ys.fill(y + 0.5)), y * width);
+    }
+  });
+  return mask;
 }
 
 /**
@@ -180,41 +226,69 @@ export class VoxelMesher extends BaseMesher {
 export class HighFidelityMesher extends BaseMesher {
   readonly name = "HighFidelityMesher";
 
+  readonly boundaryGeometry: Polygon | MultiPolygon | null;
+  readonly boundaryMask: BoundaryMask | null;
+
   constructor(
-    readonly disableMaterialDilation = false, readonly boundaryGeometry: BoundaryGeometry | null = null,
+    readonly disableMaterialDilation = false, boundaryGeometry: Geometry | null = null, options: BoundaryOptions = {},
   ) {
     super();
-    if (boundaryGeometry !== null) rasterizeBoundaryGeometry(boundaryGeometry, { heightPx: 1, widthPx: 1 });
+    this.boundaryGeometry = normalizePolygonalGeometry(boundaryGeometry);
+    const { boundaryShape = null, boundaryMask = null, allocations } = options;
+    if (this.boundaryGeometry !== null && boundaryShape !== null) {
+      const [height, width] = boundaryShape;
+      const data = rasterizeBoundaryGeometry(
+        this.boundaryGeometry, { heightPx: height, widthPx: width }, allocations,
+      );
+      this.boundaryMask = { data, height, width };
+    } else {
+      this.boundaryMask = boundaryMask;
+    }
   }
 
   generateMesh(
     volume: NdArray, materialId: number, heightPx: number, options: HighFidelityMeshOptions = {},
   ): SurfaceMesh | null {
-    const boundary = options.boundaryGeometry ?? this.boundaryGeometry;
-    if (boundary !== null) rasterizeBoundaryGeometry(boundary, { heightPx, widthPx: volume.shape[2] });
+    const replacement = options.boundaryGeometry ?? null;
+    const boundary = replacement === null ? this.boundaryGeometry : normalizePolygonalGeometry(replacement);
+    const ownMask = replacement === null ? this.boundaryMask : null;
+    const isBounded = boundary !== null || ownMask !== null;
+    const [layers, height, width] = volume.shape;
     const withoutDilation = options.disableMaterialDilation ?? this.disableMaterialDilation;
     const allocations = new MeshArrays(options.reserve);
     let mesh: SurfaceMesh | null;
     try {
       const surface = { heightPx, zEdges: options.zEdges, reserve: options.reserve };
-      if (withoutDilation) {
+      if (withoutDilation && !isBounded) {
         mesh = buildLabeledSurfaceMesh(volume, { ...surface, materialId });
       } else {
-        const groups = mergeLayersWithDilation(volume, materialId);
+        const groups = withoutDilation ? groupIdenticalMaterialLayers(volume, materialId)
+          : mergeLayersWithDilation(volume, materialId);
         if (groups.length === 0) return null;
         for (const { mask } of groups) allocations.track(mask);
-        log.info(`${meshType(materialId)}: merged ${volume.shape[0]} layers into ${groups.length} groups`, {
+        const notes = `${withoutDilation ? " [no-dilation]" : ""}${isBounded ? " [boundary-aware]" : ""}`;
+        log.info(`${meshType(materialId)}: merged ${layers} layers into ${groups.length} groups${notes}`, {
           event: "mesh_layers_merged",
           mesh_type: meshType(materialId),
-          layer_count: volume.shape[0],
+          layer_count: layers,
           group_count: groups.length,
-          no_dilation: false,
-          boundary_enabled: false,
+          no_dilation: withoutDilation,
+          boundary_enabled: isBounded,
         });
         const data = allocations.create(Uint8Array, volume.data.length);
         for (const { startZ, endZ, mask } of groups) {
           for (let z = startZ; z <= endZ; z++) data.set(mask, z * mask.length);
           allocations.release(mask);
+        }
+        if (isBounded) {
+          const isUsable = ownMask !== null && ownMask.height === height && ownMask.width === width;
+          if (!isUsable && boundary === null) throw new Error("The boundary mask does not match the volume");
+          const inside = isUsable ? ownMask.data
+            : rasterizeBoundaryGeometry(boundary, { heightPx: height, widthPx: width }, allocations);
+          for (let index = 0; index < data.length;) {
+            for (let cell = 0; cell < inside.length; cell++) data[index++] &= inside[cell];
+          }
+          if (!isUsable) allocations.release(inside);
         }
         mesh = buildLabeledSurfaceMesh({ data, shape: volume.shape, dtype: "bool" }, { ...surface, materialId: true });
       }
@@ -226,8 +300,8 @@ export class HighFidelityMesher extends BaseMesher {
       mesh.metadata.raster_surface_stats = {
         patch_count: patchCount,
         lattice_patch_count: patchCount,
-        boundary_rasterized: false,
-        boundary_enabled: false,
+        boundary_rasterized: isBounded,
+        boundary_enabled: isBounded,
         material_dilation_applied: !withoutDilation,
       };
       log.info(`${meshType(materialId)}: built high-fidelity surface from ${patchCount} patches`, {
@@ -244,10 +318,11 @@ export class HighFidelityMesher extends BaseMesher {
 
 /** Return the mesher for a mode. Vector mode and unknown modes use the high-fidelity mesher. */
 export function getMesher(
-  mode: ModelingMode, disableMaterialDilation = false, boundaryGeometry: BoundaryGeometry | null = null,
+  mode: ModelingMode, disableMaterialDilation = false, boundaryGeometry: Geometry | null = null,
+  options: BoundaryOptions = {},
 ): BaseMesher {
   const mesher = mode === "pixel" ? new VoxelMesher()
-    : new HighFidelityMesher(disableMaterialDilation, boundaryGeometry);
+    : new HighFidelityMesher(disableMaterialDilation, boundaryGeometry, options);
   const isKnown = mode === "pixel" || mode === "high-fidelity" || mode === "vector";
   const message = !isKnown ? "Unknown mode; defaulting to HighFidelityMesher"
     : mode === "vector" ? "Selected HighFidelityMesher for vector mode" : `Selected ${mesher.name}`;

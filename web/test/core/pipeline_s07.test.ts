@@ -1,26 +1,41 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // The mesh generators, S07 and S06 -> S07 against upstream. The rules are in rastermesh.test.ts.
+// These tests need build/wasm/geos.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { NdArray, SurfaceMesh } from "../../src/core/layered_meshing.ts";
+import { MeshArrays, type NdArray, type SurfaceMesh } from "../../src/core/layered_meshing.ts";
 import {
-  BaseMesher, dilateMaskPreservingEnclosedVoids, getMesher, mergeLayersWithDilation,
+  BaseMesher, HighFidelityMesher, dilateMaskPreservingEnclosedVoids, mergeLayersWithDilation,
+  normalizePolygonalGeometry, rasterizeBoundaryGeometry,
 } from "../../src/core/mesh_generators.ts";
 import { type VoxelContext, run as runVoxels } from "../../src/core/pipeline/s06_voxel_building.ts";
 import {
   type MaterialPayload, type MeshContext, buildMaterialMesh, estimateMaterialMeshWorkingBytes,
-  meshSurfaceRunUpperBound, planWorkers, run, uniqueName,
+  loadBoundaryGeometry, meshSurfaceRunUpperBound, planWorkers, run, uniqueName,
 } from "../../src/core/pipeline/s07_mesh_generation.ts";
 import { TaskCancelled, taskCancellationScope } from "../../src/core/task_cancellation.ts";
 import { BrokenProcessPool } from "../../src/engine/compute_client.ts";
 import * as errors from "../../src/engine/errors.ts";
+import { openFileWriter } from "../../src/engine/storage.ts";
 import type { TaskContext } from "../../src/engine/tasks.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import type { NumberArray } from "../../src/lib/types.ts";
+import { initGeos, shape as toGeometry } from "../../src/wasm/geos.ts";
 import { Fixture, type Json, MemoryTracker, digest, expectResult } from "./rastermesh_support.ts";
 
 const s07 = new Fixture("s07");
+const bounds = new Fixture("boundary");
+await initGeos();
+
+async function store(name: string, bytes: Uint8Array<ArrayBuffer>): Promise<string> {
+  const path = `boundaries/${name}.json`;
+  const writer = await openFileWriter(path);
+  writer.write(bytes);
+  await writer.close();
+  return path;
+}
+const storeJson = (name: string, value: Json) => store(name, new TextEncoder().encode(JSON.stringify(value)));
 
 /** Labels are never large, so int64 arrays can be read as int32. */
 function toVolume({ data, shape, dtype }: NdArray): NdArray<NumberArray> {
@@ -88,12 +103,64 @@ describe("mesh generators", () => {
     }
   });
 
-  it("stops explicitly for boundaries", async () => {
-    expect(() => getMesher("high-fidelity", true, {})).toThrow("not in main yet");
-    const ctx = { ...context(s07.index.runs[0]), piece_boundary_geometry_path: "boundary.json" };
-    await expect(run(ctx)).rejects.toThrow("not in main yet");
+  it.each(Object.keys(bounds.index.geometries))("samples the boundary %s", (name) => {
+    const { geometry: json, normalized, mask } = bounds.index.geometries[name];
+    const geometry = json && toGeometry(json);
+    expect(normalizePolygonalGeometry(geometry)?.geomType ?? null).toBe(normalized);
+    const tracker = new MemoryTracker();
+    const allocations = new MeshArrays(tracker.reserve);
+    const result = rasterizeBoundaryGeometry(geometry, { heightPx: 20, widthPx: 24 }, allocations);
+    bounds.expectArray(result, [20, 24], mask.result, "bool");
+    expect(tracker.used).toBe(480);
+    allocations.release(result);
+    expect(tracker.used).toBe(0);
   });
-  it.todo("samples and clips boundaries");
+
+  it("builds meshes with the boundary of the mesher or of the call", () => {
+    const volume = toVolume(bounds.array(bounds.index.volume));
+    const before = volume.data.slice();
+    const geometry = (name: string | null) => name && toGeometry(bounds.index.geometries[name].geometry);
+    for (const entry of bounds.index.meshes) {
+      const tracker = new MemoryTracker();
+      const mesher = new HighFidelityMesher(entry.disable, geometry(entry.own) || null, { boundaryShape: entry.shape });
+      const mesh = mesher.generateMesh(volume, entry.material, 20, {
+        boundaryGeometry: geometry(entry.call) || null,
+        disableMaterialDilation: entry.override,
+        zEdges: entry.z_edges && bounds.array(entry.z_edges).data as BigInt64Array,
+        reserve: tracker.reserve,
+      });
+      bounds.expectMesh(mesh, entry.mesh);
+      expect(tracker.used).toBe(mesh === null ? 0 : meshBytes(mesh));
+    }
+    expect(volume.data).toEqual(before);
+  });
+
+  it("loads boundary files", async () => {
+    const size = { heightPx: 20, widthPx: 24 };
+    for (const [name, entry] of Object.entries(s07.index.boundaries) as [string, Json][]) {
+      const loaded = loadBoundaryGeometry(await storeJson(name, entry.spec));
+      if (entry.error) await expect(loaded).rejects.toMatchObject({ name: entry.error, message: entry.message });
+      else s07.expectArray(rasterizeBoundaryGeometry(await loaded, size), [20, 24], entry.result, "bool");
+    }
+    for (const entry of bounds.index.files) {
+      if (entry.name === "bad_utf8") continue; // see below
+      const loaded = loadBoundaryGeometry(await store(entry.name, Uint8Array.from(entry.bytes as number[])));
+      if (entry.error) {
+        await expect(loaded, entry.name).rejects.toMatchObject({ name: entry.error, message: entry.message });
+        continue;
+      }
+      expect([entry.name, (await loaded)!.geomType]).toEqual([entry.name, entry.type]);
+      bounds.expectArray(rasterizeBoundaryGeometry(await loaded, size), [20, 24], entry.mask.result, "bool");
+    }
+    for (const path of [null, undefined, ""]) expect(await loadBoundaryGeometry(path)).toBeNull();
+    await expect(loadBoundaryGeometry("missing/boundary.json")).rejects.toBeInstanceOf(errors.FileNotFoundError);
+    const [height, width] = s07.index.boundary_size;
+    for (const [entry, heightPx, widthPx] of [[height, 0, 5], [width, 5, -1]]) {
+      expect(() => rasterizeBoundaryGeometry(null, { heightPx, widthPx }))
+        .toThrow(expect.objectContaining({ name: entry.error, message: entry.message }));
+    }
+  });
+  it.todo("has Python's error for boundary files that are not UTF-8 (needs the shared decoder)");
 });
 
 function context(entry: Json): MeshContext {
@@ -111,17 +178,24 @@ function context(entry: Json): MeshContext {
 }
 
 describe("S07", () => {
-  it("builds every mode", async () => {
+  it("builds every mode, with and without a boundary", async () => {
     let count = 0;
     for (const entry of s07.index.runs) {
-      if (entry.boundary !== null) continue; // needs GEOS
       const tracker = new MemoryTracker();
-      const ctx = await run(context(entry), { context: workers(1, tracker) });
+      const path = entry.boundary && await storeJson("run", s07.index.boundaries[entry.boundary].spec);
+      const ctx = await run({ ...context(entry), piece_boundary_geometry_path: path },
+        { context: workers(1, tracker) });
       checkScene(ctx, entry);
-      expect(tracker.used).toBe(ctx.scene!.reduce((total, { mesh }) => total + meshBytes(mesh), 0));
+      // Pixel mode ignores the boundary, but the context still gets it.
+      const hasMask = entry.boundary !== null && entry.mode !== "pixel";
+      const mask = ctx.mesher instanceof HighFidelityMesher ? ctx.mesher.boundaryMask : null;
+      expect([mask !== null, ctx.boundary_geometry !== null]).toEqual([hasMask, entry.boundary !== null]);
+      expect(tracker.used).toBe(
+        ctx.scene!.reduce((total, { mesh }) => total + meshBytes(mesh), 0) + (mask?.data.byteLength ?? 0),
+      );
       count++;
     }
-    expect(count).toBe(20);
+    expect(count).toBe(32);
   });
 
   it("keeps repeated names and scales like trimesh", async () => {
@@ -332,6 +406,35 @@ describe("S07 in Workers", () => {
       // The shared copy is released, and the returned arrays are registered only once.
       expect(tracker.used).toBe(ctx.scene!.reduce((total, { mesh }) => total + meshBytes(mesh), 0));
       expect(tracker.peak).toBeGreaterThan(tracker.used);
+    }
+  });
+
+  it("shares one boundary mask with the Workers, and releases the copy", async () => {
+    const path = await storeJson("large", {
+      polygon_px: [[5.5, 3.25], [130, 10], [120, 95.5], [12, 80]], holes_px: [[[40, 30], [70, 35], [50, 60]]],
+    });
+    for (const disable_material_dilation of [true, false]) {
+      const input = () => ({ ...largeContext(), piece_boundary_geometry_path: path, disable_material_dilation });
+      const alone = await run(input());
+      expect(summary(alone)).not.toBe(summary(await run({ ...input(), piece_boundary_geometry_path: null })));
+      const tracker = new MemoryTracker();
+      const context = workers(4, tracker, 2 ** 40);
+      const { map } = context;
+      context.map = ((name: string, payloads: readonly MaterialPayload[], ...rest: unknown[]) => {
+        const masks = new Set(payloads.map(({ mesher }) => mesher.boundaryMask!.data));
+        expect([masks.size, [...masks][0].buffer instanceof SharedArrayBuffer]).toEqual([1, true]);
+        return (map as (...args: unknown[]) => unknown)(name, payloads, ...rest);
+      }) as typeof map;
+      const ctx = await run(input(), { context });
+      expect(context.used).toEqual([4]);
+      expect(summary(ctx)).toBe(summary(alone));
+      expect(tracker.used).toBe(ctx.scene!.reduce((total, { mesh }) => total + meshBytes(mesh), 0) + 100 * 140);
+
+      const failing = new MemoryTracker();
+      const failure = new BrokenProcessPool();
+      await expect(run(input(), { context: { ...workers(4, failing, 2 ** 40), map: () => Promise.reject(failure) } }))
+        .rejects.toBe(failure);
+      expect(failing.used).toBe(0);
     }
   });
 

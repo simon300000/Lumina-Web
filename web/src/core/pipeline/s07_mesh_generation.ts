@@ -8,20 +8,24 @@
  * Upstream uses threads that share the voxels. Here, compute Workers share them in a SharedArrayBuffer.
  * The engine limits the threads, in place of upstream's CPU detection and environment variables.
  *
- * Unfinished: boundaries need GEOS, and the scene is a plain list until the shared `Trimesh`, `Scene` and
- * export parts are in main.
+ * Unfinished: the scene is a plain list until the shared `Trimesh`, `Scene` and export parts are in main.
  */
 
 import { getLogger } from "../../api/structured_logging.ts";
 import {
   OSError, PyTypeError, RuntimeError, type SerializedError, ValueError, deserializeError, serializeError,
 } from "../../engine/errors.ts";
+import { readFileBytes } from "../../engine/storage.ts";
 import { type TaskContext, transferResult } from "../../engine/tasks.ts";
 import { pyInt } from "../../lib/py_builtins.ts";
+import { pyJsonLoads, toNumber } from "../../lib/python_json.ts";
 import type { NumberArray } from "../../lib/types.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
+import { type Geometry, Polygon, initGeos } from "../../wasm/geos.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh } from "../layered_meshing.ts";
-import { type BaseMesher, type MesherConfig, type ModelingMode, getMesher } from "../mesh_generators.ts";
+import {
+  type BaseMesher, HighFidelityMesher, type MesherConfig, type ModelingMode, getMesher,
+} from "../mesh_generators.ts";
 import { resolveLayerHeightMm } from "../print_layers.ts";
 
 const log = getLogger("core.pipeline.s07_mesh_generation");
@@ -60,7 +64,8 @@ export interface MeshContext {
   /** Row-major 4x4 matrix from pixels and layers to mm. */
   transform?: Float64Array;
   mesher?: BaseMesher;
-  boundary_geometry?: unknown;
+  /** To send it to another Worker, use `encodeGeometries()`. */
+  boundary_geometry?: Geometry | null;
   _hifi_timings?: Record<string, unknown>;
 }
 
@@ -221,16 +226,16 @@ function buildMaterial(
 export function buildMaterialMesh(
   payload: MaterialPayload, context: Pick<TaskContext, "reserve">,
 ): MaterialResult {
-  const { mode, disableMaterialDilation } = payload.mesher;
-  const { mesh, error, seconds } = buildMaterial(getMesher(mode, disableMaterialDilation), payload, context.reserve);
+  const { mode, disableMaterialDilation, boundaryMask } = payload.mesher;
+  const mesher = getMesher(mode, disableMaterialDilation, null, { boundaryMask });
+  const { mesh, error, seconds } = buildMaterial(mesher, payload, context.reserve);
   return transferResult({ mesh, error: error === null ? null : serializeError(error), seconds });
 }
 
-/** Copy the voxels once, so that the Workers can share them. */
-function shareVolume(volume: NdArray<NumberArray>, arrays: MeshArrays): NdArray<NumberArray> {
-  const { data } = volume;
-  if (data.buffer instanceof SharedArrayBuffer) return volume;
-  const type = data.constructor as new (source: number | SharedArrayBuffer) => NumberArray;
+/** Copy an array once, so that the Workers can share it. */
+function shareArray<T extends NumberArray>(data: T, arrays: MeshArrays): T {
+  if (data.buffer instanceof SharedArrayBuffer) return data;
+  const type = data.constructor as new (source: number | SharedArrayBuffer) => T;
   class SharedData {
     static readonly BYTES_PER_ELEMENT = data.BYTES_PER_ELEMENT;
 
@@ -238,9 +243,30 @@ function shareVolume(volume: NdArray<NumberArray>, arrays: MeshArrays): NdArray<
       return new type(new SharedArrayBuffer(length * data.BYTES_PER_ELEMENT));
     }
   }
-  const shared = arrays.create(SharedData as unknown as Int8ArrayConstructor, data.length) as NumberArray;
+  const shared = arrays.create(SharedData as unknown as Int8ArrayConstructor, data.length) as NumberArray as T;
   shared.set(data);
-  return { ...volume, data: shared };
+  return shared;
+}
+
+/** Load the optional puzzle boundary, in pixels with y down, from a JSON file. */
+export async function loadBoundaryGeometry(path: string | null | undefined): Promise<Geometry | null> {
+  if (!path) return null;
+  // To do: Python's UnicodeDecodeError, once the shared UTF-8 decoder is exported.
+  const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await readFileBytes(path));
+  // Python also translates line ends, which changes the positions in errors. The numbers become plain numbers.
+  const payload = pyJsonLoads(text.replace(/\r\n?/g, "\n")) as Record<"polygon_px" | "holes_px", unknown>;
+  const toRing = (ring: unknown): [number, number][] =>
+    (ring as unknown[][]).map(([x, y]) => [toNumber(x), toNumber(y)]);
+  const polygon = (payload.polygon_px || []) as unknown[];
+  const holes = (payload.holes_px || []) as unknown[];
+  if (polygon.length < 3) {
+    throw new ValueError("piece_boundary_geometry_path is missing a valid polygon_px ring.");
+  }
+  await initGeos();
+  let geometry: Geometry = new Polygon(toRing(polygon), holes.map(toRing));
+  if (!geometry.isValid) geometry = geometry.buffer(0);
+  if (geometry.isEmpty) throw new ValueError("Loaded piece boundary geometry is empty after normalization.");
+  return geometry;
 }
 
 /** `trimesh.util.unique_name()`. */
@@ -285,7 +311,7 @@ function applyScale(vertices: Float64Array, scales: readonly [number, number, nu
  *
  * The available memory only limits the number of Workers. As in upstream, unknown memory means one
  * worker. Large arrays are registered with the task, also those from helper Workers. The caller releases
- * the arrays of the scene.
+ * the arrays of the scene, and the boundary mask that the mesher keeps.
  */
 export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<MeshContext> {
   const { context } = options;
@@ -293,11 +319,19 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
   const { full_matrix: volume, slot_names: slotNames, pixel_scale: pixelScale } = ctx;
   const layerHeightMm = resolveLayerHeightMm(ctx);
   const disableMaterialDilation = ctx.disable_material_dilation ?? true;
-  if (ctx.piece_boundary_geometry_path) {
-    throw new Error("Boundary geometry needs GEOS, which is not in main yet");
-  }
+  const boundaryGeometry = await loadBoundaryGeometry(ctx.piece_boundary_geometry_path);
   const start = performance.now();
-  const mesher = options.mesher ?? getMesher(ctx.modeling_mode, disableMaterialDilation);
+  const arrays = new MeshArrays(reserve);
+  let mesher: BaseMesher;
+  try {
+    mesher = options.mesher ?? getMesher(ctx.modeling_mode, disableMaterialDilation, boundaryGeometry, {
+      boundaryShape: boundaryGeometry === null ? null : [volume.shape[1], volume.shape[2]], allocations: arrays,
+    });
+  } catch (error) {
+    arrays.releaseAll();
+    throw error;
+  }
+  const boundaryMask = mesher instanceof HighFidelityMesher ? mesher.boundaryMask : null;
   const transform = new Float64Array(16);
   transform.set([pixelScale, 0, 0, 0, 0, pixelScale, 0, 0, 0, 0, layerHeightMm, 0, 0, 0, 0, 1]);
   log.debug(`Transform: XY=${pixelScale}mm/px, Z=${layerHeightMm}mm/layer`, {
@@ -310,7 +344,6 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
 
   const threads = options.mesher ? 1 : context?.threads ?? 1;
   const { workers, limit } = planWorkers(volume, slotNames.length, threads, context?.availableBytes ?? null);
-  const arrays = new MeshArrays(reserve);
   const scene: SceneMesh[] = [];
   const validSlotNames: string[] = [];
   const errors = new Map<number, Error>();
@@ -329,15 +362,18 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
     };
     const common = { zEdges: ctx.voxel_z_edges ?? null, heightPx: ctx.target_h };
     if (workers > 1) {
-      const shared = shareVolume(volume, arrays);
+      const shared = { ...volume, data: shareArray(volume.data, arrays) };
+      const sharedMask = boundaryMask && { ...boundaryMask, data: shareArray(boundaryMask.data, arrays) };
       const payloads = slotNames.map((_, materialId): MaterialPayload => ({
-        ...common, volume: shared, materialId, mesher: { mode: ctx.modeling_mode, disableMaterialDilation },
+        ...common, volume: shared, materialId,
+        mesher: { mode: ctx.modeling_mode, disableMaterialDilation, boundaryMask: sharedMask },
       }));
       const results = await context!.map("raster.material_mesh", payloads, undefined, workers);
       results.forEach((result, materialId) => record(materialId, {
         ...result, error: result.error === null ? null : deserializeError(result.error),
       }));
-      if (shared !== volume) arrays.release(shared.data);
+      if (shared.data !== volume.data) arrays.release(shared.data);
+      if (sharedMask && sharedMask.data !== boundaryMask!.data) arrays.release(sharedMask.data);
     } else {
       for (let materialId = 0; materialId < slotNames.length; materialId++) {
         record(materialId, buildMaterial(mesher, { ...common, volume, materialId }, reserve));
@@ -386,6 +422,7 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
       }
     });
     for (const { mesh } of scene) arrays.keep(mesh.vertices, mesh.faces, mesh.exportPartRanges);
+    if (boundaryMask !== null) arrays.keep(boundaryMask.data);
   } finally {
     arrays.releaseAll();
   }
@@ -416,7 +453,7 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
   ctx.valid_slot_names = validSlotNames;
   ctx.transform = transform;
   ctx.mesher = mesher;
-  ctx.boundary_geometry = null;
+  ctx.boundary_geometry = boundaryGeometry;
   ctx.disable_material_dilation = disableMaterialDilation;
   return ctx;
 }
