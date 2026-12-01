@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only AND BSD-3-Clause
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
 // Follows colormath 3.0.0 (BSD-3-Clause, https://github.com/gtaylor/python-colormath): color_conversions.py
 // (RGB_to_XYZ, XYZ_to_Lab, Lab_to_XYZ, XYZ_to_RGB), chromatic_adaptation.py, color_objects.py (sRGBColor,
@@ -9,9 +9,19 @@
 //   convert_color(LabColor(l, a, b), sRGBColor)   labToSrgb   (a Lab with the default D50 white point, 2 degrees)
 //   srgb.clamped_rgb_r                            clampRgb
 //   delta_e_cie2000(color1, color2)               deltaE2000
-// Each module's own colour formulas (core/color_similarity.py and the like) belong to that module.
+// Each module's own colour formulas (core/color_similarity.py and the like) belong to that module. They must not be
+// replaced by this one, although some have the same name.
+//
+// Known class E failures: the original's atan2 (macOS) is not correctly rounded, and this one (atan2.ts) is. For
+// some hues that are exactly or almost 180 degrees apart, another branch is taken, which can change Delta E by
+// more than 70. See web/test/lib/color_branches.test.ts. History: the first version used Math.atan2 and failed
+// row 7710 of delta_e (212.557 instead of 202.564). It was then changed for x < 0 (commit 9726d7c1), which
+// passed that row without showing that other inputs or engines take the right branch.
+//
+// Copyright (c) 2014, Greg Taylor. BSD-3-Clause: licenses/colormath.txt
 
 import { OverflowError, ValueError } from '../engine/errors.ts';
+import { atan2 } from './atan2.ts';
 
 export type Vec3 = [number, number, number];
 
@@ -123,45 +133,43 @@ export function labToSrgb(l: number, a: number, b: number): Vec3 {
   return linear.map((v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1 / 2.4) - 0.055)) as Vec3;
 }
 
-const PI_HI = 3.141592653589793;
-const PI_LO = 1.2246467991473532e-16;
-
-/**
- * atan2 as the C library of the reference computes it. V8 (fdlibm) is up to 1 ulp off for x < 0, which can
- * flip the "hue differs by more than 180 degrees" test at exact antipodes, so there the result is
- * +-(pi - atan(|y/x|)) summed with a double-double pi.
- */
-function atan2(y: number, x: number): number {
-  if (!(x < 0) || y === 0 || !Number.isFinite(x) || !Number.isFinite(y)) return Math.atan2(y, x);
-  const t = Math.atan(Math.abs(y / x));
-  const hi = PI_HI - t;
-  const sum = hi + ((PI_HI - hi - t) + PI_LO);
-  return y < 0 ? -sum : sum;
-}
-
 const DEGREES = 180.0 / Math.PI;
 const RADIANS = Math.PI / 180.0;
 const POW25_7 = Math.pow(25.0, 7.0);
+
+/** The hue in degrees. colormath adds 360 to negative hues, and does not use a modulo. */
+function hueAngle(b: number, ap: number): number {
+  const h = atan2(b, ap) * DEGREES;
+  return h + (h < 0 ? 1 : 0) * 360;
+}
+
+/** a1p and a2p of colormath's delta_e_cie2000 */
+function adjustedA(a: number, b: number, a2: number, b2: number): [number, number] {
+  const C1 = Math.sqrt(a * a + b * b);
+  const C2 = Math.sqrt(a2 * a2 + b2 * b2);
+  const avgC1C2 = (C1 + C2) / 2.0;
+  const G = 0.5 * (1 - Math.sqrt(Math.pow(avgC1C2, 7.0) / (Math.pow(avgC1C2, 7.0) + POW25_7)));
+  return [(1.0 + G) * a, (1.0 + G) * a2];
+}
+
+/** h1p and h2p of delta_e_cie2000, which select its branches. Only for tests and measurements. */
+export function hueAngles(color1: Readonly<Vec3>, color2: Readonly<Vec3>): [number, number] {
+  const [a1p, a2p] = adjustedA(color1[1], color1[2], color2[1], color2[2]);
+  return [hueAngle(color1[2], a1p), hueAngle(color2[2], a2p)];
+}
 
 /** delta_e_cie2000(LabColor, LabColor, Kl, Kc, Kh), as colormath's color_diff_matrix evaluates it. */
 export function deltaE2000(color1: Readonly<Vec3>, color2: Readonly<Vec3>, Kl = 1, Kc = 1, Kh = 1): number {
   const [L, a, b] = color1;
   const [L2, a2, b2] = color2;
   const avgLp = (L + L2) / 2.0;
-  const C1 = Math.sqrt(a * a + b * b);
-  const C2 = Math.sqrt(a2 * a2 + b2 * b2);
-  const avgC1C2 = (C1 + C2) / 2.0;
-  const G = 0.5 * (1 - Math.sqrt(Math.pow(avgC1C2, 7.0) / (Math.pow(avgC1C2, 7.0) + POW25_7)));
-  const a1p = (1.0 + G) * a;
-  const a2p = (1.0 + G) * a2;
+  const [a1p, a2p] = adjustedA(a, b, a2, b2);
   const C1p = Math.sqrt(a1p * a1p + b * b);
   const C2p = Math.sqrt(a2p * a2p + b2 * b2);
   const avgC1pC2p = (C1p + C2p) / 2.0;
 
-  let h1p = atan2(b, a1p) * DEGREES;
-  h1p += (h1p < 0 ? 1 : 0) * 360;
-  let h2p = atan2(b2, a2p) * DEGREES;
-  h2p += (h2p < 0 ? 1 : 0) * 360;
+  const h1p = hueAngle(b, a1p);
+  const h2p = hueAngle(b2, a2p);
 
   const avgHp = ((Math.abs(h1p - h2p) > 180 ? 1 : 0) * 360 + h1p + h2p) / 2.0;
   const T =
