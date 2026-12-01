@@ -938,7 +938,9 @@ export function validateComponentArrays(
   if (!indexedFaceEdgesArePaired(faces, allocations)) {
     throw new DiagonalContactNormalizationRequired("Layered surface meshing produced an open edge or T-junction");
   }
-  const atol = Math.max(1e-9, Math.abs(expectedVolume) * Number.EPSILON * 64);
+  // Python's max() returns either its float or the numpy.float64 that np.finfo().eps makes.
+  const scaled = Math.abs(expectedVolume) * Number.EPSILON * 64;
+  const atol = scaled > 1e-9 ? Float64Array.of(scaled) : 1e-9;
   if (isclose(fsum(sixVolumes) / 6, expectedVolume, { rtol: 0, atol })[0] === 0) {
     throw new ValueError("Layered surface meshing changed occupied volume");
   }

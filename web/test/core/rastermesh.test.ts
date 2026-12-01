@@ -65,10 +65,10 @@
 // np.isclose() in validate_output gets Python floats, but `atol` is an np.float64 for large volumes
 //   (boundary.json, "isclose"). The Web call must use the same type: number or Float64Array.
 //
-// Not covered until other modules are in main, and to be reported as unfinished: boundary geometry
-// (GEOS), Trimesh/Scene and export parts (threemf), source_kind (config.ts), and HEIC/HEIF height
-// maps (a Pillow plugin). hifi_large has references, but its arrays are not in Git.
-import { describe, expect, it } from "vitest";
+// Not covered until other modules are in main, and to be reported as unfinished: Trimesh/Scene and
+// export parts (threemf), source_kind (config.ts), HEIC/HEIF height maps (a Pillow plugin), and the
+// error for boundary files that are not UTF-8 (the shared decoder is not exported). hifi_large has references, but its arrays are not in Git.
+import { describe, expect, it, vi } from "vitest";
 import { ReservedArrays } from "../../src/lib/reserve.ts";
 import {
   GridKeys, LatticeFloat32Audit, buildLabeledSurfaceMesh, countSourceContacts, groupIdenticalMaterialLayers,
@@ -81,8 +81,11 @@ import { uniqueName } from "../../src/core/pipeline/s07_mesh_generation.ts";
 import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../../src/core/print_layers.ts";
 import { MemoryError } from "../../src/engine/errors.ts";
 import { label } from "../../src/lib/label.ts";
+import * as npMath from "../../src/lib/np_math.ts";
 import { argsort } from "../../src/lib/np_sort.ts";
 import { Fixture, type Json, MemoryTracker, digest, expectClosed, expectResult } from "./rastermesh_support.ts";
+
+vi.mock("../../src/lib/np_math.ts", { spy: true });
 
 const kernels = new Fixture("kernels");
 const layers = new Fixture("layers");
@@ -401,6 +404,19 @@ describe("validateOutput", () => {
     const faces = validation.array(entry.faces).data as Uint32Array;
     expectResult(entry, () => validateComponentArrays(vertices, faces, Number(validation.value(entry.expected))),
       (result) => expect(result).toBeUndefined());
+  });
+
+  it("passes the same types to isclose() as upstream", () => {
+    const { vertices, faces } = buildLabeledSurfaceMesh({ data: Uint8Array.of(1), shape: [1, 1, 1], dtype: "int64" },
+      { materialId: 1, heightPx: 1 })!;
+    const typeOf = (value: unknown) => [value instanceof Float64Array ? "float64" : "float", Number(value)];
+    for (const { scale, arguments: types, options } of new Fixture("boundary").index.isclose) {
+      vi.mocked(npMath.isclose).mockClear();
+      validateComponentArrays(Float32Array.from(vertices, (value) => value * scale), faces, scale ** 3);
+      const [[a, b, { rtol, atol } = {}]] = vi.mocked(npMath.isclose).mock.calls;
+      expect([typeOf(a)[0], typeOf(b)[0]]).toEqual(types);
+      expect({ rtol: typeOf(rtol), atol: typeOf(atol) }).toEqual(options);
+    }
   });
 
   it("checks whether edges are paired", () => {
