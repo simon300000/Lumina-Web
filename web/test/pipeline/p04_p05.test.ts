@@ -9,9 +9,10 @@
 // - Keys that upstream only adds in some cases (pixel_scale, glb_max_meshes, original_quantized_image and the
 //   four solver keys) are in the cache in exactly those cases, at the same place. The key order of the ctx
 //   and of the cache is compared: all their keys are fixed names, so a JavaScript object keeps their order.
-// - int and float are different in Python (see pipeline_utils.test.ts): hue_weight and chroma_gate default to
-//   the floats 0.0 and 15.0, and the timings are floats. The value of a timing is not compared; it must be a
-//   non-negative number.
+// - RULE CHANGED after the first version (review, approved by main): floats are plain numbers, never PyFloat
+//   (see pipeline_utils.test.ts). hue_weight and chroma_gate default to 0 and 15 as numbers. The value of a
+//   timing is not compared; it must be a non-negative number. A new test sends the cache and the palette
+//   through structuredClone: the values, types and comparisons must not change.
 // - "identity" says which arrays, dicts and lists are the same object in upstream, before and after the call.
 //   The data array of an image is its identity. preview_rgba in the cache is a copy; matched_rgb,
 //   mask_solid, material_matrix and the original_* arrays that are not given are the input arrays.
@@ -23,7 +24,6 @@
 import { describe, expect, test } from "vitest";
 import { run as runP04 } from "../../src/core/pipeline/p04_cache_building.ts";
 import { run as runP05 } from "../../src/core/pipeline/p05_palette_extraction.ts";
-import { PyFloat } from "../../src/lib/python_json.ts";
 import {
   SECONDS, type Case, applyAlias, cases, expectError, expectSame, expected, groups, input, pool,
 } from "./utils_reference.ts";
@@ -35,7 +35,7 @@ const TIMING: Record<string, string> = { "p04.run": "p04_s", "p05.run": "p05_s" 
 function withoutTime(fn: string, ctx: any): any {
   const timings = ctx._preview_timings;
   const value = timings?.[TIMING[fn]];
-  expect(value instanceof PyFloat || typeof value === "number", "the timing is a float").toBe(true);
+  expect(typeof value, "the timing is a plain number").toBe("number");
   expect(Number(value)).toBeGreaterThanOrEqual(0);
   expect(Number.isFinite(Number(value))).toBe(true);
   return { ...ctx, _preview_timings: { ...timings, [TIMING[fn]]: SECONDS } };
@@ -76,3 +76,28 @@ for (const fn of Object.keys(RUN)) {
     test.each(mine.map((c, i) => [`${i} ${c.name}`, c] as const))("%s", (_, c) => check(c));
   });
 }
+
+describe("structuredClone", () => {
+  const named: [string, string][] = [
+    ["p04.run", "defaults are floats"],
+    ["p04.run", "everything given"],
+    ["p05.run", "after p04"],
+    ["p05.run", "after p04 with timings"],
+  ];
+  test.each(named)("%s: %s", (fn, name) => {
+    const c = cases.find((x) => x.fn === fn && x.name === name)!;
+    const ctx = input(c.args[0]);
+    applyAlias(ctx, c.alias);
+    const out = fn === "p04.run" ? runP05(RUN[fn](ctx)) : RUN[fn](ctx);
+    const copy = structuredClone(out);
+    // Same values and the same types (a class instance would be a plain object after the copy).
+    expect(copy).toStrictEqual(out);
+    const numbers = [out.cache.hue_weight, out.cache.chroma_gate, ...Object.values<number>(out._preview_timings)];
+    for (const entry of out.cache.color_palette) numbers.push(entry.percentage);
+    for (const value of numbers) {
+      expect(typeof value).toBe("number");
+      expect(copy.cache.hue_weight > -1).toBe(true);
+    }
+    expect(copy.cache.color_palette.every((e: any) => e.percentage > -1 && e.percentage <= 100)).toBe(true);
+  });
+});

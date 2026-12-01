@@ -47,6 +47,8 @@ const isTagged = (value: any, tag: string): boolean =>
 
 /** The reference as upstream saw it: dicts are Maps (in order) and arrays are Nd. */
 export function expected(value: any): any {
+  // Floats are plain numbers (rule changed after review, approved by main): see the header of the tests.
+  if (value instanceof PyFloat) return value.value;
   if (isTagged(value, "$float")) return SPECIAL[value.$float];
   if (isTagged(value, "$array")) {
     const { dtype, shape, data } = value.$array;
@@ -60,6 +62,7 @@ export function expected(value: any): any {
 
 /** The same value as an argument: dicts are plain objects and arrays are what the module takes. */
 export function input(value: any, key = ""): any {
+  if (value instanceof PyFloat) return value.value;
   if (isTagged(value, "$float")) return SPECIAL[value.$float];
   if (isTagged(value, "$array")) {
     const nd = expected(value) as Nd;
@@ -103,8 +106,9 @@ function expectArray(actual: any, nd: Nd, path: string): void {
 }
 
 /**
- * Whether `actual` is the reference. Python's ints and floats are different: an integral JS number is an
- * int, and a float is a PyFloat or a number that is not integral. Dicts are compared in order.
+ * Whether `actual` is the reference. Floats of the reference are plain numbers (a PyFloat in a result would
+ * not survive structuredClone), so 1 and 1.0 are not told apart; that is done by whoever writes JSON text.
+ * Dicts are compared in order.
  */
 export function expectSame(actual: any, wanted: any, path = "result"): void {
   if (wanted instanceof Nd) return expectArray(actual, wanted, path);
@@ -121,7 +125,6 @@ export function expectSame(actual: any, wanted: any, path = "result"): void {
     wanted.forEach((item, i) => expectSame(actual[i], item, `${path}[${i}]`));
     return;
   }
-  if (wanted instanceof PyFloat) return void expect(actual, path).toStrictEqual(wanted);
   expect(actual, path).toBe(wanted);
 }
 

@@ -3,8 +3,10 @@
 //
 // Everything is level E: the same values, order, keys, types, error classes and error text as upstream
 // ec3df716, and the same objects where upstream returns or shares an object. There is no tolerance.
-// - int and float are different in Python. In TypeScript an integral number is an int; a float is a PyFloat
-//   or a number that is not integral (lib/python_json.ts). Tuples and lists are both arrays here.
+// - RULE CHANGED after the first version, found by review and approved by main: floats in results are plain
+//   numbers, never PyFloat (a PyFloat becomes { value } in structuredClone, so it cannot go to a Worker or
+//   IndexedDB). The reference data was not changed: its floats are read as numbers, so 1 and 1.0 are no longer
+//   told apart. All other rules stay at level E. Tuples and lists are both arrays here.
 // - Dicts are compared in their order: a JavaScript object would move keys like "123456" to the front, so
 //   the reference stores pairs, and generate_auto_height_map returns a Map. Key order of results with fixed
 //   names (palette entries, selection meta) is also compared.
