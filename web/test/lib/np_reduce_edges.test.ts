@@ -5,7 +5,7 @@
 // check that follows in heightmap_loader.py (std < 1.0). That check is also tested on its own, with
 // images whose exact standard deviation is 1 and images that are very close to it on both sides. The
 // generator tried 14,405 images with an exact value of 1. NumPy returned exactly 1 for all of them,
-// so there is no case in which rounding alone changes the check.
+// but that does not prove it for every image.
 // Reference data: tools/oracle/gen_numerics_reduce_edges.py. It must not be changed to make a test pass.
 import { expect, test } from "vitest";
 import { mean, std, sum } from "../../src/lib/np_reduce.ts";
