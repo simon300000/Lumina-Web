@@ -29,8 +29,9 @@ Changes to subtree code are recorded in Git after each import commit:
 - 2026-12-02: `native/lumina-svg-core` — moved the projection and hole-compensation algorithms out of the
   pybind11 bindings (`src/coordinate_projection*`, `src/hole_compensation*`, `CMakeLists.txt`) so that the
   WebAssembly binding can share them. The algorithms are unchanged.
-- 2026-12-02: `native/lumina-svg-core` — added `src/rounding_real.h`, which lets the WebAssembly build limit
-  three rounding and threshold steps to double (native builds still use long double). Replaced recursion over
+- 2026-12-02: `native/lumina-svg-core` — added `src/reference_real.h`, which lets the WebAssembly build use
+  double for three rounding and threshold steps and in `src/recorder/{path_precision,source_area}.cpp`
+  (native builds still use long double). Replaced recursion over
   paint groups and nested rings with heap stacks in `src/geometry_kernel.cpp`, `src/coordinate_projection.cpp`
   and `src/canonical_boundary.h`, with the same order of work, because browser call stacks are small.
 

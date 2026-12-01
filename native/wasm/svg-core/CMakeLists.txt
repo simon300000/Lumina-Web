@@ -3,7 +3,7 @@
 # native/lumina-svg-core/CMakeLists.txt: Release (-O3 -DNDEBUG), C++17 without extensions, and
 # the compiler's default floating-point options. Two settings make decisions follow the macOS
 # arm64 wheel, the reference platform: fma_compile.py rounds contracted expressions once, and
-# LUMINA_SVG_ROUNDING_REAL (src/rounding_real.h) limits a few rounding steps to double.
+# LUMINA_SVG_REFERENCE_REAL (src/reference_real.h) replaces long double in selected code.
 cmake_minimum_required(VERSION 3.20)
 project(lumina_svg_core_wasm LANGUAGES C CXX)
 
@@ -15,6 +15,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_compile_options(-pthread -fwasm-exceptions
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include iterator>")
 add_link_options(-pthread -fwasm-exceptions)
+add_compile_definitions(LUMINA_SVG_REFERENCE_REAL=double)
 
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 set(LUNASVG_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
@@ -39,6 +40,7 @@ target_include_directories(lunasvg PRIVATE ${SVG_CORE}/include)
 
 add_executable(svg_core
   binding.cpp
+  strtod.c
   ${SVG_CORE}/src/coordinate_projection.cpp
   ${SVG_CORE}/src/geometry_kernel.cpp
   ${SVG_CORE}/src/hole_compensation.cpp
@@ -46,13 +48,14 @@ add_executable(svg_core
   ${SVG_CORE}/src/result.cpp
   ${SVG_CORE}/src/stroke_expander.cpp)
 target_include_directories(svg_core PRIVATE ${SVG_CORE}/include ${SVG_CORE}/src)
-target_compile_definitions(svg_core PRIVATE LUMINA_SVG_ROUNDING_REAL=double)
 target_link_libraries(svg_core PRIVATE lunasvg::lunasvg Clipper2)
 set_target_properties(svg_core PROPERTIES OUTPUT_NAME svg-core SUFFIX .js
   LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/library.js;${CMAKE_CURRENT_SOURCE_DIR}/pre.js")
 target_link_options(svg_core PRIVATE
   "--js-library=${CMAKE_CURRENT_SOURCE_DIR}/library.js"
   "--pre-js=${CMAKE_CURRENT_SOURCE_DIR}/pre.js"
+  # Same results as musl, but without its software long double for common numbers.
+  -Wl,--wrap=strtod
   -sMODULARIZE=1
   -sEXPORT_ES6=1
   -sENVIRONMENT=web,worker,node
@@ -76,3 +79,7 @@ set_target_properties(predicates PROPERTIES SUFFIX .cjs)
 target_include_directories(predicates PRIVATE ${SVG_CORE}/src)
 target_link_libraries(predicates PRIVATE Clipper2)
 target_link_options(predicates PRIVATE -sENVIRONMENT=node,worker -sEXIT_RUNTIME=1 -sSTACK_SIZE=8MB)
+
+add_executable(strtod_test strtod.c strtod_test.c)
+set_target_properties(strtod_test PROPERTIES SUFFIX .cjs)
+target_link_options(strtod_test PRIVATE -Wl,--wrap=strtod -sENVIRONMENT=node,worker -sEXIT_RUNTIME=1)
