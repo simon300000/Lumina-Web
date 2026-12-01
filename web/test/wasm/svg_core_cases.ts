@@ -4,7 +4,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { PyError } from "../../src/lib/types.ts";
+import { BuiltinError } from "../../src/engine/errors";
 import {
   analyzeSvg, canonicalizeGridRegions, findHolesMm, projectRegionsToGrid,
 } from "../../src/wasm/svg_core.ts";
@@ -52,8 +52,8 @@ function outcome<T>(run: () => T): Outcome<T> {
   try {
     return { result: run() };
   } catch (error) {
-    if (!(error instanceof PyError)) throw error;
-    return { error: error.pyType, message: error.message };
+    if (!(error instanceof BuiltinError)) throw error;
+    return { error: (error as Error).name, message: (error as Error).message };
   }
 }
 

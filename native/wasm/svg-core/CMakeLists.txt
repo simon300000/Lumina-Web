@@ -46,15 +46,17 @@ add_executable(svg_core
   ${SVG_CORE}/src/stroke_expander.cpp)
 target_include_directories(svg_core PRIVATE ${SVG_CORE}/include ${SVG_CORE}/src)
 target_link_libraries(svg_core PRIVATE lunasvg::lunasvg Clipper2)
-set_target_properties(svg_core PROPERTIES SUFFIX .mjs
-  LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/library.js")
+set_target_properties(svg_core PROPERTIES OUTPUT_NAME svg-core SUFFIX .js
+  LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/library.js;${CMAKE_CURRENT_SOURCE_DIR}/pre.js")
 target_link_options(svg_core PRIVATE
   "--js-library=${CMAKE_CURRENT_SOURCE_DIR}/library.js"
+  "--pre-js=${CMAKE_CURRENT_SOURCE_DIR}/pre.js"
   -sMODULARIZE=1
   -sEXPORT_ES6=1
   -sENVIRONMENT=web,worker,node
   # The pool is created before the first call, so std::thread never needs the event loop of
-  # the calling Worker. Threads above the limit fail to start; svg-core handles that case.
+  # the calling Worker. In browsers, threads above the limit fail to start; svg-core then
+  # continues with fewer. (Node can always create more Workers, so it ignores the strict limit.)
   "-sPTHREAD_POOL_SIZE=Module['threads']-1"
   -sPTHREAD_POOL_SIZE_STRICT=2
   -sDEFAULT_PTHREAD_STACK_SIZE=2MB

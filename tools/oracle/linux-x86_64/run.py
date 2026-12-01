@@ -1,14 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Runs svg_core_reference.py in a throwaway Linux x86_64 virtual machine (80-bit long double).
 
-    python tools/oracle/linux-x86_64/run.py CASES.json.gz OUT.json.gz
+    python tools/oracle/linux-x86_64/run.py CASES.json.gz OUT.json.gz [BASE.json.gz]
+
+With BASE (the reference of another platform), OUT only stores the cases whose result differs.
 
 QEMU emulates the CPU in software, so this also works on Apple silicon. The guest has no
 network device and no shared folders: inputs and outputs are tar archives on raw disks, and
 changes to its system disk are discarded. Files are kept in .toolchain/vm.
 """
+import gzip
 import hashlib
 import io
+import json
 import os
 import shutil
 import subprocess
@@ -101,7 +105,17 @@ def main():
         with tarfile.open(tmp / "output.raw") as tar:
             print(tar.extractfile("log.txt").read().decode())
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(tar.extractfile("out/result.json.gz").read())
+            data = tar.extractfile("out/result.json.gz").read()
+    if len(sys.argv) > 3:
+        result = json.loads(gzip.decompress(data))
+        base = json.loads(gzip.decompress(Path(sys.argv[3]).read_bytes()))
+        for kind in ("analyze", "regions", "holes"):
+            if result[kind].keys() != base[kind].keys():
+                sys.exit("BASE was created from different cases")
+            result[kind] = {k: v for k, v in result[kind].items() if v != base[kind][k]}
+        text = json.dumps(result, separators=(",", ":"), allow_nan=False)
+        data = gzip.compress(text.encode(), 9, mtime=0)
+    target.write_bytes(data)
 
 
 main()
