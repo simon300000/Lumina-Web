@@ -5,14 +5,15 @@
 /** Resolve account resource identities from verified local installations. */
 import { KeyError, OSError, ValueError } from "../../engine/errors";
 import { readUserFileBytes } from "../../engine/user_files";
-import { type Dict, dictGet, getItem, isDict, isNonBlankString, truthy } from "../../core/python_dict";
+import { type Dict, isDict, isNonBlankString } from "../../core/python_dict";
+import { pyBool, pyGet, pyGetItem } from "../../lib/py_builtins";
 import { type ResourceKind, jsonLoads, sha } from "../../core/resource_contribution";
 import { contributionDeps as library } from "../../core/resource_contribution_deps";
 
 const removePrefix = (hash: string) => hash.replace(/^sha256:/, "");
 
 async function lutRows(): Promise<unknown[]> {
-  return Object.values(dictGet(await library.readInstalledLutIndex(), "luts", {}) as Dict);
+  return Object.values(pyGet(await library.readInstalledLutIndex(), "luts", {}) as Dict);
 }
 
 async function localMaterial(key: string): Promise<{ metadata: unknown; hash: string | null }> {
@@ -28,8 +29,8 @@ export async function localResourceReferences(kind: ResourceKind): Promise<Dict>
     const byHash = new Map<string, Dict>();
     const ambiguous = new Set<string>();
     for (const row of await lutRows()) {
-      if (!["lut_id", "revision_id", "content_hash"].every((key) => truthy(dictGet(row, key)))) continue;
-      const digest = removePrefix(getItem(row, "content_hash") as string);
+      if (!["lut_id", "revision_id", "content_hash"].every((key) => pyBool(pyGet(row, key)))) continue;
+      const digest = removePrefix(pyGetItem(row, "content_hash") as string);
       const other = byHash.get(digest);
       if (other && other.lut_id !== (row as Dict).lut_id) ambiguous.add(digest);
       byHash.set(digest, row as Dict);
@@ -49,11 +50,11 @@ export async function localResourceReferences(kind: ResourceKind): Promise<Dict>
   }
   for (const row of await library.installedMaterials()) {
     try {
-      if (!truthy(dictGet(row, "material_file_exists")) || await library.catalogMaterialSource(row) === null) continue;
-      const directory = getItem(row, "local_directory") as string;
-      if ((await localMaterial(directory)).hash !== getItem(row, "content_hash")) continue;
+      if (!pyBool(pyGet(row, "material_file_exists")) || await library.catalogMaterialSource(row) === null) continue;
+      const directory = pyGetItem(row, "local_directory") as string;
+      if ((await localMaterial(directory)).hash !== pyGetItem(row, "content_hash")) continue;
       items[directory] = {
-        resource_id: getItem(row, "material_id"), revision_id: getItem(row, "revision_id"),
+        resource_id: pyGetItem(row, "material_id"), revision_id: pyGetItem(row, "revision_id"),
         content_hash: row.content_hash,
       };
     } catch (error) {
@@ -66,7 +67,7 @@ export async function localResourceReferences(kind: ResourceKind): Promise<Dict>
 async function materialOrigin(key: string): Promise<{ row: Dict; hash: string | null; metadata: Dict } | null> {
   let row: Dict | undefined;
   for (const entry of await library.installedMaterials()) {
-    if (dictGet(entry, "local_directory") === key && await library.catalogMaterialSource(entry) === "catalog") {
+    if (pyGet(entry, "local_directory") === key && await library.catalogMaterialSource(entry) === "catalog") {
       row = entry;
       break;
     }
@@ -118,7 +119,7 @@ export async function localResourceOrigin(kind: ResourceKind, key: string): Prom
     throw new ValueError("The installed resource has incomplete source metadata.");
   }
   let display = isDict(row.display) ? row.display : {};
-  if ("metadata" in found && !truthy(display)) {
+  if ("metadata" in found && !pyBool(display)) {
     const metadata = found.metadata as Dict;
     display = { ...metadata, ...(isDict(metadata.display) ? metadata.display : {}) };
   }
@@ -138,6 +139,6 @@ export async function localResourceOrigin(kind: ResourceKind, key: string): Prom
 
 /** Carry the installed manifest's declaration into a contribution snapshot. */
 export function preserveOriginLicense(display: Dict, origin: Dict | null): Dict {
-  const license = origin ? dictGet(origin, "license") : null;
+  const license = origin ? pyGet(origin, "license") : null;
   return isNonBlankString(license) ? { ...display, license } : display;
 }

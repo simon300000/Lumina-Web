@@ -12,6 +12,7 @@ import {
 } from "../engine/errors";
 import { readFile } from "../engine/storage";
 import { getUserFile, listUserFiles } from "../engine/user_files";
+import { pyBool, pyGet, pyStrip } from "../lib/py_builtins";
 import { pyJsonLoads } from "../lib/python_json";
 import { getEnv } from "./environ";
 import { materialsBundleTimeoutS, ticketAttachmentTtlDays } from "./feedback_config";
@@ -21,8 +22,8 @@ import { packMaterials } from "./feedback_materials_bundle";
 import { guessMime } from "./feedback_mime";
 import { getLutPath } from "./feedback_ports";
 import {
-  type PyDict, asOSError, dictGet, dumpIndented, errorMessage, errorName, isDict, isNonEmptyString, pathName,
-  pathParts, pathStem, pathSuffix, removeSpaces, strip, truthy,
+  type PyDict, asOSError, dumpIndented, errorMessage, errorName, isDict, isNonEmptyString, pathName, pathParts,
+  pathStem, pathSuffix, removeSpaces,
 } from "./feedback_python";
 import {
   type TicketDir, activeTicketIds, listTicketDirs, withActiveTicket, withTicketLock,
@@ -194,17 +195,17 @@ function finalArtifactExpected(context: PyDict): boolean {
 function lutNamesFromContext(context: PyDict): string[] {
   const names = new Set<string>();
   const isLegacy = context.source_version !== "material" && context.source_version !== "native";
-  if (isLegacy && isNonEmptyString(context.lut_name)) names.add(strip(context.lut_name));
+  if (isLegacy && isNonEmptyString(context.lut_name)) names.add(pyStrip(context.lut_name));
   for (const field of isLegacy ? ["lut_names", "source_lut_names"] : ["source_lut_names"]) {
     const items = context[field];
     if (!Array.isArray(items)) continue;
-    for (const item of items as unknown[]) if (isNonEmptyString(item)) names.add(strip(item));
+    for (const item of items as unknown[]) if (isNonEmptyString(item)) names.add(pyStrip(item));
   }
   return [...names];
 }
 
 function lutCriticalForFinalize(context: PyDict): boolean {
-  return truthy(context.source_lut_names) ||
+  return pyBool(context.source_lut_names) ||
     (context.active_tab === "converter" && lutNamesFromContext(context).length > 0);
 }
 
@@ -240,7 +241,7 @@ function pickFinalArtifactEntry(entries: readonly FileEntry[]): [entry: FileEntr
 /** The file ID in an `/api/files/<id>` URL. */
 export function extractFileIdFromDownloadUrl(downloadUrl: unknown): string | null {
   if (!isNonEmptyString(downloadUrl)) return null;
-  let url = strip(downloadUrl).replace(/[\t\r\n]/g, "");
+  let url = pyStrip(downloadUrl).replace(/[\t\r\n]/g, "");
   if (url.startsWith("//")) {
     const end = /[/?#]/.exec(url.slice(2))?.index ?? url.length;
     if (end > 0) return null;
@@ -250,7 +251,7 @@ export function extractFileIdFromDownloadUrl(downloadUrl: unknown): string | nul
   const path = url.split("#", 1)[0].split("?", 1)[0].replace(/;[^/]*$/, "");
   const prefix = "/api/files/";
   if (!path.startsWith(prefix)) return null;
-  const fileId = strip(path.slice(prefix.length));
+  const fileId = pyStrip(path.slice(prefix.length));
   if (fileId === "" || fileId === "." || fileId === ".." || /[/\\]/.test(fileId) || removeSpaces(fileId) !== fileId) {
     return null;
   }
@@ -735,7 +736,7 @@ export function writeTicket(ticketDir: TicketDir, payload: unknown): Promise<voi
  */
 export function resubmitTicket(ticketDir: TicketDir, signal?: AbortSignal): Promise<unknown> {
   return withActiveTicket(ticketDir.name, async () => {
-    if (dictGet(await readTicket(ticketDir), "assembly_status") === "interrupted") {
+    if (pyGet(await readTicket(ticketDir), "assembly_status") === "interrupted") {
       await tryLock(`feedback-resume:${ticketDir.name}`, async () => {
         await finalizeTicket(ticketDir, signal);
         return true;
@@ -758,9 +759,9 @@ export function resubmitTicket(ticketDir: TicketDir, signal?: AbortSignal): Prom
 }
 
 /** `(entry or {}).get("status")`. */
-const sectionStatus = (section: unknown): unknown => (truthy(section) ? dictGet(section, "status") : null);
+const sectionStatus = (section: unknown): unknown => (pyBool(section) ? pyGet(section, "status") : null);
 
-const asArray = (value: unknown): unknown[] => (truthy(value) ? value as unknown[] : []);
+const asArray = (value: unknown): unknown[] => (pyBool(value) ? value as unknown[] : []);
 
 async function assembleTicket(ticketDir: TicketDir, signal?: AbortSignal): Promise<void> {
   let payload: PyDict;
@@ -770,17 +771,17 @@ async function assembleTicket(ticketDir: TicketDir, signal?: AbortSignal): Promi
     if (error instanceof FileNotFoundError) return;
     throw error;
   }
-  const ticketId = (dictGet(payload, "ticket_id") ?? "<unknown>") as string;
+  const ticketId = pyGet(payload, "ticket_id", "<unknown>") as string;
   log.info("Assembly started.", { event: "feedback_ticket_assembled_init", ticket_id: ticketId });
   if (!isDict(payload.context)) payload.context = {};
   const context = payload.context as PyDict;
   if (!isDict(payload.attachments)) payload.attachments = {};
   const attachments = payload.attachments as PyDict;
 
-  const sessionFiles = truthy(attachments.session_data) ? dictGet(attachments.session_data, "files") : [];
+  const sessionFiles = pyBool(attachments.session_data) ? pyGet(attachments.session_data, "files") : [];
   let partial =
     [...asArray(attachments.source_files), ...asArray(sessionFiles)]
-      .some((entry) => dictGet(entry, "status") === "failed") ||
+      .some((entry) => pyGet(entry, "status") === "failed") ||
     ["backend_diagnostics", "session_data", "backend_logs"]
       .some((kind) => sectionStatus(attachments[kind]) === "failed");
 

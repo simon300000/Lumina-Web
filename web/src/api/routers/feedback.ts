@@ -10,6 +10,7 @@ import {
 import { type EngineRequest, HTTPException } from "../../engine/http";
 import { APIRouter, RequestValidationError } from "../../engine/router";
 import * as t from "../../engine/schema";
+import { deepcopyJson, pyBool, pyStrip } from "../../lib/py_builtins";
 import { PyFloat, pyFloat, pyJsonDumps, pyJsonLoads } from "../../lib/python_json";
 import { fileRegistry, sessionStore } from "../dependencies";
 import {
@@ -19,9 +20,7 @@ import {
 import { MultiPartException, isMultipart, parseFeedbackForm } from "../feedback_files";
 import { type SubmissionStatus, feedbackServerUrl } from "../feedback_hosted";
 import { loadTemplate } from "../feedback_ports";
-import {
-  PY_SPACE, type PyDict, copyJson, errorMessage, errorName, isDict, removeSpaces, strip, truthy,
-} from "../feedback_python";
+import { PY_SPACE, type PyDict, errorMessage, errorName, isDict, removeSpaces } from "../feedback_python";
 import { collectBackendDiagnostics, collectSourceUploads } from "../feedback_sources";
 import { reserveTicketId, ticketDirFor, ticketDirFromId } from "../feedback_ticket";
 import { type TicketDir, withActiveTicket } from "../feedback_ticket_store";
@@ -81,7 +80,7 @@ const stringList = () => t.list(t.str()).default(() => []);
 /** Trim LUT names, and remove duplicates and other values. */
 function validateLutNames(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  return [...new Set(value.filter((item): item is string => typeof item === "string").map(strip))]
+  return [...new Set(value.filter((item): item is string => typeof item === "string").map((item) => pyStrip(item)))]
     .filter((item) => item !== "");
 }
 
@@ -134,7 +133,7 @@ type BugReportContext = t.Infer<typeof BugReportContext>;
 
 const BugReportRequest = t.model("BugReportRequest", {
   description: t.str().minLength(1).after((value) => {
-    if (strip(value) === "") throw new ValueError("Description must not be blank");
+    if (pyStrip(value) === "") throw new ValueError("Description must not be blank");
     return value;
   }),
   user_email: t.str().maxLength(320).nullable().after((value) => {
@@ -144,7 +143,7 @@ const BugReportRequest = t.model("BugReportRequest", {
   }).default(null),
   user_contact: t.str().nullable().after((value) => {
     if (value === null) return null;
-    const contact = strip(value);
+    const contact = pyStrip(value);
     if (
       CONTACT_CONTROL.test(value) ||
       (contact !== "" && ([...contact].length > 320 || [...removeSpaces(contact)].length < 3))
@@ -191,7 +190,7 @@ const DYNAMIC_MATERIAL_CONTEXT_FIELDS = [
 /** `model_dump(mode="json")` of the context, without dynamic material fields that the client did not send. */
 function dumpContext(context: BugReportContext): PyDict {
   const fields = t.modelFieldsSet(context);
-  const dump = copyJson<PyDict>(context);
+  const dump = deepcopyJson<PyDict>(context);
   for (const name of DYNAMIC_MATERIAL_CONTEXT_FIELDS) if (!fields.has(name)) delete dump[name];
   return dump;
 }
@@ -385,7 +384,7 @@ function decodeScreenshotDataUrl(dataUrl: string): { extension: string; bytes: U
       "data URL does not match data:<mime>;base64,<payload>",
     );
   }
-  const mime = strip(match[1]).toLowerCase();
+  const mime = pyStrip(match[1]).toLowerCase();
   const extension = Object.hasOwn(MIME_TO_EXTENSION, mime) ? MIME_TO_EXTENSION[mime] : undefined;
   if (extension === undefined) {
     throw invalidScreenshot(
@@ -514,8 +513,8 @@ async function saveReport(
   const ticketId = ticketDir.name;
   const sessionId = preferredSessionId(report.context);
   const attachmentContext = dumpContext(report.context);
-  const context = copyJson(attachmentContext);
-  if (truthy(context.custom_3mf_template_id)) {
+  const context = deepcopyJson(attachmentContext);
+  if (pyBool(context.custom_3mf_template_id)) {
     context.custom_3mf_template_snapshot = await captureCustom3mfTemplate(context.custom_3mf_template_id as string);
   }
   const receivedAtUtc = formatUtc(new Date());
@@ -653,8 +652,8 @@ function statusResponse(ticketId: string, payload: PyDict): Record<string, unkno
     assembly_status: payload.assembly_status ?? null,
     submission_status: submission.status === undefined ? "failed" : submission.status,
     error_type: submission.error_type ?? null,
-    uploaded_attachments: truthy(submission.uploaded_attachments) ? submission.uploaded_attachments : [],
-    held_back_attachments: truthy(submission.held_back_attachments) ? submission.held_back_attachments : [],
+    uploaded_attachments: pyBool(submission.uploaded_attachments) ? submission.uploaded_attachments : [],
+    held_back_attachments: pyBool(submission.held_back_attachments) ? submission.held_back_attachments : [],
   };
 }
 

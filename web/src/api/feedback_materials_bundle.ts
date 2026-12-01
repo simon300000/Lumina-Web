@@ -4,9 +4,10 @@
 
 // Materials are files in the user's library. It has no symbolic links, so the checks for them are not needed.
 import { type UserFile, listUserFiles } from "../engine/user_files";
+import { pyStrip } from "../lib/py_builtins";
 import { workerPool } from "./dependencies";
 import { PackagingTimeoutError } from "./feedback_errors";
-import { pathParts, strip } from "./feedback_python";
+import { pathParts } from "./feedback_python";
 import type { TicketDir } from "./feedback_ticket_store";
 import { getLogger } from "./structured_logging";
 
@@ -39,7 +40,7 @@ function emptyResult(status: "packaging_timeout" | "not_applicable"): MaterialsB
 
 /** Reject empty names, absolute paths and paths that leave the materials directory. */
 function isInvalidDirName(name: string): boolean {
-  return strip(name) === "" || name.startsWith("/") || pathParts(name).includes("..");
+  return pyStrip(name) === "" || name.startsWith("/") || pathParts(name).includes("..");
 }
 
 /** The files of a material directory, or null if it does not exist. */

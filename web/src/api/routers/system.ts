@@ -27,11 +27,11 @@ import {
   deleteFile, getEngineId, listFilePaths, readFile, removeFile, runningEngineIds, writeFile,
 } from "../../engine/storage";
 import { CoreValidationError } from "../../core/errors";
+import { pyCasefold, pyStrip } from "../../lib/py_builtins";
 import { compareCodePoints } from "../../lib/python_json";
 import { Stats } from "../../utils/stats";
 import { activeRequests, fileRegistry, sessionStore, workerPool } from "../dependencies";
 import { toHttpException } from "../errors";
-import { strip } from "../feedback_python";
 import { ensurePngTempfile, uploadToTempfile } from "../file_bridge";
 import type { FileEntry, FileRegistry } from "../file_registry";
 import {
@@ -186,13 +186,8 @@ interface RegistryMachine {
   profiles: DeviceProfileInfo[];
 }
 
-/** `str.casefold()` for the names of printers (lower case after upper case, like the full case folding). */
-function casefold(value: string): string {
-  return value.replace(/ı/g, "\u0000dotless").toUpperCase().toLowerCase().replace(/\u0000dotless/g, "ı");
-}
-
 /** A tuple key like Python's `(a, b)` for a Map. */
-const machineKey = (name: string, brand: string): string => JSON.stringify([casefold(name), casefold(brand)]);
+const machineKey = (name: string, brand: string): string => JSON.stringify([pyCasefold(name), pyCasefold(brand)]);
 
 function registryMachinesByKey(): Map<string, RegistryMachine> {
   const registry = tryLoadMachineRegistry();
@@ -709,7 +704,7 @@ router.get("/slicers", { response: SlicerListResponse }, () =>
  * Throws `ValueError` if a launcher override is not absolute.
  */
 export function resolveSettingsFile(env: Readonly<Record<string, string>>): string {
-  const override = strip(env.LUMINA_SETTINGS_PATH ?? "");
+  const override = pyStrip(env.LUMINA_SETTINGS_PATH ?? "");
   if (!override) return "user_settings.json";
   if (!override.startsWith("/")) throw new ValueError("LUMINA_SETTINGS_PATH must be an absolute file path");
   // POSIX keeps exactly two slashes at the start.

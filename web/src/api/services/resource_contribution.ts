@@ -15,9 +15,10 @@
  */
 import { PyTypeError, ValueError, registerError } from "../../engine/errors";
 import { type LockToken, SessionLock } from "../../engine/session_lock";
+import { pyBool, pyGet, pyGetItem, pyIterate, pyStrip } from "../../lib/py_builtins";
 import { pyJsonDumps } from "../../lib/python_json";
-import { type Dict, dictGet, getItem, isDict, iterate, strip, truthy, unpack } from "../../core/python_dict";
-import { quote, urlsplit } from "../../core/urlsplit";
+import { type Dict, isDict, unpack } from "../../core/python_dict";
+import { quote, urlsplit } from "../../lib/python_url";
 import {
   type Bytes, MAX_FILE_BYTES, type PreparedContribution, type ResourceKind, contributionPackage, jsonLoads,
   prepareOwnedRevision,
@@ -48,7 +49,7 @@ registerError("ContributionError", ContributionError);
 export function configuredContributionServer(): string {
   // The public-read mirror has no account API. Account requests use this
   // server only, without read tokens or fallback mirrors.
-  const value = strip(getEnv("LUMINA_CONTRIBUTION_REGISTRY_URL") ?? "https://dan5.shmx.top/api/material-registry/v1")
+  const value = pyStrip(getEnv("LUMINA_CONTRIBUTION_REGISTRY_URL") ?? "https://dan5.shmx.top/api/material-registry/v1")
     .replace(/\/+$/, "");
   if (!value) return "";
   const parsed = urlsplit(value);
@@ -79,13 +80,15 @@ function bodySize(body: string | FormData | undefined): number {
 /** `dict.update(value)` for parsed JSON. */
 function updateDict(target: Dict, value: unknown): void {
   if (isDict(value)) Object.assign(target, value);
-  else if (iterate(value).length > 0) throw new ValueError("dictionary update sequence element #0 has the wrong length");
+  else if (pyIterate(value).length > 0) {
+    throw new ValueError("dictionary update sequence element #0 has the wrong length");
+  }
 }
 
 /** The forms in which a server could repeat the token: URL-encoded, in JSON, or Base64, also inside other data. */
 function tokenForms(token: string): string[] {
   const urlForms = [
-    encodeURIComponent(token), quote(token), new URLSearchParams([["", token]]).toString().slice(1),
+    encodeURIComponent(token), quote(token, ""), new URLSearchParams([["", token]]).toString().slice(1),
   ];
   const forms = [
     token, JSON.stringify(token).slice(1, -1), ...urlForms,
@@ -182,7 +185,7 @@ export class ContributionConnection {
       let detail: unknown = null;
       try {
         const value = parse();
-        detail = isDict(value) ? dictGet(value, "detail") : null;
+        detail = isDict(value) ? pyGet(value, "detail") : null;
       } catch (error) {
         if (!(error instanceof ValueError)) throw error;
       }
@@ -217,7 +220,7 @@ export class ContributionConnection {
           result.connect_url = `${result.web_url}/#/studio-connect?code=${code}`;
         }
         if (result.state === "connected") {
-          this.subject = getItem(result, "subject") as string;
+          this.subject = pyGetItem(result, "subject") as string;
           result.persistent = false;
           result.can_remember = false;
         }
@@ -231,7 +234,7 @@ export class ContributionConnection {
       const current = await this.status(held);
       if (current.state === "connected" || current.state === "pending") return current;
       const result = await this.#request("POST", "/auth/studio/start");
-      const [token, code] = [getItem(result, "token"), getItem(result, "code")];
+      const [token, code] = [pyGetItem(result, "token"), pyGetItem(result, "code")];
       if (typeof token !== "string" || typeof code !== "string") throw new PyTypeError("Invalid connection");
       this.#token = token;
       this.#code = code;
@@ -265,10 +268,10 @@ export class ContributionConnection {
     return this.lock.run(async (held) => {
       await this.#requireConnected(held, "Connect your existing material account first.");
       const materials = await this.#request("GET", "/me/material-submissions");
-      const luts = getItem(await this.#request("GET", "/me/lut-submissions"), "items");
+      const luts = pyGetItem(await this.#request("GET", "/me/lut-submissions"), "items");
       return [
-        ...iterate(materials).map((row) => ({ ...unpack(row), kind: "materials" })),
-        ...iterate(luts).map((row) => ({ ...unpack(row), kind: "luts" })),
+        ...pyIterate(materials).map((row) => ({ ...unpack(row), kind: "materials" })),
+        ...pyIterate(luts).map((row) => ({ ...unpack(row), kind: "luts" })),
       ];
     }, outer);
   }
@@ -282,7 +285,7 @@ export class ContributionConnection {
       throw new ContributionError(409, "Reconnect the original contribution account and reopen the form.");
     }
     const row = (await this.history(held)).find((entry) => entry.kind === kind &&
-      dictGet(entry, idField(kind)) === resourceId && dictGet(entry, "revision_id") === revisionId);
+      pyGet(entry, idField(kind)) === resourceId && pyGet(entry, "revision_id") === revisionId);
     if (!row) throw new ContributionError(404, "This revision does not belong to the connected account.");
     return row;
   }
@@ -294,9 +297,9 @@ export class ContributionConnection {
     return this.lock.run(async (held) => {
       try {
         const row = await this.ownedRevision(kind, resource_id, revision_id, account_id, held);
-        const display = dictGet(row, "display");
-        const attribution = truthy(display) ? dictGet(display, "attribution") : null;
-        if (truthy(attribution) && (!isDict(attribution) || dictGet(attribution, "relationship") !== "original")) {
+        const display = pyGet(row, "display");
+        const attribution = pyBool(display) ? pyGet(display, "attribution") : null;
+        if (pyBool(attribution) && (!isDict(attribution) || pyGet(attribution, "relationship") !== "original")) {
           return false;
         }
         // The public lookup verifies the revision's hash on the same
@@ -312,9 +315,9 @@ export class ContributionConnection {
 
   static #revisionPath(kind: ResourceKind, row: Dict): string {
     const part = (field: string) => {
-      const value = getItem(row, field);
+      const value = pyGetItem(row, field);
       if (typeof value !== "string") throw new PyTypeError("quote_from_bytes() expected bytes");
-      return quote(value);
+      return quote(value, "");
     };
     return kind === "materials"
       ? `/me/material-submissions/${part("submission_id")}`
@@ -328,8 +331,8 @@ export class ContributionConnection {
       const row = await this.ownedRevision(kind, resourceId, revisionId, expectedSubject, held);
       const path = `${ContributionConnection.#revisionPath(kind, row)}/archive`;
       const payload = await this.#request("GET", path, { archive: true }) as Bytes;
-      const display = dictGet(row, "display");
-      return prepareOwnedRevision(kind, resourceId, revisionId, payload, truthy(display) ? display : {});
+      const display = pyGet(row, "display");
+      return prepareOwnedRevision(kind, resourceId, revisionId, payload, pyBool(display) ? display : {});
     });
   }
 
@@ -383,9 +386,11 @@ export class ContributionConnection {
         const page = await this.#request("GET", `/me/resources/${kind}/activity`, {
           params: { offset: rows.length, limit: 500 },
         });
-        rows.push(...iterate(getItem(page, "items")));
-        if (!truthy(getItem(page, "has_more"))) return { items: rows, subject: getItem(page, "subject") };
-        if (!truthy(getItem(page, "items"))) throw new ContributionError(502, "Account activity could not be loaded.");
+        rows.push(...pyIterate(pyGetItem(page, "items")));
+        if (!pyBool(pyGetItem(page, "has_more"))) return { items: rows, subject: pyGetItem(page, "subject") };
+        if (!pyBool(pyGetItem(page, "items"))) {
+          throw new ContributionError(502, "Account activity could not be loaded.");
+        }
       }
     });
   }
@@ -393,7 +398,7 @@ export class ContributionConnection {
   updateActivity(kind: ResourceKind, payload: Dict): Promise<unknown> {
     return this.lock.run(async (held) => {
       const status = await this.#requireConnected(held);
-      if (getItem(status, "subject") !== payload.account_id) {
+      if (pyGetItem(status, "subject") !== payload.account_id) {
         throw new ContributionError(409, "The connected account changed. Try again.");
       }
       return this.#request("PUT", `/me/resources/${kind}/activity`, { json: payload });
@@ -409,18 +414,18 @@ export class ContributionConnection {
         const result = await this.#request("GET", `/resources/${kind}/contributor`, {
           params: payload, preserveResourceErrors,
         });
-        const profile = dictGet(result, "contributor");
+        const profile = pyGet(result, "contributor");
         // Older Registry versions may still include retired contact fields.
         return {
           contributor: profile === null ? null
-            : { id: getItem(profile, "id"), display_name: getItem(profile, "display_name") },
+            : { id: pyGetItem(profile, "id"), display_name: pyGetItem(profile, "display_name") },
         };
       }
       const status = await this.#requireConnected(held);
       if (action === "mine") {
         return this.#request("GET", `/me/resources/${kind}/reports`, { params: payload, preserveResourceErrors });
       }
-      if (payload.account_id !== getItem(status, "subject")) {
+      if (payload.account_id !== pyGetItem(status, "subject")) {
         throw new ContributionError(409, "The connected account changed. Reopen the report.");
       }
       // Email verification may be required; that permission error does not
@@ -440,10 +445,11 @@ export class ContributionConnection {
     return this.lock.run(async (held) => {
       const changed = () => new ContributionError(409, "The connected account changed. Reopen the report.");
       const status = await this.#requireConnected(held);
-      if (getItem(status, "subject") !== expectedSubject) throw changed();
+      if (pyGetItem(status, "subject") !== expectedSubject) throw changed();
       const result = await this.#request(
-        "GET", `/me/resource-reports/${quote(reportId)}/images/${quote(imageId)}`, { preserveResourceErrors: true });
-      if (dictGet(result, "subject") !== expectedSubject) throw changed();
+        "GET", `/me/resource-reports/${quote(reportId, "")}/images/${quote(imageId, "")}`,
+        { preserveResourceErrors: true });
+      if (pyGet(result, "subject") !== expectedSubject) throw changed();
       return result;
     });
   }
@@ -452,8 +458,8 @@ export class ContributionConnection {
   async recordDownload(kind: ResourceKind, entry: Dict, accountId: string | null): Promise<boolean | null> {
     if (!accountId) return null;
     const payload = {
-      resource_id: getItem(entry, idField(kind)),
-      revision_id: getItem(entry, "revision_id"), content_hash: getItem(entry, "content_hash"),
+      resource_id: pyGetItem(entry, idField(kind)),
+      revision_id: pyGetItem(entry, "revision_id"), content_hash: pyGetItem(entry, "content_hash"),
       action: "downloaded", enabled: true, account_id: accountId,
     };
     try {
@@ -473,17 +479,17 @@ export class ContributionConnection {
     // first, including after a connection loss between upload and acknowledgement.
     return this.lock.run(async (held) => {
       const status = await this.#requireConnected(held, "Connect your existing material account first.");
-      const subject = getItem(status, "subject") as string;
+      const subject = pyGetItem(status, "subject") as string;
       if (subject !== expectedSubject) {
         throw new ContributionError(409, "The connected account changed. Reopen the form and confirm attribution.");
       }
       const { kind } = prepared;
       const { payload, resource_id, revision_id } = await contributionPackage(prepared, display, subject);
       const existing = (await this.history(held)).find((row) => row.kind === kind &&
-        dictGet(row, idField(kind)) === resource_id && dictGet(row, "revision_id") === revision_id);
+        pyGet(row, idField(kind)) === resource_id && pyGet(row, "revision_id") === revision_id);
       const photos = printImages.length > 0 ? { json: { print_images: printImages } } : {};
       if (existing) {
-        const state = dictGet(existing, "status") as string;
+        const state = pyGet(existing, "status") as string;
         if (["draft", "withdrawn"].includes(state)) {
           const path = `${ContributionConnection.#revisionPath(kind, existing)}/submit`;
           return { ...unpack(await this.#request("POST", path, kind === "materials" ? photos : {})), kind };
@@ -502,7 +508,7 @@ export class ContributionConnection {
         form.append("publish_calibrator_name", "true");
         archive("material.zip");
         const receipt = await this.#request("POST", "/me/material-submissions", { form });
-        const id = String(getItem(receipt, "submission_id"));
+        const id = String(pyGetItem(receipt, "submission_id"));
         return { ...unpack(await this.#request("POST", `/me/material-submissions/${id}/submit`, photos)), kind };
       }
       if (printImages.length > 0) form.append("print_images", pyJsonDumps(printImages));

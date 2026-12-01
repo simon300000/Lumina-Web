@@ -14,12 +14,13 @@
  */
 import { type Transaction, prefixRange, transaction } from "../engine/db";
 import { OSError, ValueError, registerError } from "../engine/errors";
+import { pyBool, pyGet, pyGetItem, pyStr } from "../lib/py_builtins";
 import { compareCodePoints, pyJsonDumps } from "../lib/python_json";
 import { ZipReader } from "../lib/zip";
-import { type Dict, dictGet, getItem, isDict, pyStr, truthy } from "./python_dict";
+import { type Dict, isDict } from "./python_dict";
 import {
   type Bytes, PreparedContribution, type ResourceKind, jsonBytes, jsonLoads, sha, storedZip,
-  withContributionLicense, withZipErrors,
+  withContributionLicense,
 } from "./resource_contribution";
 
 export const CONSENT_VERSION = "lumina-data-v1";
@@ -223,25 +224,26 @@ export class ContributionQueue {
 
   private static async open(payload: Bytes, digest: string): Promise<ZipReader> {
     if (await sha(payload) !== digest) throw new ValueError("The saved contribution snapshot is damaged.");
-    return withZipErrors(() => new ZipReader(payload));
+    return new ZipReader(payload);
   }
 
   static async decode(payload: Bytes, digest: string): Promise<{ prepared: PreparedContribution; origin: unknown }> {
     const archive = await ContributionQueue.open(payload, digest);
-    const read = (name: string) => withZipErrors(() => archive.read(name)).slice();
+    const read = (name: string) => archive.read(name).slice();
     const meta = jsonLoads(read("snapshot.json"));
-    const display = getItem(meta, "display");
+    const display = pyGetItem(meta, "display");
     // Earlier snapshots were confirmed under CC BY 4.0, even when the
     // license was only added later by the upload packager.
-    if (!truthy(dictGet(display, "license")) && dictGet(meta, "consent_version") === "public-calibration-v1") {
+    if (!pyBool(pyGet(display, "license")) && pyGet(meta, "consent_version") === "public-calibration-v1") {
       (display as Dict).license = "CC-BY-4.0";
     }
     const prepared = new PreparedContribution(
-      getItem(meta, "kind") as ResourceKind, getItem(meta, "key") as string, getItem(meta, "fingerprint") as string,
-      display as Dict, getItem(meta, "compatibility") as Dict,
+      pyGetItem(meta, "kind") as ResourceKind, pyGetItem(meta, "key") as string,
+      pyGetItem(meta, "fingerprint") as string,
+      display as Dict, pyGetItem(meta, "compatibility") as Dict,
       new Map(archive.names.filter((name) => name.startsWith("files/")).map((name) => [name.slice(6), read(name)])),
     );
-    return { prepared, origin: getItem(meta, "origin") };
+    return { prepared, origin: pyGetItem(meta, "origin") };
   }
 
   async add(
@@ -250,8 +252,8 @@ export class ContributionQueue {
   ): Promise<string | null> {
     const payload = ContributionQueue.encode(prepared, display, origin, options.printImages);
     const digest = await sha(payload);
-    const name = [dictGet(display, "material_name"), dictGet(display, "name"), prepared.key].find(truthy) ?? "";
-    const original = Number(dictGet(dictGet(display, "attribution", {}), "relationship") === "original");
+    const name = [pyGet(display, "material_name"), pyGet(display, "name"), prepared.key].find(pyBool) ?? "";
+    const original = Number(pyGet(pyGet(display, "attribution", {}), "relationship") === "original");
     return this.transaction("write", async (db) => {
       const grant = await db.grant(server);
       if (!grant || grant.account !== account || !grant.enabled || grant.consent_version !== CONSENT_VERSION) return null;
@@ -308,7 +310,7 @@ export class ContributionQueue {
   async printImages(server: string, id: string): Promise<unknown[]> {
     const { row, payload } = await this.load(server, id);
     const archive = await ContributionQueue.open(payload, row.digest);
-    const images = dictGet(jsonLoads(withZipErrors(() => archive.read("snapshot.json"))), "print_images");
+    const images = pyGet(jsonLoads(archive.read("snapshot.json")), "print_images");
     if (!Array.isArray(images)) return [];
     return (images as unknown[]).flatMap((entry): unknown[] => {
       if (isDict(entry) && typeof entry.role === "string" && typeof entry.data === "string") {
@@ -326,7 +328,7 @@ export class ContributionQueue {
     const payload = ContributionQueue.encode(
       prepared, display, origin, printImages ?? await this.printImages(server, id));
     const digest = await sha(payload);
-    const original = Number(dictGet(dictGet(display, "attribution", {}), "relationship") === "original");
+    const original = Number(pyGet(pyGet(display, "attribution", {}), "relationship") === "original");
     await this.transaction("write", async (db) => {
       const jobs = await db.allJobs();
       const usage = jobs.reduce((total, job) => total + (job.id === id ? 0 : job.snapshot_bytes ?? 0), 0);
@@ -391,7 +393,7 @@ export class ContributionQueue {
       const grant = await db.grant(job.server);
       const enabled = grant !== undefined && grant.enabled === 1 && grant.account === job.account &&
         grant.consent_version === CONSENT_VERSION;
-      const receipt = truthy(options.receipt) ? pyJsonDumps(options.receipt) : null;
+      const receipt = pyBool(options.receipt) ? pyJsonDumps(options.receipt) : null;
       const state = receipt !== null ? "received"
         : options.retryable ? (enabled ? "queued" : "paused") : "needs_review";
       if (receipt !== null) await db.deleteSnapshot(id);

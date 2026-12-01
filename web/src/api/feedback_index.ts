@@ -3,10 +3,9 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Difference: if the ticket contains a web engine log instead of Python logs, `index.md` says so.
+import { pyBool, pyGet, pyRepr, pyStr, pyStrip } from "../lib/py_builtins";
 import { PyFloat } from "../lib/python_json";
-import {
-  type PyDict, dictGet, errorMessage, errorName, isDict, pyRepr, pyStr, strip, truthy,
-} from "./feedback_python";
+import { type PyDict, errorMessage, errorName, isDict } from "./feedback_python";
 import { getLogger } from "./structured_logging";
 
 const log = getLogger("api.feedback_index");
@@ -27,19 +26,13 @@ function safeStr(value: unknown): string {
 
 /** `value or fallback`. */
 function or<T>(value: unknown, fallback: T): unknown {
-  return truthy(value) ? value : fallback;
-}
-
-/** `dict.get(key, fallback)`: null is a value. */
-function getOr(dict: unknown, key: string, fallback: unknown): unknown {
-  const value = dictGet(dict, key);
-  return value === undefined ? fallback : value;
+  return pyBool(value) ? value : fallback;
 }
 
 function replyContact(payload: PyDict): [needsReply: boolean, contact: string | null] {
   const value = or(payload.user_contact, payload.user_email);
-  const contact = typeof value === "string" ? strip(value) : "";
-  const needsReply = getOr(payload, "needs_reply", contact !== "") === true;
+  const contact = typeof value === "string" ? pyStrip(value) : "";
+  const needsReply = pyGet(payload, "needs_reply", contact !== "") === true;
   return [needsReply, needsReply && contact ? contact : null];
 }
 
@@ -83,7 +76,7 @@ function formatActionsTable(actionHistory: unknown): string {
     const { snapshot } = entry;
     const details = isDict(snapshot)
       ? ["source_version", "color_mode", "lut_name", "active_tab"]
-        .filter((key) => truthy(snapshot[key]))
+        .filter((key) => pyBool(snapshot[key]))
         .map((key) => `${key}=${pyStr(snapshot[key])}`)
         .join(" / ")
       : "";
@@ -116,7 +109,7 @@ function formatApiErrorsTable(actionHistory: unknown): string {
 }
 
 function formatAttachmentsTable(attachments: unknown): string {
-  if (!isDict(attachments) || !truthy(attachments)) return "_(no attachments)_\n";
+  if (!isDict(attachments) || !pyBool(attachments)) return "_(no attachments)_\n";
   const lines = ["| kind | status | filename | size (bytes) | detail |", "|---|---|---|---|---|"];
   const kinds = [
     "original_image", "final_artifact", "lut", "materials_bundle", "screenshot", "session_data", "backend_logs",
@@ -130,7 +123,7 @@ function formatAttachmentsTable(attachments: unknown): string {
     const size = or(entry.size_bytes, entry.compressed_size_bytes);
     const details: string[] = [];
     const add = (label: string, value: unknown) => {
-      if (truthy(value)) details.push(`${label}=${pyStr(value)}`);
+      if (pyBool(value)) details.push(`${label}=${pyStr(value)}`);
     };
     if (kind === "original_image") {
       add("capture", entry.capture_source);
@@ -145,7 +138,7 @@ function formatAttachmentsTable(attachments: unknown): string {
       add("dirs", asList(entry.included_dirs).length);
     }
     if (kind === "backend_logs" && isDict(entry) && entry.log_source === "web_engine") add("note", entry.description);
-    if (truthy(entry.error_type) || truthy(entry.error_message)) {
+    if (pyBool(entry.error_type) || pyBool(entry.error_message)) {
       details.push(
         `error=${pyStr(or(entry.error_type, "AttachmentError"))}: ` +
           pyStr(or(entry.error_message, "Attachment failed")),
@@ -158,8 +151,8 @@ function formatAttachmentsTable(attachments: unknown): string {
   }
   for (const entry of or(attachments.source_files, []) as unknown[]) {
     lines.push(
-      `| source_file | ${safeStr(dictGet(entry, "status"))} | ${safeStr(dictGet(entry, "filename"))} | ` +
-        `${safeStr(dictGet(entry, "size_bytes"))} | ${safeStr(dictGet(entry, "original_filename"))} |`,
+      `| source_file | ${safeStr(pyGet(entry, "status"))} | ${safeStr(pyGet(entry, "filename"))} | ` +
+        `${safeStr(pyGet(entry, "size_bytes"))} | ${safeStr(pyGet(entry, "original_filename"))} |`,
     );
   }
   return `${lines.join("\n")}\n`;
@@ -171,7 +164,7 @@ function reproductionSuggestion(ticketId: string, context: PyDict): string[] {
   if (lastError) {
     const error = isDict(lastError.error) ? lastError.error : {};
     const statusCode = error.status_code ?? null;
-    if (truthy(error.path) && statusCode !== null) {
+    if (pyBool(error.path) && statusCode !== null) {
       lines.push(
         `最后一次 API 错误在 \`${pyStr(error.path)}\` (${pyStr(statusCode)})，从此处开始调试。` +
           ` / Last API error at \`${pyStr(error.path)}\` (${pyStr(statusCode)}) — start debugging there.`,
@@ -219,12 +212,12 @@ const INDEX_TOGGLE_GROUPS = [
 
 function formatAdvancedParamsSection(context: PyDict): string {
   const params = context.advanced_params;
-  if (!isDict(params) || !truthy(params)) return ADVANCED_PARAMS_FALLBACK_MD;
+  if (!isDict(params) || !pyBool(params)) return ADVANCED_PARAMS_FALLBACK_MD;
   const lines = ["## Advanced Generation Parameters", ""];
 
   const dimensions = isDict(params.dimensions) ? params.dimensions : {};
-  const dimension = (key: string) => getOr(dimensions, key, MISSING);
-  const backing = getOr(dimensions, "base_spacer_thick", dimension("spacer_thick"));
+  const dimension = (key: string) => pyGet(dimensions, key, MISSING);
+  const backing = pyGet(dimensions, "base_spacer_thick", dimension("spacer_thick"));
   lines.push(
     `- Dimensions: ${safeStr(dimension("target_width_mm"))} × ${safeStr(dimension("target_height_mm"))} mm`,
     `- Backing: ${safeStr(backing)} mm / ${safeStr(dimension("backing_infill_density_percent"))}% infill`,
@@ -235,7 +228,7 @@ function formatAdvancedParamsSection(context: PyDict): string {
     `- structure_mode: ${safeStr(generation.structure_mode)}`,
     `- modeling_mode: ${safeStr(generation.modeling_mode)}`,
     `- svg_pixels_per_mm: ${safeStr(generation.svg_pixels_per_mm)}`,
-    `- enable_wipe_tower_auto_placement: ${safeStr(getOr(generation, "enable_wipe_tower_auto_placement", MISSING))}`,
+    `- enable_wipe_tower_auto_placement: ${safeStr(pyGet(generation, "enable_wipe_tower_auto_placement", MISSING))}`,
   );
   for (const field of [
     "svg_hole_compensation_enabled", "svg_hole_max_area_mm2", "svg_hole_max_width_mm", "backing_output",
@@ -253,7 +246,7 @@ function formatAdvancedParamsSection(context: PyDict): string {
   }
 
   const { coating } = params;
-  if (isDict(coating) && truthy(coating.enable_coating)) {
+  if (isDict(coating) && pyBool(coating.enable_coating)) {
     lines.push("- coating_material: automatic (source material type; mixed defaults to PLA)");
     const reference = coating.coating_material;
     if (isDict(reference)) {
@@ -262,7 +255,7 @@ function formatAdvancedParamsSection(context: PyDict): string {
   }
 
   const replacement = isDict(params.color_replacement) ? params.color_replacement : {};
-  lines.push(`- spatial_edit_count: ${safeStr(getOr(replacement, "spatial_edit_count", MISSING))}`);
+  lines.push(`- spatial_edit_count: ${safeStr(pyGet(replacement, "spatial_edit_count", MISSING))}`);
   return `${lines.join("\n")}\n`;
 }
 
@@ -293,10 +286,10 @@ const SUMMARY_TOGGLE_CHECKS = [
 
 function formatAdvancedParamsSummaryLine(context: PyDict): string {
   const params = context.advanced_params;
-  if (!isDict(params) || truthy(params._size_trimmed)) return ADVANCED_PARAMS_FALLBACK_SUMMARY;
+  if (!isDict(params) || pyBool(params._size_trimmed)) return ADVANCED_PARAMS_FALLBACK_SUMMARY;
   const dimensions = isDict(params.dimensions) ? params.dimensions : {};
-  const dimension = (key: string) => getOr(dimensions, key, "?");
-  const backing = getOr(dimensions, "base_spacer_thick", dimension("spacer_thick"));
+  const dimension = (key: string) => pyGet(dimensions, key, "?");
+  const backing = pyGet(dimensions, "base_spacer_thick", dimension("spacer_thick"));
   const labels = SUMMARY_TOGGLE_CHECKS
     .filter(([group, toggle]) => {
       const values = params[group];
@@ -336,7 +329,7 @@ function formatWorkshopSummary(context: PyDict): string {
 
 /** `str.rstrip()` for the generated sections. */
 function rstrip(text: string): string {
-  const stripped = strip(`x${text}`);
+  const stripped = pyStrip(`x${text}`);
   return stripped.slice(1);
 }
 
@@ -366,11 +359,11 @@ export function generateIndexMarkdown(ticketId: string, payload: PyDict): string
   const context = or(payload.context, {}) as PyDict;
   const attachments = or(payload.attachments, {});
   const [needsReply, contact] = replyContact(payload);
-  const snapshotLines = SNAPSHOT_FIELDS.map((key) => `- ${key}: ${safeStr(dictGet(context, key))}`);
+  const snapshotLines = SNAPSHOT_FIELDS.map((key) => `- ${key}: ${safeStr(pyGet(context, key))}`);
   const sessionLines = asList(context.session_history).slice(0, 5).filter(isDict).map((entry) =>
-    `- ${pyStr(getOr(entry, "workstream", "unknown"))}: ` +
-      `${pyStr(getOr(entry, "session_id", "(missing)"))} ` +
-      `(last_seen_at=${pyStr(getOr(entry, "last_seen_at", "?"))})`);
+    `- ${pyStr(pyGet(entry, "workstream", "unknown"))}: ` +
+      `${pyStr(pyGet(entry, "session_id", "(missing)"))} ` +
+      `(last_seen_at=${pyStr(pyGet(entry, "last_seen_at", "?"))})`);
   const workshop = formatWorkshopSection(context);
   const apiErrors = formatApiErrorsTable(context.action_history);
   const logs = isDict(attachments) ? attachments.backend_logs : undefined;
@@ -430,7 +423,7 @@ const onOff = (value: unknown): string => (value === true ? "开启" : value ===
 /** Render `summary.txt`, a short Chinese summary. */
 export function generateSummaryText(ticketId: string, payload: PyDict): string {
   const context = or(payload.context, {}) as PyDict;
-  const text = (key: string, fallback: string): string => pyStr(or(dictGet(context, key), fallback));
+  const text = (key: string, fallback: string): string => pyStr(or(pyGet(context, key), fallback));
   const [needsReply, contact] = replyContact(payload);
   const replyDetails = `需要回复：${needsReply ? "是" : "否"}${contact ? `。联系方式：${contact}` : ""}`;
   const sourceVersion = text("source_version", "legacy");
@@ -442,17 +435,17 @@ export function generateSummaryText(ticketId: string, payload: PyDict): string {
     : renderer === "segmented" ? "分段模型"
       : renderer === null ? "(未记录)" : "(未知)";
   let rendererLine = `矢量预览：${preference}；当前轻量模型：${rendererLabel}。`;
-  if (truthy(context.vector_preview_fallback_reason)) {
+  if (pyBool(context.vector_preview_fallback_reason)) {
     rendererLine += ` 回退原因：${pyStr(context.vector_preview_fallback_reason)}。`;
   }
 
   const actionHistory = or(context.action_history, []);
   const actions = asList(actionHistory).slice(-5).filter(isDict)
-    .map((entry) => `${formatTimestampMs(entry.timestamp)} ${pyStr(getOr(entry, "action_type", "?"))}`);
+    .map((entry) => `${formatTimestampMs(entry.timestamp)} ${pyStr(pyGet(entry, "action_type", "?"))}`);
   const errors = collectApiErrors(actionHistory).slice(-3).map((entry) => {
     const error = or(entry.error, {});
-    return `${formatTimestampMs(entry.timestamp)} ${pyStr(getOr(error, "path", "?"))} ` +
-      `(${pyStr(getOr(error, "status_code", "?"))})`;
+    return `${formatTimestampMs(entry.timestamp)} ${pyStr(pyGet(error, "path", "?"))} ` +
+      `(${pyStr(pyGet(error, "status_code", "?"))})`;
   });
 
   const attachments = or(payload.attachments, {});
@@ -460,19 +453,19 @@ export function generateSummaryText(ticketId: string, payload: PyDict): string {
   for (const kind of [
     "original_image", "final_artifact", "lut", "materials_bundle", "session_data", "backend_logs",
   ]) {
-    const entry = dictGet(attachments, kind);
+    const entry = pyGet(attachments, kind);
     if (!isDict(entry)) continue;
     const detail = kind === "original_image"
       ? `（来源=${pyStr(or(entry.capture_source, "(无)"))}，直接上传=${pyStr(or(entry.direct_upload_status, "(未知)"))}）`
       : "";
     attachmentLines.push(
-      `- ${kind}: ${pyStr(getOr(entry, "status", "unknown"))} → ${pyStr(or(entry.filename, "(无)"))}${detail}`,
+      `- ${kind}: ${pyStr(pyGet(entry, "status", "unknown"))} → ${pyStr(or(entry.filename, "(无)"))}${detail}`,
     );
   }
-  for (const entry of or(dictGet(attachments, "source_files"), []) as unknown[]) {
+  for (const entry of or(pyGet(attachments, "source_files"), []) as unknown[]) {
     attachmentLines.push(
-      `- source_file: ${pyStr(dictGet(entry, "status"))} → ${pyStr(dictGet(entry, "filename"))} ` +
-        `（原名=${pyStr(dictGet(entry, "original_filename"))}）`,
+      `- source_file: ${pyStr(pyGet(entry, "status"))} → ${pyStr(pyGet(entry, "filename"))} ` +
+        `（原名=${pyStr(pyGet(entry, "original_filename"))}）`,
     );
   }
 
@@ -495,7 +488,7 @@ export function generateSummaryText(ticketId: string, payload: PyDict): string {
     () => formatAdvancedParamsSummaryLine(context), ADVANCED_PARAMS_FALLBACK_SUMMARY,
     "Advanced params summary rendering failed.", "summary_text",
   );
-  if (truthy(context.custom_3mf_template_id)) {
+  if (pyBool(context.custom_3mf_template_id)) {
     advancedLine += ` 3MF template: ${safeStr(context.custom_3mf_template_id)}.`;
   }
   const workshopLine = formatWorkshopSummary(context);

@@ -16,8 +16,9 @@ import { type EngineRequest, HTTPException, type HttpResponse, jsonResponse } fr
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { ContributionStorageError } from "../../core/contribution_queue";
-import { type Dict, dictGet, isDict, iterate, strip, toPlain, truthy } from "../../core/python_dict";
-import { urlsplit } from "../../core/urlsplit";
+import { type Dict, isDict, toPlain } from "../../core/python_dict";
+import { pyBool, pyGet, pyIterate, pyStrip } from "../../lib/py_builtins";
+import { urlsplit } from "../../lib/python_url";
 import { normalizeAttribution } from "../../core/resource_attribution";
 import { type PreparedContribution, type ResourceKind, prepareContribution } from "../../core/resource_contribution";
 import { getPrintPhotoCodec, initPrintPhotoCodec } from "../print_photo_codec";
@@ -94,7 +95,7 @@ const Product = t.model("Product", {
       throw new ValueError("Regional product names must contain at most 200 characters.");
     }
     return Object.fromEntries(
-      Object.entries(value).map(([key, name]) => [key, strip(name)]).filter(([, name]) => name !== ""));
+      Object.entries(value).map(([key, name]) => [key, pyStrip(name)]).filter(([, name]) => name !== ""));
   }).default(() => ({})),
 }, STRICT);
 type Product = t.Infer<typeof Product>;
@@ -224,7 +225,7 @@ const ContributionRequest = ResourceSelection.extend("ContributionRequest", {
   attribution: t.dict(t.any()).after((value) => {
     // The original installed reference is attached by the backend below.
     // Validate fields after that attachment so it can replace a source URL.
-    const relationship = dictGet(value, "relationship");
+    const relationship = pyGet(value, "relationship");
     if (typeof relationship !== "string" || !["original", "adapted", "redistributed"].includes(relationship)) {
       throw new ValueError("Choose the origin of this calibration.");
     }
@@ -285,11 +286,11 @@ router.post("/prepare-revision", { dependencies, body: PrepareRevisionRequest },
 }));
 
 function revisionOrigin(display: Dict): Dict | null {
-  const prior = dictGet(display, "attribution");
-  if (!truthy(prior) || dictGet(prior, "relationship") === "original") return null;
+  const prior = pyGet(display, "attribution");
+  if (!pyBool(prior) || pyGet(prior, "relationship") === "original") return null;
   return {
-    reference: dictGet(prior, "source"), modified: dictGet(prior, "relationship") === "adapted",
-    original_author: dictGet(prior, "original_author", ""), rights_basis: dictGet(prior, "rights_basis", ""),
+    reference: pyGet(prior, "source"), modified: pyGet(prior, "relationship") === "adapted",
+    original_author: pyGet(prior, "original_author", ""), rights_basis: pyGet(prior, "rights_basis", ""),
   };
 }
 
@@ -327,7 +328,7 @@ async function selectContribution(
 }
 
 function lutDisplay(request: ContributionRequest, prepared: PreparedContribution): Dict {
-  const slots = iterate(dictGet(prepared.display, "filaments", [])) as Dict[];
+  const slots = pyIterate(pyGet(prepared.display, "filaments", [])) as Dict[];
   if (slots.length === 0 || request.filaments.length !== slots.length) {
     throw new HTTPException(422, "Keep every LUT filament channel in its original order.");
   }
@@ -357,10 +358,10 @@ async function submit(request: ContributionRequest): Promise<Dict> {
     throw new HTTPException(409, "The local resource changed. Reopen the contribution form.");
   }
   let attribution: Dict = { ...request.attribution };
-  if (origin && truthy(origin)) {
+  if (origin && pyBool(origin)) {
     const reference = origin.reference as { kind: ResourceKind; resource_id: string; revision_id: string; content_hash: string };
     if (attribution.relationship === "original") {
-      if (request.revision || request.queue_id || !truthy(reference) ||
+      if (request.revision || request.queue_id || !pyBool(reference) ||
           !await connection.ownsOriginalSource({ ...reference, account_id: request.account_id })) {
         throw new HTTPException(422, "This resource has a public source. Preserve its original attribution.");
       }
@@ -368,7 +369,7 @@ async function submit(request: ContributionRequest): Promise<Dict> {
         throw new HTTPException(422, "An original public contribution can only update its own resource.");
       }
       prepared.resource_id = reference.resource_id;
-    } else if (truthy(reference)) {
+    } else if (pyBool(reference)) {
       attribution.source = reference;
     }
   }
@@ -407,7 +408,7 @@ async function submit(request: ContributionRequest): Promise<Dict> {
     await connection.lock.run(async (held) => {
       const field = kind === "materials" ? "material_id" : "lut_id";
       const target = (await connection.history(held)).find((row) =>
-        row.kind === kind && dictGet(row, field) === request.updates_resource_id);
+        row.kind === kind && pyGet(row, field) === request.updates_resource_id);
       if (!target) throw new HTTPException(404, "The selected resource does not belong to the connected account.");
       if (!Object.hasOwn(target, "revision_id")) throw new KeyError("revision_id");
       await connection.ownedRevision(kind, target[field], target.revision_id, request.account_id, held);
@@ -420,7 +421,7 @@ async function submit(request: ContributionRequest): Promise<Dict> {
 }
 
 function requireVerifiedEmail(status: Dict): void {
-  if (!truthy(dictGet(status, "email_verified"))) {
+  if (!pyBool(pyGet(status, "email_verified"))) {
     throw new HTTPException(403, "Verify your email in the material library first.");
   }
 }
@@ -484,7 +485,7 @@ router.post("/queue/{job_id}", { dependencies, body: QueueAction }, ({ body, pat
   if (body.action === "retry") {
     const { row } = await queue.snapshot(server, path.job_id);
     const status = await connection.status();
-    if (status.state !== "connected" || !truthy(dictGet(status, "email_verified")) ||
+    if (status.state !== "connected" || !pyBool(pyGet(status, "email_verified")) ||
         status.subject !== row.account || body.account_id !== row.account) {
       throw new HTTPException(409, "Reconnect and verify the original contribution account.");
     }

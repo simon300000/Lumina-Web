@@ -4,7 +4,7 @@
 
 import { ValueError } from "../engine/errors";
 import { getEnv } from "./environ";
-import { parseInteger } from "./feedback_python";
+import { pyInt } from "../lib/py_builtins";
 import { getLogger } from "./structured_logging";
 
 const log = getLogger("api.feedback_config");
@@ -27,7 +27,8 @@ function parseNonnegativeInt(envName: string, defaultValue: number, purpose: str
   if (raw === undefined) return defaultValue;
   let parsed: number | bigint;
   try {
-    parsed = parseInteger(raw);
+    const value = pyInt(raw);
+    parsed = Number.isSafeInteger(Number(value)) ? Number(value) : value;
   } catch (error) {
     if (!(error instanceof ValueError)) throw error;
     log.warning(`Invalid integer for ${envName}; falling back to default ${defaultValue}.`, {

@@ -4,13 +4,13 @@
 
 /** Prepare selected local calibration data for the existing Registry intake. */
 import {
-  AttributeError, BadZipFile, EOFError, FileNotFoundError, KeyError, NotImplementedError, PyTypeError,
-  RuntimeError, UnicodeDecodeError, UnicodeEncodeError, ValueError, ZlibError
+  AttributeError, FileNotFoundError, KeyError, PyTypeError, UnicodeDecodeError, UnicodeEncodeError, ValueError,
 } from "../engine/errors";
 import { getUserFile } from "../engine/user_files";
+import { pyBool, pyGet, pyGetItem, pyStr } from "../lib/py_builtins";
 import { type JsonValue, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
 import { ZipReader, writeZip } from "../lib/zip";
-import { type Dict, dictGet, getItem, isDict, isNonBlankString, pyStr, toPlain, truthy, unpack } from "./python_dict";
+import { type Dict, isDict, isNonBlankString, toPlain, unpack } from "./python_dict";
 import { contributionDeps as library } from "./resource_contribution_deps";
 
 export type ResourceKind = "materials" | "luts";
@@ -75,24 +75,6 @@ export function jsonLoads(bytes: Uint8Array): JsonValue {
 export async function sha(value: Bytes): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", value));
   return [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-/** The shared ZIP code reports some errors with a Python class name. Change them to our error classes. */
-export function withZipErrors<T>(fn: () => T): T {
-  try {
-    return fn();
-  } catch (error) {
-    const { pyType, message } = error as { pyType?: string; message: string };
-    switch (pyType) {
-      case "BadZipFile": throw new BadZipFile(message);
-      case "KeyError": throw new KeyError(message);
-      case "RuntimeError": throw new RuntimeError(message);
-      case "NotImplementedError": throw new NotImplementedError(message);
-      case "EOFError": throw new EOFError(message);
-      case "error": throw new ZlibError(message);
-      default: throw error;
-    }
-  }
 }
 
 /** A `ZIP_STORED` archive like `ZipFile.writestr` creates, with the current local time. */
@@ -165,10 +147,10 @@ async function prepareMaterial(key: string): Promise<PreparedContribution> {
     ...await library.measuredGradientPreview(archive),
   };
   const picker = await library.pickerMetadataFromArchive(archive, {
-    material_name: getItem(display, "material_name"), relative_directory_name: key,
+    material_name: pyGetItem(display, "material_name"), relative_directory_name: key,
   });
-  const materialType = dictGet(picker, "material_type");
-  display.material_type = truthy(materialType) ? materialType : dictGet(display, "material_type", "");
+  const materialType = pyGet(picker, "material_type");
+  display.material_type = pyBool(materialType) ? materialType : pyGet(display, "material_type", "");
   // Only distribution data: no source photos, local paths, verification history or usage.
   const publicArchive: Dict = {
     ...pick(archive, [
@@ -179,17 +161,17 @@ async function prepareMaterial(key: string): Promise<PreparedContribution> {
   };
   const publicParams: Dict = {
     ...pick(params, ["param_type", "parameters", "fitted_substrates", "validation"]),
-    meta: pick(dictGet(params, "meta", {}) as Dict, [
+    meta: pick(pyGet(params, "meta", {}) as Dict, [
       "schema_version", "generated_at", "workflow", "image_source", "verification_count", "aggregation_method",
     ]),
     // Geometry is needed to reproduce model previews; file provenance is not.
-    source: { spec: dictGet(dictGet(params, "source", {}), "spec", {}) },
+    source: { spec: pyGet(pyGet(params, "source", {}), "spec", {}) },
   };
   const separator = new Uint8Array(1);
   const fingerprint = await sha(new Uint8Array(await new Blob([archiveBytes, separator, paramsBytes]).arrayBuffer()));
   return new PreparedContribution("materials", key, fingerprint, display, {
-    material_schema_version: pyStr(dictGet(archive, "schema_version", "1.1")),
-    layer_height_mm: dictGet(dictGet(archive, "material_summary", {}), "layer_height_mm"),
+    material_schema_version: pyStr(pyGet(archive, "schema_version", "1.1")),
+    layer_height_mm: pyGet(pyGet(archive, "material_summary", {}), "layer_height_mm"),
   }, new Map([
     ["material.json", jsonBytes(publicArchive)],
     ["stage_A_parameters.json", jsonBytes(publicParams)],
@@ -209,7 +191,7 @@ async function prepareLut(key: string): Promise<PreparedContribution> {
   };
   // Product metadata is indexed by the actual zero-based channel. Never infer
   // channel order from a product name or from the order of metadata records.
-  const slots = dictGet(display, "filaments", []) as Dict[];
+  const slots = pyGet(display, "filaments", []) as Dict[];
   // As in Python, 1.0 is not a valid slot.
   const numbers = new Set(slots.map((row) => row.slot).filter((slot) => Number.isInteger(slot)));
   const count = metadata.palette.length;
@@ -218,11 +200,11 @@ async function prepareLut(key: string): Promise<PreparedContribution> {
   const bySlot = new Map(complete ? slots.map((row) => [row.slot as number, row]) : []);
   display.filaments = metadata.palette.map((entry, index) => {
     const row = bySlot.get(index) ?? {};
-    const colorName = dictGet(row, "color_name");
+    const colorName = pyGet(row, "color_name");
     return {
       ...row,
       slot: index,
-      color_name: truthy(colorName) ? colorName : entry.color_name || entry.color,
+      color_name: pyBool(colorName) ? colorName : entry.color_name || entry.color,
       ...(entry.hex_color ? { color_hex: entry.hex_color } : {}),
     };
   });
@@ -242,9 +224,9 @@ export function prepareContribution(kind: ResourceKind, key: string): Promise<Pr
 /** Preserve declared terms; the new agreement applies only to declared originals. */
 export function withContributionLicense(prepared: PreparedContribution, display: Dict): Dict {
   const { license: declared, ...result } = display;
-  let license: unknown = [dictGet(prepared.display, "license"), declared].find(isNonBlankString);
-  const attribution = dictGet(display, "attribution");
-  if (!license && truthy(attribution) && dictGet(attribution, "relationship") === "original") license = DATA_LICENSE_ID;
+  let license: unknown = [pyGet(prepared.display, "license"), declared].find(isNonBlankString);
+  const attribution = pyGet(display, "attribution");
+  if (!license && pyBool(attribution) && pyGet(attribution, "relationship") === "original") license = DATA_LICENSE_ID;
   return license ? { ...result, license } : result;
 }
 
@@ -280,7 +262,7 @@ export async function contributionPackage(
   }
   const contentHash = isMaterial
     ? await library.materialContentHashFromFileRecords(records)
-    : `sha256:${getItem(records[0], "sha256") as string}`;
+    : `sha256:${pyGetItem(records[0], "sha256") as string}`;
   // A corrected public description can form a new revision of the same calibration.
   const revisionId = `rev_${(await sha(jsonBytes({ content: contentHash, display }))).slice(0, 26)}`;
   const item: Dict = {
@@ -309,8 +291,8 @@ export async function prepareOwnedRevision(
 ): Promise<PreparedContribution> {
   if (payload.length > MAX_FILE_BYTES) throw new ValueError("The selected revision exceeds the contribution limit.");
   const isMaterial = kind === "materials";
-  const archive = withZipErrors(() => new ZipReader(payload));
-  const read = (name: string) => withZipErrors(() => archive.read(name)).slice();
+  const archive = new ZipReader(payload);
+  const read = (name: string) => archive.read(name).slice();
   if (archive.entries.length > 20 || archive.entries.reduce((total, entry) => total + entry.size, 0) > MAX_FILE_BYTES) {
     throw new ValueError("The selected revision exceeds the contribution limit.");
   }
@@ -319,13 +301,13 @@ export async function prepareOwnedRevision(
   }
   const manifest = jsonLoads(read(isMaterial ? "lumina_material_bundle.json" : "lumina_lut_bundle.json"));
   if (!isDict(manifest)) throw new ValueError("Invalid revision manifest.");
-  const packages = dictGet(manifest, "packages");
+  const packages = pyGet(manifest, "packages");
   if (isMaterial && (!Array.isArray(packages) || packages.length !== 1)) {
     throw new ValueError("Select a single material revision.");
   }
   const item = isMaterial ? (packages as unknown[])[0] : manifest;
   if (!isDict(item) || !Array.isArray(item.files)) throw new ValueError("Invalid revision files.");
-  if (dictGet(item, isMaterial ? "material_id" : "lut_id") !== resourceId || dictGet(item, "revision_id") !== revisionId) {
+  if (pyGet(item, isMaterial ? "material_id" : "lut_id") !== resourceId || pyGet(item, "revision_id") !== revisionId) {
     throw new ValueError("The server revision identity changed. Refresh your submissions.");
   }
   const files = new Map<string, Bytes>();
@@ -340,14 +322,14 @@ export async function prepareOwnedRevision(
       throw new ValueError("Invalid revision file path.");
     }
     const data = read(record.path);
-    const size = toPlain(getItem(record, "bytes"));
+    const size = toPlain(pyGetItem(record, "bytes"));
     const matches = data.length === (typeof size === "boolean" ? Number(size) : size);
     if (!matches || await sha(data) !== record.sha256.replace(/^sha256:/, "")) {
       throw new ValueError("The revision file failed its integrity check.");
     }
     let name: string | undefined;
     if (isMaterial) {
-      const role = getItem(record, "role");
+      const role = pyGetItem(record, "role");
       if (role !== null && typeof role === "object" && !(role instanceof PyFloat)) {
         throw new PyTypeError(`unhashable type: '${Array.isArray(role) ? "list" : "dict"}'`);
       }
@@ -359,7 +341,7 @@ export async function prepareOwnedRevision(
     files.set(name, data);
   }
   if (files.size !== (isMaterial ? roles.size : 1)) throw new ValueError("Incomplete revision files.");
-  const compatibility = dictGet(item, "compatibility");
+  const compatibility = pyGet(item, "compatibility");
   return new PreparedContribution(
     kind, `revision:${resourceId}:${revisionId}`, await sha(payload), { ...unpack(display) },
     isDict(compatibility) ? compatibility : {}, files, resourceId,

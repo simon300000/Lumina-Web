@@ -106,8 +106,7 @@ export function deserializeError(data: SerializedError): Error {
   return error;
 }
 
-/** Python `repr(str)`. */
-export function reprString(value: string): string {
+function reprString(value: string): string {
   const quote = value.includes("'") && !value.includes('"') ? '"' : "'";
   let text = "";
   for (const char of value) {

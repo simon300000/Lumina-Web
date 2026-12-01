@@ -9,10 +9,11 @@ import { FileNotFoundError, OSError } from "../engine/errors";
 import { listLargeFiles, readLargeFile } from "../engine/large_files";
 import { holdFile, readFile } from "../engine/storage";
 import { getUserFile } from "../engine/user_files";
+import { pyBool } from "../lib/py_builtins";
 import { compareCodePoints, pyJsonDumps } from "../lib/python_json";
 import { workerPool } from "./dependencies";
 import {
-  type PyDict, asOSError, comparePaths, errorMessage, errorName, isDict, pathName, pathSuffix, truthy,
+  type PyDict, asOSError, comparePaths, errorMessage, errorName, isDict, pathName, pathSuffix,
 } from "./feedback_python";
 import type { TicketDir } from "./feedback_ticket_store";
 import type { FileEntry, FileRegistry } from "./file_registry";
@@ -138,7 +139,7 @@ class SessionCapture {
     for (const entry of (context.session_history ?? []) as unknown[]) {
       if (isDict(entry) && typeof entry.session_id === "string") sessionIds.add(entry.session_id);
     }
-    const fileIds = new Set(strings(truthy(context.source_file_ids) ? context.source_file_ids : []));
+    const fileIds = new Set(strings(pyBool(context.source_file_ids) ? context.source_file_ids : []));
     for (const value of strings(context)) {
       if (value.startsWith("/api/files/")) fileIds.add(value.slice("/api/files/".length).split("?", 1)[0]);
     }

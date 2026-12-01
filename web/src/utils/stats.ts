@@ -9,6 +9,7 @@
 // of a server, which do not exist here, and nothing in the API calls them (`/api/system/clear-cache` has its
 // own implementation in `api/routers/system.ts`).
 import { transaction } from "../engine/db";
+import { pyIntNumber } from "../lib/py_builtins";
 
 /** Where `Stats._file` was: `OUTPUT_DIR/lumina_stats.txt`. */
 export const STATS_KEY = "output/lumina_stats.txt";
@@ -16,12 +17,6 @@ export const STATS_KEY = "output/lumina_stats.txt";
 type Counts = Record<string, number>;
 
 const DEFAULTS = (): Counts => ({ calibrations: 0, extractions: 0, conversions: 0 });
-
-/** Python `int(text)` for the values this file can hold; throws like Python for anything else. */
-function pyInt(text: string): number {
-  if (!/^\s*[+-]?\d+(_\d+)*\s*$/.test(text)) throw new Error(`invalid literal for int() with base 10: ${text}`);
-  return Number(text.replaceAll("_", "").trim());
-}
 
 /** `Stats._load`: any problem gives the default counts. */
 function parse(text: unknown): Counts {
@@ -32,7 +27,7 @@ function parse(text: unknown): Counts {
     for (const line of text.match(/[^\n]*\n|[^\n]+/g) ?? []) {
       if (!line.includes(":")) continue;
       const parts = line.split(":");
-      result[parts[0]] = pyInt(parts[1]);
+      result[parts[0]] = pyIntNumber(parts[1]);
     }
     return result;
   } catch {

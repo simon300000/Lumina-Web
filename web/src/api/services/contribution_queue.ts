@@ -6,7 +6,8 @@
 import { tryLock } from "../../engine/db";
 import { KeyError, OSError, PyTypeError, ValueError } from "../../engine/errors";
 import { ContributionQueue, ContributionStorageError } from "../../core/contribution_queue";
-import { type Dict, dictGet, isDict, truthy } from "../../core/python_dict";
+import { type Dict, isDict } from "../../core/python_dict";
+import { pyBool, pyGet } from "../../lib/py_builtins";
 import { type ResourceKind, prepareContribution } from "../../core/resource_contribution";
 import { getLogger } from "../structured_logging";
 import { localResourceOrigin, preserveOriginLicense } from "./resource_activity";
@@ -85,13 +86,13 @@ export async function captureCalibration(
     let detailsReady = !origin && newCalibration;
     if (detailsReady) display.attribution = { relationship: "original" };
     if (kind === "materials") {
-      detailsReady &&= truthy(dictGet(display, "brand")) && truthy(dictGet(display, "material_type"));
+      detailsReady &&= pyBool(pyGet(display, "brand")) && pyBool(pyGet(display, "material_type"));
     } else {
-      const slots = dictGet(display, "filaments", []) as Dict[];
+      const slots = pyGet(display, "filaments", []) as Dict[];
       // Extraction records a whole-board brand/material. A mixed-board
       // calibration needs explicit per-channel details before publication.
       detailsReady &&= slots.length > 0 && slots.every((row) =>
-        ["brand", "material_type", "color_name"].every((field) => truthy(dictGet(row, field))));
+        ["brand", "material_type", "color_name"].every((field) => pyBool(pyGet(row, field))));
     }
     const ready = detailsReady && printImagesReady(kind, printImages);
     const reason = ready ? "" : detailsReady ? "print_photo" : "details";
@@ -119,7 +120,7 @@ export async function processOne(): Promise<void> {
     const status = await connection.status(held);
     if (status.state !== "connected") return;
     const account = status.subject as string;
-    if (!truthy(dictGet(status, "email_verified"))) return;
+    if (!pyBool(pyGet(status, "email_verified"))) return;
     const id = await queue.claim(server, account);
     if (!id) return;
     try {

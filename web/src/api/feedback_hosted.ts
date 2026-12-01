@@ -10,15 +10,14 @@
 // - `fetch` reports every network error, including a failed CORS check, as `ConnectError`, and every timeout as
 //   `TimeoutException`. httpx has more specific names.
 // - Time limits are NOT the same as upstream's: see `timeLimits`.
-import { KeyError, OSError, OverflowError, PyTypeError, ValueError } from "../engine/errors";
-import { PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
+import { KeyError, OSError, PyTypeError, ValueError } from "../engine/errors";
+import { pyBool, pyFloatFromString, pyGet, pyGetItem, pyIntNumber, pyStr, pyStrip } from "../lib/py_builtins";
+import { pyJsonDumps, pyJsonLoads } from "../lib/python_json";
 import { workerPool } from "./dependencies";
 import { getEnv } from "./environ";
 import { HostedSubmissionError } from "./feedback_errors";
 import { multipartBody } from "./feedback_files";
-import {
-  type PyDict, asOSError, comparePaths, dictGet, isDict, parseFloatText, parseInteger, pathStem, pyStr, strip, truthy,
-} from "./feedback_python";
+import { type PyDict, asOSError, comparePaths, isDict, pathStem } from "./feedback_python";
 import { sha256Hex } from "./feedback_sha256";
 import type { TicketDir } from "./feedback_ticket_store";
 import { formatUtc } from "./feedback_time";
@@ -64,8 +63,8 @@ export interface TicketBundle {
 /** The server's base URL, or null if uploads are disabled. */
 export function feedbackServerUrl(): string | null {
   const raw = getEnv(ENV_FEEDBACK_SERVER_URL);
-  if (raw === undefined || strip(raw) === "") return DEFAULT_FEEDBACK_SERVER_URL;
-  const value = strip(raw);
+  if (raw === undefined || pyStrip(raw) === "") return DEFAULT_FEEDBACK_SERVER_URL;
+  const value = pyStrip(raw);
   if (DISABLED_VALUES.has(value.toLowerCase())) return null;
   return value.replace(/\/+$/, "");
 }
@@ -74,7 +73,7 @@ export function feedbackServerUrl(): string | null {
 export function serverTimeoutS(): number {
   let seconds: number;
   try {
-    seconds = parseFloatText(getEnv(ENV_FEEDBACK_SERVER_TIMEOUT_S) ?? "180");
+    seconds = pyFloatFromString(getEnv(ENV_FEEDBACK_SERVER_TIMEOUT_S) ?? "180");
   } catch (error) {
     if (!(error instanceof ValueError)) throw error;
     seconds = 180;
@@ -176,26 +175,6 @@ function responseJson(response: HttpxResponse): unknown {
   return pyJsonLoads(text);
 }
 
-/** `int(value)`. */
-function toInteger(value: unknown): number {
-  if (typeof value === "string") return Number(parseInteger(value));
-  if (typeof value === "boolean") return Number(value);
-  if (typeof value !== "number" && typeof value !== "bigint" && !(value instanceof PyFloat)) {
-    throw new PyTypeError("int() argument must be a string, a bytes-like object or a real number");
-  }
-  const number = Number(value);
-  if (Number.isNaN(number)) throw new ValueError("cannot convert float NaN to integer");
-  if (!Number.isFinite(number)) throw new OverflowError("cannot convert float infinity to integer");
-  return Math.trunc(number) + 0;
-}
-
-/** `value[key]`. */
-function requireItem(value: unknown, key: string): unknown {
-  if (!isDict(value)) throw new PyTypeError("object is not subscriptable with a string");
-  if (!Object.hasOwn(value, key)) throw new KeyError(key);
-  return value[key];
-}
-
 /**
  * Like httpx without `follow_redirects`: a redirect is returned and not followed. The browser hides its status
  * and body, so it then fails as an invalid answer, as upstream does.
@@ -227,8 +206,8 @@ async function requestProof(
   let bits: number;
   try {
     issued = responseJson(response);
-    challenge = pyStr(requireItem(issued, "challenge"));
-    bits = toInteger(requireItem(issued, "difficulty_bits"));
+    challenge = pyStr(pyGetItem(issued, "challenge"));
+    bits = pyIntNumber(pyGetItem(issued, "difficulty_bits"));
   } catch (error) {
     if (error instanceof ValueError || error instanceof KeyError || error instanceof PyTypeError) {
       throw new HostedSubmissionError("InvalidChallenge", "Server returned an invalid challenge.");
@@ -236,7 +215,7 @@ async function requestProof(
     throw error;
   }
   // eslint-disable-next-line no-control-regex
-  if (dictGet(issued, "algorithm") !== "sha256-leading-zero-bits" || !/^[\x00-\x7f]*$/.test(challenge)) {
+  if (pyGet(issued, "algorithm") !== "sha256-leading-zero-bits" || !/^[\x00-\x7f]*$/.test(challenge)) {
     throw new HostedSubmissionError("InvalidChallenge", "Server returned an unsupported challenge.");
   }
   const nonce = await solveProofOfWork(challenge, ticketId, bits, signal);
@@ -353,7 +332,7 @@ export async function submitTicketDirectory(
   const section: PyDict = {
     status: "disabled",
     server_status: null,
-    attempts: truthy(previous.attempts) ? toInteger(previous.attempts) : 0,
+    attempts: pyBool(previous.attempts) ? pyIntNumber(previous.attempts) : 0,
     last_attempt_at_utc: previous.last_attempt_at_utc ?? null,
     submitted_at_utc: null,
     error_type: null,
@@ -391,7 +370,7 @@ export async function submitTicketDirectory(
   }
   Object.assign(section, {
     status: "submitted",
-    server_status: pyStr(dictGet(receipt, "status")),
+    server_status: pyStr(pyGet(receipt, "status")),
     submitted_at_utc: formatUtc(new Date()),
     uploaded_attachments: bundle.files.map((file) => file.name),
   });
