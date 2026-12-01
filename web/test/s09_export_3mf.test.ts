@@ -220,10 +220,19 @@ it(`passes the same arguments to the exporter (${reference.arguments.length})`, 
       return "engine/stored";
     };
     const ctx = makeContext(item.scene, item.ctx);
-    await run(ctx, makeDependencies({}).dependencies);
-    expect({ ctx: item.ctx, arguments: received, file_name: ctx.out_filename, error: ctx.error ?? null })
-      .toEqual({ ctx: item.ctx, arguments: item.arguments, file_name: item.file_name, error: item.error });
-    expect(ctx.out_path).toBe("engine/stored");
+    let raised: any = null;
+    try {
+      await run(ctx, makeDependencies({}).dependencies);
+    } catch (error: any) {
+      if (!item.raised) throw error;
+      raised = { type: error.name, message: error.message };
+    }
+    expect({
+      ctx: item.ctx, arguments: received, file_name: ctx.out_filename ?? null, error: ctx.error ?? null, raised,
+    }).toEqual({
+      ctx: item.ctx, arguments: item.arguments, file_name: item.file_name, error: item.error, raised: item.raised,
+    });
+    if (!raised) expect(ctx.out_path).toBe("engine/stored");
   }
 });
 

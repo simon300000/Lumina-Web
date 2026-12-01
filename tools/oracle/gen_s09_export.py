@@ -396,10 +396,12 @@ for values in (
     {"backing_output": "separate_project"}, {"export_only_3mf_path": "piece.3mf", "cover_source_path": "cover"},
     {"cover_source_path": "cover", "image_path": "photo.png"}, {"cover_source_path": None, "image_path": "photo.png"},
 ):
+    captured.clear()
     execute("arguments", TWO[:1], dict(values))
     case = cases.pop()
     arguments.append({"ctx": case["ctx"], "scene": case["scene"], "arguments": dict(captured),
-                      "file_name": case["expected"].get("file_name"), "error": case["expected"]["error"]})
+                      "file_name": case["expected"].get("file_name"), "error": case["expected"]["error"],
+                      "raised": case["expected"].get("raised")})
 
 # Which errors of the exporter are caught
 raised: list[dict[str, Any]] = []
@@ -420,7 +422,7 @@ for error in (
     expected = cases.pop()["expected"]
     raised.append({
         "type": type(error).__name__, "message": str(error), "error": expected["error"], "raised": expected.get("raised"),
-        "args": [value for value in error.args if isinstance(value, (str, int))],
+        "args": [value for value in (*error.args, getattr(error, "filename", None)) if isinstance(value, (str, int))],
         "log": [line for line in expected["log"] if line[0] == "error"], "new_keys": expected["new_keys"],
     })
 s09.export_scene_with_bambu_metadata = real_exporter
