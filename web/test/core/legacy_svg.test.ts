@@ -55,6 +55,454 @@
  * Documents with text or tspan elements are never run. They are listed, counted and reported as not verified.
  * Damaged documents and deeply nested documents must give the error of upstream, and later calls must still work.
  */
-import { test } from "vitest";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { afterAll, beforeAll, expect, test, vi } from "vitest";
+import { parseSvgDocument } from "../../src/core/svg_arc_geometry.ts";
+import * as geometry from "../../src/core/vector_engine/legacy_geometry.ts";
+import * as gradients from "../../src/core/vector_engine/legacy_gradient.ts";
+import * as matrix from "../../src/core/vector_engine/legacy_matrix.ts";
+import type { Gradient, GradientCv } from "../../src/core/vector_engine/legacy_gradient.ts";
+import { fastFilteredPayload, bytesToText, filteredSource, hasReferenceTag, hasUnsupportedTag } from "../../src/core/vector_engine/legacy_filter.ts";
+import type { OcclusionInput } from "../../src/core/vector_engine/legacy_occlusion.ts";
+import type { LegacyShape } from "../../src/core/vector_engine/legacy_shapes.ts";
+import { cssToken, directFill, parseOpacity } from "../../src/core/vector_engine/legacy_style.ts";
+import { initElementTree, parse, tostring } from "../../src/lib/element_tree.ts";
+import { loadNpz } from "../../src/lib/npy.ts";
+import { Path, pyTypeName } from "../../src/lib/svgelements/index.ts";
+import { type Geometry, type MaybeGeometry, decodeGeometries, initGeos, unionAll } from "../../src/wasm/geos.ts";
+import { loadOpenCV } from "../../src/wasm/opencv.ts";
+import {
+  type DocumentReference, type Encoded, NotVerified, type Report, attempt, bytesOf, checkRun, compareGeometry,
+  compareNumber, compareShapes, compareValue, hasRotation, newReport,
+} from "./legacy_svg_cases.ts";
+import { num, sameNumber } from "./legacy_svg_compare.ts";
 
-test.todo("the cases are added after the reference data");
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const logs = vi.hoisted(() => [] as unknown[][]);
+vi.mock("../../src/api/structured_logging.ts", async (original) => ({
+  ...(await original<object>()),
+  getLogger: () => ({
+    debug: () => undefined,
+    info: () => undefined,
+    warning: (_message: string, extra: Record<string, unknown> = {}) => logs.push(["WARNING", extra.event ?? null]),
+    error: (_message: string, extra: Record<string, unknown> = {}) => logs.push(["ERROR", extra.event ?? null]),
+  }),
+}));
+
+const { clipOcclusion, postprocessClippedShapes } = await import("../../src/core/vector_engine/legacy_occlusion.ts");
+const { finalizeShapes } = await import("../../src/core/vector_engine/legacy_shapes.ts");
+const { normalizeContoursMany } = await import("../../src/core/vector_engine/legacy_normalize.ts");
+const viewports = await import("../../src/core/vector_engine/legacy_viewport.ts");
+const { samplingTolerance, ARC_BUDGET_RATIO } = await import("../../src/core/vector_engine/legacy_direct.ts");
+const { parseSurfaceLegacySvg, surfaceArtworkSource } = await import("../../src/core/vector_engine/legacy_entry.ts");
+const { surfaceSource } = await import("../../src/core/vector_engine/legacy_filter.ts");
+
+const root = new URL("../../../tests/fixtures/legacysvg/", import.meta.url);
+const load = (name: string): any =>
+  JSON.parse(gunzipSync(readFileSync(new URL(`${name}.json.gz`, root))).toString("utf8"));
+const { values, unverified_text: unverifiedText } = load("values");
+const steps: Record<string, any[]> = load("steps");
+const { documents, upstream, surface } = load("documents");
+const random: DocumentReference[] = load("random");
+const npz = loadNpz(new Uint8Array(readFileSync(new URL("geometry.npz", root))));
+const array = (name: string): any => npz.get(`g_${name}`).data;
+const pool = decodeGeometries({
+  count: array("count")[0],
+  ints: array("ints"),
+  scales: (array("grids") as Float64Array).map((grid) => (grid === 0 ? 0 : 1 / grid)),
+  coords: array("coords"),
+});
+const at = (index: number | null): MaybeGeometry => (index === null ? null : pool[index]!);
+const geom = (index: number): Geometry => pool[index]!;
+const numbers = (list: unknown[]): Float64Array => Float64Array.from(list, num);
+const sha = (data: ArrayBufferView): string =>
+  createHash("sha256").update(new Uint8Array(data.buffer, data.byteOffset, data.byteLength)).digest("hex");
+const pairs = (flat: unknown[]): [number, number][] =>
+  Array.from({ length: flat.length / 2 }, (_, k) => [num(flat[2 * k]), num(flat[2 * k + 1])]);
+const objectOf = (fields: [string, Encoded][]): any =>
+  Object.fromEntries(fields.map(([name, value]) =>
+    [name, value !== null && typeof value === "object" && "g" in value ? at(value.g) : value]));
+const documentOf = (name: string): Uint8Array => {
+  const all: DocumentReference[] = [...documents, ...upstream, ...random];
+  return bytesOf(all.find((item) => item.name === name || item.name.startsWith(`${name}/`))!.svg);
+};
+
+const summary: Record<string, unknown> = {};
+afterAll(() => {
+  const directory = new URL("../../../build/legacysvg/", import.meta.url);
+  mkdirSync(directory, { recursive: true });
+  let index = 1;
+  while (existsSync(new URL(`run${index}.json`, directory))) index += 1;
+  writeFileSync(new URL(`run${index}.json`, directory), JSON.stringify(summary, null, 1));
+});
+
+/** Runs all cases and fails with a list of all differences. */
+function check<T>(
+  label: string, cases: readonly T[], nameOf: (item: T, index: number) => string, run: (item: T, report: Report) => void,
+): void {
+  const failures: string[] = [];
+  const total = newReport();
+  let failed = 0;
+  let skipped = 0;
+  cases.forEach((item, index) => {
+    const report = newReport();
+    try {
+      run(item, report);
+    } catch (error) {
+      if (error instanceof NotVerified || error instanceof gradients.OpenCvRequired) {
+        skipped += 1;
+        return;
+      }
+      report.differences.push(`unexpected ${String((error as Error).stack ?? error).slice(0, 500)}`);
+    }
+    total.geometries += report.geometries;
+    total.identical += report.identical;
+    if (report.differences.length > 0) failed += 1;
+    failures.push(...report.differences.map((text) => `${nameOf(item, index)}: ${text}`));
+  });
+  const result = {
+    cases: cases.length, passed: cases.length - failed - skipped, failed, skipped_opencv: skipped,
+    geometries: total.geometries, identical_geometries: total.identical,
+  };
+  summary[label] = { ...result, failures };
+  console.log(label, JSON.stringify(result), failures.slice(0, 12));
+  expect.soft(failures.slice(0, 40)).toEqual([]);
+}
+
+/** Compares with `{value}` or `{error}`. */
+function compareOutcome<T>(
+  report: Report, label: string, run: () => T, wanted: Encoded, compare: (value: T, wanted: Encoded) => void,
+): void {
+  const found = attempt(report, label, run);
+  if ("error" in found) compareValue(report, label, found.error, wanted.error ?? "no error");
+  else if (wanted.error) report.differences.push(`${label}: no error / ${wanted.error.join(": ")}`);
+  else compare(found.value, wanted.value);
+}
+
+const compareNumbers = (report: Report, label: string, actual: ArrayLike<number>, wanted: unknown[], exact = true): void => {
+  compareValue(report, `${label} length`, actual.length, wanted.length);
+  for (let k = 0; k < Math.min(actual.length, wanted.length); k += 1) {
+    const before = report.differences.length;
+    compareNumber(report, `${label}[${k}]`, actual[k]!, wanted[k], exact);
+    if (report.differences.length > before) return;
+  }
+};
+
+// ---------------------------------------------------------------- OpenCV
+
+/** The contours of the reference by the bytes of the image. */
+const savedContours = new Map<string, [contour: number[], area: number | null, approx: number[] | null][]>();
+for (const item of steps.gradient!) for (const [hash, contours] of item.contours ?? []) savedContours.set(hash, contours);
+
+const replay: GradientCv = (() => {
+  let current: [number[], number | null, number[] | null][] = [];
+  const find = (contour: ArrayLike<number>) => {
+    const entry = current.find(([points]) => JSON.stringify(points) === JSON.stringify(Array.from(contour)));
+    if (!entry) throw new Error("the contour was not found by findContours");
+    return entry;
+  };
+  return {
+    findContours: (image: any) => {
+      const found = savedContours.get(sha(image.data));
+      if (found === undefined) throw new NotVerified("contours were not saved");
+      current = found;
+      return [found.map(([points]) => Int32Array.from(points)), null];
+    },
+    contourArea: (contour: any) => find(contour)[1]!,
+    approxPolyDP: (contour: any) => Int32Array.from(find(contour)[2]!) as any,
+  };
+})();
+
+let realCv: GradientCv | null = null;
+beforeAll(async () => {
+  await initGeos();
+  await initElementTree();
+  try {
+    realCv = await loadOpenCV();
+  } catch {
+    console.log("OpenCV is not built: its calls are not verified, and saved contours are used");
+  }
+  summary.opencv = realCv !== null ? "real module" : "not verified";
+  summary.unverified_text = unverifiedText;
+});
+
+// ---------------------------------------------------------------- steps
+
+test("step 1: transforms, matrices and points", () => {
+  check("transforms", values.transforms, (item: any) => JSON.stringify(item[0]), ([text, wanted]: any, report) =>
+    compareOutcome(report, "matrix", () => matrix.parseSvgTransform(text), wanted, (value, expected) =>
+      compareNumbers(report, "matrix", value, expected, !/rotate|skew/.test(text ?? ""))));
+  const matrices = values.matrices as [unknown[], unknown[], Encoded][];
+  check("matrices", matrices, (_, index) => String(index), ([a, product, inverted], report) => {
+    const next = matrices[(matrices.findIndex((item) => item[0] === a) + 1) % matrices.length]![0];
+    compareNumbers(report, "product", matrix.multiply(numbers(a), numbers(next)), product);
+    compareOutcome(report, "inverse", () => matrix.inverse(numbers(a)), inverted, (value, expected) =>
+      compareNumbers(report, "inverse", value, expected));
+  });
+  check("points", values.points as any[], (item) => `${item.xy.length / 2} points`, (item, report) => {
+    const rows = Float64Array.from(pairs(item.xy).flatMap(([x, y]) => [x, y, 1]));
+    const flat = (m: unknown[], list: Float64Array) =>
+      matrix.transformRows(numbers(m), list).filter((_, index) => index % 3 < 2);
+    compareNumbers(report, "plain", flat(item.inverse, rows), item.plain);
+    compareNumbers(report, "corrected", flat(item.inverse, matrix.transformRows(numbers(item.correction), rows)), item.corrected);
+    compareNumbers(report, "vector", matrix.transformPoint(numbers(item.inverse), rows[0]!, rows[1]!), item.vector.slice(0, 2));
+  });
+});
+
+test("step 1: values", () => {
+  const name = (item: any) => JSON.stringify(item[0]);
+  check("lengths", values.lengths, name, ([text, length, opacity]: any, report) => {
+    if (text !== null) compareNumber(report, "length", gradients.parseGradientLength(text, -7), length, true);
+    const found = parseOpacity(text);
+    if (found === null || opacity === null) compareValue(report, "opacity", found, opacity);
+    else compareNumber(report, "opacity", found, opacity, true);
+  });
+  check("tokens", values.tokens, name, ([text, token]: any, report) => compareValue(report, "token", cssToken(text), token));
+  check("fills", values.fills, name, ([text, wanted]: any, report) =>
+    compareOutcome(report, "fill", () => directFill(text), wanted, (value, expected) => compareValue(report, "fill", value, expected)));
+  check("stops", values.stops, name, ([stops, samples]: any, report) => {
+    const list = stops.map(([offset, color]: any) => [num(offset), color]);
+    for (const [t, wanted] of samples) {
+      compareOutcome(report, `at ${t}`, () => gradients.sampleStops(list, num(t)), wanted, (value, expected) =>
+        compareValue(report, `at ${t}`, value, expected));
+    }
+  });
+  check("areas", values.areas, (_, index) => String(index), ([points, area]: any, report) =>
+    compareNumber(report, "area", geometry.signedRingArea(pairs(points)), area, true));
+});
+
+test("step 2: byte patterns and the filter of generated gap fillers", () => {
+  check("payloads", values.payloads as any[], (item) => JSON.stringify(atob(item[0].b)), ([payload, unsupported, reference], report) => {
+    const text = bytesToText(bytesOf(payload));
+    compareValue(report, "patterns", [hasUnsupportedTag(text), hasReferenceTag(text)], [unsupported, reference]);
+  });
+  check("gap", values.gap as any[], (item) => JSON.stringify(atob(item[0].b)).slice(0, 200), ([payload, wanted], report) =>
+    compareOutcome(report, "filtered", () => fastFilteredPayload(bytesOf(payload)), wanted, (value, expected) =>
+      compareValue(report, "filtered", value && btoa(String.fromCharCode(...value)), expected && expected.b)));
+});
+
+test("step 2: the model surface filter", () => {
+  check("surface filter", surface as any[], (item) => item.name, (item, report) => {
+    const svg = bytesOf(item.svg);
+    compareOutcome(report, "filtered", () => surfaceSource(svg), item.filtered, (value, expected) =>
+      compareValue(report, "filtered", value === svg ? null : btoa(String.fromCharCode(...value)), expected && expected.b));
+  });
+});
+
+test("step 3: flattened paths and polygons", () => {
+  check("flatten", values.flatten as any[], (item) => `${item[0]} ${item[1]}`, ([d, tolerance, wanted], report) =>
+    compareOutcome(report, "points", () => {
+      const path = new Path(d);
+      return geometry.sampleSegments(path, path.segments(), tolerance).flat() as number[];
+    }, wanted, (value, expected) => {
+      if (typeof expected[0] === "number" || expected.length === 0) return compareNumbers(report, "points", value, expected, !/a/i.test(d));
+      const saved = Object.fromEntries(expected);
+      compareValue(report, "points", [value.length, sha(Float64Array.from(value))], [saved.numbers, saved.sha256]);
+    }));
+  check("polygon errors", values.polygons as any[], (item) => item[0], ([, coords, wanted], report) =>
+    compareOutcome(report, "polygon", () => geometry.polygonFromCoords(pairs(coords)), wanted, (value, expected) =>
+      compareGeometry(report, "polygon", value, at(expected), 1)));
+  check("polygons", steps.polygon!, (_, index) => String(index), (item, report) =>
+    compareGeometry(report, "polygon", geometry.polygonFromCoords(pairs(item.coords)), at(item.out), item.mm));
+  check("extract", values.extract as any[], (item) => item[0], ([, input, out], report) =>
+    compareGeometry(report, "parts", geometry.extractPolygonal(at(input)), at(out), 1));
+});
+
+test("step 4: fill rules and strokes", () => {
+  check("evenodd", steps.evenodd!, (_, index) => String(index), (item, report) =>
+    compareOutcome(report, "evenodd", () => geometry.combineEvenodd(item.items.map(at)), item.error ? item : { value: item.out },
+      (value, expected) => compareGeometry(report, "evenodd", value, at(expected), item.mm)));
+  check("nonzero", steps.nonzero!, (_, index) => String(index), (item, report) =>
+    compareGeometry(report, "nonzero", geometry.combineNonzero(item.items.map(([poly, area]: [number, unknown]) =>
+      ({ poly: geom(poly), signed_area: num(area) }))), at(item.out), item.mm));
+  check("stroke", steps.stroke!, (_, index) => String(index), (item, report) =>
+    compareGeometry(report, "stroke", geometry.strokeFromCoords(pairs(item.coords), num(item.width)), at(item.out), item.mm));
+});
+
+const gradientOf = (fields: [string, any][]): Gradient =>
+  Object.fromEntries(fields.map(([name, value]) => [
+    name,
+    name === "transform" ? numbers(value) : name === "stops" ? value.map(([t, color]: any) => [num(t), color])
+      : typeof value === "string" && !["type", "units"].includes(name) ? num(value) : value,
+  ])) as unknown as Gradient;
+
+test("step 5: gradients, with saved contours", () => {
+  check("gradient definitions", steps.gradient_defs!, (_, index) => String(index), (item, report) => {
+    const document = parse(bytesOf(item.xml));
+    const exact = !hasRotation(bytesOf(item.xml));
+    const found = [...gradients.parseGradientDefs(document)];
+    compareValue(report, "ids", found.map(([id]) => id), item.out.map(([id]: any) => id));
+    item.out.forEach(([, fields]: any, index: number) => {
+      const actual = found[index]![1] as unknown as Record<string, any>;
+      compareValue(report, "fields", Object.keys(actual), fields.map(([name]: any) => name));
+      for (const [name, value] of fields) {
+        if (name === "transform") compareNumbers(report, name, actual[name], value, exact);
+        else if (name === "stops") compareValue(report, name, actual[name].map(([t, c]: any) => [String(t), c]), value.map(([t, c]: any) => [String(num(t)), c]));
+        else if (name === "type" || name === "units") compareValue(report, name, actual[name], value);
+        else compareNumber(report, name, actual[name], value, true);
+      }
+    });
+  });
+  check("gradient shapes", steps.gradient!, (_, index) => String(index), (item, report) => {
+    const gradient = gradientOf(item.gradient);
+    const polygons = item.polys.map(geom) as Geometry[];
+    if (item.size !== undefined) {
+      const area = gradients.gradientArea(unionAll(polygons))!;
+      const positions = gradients.gradientPositions(gradient, area);
+      const pixels = gradients.gradientPixels(gradient.stops, positions);
+      const colors = gradients.gradientColors(gradient.stops, item.bands);
+      compareValue(report, "size", [area.rows, area.columns], item.size);
+      compareValue(report, "pixels", sha(pixels), item.canvas);
+      compareValue(report, "colors", colors, item.colors);
+      compareValue(report, "indexes", sha(gradients.nearestColors(pixels, colors)), item.index);
+      if (sha(positions) !== item.t && sha(positions.map((t) => t + 0)) !== item.t) report.differences.push("positions differ");
+    }
+    compareShapes(report, "shapes", gradients.flattenGradient(gradient, polygons, item.bands, replay), item.out, pool, item.mm, true);
+  });
+});
+
+test("step 5: the contours of real OpenCV", ({ skip }) => {
+  const cv = realCv;
+  if (cv === null) return skip("OpenCV is not built: not verified");
+  check("gradient contours", steps.gradient!, (_, index) => String(index), (item, report) =>
+    compareShapes(report, "shapes", gradients.flattenGradient(gradientOf(item.gradient), item.polys.map(geom), item.bands, cv),
+      item.out, pool, item.mm, true));
+});
+
+/** The contexts of a document, made like in parseSvg. */
+function contextsOf(item: { svg: string; width: number; expand: boolean }) {
+  const svg = documentOf(item.svg);
+  const { root: xml, source } = filteredSource(svg, item.expand);
+  const tolerance = samplingTolerance(0.02, item.width);
+  const arcTolerance = tolerance * ARC_BUDGET_RATIO;
+  const document = parseSvgDocument(source ?? svg, arcTolerance)!;
+  return { svg, document, contexts: new viewports.ElementContexts(document, { root: xml, tolerance, arcTolerance, depth: 2 }) };
+}
+
+test("step 6: viewBox matrices and contexts of elements", () => {
+  check("viewbox", steps.viewbox!, (_, index) => String(index), (item, report) => {
+    const [box, x, y, width, height, aspect] = item.args;
+    const found = viewports.viewBoxMatrix(box && box.map(num), num(x), num(y), num(width), num(height), aspect);
+    if (found === null || item.out === null) compareValue(report, "matrix", found, item.out);
+    else compareNumbers(report, "matrix", found, item.out);
+  });
+  check("contexts", steps.contexts!, (item) => `${item.svg} ${item.expand}`, (item, report) => {
+    const { svg, document, contexts } = contextsOf(item);
+    const exact = !hasRotation(svg);
+    const elements = [...document.elements()];
+    compareGeometry(report, "root", contexts.rootViewport, at(item.root), item.mm);
+    compareValue(report, "types", elements.map(pyTypeName), item.elements.map((element: any) => element.type));
+    item.elements.forEach((wanted: any, index: number) => {
+      const element = elements[index]!;
+      const compareMatrix = (label: string, found: Float64Array | undefined, expected: unknown[] | null) => {
+        if (found === undefined || expected === null) compareValue(report, label, found ?? null, expected);
+        else compareNumbers(report, label, found, expected, exact);
+      };
+      compareValue(report, `${index} clips`, (contexts.groupClips.get(element) ?? []).map(({ id, target }) => [id, elements.indexOf(target)]), wanted.clips);
+      compareMatrix(`${index} correction`, contexts.corrections.get(element), wanted.correction);
+      compareMatrix(`${index} transform`, contexts.clipTransforms.get(element), wanted.transform);
+      compareGeometry(report, `${index} viewport`, contexts.viewportClips.get(element) ?? null, at(wanted.viewport), item.mm);
+      const size = contexts.referenceViewports.get(element);
+      if (size === undefined || wanted.reference === null) compareValue(report, `${index} size`, size ?? null, wanted.reference);
+      else compareNumbers(report, `${index} size`, size, wanted.reference);
+    });
+  });
+});
+
+test("step 6: clip paths", () => {
+  check("clip documents", steps.clip_base!, (item) => `${item.svg} ${item.id}`, (item, report) => {
+    const { contexts } = contextsOf(item);
+    const size = item.viewport.map(num);
+    compareValue(report, "fragment", new TextDecoder().decode(tostring(contexts.clipFragment(item.id, size))),
+      new TextDecoder().decode(bytesOf(item.fragment)));
+    const polygons = contexts.clipPolygons(item.id, size);
+    compareValue(report, "polygons", polygons.length, item.polys.length);
+    item.polys.forEach((index: number, k: number) => compareGeometry(report, `polygon ${k}`, polygons[k] ?? null, at(index), item.mm));
+    compareGeometry(report, "union", viewports.unionClips(item.polys.map(geom)), at(item.out), item.mm);
+  });
+  check("clip application", steps.clip_apply!, (_, index) => String(index), (item, report) =>
+    compareGeometry(report, "clipped", viewports.clipGeometry(geom(item.geometry),
+      matrix.transform(geom(item.clip), numbers(item.transform))), at(item.out), item.mm));
+  check("clip bounds", steps.bounds!, (_, index) => String(index), (item, report) =>
+    compareNumbers(report, "bounds", viewports.pointBounds([numbers(item.points)], 2), item.out));
+  check("corrections", steps.correct!, (_, index) => String(index), (item, report) =>
+    compareGeometry(report, "corrected", viewports.correctGeometry(geom(item.geometry),
+      item.correction === null ? undefined : numbers(item.correction), at(item.viewport) ?? undefined), at(item.out), item.mm));
+});
+
+test("step 7: normalization", () => {
+  check("normalize", steps.normalize!, (_, index) => String(index), (item, report) =>
+    normalizeContoursMany(item.geoms.map(at)).forEach((found, index) =>
+      compareGeometry(report, `geometry ${index}`, found, at(item.out[index]), item.mm)));
+});
+
+test("step 7: final shapes", () => {
+  check("final", steps.final!, (_, index) => String(index), (item, report) => {
+    const raw = item.raw.map(objectOf) as LegacyShape[];
+    raw.forEach((shape) => {
+      if (shape.stroke_width_svg !== undefined) shape.stroke_width_svg = num(shape.stroke_width_svg);
+    });
+    const { shapes, scaleFactor } = finalizeShapes(
+      raw, [num(item.min[0]), num(item.min[1])], num(item.width), item.target, num(item.precision),
+    );
+    compareNumber(report, "scale", scaleFactor, item.scale, true);
+    compareShapes(report, "shape", shapes, item.out, pool, item.mm, true);
+  });
+});
+
+test("step 8: occlusion and the steps after it", () => {
+  check("occlusion", steps.occlusion!, (item, index) => `${index} (${item.shapes.length} shapes)`, (item, report) => {
+    const shapes = item.shapes.map(objectOf) as OcclusionInput[];
+    logs.length = 0;
+    const wanted = item.error ? item : { value: item.out };
+    compareOutcome(report, "clipped", () => clipOcclusion(shapes, true), wanted, (value, expected) => {
+      compareShapes(report, "clipped", value.clipped, expected, pool, item.mm, true);
+      compareGeometry(report, "silhouette", value.silhouette, at(item.silhouette), item.mm);
+      compareValue(report, "without silhouette", clipOcclusion(shapes, false).silhouette, null);
+    });
+    const valid = shapes.filter(({ poly }) => poly !== null && !poly.isEmpty).length;
+    compareValue(report, "log", logs, (valid > 512 ? item.parallel_log : item.log) ?? []);
+  });
+  check("postprocess", steps.postprocess!, (_, index) => String(index), (item, report) =>
+    compareShapes(report, "shape", postprocessClippedShapes(item.shapes.map(objectOf)), item.out, pool, item.mm, true));
+  check("split", steps.split!, (_, index) => String(index), (item, report) =>
+    compareShapes(report, "shape", geometry.splitDisconnectedShapes(item.shapes.map(objectOf)), item.out, pool, item.mm, true));
+  check("split types", values.split as any[], (item) => item[0], ([, input, out], report) => {
+    const found = geometry.splitDisconnectedShapes([{ poly: at(input) }]);
+    compareValue(report, "count", found.length, out.length);
+    found.forEach(({ poly }, index) => compareGeometry(report, `part ${index}`, poly, at(out[index]), 1));
+  });
+});
+
+// ---------------------------------------------------------------- complete flows
+
+function checkDocuments(label: string, items: readonly DocumentReference[]): void {
+  const runs = items.flatMap((item) => item.runs.map((run) => ({ name: item.name, svg: bytesOf(item.svg), run })));
+  check(label, runs, ({ name, run }) => `${name} ${JSON.stringify(run.options)}`, ({ svg, run }, report) =>
+    checkRun(report, svg, run, pool, realCv ?? replay, logs));
+}
+
+test("complete flow: documents", () => checkDocuments("documents", documents), 600_000);
+test("complete flow: inputs of upstream's tests", () => checkDocuments("upstream inputs", upstream), 600_000);
+test("complete flow: random documents", () => checkDocuments("random", random), 600_000);
+
+test("complete flow: model surface", () => {
+  check("surface", surface as any[], (item) => `${item.name} ${item.width}`, (item, report) => {
+    const width = num(item.width);
+    compareOutcome(report, "surface", () =>
+      parseSurfaceLegacySvg(surfaceArtworkSource(bytesOf(item.svg), width), width, { cv: realCv ?? replay }), item.result,
+    ([shapes, scale, bbox], expected) => {
+      compareShapes(report, "shape", shapes, expected.shapes, pool, num(expected.scale), true);
+      compareNumber(report, "scale", scale, expected.scale, false);
+      compareNumbers(report, "bbox", bbox, expected.bbox, false);
+    });
+  });
+});
+
+test("documents with text elements are only listed", () => {
+  console.log("not verified because of text elements:", unverifiedText.length, unverifiedText);
+  expect(unverifiedText.length).toBeGreaterThan(0);
+  expect(sameNumber(NaN, num("nan"))).toBe(true);
+});

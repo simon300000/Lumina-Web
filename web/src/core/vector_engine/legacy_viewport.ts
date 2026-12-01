@@ -10,13 +10,13 @@ import { formatGeneral, pyLower, pyStrip } from "../../lib/py_builtins.ts";
 import { hypot } from "../../lib/py_math.ts";
 import { floatRepr } from "../../lib/python_json.ts";
 import { Length, type Num, Path, type SVG, type SVGElement, Shape, max, min, pyFloat } from "../../lib/svgelements/index.ts";
-import { type Geometry, Polygon, affineTransform, box, makeValidIfNeeded, unionAll } from "../../wasm/geos.ts";
+import { type Geometry, Polygon, box, makeValidIfNeeded, unionAll } from "../../wasm/geos.ts";
 import { parseSvgDocument } from "../svg_arc_geometry.ts";
 import {
   combineEvenodd, combineNonzero, extractPolygonal, polygonFromCoords, samplePath, subpathItems, subpathsOf,
 } from "./legacy_geometry.ts";
 import {
-  type Matrix3, identity, inverse, multiply, parseSvgTransform, toShapely, transformRows,
+  type Matrix3, identity, inverse, multiply, parseSvgTransform, transform, transformRows,
 } from "./legacy_matrix.ts";
 import { isVectorHandledError } from "./legacy_normalize.ts";
 import { attributesOf, cssToken, isDisplayNone, isHidden, localName, styleProperty, valueOf } from "./legacy_style.ts";
@@ -75,7 +75,7 @@ const overflowOf = (attribute: string | null | undefined, style: string | null |
   styleProperty(style ?? null, "overflow") ?? cssToken(attribute ?? null);
 
 const transformBox = (x: number, y: number, width: number, height: number, matrix: Matrix3): Geometry =>
-  affineTransform(box(x, y, x + width, y + height), toShapely(matrix));
+  transform(box(x, y, x + width, y + height), matrix);
 
 const intersect = (a: Geometry | null, b: Geometry): Geometry => (a === null ? b : a.intersection(b));
 
@@ -89,7 +89,7 @@ export function clipGeometry(geometry: Geometry, clip: Geometry): Geometry | nul
 export function correctGeometry(
   geometry: Geometry, correction: Matrix3 | undefined, viewport: Geometry | undefined,
 ): Geometry | null {
-  const corrected = correction === undefined ? geometry : affineTransform(geometry, toShapely(correction));
+  const corrected = correction === undefined ? geometry : transform(geometry, correction);
   return viewport === undefined ? corrected : clipGeometry(corrected, viewport);
 }
 
@@ -214,9 +214,9 @@ export class ElementContexts {
       // A length that cannot be resolved raises the error of the addition to the first coordinate.
       const offset = (value: Num, first: number): number =>
         value instanceof Length ? pyFloat(value.add(first).sub(first)) : pyFloat(value);
-      this.rootViewport = affineTransform(box(x, y, x + width, y + height), [
-        a, c, b, d, offset(e, a * (x + width) + c * y), offset(f, b * (x + width) + d * y),
-      ]);
+      this.rootViewport = transformBox(x, y, width, height, Float64Array.of(
+        a, c, offset(e, a * (x + width) + c * y), b, d, offset(f, b * (x + width) + d * y), 0, 0, 1,
+      ));
     } else {
       this.rootViewport = null;
     }
@@ -387,15 +387,9 @@ export class ElementContexts {
 
     /** Moves the viewport of the container to the output and adds it to the clips. */
     const addViewport = (own: Geometry | null, ownCorrection: Matrix3 | null): void => {
-      if (own !== null) {
-        checkStack(frames + 6);
-        const moved = ownCorrection === null ? own : affineTransform(own, toShapely(ownCorrection));
-        viewport = intersect(viewport, moved);
-      }
-      if (this.#rootClip !== null) {
-        if (viewport !== null) checkStack(frames + 6);
-        viewport = intersect(viewport, this.#rootClip);
-      }
+      checkStack(frames + (ownCorrection !== null && own !== null ? 6 : 2));
+      if (own !== null) viewport = intersect(viewport, ownCorrection === null ? own : transform(own, ownCorrection));
+      if (this.#rootClip !== null) viewport = intersect(viewport, this.#rootClip);
     };
 
     const use = this.#useContext(container, childSize, frames);
@@ -525,10 +519,9 @@ export class ElementContexts {
   #boundsOf(target: SVGElement): ViewBox {
     const known = this.#targetBounds.get(target);
     if (known !== undefined) return known;
-    const transform = this.clipTransforms.get(target) ?? transformOf(target);
     let inverted: Matrix3;
     try {
-      inverted = inverse(transform);
+      inverted = inverse(this.clipTransforms.get(target) ?? transformOf(target));
     } catch (error) {
       if (error instanceof LinAlgError) throw new ValueError("Invalid transform for SVG clip target");
       throw error;
@@ -581,12 +574,12 @@ export class ElementContexts {
     if (clip.isEmpty) return clip;
 
     const targetTransform = this.clipTransforms.get(target) ?? transformOf(target);
-    let transform = multiply(targetTransform, parseSvgTransform(definition.get("transform")));
+    let matrix = multiply(targetTransform, parseSvgTransform(definition.get("transform")));
     if (pyStrip(definition.get("clipPathUnits") || "userSpaceOnUse") === "objectBoundingBox") {
       const [minX, minY, maxX, maxY] = this.#boundsOf(target);
-      transform = multiply(transform, Float64Array.of(maxX - minX, 0, minX, 0, maxY - minY, minY, 0, 0, 1));
+      matrix = multiply(matrix, Float64Array.of(maxX - minX, 0, minX, 0, maxY - minY, minY, 0, 0, 1));
     }
-    return clipGeometry(geometry, affineTransform(clip, toShapely(transform)));
+    return clipGeometry(geometry, transform(clip, matrix));
   }
 
   /** `_apply_element_geometry_correction`. */

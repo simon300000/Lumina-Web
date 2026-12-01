@@ -19,7 +19,7 @@ import { LinAlgError } from "../../engine/errors.ts";
 import { fma } from "../../lib/fma.ts";
 import { pyFloatFromString, pyStrip } from "../../lib/py_builtins.ts";
 import { radians } from "../../lib/py_math.ts";
-import type { AffineMatrix } from "../../wasm/geos.ts";
+import { GEOSException, type Geometry, Polygon, affineTransform } from "../../wasm/geos.ts";
 import { WS, splitNumbers } from "./legacy_support.ts";
 
 export type Matrix3 = Float64Array;
@@ -142,9 +142,22 @@ export function inverse(matrix: Matrix3): Matrix3 {
   return out;
 }
 
-/** `_matrix_to_shapely_params`. */
-export function toShapely(m: Matrix3): AffineMatrix {
-  return [m[0]!, m[1]!, m[3]!, m[4]!, m[2]!, m[5]!];
+/** Shapely makes new rings, and GEOS does not accept a ring whose first point has NaN. */
+function checkRings(geometry: Geometry): void {
+  if (geometry instanceof Polygon) {
+    if (geometry.rings.some((ring) => Number.isNaN(ring[0]) || Number.isNaN(ring[1]))) {
+      throw new GEOSException("IllegalArgumentException: Points of LinearRing do not form a closed linestring");
+    }
+  } else if ("geoms" in geometry) {
+    geometry.geoms.forEach(checkRings);
+  }
+}
+
+/** `affinity.affine_transform` with the matrix. */
+export function transform(geometry: Geometry, m: Matrix3): Geometry {
+  const result = affineTransform(geometry, [m[0]!, m[1]!, m[3]!, m[4]!, m[2]!, m[5]!]);
+  checkRings(result);
+  return result;
 }
 
 const TRANSFORM = new RegExp(`(matrix|translate|scale|rotate|skewX|skewY)[${WS}]*\\(([^)]*)\\)`, "g");
