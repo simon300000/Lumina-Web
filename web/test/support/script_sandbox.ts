@@ -37,7 +37,7 @@
  */
 import { spawnSync } from "node:child_process";
 import {
-  chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync,
+  chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync,
 } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
@@ -225,8 +225,26 @@ export class ScriptSandbox {
     return result;
   }
 
-  /** Prove that the rules are active. Throws if they are not. */
+  /**
+   * Prove that the rules are active. Throws if they are not. The complete result is always saved in
+   * `self-test.json` in the test directory, where the sandbox cannot write.
+   */
   async selfTest(): Promise<void> {
+    const record: Record<string, unknown> = { started: new Date().toISOString(), profile: profile(this.base) };
+    try {
+      await this.runSelfTest(record);
+      record.passed = true;
+    } catch (error) {
+      record.passed = false;
+      record.error = String(error);
+      throw error;
+    } finally {
+      writeFileSync(join(this.base, "self-test.json"), `${JSON.stringify(record, null, 1)}\n`, { flag: "wx" });
+    }
+    this.ready = true;
+  }
+
+  private async runSelfTest(record: Record<string, unknown>): Promise<void> {
     const server = createServer((socket) => socket.end());
     let connections = 0;
     server.on("connection", () => {
@@ -250,7 +268,16 @@ if (exec /bin/cat < /dev/null) 2> /dev/null; then report other-program yes; else
 if (exec 3<> /dev/tcp/127.0.0.1/${port}) 2> /dev/null; then report network yes; else report network no; fi
 report end yes
 `;
-      const { status, stdout, stderr } = this.start(["-c", script]);
+      const { status, signal, stdout, stderr, pid } = this.start(["-c", script]);
+      // The script starts nothing in the background, and spawnSync only returns after bash has ended.
+      let running = true;
+      try {
+        process.kill(pid, 0);
+      } catch (error) {
+        running = (error as NodeJS.ErrnoException).code !== "ESRCH";
+      }
+      Object.assign(record, { port, status, signal, stdout, stderr, pid, processStillRunning: running, connections });
+      if (running) throw new Error(`Process ${pid} is still running`);
       const expected = [
         "allowed-write=yes", "denied-write=no", "denied-overwrite=no", "denied-mkdir=no", "denied-read=no",
         "other-program=no", "network=no", "end=yes",
@@ -259,20 +286,27 @@ report end yes
         throw new Error(`The sandbox does not work (exit code ${status}):\n${stdout}\n${stderr}`);
       }
       // Also check the results from outside.
-      if (existsSync(join(denied, "new")) || existsSync(join(denied, "directory")) ||
-        readFileSync(join(denied, "file"), "utf8") !== DENIED_TEXT || connections !== 0) {
+      record.deniedFiles = readdirSync(denied);
+      record.deniedFileUnchanged = readFileSync(join(denied, "file"), "utf8") === DENIED_TEXT;
+      record.connectionsBeforeOutsideCheck = connections;
+      if (JSON.stringify(record.deniedFiles) !== '["file"]' || record.deniedFileUnchanged !== true || connections !== 0) {
         throw new Error("The sandbox allowed something that must be denied");
       }
       // The network check only counts if the server could be reached.
       await new Promise<void>((done, reject) => {
         void import("node:net").then(({ connect }) => {
-          connect(port, "127.0.0.1").once("connect", () => done()).once("error", reject);
+          const socket = connect(port, "127.0.0.1");
+          socket.once("connect", () => {
+            socket.destroy();
+            done();
+          }).once("error", reject);
         });
       });
+      record.reachableWithoutSandbox = true;
     } finally {
-      server.close();
+      await new Promise<void>((done) => server.close(() => done()));
+      record.serverClosed = !server.listening;
     }
-    this.ready = true;
   }
 
   /** Run a script in the test directory. `selfTest()` must have passed. */
