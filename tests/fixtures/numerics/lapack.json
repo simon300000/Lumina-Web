@@ -1,0 +1,32 @@
+{
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "machine": "arm64"
+ },
+ "build": {
+  "blas": {
+   "name": "Accelerate",
+   "found": true,
+   "version": "unknown",
+   "detection method": "extraframeworks",
+   "openblas configuration": "unknown"
+  },
+  "lapack": {
+   "name": "Accelerate",
+   "found": true,
+   "version": "unknown",
+   "detection method": "extraframeworks",
+   "openblas configuration": "unknown"
+  }
+ },
+ "link": {
+  "module": "scipy/linalg/_batched_linalg.cpython-312-darwin.so",
+  "found": [
+   "Accelerate.framework",
+   "dgesdd$NEWLAPACK"
+  ]
+ },
+ "runtime": "not confirmed"
+}

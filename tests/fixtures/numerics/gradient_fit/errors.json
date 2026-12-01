@@ -1,0 +1,2621 @@
+{
+ "case": "errors",
+ "about": "",
+ "steps": [
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "no_manifest.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Gradient card kit zip must contain manifest.json"
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "not_a_zip.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Malformed ZIP archive"
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "bad_json.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "manifest.json is not valid UTF-8 JSON"
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "short_step_layers.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "cannot reshape array of size 17 into shape (3,6)"
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "text_block_mm.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 500,
+   "response": {
+    "detail": "Gradient card Stage A extraction failed. Check the server log for details."
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "kit.txt",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Gradient card kit must be uploaded as a ZIP file"
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "white_corner_points must contain exactly 4 points"
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Invalid white_corner_points JSON: Expecting value: line 1 column 2 (char 1)"
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "up"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Invalid manual orientation label 'up'; expected one of: flip_horizontal, flip_vertical, identity, rotate_180, rotate_90_ccw, rotate_90_cw, transpose, transverse"
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "other"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Unsupported image_source 'other'. Stage A accepts 'raw', 'restored'."
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "restored"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "image_source='restored' requires both white_colorchecker_file_id and black_colorchecker_file_id"
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "missing",
+     "material_name": "Missing"
+    }
+   },
+   "status": 404,
+   "response": {
+    "detail": "Session missing not found"
+   },
+   "server_files": {}
+  },
+  {
+   "request": {
+    "call": "gradient-card-materials/import",
+    "files": {
+     "archives": "not_a_zip.zip"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Malformed ZIP archive"
+   },
+   "server_files": {}
+  },
+  {
+   "request": {
+    "call": "gradient-card-materials/import",
+    "files": {
+     "archives": "kit.txt"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Uploaded file must be a ZIP archive: kit.txt"
+   },
+   "server_files": {}
+  },
+  {
+   "request": {
+    "call": "gradient-card-materials/import",
+    "files": {
+     "archives": "no_parameters.zip"
+    }
+   },
+   "status": 404,
+   "response": {
+    "detail": "Saved Stage A parameters not found in ZIP: X"
+   },
+   "server_files": {}
+  },
+  {
+   "request": {
+    "call": "gradient-card-materials/import",
+    "files": {
+     "archives": "nan_sample.zip"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Imported 1 saved materials",
+    "imported_count": 1,
+    "imported_materials": [
+     {
+      "material_name": "Nan",
+      "directory_name": "Nan",
+      "brand": null,
+      "verification_count": 1,
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "updated_at": "2026-01-01T00:00:00+00:00",
+      "aggregation_method": "mean",
+      "aggregation_selection": null
+     }
+    ]
+   },
+   "server_files": {
+    "Nan/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Nan",
+     "brand": null,
+     "material_profile_id": "<varies>",
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "2026-01-01T00:00:00+00:00",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "PLA Basic"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      },
+      "warnings": []
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": [],
+      "white_zero_rgb": [
+       237,
+       237,
+       238
+      ],
+      "black_zero_rgb": [
+       39,
+       41,
+       39
+      ],
+      "estimated_rgb": [
+       124,
+       188,
+       243
+      ],
+      "estimated_k": [
+       4.009026,
+       3.978223,
+       3.985433
+      ]
+     },
+     "source": {
+      "image_source": "raw"
+     },
+     "verification_count": 1,
+     "verification_runs": [
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ],
+        "black_C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.39650208001676174,
+         "max_delta_e": 2.0728050486227834,
+         "rmse_linear": 0.0026351875629213356,
+         "channel_rmse": [
+          0.0020355644970843287,
+          0.0026478893505575266,
+          0.003110916205997796
+         ]
+        },
+        "warnings": []
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         237,
+         237,
+         238
+        ],
+        "black_zero_rgb": [
+         39,
+         41,
+         39
+        ],
+        "estimated_rgb": [
+         124,
+         188,
+         243
+        ],
+        "estimated_k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_0"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "samples_1"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "mean",
+      "aggregated_at": "2026-01-01T00:00:00+00:00",
+      "image_source": "raw",
+      "selection": null
+     }
+    },
+    "Nan/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "2026-01-01T00:00:00+00:00",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": []
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.854993
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.022174,
+        0.020289
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_2"
+      },
+      "manifest": {
+       "schema_version": null,
+       "workflow": null,
+       "material_default": null,
+       "substrate_id": null,
+       "substrate_display_name": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 200,
+   "response": {
+    "session_id": "<varies>",
+    "status": "ok",
+    "message": "Gradient card Stage A material extracted successfully",
+    "stage_a_params_url": "<varies>",
+    "white_warp_preview_url": "<varies>",
+    "black_warp_preview_url": "<varies>",
+    "fit_summary": {
+     "substrate_count": 2,
+     "channel_count": 1,
+     "substrates": [
+      "black",
+      "white"
+     ],
+     "colors": [
+      "PLA Basic"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 0.39650208001676174,
+      "max_delta_e": 2.0728050486227834,
+      "rmse_linear": 0.0026351875629213356,
+      "channel_rmse": [
+       0.0020355644970843287,
+       0.0026478893505575266,
+       0.003110916205997796
+      ]
+     },
+     "warnings": []
+    },
+    "material_summary": {
+     "sample_count": 36,
+     "per_substrate_sample_count": 18,
+     "grid_rows": 3,
+     "grid_cols": 6,
+     "layer_height_mm": 0.04,
+     "warp_width_px": 1340,
+     "warp_height_px": 680,
+     "thickness_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      25
+     ],
+     "sample_boxes": {
+      "$shared": "sample_boxes_4"
+     },
+     "white_zero_rgb": [
+      237,
+      237,
+      238
+     ],
+     "black_zero_rgb": [
+      39,
+      41,
+      39
+     ],
+     "estimated_rgb": [
+      124,
+      188,
+      243
+     ],
+     "estimated_k": [
+      4.009026,
+      3.978223,
+      3.985433
+     ]
+    },
+    "orientation_ranking": {
+     "orientation_reliable": true,
+     "delta_e_gap": null,
+     "top_candidates": [
+      {
+       "white_orientation": "identity",
+       "black_orientation": "identity",
+       "anchor_penalty": 0.023079,
+       "mean_delta_e": 0.3965,
+       "rmse_linear": 0.002635,
+       "max_delta_e": 2.0728
+      }
+     ],
+     "white_signal_strength": 0.221419,
+     "black_signal_strength": 0.247694,
+     "white_orientation_info": {
+      "signal_strength": 0.221419,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.247694,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     }
+    },
+    "warnings": []
+   },
+   "trace": {
+    "source_summary": {
+     "kit_manifest": {
+      "$shared": "kit_manifest_3"
+     },
+     "white_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "black_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "white_detected_orientation": "identity",
+     "black_detected_orientation": "identity",
+     "white_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "black_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "white_orientation_info": {
+      "signal_strength": 0.221419,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.247694,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "orientation_ranking": {
+      "orientation_reliable": true,
+      "delta_e_gap": "<Infinity>",
+      "top_candidates": [
+       {
+        "white_orientation": "identity",
+        "black_orientation": "identity",
+        "anchor_penalty": 0.023079,
+        "mean_delta_e": 0.3965,
+        "rmse_linear": 0.002635,
+        "max_delta_e": 2.0728
+       }
+      ],
+      "white_signal_strength": 0.221419,
+      "black_signal_strength": 0.247694,
+      "white_orientation_info": {
+       "signal_strength": 0.221419,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.247694,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      }
+     },
+     "spec": {
+      "$shared": "spec_2"
+     },
+     "image_source": "raw"
+    },
+    "params_payload": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw"
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.854993
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.022174,
+        0.020289
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_2"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    },
+    "preview_sha256": {
+     "white": "8d47f11542efa344bf05783161305d3fd23c3480db816fc019e4c512731e5f57",
+     "black": "fc8ae26802fe0c0d83c187077ca592f6b32defe0f1c3dccd7d5a36901833816d"
+    },
+    "candidates": {
+     "white": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "8d47f11542efa344bf05783161305d3fd23c3480db816fc019e4c512731e5f57",
+       "samples_sha256": "1249b43c16940f3297f29a1b1371ae4443492ace9a2b23eca4c5124e7e42fdde"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "78699e889e410019ac7001887b319d1f5e3acb64b7c78875576be47d7a05265f",
+       "samples_sha256": "5ac977f1cc1a593d20206c0fde8cedbaddb510cfc69515145a95478e1fbc0fab"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "80db75bfabec6f5d06deca27d12539704393f895cb243388cb4e4b7bd40e336c",
+       "samples_sha256": "6b495c5c95bdd6cd999f8c8d0285bfd76fd6c2d603b6f660cf56f99889452225"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "a770e5854b3b42abac5c166fd97251871b002462ce543f5973effb17b74eb3fc",
+       "samples_sha256": "ab1be199f0b11daf2d5eb8986b0d7c69be02d10acbc81998a7d2cde515f2dc58"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "9ab3781b96bac4f28cc7605ecdcd2ee25339d2effaaf9cf48c7df97ce4425fe1",
+       "samples_sha256": "df933bccafada761c364b280c686b9aeb681da946caf094c2e9c18b07a4c7566"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "828284729a17aa3daee6d76c675e9606690cb5728b9a28f7f2fd418dcee14404",
+       "samples_sha256": "25c1e70c6e189a426023f513a87f01fa58d0daf4beb586e0b49047db25f6ace7"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "9b41a34e7875e10946294676932e6e0d9e5124ad09d1d939783548ea37e4cfa9",
+       "samples_sha256": "e79b894750f8809ebcbff11af2a72093d380a8192d3478f486bfe2fa50e52ebe"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "66352b7e0f1048d15f453ff339e5edec15911934b6626290704477746fd6302b",
+       "samples_sha256": "64e88e505d0633f9b5a6a0af8879af2c0a572e1040c9b8dba19a82dc4d925689"
+      }
+     ],
+     "black": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "fc8ae26802fe0c0d83c187077ca592f6b32defe0f1c3dccd7d5a36901833816d",
+       "samples_sha256": "1f2d5302dc987022c2faa7da11bb3c336d8d2cc7d8ebbdf51e1927cbb762b3fa"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "53a39bc147e7698f6c55406400bae70b30b4b75ac781824986e28e8de6e16685",
+       "samples_sha256": "f189d8a74338d8dbdaca99763bd8276f4ddce42608e388c393494bb198490d64"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "8c7d499cb822c45f630f27050c8d00077bdea05cbb16c84c6da5483a3a090c6d",
+       "samples_sha256": "de783d7fe7cf6f2334e55f0a7ce41cab20dbcb70fc81366fbd97c84d9c309009"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "31c3a549129a8a2920fa24a70d074aa2e81175fce0b3144a528ddd2ef3382e08",
+       "samples_sha256": "01f1e4ac947a6da9247edbf707779ebb662e3691767c4060196105727a5a1dc6"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "d8a255b499e786a0c958132d1a36327ad0fc44496cfedb6efbf63ab5f3cf1168",
+       "samples_sha256": "a29c752bb0e6c653288f47aec5118e487120eae926521a79dac52ed96aed7930"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "9cf060c7e17e8b3ddd1e4df5d4743b73abda35e5631de276cbefd564c8d8736c",
+       "samples_sha256": "9bd412a4d751e1c5ed4ba0c457f672ba83d5c1aee26681001439a4665c9273ad"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "7353da0d3683a95eb07364e3f57d796a7d19c1d5b91cbfd6f389b19fe246ce6f",
+       "samples_sha256": "60fdfb8179442b05c182ec2cb21a1e00737ef1ddb252cd24d6005bf983843fc5"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "ec5b78773afd348f70ef27f50367f9b79ef26b9b263ee5bca26857e12ed06785",
+       "samples_sha256": "1be2d5ace1d035dea72db887c4cd93c62a1b524201a7452b66c3a1ac864a7e5d"
+      }
+     ]
+    },
+    "fit_calls": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "sorted": [
+     {
+      "white": "identity",
+      "black": "identity",
+      "score": [
+       0.023079230301239,
+       0.39650208001676174,
+       0.0026351875629213356,
+       2.0728050486227834
+      ],
+      "E": [
+       0.200292,
+       0.50038,
+       0.89904
+      ],
+      "k": [
+       4.009026,
+       3.978223,
+       3.985433
+      ],
+      "warnings": []
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<the last extraction>",
+     "material_name": " "
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "material_name is required"
+   },
+   "server_files": {
+    "Nan/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Nan",
+     "brand": null,
+     "material_profile_id": "<varies>",
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "2026-01-01T00:00:00+00:00",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "PLA Basic"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      },
+      "warnings": []
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": [],
+      "white_zero_rgb": [
+       237,
+       237,
+       238
+      ],
+      "black_zero_rgb": [
+       39,
+       41,
+       39
+      ],
+      "estimated_rgb": [
+       124,
+       188,
+       243
+      ],
+      "estimated_k": [
+       4.009026,
+       3.978223,
+       3.985433
+      ]
+     },
+     "source": {
+      "image_source": "raw"
+     },
+     "verification_count": 1,
+     "verification_runs": [
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ],
+        "black_C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.39650208001676174,
+         "max_delta_e": 2.0728050486227834,
+         "rmse_linear": 0.0026351875629213356,
+         "channel_rmse": [
+          0.0020355644970843287,
+          0.0026478893505575266,
+          0.003110916205997796
+         ]
+        },
+        "warnings": []
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         237,
+         237,
+         238
+        ],
+        "black_zero_rgb": [
+         39,
+         41,
+         39
+        ],
+        "estimated_rgb": [
+         124,
+         188,
+         243
+        ],
+        "estimated_k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_0"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "samples_1"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "mean",
+      "aggregated_at": "2026-01-01T00:00:00+00:00",
+      "image_source": "raw",
+      "selection": null
+     }
+    },
+    "Nan/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "2026-01-01T00:00:00+00:00",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": []
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.854993
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.022174,
+        0.020289
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_2"
+      },
+      "manifest": {
+       "schema_version": null,
+       "workflow": null,
+       "material_default": null,
+       "substrate_id": null,
+       "substrate_display_name": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<the last extraction>",
+     "material_name": "Missing",
+     "target_directory_name": "Missing",
+     "save_mode": "merge"
+    }
+   },
+   "status": 404,
+   "response": {
+    "detail": "Saved material directory not found: Missing"
+   },
+   "server_files": {
+    "Nan/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Nan",
+     "brand": null,
+     "material_profile_id": "<varies>",
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "2026-01-01T00:00:00+00:00",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "PLA Basic"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      },
+      "warnings": []
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": [],
+      "white_zero_rgb": [
+       237,
+       237,
+       238
+      ],
+      "black_zero_rgb": [
+       39,
+       41,
+       39
+      ],
+      "estimated_rgb": [
+       124,
+       188,
+       243
+      ],
+      "estimated_k": [
+       4.009026,
+       3.978223,
+       3.985433
+      ]
+     },
+     "source": {
+      "image_source": "raw"
+     },
+     "verification_count": 1,
+     "verification_runs": [
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ],
+        "black_C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.39650208001676174,
+         "max_delta_e": 2.0728050486227834,
+         "rmse_linear": 0.0026351875629213356,
+         "channel_rmse": [
+          0.0020355644970843287,
+          0.0026478893505575266,
+          0.003110916205997796
+         ]
+        },
+        "warnings": []
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         237,
+         237,
+         238
+        ],
+        "black_zero_rgb": [
+         39,
+         41,
+         39
+        ],
+        "estimated_rgb": [
+         124,
+         188,
+         243
+        ],
+        "estimated_k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_0"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "samples_1"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "mean",
+      "aggregated_at": "2026-01-01T00:00:00+00:00",
+      "image_source": "raw",
+      "selection": null
+     }
+    },
+    "Nan/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "2026-01-01T00:00:00+00:00",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": []
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.854993
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.022174,
+        0.020289
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_2"
+      },
+      "manifest": {
+       "schema_version": null,
+       "workflow": null,
+       "material_default": null,
+       "substrate_id": null,
+       "substrate_display_name": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<the last extraction>",
+     "material_name": "Nan",
+     "target_directory_name": "Nan",
+     "save_mode": "merge"
+    }
+   },
+   "status": 422,
+   "response": {
+    "detail": "Gradient card material save failed. Check the server log for details."
+   },
+   "server_files": {
+    "Nan/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Nan",
+     "brand": null,
+     "material_profile_id": "<varies>",
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "2026-01-01T00:00:00+00:00",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "PLA Basic"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      },
+      "warnings": []
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": [],
+      "white_zero_rgb": [
+       237,
+       237,
+       238
+      ],
+      "black_zero_rgb": [
+       39,
+       41,
+       39
+      ],
+      "estimated_rgb": [
+       124,
+       188,
+       243
+      ],
+      "estimated_k": [
+       4.009026,
+       3.978223,
+       3.985433
+      ]
+     },
+     "source": {
+      "image_source": "raw"
+     },
+     "verification_count": 1,
+     "verification_runs": [
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ],
+        "black_C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.39650208001676174,
+         "max_delta_e": 2.0728050486227834,
+         "rmse_linear": 0.0026351875629213356,
+         "channel_rmse": [
+          0.0020355644970843287,
+          0.0026478893505575266,
+          0.003110916205997796
+         ]
+        },
+        "warnings": []
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         237,
+         237,
+         238
+        ],
+        "black_zero_rgb": [
+         39,
+         41,
+         39
+        ],
+        "estimated_rgb": [
+         124,
+         188,
+         243
+        ],
+        "estimated_k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_0"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "samples_1"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "mean",
+      "aggregated_at": "2026-01-01T00:00:00+00:00",
+      "image_source": "raw",
+      "selection": null
+     }
+    },
+    "Nan/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "2026-01-01T00:00:00+00:00",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": []
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.200292,
+         0.50038,
+         0.89904
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.985433
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.854993
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.022174,
+         0.020289
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.854993
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.022174,
+        0.020289
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.39650208001676174,
+       "max_delta_e": 2.0728050486227834,
+       "rmse_linear": 0.0026351875629213356,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.003110916205997796
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_2"
+      },
+      "manifest": {
+       "schema_version": null,
+       "workflow": null,
+       "material_default": null,
+       "substrate_id": null,
+       "substrate_display_name": null
+      }
+     }
+    }
+   }
+  }
+ ],
+ "shared": {
+  "fit_samples_0": {
+   "schema_version": "1.0",
+   "thickness_mm": [
+    0.0,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28,
+    0.32,
+    0.36,
+    0.4,
+    0.44,
+    0.48,
+    0.52,
+    0.56,
+    0.6,
+    0.64,
+    1.0
+   ],
+   "white_linear": [
+    [
+     0.846873231509858,
+     0.846873231509858,
+     0.8549926081242338
+    ],
+    [
+     0.7529422167760779,
+     0.799102738014409,
+     0.8549926081242338
+    ],
+    [
+     0.6724431569576875,
+     0.7529422167760779,
+     0.8631572134541023
+    ],
+    [
+     0.6038273388553378,
+     0.7156935005064807,
+     0.8713671191987972
+    ],
+    [
+     0.5394794890121072,
+     0.6866853124353135,
+     0.8713671191987972
+    ],
+    [
+     0.4910208498478356,
+     0.6583748172794485,
+     0.8796223968878317
+    ],
+    [
+     0.44520119451622786,
+     0.6375968739940326,
+     0.8796223968878317
+    ],
+    [
+     0.41254261348390375,
+     0.6104955708078648,
+     0.8796223968878317
+    ],
+    [
+     0.3762621229909065,
+     0.5972017883637634,
+     0.8879231178819663
+    ],
+    [
+     0.35153259950043936,
+     0.5840784178911641,
+     0.8879231178819663
+    ],
+    [
+     0.33245153634617935,
+     0.5711248294648731,
+     0.8879231178819663
+    ],
+    [
+     0.30946892281750854,
+     0.5583403896342679,
+     0.8962693533742664
+    ],
+    [
+     0.2961382707983211,
+     0.5457244613701866,
+     0.8879231178819663
+    ],
+    [
+     0.2831487404299921,
+     0.5457244613701866,
+     0.8962693533742664
+    ],
+    [
+     0.2704977910130658,
+     0.5332764040105052,
+     0.8962693533742664
+    ],
+    [
+     0.25415209433082675,
+     0.5332764040105052,
+     0.8962693533742664
+    ],
+    [
+     0.24620132670783548,
+     0.5332764040105052,
+     0.8962693533742664
+    ],
+    [
+     0.21223075741405523,
+     0.5028864580325687,
+     0.9046611743911496
+    ]
+   ],
+   "black_linear": [
+    [
+     0.0202885630566524,
+     0.02217388479338738,
+     0.0202885630566524
+    ],
+    [
+     0.046665086336880095,
+     0.09305896284668745,
+     0.14995978981060856
+    ],
+    [
+     0.06847816984440017,
+     0.14702726649759498,
+     0.26225065752969623
+    ],
+    [
+     0.08865558628577294,
+     0.20155625379439707,
+     0.3564001441459435
+    ],
+    [
+     0.10461648409110419,
+     0.24620132670783548,
+     0.43415363617474895
+    ],
+    [
+     0.12213877222960187,
+     0.2874408377269175,
+     0.5028864580325687
+    ],
+    [
+     0.1301364766903643,
+     0.31398871337571754,
+     0.5583403896342679
+    ],
+    [
+     0.14126329114027164,
+     0.3467040563550296,
+     0.6172065624196511
+    ],
+    [
+     0.14702726649759498,
+     0.3662525955988395,
+     0.6514056374198242
+    ],
+    [
+     0.1589608350608804,
+     0.386429433787049,
+     0.6866853124353135
+    ],
+    [
+     0.16826940018969075,
+     0.4019777798321958,
+     0.7230551289219693
+    ],
+    [
+     0.16826940018969075,
+     0.4178850708481375,
+     0.7454042095403874
+    ],
+    [
+     0.17464740365558504,
+     0.43415363617474895,
+     0.768151147247507
+    ],
+    [
+     0.17788841598362912,
+     0.4396571738409188,
+     0.7835377915261935
+    ],
+    [
+     0.18116424424986022,
+     0.45078578283822346,
+     0.8069522576692516
+    ],
+    [
+     0.184474994500441,
+     0.45641102318040466,
+     0.8227857543962835
+    ],
+    [
+     0.18782077230067787,
+     0.4620769996544071,
+     0.8307698767746546
+    ],
+    [
+     0.19806931955994886,
+     0.4910208498478356,
+     0.8796223968878317
+    ]
+   ]
+  },
+  "samples_1": {
+   "schema_version": "1.0",
+   "thickness_mm": [
+    0.0,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28,
+    0.32,
+    0.36,
+    0.4,
+    0.44,
+    0.48,
+    0.52,
+    0.56,
+    0.6,
+    0.64,
+    1.0
+   ],
+   "white_linear": [
+    [
+     0.846873231509858,
+     0.846873231509858,
+     0.8549926081242338
+    ],
+    [
+     0.7529422167760779,
+     0.799102738014409,
+     0.8549926081242338
+    ],
+    [
+     0.6724431569576875,
+     0.7529422167760779,
+     0.8631572134541023
+    ],
+    [
+     "<NaN>",
+     0.7156935005064807,
+     0.8713671191987972
+    ],
+    [
+     0.5394794890121072,
+     0.6866853124353135,
+     0.8713671191987972
+    ],
+    [
+     0.4910208498478356,
+     0.6583748172794485,
+     0.8796223968878317
+    ],
+    [
+     0.44520119451622786,
+     0.6375968739940326,
+     0.8796223968878317
+    ],
+    [
+     0.41254261348390375,
+     0.6104955708078648,
+     0.8796223968878317
+    ],
+    [
+     0.3762621229909065,
+     0.5972017883637634,
+     0.8879231178819663
+    ],
+    [
+     0.35153259950043936,
+     0.5840784178911641,
+     0.8879231178819663
+    ],
+    [
+     0.33245153634617935,
+     0.5711248294648731,
+     0.8879231178819663
+    ],
+    [
+     0.30946892281750854,
+     0.5583403896342679,
+     0.8962693533742664
+    ],
+    [
+     0.2961382707983211,
+     0.5457244613701866,
+     0.8879231178819663
+    ],
+    [
+     0.2831487404299921,
+     0.5457244613701866,
+     0.8962693533742664
+    ],
+    [
+     0.2704977910130658,
+     0.5332764040105052,
+     0.8962693533742664
+    ],
+    [
+     0.25415209433082675,
+     0.5332764040105052,
+     0.8962693533742664
+    ],
+    [
+     0.24620132670783548,
+     0.5332764040105052,
+     0.8962693533742664
+    ],
+    [
+     0.21223075741405523,
+     0.5028864580325687,
+     0.9046611743911496
+    ]
+   ],
+   "black_linear": [
+    [
+     0.0202885630566524,
+     0.02217388479338738,
+     0.0202885630566524
+    ],
+    [
+     0.046665086336880095,
+     0.09305896284668745,
+     0.14995978981060856
+    ],
+    [
+     0.06847816984440017,
+     0.14702726649759498,
+     0.26225065752969623
+    ],
+    [
+     0.08865558628577294,
+     0.20155625379439707,
+     0.3564001441459435
+    ],
+    [
+     0.10461648409110419,
+     0.24620132670783548,
+     0.43415363617474895
+    ],
+    [
+     0.12213877222960187,
+     0.2874408377269175,
+     0.5028864580325687
+    ],
+    [
+     0.1301364766903643,
+     0.31398871337571754,
+     0.5583403896342679
+    ],
+    [
+     0.14126329114027164,
+     0.3467040563550296,
+     0.6172065624196511
+    ],
+    [
+     0.14702726649759498,
+     0.3662525955988395,
+     0.6514056374198242
+    ],
+    [
+     0.1589608350608804,
+     0.386429433787049,
+     0.6866853124353135
+    ],
+    [
+     0.16826940018969075,
+     0.4019777798321958,
+     0.7230551289219693
+    ],
+    [
+     0.16826940018969075,
+     0.4178850708481375,
+     0.7454042095403874
+    ],
+    [
+     0.17464740365558504,
+     0.43415363617474895,
+     0.768151147247507
+    ],
+    [
+     0.17788841598362912,
+     0.4396571738409188,
+     0.7835377915261935
+    ],
+    [
+     0.18116424424986022,
+     0.45078578283822346,
+     0.8069522576692516
+    ],
+    [
+     0.184474994500441,
+     0.45641102318040466,
+     0.8227857543962835
+    ],
+    [
+     0.18782077230067787,
+     0.4620769996544071,
+     0.8307698767746546
+    ],
+    [
+     0.19806931955994886,
+     0.4910208498478356,
+     0.8796223968878317
+    ]
+   ]
+  },
+  "spec_2": {
+   "grid_cols": 6,
+   "grid_rows": 3,
+   "block_mm": 10.0,
+   "gap_mm": 1.0,
+   "margin_mm": 1.0,
+   "pixel_mm": 1.0,
+   "layer_height_mm": 0.04,
+   "base_mm": 1.0,
+   "max_step_layers": 25,
+   "step_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    25
+   ],
+   "shrink_xy_mm": 0.02
+  },
+  "kit_manifest_3": {
+   "schema_version": "1.0",
+   "workflow": "single-stage-kit",
+   "substrate_id": "white",
+   "substrate_display_name": "White",
+   "material_default": "PLA Basic",
+   "dataset_layout": "{substrate_id}/{color_name}/",
+   "spec": {
+    "grid_cols": 6,
+    "grid_rows": 3,
+    "block_mm": 10.0,
+    "gap_mm": 1.0,
+    "margin_mm": 1.0,
+    "pixel_mm": 1.0,
+    "layer_height_mm": 0.04,
+    "base_mm": 1.0,
+    "max_step_layers": 25,
+    "step_layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     25
+    ],
+    "shrink_xy_mm": 0.02
+   },
+   "labelme": {
+    "required_labels": [
+     "ColorChecker",
+     "stage"
+    ],
+    "dataset_layout": "{substrate_id}/{color_name}/",
+    "color_source": "folder_name"
+   },
+   "shared_model_filename": "single_stage_white.3mf",
+   "jobs": []
+  },
+  "sample_boxes_4": [
+   {
+    "row": 0,
+    "col": 0,
+    "x": 56,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 0
+   },
+   {
+    "row": 0,
+    "col": 1,
+    "x": 276,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 1
+   },
+   {
+    "row": 0,
+    "col": 2,
+    "x": 496,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 2
+   },
+   {
+    "row": 0,
+    "col": 3,
+    "x": 716,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 3
+   },
+   {
+    "row": 0,
+    "col": 4,
+    "x": 936,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 4
+   },
+   {
+    "row": 0,
+    "col": 5,
+    "x": 1156,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 5
+   },
+   {
+    "row": 1,
+    "col": 0,
+    "x": 56,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 6
+   },
+   {
+    "row": 1,
+    "col": 1,
+    "x": 276,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 7
+   },
+   {
+    "row": 1,
+    "col": 2,
+    "x": 496,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 8
+   },
+   {
+    "row": 1,
+    "col": 3,
+    "x": 716,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 9
+   },
+   {
+    "row": 1,
+    "col": 4,
+    "x": 936,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 10
+   },
+   {
+    "row": 1,
+    "col": 5,
+    "x": 1156,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 11
+   },
+   {
+    "row": 2,
+    "col": 0,
+    "x": 56,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 12
+   },
+   {
+    "row": 2,
+    "col": 1,
+    "x": 276,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 13
+   },
+   {
+    "row": 2,
+    "col": 2,
+    "x": 496,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 14
+   },
+   {
+    "row": 2,
+    "col": 3,
+    "x": 716,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 15
+   },
+   {
+    "row": 2,
+    "col": 4,
+    "x": 936,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 16
+   },
+   {
+    "row": 2,
+    "col": 5,
+    "x": 1156,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 25
+   }
+  ]
+ }
+}
