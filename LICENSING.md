@@ -1,0 +1,28 @@
+# Licensing
+
+Code written for Lumina-Web (including code ported from Lumina-Layers) is licensed under
+**AGPL-3.0-only** (see [LICENSE](LICENSE)). The root license does not replace the licenses of other components.
+
+Under AGPL section 7(b), keep this attribution in source notices and in the software interface:
+**Lumina-Layers (Lumina Studio)** — https://github.com/lumina-layer-studio/Lumina-Layers
+
+## Components
+
+| Path | Source revision | License |
+|---|---|---|
+| `upstream/` | Lumina-Layers `ec3df7165375732f968dbab79165ea6fe76992be` | AGPL-3.0-only, with exceptions listed in `upstream/LICENSING.md`; earlier commits keep their own license records |
+| `native/lumina-svg-core/` | 0.3.5 `660a4658232e85ab50d5ee85ebefcf03ea881bda` | AGPL-3.0-only |
+| `native/neroued_vectorizer/` | 0.2.0 `6ff007337d61fa757fce60a584125307687b78ba` | GPL-3.0-or-later |
+| `third_party/fatcat-metadata/` | 0.1.11 `08cf5302a73326df0748c15ae265127a4d295798` | AGPL-3.0-only; bundled presets have their own notices |
+| `third_party/neroued_3mf/` | 0.4.2 `656f87c55caf742cef2e958a7fc5199cdba2c6f0` | AGPL-3.0-or-later (a commercial license is also offered; not used here) |
+| `third_party/lunasvg/`, `Clipper2/`, `spdlog/`, `geos/`, `opencv*/`, `emsdk/` | submodule commits | See each component's license files |
+
+Archives (not in Git) are pinned by URL and SHA-256 in the build scripts; npm packages are pinned in the lockfiles.
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Modifications
+
+Changes to subtree code are recorded in Git after each import commit:
+
+- 2026-12-02: `native/neroued_vectorizer` — removed the nested `3rdparty/clipper2` and `3rdparty/spdlog`
+  gitlinks; the top-level submodules are used instead.

@@ -1,0 +1,29 @@
+[submodule "third_party/fatcat-metadata"]
+	path = third_party/fatcat-metadata
+	url = https://github.com/MOVIBALE/fatcat-metadata.git
+[submodule "third_party/neroued_3mf"]
+	path = third_party/neroued_3mf
+	url = https://github.com/neroued/neroued_3mf.git
+[submodule "third_party/lunasvg"]
+	path = third_party/lunasvg
+	url = https://github.com/Neroued/lunasvg.git
+[submodule "third_party/Clipper2"]
+	path = third_party/Clipper2
+	url = https://github.com/AngusJohnson/Clipper2.git
+[submodule "third_party/spdlog"]
+	path = third_party/spdlog
+	url = https://github.com/gabime/spdlog.git
+[submodule "third_party/geos"]
+	path = third_party/geos
+	url = https://github.com/libgeos/geos.git
+[submodule "third_party/emsdk"]
+	path = third_party/emsdk
+	url = https://github.com/emscripten-core/emsdk.git
+[submodule "third_party/opencv5"]
+	path = third_party/opencv5
+	url = https://github.com/opencv/opencv.git
+	shallow = true
+[submodule "third_party/opencv4"]
+	path = third_party/opencv4
+	url = https://github.com/opencv/opencv.git
+	shallow = true

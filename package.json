@@ -1,0 +1,12 @@
+{
+  "name": "lumina-web-root",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "test": "pnpm --dir web test",
+    "typecheck": "pnpm --dir web typecheck"
+  }
+}
