@@ -70,6 +70,8 @@ export class Image {
   info = new Map<string, any>();
   /** Set for modes "P" and "PA" once the image is loaded. */
   palette: Palette | null = null;
+  /** False only for an opened mode "P" file without a palette, which cannot be saved directly. */
+  hasPalette = true;
   nFrames: number | undefined;
   isAnimated: boolean | undefined;
   protected raster: Raster | null;
@@ -258,7 +260,9 @@ export class Image {
 
   /** Image.rotate(angle, resample=BICUBIC, expand=True), for images with 8-bit bands. */
   rotateBicubicExpand(angle: number): Image {
-    const degrees = ((angle % 360) + 360) % 360;
+    // Python's angle % 360.0: adding 360 to a positive remainder would change its last digits.
+    let degrees = angle % 360;
+    if (degrees < 0) degrees += 360;
     if (degrees === 0) return this.copy();
     if (degrees === 180) return this.transpose('ROTATE_180');
     if (degrees === 90 || degrees === 270) return this.transpose(degrees === 90 ? 'ROTATE_90' : 'ROTATE_270');

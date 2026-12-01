@@ -3,6 +3,7 @@
 // Ported from Pillow 13.0.0 src/libImaging/Geometry.c and Image.rotate() in src/PIL/Image.py
 // (MIT-CMU, https://github.com/python-pillow/Pillow). Only BICUBIC affine transforms are included.
 
+import { fma } from './fma.ts';
 import { type Raster, bandNames, newRaster } from './pillow_core.ts';
 
 export type Transpose =
@@ -36,11 +37,18 @@ export function transposePixels(src: Raster, method: Transpose): Raster {
   return out;
 }
 
-const bicubic = (v1: number, v2: number, v3: number, v4: number, d: number): number => {
+// The arm64 reference build fuses multiply-adds. That can change the result only when plain arithmetic
+// lands next to a whole number or an image edge, so only those pixels use the much slower fma().
+const NEAR = 1e-7;
+
+type MulAdd = (a: number, b: number, c: number) => number;
+const mulAdd: MulAdd = (a, b, c) => a * b + c;
+
+const bicubic = (v1: number, v2: number, v3: number, v4: number, d: number, f: MulAdd): number => {
   const p2 = -v1 + v3;
   const p3 = 2 * (v1 - v2) + v3 - v4;
   const p4 = -v1 + v2 - v3 + v4;
-  return v2 + d * (p2 + d * (p3 + d * p4));
+  return f(d, f(d, f(d, p4, p3), p2), v2);
 };
 
 /** ImagingTransform() with AFFINE and BICUBIC for 8-bit bands; pixels outside the source are zero. */
@@ -50,36 +58,55 @@ function affineBicubic(src: Raster, width: number, height: number, a: readonly n
   const { width: w, height: h } = src;
   const s = src.data as Uint8Array;
   const d = out.data as Uint8Array;
+  const [a0, a1, a2, a3, a4, a5] = a;
   const clipX = (x: number) => (x < 0 ? 0 : x < w ? x : w - 1) * bands;
-  const rows = new Int32Array(4);
-  const v = new Float64Array(4);
+
+  /** bicubic_filter8() and bicubic_filter32RGB(). Returns false when the result needs the exact arithmetic. */
+  const filter = (x: number, y: number, o: number, f: MulAdd, exact: boolean): boolean => {
+    if (!exact && (Math.abs(x) < NEAR || Math.abs(x - w) < NEAR || Math.abs(y) < NEAR || Math.abs(y - h) < NEAR)) {
+      return false;
+    }
+    if (x < 0 || x >= w || y < 0 || y >= h) return true;
+    x -= 0.5;
+    y -= 0.5;
+    const fx = Math.floor(x);
+    const fy = Math.floor(y);
+    const dx = x - fx;
+    const dy = y - fy;
+    const x0 = clipX(fx - 1);
+    const x1 = clipX(fx);
+    const x2 = clipX(fx + 1);
+    const x3 = clipX(fx + 2);
+    const stride = w * bands;
+    // The first row is clamped; later rows outside the image repeat the row before them.
+    const r0 = Math.min(Math.max(fy - 1, 0), h - 1) * stride;
+    const r1 = fy >= 0 && fy < h ? fy * stride : r0;
+    const r2 = fy + 1 >= 0 && fy + 1 < h ? (fy + 1) * stride : r1;
+    const r3 = fy + 2 >= 0 && fy + 2 < h ? (fy + 2) * stride : r2;
+    for (let c = 0; c < bands; c++) {
+      const v0 = bicubic(s[r0 + x0 + c], s[r0 + x1 + c], s[r0 + x2 + c], s[r0 + x3 + c], dx, f);
+      const v1 = bicubic(s[r1 + x0 + c], s[r1 + x1 + c], s[r1 + x2 + c], s[r1 + x3 + c], dx, f);
+      const v2 = bicubic(s[r2 + x0 + c], s[r2 + x1 + c], s[r2 + x2 + c], s[r2 + x3 + c], dx, f);
+      const v3 = bicubic(s[r3 + x0 + c], s[r3 + x1 + c], s[r3 + x2 + c], s[r3 + x3 + c], dx, f);
+      const value = bicubic(v0, v1, v2, v3, dy, f);
+      if (!exact && value > -NEAR && value < 255 + NEAR && Math.abs(value - Math.round(value)) < NEAR) {
+        // Equal source values give that value exactly, with and without fused operations.
+        const first = s[r0 + x0 + c];
+        for (const r of [r0, r1, r2, r3]) {
+          for (const p of [x0, x1, x2, x3]) if (s[r + p + c] !== first) return false;
+        }
+      }
+      d[o + c] = value <= 0 ? 0 : value >= 255 ? 255 : value;
+    }
+    return true;
+  };
+
   for (let oy = 0, o = 0; oy < height; oy++) {
     const yin = oy + 0.5;
     for (let ox = 0; ox < width; ox++, o += bands) {
       const xin = ox + 0.5;
-      let x = a[0] * xin + a[1] * yin + a[2];
-      let y = a[3] * xin + a[4] * yin + a[5];
-      if (x < 0 || x >= w || y < 0 || y >= h) continue;
-      x -= 0.5;
-      y -= 0.5;
-      const fx = Math.floor(x);
-      const fy = Math.floor(y);
-      const dx = x - fx;
-      const dy = y - fy;
-      const x0 = clipX(fx - 1);
-      const x1 = clipX(fx);
-      const x2 = clipX(fx + 1);
-      const x3 = clipX(fx + 2);
-      rows[0] = Math.min(Math.max(fy - 1, 0), h - 1);
-      // Rows outside the image repeat the row above them.
-      for (let i = 1; i < 4; i++) rows[i] = fy - 1 + i >= 0 && fy - 1 + i < h ? fy - 1 + i : rows[i - 1];
-      for (let c = 0; c < bands; c++) {
-        for (let i = 0; i < 4; i++) {
-          const row = rows[i] * w * bands + c;
-          v[i] = bicubic(s[row + x0], s[row + x1], s[row + x2], s[row + x3], dx);
-        }
-        const value = bicubic(v[0], v[1], v[2], v[3], dy);
-        d[o + c] = value <= 0 ? 0 : value >= 255 ? 255 : value;
+      if (!filter(a0 * xin + a1 * yin + a2, a3 * xin + a4 * yin + a5, o, mulAdd, false)) {
+        filter(fma(a0, xin, a1 * yin) + a2, fma(a3, xin, a4 * yin) + a5, o, fma, true);
       }
     }
   }
@@ -88,6 +115,36 @@ function affineBicubic(src: Raster, width: number, height: number, a: readonly n
 
 /** Python's round(x, 15) */
 const round15 = (x: number): number => Number(x.toFixed(15));
+
+const SCALE_BITS = 128n;
+const ONE = 1n << SCALE_BITS;
+
+/**
+ * Correctly rounded [sin(x), cos(x)] for |x| < 7. Rounding to 15 decimals makes the last bit visible,
+ * and the last bit of Math.sin() and Math.cos() depends on the JavaScript engine.
+ */
+function exactSinCos(x: number): [number, number] {
+  // |x| as a fixed-point integer; every double of this size above 2^-76 fits exactly.
+  let bits = 0n;
+  for (let rest = Math.abs(x), shift = SCALE_BITS; rest > 0 && shift >= 0n; ) {
+    const whole = Math.trunc(rest);
+    bits += BigInt(whole) << shift;
+    rest = (rest - whole) * 2 ** 32;
+    shift -= 32n;
+  }
+  const square = (bits * bits) >> SCALE_BITS;
+  const series = (first: bigint, start: bigint): number => {
+    let sum = 0n;
+    let term = first;
+    for (let n = start; term !== 0n; n += 2n) {
+      sum += term;
+      term = -((term * square) >> SCALE_BITS) / (n * (n + 1n));
+    }
+    return Number(sum) / Number(ONE);
+  };
+  const sin = series(bits, 2n);
+  return [x < 0 ? -sin : sin, series(ONE, 1n)];
+}
 
 /**
  * Image.rotate(angle, BICUBIC, expand=True) for an angle that is not a multiple of 90 degrees.
@@ -99,9 +156,10 @@ export function rotateBicubicExpand(src: Raster, degrees: number): Raster {
   const cx = w / 2;
   const cy = h / 2;
   const angle = -(degrees * (Math.PI / 180));
-  const cos = round15(Math.cos(angle));
-  const sin = round15(Math.sin(angle));
-  const negativeSin = round15(-Math.sin(angle));
+  const [exactSin, exactCos] = exactSinCos(angle);
+  const cos = round15(exactCos);
+  const sin = round15(exactSin);
+  const negativeSin = round15(-exactSin);
   const m = [cos, sin, 0, negativeSin, cos, 0];
   const transform = (x: number, y: number): [number, number] => [
     m[0] * x + m[1] * y + m[2], m[3] * x + m[4] * y + m[5],

@@ -74,6 +74,7 @@ export class ImageFile extends Image {
   protected applyPalette(): void {
     if (this.mode !== 'P' && this.mode !== 'PA') return;
     this.palette = newPalette();
+    this.hasPalette = this.rawPalette !== null;
     if (!this.rawPalette) return;
     const { rawMode, bytes } = this.rawPalette;
     const step = rawMode === 'BGRX' ? 4 : 3;
