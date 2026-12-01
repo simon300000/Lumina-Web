@@ -5,6 +5,7 @@
 #   tools/oracle/run.sh python tools/oracle/gen_x.py [args]   reference generators
 #   tools/oracle/run.sh server [port]                         original backend on 127.0.0.1
 #   tools/oracle/run.sh pytest [args]                         upstream tests (own copy)
+#   tools/oracle/run.sh check-env                             environment check for setup.sh
 #
 # Everything runs in an empty environment under sandbox-exec (macOS): writes are limited to
 # build/oracle (generators may also write tests/fixtures and tests/local-data), only loopback
@@ -57,7 +58,8 @@ data="$build/data/${ORACLE_DATA:-$mode}$variant"
 case "$mode" in
   python|server) copy="$build/upstream" ;;
   pytest) copy="$build/upstream-tests" ;;
-  *) sed -n '3,32s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+  check-env) copy="" ;;
+  *) sed -n '3,33s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac
 # Check names and links before creating anything: this part still runs outside the sandbox.
 name="$(basename "$data")"
@@ -78,7 +80,8 @@ for entry in ${extra[@]+"${extra[@]}"}; do
   esac
 done
 
-if [ "$tree" != "$(cat "$copy.tree" 2>/dev/null || true)" ]; then
+[ "$mode" != check-env ] || [ -z "${ORACLE_ENV:-}" ] || { echo "check-env does not accept ORACLE_ENV" >&2; exit 1; }
+if [ -n "$copy" ] && [ "$tree" != "$(cat "$copy.tree" 2>/dev/null || true)" ]; then
   mkdir -p "$build"
   staging="$(mktemp -d "$build/export.XXXXXX")"
   git archive "$tree" | tar -x -C "$staging"
@@ -116,10 +119,14 @@ profile="$profile$(font_rules /Library/Fonts /System/Library/Fonts /System/Libra
 threads="${ORACLE_THREADS:-1}"
 settings=(
   PATH="$venv/bin:/usr/bin:/bin:/usr/sbin:/sbin" LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 TZ=UTC
-  HOME="$data/home" TMPDIR="$tmp" TEMP="$tmp" TMP="$tmp" OPENCV_TEMP_PATH="$tmp" PYTHONHASHSEED=0 PYTHONUTF8=1
+  HOME="$data/home" TMPDIR="$tmp" TEMP="$tmp" TMP="$tmp" OPENCV_TEMP_PATH="$tmp"
+)
+# check-env records the environment without any thread or Python settings.
+[ "$mode" = check-env ] || settings+=(
+  PYTHONHASHSEED=0 PYTHONUTF8=1
   PYTHONPYCACHEPREFIX="$build/pycache$variant" NUMBA_CACHE_DIR="$build/numba$variant"
 )
-if [ "$mode" != pytest ]; then
+if [ "$mode" = python ] || [ "$mode" = server ]; then
   settings+=(
     no_proxy='*' NO_PROXY='*'
     OMP_NUM_THREADS="$threads" OMP_THREAD_LIMIT="$threads" OPENBLAS_NUM_THREADS="$threads"
@@ -150,6 +157,9 @@ case "$mode" in
   server)
     settings+=(LUMINA_API_HOST=127.0.0.1 LUMINA_API_PORT="${1:-8765}")
     cd "$copy"; run api_server.py ;;
+  check-env)
+    [ $# -eq 0 ] || { echo "check-env takes no arguments" >&2; exit 2; }
+    run -I -B "$root/tools/oracle/check_env.py" "$data/oracle-env.json" ;;
   pytest)
     cd "$copy"; run -m pytest -p no:cacheprovider "$@" ;;
 esac
