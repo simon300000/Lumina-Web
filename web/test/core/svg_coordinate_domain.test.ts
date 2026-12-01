@@ -14,7 +14,7 @@ import {
   type PrintGridKernel, PRINT_GRID_KEY, type PrintSlab, SvgCoordinateDomain, ownershipQueryView,
   preparePrintSlabs, projectPrintRegions, shouldMirrorVectorExport,
 } from "../../src/core/svg_coordinate_domain.ts";
-import { PyError } from "../../src/lib/types.ts";
+import { ValueError } from "../../src/engine/errors.ts";
 import * as g from "../../src/wasm/geos.ts";
 import * as svgCore from "../../src/wasm/svg_core.ts";
 import { readJson, readNpz, readPool } from "../wasm/geos_fixtures.ts";
@@ -64,7 +64,7 @@ function replay(calls: readonly Call[]): { kernel: PrintGridKernel; used: () => 
     expect([name, units, regions.map((rings) => rings.map((ring) => [...ring]))]).toEqual([
       call.name, call.units, call.input,
     ]);
-    if (call.error) throw new PyError(...call.error);
+    if (call.error) throw new ValueError(call.error[1]);
     return call.output!.map((region) =>
       region.map(([shell, holes]) => [Float64Array.from(shell), holes.map((hole) => Float64Array.from(hole))]));
   };

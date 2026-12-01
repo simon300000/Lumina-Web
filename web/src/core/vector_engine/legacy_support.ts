@@ -30,11 +30,7 @@ export function checkStack(frames: number): void {
   if (frames > 1000) throw new RecursionError("maximum recursion depth exceeded");
 }
 
-const SPACES = new RegExp(`[${WS}]+`);
 const SEPARATORS = new RegExp(`[${WS},]+`);
-
-/** `text.split()`. To be removed when lib-common has `pySplit`. */
-export const splitSpaces = (text: string): string[] => text.split(SPACES).filter((part) => part !== "");
 
 /** `[token for token in re.split(r"[\s,]+", text) if token]`. */
 export const splitNumbers = (text: string): string[] => text.split(SEPARATORS).filter((part) => part !== "");

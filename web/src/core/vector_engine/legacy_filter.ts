@@ -6,9 +6,9 @@
 
 import { ParseError, ValueError } from "../../engine/errors.ts";
 import { type Element, parse, tostring, write } from "../../lib/element_tree.ts";
-import { formatGeneral, pyLower, pyStrip } from "../../lib/py_builtins.ts";
+import { formatGeneral, pyLower, pySplit, pyStrip } from "../../lib/py_builtins.ts";
 import { isVectorHandledError } from "./legacy_normalize.ts";
-import { checkStack, resolvedLength, splitNumbers, splitSpaces, finiteFloat } from "./legacy_support.ts";
+import { checkStack, finiteFloat, resolvedLength, splitNumbers } from "./legacy_support.ts";
 import { localName } from "./legacy_style.ts";
 
 // ---------------------------------------------------------------- bytes
@@ -225,7 +225,7 @@ export function surfaceSource(svg: Uint8Array, callerDepth = 2): Uint8Array {
   for (const parent of root.iter()) {
     for (const child of [...parent]) {
       if (
-        localName(child) === "path" && splitSpaces(child.get("class") ?? "").includes("qq3d-gap-filler") &&
+        localName(child) === "path" && pySplit(child.get("class") ?? "").includes("qq3d-gap-filler") &&
         pyLower(pyStrip(child.get("fill") ?? "")) === "none" && child.get("id") === null
       ) {
         parent.remove(child);

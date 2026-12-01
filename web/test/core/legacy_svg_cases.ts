@@ -7,7 +7,6 @@ import { filteredSource } from "../../src/core/vector_engine/legacy_filter.ts";
 import { type GradientCv, OpenCvRequired } from "../../src/core/vector_engine/legacy_gradient.ts";
 import { type LegacyProcessor, parseSvg } from "../../src/core/vector_engine/legacy_parse.ts";
 import { BuiltinError } from "../../src/engine/errors.ts";
-import { PyError } from "../../src/lib/types.ts";
 import { type Geometry, type MaybeGeometry, ShapelyError } from "../../src/wasm/geos.ts";
 import { closeNumber, geometryDifference, identical, num, ownershipDifference, sameNumber } from "./legacy_svg_compare.ts";
 
@@ -98,7 +97,8 @@ export function attempt<T>(report: Report, label: string, run: () => T): { value
     return { value: run() };
   } catch (error) {
     if (error instanceof OpenCvRequired || error instanceof NotVerified) throw error;
-    if (!(error instanceof BuiltinError || error instanceof ShapelyError || error instanceof PyError)) {
+    // The errors of OpenCV are also BuiltinErrors.
+    if (!(error instanceof BuiltinError || error instanceof ShapelyError)) {
       report.differences.push(`${label}: JavaScript error ${String((error as Error).stack ?? error).slice(0, 600)}`);
     }
     return { error: [(error as Error).name, (error as Error).message] };

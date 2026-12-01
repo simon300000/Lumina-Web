@@ -6,7 +6,7 @@
 
 import { LinAlgError, PyTypeError, ValueError } from "../../engine/errors.ts";
 import { Element, deepcopy, subElement, tostring } from "../../lib/element_tree.ts";
-import { formatGeneral, pyLower, pyStrip } from "../../lib/py_builtins.ts";
+import { formatGeneral, pyLower, pySplit, pyStrip } from "../../lib/py_builtins.ts";
 import { hypot } from "../../lib/py_math.ts";
 import { floatRepr } from "../../lib/python_json.ts";
 import { Length, type Num, Path, type SVG, type SVGElement, Shape, max, min, pyFloat } from "../../lib/svgelements/index.ts";
@@ -20,7 +20,7 @@ import {
 } from "./legacy_matrix.ts";
 import { isVectorHandledError } from "./legacy_normalize.ts";
 import { attributesOf, cssToken, isDisplayNone, isHidden, localName, styleProperty, valueOf } from "./legacy_style.ts";
-import { checkStack, finiteFloat, resolvedLength, splitNumbers, splitSpaces } from "./legacy_support.ts";
+import { checkStack, finiteFloat, resolvedLength, splitNumbers } from "./legacy_support.ts";
 import type { Size } from "./legacy_filter.ts";
 
 type ViewBox = readonly [minX: number, minY: number, width: number, height: number];
@@ -54,7 +54,7 @@ export function viewBoxMatrix(
   if (viewBox === null) return Float64Array.of(1, 0, x, 0, 1, y, 0, 0, 1);
   const [minX, minY, viewWidth, viewHeight] = viewBox;
   if (width <= 0 || height <= 0) return null;
-  const tokens = splitSpaces((aspectRatio || "xMidYMid meet").replaceAll(",", " "))
+  const tokens = pySplit((aspectRatio || "xMidYMid meet").replaceAll(",", " "))
     .filter((token) => pyLower(token) !== "defer");
   const alignment = pyLower(tokens[0] ?? "xMidYMid");
   const scaleX = width / viewWidth;

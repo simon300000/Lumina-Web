@@ -1,0 +1,94 @@
+{
+ "environment": "CPython 3.12.16 Darwin arm64",
+ "recursion_limit": 1000,
+ "limits": {
+  "main thread": {
+   "array, no hook": 9997,
+   "array, C function as hook": 9997,
+   "array, Python function as hook": 9997,
+   "object, no hook": 9997,
+   "object, C function as hook": 9997,
+   "object, Python function as hook": 9995,
+   "mixed, no hook": 9997,
+   "mixed, C function as hook": 9997,
+   "mixed, Python function as hook": 9995
+  },
+  "main thread, 10 Python frames deeper": {
+   "array, no hook": 9997,
+   "array, C function as hook": 9997,
+   "array, Python function as hook": 9997,
+   "object, no hook": 9997,
+   "object, C function as hook": 9997,
+   "object, Python function as hook": 9995,
+   "mixed, no hook": 9997,
+   "mixed, C function as hook": 9997,
+   "mixed, Python function as hook": 9995
+  },
+  "main thread, 100 Python frames deeper": {
+   "array, no hook": 9997,
+   "array, C function as hook": 9997,
+   "array, Python function as hook": 9997,
+   "object, no hook": 9997,
+   "object, C function as hook": 9997,
+   "object, Python function as hook": 9995,
+   "mixed, no hook": 9997,
+   "mixed, C function as hook": 9997,
+   "mixed, Python function as hook": 9995
+  },
+  "main thread, 500 Python frames deeper": {
+   "array, no hook": 9997,
+   "array, C function as hook": 9997,
+   "array, Python function as hook": 9997,
+   "object, no hook": 9997,
+   "object, C function as hook": 9997,
+   "object, Python function as hook": 9995,
+   "mixed, no hook": 9997,
+   "mixed, C function as hook": 9997,
+   "mixed, Python function as hook": 9995
+  },
+  "main thread, 1 C calls deeper": {
+   "array, no hook": 9994,
+   "array, C function as hook": 9994,
+   "array, Python function as hook": 9994,
+   "object, no hook": 9994,
+   "object, C function as hook": 9994,
+   "object, Python function as hook": 9992,
+   "mixed, no hook": 9994,
+   "mixed, C function as hook": 9994,
+   "mixed, Python function as hook": 9993
+  },
+  "main thread, 10 C calls deeper": {
+   "array, no hook": 9977,
+   "array, C function as hook": 9977,
+   "array, Python function as hook": 9977,
+   "object, no hook": 9977,
+   "object, C function as hook": 9977,
+   "object, Python function as hook": 9975,
+   "mixed, no hook": 9977,
+   "mixed, C function as hook": 9977,
+   "mixed, Python function as hook": 9975
+  },
+  "other thread, stack size default": {
+   "array, no hook": 9997,
+   "array, C function as hook": 9997,
+   "array, Python function as hook": 9997,
+   "object, no hook": 9997,
+   "object, C function as hook": 9997,
+   "object, Python function as hook": 9995,
+   "mixed, no hook": 9997,
+   "mixed, C function as hook": 9997,
+   "mixed, Python function as hook": 9995
+  },
+  "other thread, stack size 67108864": {
+   "array, no hook": 9997,
+   "array, C function as hook": 9997,
+   "array, Python function as hook": 9997,
+   "object, no hook": 9997,
+   "object, C function as hook": 9997,
+   "object, Python function as hook": 9995,
+   "mixed, no hook": 9997,
+   "mixed, C function as hook": 9997,
+   "mixed, Python function as hook": 9995
+  }
+ }
+}

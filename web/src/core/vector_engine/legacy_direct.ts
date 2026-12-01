@@ -6,7 +6,7 @@
 
 import { ValueError } from "../../engine/errors.ts";
 import { type Element, fromstring } from "../../lib/element_tree.ts";
-import { pyFloatFromString, pyLower, pyStrip } from "../../lib/py_builtins.ts";
+import { pyFloatFromString, pyLower, pySplit, pyStrip } from "../../lib/py_builtins.ts";
 import { max, type Path } from "../../lib/svgelements/index.ts";
 import { type Geometry, makeValidIfNeeded } from "../../wasm/geos.ts";
 import { parseSvgPath } from "../svg_arc_geometry.ts";
@@ -15,7 +15,7 @@ import { type SubpathItem, combineEvenodd, singleSubpathItem, subpathItems } fro
 import { isVectorHandledError } from "./legacy_normalize.ts";
 import { type LegacyBox, type ParsedSvg, type RawShape, boundsOf, finalizeShapes, normalizeRawShapes } from "./legacy_shapes.ts";
 import { directFill, localName, needsFullParse } from "./legacy_style.ts";
-import { pyMax, pyMin, splitSpaces } from "./legacy_support.ts";
+import { pyMax, pyMin } from "./legacy_support.ts";
 
 /** `_SVG_ARC_APPROXIMATION_BUDGET_RATIO`. */
 export const ARC_BUDGET_RATIO = 0.01;
@@ -26,7 +26,7 @@ export const samplingTolerance = (precision: number, targetWidthMm: number): num
 
 /** `_direct_top_level_path_viewbox`. */
 function viewBoxOf(root: Element): LegacyBox | null {
-  const raw = splitSpaces((root.get("viewBox") ?? "").replaceAll(",", " "));
+  const raw = pySplit((root.get("viewBox") ?? "").replaceAll(",", " "));
   if (raw.length !== 4) return null;
   let box: LegacyBox;
   try {

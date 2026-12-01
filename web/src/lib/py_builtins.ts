@@ -8,13 +8,21 @@
  * `format(x, ".Nf")` and `Decimal` text normalization.
  * Values follow the convention of `python_json.ts` (integral number = int,
  * {@link PyFloat} = integral float).
+ *
+ * `test/lib/py_builtins.test.ts` compares the white space, case, decimal digit, `formatGeneral`, `pyRound`
+ * and `isClose` functions with CPython 3.12.16. The others were only compared for the inputs of tests that use
+ * them. `pyRound` was not compared for negative digits.
  */
 
 import { AttributeError, InvalidOperation, KeyError, OverflowError, PyTypeError, ValueError } from "../engine/errors.ts";
-import { PyFloat, floatRepr, isPyNumber } from "./python_json.ts";
+import { PyFloat, checkIntegerDigits, floatRepr, isPyNumber } from "./python_json.ts";
+import unicode from "./unicode15.json" with { type: "json" };
 
 // Characters for which Python's str.isspace() is true.
 const PY_SPACE = "\t\n\u000b\u000c\r\u001c\u001d\u001e\u001f \u0085                 　";
+
+// int() and float() keep the separators U+001C to U+001F, so they are errors there.
+const NUMBER_SPACE = PY_SPACE.replace(/[\u001c-\u001f]/g, "");
 
 export function isPySpace(char: string): boolean {
   return char.length === 1 && PY_SPACE.includes(char);
@@ -32,14 +40,47 @@ export function pyStrip(value: string, chars?: string): string {
   return points.slice(start, end).join("");
 }
 
-/** `str.lower()`. */
-export function pyLower(value: string): string {
-  return value.toLowerCase();
+/** `str.split()` without arguments: the parts between runs of white space, never empty. */
+export function pySplit(value: string): string[] {
+  const parts: string[] = [];
+  let start = -1;
+  for (let index = 0; index < value.length; index += 1) {
+    if (!PY_SPACE.includes(value[index]!)) {
+      if (start < 0) start = index;
+    } else if (start >= 0) {
+      parts.push(value.slice(start, index));
+      start = -1;
+    }
+  }
+  if (start >= 0) parts.push(value.slice(start));
+  return parts;
 }
 
-/** `str.casefold()` (full case folding, approximated through upper/lower mapping). */
+// The case tables and digits of Unicode 15.0, which Python 3.12 uses, written by tools/oracle/gen_lib_text.py.
+// Browsers have other Unicode versions. Comparisons such as file names must not depend on them.
+const CASEFOLD = new Map(Object.entries(unicode.casefold));
+const LOWER = new Map(Object.entries(unicode.lower));
+
+/** Whether a capital sigma is at the end of a word. Only these classes depend on the JavaScript engine. */
+function isFinalSigma(points: string[], index: number): boolean {
+  const isCasedNext = (step: 1 | -1) => {
+    let next = index + step;
+    while (next >= 0 && next < points.length && /^\p{Case_Ignorable}$/u.test(points[next]!)) next += step;
+    return next >= 0 && next < points.length && /^\p{Cased}$/u.test(points[next]!);
+  };
+  return isCasedNext(-1) && !isCasedNext(1);
+}
+
+/** `str.lower()`. */
+export function pyLower(value: string): string {
+  const points = Array.from(value);
+  return points.map((char, index) =>
+    char === "Σ" ? (isFinalSigma(points, index) ? "ς" : "σ") : (LOWER.get(char) ?? char)).join("");
+}
+
+/** `str.casefold()`: full case folding without normalization. The same for every browser. */
 export function pyCasefold(value: string): string {
-  return value.replace(/ı/g, "\u0000dotless").toUpperCase().toLowerCase().replace(/\u0000dotless/g, "ı");
+  return Array.from(value, (char) => CASEFOLD.get(char) ?? char).join("");
 }
 
 /** Python truthiness. */
@@ -130,21 +171,15 @@ export function pyTypeName(value: unknown): string {
 let decimalDigitValues: Map<number, number> | null = null;
 
 /**
- * Python converts Unicode decimal digits (category Nd) to ASCII before parsing numbers.
- * Nd characters come in runs of ten consecutive code points, so a digit's value is its rank among all Nd mod 10.
+ * Python converts Unicode decimal digits (category Nd in Unicode 15.0) to ASCII before parsing numbers.
+ * They are in blocks of ten consecutive code points. The table has the zero of each block.
  */
 function asciiDigits(text: string): string {
   if (!/[^\u0000-\u007f]/.test(text)) return text;
   if (decimalDigitValues === null) {
     decimalDigitValues = new Map();
-    const nd = /^\p{Nd}$/u;
-    let rank = 0;
-    for (let code = 0x80; code <= 0x10ffff; code += 1) {
-      if (code >= 0xd800 && code <= 0xdfff) continue;
-      if (nd.test(String.fromCodePoint(code))) {
-        decimalDigitValues.set(code, rank % 10);
-        rank += 1;
-      }
+    for (const zero of unicode.digitZeros) {
+      for (let digit = 0; digit < 10; digit += 1) decimalDigitValues.set(zero + digit, digit);
     }
   }
   const values = decimalDigitValues;
@@ -158,7 +193,7 @@ const DIGITS = "0-9";
 const INT_BODY = new RegExp(`^[${DIGITS}](?:_?[${DIGITS}])*$`);
 
 function pyIntFromString(text: string, base: number, original: string): bigint {
-  let body = asciiDigits(pyStrip(text));
+  let body = asciiDigits(pyStrip(text, NUMBER_SPACE));
   let negative = false;
   if (body.startsWith("+") || body.startsWith("-")) {
     negative = body[0] === "-";
@@ -172,9 +207,12 @@ function pyIntFromString(text: string, base: number, original: string): bigint {
   const alphabet = "0123456789abcdefghijklmnopqrstuvwxyz".slice(0, base);
   const valid = body.length > 0 && !body.startsWith("_") && !body.endsWith("_") && !body.includes("__") &&
     Array.from(body.replace(/_/g, "").toLowerCase()).every((char) => alphabet.includes(char));
-  if (!valid) throw new ValueError(`invalid literal for int() with base ${base}: ${reprString(original)}`);
+  if (!valid) throw new ValueError(`invalid literal for int() with base ${base}: ${[...reprString(original)].slice(0, 200).join("")}`);
+  const digits = body.replace(/_/g, "").toLowerCase();
+  // The limit does not apply to powers of two.
+  if ((base & (base - 1)) !== 0) checkIntegerDigits(digits.length);
   let result = 0n;
-  for (const char of body.replace(/_/g, "").toLowerCase()) result = result * BigInt(base) + BigInt(alphabet.indexOf(char));
+  for (const char of digits) result = result * BigInt(base) + BigInt(alphabet.indexOf(char));
   return negative ? -result : result;
 }
 
@@ -208,7 +246,7 @@ const FLOAT_SPECIAL = /^([+-]?)(inf|infinity|nan)$/i;
 
 /** Python `float(string)`. */
 export function pyFloatFromString(text: string): number {
-  const body = asciiDigits(pyStrip(text));
+  const body = asciiDigits(pyStrip(text, NUMBER_SPACE));
   const special = FLOAT_SPECIAL.exec(body);
   if (special) {
     if (special[2]!.toLowerCase() === "nan") return NaN;

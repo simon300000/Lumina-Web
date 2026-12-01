@@ -7,7 +7,7 @@
 // - distance_transform_edt() indices (E): the chosen seed of every pixel, including ties.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { distanceTransformIndices, findObjects, label, type Shape3 } from '../../src/lib/label.ts';
+import { distanceTransformIndices, findObjects, label, type IntegerArray, type Shape3 } from '../../src/lib/label.ts';
 import { fixtureJson, fixtureNpz } from './fixtures.ts';
 
 interface Expected {
@@ -34,7 +34,7 @@ const inputs = fixtureNpz('label/inputs.npz');
 const expected = fixtureNpz('label/expected.npz');
 
 /** Compares with the complete result if there is one, and always with the digest. */
-function check(actual: Int32Array, want: Expected) {
+function check(actual: IntegerArray, want: Expected) {
   expect(want.dtype).toBe('int32');
   expect(actual).toBeInstanceOf(Int32Array);
   expect(actual.length).toBe(want.shape.reduce((a, b) => a * b, 1));

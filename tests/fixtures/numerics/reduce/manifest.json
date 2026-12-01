@@ -1,0 +1,20 @@
+{
+ "generator": "gen_numerics_reduce.py",
+ "source": "synthetic: seeded random numbers and constants",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 743833,
+   "sha256": "c54b406c333839077ea9ed6f9e4f4373db1c56fd123d28612cdede43de3059a5"
+  },
+  "expected.npz": {
+   "bytes": 55836,
+   "sha256": "d01299fc7f37ea2ad49457180bcd7bbe9c6b0198862fced72f566c6cf2c4da81"
+  },
+  "inputs.npz": {
+   "bytes": 502553,
+   "sha256": "4b5f347b6619c5a208a5830f64a730509ace1a229fac5f1c019ee0e2fb166ce8"
+  }
+ }
+}

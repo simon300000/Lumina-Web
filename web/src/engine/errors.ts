@@ -171,11 +171,11 @@ registerError("IndexError", IndexError);
 export class ArithmeticError extends BuiltinError {}
 registerError("ArithmeticError", ArithmeticError);
 
-export class OverflowError extends ArithmeticError {}
-registerError("OverflowError", OverflowError);
-
 export class ZeroDivisionError extends ArithmeticError {}
 registerError("ZeroDivisionError", ZeroDivisionError);
+
+export class OverflowError extends ArithmeticError {}
+registerError("OverflowError", OverflowError);
 
 /** `decimal.InvalidOperation`. */
 export class InvalidOperation extends ArithmeticError {}
@@ -299,6 +299,16 @@ export class JSONDecodeError extends ValueError {
 }
 registerError("JSONDecodeError", JSONDecodeError);
 
+export class NameError extends BuiltinError {}
+registerError("NameError", NameError);
+
+export class UnboundLocalError extends NameError {}
+registerError("UnboundLocalError", UnboundLocalError);
+
+/** `struct.error`. */
+export class StructError extends BuiltinError {}
+registerError("struct.error", StructError);
+
 /** `binascii.Error`, such as invalid base64. */
 export class BinasciiError extends ValueError {}
 registerError("binascii.Error", BinasciiError);
@@ -315,9 +325,17 @@ registerError("ParseError", ParseError);
 export class BadZipFile extends BuiltinError {}
 registerError("BadZipFile", BadZipFile);
 
+/** `zipfile.LargeZipFile`. */
+export class LargeZipFile extends BuiltinError {}
+registerError("LargeZipFile", LargeZipFile);
+
 /** `zlib.error`. */
 export class ZlibError extends BuiltinError {}
 registerError("zlib.error", ZlibError);
+
+/** `lzma.LZMAError`. */
+export class LZMAError extends BuiltinError {}
+registerError("_lzma.LZMAError", LZMAError);
 
 /** `PIL.UnidentifiedImageError`. */
 export class UnidentifiedImageError extends OSError {}

@@ -4,7 +4,24 @@
 // ni_measure.c (find_objects) and ni_morphology.c (Euclidean feature transform). Only what upstream uses.
 // OpenCV's connectedComponents numbers components differently; use web/src/wasm/opencv.ts for that.
 
+import { NARROW_MAX, NarrowArray, WideArray } from './label_limits.ts';
+import { ArrayMemoryError, ReservedArrays, type ReserveMemory } from './reserve.ts';
+
 export type Shape3 = readonly [number, number, number];
+
+/** Float64Array only if the values might not fit in int32. This says nothing about SciPy's type. */
+export type IntegerArray = Int32Array | Float64Array;
+
+type IntegerArrayType = { new (length: number): IntegerArray; readonly BYTES_PER_ELEMENT: number };
+
+/** The type that ndimage.label() chooses for its result. */
+export function labelDtype(size: number): 'int32' | 'int64' {
+  return size >= 2 ** 31 - 2 ? 'int64' : 'int32';
+}
+
+function integerType(max: number): IntegerArrayType {
+  return max <= NARROW_MAX ? NarrowArray : WideArray;
+}
 
 function checkSize(length: number, shape: readonly number[]): void {
   if (length !== shape.reduce((a, b) => a * b, 1)) throw new Error('data does not match shape ' + shape.join('x'));
@@ -12,15 +29,46 @@ function checkSize(length: number, shape: readonly number[]): void {
 
 /**
  * ndimage.label() of a 3-D mask with 6-connectivity (generate_binary_structure(3, 1)). Components are
- * numbered from 1 in the C order of their first elements.
+ * numbered from 1 in the C order of their first elements. `dtype` is the type of SciPy's result, whatever
+ * the type of `labels` is.
  */
-export function label(mask: ArrayLike<number>, shape: Shape3): { labels: Int32Array; count: number } {
+export function label(
+  mask: ArrayLike<number>,
+  shape: Shape3,
+  reserve?: ReserveMemory,
+): { labels: IntegerArray; count: number; dtype: 'int32' | 'int64' } {
   checkSize(mask.length, shape);
-  const [depth, height, width] = shape;
+  const dtype = labelDtype(mask.length);
+  // A new working label is given to elements without a selected neighbor before them. Two of those are
+  // never neighbors, so at most every second element gets one. Final labels are never larger.
+  const maxLabel = Math.ceil(mask.length / 2);
+  const type = integerType(maxLabel);
+  const arrays = new ReservedArrays(reserve);
+  let labels: IntegerArray | undefined;
+  try {
+    labels = arrays.create(type, mask.length, () => new ArrayMemoryError(shape, dtype));
+    const count = assignLabels(mask, shape, labels, type, maxLabel, arrays);
+    arrays.keep(labels);
+    return { labels, count, dtype };
+  } catch (e) {
+    labels = undefined;
+    arrays.releaseAll();
+    throw e;
+  }
+}
+
+/** Fills labels and returns the number of components. */
+function assignLabels(
+  mask: ArrayLike<number>,
+  [depth, height, width]: Shape3,
+  labels: IntegerArray,
+  type: IntegerArrayType,
+  maxLabel: number,
+  arrays: ReservedArrays,
+): number {
   const plane = height * width;
-  const labels = new Int32Array(mask.length);
   // Working labels; merge[i] <= i, and equal labels have the same root.
-  let merge = new Int32Array(1024);
+  let merge = arrays.create(type, Math.min(1024, maxLabel + 1));
   let next = 1;
 
   const union = (a: number, b: number): number => {
@@ -53,9 +101,11 @@ export function label(mask: ArrayLike<number>, shape: Shape3): { labels: Int32Ar
         if (west) current = current && current !== west ? union(current, west) : west;
         if (!current) {
           if (next === merge.length) {
-            const larger = new Int32Array(merge.length * 2);
-            larger.set(merge);
-            merge = larger;
+            // SciPy does not check whether this allocation failed.
+            const old = merge;
+            merge = arrays.create(type, Math.min(old.length * 2, maxLabel + 1));
+            merge.set(old);
+            arrays.release(old);
           }
           current = next++;
           merge[current] = current;
@@ -68,19 +118,32 @@ export function label(mask: ArrayLike<number>, shape: Shape3): { labels: Int32Ar
   let count = 0;
   for (let l = 1; l < next; l++) merge[l] = merge[l] === l ? ++count : merge[merge[l]];
   for (let k = 0; k < labels.length; k++) labels[k] = merge[labels[k]];
-  return { labels, count };
+  arrays.release(merge);
+  return count;
 }
 
 /**
  * ndimage.find_objects() of 3-D labels: six values per label from 1 to the largest label, the start
  * (z, y, x) and the stop (z, y, x). They are all -1 where SciPy returns None.
  */
-export function findObjects(labels: Int32Array, shape: Shape3): Int32Array {
+export function findObjects(labels: IntegerArray, shape: Shape3, reserve?: ReserveMemory): IntegerArray {
   checkSize(labels.length, shape);
   const [depth, height, width] = shape;
   let count = 0;
   for (let k = 0; k < labels.length; k++) if (labels[k] > count) count = labels[k];
-  const bounds = new Int32Array(count * 6).fill(-1);
+  const arrays = new ReservedArrays(reserve);
+  try {
+    const bounds = arrays.create(integerType(Math.max(...shape)), count * 6);
+    fillBounds(bounds.fill(-1), labels, depth, height, width);
+    arrays.keep(bounds);
+    return bounds;
+  } catch (e) {
+    arrays.releaseAll();
+    throw e;
+  }
+}
+
+function fillBounds(bounds: IntegerArray, labels: IntegerArray, depth: number, height: number, width: number): void {
   let i = 0;
   for (let z = 0; z < depth; z++) {
     for (let y = 0; y < height; y++) {
@@ -105,7 +168,6 @@ export function findObjects(labels: Int32Array, shape: Shape3): Int32Array {
       }
     }
   }
-  return bounds;
 }
 
 /**
