@@ -8,10 +8,12 @@ import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { getEngineId, newTempPath, openFileWriter, writeFile } from "../../engine/storage";
 import { fileRegistry, sessionStore, workerPool } from "../dependencies";
+import { createE2eRegistryRouter } from "./e2e_registry";
 
 /** A function, so that the normal build can remove these routes. */
 export function createE2eRouter(): APIRouter {
   const router = new APIRouter("/api/e2e");
+  router.include(createE2eRegistryRouter());
 
   router.post("/upload", {
     query: { scale: t.int().ge(1) },
