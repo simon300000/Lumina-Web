@@ -10,6 +10,9 @@
  * - Lone surrogates never change, and nothing is normalized: the comparison of two texts after `pyCasefold` gives
  *   the same result as in Python, also for canonically equivalent texts.
  * - `pyInt` accepts exactly the decimal digits of Unicode 15.0, with the same values.
+ * - `pyInt(text, base)` gives the same integer, or an error of the same class with the same text, for every case
+ *   in `python_int_limit.json`. These are long texts around the limit of 4,300 digits. This rule was added after
+ *   the others, before `pyInt` had a limit.
  * - `pySplit` (`str.split()` without arguments), `pyStrip` and `isPySpace` use exactly the characters of
  *   `str.isspace()`. `pySplit` gives the same parts for the reference texts.
  * - `formatGeneral` gives the same text, also without a precision (6). `pyRound` gives the same 64 bits. All NaN
@@ -156,6 +159,37 @@ it("pyInt accepts exactly Python's decimal digits", () => {
   }
   expect(different).toEqual([]);
 }, 60_000);
+
+describe("pyInt with long texts", () => {
+  const cases = fixture("python_int_limit") as {
+    parts: [string, number][]; base: number; value?: string; error?: string; message?: string;
+  }[];
+
+  it("has the expected cases", () => {
+    expect(new Set(cases.map((item) => item.error))).toEqual(new Set([undefined, "ValueError"]));
+  });
+
+  it.each(cases.map((item) => [JSON.stringify(item.parts), item.base, item] as const))("%s, base %i", (_label, base, item) => {
+    const long = item.parts.map(([part, count]) => part.repeat(count)).join("");
+    const run = () => {
+      const value = pyInt(long, base);
+      return value < 0n ? `-0x${(-value).toString(16)}` : `0x${value.toString(16)}`;
+    };
+    if (item.error === undefined) {
+      expect(run()).toBe(item.value);
+      return;
+    }
+    let error: unknown;
+    try {
+      run();
+    } catch (caught) {
+      error = caught;
+    }
+    expect(error).toBeInstanceOf(ValueError);
+    expect((error as ValueError).constructor).toBe(ValueError);
+    expect((error as ValueError).message).toBe(item.message);
+  });
+});
 
 describe("spaces", () => {
   it("are the same for every code point", () => {

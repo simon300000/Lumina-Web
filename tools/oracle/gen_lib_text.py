@@ -249,6 +249,28 @@ def number_cases() -> dict[str, Any]:
     }
 
 
+def integer_limit_cases() -> list[dict[str, Any]]:
+    """Long texts for int(). They are saved as parts, each with the number of times it is repeated."""
+    cases = [
+        ([[sign, 1], [digit, count]], 10)
+        for sign in ("", "-", "+") for digit in ("1", "0", "\u0661") for count in (4299, 4300, 4301)
+    ]
+    for count in (4299, 4300):
+        cases += [
+            ([["1_", count], ["1", 1]], 10), ([[" ", 1], ["1", count + 1], [" ", 1]], 10),
+            ([["1", count + 1], ["x", 1]], 10), ([["1", count + 1], ["_", 1]], 10),
+            ([["1", count + 1], ["__", 1], ["1", 1]], 10), ([["x", 1], ["1", count + 1]], 10),
+        ]
+        cases += [([["1", count + 1]], base) for base in (2, 3, 8, 16, 36)]
+    cases.append(([["0x", 1], ["f", 5000]], 16))
+    result = []
+    for parts, base in cases:
+        text = "".join(part * count for part, count in parts)
+        # The integer itself could not be saved as decimal text.
+        result.append({"parts": parts, "base": base, **attempt(lambda: hex(int(text, base)))})
+    return result
+
+
 def main() -> None:
     deterministic()
     urls = {"parse": url_cases(), "join": join_cases(), "quote": quote_cases(), "unquote": unquote_cases()}
@@ -257,6 +279,8 @@ def main() -> None:
     save_json(OUT / "python_text.json", text)
     numbers = number_cases()
     save_json(OUT / "python_numbers.json", numbers)
+    limits = integer_limit_cases()
+    save_json(OUT / "python_int_limit.json", limits)
     # Copied to web/src/lib/unicode15.json. The sandbox cannot write there. The mapped text never has lone
     # surrogates. Digits come in blocks of ten, and only the first of each block is saved.
     zeros = [code for code, value in text["digits"] if value == 0]
@@ -274,6 +298,8 @@ def main() -> None:
         "lower_texts": len(text["lower_texts"]),
         **{name: len(cases) for name, cases in numbers.items()},
         **{name: len(cases) for name, cases in urls.items()},
+        "int_limit": len(limits),
+        "int_limit_errors": sorted({case["message"][:60] for case in limits if "error" in case}),
         "parse_errors": sum("error" in case["urlsplit"] for case in urls["parse"]),
         "port_errors": sum("error" in case["urlsplit"].get("port", {}) for case in urls["parse"]),
         "messages": sorted({case["urlsplit"]["message"][:60] for case in urls["parse"] if "error" in case["urlsplit"]})[:12],
