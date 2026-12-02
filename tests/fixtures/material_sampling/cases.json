@@ -1,0 +1,466 @@
+{
+ "cases": [
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 1,
+    "layer_count": 1,
+    "candidate_budget": 1,
+    "seed": 0
+   },
+   "recipes": "0_recipes",
+   "pinned_mask": "0_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 2,
+    "layer_count": 3,
+    "candidate_budget": 100,
+    "seed": 0
+   },
+   "recipes": "1_recipes",
+   "pinned_mask": "1_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 3,
+    "layer_count": 5,
+    "candidate_budget": 243,
+    "seed": 0
+   },
+   "recipes": "2_recipes",
+   "pinned_mask": "2_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 3,
+    "layer_count": 5,
+    "candidate_budget": 242,
+    "seed": 0
+   },
+   "recipes": "3_recipes",
+   "pinned_mask": "3_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 4,
+    "layer_count": 5,
+    "candidate_budget": 50,
+    "seed": 0
+   },
+   "recipes": "4_recipes",
+   "pinned_mask": "4_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 4,
+    "layer_count": 5,
+    "candidate_budget": 1024,
+    "seed": 7
+   },
+   "recipes": "5_recipes",
+   "pinned_mask": "5_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 8,
+    "layer_count": 5,
+    "candidate_budget": 4096,
+    "seed": 0
+   },
+   "recipes": "6_recipes",
+   "pinned_mask": "6_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 8,
+    "layer_count": 10,
+    "candidate_budget": 3000,
+    "seed": 3
+   },
+   "recipes": "7_recipes",
+   "pinned_mask": "7_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 5,
+    "layer_count": 6,
+    "candidate_budget": 1,
+    "seed": 0
+   },
+   "recipes": "8_recipes",
+   "pinned_mask": "8_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 5,
+    "layer_count": 6,
+    "candidate_budget": 5,
+    "seed": 0
+   },
+   "recipes": "9_recipes",
+   "pinned_mask": "9_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 5,
+    "layer_count": 6,
+    "candidate_budget": 6,
+    "seed": 0
+   },
+   "recipes": "10_recipes",
+   "pinned_mask": "10_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 16,
+    "layer_count": 5,
+    "candidate_budget": 20000,
+    "seed": 11
+   },
+   "recipes": "11_recipes",
+   "pinned_mask": "11_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 2,
+    "layer_count": 30,
+    "candidate_budget": 500,
+    "seed": 2
+   },
+   "recipes": "12_recipes",
+   "pinned_mask": "12_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 300,
+    "layer_count": 2,
+    "candidate_budget": 1000,
+    "seed": 1
+   },
+   "recipes": "13_recipes",
+   "pinned_mask": "13_pinned_mask"
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 0,
+    "layer_count": 5,
+    "candidate_budget": 10,
+    "seed": 0
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "material_count must be positive"
+   }
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 4,
+    "layer_count": 0,
+    "candidate_budget": 10,
+    "seed": 0
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "layer_count must be positive"
+   }
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 4,
+    "layer_count": 5,
+    "candidate_budget": 0,
+    "seed": 0
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "candidate_budget must be positive"
+   }
+  },
+  {
+   "kind": "generate",
+   "args": {
+    "material_count": 65537,
+    "layer_count": 1,
+    "candidate_budget": 10,
+    "seed": 0
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "material_count exceeds uint16 recipe capacity"
+   }
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 4,
+    "layer_count": 5,
+    "count": 100,
+    "seed": 0,
+    "block_rows": null
+   },
+   "result": "18_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 4,
+    "layer_count": 5,
+    "count": 100,
+    "seed": 0,
+    "block_rows": 16
+   },
+   "result": "19_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 4,
+    "layer_count": 5,
+    "count": 100,
+    "seed": 0,
+    "block_rows": 1000
+   },
+   "result": "20_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 7,
+    "layer_count": 3,
+    "count": 37,
+    "seed": 5,
+    "block_rows": 10
+   },
+   "result": "21_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 3,
+    "layer_count": 8,
+    "count": 1,
+    "seed": 1,
+    "block_rows": null
+   },
+   "result": "22_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 3,
+    "layer_count": 8,
+    "count": 1,
+    "seed": 1,
+    "block_rows": 4
+   },
+   "result": "23_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 3,
+    "layer_count": 8,
+    "count": 0,
+    "seed": 1,
+    "block_rows": null
+   },
+   "result": "24_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 6,
+    "layer_count": 30,
+    "count": 64,
+    "seed": 9,
+    "block_rows": 8
+   },
+   "result": "25_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 5,
+    "layer_count": 31,
+    "count": 20,
+    "seed": 4,
+    "block_rows": null
+   },
+   "result": "26_result"
+  },
+  {
+   "kind": "low_discrepancy",
+   "args": {
+    "material_count": 5,
+    "layer_count": 31,
+    "count": 20,
+    "seed": 4,
+    "block_rows": 8
+   },
+   "result": "27_result"
+  },
+  {
+   "kind": "pair_ramp",
+   "args": {
+    "material_count": 1,
+    "layer_count": 4,
+    "limit": 10
+   },
+   "result": "28_result"
+  },
+  {
+   "kind": "pair_ramp",
+   "args": {
+    "material_count": 3,
+    "layer_count": 4,
+    "limit": 100
+   },
+   "result": "29_result"
+  },
+  {
+   "kind": "pair_ramp",
+   "args": {
+    "material_count": 4,
+    "layer_count": 1,
+    "limit": 100
+   },
+   "result": "30_result"
+  },
+  {
+   "kind": "pair_ramp",
+   "args": {
+    "material_count": 5,
+    "layer_count": 6,
+    "limit": 7
+   },
+   "result": "31_result"
+  },
+  {
+   "kind": "pair_ramp",
+   "args": {
+    "material_count": 6,
+    "layer_count": 9,
+    "limit": 1000
+   },
+   "result": "32_result"
+  },
+  {
+   "kind": "pair_ramp",
+   "args": {
+    "material_count": 3,
+    "layer_count": 4,
+    "limit": 0
+   },
+   "result": "33_result"
+  },
+  {
+   "kind": "space_chunk",
+   "args": {
+    "material_count": 3,
+    "layer_count": 4,
+    "start": 0,
+    "count": 81
+   },
+   "result": "34_result"
+  },
+  {
+   "kind": "space_chunk",
+   "args": {
+    "material_count": 7,
+    "layer_count": 5,
+    "start": 1000,
+    "count": 50
+   },
+   "result": "35_result"
+  },
+  {
+   "kind": "space_chunk",
+   "args": {
+    "material_count": 65536,
+    "layer_count": 3,
+    "start": 1099511627776,
+    "count": 4
+   },
+   "result": "36_result"
+  },
+  {
+   "kind": "space_chunk",
+   "args": {
+    "material_count": 5,
+    "layer_count": 2,
+    "start": 3,
+    "count": 0
+   },
+   "result": "37_result"
+  },
+  {
+   "kind": "safe_total",
+   "args": {
+    "material_count": 3,
+    "layer_count": 4,
+    "limit": 1000
+   },
+   "result": 81
+  },
+  {
+   "kind": "safe_total",
+   "args": {
+    "material_count": 3,
+    "layer_count": 4,
+    "limit": 81
+   },
+   "result": 81
+  },
+  {
+   "kind": "safe_total",
+   "args": {
+    "material_count": 3,
+    "layer_count": 4,
+    "limit": 80
+   },
+   "result": 80
+  },
+  {
+   "kind": "safe_total",
+   "args": {
+    "material_count": 100,
+    "layer_count": 10,
+    "limit": 1000000000
+   },
+   "result": 1000000000
+  },
+  {
+   "kind": "safe_total",
+   "args": {
+    "material_count": 1,
+    "layer_count": 50,
+    "limit": 5
+   },
+   "result": 1
+  },
+  {
+   "kind": "unique_rows",
+   "args": {
+    "rows": "unique_rows_input"
+   },
+   "result": "43_result"
+  }
+ ]
+}
