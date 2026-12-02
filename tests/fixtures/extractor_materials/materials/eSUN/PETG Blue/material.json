@@ -1,0 +1,14 @@
+{
+  "material_name": "PETG Blue",
+  "brand": "esun",
+  "material_type": " PETG ",
+  "material_summary": {
+    "estimated_rgb": [
+      20,
+      40,
+      220
+    ],
+    "layer_height_mm": 0.08
+  },
+  "verification_count": 2
+}
