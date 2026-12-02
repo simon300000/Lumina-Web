@@ -39,7 +39,9 @@ export const LICENSE_GROUPS: LicenseGroup[] = [
   {
     title: "Code ported to TypeScript",
     appliesTo: "The JavaScript of the page and Workers (see THIRD_PARTY_NOTICES.md for each file).",
-    files: ["web/src/lib/licenses/", "web/src/lib/LICENSE.trimesh", "web/licenses/bzip2.txt", "web/licenses/unicode-3.0.txt", "web/licenses/xz-0BSD.txt"],
+    files: ["web/src/lib/licenses/", "web/src/lib/LICENSE.trimesh", "web/src/lib/svgelements/LICENSE.svgelements",
+      "web/src/lib/svgelements/LICENSE.scipy", "web/licenses/bzip2.txt", "web/licenses/unicode-3.0.txt",
+      "web/licenses/xz-0BSD.txt"],
   },
   {
     title: "WASM modules and the libraries in them",
@@ -54,6 +56,8 @@ export const LICENSE_GROUPS: LicenseGroup[] = [
       "native/wasm/libraw/licenses/",
       "native/wasm/resvg/licenses/",
       "native/wasm/geos/LICENSE.shapely",
+      "native/wasm/expat/LICENSE.cpython",
+      "native/wasm/expat/licenses/",
       "native/wasm/opencv/hal/LICENSE.KleidiCV.txt",
       "web/licenses/third_party/",
     ],
