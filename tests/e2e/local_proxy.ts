@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// The browsers of the service tests use this proxy from the moment they start. It only connects to servers on
-// this machine. It refuses and records every other request. It never looks up a host name:
-// the address it connects to always comes from `LOCAL_ADDRESSES`, never from the request.
+// The browsers of the tests use this proxy from the moment they start, except for WebKit's connections to this
+// machine (see `withLocalProxy`). It only connects to this machine, and only to the ports of the test servers.
+// It refuses and records every other request. It never looks up a host name: the address it connects to always
+// comes from `LOCAL_ADDRESSES`, never from the request.
 import { Agent, createServer, request as httpRequest, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { connect, type AddressInfo, type Socket } from "node:net";
 import { pipeline, type Duplex } from "node:stream";
@@ -24,6 +25,8 @@ export function localTarget(authority: string, defaultPort?: number): Target | n
 }
 
 export class LocalProxy {
+  /** More ports that the proxy may connect to. */
+  readonly allowedPorts = new Set<number>();
   /** Forwarded requests, for example `GET http://localhost:1234/` or `CONNECT 127.0.0.1:1234`. */
   readonly forwarded: string[] = [];
   /** The client ports of all connections this proxy opened. Other connections did not come through the proxy. */
@@ -34,6 +37,9 @@ export class LocalProxy {
   // An explicit agent ignores the proxy variables of the environment. Each request uses a new connection.
   private readonly agent = new Agent({ keepAlive: false });
   port = 0;
+
+  /** `isTestPort` tells which other ports belong to the test servers. */
+  constructor(private readonly isTestPort: (port: number) => boolean = () => false) {}
 
   get url(): string {
     return `http://127.0.0.1:${this.port}`;
@@ -61,6 +67,12 @@ export class LocalProxy {
     await new Promise((done) => (server ? server.close(done) : done(null)));
   }
 
+  /** The address to connect to, or null if the request must be refused. */
+  target(authority: string, defaultPort?: number): Target | null {
+    const target = localTarget(authority, defaultPort);
+    return target && (this.allowedPorts.has(target.port) || this.isTestPort(target.port)) ? target : null;
+  }
+
   /** The requests refused since the last call. */
   takeRefused(): string[] {
     return this.refused.splice(0);
@@ -80,7 +92,7 @@ export class LocalProxy {
   private handleRequest(request: IncomingMessage, response: ServerResponse): void {
     const description = `${request.method!} ${request.url!}`;
     const url = /^http:\/\/([^/?#]*)(.*)$/i.exec(request.url!);
-    const target = url && localTarget(url[1]!, 80);
+    const target = url && this.target(url[1]!, 80);
     if (!target) {
       this.refused.push(description);
       response.writeHead(403, { "Connection": "close" }).end("Refused by the local test proxy");
@@ -112,7 +124,7 @@ export class LocalProxy {
 
   private handleConnect(request: IncomingMessage, client: Duplex, head: Buffer): void {
     const description = `CONNECT ${request.url!}`;
-    const target = localTarget(request.url!);
+    const target = this.target(request.url!);
     if (!target) {
       this.refused.push(description);
       client.end("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");

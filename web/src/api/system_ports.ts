@@ -118,20 +118,31 @@ export interface SystemPorts {
   }>;
 }
 
-let current: SystemPorts | null = null;
+let current: Partial<SystemPorts> | null = null;
 
-/** Connect the implementations (at engine start, or in a test with a test double). */
-export function setSystemPorts(ports: SystemPorts | null): void {
+/**
+ * Connect the implementations that exist (at engine start: `api/ports_wiring.ts`, or in a test with a test
+ * double). Replaces what was connected before; null disconnects everything.
+ */
+export function setSystemPorts(ports: Partial<SystemPorts> | null): void {
   current = ports;
 }
 
+const OWNERS = "threemf (config/printers, core/machine_registry, core/custom_3mf_templates), services " +
+  "(machineRegistryAssetExists) and the preview_resources owner must provide it";
+
+/** The connected implementations. Using one that is not connected throws `NotImplementedError`. */
 export function systemPorts(): SystemPorts {
-  if (current === null) {
-    throw new NotImplementedError(
-      "api/system_ports: setSystemPorts() was not called; threemf (config/printers, core/machine_registry, " +
-      "core/custom_3mf_templates), numerics (heightmap_loader, image decoding) and the preview_resources " +
-      "owner must provide it",
-    );
-  }
-  return current;
+  const ports = current;
+  return new Proxy({} as SystemPorts, {
+    get(_target, name) {
+      const value: unknown = ports === null ? undefined : Reflect.get(ports, name);
+      if (value === undefined) {
+        throw new NotImplementedError(
+          `api/system_ports: ${String(name)} is not connected with setSystemPorts(); ${OWNERS}`,
+        );
+      }
+      return value;
+    },
+  });
 }

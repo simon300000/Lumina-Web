@@ -54,7 +54,7 @@ function copyMesh(mesh: Trimesh): Trimesh {
     mesh.faces,
     copyMetadataValue(mesh.metadata) as Record<string, unknown>,
   );
-  result.visual.copyFrom(mesh.visual);
+  result.visual = mesh.visual.copy(result);
   return result;
 }
 

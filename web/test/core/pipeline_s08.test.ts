@@ -36,6 +36,10 @@ const OPTIONS: Record<string, Json> = {
   loop: { add_loop: true, loop_info: LOOP },
   boundary_outline: { boundary: true, enable_outline: true, outline_width: 0.3, enable_coating: true },
   boundary_up: { boundary: true, enable_outline: true, enable_coating: true, bambu_face_orientation: "up" },
+  // negative_scale.json
+  scales: {
+    separate_backing: true, enable_coating: true, bambu_face_orientation: "double", enable_outline: true, outline_width: 0.3,
+  },
 };
 
 describe("S08 helpers", () => {
@@ -60,14 +64,18 @@ describe("S08 helpers", () => {
   it("builds outline meshes", () => {
     for (const { mask: entry, args: [scale, width, thickness, layer], result } of s08.index.outline) {
       const mask = s08.array(entry) as NdArray<Uint8Array>;
-      s08.expectMesh(generateOutlineMesh(mask, scale, width, thickness, layer), result);
+      const mesh = generateOutlineMesh(mask, scale, width, thickness, layer);
+      if (result === null) expect(mesh).toBeNull();
+      else s08.expectTrimesh(mesh!, result);
     }
   });
 });
 
-async function context(source: string, option: string, entry: Json): Promise<AuxiliaryContext> {
-  const input = s06.value(s06.index.cases[SOURCES[source]].input);
-  const recorded = s08.value(entry.input);
+async function context(
+  source: string, option: string, entry: Json, fixture = s08, changes: Json = {},
+): Promise<AuxiliaryContext> {
+  const input = { ...s06.value(s06.index.cases[SOURCES[source] ?? source].input), ...changes };
+  const recorded = fixture.value(entry.input);
   const rgb = input.matched_rgb as NdArray;
   const { boundary, ...extra } = OPTIONS[option];
   let path: string | null = null;
@@ -128,5 +136,30 @@ describe("S08", () => {
     else s08.expectTrimesh(ctx.preview_outline_mesh!, expected.preview_outline);
     expect(tracker.used).toBe(sceneBytes(ctx.scene!) - bytesBefore);
   });
-  it.todo("adds keychain loops (needs create_keychain_loop, resolve_material_preview and Trimesh in main)");
+  it.todo("adds keychain loops (needs create_keychain_loop and resolve_material_preview in main)");
+});
+
+describe("negative and zero pixel scales", () => {
+  const scales = new Fixture("negative_scale");
+  const rows = scales.index.runs.map((entry: Json) => [`${entry.case} ${entry.pixel_scale}`, entry]) as [string, Json][];
+  it.each(rows)("builds the meshes of %s", async (_, entry) => {
+    const ctx = await context(entry.case, "scales", entry, scales, { pixel_scale: entry.pixel_scale });
+    expect([...ctx.scene!.geometry.keys()]).toEqual(entry.s07.scene.map((item: Json) => item.name));
+    [...ctx.scene!.geometry.values()].forEach((mesh, index) =>
+      scales.expectTrimesh(mesh, entry.s07.scene[index].mesh, entry.s07.scene[index].face_color));
+    const before = ctx.scene!.geometry.size;
+    const bytesBefore = sceneBytes(ctx.scene!);
+    const tracker = new MemoryTracker();
+    const outcome = await run(ctx, { reserve: tracker.reserve }).then(() => null, (error: Error) => error);
+    if (entry.error) {
+      expect([outcome?.name, outcome?.message]).toEqual([entry.error, entry.message]);
+      expect(tracker.used).toBe(0);
+      return;
+    }
+    expect(outcome).toBeNull();
+    const added = [...ctx.scene!.geometry].slice(before);
+    expect(added.map(([name]) => name)).toEqual(entry.s08.map(({ name }: Json) => name));
+    added.forEach(([, mesh], index) => scales.expectTrimesh(mesh, entry.s08[index].mesh));
+    expect(tracker.used).toBe(sceneBytes(ctx.scene!) - bytesBefore);
+  });
 });

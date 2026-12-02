@@ -1,0 +1,19 @@
+{
+ "generator": "gen_services_ports.py",
+ "source": "Lumina-Layers ec3df716 api/routers/{contributions,system}.py run in the oracle sandbox",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "browser_preview.json": {
+   "bytes": 293617,
+   "sha256": "e6bedf71fdb038591458675c605b470876b48a5b7d05174fb88fcb247d9c9344"
+  },
+  "heightmap.json": {
+   "bytes": 24874,
+   "sha256": "b384664b4dbbfc59b7036aca28aef8cddc66b89c9364866a8c2a8c8f2dcd8c61"
+  },
+  "print_photos.json": {
+   "bytes": 539649,
+   "sha256": "a3c23966ea6591f8f3bd8cdd8fa3376dc4ad4b6bd830c2d2a6cea33e8958f431"
+  }
+ }
+}

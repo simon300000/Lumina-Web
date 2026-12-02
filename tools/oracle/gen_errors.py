@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import binascii
 import decimal
+import gzip
 import json
 import lzma
 import struct
@@ -36,7 +37,7 @@ CLASSES: dict[str, type[BaseException]] = {
     )
 } | {
     "binascii.Error": binascii.Error, "struct.error": struct.error, "zlib.error": zlib.error,
-    "_lzma.LZMAError": lzma.LZMAError,
+    "_lzma.LZMAError": lzma.LZMAError, "gzip.BadGzipFile": gzip.BadGzipFile,
 }
 
 

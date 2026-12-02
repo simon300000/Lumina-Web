@@ -7,11 +7,10 @@
 import type { Dict } from "../../core/python_dict";
 import { type ResourceKind, encodeUtf8, sha } from "../../core/resource_contribution";
 import { type ResourceContributionDeps, setResourceContributionDeps } from "../../core/resource_contribution_deps";
-import { FileNotFoundError, UnidentifiedImageError } from "../../engine/errors";
+import { FileNotFoundError } from "../../engine/errors";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { getUserFile } from "../../engine/user_files";
-import { type PrintPhotoCodec, setPrintPhotoCodec } from "../print_photo_codec";
 import { captureCalibration, processOne } from "../services/contribution_queue";
 import { connection } from "../services/resource_contribution";
 
@@ -43,22 +42,11 @@ const testLibrary: Partial<ResourceContributionDeps> = {
   installedMaterials: () => [],
 };
 
-const testCodec: PrintPhotoCodec = {
-  init: () => Promise.resolve(),
-  open(data) {
-    if (data[0] !== 0x89) throw new UnidentifiedImageError("cannot identify image file");
-    const view = new DataView(data.buffer, data.byteOffset);
-    return { format: "PNG", isAnimated: false, width: view.getUint32(16), height: view.getUint32(20), load: () => null };
-  },
-  withBombWarningAsError: (fn) => fn(),
-};
-
 export function createE2eCommunityRouter(): APIRouter {
   const router = new APIRouter("/community");
 
   router.post("/setup", {}, () => {
     setResourceContributionDeps(testLibrary);
-    setPrintPhotoCodec(testCodec);
     return { ok: true };
   });
 

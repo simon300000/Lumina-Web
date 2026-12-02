@@ -6,8 +6,9 @@ program is from itself: Windows and Linux keep a worker for 20 tasks, so k-means
 later RNG state. ``variants`` has a later run of the same image in one process, if it differs.
 
 Options:
-  --repeat  instead run every image with the default parameters, 5 times each with 1, 2, 8 and
-            18 OpenCV threads, and show whether the results stay the same (nothing is written).
+  --repeat  instead run every image with the default parameters, 5 times each with the default, 1, 2,
+            8 and 18 OpenCV threads, and show whether the results stay the same (nothing is written).
+            This only compares results. gen_vectorizer_large.py --measure shows which threads worked.
 """
 from __future__ import annotations
 
@@ -22,12 +23,62 @@ from pathlib import Path
 OUT_NAME = "vectorizer"
 
 
+def wheel_opencv():
+    """The OpenCV core library that the wheel uses, for cv::setNumThreads. Only for measurements.
+
+    Checks with dyld that exactly one libopencv_core is loaded, that _core loaded it before ctypes did,
+    and that the function ctypes finds is inside that image.
+    """
+    import ctypes
+    import os
+    import neroued_vectorizer as nv
+
+    libc = ctypes.CDLL(None)
+    libc._dyld_get_image_name.restype = ctypes.c_char_p
+    libc._dyld_get_image_header.restype = ctypes.c_void_p
+
+    def loaded() -> list[tuple[str, int]]:
+        images = ((libc._dyld_get_image_name(i), libc._dyld_get_image_header(i))
+                  for i in range(libc._dyld_image_count()))
+        return [(os.path.realpath(name.decode()), base) for name, base in images
+                if name and b"libopencv_core" in name]
+
+    path = os.path.realpath(Path(nv.__file__).parent / ".dylibs" / "libopencv_core.4.13.0.dylib")
+    before = loaded()
+    core = ctypes.CDLL(path)
+    assert len(before) == 1 and before[0][0] == path and loaded() == before, (before, loaded())
+
+    class DlInfo(ctypes.Structure):
+        _fields_ = [("name", ctypes.c_char_p), ("base", ctypes.c_void_p),
+                    ("symbol", ctypes.c_char_p), ("address", ctypes.c_void_p)]
+
+    info = DlInfo()
+    function = ctypes.cast(core._ZN2cv13setNumThreadsEi, ctypes.c_void_p)
+    assert libc.dladdr(function, ctypes.byref(info)) and info.base == before[0][1]
+    return core
+
+
+def set_threads(threads: int | None) -> int:
+    """Sets the thread count of the wheel's OpenCV and returns the count it reports.
+
+    The wheel does not read OPENCV_FOR_THREADS_NUM: OpenCV only uses it after setNumThreads(-1). The
+    reported count is only a setting. gen_vectorizer_large.py measures what the threads really do.
+    """
+    core = wheel_opencv()
+    if threads is not None:
+        core._ZN2cv13setNumThreadsEi(threads)
+    actual = core._ZN2cv13getNumThreadsEv()
+    assert threads is None or actual == threads, (threads, actual)
+    return actual
+
+
 def worker() -> None:
     """Child process: read a job from stdin, write the results of the requested runs."""
     import numpy as np
     import neroued_vectorizer as nv
 
     job = json.loads(sys.stdin.read())
+    set_threads(job["threads"])
     image = np.load(job["image"]) if job["image"].endswith(".npy") else job["image"]
     config = nv.VectorizerConfig()
     for key, value in job["params"].items():
@@ -47,19 +98,17 @@ def worker() -> None:
 
 
 def run(image: str, params: dict, runs=(1,), threads: int | None = None) -> dict:
-    env = dict(os.environ)
-    if threads is not None:
-        env["OPENCV_FOR_THREADS_NUM"] = str(threads)
     out = Path(image).parent / f"result-{os.getpid()}.json"
     out.unlink(missing_ok=True)
     subprocess.run(
-        [sys.executable, __file__, "--worker"], check=True, capture_output=True, text=True, env=env,
-        input=json.dumps({"image": image, "params": params, "runs": list(runs), "out": str(out)}),
+        [sys.executable, __file__, "--worker"], check=True, capture_output=True, text=True,
+        input=json.dumps({"image": image, "params": params, "runs": list(runs), "out": str(out),
+                          "threads": threads}),
     )
     return json.loads(out.read_text(encoding="utf-8"))
 
 
-if "--worker" in sys.argv:
+if __name__ == "__main__" and "--worker" in sys.argv:
     worker()
     raise SystemExit
 
@@ -121,9 +170,9 @@ def voronoi(w: int = 300, h: int = 220, n: int = 45, seed: int = 3) -> np.ndarra
     return cv2.GaussianBlur(colors[index % 24], (3, 3), 0.7)
 
 
-def noise(w: int = 36, h: int = 33) -> np.ndarray:
+def noise(w: int = 36, h: int = 33, cell: int = 4) -> np.ndarray:
     small = np.random.default_rng(5).integers(0, 256, (h, w, 3)).astype(np.uint8)
-    return small.repeat(4, 0).repeat(4, 1)
+    return small.repeat(cell, 0).repeat(cell, 1)
 
 
 def speckles(w: int = 200, h: int = 150) -> np.ndarray:
@@ -232,7 +281,7 @@ def main() -> None:
                 expected = run(path, {})["1"]
                 same = {
                     threads: all(run(path, {}, threads=threads)["1"] == expected for _ in range(5))
-                    for threads in (1, 2, 8, 18)
+                    for threads in (None, 1, 2, 8, 18)
                 }
                 print(name, same, flush=True)
             return
@@ -263,4 +312,5 @@ def main() -> None:
     print(sum(p.stat().st_size for p in out.iterdir()), "bytes")
 
 
-main()
+if __name__ == "__main__":
+    main()
