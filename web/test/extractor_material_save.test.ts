@@ -6,7 +6,8 @@
 // Pass criteria, fixed before the implementation was written (level E):
 // - The cases run in the reference's order through the app (`handleRequest`), with the same form fields.
 // - Each case has the same status and JSON body; 422 bodies of request validation are compared as loc, msg and type.
-//   File IDs are masked on both sides ("/api/files/<id>"); each returned URL must resolve (fileRegistry) to a file
+//   Masked on both sides only (they hold the current time upstream too): file IDs ("/api/files/<id>") and the
+//   "_YYYYMMDD_HHMMSS" suffix of a directory name that was taken; each returned URL must resolve (fileRegistry) to a file
 //   with the same bytes as the saved material.json or Stage A file.
 // - After each case the library has the same files (JSON parsed, other files by SHA-256). The reference leaves out
 //   upstream's "_sync/refresh.lock" (the lock file of its file-based lock; the Web version uses a Web Lock).
@@ -56,8 +57,9 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
-const maskIds = (value: unknown) =>
-  JSON.parse(JSON.stringify(value).replace(/\/api\/files\/[0-9a-f-]{32,36}/g, "/api/files/<id>")) as unknown;
+const maskIds = (value: unknown) => JSON.parse(JSON.stringify(value)
+  .replace(/\/api\/files\/[0-9a-f-]{32,36}/g, "/api/files/<id>")
+  .replace(/_\d{8}_\d{6}/g, "_<timestamp>")) as unknown;
 
 async function library(): Promise<Record<string, unknown>> {
   const result: Record<string, unknown> = {};
@@ -97,7 +99,7 @@ it.each(expected.cases.map((c: { label: string }) => [c.label, c]) as [string, a
     const strip = (detail: any[]) => detail.map(({ loc, msg, type }) => ({ loc, msg, type }));
     expect(strip(body.detail)).toEqual(strip(c.body.detail));
   } else {
-    expect(maskIds(body)).toEqual(c.body);
+    expect(maskIds(body)).toEqual(maskIds(c.body));
   }
   const lib = await library();
   if (c.status === 200) {
@@ -108,5 +110,5 @@ it.each(expected.cases.map((c: { label: string }) => [c.label, c]) as [string, a
       expect(await readFileBytes(resolved!.path)).toEqual(await readUserFileBytes(`materials/${directory}/${file}`));
     }
   }
-  expect(sorted(lib)).toEqual(sorted(c.library));
+  expect(sorted(maskIds(lib) as Record<string, unknown>)).toEqual(sorted(maskIds(c.library) as Record<string, unknown>));
 });
