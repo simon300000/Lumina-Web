@@ -17,7 +17,8 @@ export { initImageCodec };
 
 /**
  * Pillow's order when the first file that the process opens is opened from bytes: HEIF, which the product
- * registers at the start, and then the plugins of preinit() and init(). Other orders are not implemented.
+ * usually registers at the start, and then the plugins of preinit() and init(). What a process opened before
+ * is not copied.
  */
 const ORDER = [
   'HEIF', 'BMP', 'DIB', 'GIF', 'JPEG', 'PPM', 'PNG', 'AVIF', 'BLP', 'BUFR', 'CUR', 'PCX', 'DCX', 'DDS', 'EPS',
@@ -25,6 +26,26 @@ const ORDER = [
   'TIFF', 'MSP', 'PCD', 'PIXAR', 'PSD', 'QOI', 'SGI', 'SPIDER', 'SUN', 'TGA', 'WEBP', 'WMF', 'XBM', 'XPM',
   'XVTHUMB',
 ];
+
+/**
+ * The plugins that Pillow imports first for the extension of a path, with the plugins that they import. They
+ * come after HEIF and before the others. Together with ORDER, this gives all lists of
+ * tests/fixtures/imageformats_open/order.json.
+ */
+const FIRST: Record<string, string[]> = {};
+for (const [formats, extensions] of [
+  ['PNG', '.apng .png'], ['AVIF', '.avif .avifs'], ['BLP', '.blp'], ['BUFR', '.bufr'],
+  ['SGI', '.bw .rgb .rgba .sgi'], ['BMP DIB CUR', '.cur'], ['PCX DCX', '.dcx'], ['DDS', '.dds'],
+  ['WMF', '.emf .wmf'], ['EPS', '.eps .ps'], ['FITS', '.fit .fits'], ['FLI', '.flc .fli'], ['FTEX', '.ftc .ftu'],
+  ['GBR', '.gbr'], ['GIF', '.gif'], ['GRIB', '.grib'], ['HDF5', '.h5 .hdf'], ['TGA', '.icb .tga .vda .vst'],
+  ['PNG JPEG2000 ICNS', '.icns'], ['BMP DIB PNG ICO', '.ico'], ['IPTC', '.iim'], ['IM', '.im'],
+  ['JPEG2000', '.j2c .j2k .jp2 .jpc .jpf .jpx'], ['JPEG', '.jfif .jpe .jpeg .jpg'], ['MPEG', '.mpeg .mpg'],
+  ['JPEG TIFF', '.mpo'], ['MSP', '.msp'], ['PPM', '.pbm .pfm .pgm .pnm .ppm'], ['PCD', '.pcd'], ['PCX', '.pcx'],
+  ['PSD', '.psd'], ['PIXAR', '.pxr'], ['QOI', '.qoi'], ['SUN', '.ras'], ['TIFF', '.tif .tiff'],
+  ['WEBP', '.webp'], ['XBM', '.xbm'], ['XPM', '.xpm'],
+]) {
+  for (const extension of extensions.split(' ')) FIRST[extension] = formats.split(' ');
+}
 
 const plugins: ImagePlugin[] = [];
 
@@ -55,6 +76,17 @@ function isNotThisFormat(error: unknown): boolean {
   );
 }
 
+/** The plugins for one call, in its order. The shared list does not change. */
+function pluginsFor({ extension = '', heif = true }: OpenOptions): ImagePlugin[] {
+  const first = FIRST[extension.toLowerCase()] ?? [];
+  const rank = (plugin: ImagePlugin): number => {
+    const format = plugin.format.toUpperCase();
+    if (format === 'HEIF') return -2;
+    return first.includes(format) ? -1 + first.indexOf(format) / first.length : position(plugin);
+  };
+  return plugins.filter((plugin) => heif || plugin.format !== 'HEIF').sort((a, b) => rank(a) - rank(b));
+}
+
 /** Runs one step of Image.open(). Returns undefined if the next plugin is to be tried. */
 function step<T>(run: () => T): T | undefined {
   try {
@@ -83,6 +115,13 @@ function unidentified(filename: string | undefined): UnidentifiedImageError {
 }
 
 export interface OpenOptions {
+  /**
+   * The extension of the path that the original opens, with its dot, for example ".tif". Pillow tries the
+   * plugin of this extension early. Leave it out where the original opens bytes or a file object.
+   */
+  extension?: string;
+  /** False where the process of the original has not registered HEIF. */
+  heif?: boolean;
   /** Only appears in the error message. */
   filename?: string;
   /**
@@ -94,14 +133,16 @@ export interface OpenOptions {
 }
 
 /**
- * Image.open(BytesIO(bytes)) for all formats. It loads the modules of a plugin only when Pillow would open the
+ * Image.open(BytesIO(bytes)) for all formats, or Image.open(path) in the order for `extension`, as the first
+ * file that a new process opens. Files on a disk can also differ from BytesIO in other ways, which are not
+ * copied, such as memory maps and seeking before the start. This function loads the modules of a plugin only when Pillow would open the
  * file with it. An error of this loading is thrown unchanged, and the next call tries again. Otherwise like
  * `openImage()`. Call `await initImageCodec()` first.
  */
 export async function openImageAsync(bytes: Uint8Array, options: OpenOptions = {}): Promise<Image> {
   const { filename, bombWarningIsError = false } = options;
   const prefix = bytes.subarray(0, 16);
-  for (const plugin of [...plugins]) {
+  for (const plugin of pluginsFor(options)) {
     if (!accepts(plugin, prefix)) continue;
     // Not inside step(): no error of the loading says anything about the file.
     if (!isReady(plugin, bytes)) await plugin.prepare!(bytes);

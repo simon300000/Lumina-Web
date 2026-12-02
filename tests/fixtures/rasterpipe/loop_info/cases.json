@@ -1,0 +1,2040 @@
+{
+ "masks": {
+  "rectangle": {
+   "array": "9ebb79c773f0e43d",
+   "dtype": "bool"
+  },
+  "two bars": {
+   "array": "4a3dc685e7b32935",
+   "dtype": "bool"
+  },
+  "columns": {
+   "array": "d076625adaf2884a",
+   "dtype": "bool"
+  },
+  "empty": {
+   "array": "737bb9f6d131c518",
+   "dtype": "bool"
+  }
+ },
+ "materials": {
+  "one": {
+   "array": "36377848f6e345ea",
+   "dtype": "int32"
+  },
+  "only 0 and -1": {
+   "array": "02761c5cea8fcede",
+   "dtype": "int32"
+  },
+  "few": {
+   "array": "7a11fff6f400bfc6",
+   "dtype": "int32"
+  },
+  "equal counts": {
+   "array": "1b3013844447d329",
+   "dtype": "int64"
+  },
+  "many": {
+   "array": "725b853781284efe",
+   "dtype": "int64"
+  },
+  "int8": {
+   "array": "1f2d5f1e8c757ce8",
+   "dtype": "int8"
+  }
+ },
+ "backing": {
+  "array": "2fbf4a19fc0ef14a",
+  "dtype": "bool"
+ },
+ "infos": [
+  {
+   "mask": "rectangle",
+   "material": "one",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 3,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "one",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 3,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "only 0 and -1",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 0,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "only 0 and -1",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 0,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "few",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "equal counts",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "equal counts",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 5,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 21,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "int8",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 4,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "int8",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "one",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.899990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 3,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "one",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6000000000000005,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 3,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "only 0 and -1",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.899990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 0,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "only 0 and -1",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6000000000000005,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 0,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.899990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "few",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6000000000000005,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "equal counts",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.899990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "equal counts",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6000000000000005,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.899990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 13,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6000000000000005,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 5,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "int8",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.899990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 5,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "int8",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 4.6000000000000005,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 4,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "one",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 3.150000000000001,
+    "attach_y_mm": 5.399990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 3,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "one",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 3,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "only 0 and -1",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 3.150000000000001,
+    "attach_y_mm": 5.399990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 0,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "only 0 and -1",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 0,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 3.150000000000001,
+    "attach_y_mm": 5.399990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "few",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "equal counts",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 3.150000000000001,
+    "attach_y_mm": 5.399990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "equal counts",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 3.150000000000001,
+    "attach_y_mm": 5.399990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 14,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 21,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "int8",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 3.150000000000001,
+    "attach_y_mm": 5.399990000000001,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 4,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "int8",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 3.2,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "empty",
+   "material": "one",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "one",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "only 0 and -1",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "only 0 and -1",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "few",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "equal counts",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "equal counts",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "many",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "int8",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "empty",
+   "material": "int8",
+   "loop_pos": [
+    40,
+    27
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {},
+   "result": null
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    0,
+    0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 1.25,
+    "attach_y_mm": 3.4000000000000004,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 13,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    0,
+    0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 0.25,
+    "attach_y_mm": 3.3000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 5,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    0,
+    0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 0.25,
+    "attach_y_mm": 3.8000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 16,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    79.99,
+    59.99
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 7.15,
+    "attach_y_mm": 3.4000000000000004,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 22,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    79.99,
+    59.99
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 8.15,
+    "attach_y_mm": 0.10000000000000009,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 21,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    79.99,
+    59.99
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 6.45,
+    "attach_y_mm": 3.8000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 19,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    -5,
+    -5
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 1.25,
+    "attach_y_mm": 3.4000000000000004,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 13,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    -5,
+    -5
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 0.25,
+    "attach_y_mm": 3.3000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 5,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    -5,
+    -5
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 0.25,
+    "attach_y_mm": 3.8000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 16,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    500,
+    500
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 7.15,
+    "attach_y_mm": 3.4000000000000004,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 22,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    500,
+    500
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 8.15,
+    "attach_y_mm": 0.10000000000000009,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 21,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    500,
+    500
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 6.45,
+    "attach_y_mm": 3.8000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 19,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    15.9,
+    20.9
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 1.75,
+    "attach_y_mm": 2.4000000000000004,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 21,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    15.9,
+    20.9
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 1.75,
+    "attach_y_mm": 3.1000000000000005,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 23,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    15.9,
+    20.9
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 2.25,
+    "attach_y_mm": 3.8000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 7,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    -0.9,
+    -0.9
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 1.25,
+    "attach_y_mm": 3.4000000000000004,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 13,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    -0.9,
+    -0.9
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 0.25,
+    "attach_y_mm": 3.3000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 5,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    -0.9,
+    -0.9
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 0.25,
+    "attach_y_mm": 3.8000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 16,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    10,
+    0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 1.25,
+    "attach_y_mm": 3.4000000000000004,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 13,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    10,
+    0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 1.25,
+    "attach_y_mm": 3.3000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 13,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    10,
+    0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 0.45,
+    "attach_y_mm": 3.8000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 7,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    31,
+    59
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 3.35,
+    "attach_y_mm": -0.5,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 3,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    31,
+    59
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 3.35,
+    "attach_y_mm": 0.10000000000000009,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 11,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    31,
+    59
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "result": {
+    "attach_x_mm": 2.45,
+    "attach_y_mm": 3.8000000000000007,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 11,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    "nan",
+    1.0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    "nan",
+    1.0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    "nan",
+    1.0
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": [
+    1.0,
+    "inf"
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "mask": "two bars",
+   "material": "many",
+   "loop_pos": [
+    1.0,
+    "inf"
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "mask": "columns",
+   "material": "many",
+   "loop_pos": [
+    1.0,
+    "inf"
+   ],
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "offset_x": 0.25,
+    "offset_y": -1.5
+   },
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "position_preset": "top-left",
+    "angle_deg": 30.0
+   },
+   "result": {
+    "attach_x_mm": 1.8366025403784443,
+    "attach_y_mm": 4.936602540378443,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 16,
+    "angle_deg": 30.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": true,
+   "options": {
+    "position_preset": "top-left",
+    "offset_x": 100.0,
+    "offset_y": -100.0
+   },
+   "result": {
+    "attach_x_mm": 101.2,
+    "attach_y_mm": -94.9,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "position_preset": "top-right",
+    "angle_deg": 30.0
+   },
+   "result": {
+    "attach_x_mm": 6.2,
+    "attach_y_mm": 5.0,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 30.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": true,
+   "options": {
+    "position_preset": "top-right",
+    "offset_x": 100.0,
+    "offset_y": -100.0
+   },
+   "result": {
+    "attach_x_mm": 106.8,
+    "attach_y_mm": -94.9,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "position_preset": "left-center",
+    "angle_deg": 30.0
+   },
+   "result": {
+    "attach_x_mm": 1.0,
+    "attach_y_mm": 3.0,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 20,
+    "angle_deg": 30.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": true,
+   "options": {
+    "position_preset": "left-center",
+    "offset_x": 100.0,
+    "offset_y": -100.0
+   },
+   "result": {
+    "attach_x_mm": 100.4,
+    "attach_y_mm": -97.15,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "position_preset": "right-center",
+    "angle_deg": 30.0
+   },
+   "result": {
+    "attach_x_mm": 7.0,
+    "attach_y_mm": 3.0,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 30.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": true,
+   "options": {
+    "position_preset": "right-center",
+    "offset_x": 100.0,
+    "offset_y": -100.0
+   },
+   "result": {
+    "attach_x_mm": 107.6,
+    "attach_y_mm": -97.15,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "position_preset": "bottom-center",
+    "angle_deg": 30.0
+   },
+   "result": {
+    "attach_x_mm": 3.9984138141810943,
+    "attach_y_mm": 1.0484529643996738,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 20,
+    "angle_deg": 30.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": true,
+   "options": {
+    "position_preset": "bottom-center",
+    "offset_x": 100.0,
+    "offset_y": -100.0
+   },
+   "result": {
+    "attach_x_mm": 104.0,
+    "attach_y_mm": -99.24999,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": false,
+   "options": {
+    "position_preset": "other",
+    "angle_deg": 30.0
+   },
+   "result": {
+    "attach_x_mm": 4.0,
+    "attach_y_mm": 5.0,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 1,
+    "angle_deg": 30.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "few",
+   "loop_pos": null,
+   "scale": 0.1,
+   "backing": true,
+   "options": {
+    "position_preset": "other",
+    "offset_x": 100.0,
+    "offset_y": -100.0
+   },
+   "result": {
+    "attach_x_mm": 104.0,
+    "attach_y_mm": -94.9,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 2,
+    "angle_deg": 0.0
+   }
+  },
+  {
+   "mask": "rectangle",
+   "material": "many",
+   "loop_pos": null,
+   "scale": 0.42,
+   "backing": true,
+   "options": {},
+   "result": {
+    "attach_x_mm": 16.800000000000004,
+    "attach_y_mm": 22.7,
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "color_id": 10,
+    "angle_deg": 0.0
+   }
+  }
+ ],
+ "drawings": [
+  {
+   "fn": "footprint",
+   "name": "opaque",
+   "size": [
+    4.0,
+    8.0,
+    2.5
+   ],
+   "angle": 0.0,
+   "origin": [
+    60,
+    70
+   ],
+   "scale": 5.0,
+   "color": [
+    220,
+    60,
+    60,
+    255
+   ],
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "6f63a5ea6e06167b",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "footprint",
+   "name": "translucent",
+   "size": [
+    4.0,
+    8.0,
+    2.5
+   ],
+   "angle": 33.0,
+   "origin": [
+    60.5,
+    60.25
+   ],
+   "scale": 4.7,
+   "color": [
+    220,
+    60,
+    60,
+    200
+   ],
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "5b591a662402fc48",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "footprint",
+   "name": "clipped top left",
+   "size": [
+    6.0,
+    10.0,
+    3.0
+   ],
+   "angle": -70.0,
+   "origin": [
+    3,
+    8
+   ],
+   "scale": 6.0,
+   "color": [
+    1,
+    2,
+    3,
+    128
+   ],
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "c884ab8bc066b059",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "footprint",
+   "name": "clipped bottom right",
+   "size": [
+    6.0,
+    10.0,
+    3.0
+   ],
+   "angle": 200.0,
+   "origin": [
+    118.2,
+    86.4
+   ],
+   "scale": 6.0,
+   "color": [
+    9,
+    250,
+    30,
+    77
+   ],
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "f7b97fbf9d443e76",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "footprint",
+   "name": "outside",
+   "size": [
+    4.0,
+    8.0,
+    2.5
+   ],
+   "angle": 0.0,
+   "origin": [
+    500,
+    -300
+   ],
+   "scale": 5.0,
+   "color": [
+    1,
+    2,
+    3,
+    255
+   ],
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "footprint",
+   "name": "smaller than a pixel",
+   "size": [
+    4.0,
+    8.0,
+    2.5
+   ],
+   "angle": 10.0,
+   "origin": [
+    50.3,
+    40.6
+   ],
+   "scale": 0.05,
+   "color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "footprint",
+   "name": "invisible",
+   "size": [
+    4.0,
+    8.0,
+    2.5
+   ],
+   "angle": 0.0,
+   "origin": [
+    60,
+    70
+   ],
+   "scale": 5.0,
+   "color": [
+    220,
+    60,
+    60,
+    0
+   ],
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "canvas",
+   "name": "defaults",
+   "position": [
+    30,
+    20
+   ],
+   "margin": 15,
+   "options": {},
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "5ffdf52f738b78c6",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "canvas",
+   "name": "scaled",
+   "position": [
+    200,
+    150
+   ],
+   "margin": 15,
+   "options": {
+    "ppm": 4.0,
+    "img_offset": [
+     12.5,
+     9
+    ],
+    "mm_per_px": 0.1
+   },
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "5b6113c66ebcb5fd",
+    "dtype": "uint8"
+   }
+  },
+  {
+   "fn": "canvas",
+   "name": "at the origin",
+   "position": [
+    0,
+    0
+   ],
+   "margin": 15,
+   "options": {
+    "ppm": 5.0,
+    "img_offset": [
+     60,
+     80
+    ],
+    "mm_per_px": 0.42
+   },
+   "background": {
+    "array": "f054bccd9e6f0583",
+    "dtype": "uint8"
+   },
+   "result": {
+    "array": "c42f35b8bb2ccfe5",
+    "dtype": "uint8"
+   }
+  }
+ ]
+}

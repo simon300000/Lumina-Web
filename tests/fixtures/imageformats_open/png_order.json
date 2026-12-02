@@ -1,0 +1,578 @@
+[
+ {
+  "name": "normal",
+  "file": "89504e470d0a1a0a0000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {},
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {}
+  ],
+  "verify": null
+ },
+ {
+  "name": "idat_ihdr_iend",
+  "file": "89504e470d0a1a0a0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000d4948445200000005000000030802000000d45452af0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {},
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": {
+   "error": [
+    "OSError",
+    "cannot load this image"
+   ]
+  },
+  "verify": {
+   "error": [
+    "IndexError",
+    "list index out of range"
+   ]
+  }
+ },
+ {
+  "name": "idat_ihdr_idat_same",
+  "file": "89504e470d0a1a0a0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {},
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {}
+  ],
+  "verify": null
+ },
+ {
+  "name": "idat_ihdr_idat_other",
+  "file": "89504e470d0a1a0a0000003b49444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3be6a9aa20000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {},
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {}
+  ],
+  "verify": null
+ },
+ {
+  "name": "idat_idat_ihdr_idat",
+  "file": "89504e470d0a1a0a0000003b49444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3be6a9aa20000003b49444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3be6a9aa20000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {},
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {}
+  ],
+  "verify": null
+ },
+ {
+  "name": "empty_idat_first",
+  "file": "89504e470d0a1a0a000000004944415435af061e0000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {},
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {}
+  ],
+  "verify": null
+ },
+ {
+  "name": "wrong_crc_first",
+  "file": "89504e470d0a1a0a0000003b49444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3000000010000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "name": "too_long_first",
+  "file": "89504e470d0a1a0a000186a049444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3be6a9aa20000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "error": [
+    "OSError",
+    "Truncated File Read"
+   ]
+  },
+  "load": {
+   "error": [
+    "OSError",
+    "Truncated File Read"
+   ]
+  },
+  "verify": {
+   "error": [
+    "OSError",
+    "Truncated File Read"
+   ]
+  }
+ },
+ {
+  "name": "idat_only",
+  "file": "89504e470d0a1a0a0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "name": "idat_iend",
+  "file": "89504e470d0a1a0a0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "name": "unknown_mode",
+  "file": "89504e470d0a1a0a0000000d4948445200000005000000030302000000a38463be0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "name": "unknown_mode_twice",
+  "file": "89504e470d0a1a0a0000000d4948445200000005000000030302000000a38463be0000003b49444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3be6a9aa20000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {},
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {}
+  ],
+  "verify": null
+ },
+ {
+  "name": "two_headers_second_unknown",
+  "file": "89504e470d0a1a0a0000000d4948445200000005000000030802000000d45452af0000000d4948445200000005000000030302000000a38463be0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {},
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {}
+  ],
+  "verify": null
+ },
+ {
+  "name": "actl_idat_ihdr_idat",
+  "file": "89504e470d0a1a0a000000086163544c0000000100000000b42de9a00000003b49444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3be6a9aa20000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {
+    "default_image": true,
+    "loop": 0
+   },
+   "frames": [
+    2,
+    true
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {
+    "default_image": true,
+    "loop": 0
+   }
+  ],
+  "verify": null
+ },
+ {
+  "name": "actl_idat_ihdr_fctl_idat",
+  "file": "89504e470d0a1a0a000000086163544c0000000100000000b42de9a00000003b49444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3be6a9aa20000000d4948445200000005000000030802000000d45452af0000001a6663544c00000000000000050000000300000000000000000001000a00001b918ca30000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {
+    "bbox": [
+     0,
+     0,
+     5,
+     3
+    ],
+    "blend": 0,
+    "default_image": true,
+    "disposal": 0,
+    "duration": 100.0,
+    "loop": 0
+   },
+   "frames": [
+    2,
+    true
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {
+    "bbox": [
+     0,
+     0,
+     5,
+     3
+    ],
+    "blend": 0,
+    "default_image": true,
+    "disposal": 0,
+    "duration": 100.0,
+    "loop": 0
+   }
+  ],
+  "verify": null
+ },
+ {
+  "name": "idat_ihdr_actl_fctl_idat",
+  "file": "89504e470d0a1a0a0000003b49444154789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3be6a9aa20000000d4948445200000005000000030802000000d45452af000000086163544c0000000100000000b42de9a00000001a6663544c00000000000000050000000300000000000000000001000a00001b918ca30000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {
+    "bbox": [
+     0,
+     0,
+     5,
+     3
+    ],
+    "blend": 0,
+    "disposal": 0,
+    "duration": 100.0,
+    "loop": 0
+   },
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {
+    "bbox": [
+     0,
+     0,
+     5,
+     3
+    ],
+    "blend": 0,
+    "disposal": 0,
+    "duration": 100.0,
+    "loop": 0
+   }
+  ],
+  "verify": null
+ },
+ {
+  "name": "fdat_first",
+  "file": "89504e470d0a1a0a0000003f6664415400000000789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3c3e915b80000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "name": "fctl_first",
+  "file": "89504e470d0a1a0a0000001a6663544c00000000000000050000000300000000000000000001000a00001b918ca30000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "name": "unknown_mode_fctl_fdat",
+  "file": "89504e470d0a1a0a0000000d4948445200000005000000030302000000a38463be000000086163544c0000000100000000b42de9a00000001a6663544c00000000000000050000000300000000000000000001000a00001b918ca30000003f6664415400000001789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de3093a9b370000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "name": "unknown_mode_fctl_fdat_padded",
+  "file": "89504e470d0a1a0a0000000d4948445200000005000000030302000000a38463be000000086163544c0000000100000000b42de9a00000001a6663544c00000000000000050000000300000000000000000001000a00001b918ca30000003f6664415400000001789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de341424344000000000000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "load": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  },
+  "verify": {
+   "error": [
+    "UnidentifiedImageError",
+    "cannot identify image file <_io.BytesIO object>"
+   ]
+  }
+ },
+ {
+  "name": "unknown_mode_fctl_fdat_skewed_crc",
+  "file": "89504e470d0a1a0a0000000d4948445200000005000000030302000000a38463be000000086163544c0000000100000000b42de9a00000001a6663544c00000000000000050000000300000000000000000001000a00001b918ca30000003f6664415400000001789c013000cfff005a61686f767d848b9299a0a7aeb5bc007980878e959ca3aab1b8bfc6cdd4db00989fa6adb4bbc2c9d0d7dee5ecf3fa7c661de361626364ceefe5640000000d4948445200000005000000030802000000d45452af0000003849444154789c6360e4e0179355d136b27470f70b8d49665050d733b571f60a8c884fcb2da96e62b077f30d894eca2c28af6bed993c6b210004df0e3e64290fde0000000049454e44ae426082",
+  "open": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    5,
+    3
+   ],
+   "info": {
+    "bbox": [
+     0,
+     0,
+     5,
+     3
+    ],
+    "blend": 0,
+    "disposal": 0,
+    "duration": 100.0,
+    "loop": 0
+   },
+   "frames": [
+    1,
+    false
+   ]
+  },
+  "load": [
+   "RGB",
+   5,
+   3,
+   "0b65a47c1326aef30ec4f7a2",
+   {
+    "bbox": [
+     0,
+     0,
+     5,
+     3
+    ],
+    "blend": 0,
+    "disposal": 0,
+    "duration": 100.0,
+    "loop": 0
+   }
+  ],
+  "verify": null
+ }
+]
