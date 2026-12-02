@@ -9,6 +9,7 @@
 
 import { ValueError } from "../../engine/errors";
 import * as t from "../../engine/schema";
+import { LutSourceSelection, validateSourceSelection } from "./lut";
 import { pyRound, pyStrip } from "../../lib/py_builtins";
 import { normalizeDynamicMaterialSettings } from "../dynamic_material_settings";
 import { DynamicMaterialResultResponse, validateBenefitCaps } from "./dynamic_material";
@@ -948,3 +949,11 @@ export const BedSizeListResponse = t.model("BedSizeListResponse", {
   beds: t.list(BedSizeItem),
 });
 export type BedSizeListResponse = t.Infer<typeof BedSizeListResponse>;
+
+const lutSourceRequests = createLutSourceRequests({ fields: LutSourceSelection.fields, validate: validateSourceSelection });
+export const {
+  ConvertPreviewRequest, ConvertGenerateRequest, LargeFormatConvertGenerateRequest,
+  LargeFormatGenerateRequest, PuzzleGenerateRequest, ConvertBatchRequest,
+} = lutSourceRequests;
+export type ConvertPreviewRequest = t.Infer<typeof ConvertPreviewRequest>;
+export type ConvertGenerateRequest = t.Infer<typeof ConvertGenerateRequest>;

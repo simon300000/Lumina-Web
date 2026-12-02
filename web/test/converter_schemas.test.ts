@@ -164,6 +164,13 @@ function findModel(name: string): t.Schema<unknown> {
   throw new Error(`${name} is not exported by api/schemas`);
 }
 
+/** The exported class itself, including the fields and the validator of LutSourceSelection. */
+function findFullModel(name: string): t.Schema<unknown> {
+  const found = (converter as unknown as Record<string, unknown>)[name];
+  if (found instanceof t.Schema) return found as t.Schema<unknown>;
+  throw new Error(`${name} is not exported by api/schemas/converter`);
+}
+
 /** The expected tree of an accepted case: the defaults of the model with the changed fields. */
 function expectedOutput(testCase: Case): Node {
   const defaults = fixture.defaults[testCase.model];
@@ -191,8 +198,8 @@ function withoutLut(node: Json): Json {
   return Object.fromEntries(Object.entries(node).map(([key, item]) => [key, withoutLut(item)]));
 }
 
-function runCase(testCase: Case, lutParts: boolean): string[] {
-  const schema = findModel(testCase.model);
+function runCase(testCase: Case, lutParts: boolean, full = false): string[] {
+  const schema = full ? findFullModel(testCase.model) : findModel(testCase.model);
   const result = schema.safeParse(decode(testCase.input));
   const found: string[] = [];
   if (testCase.errors) {
@@ -211,13 +218,13 @@ function runCase(testCase: Case, lutParts: boolean): string[] {
 
 const report: Record<string, unknown> = {};
 
-function checkCases(label: string, cases: Case[], lutParts: boolean): void {
+function checkCases(label: string, cases: Case[], lutParts: boolean, full = false): void {
   const byModel = new Map<string, Case[]>();
   for (const item of cases) byModel.set(item.model, [...(byModel.get(item.model) ?? []), item]);
   for (const [model, items] of byModel) {
     it(`${label}: ${model} (${items.length} cases)`, () => {
       const failures = items.flatMap((item) => {
-        const found = runCase(item, lutParts);
+        const found = runCase(item, lutParts, full);
         return found.length > 0 ? [{ input: JSON.stringify(item.input).slice(0, 400), found: found.slice(0, 3) }] : [];
       });
       report[model] = { cases: items.length, failed: failures.length, failures };
@@ -234,10 +241,9 @@ describe("converter schemas against Pydantic", () => {
   checkCases("model", fixture.cases.filter((item) => !lutClasses.has(item.model)), false);
   checkCases("own parts without LutSourceSelection (not the class)", fixture.cases.filter((item) => lutClasses.has(item.model)), true);
 
-  for (const name of fixture.lut_classes) {
-    it.todo(`${name} waits for LutSourceSelection (lutcore): inherited fields and the LUT validator`);
-  }
-  it.todo(`${fixture.pending_lut_cases.length} pending_lut_cases wait for LutSourceSelection`);
+  // LutSourceSelection is in main now: the complete classes and the cases that needed it.
+  checkCases("complete class", fixture.cases.filter((item) => lutClasses.has(item.model)), false, true);
+  checkCases("pending LUT case", fixture.pending_lut_cases, false, true);
 
   it("creates new default objects for every validation", () => {
     const firstInput = new Map<string, Json>();
