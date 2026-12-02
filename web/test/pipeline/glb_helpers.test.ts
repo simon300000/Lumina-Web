@@ -56,7 +56,9 @@ test.each(helpers.downsample_factor as any[])("downsampling $pixels", ({ pixels,
 });
 
 describe("contours", () => {
-  test.each(helpers.contours as any[])("$name", (c) => {
+  // The larger timeout was added after a run with all pipeline tests at once, where "reduced" (more than
+  // 500,000 pixels) took 5.6 s. It only lets the case finish; it is not a speed limit.
+  test.each(helpers.contours as any[])("$name", { timeout: 60_000 }, (c) => {
     const rgb = image(c.rgb);
     const mask = image(c.mask);
     const contours = extractColorContours(cv, rgb, mask, c.width_mm);

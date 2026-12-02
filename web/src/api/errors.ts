@@ -19,7 +19,16 @@ import {
 } from "../core/errors";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../core/material_dynamic_errors";
 import { WorkshopBackendError } from "../core/workshop/errors";
+import { ResourceLoadError } from "../engine/site_files";
 import { HTTPException } from "../engine/http";
+
+/** Response for a file of the site that could not be loaded. The user can try again. */
+export function resourceLoadException(): HTTPException {
+  return new HTTPException(503, {
+    code: "resource_load_failed",
+    message: "A program file could not be loaded. Check the network connection and try again.",
+  });
+}
 
 // Creative Workshop module backends: stable `{code, message}` details.
 // Unlisted codes are request problems the user can correct (422).
@@ -59,6 +68,7 @@ export function setMaterialSelectionPresenter(present: (selection: MaterialSelec
 /** Map domain/unknown errors to a stable HTTPException. */
 export function toHttpException(exc: unknown, context: string): HTTPException {
   if (exc instanceof HTTPException) return exc;
+  if (exc instanceof ResourceLoadError) return resourceLoadException();
   if (exc instanceof PreviewCacheStorageError) {
     return new HTTPException(507, {
       code: exc.error_type,
