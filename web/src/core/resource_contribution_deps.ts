@@ -21,7 +21,7 @@ export interface ParsedLut {
   metadata: {
     manufacturer: unknown;
     type: unknown;
-    palette: { color: string; color_name: string | null; hex_color: string | null }[];
+    palette: { color: string; color_name: unknown; hex_color: unknown }[];
     layer_height_mm: unknown;
     max_color_layers: unknown;
     base_channel_idx: unknown;

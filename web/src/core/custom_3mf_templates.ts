@@ -30,6 +30,7 @@ import {
   selectUserTemplateMetadataTarget,
   templateImportParts,
 } from "../utils/fatcat_metadata.ts";
+import { BrowserTemplateStore } from "./custom_3mf_template_store.ts";
 import { TemplateLayoutError, TemplateSlotCapacityError } from "./errors.ts";
 import { prepareTemplateForExport } from "./template_material_mapping.ts";
 
@@ -80,6 +81,10 @@ export function setTemplateStore(store: TemplateStore | null): void {
 }
 
 function resolveStore(store?: TemplateStore): TemplateStore {
+  // In the browser every Worker uses the IndexedDB and OPFS store unless another one was set.
+  if (store === undefined && defaultStore === null && typeof indexedDB !== "undefined") {
+    defaultStore = new BrowserTemplateStore();
+  }
   const resolved = store ?? defaultStore;
   if (resolved === null) throw new Error("Template store has not been set (setTemplateStore)");
   return resolved;
