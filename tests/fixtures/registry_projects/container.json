@@ -1,0 +1,2306 @@
+[
+ {
+  "name": "valid_full",
+  "file": "lum/valid_full.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "valid_minimal",
+  "file": "lum/valid_minimal.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"t0\",\"degradedFields\":[],\"documents\":[{\"documentId\":\"d\",\"kind\":\"converter\",\"path\":\"documents/d.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"d\",\"format\":\"lumina-project\",\"modifiedAt\":\"t1\",\"name\":\"x\",\"projectId\":\"p\",\"requiredCapabilities\":[],\"resources\":[],\"revisionId\":\"r\",\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[],\"workflowKinds\":[\"converter\"]}",
+   "project": "{\"documentIds\":[\"d\"],\"entryDocumentId\":\"d\",\"name\":\"x\",\"projectId\":\"p\",\"resourceRefs\":[],\"revisionId\":\"r\",\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}",
+   "documents": [
+    "{\"documentId\":\"d\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [],
+   "thumbnail": null,
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"t0\",\"degradedFields\":[],\"documents\":[{\"documentId\":\"d\",\"kind\":\"converter\",\"path\":\"documents/d.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"d\",\"format\":\"lumina-project\",\"modifiedAt\":\"t1\",\"name\":\"x\",\"projectId\":\"p\",\"requiredCapabilities\":[],\"resources\":[],\"revisionId\":\"r\",\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[],\"workflowKinds\":[\"converter\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"d\"],\"entryDocumentId\":\"d\",\"name\":\"x\",\"projectId\":\"p\",\"resourceRefs\":[],\"revisionId\":\"r\",\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}"
+     },
+     {
+      "name": "documents/d.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"d\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "valid_stored",
+  "file": "lum/valid_stored.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "valid_extra_member",
+  "file": "lum/valid_extra_member.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "not_zip",
+  "file": "lum/not_zip.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project ZIP is invalid",
+  "cause": "BadZipFile"
+ },
+ {
+  "name": "truncated",
+  "file": "lum/truncated.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project ZIP is invalid",
+  "cause": "BadZipFile"
+ },
+ {
+  "name": "empty_zip",
+  "file": "lum/empty_zip.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project ZIP is missing manifest.json",
+  "cause": "KeyError"
+ },
+ {
+  "name": "dotdot",
+  "file": "lum/dotdot.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP member path is not normalized",
+  "cause": null
+ },
+ {
+  "name": "dotdot_inner",
+  "file": "lum/dotdot_inner.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP member path is not normalized",
+  "cause": null
+ },
+ {
+  "name": "absolute",
+  "file": "lum/absolute.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP member path must be relative",
+  "cause": null
+ },
+ {
+  "name": "backslash",
+  "file": "lum/backslash.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP member name is invalid",
+  "cause": null
+ },
+ {
+  "name": "drive",
+  "file": "lum/drive.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP member path must not have a drive",
+  "cause": null
+ },
+ {
+  "name": "dot_segment",
+  "file": "lum/dot_segment.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP member path is not normalized",
+  "cause": null
+ },
+ {
+  "name": "double_slash",
+  "file": "lum/double_slash.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP member path is not normalized",
+  "cause": null
+ },
+ {
+  "name": "directory",
+  "file": "lum/directory.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP member path is not normalized",
+  "cause": null
+ },
+ {
+  "name": "symlink",
+  "file": "lum/symlink.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP symlinks are not supported",
+  "cause": null
+ },
+ {
+  "name": "duplicate_exact",
+  "file": "lum/duplicate_exact.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP has duplicate normalized member: manifest.json",
+  "cause": null
+ },
+ {
+  "name": "duplicate_case",
+  "file": "lum/duplicate_case.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP has duplicate normalized member: Manifest.JSON",
+  "cause": null
+ },
+ {
+  "name": "duplicate_nfc",
+  "file": "lum/duplicate_nfc.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP has duplicate normalized member: café",
+  "cause": null
+ },
+ {
+  "name": "duplicate_casefold_sharp_s",
+  "file": "lum/duplicate_casefold_sharp_s.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "project ZIP has duplicate normalized member: STRASSE",
+  "cause": null
+ },
+ {
+  "name": "too_many_entries",
+  "file": "lum/too_many_entries.lum",
+  "limits": {
+   "max_entries": 3
+  },
+  "error": "ProjectResourceLimitError",
+  "message": "project ZIP has too many entries",
+  "cause": null
+ },
+ {
+  "name": "archive_too_large",
+  "file": "lum/archive_too_large.lum",
+  "limits": {
+   "max_archive_bytes": 100
+  },
+  "error": "ProjectResourceLimitError",
+  "message": "project ZIP exceeds compressed size limit",
+  "cause": null
+ },
+ {
+  "name": "member_too_large",
+  "file": "lum/member_too_large.lum",
+  "limits": {
+   "max_member_bytes": 100
+  },
+  "error": "ProjectResourceLimitError",
+  "message": "project ZIP member exceeds size limit: manifest.json",
+  "cause": null
+ },
+ {
+  "name": "total_too_large",
+  "file": "lum/total_too_large.lum",
+  "limits": {
+   "max_total_uncompressed_bytes": 1000
+  },
+  "error": "ProjectResourceLimitError",
+  "message": "project ZIP exceeds total uncompressed size limit",
+  "cause": null
+ },
+ {
+  "name": "json_too_large",
+  "file": "lum/json_too_large.lum",
+  "limits": {
+   "max_json_bytes": 200
+  },
+  "error": "ProjectResourceLimitError",
+  "message": "project JSON exceeds size limit: manifest.json",
+  "cause": null
+ },
+ {
+  "name": "zip_bomb_member",
+  "file": "lum/zip_bomb_member.lum",
+  "limits": {
+   "max_member_bytes": 65536
+  },
+  "error": "ProjectResourceLimitError",
+  "message": "project ZIP member exceeds size limit: bomb.bin",
+  "cause": null
+ },
+ {
+  "name": "zip_bomb_total",
+  "file": "lum/zip_bomb_total.lum",
+  "limits": {
+   "max_total_uncompressed_bytes": 2097152
+  },
+  "error": "ProjectResourceLimitError",
+  "message": "project ZIP exceeds total uncompressed size limit",
+  "cause": null
+ },
+ {
+  "name": "zip_bomb_lying_size",
+  "file": "lum/zip_bomb_lying_size.lum",
+  "limits": null,
+  "error": "BadZipFile",
+  "message": "Bad CRC-32 for file 'documents/converter.main.json'",
+  "cause": null
+ },
+ {
+  "name": "thumbnail_pixels_limit",
+  "file": "lum/thumbnail_pixels_limit.lum",
+  "limits": {
+   "max_thumbnail_pixels": 11
+  },
+  "error": "ProjectResourceLimitError",
+  "message": "project thumbnail exceeds decoded pixel limit",
+  "cause": null
+ },
+ {
+  "name": "missing_manifest",
+  "file": "lum/missing_manifest.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project ZIP is missing manifest.json",
+  "cause": "KeyError"
+ },
+ {
+  "name": "missing_project",
+  "file": "lum/missing_project.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project ZIP is missing project.json",
+  "cause": "KeyError"
+ },
+ {
+  "name": "manifest_not_utf8",
+  "file": "lum/manifest_not_utf8.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project JSON is invalid: manifest.json",
+  "cause": "UnicodeDecodeError"
+ },
+ {
+  "name": "manifest_bad_json",
+  "file": "lum/manifest_bad_json.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project JSON is invalid: manifest.json",
+  "cause": "JSONDecodeError"
+ },
+ {
+  "name": "manifest_list",
+  "file": "lum/manifest_list.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project JSON must be an object: manifest.json",
+  "cause": null
+ },
+ {
+  "name": "manifest_bom",
+  "file": "lum/manifest_bom.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project JSON is invalid: manifest.json",
+  "cause": "JSONDecodeError"
+ },
+ {
+  "name": "format_wrong",
+  "file": "lum/format_wrong.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "unsupported lumina-project manifest",
+  "cause": null
+ },
+ {
+  "name": "container_version_2",
+  "file": "lum/container_version_2.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "unsupported lumina-project manifest",
+  "cause": null
+ },
+ {
+  "name": "container_version_float",
+  "file": "lum/container_version_float.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "container_version_true",
+  "file": "lum/container_version_true.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "schema_version_string",
+  "file": "lum/schema_version_string.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "unsupported lumina-project manifest",
+  "cause": null
+ },
+ {
+  "name": "identity_disagree",
+  "file": "lum/identity_disagree.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest and project identities disagree",
+  "cause": null
+ },
+ {
+  "name": "documents_missing",
+  "file": "lum/documents_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest documents are missing",
+  "cause": null
+ },
+ {
+  "name": "documents_empty",
+  "file": "lum/documents_empty.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest documents are missing",
+  "cause": null
+ },
+ {
+  "name": "documents_object",
+  "file": "lum/documents_object.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest documents are missing",
+  "cause": null
+ },
+ {
+  "name": "document_descriptor_string",
+  "file": "lum/document_descriptor_string.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document descriptor must be an object",
+  "cause": null
+ },
+ {
+  "name": "document_descriptor_no_path",
+  "file": "lum/document_descriptor_no_path.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document descriptor is incomplete",
+  "cause": null
+ },
+ {
+  "name": "document_schema_bool",
+  "file": "lum/document_schema_bool.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document descriptor is incomplete",
+  "cause": null
+ },
+ {
+  "name": "document_schema_zero",
+  "file": "lum/document_schema_zero.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document descriptor is incomplete",
+  "cause": null
+ },
+ {
+  "name": "document_schema_float",
+  "file": "lum/document_schema_float.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document descriptor is incomplete",
+  "cause": null
+ },
+ {
+  "name": "document_duplicate",
+  "file": "lum/document_duplicate.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "duplicate document descriptor",
+  "cause": null
+ },
+ {
+  "name": "document_path_traversal",
+  "file": "lum/document_path_traversal.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "document path is not canonical",
+  "cause": null
+ },
+ {
+  "name": "document_path_other",
+  "file": "lum/document_path_other.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "document path is not canonical",
+  "cause": null
+ },
+ {
+  "name": "document_member_missing",
+  "file": "lum/document_member_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project ZIP is missing documents/converter.main.json",
+  "cause": "KeyError"
+ },
+ {
+  "name": "document_kind_mismatch",
+  "file": "lum/document_kind_mismatch.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document descriptor does not match payload: converter.main",
+  "cause": null
+ },
+ {
+  "name": "document_id_mismatch",
+  "file": "lum/document_id_mismatch.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document descriptor does not match payload: converter.main",
+  "cause": null
+ },
+ {
+  "name": "document_schema_payload_float",
+  "file": "lum/document_schema_payload_float.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_schema_payload_true",
+  "file": "lum/document_schema_payload_true.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":true}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":true}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":true}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":true}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "document_no_payload",
+  "file": "lum/document_no_payload.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "KeyError"
+ },
+ {
+  "name": "document_payload_list",
+  "file": "lum/document_payload_list.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_payload_runtime_key",
+  "file": "lum/document_payload_runtime_key.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_payload_runtime_key_command",
+  "file": "lum/document_payload_runtime_key_command.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_payload_nan",
+  "file": "lum/document_payload_nan.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_payload_infinity",
+  "file": "lum/document_payload_infinity.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_payload_depth_32",
+  "file": "lum/document_payload_depth_32.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"a\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"a\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "document_payload_depth_33",
+  "file": "lum/document_payload_depth_33.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_input_revisions_string",
+  "file": "lum/document_input_revisions_string.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document inputRevisionIds must be a list",
+  "cause": null
+ },
+ {
+  "name": "document_input_revision_invalid",
+  "file": "lum/document_input_revision_invalid.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_resource_refs_object",
+  "file": "lum/document_resource_refs_object.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document resourceRefs must be a list",
+  "cause": null
+ },
+ {
+  "name": "document_resource_ref_missing",
+  "file": "lum/document_resource_ref_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "document_capabilities_number",
+  "file": "lum/document_capabilities_number.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "document requiredCapabilities must be a list",
+  "cause": null
+ },
+ {
+  "name": "document_capability_empty",
+  "file": "lum/document_capability_empty.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid document: converter.main",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "resources_missing",
+  "file": "lum/resources_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest resources are missing",
+  "cause": null
+ },
+ {
+  "name": "resources_object",
+  "file": "lum/resources_object.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest resources are missing",
+  "cause": null
+ },
+ {
+  "name": "resource_descriptor_list",
+  "file": "lum/resource_descriptor_list.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource descriptor must be an object",
+  "cause": null
+ },
+ {
+  "name": "resource_no_role",
+  "file": "lum/resource_no_role.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource descriptor is incomplete",
+  "cause": "KeyError"
+ },
+ {
+  "name": "resource_role_number",
+  "file": "lum/resource_role_number.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource role is invalid",
+  "cause": null
+ },
+ {
+  "name": "resource_role_unknown",
+  "file": "lum/resource_role_unknown.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource role is invalid",
+  "cause": null
+ },
+ {
+  "name": "resource_id_empty",
+  "file": "lum/resource_id_empty.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource identity is invalid or duplicated",
+  "cause": null
+ },
+ {
+  "name": "resource_id_duplicate",
+  "file": "lum/resource_id_duplicate.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource identity is invalid or duplicated",
+  "cause": null
+ },
+ {
+  "name": "resource_id_invalid",
+  "file": "lum/resource_id_invalid.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid resource: bad id",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "resource_sha_short",
+  "file": "lum/resource_sha_short.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource image sha256 must be a SHA-256 hex digest",
+  "cause": null
+ },
+ {
+  "name": "resource_sha_not_hex",
+  "file": "lum/resource_sha_not_hex.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource image sha256 must be a SHA-256 hex digest",
+  "cause": null
+ },
+ {
+  "name": "resource_sha_upper",
+  "file": "lum/resource_sha_upper.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "resource_sha_wrong",
+  "file": "lum/resource_sha_wrong.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource checksum mismatch: image",
+  "cause": null
+ },
+ {
+  "name": "resource_path_other",
+  "file": "lum/resource_path_other.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "resource path is not canonical: image",
+  "cause": null
+ },
+ {
+  "name": "resource_path_traversal",
+  "file": "lum/resource_path_traversal.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "resource path is not canonical: image",
+  "cause": null
+ },
+ {
+  "name": "resource_size_bool",
+  "file": "lum/resource_size_bool.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource byteSize is invalid: image",
+  "cause": null
+ },
+ {
+  "name": "resource_size_negative",
+  "file": "lum/resource_size_negative.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource byteSize is invalid: image",
+  "cause": null
+ },
+ {
+  "name": "resource_size_wrong",
+  "file": "lum/resource_size_wrong.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource byte size mismatch: image",
+  "cause": null
+ },
+ {
+  "name": "resource_size_float",
+  "file": "lum/resource_size_float.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource byteSize is invalid: image",
+  "cause": null
+ },
+ {
+  "name": "resource_media_empty",
+  "file": "lum/resource_media_empty.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource mediaType is invalid: image",
+  "cause": null
+ },
+ {
+  "name": "resource_media_no_slash",
+  "file": "lum/resource_media_no_slash.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid resource: image",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "resource_filename_slash",
+  "file": "lum/resource_filename_slash.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource filename is invalid: image",
+  "cause": null
+ },
+ {
+  "name": "resource_filename_backslash",
+  "file": "lum/resource_filename_backslash.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource filename is invalid: image",
+  "cause": null
+ },
+ {
+  "name": "resource_filename_empty",
+  "file": "lum/resource_filename_empty.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource filename is invalid: image",
+  "cause": null
+ },
+ {
+  "name": "resource_filename_null",
+  "file": "lum/resource_filename_null.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "resource_member_missing",
+  "file": "lum/resource_member_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project ZIP is missing resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+  "cause": "KeyError"
+ },
+ {
+  "name": "resource_checksum_mismatch",
+  "file": "lum/resource_checksum_mismatch.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "resource checksum mismatch: lut",
+  "cause": null
+ },
+ {
+  "name": "resource_svg_script",
+  "file": "lum/resource_svg_script.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "invalid resource: image",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "resource_svg_safe",
+  "file": "lum/resource_svg_safe.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":65,\"filename\":\"drawing.svg\",\"mediaType\":\"image/svg+xml\",\"path\":\"assets/af983f8cd1e3cf9ab56ceaf9aacb647e790e0becd7f16ee6a0f8ad97cc65729c\",\"role\":\"asset\",\"sha256\":\"af983f8cd1e3cf9ab56ceaf9aacb647e790e0becd7f16ee6a0f8ad97cc65729c\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "af983f8cd1e3cf9ab56ceaf9aacb647e790e0becd7f16ee6a0f8ad97cc65729c",
+     "media_type": "image/svg+xml",
+     "filename": "drawing.svg",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":65,\"filename\":\"drawing.svg\",\"mediaType\":\"image/svg+xml\",\"path\":\"assets/af983f8cd1e3cf9ab56ceaf9aacb647e790e0becd7f16ee6a0f8ad97cc65729c\",\"role\":\"asset\",\"sha256\":\"af983f8cd1e3cf9ab56ceaf9aacb647e790e0becd7f16ee6a0f8ad97cc65729c\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/af983f8cd1e3cf9ab56ceaf9aacb647e790e0becd7f16ee6a0f8ad97cc65729c",
+      "compress_type": 8,
+      "sha256": "af983f8cd1e3cf9ab56ceaf9aacb647e790e0becd7f16ee6a0f8ad97cc65729c",
+      "size": 65
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "thumbnail_null",
+  "file": "lum/thumbnail_null.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": null,
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "thumbnail_list",
+  "file": "lum/thumbnail_list.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "thumbnail descriptor must be an object",
+  "cause": null
+ },
+ {
+  "name": "thumbnail_sha_missing",
+  "file": "lum/thumbnail_sha_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "thumbnail sha256 must be a SHA-256 hex digest",
+  "cause": null
+ },
+ {
+  "name": "thumbnail_path_other",
+  "file": "lum/thumbnail_path_other.lum",
+  "limits": null,
+  "error": "ProjectSecurityError",
+  "message": "thumbnail path is not canonical",
+  "cause": null
+ },
+ {
+  "name": "thumbnail_size_string",
+  "file": "lum/thumbnail_size_string.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "thumbnail descriptor is invalid",
+  "cause": null
+ },
+ {
+  "name": "thumbnail_media_empty",
+  "file": "lum/thumbnail_media_empty.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "thumbnail descriptor is invalid",
+  "cause": null
+ },
+ {
+  "name": "thumbnail_media_jpeg",
+  "file": "lum/thumbnail_media_jpeg.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project thumbnail must use image/png",
+  "cause": null
+ },
+ {
+  "name": "thumbnail_media_upper",
+  "file": "lum/thumbnail_media_upper.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"IMAGE/PNG\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"IMAGE/PNG\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "thumbnail_size_wrong",
+  "file": "lum/thumbnail_size_wrong.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "thumbnail byte size mismatch",
+  "cause": null
+ },
+ {
+  "name": "thumbnail_member_missing",
+  "file": "lum/thumbnail_member_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project ZIP is missing preview/thumbnail.png",
+  "cause": "KeyError"
+ },
+ {
+  "name": "thumbnail_checksum",
+  "file": "lum/thumbnail_checksum.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "thumbnail checksum mismatch",
+  "cause": null
+ },
+ {
+  "name": "workflow_kinds_missing",
+  "file": "lum/workflow_kinds_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest workflowKinds must be a list of non-empty strings",
+  "cause": null
+ },
+ {
+  "name": "workflow_kinds_empty_item",
+  "file": "lum/workflow_kinds_empty_item.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest workflowKinds must be a list of non-empty strings",
+  "cause": null
+ },
+ {
+  "name": "workflow_kinds_empty",
+  "file": "lum/workflow_kinds_empty.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "capabilities_string",
+  "file": "lum/capabilities_string.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest requiredCapabilities must be a list of non-empty strings",
+  "cause": null
+ },
+ {
+  "name": "degraded_number_item",
+  "file": "lum/degraded_number_item.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "manifest degradedFields must be a list of non-empty strings",
+  "cause": null
+ },
+ {
+  "name": "warnings_missing_ok",
+  "file": "lum/warnings_missing_ok.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "project_document_index",
+  "file": "lum/project_document_index.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project document index is inconsistent",
+  "cause": null
+ },
+ {
+  "name": "project_resource_index",
+  "file": "lum/project_resource_index.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project resource index is inconsistent",
+  "cause": null
+ },
+ {
+  "name": "name_missing",
+  "file": "lum/name_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "KeyError"
+ },
+ {
+  "name": "name_empty",
+  "file": "lum/name_empty.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "name_500",
+  "file": "lum/name_500.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "name_501",
+  "file": "lum/name_501.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "name_number",
+  "file": "lum/name_number.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "TypeError"
+ },
+ {
+  "name": "name_list",
+  "file": "lum/name_list.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":[\"a\"],\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":[\"a\"],\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":[\"a\"],\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":[\"a\"],\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "entry_missing",
+  "file": "lum/entry_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "KeyError"
+ },
+ {
+  "name": "entry_unknown",
+  "file": "lum/entry_unknown.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "created_missing",
+  "file": "lum/created_missing.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "KeyError"
+ },
+ {
+  "name": "created_number",
+  "file": "lum/created_number.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":12.5,\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":12.5,\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":\"src-rev\",\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "project_id_number",
+  "file": "lum/project_id_number.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "source_project_invalid",
+  "file": "lum/source_project_invalid.lum",
+  "limits": null,
+  "error": "ProjectFormatError",
+  "message": "project metadata is invalid",
+  "cause": "ProjectValidationError"
+ },
+ {
+  "name": "source_revision_null",
+  "file": "lum/source_revision_null.lum",
+  "limits": null,
+  "ok": {
+   "manifest": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "project": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\",\"notes\"]}",
+   "documents": [
+    "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}",
+    "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+   ],
+   "assets": [
+    {
+     "asset_id": "image",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": "photo.png",
+     "role": "asset"
+    },
+    {
+     "asset_id": "lut",
+     "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+     "media_type": "application/zip",
+     "filename": "source.lut.zip",
+     "role": "resource"
+    },
+    {
+     "asset_id": "copy",
+     "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+     "media_type": "image/png",
+     "filename": null,
+     "role": "asset"
+    }
+   ],
+   "thumbnail": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+   "rebuilt": {
+    "members": [
+     {
+      "name": "manifest.json",
+      "compress_type": 8,
+      "text": "{\"containerVersion\":1,\"createdAt\":\"2026-12-01T08:30:00.123Z\",\"degradedFields\":[\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter.main\",\"kind\":\"converter\",\"path\":\"documents/converter.main.json\",\"schemaVersion\":2},{\"documentId\":\"notes\",\"kind\":\"notes\",\"path\":\"documents/notes.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter.main\",\"format\":\"lumina-project\",\"modifiedAt\":\"2026-12-02T09:00:00.000Z\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"requiredCapabilities\":[\"converter.v1\"],\"resources\":[{\"assetId\":\"image\",\"byteSize\":11,\"filename\":\"photo.png\",\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"},{\"assetId\":\"lut\",\"byteSize\":9,\"filename\":\"source.lut.zip\",\"mediaType\":\"application/zip\",\"path\":\"resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\",\"role\":\"resource\",\"sha256\":\"55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce\"},{\"assetId\":\"copy\",\"byteSize\":11,\"mediaType\":\"image/png\",\"path\":\"assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\",\"role\":\"asset\",\"sha256\":\"de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":71,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9\"},\"warnings\":[\"a warning\"],\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "project.json",
+      "compress_type": 8,
+      "text": "{\"documentIds\":[\"converter.main\",\"notes\"],\"entryDocumentId\":\"converter.main\",\"name\":\"Demo 工程\",\"projectId\":\"11111111-2222-3333-4444-555555555555\",\"resourceRefs\":[\"image\",\"lut\",\"copy\"],\"revisionId\":\"r1\",\"sourceProjectId\":\"src-project\",\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\",\"notes\"]}"
+     },
+     {
+      "name": "documents/converter.main.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"converter.main\",\"inputRevisionIds\":[\"rev-0\"],\"kind\":\"converter\",\"payload\":{\"1\":\"integer-like key\",\"legacyRecipe\":{\"big\":12345678901234567890,\"count\":3,\"name\":\"测试 ✓\",\"ratio\":0.1,\"size_mm\":60.0},\"list\":[1,2.5,true,false,null,\"x\",{\"a\":[1.0,-0.0],\"b\":1}],\"spatialEdits\":null,\"z\":{\"10\":1,\"9\":2}},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"image\",\"lut\"],\"schemaVersion\":2}"
+     },
+     {
+      "name": "documents/notes.json",
+      "compress_type": 8,
+      "text": "{\"documentId\":\"notes\",\"inputRevisionIds\":[],\"kind\":\"notes\",\"payload\":{},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+     },
+     {
+      "name": "assets/de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "compress_type": 8,
+      "sha256": "de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec",
+      "size": 11
+     },
+     {
+      "name": "resources/55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "compress_type": 8,
+      "sha256": "55df8a1a61b5e5466fe73979f9b10dec062c5a8bdb3923d46f877d26d3baf5ce",
+      "size": 9
+     },
+     {
+      "name": "preview/thumbnail.png",
+      "compress_type": 8,
+      "sha256": "88fcea211e952d654e3e7704f0ff913539503a9bdf5e25bc9d9cb4b9d1d945f9",
+      "size": 71
+     }
+    ]
+   }
+  }
+ }
+]
