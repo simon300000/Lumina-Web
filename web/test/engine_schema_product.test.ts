@@ -122,5 +122,5 @@ describe("product field types", () => {
       }
       const lines = failures.map((item) => JSON.stringify(item));
       expect(lines, lines.join("\n")).toEqual([]);
-    });
+    }, 60_000); // Some inputs have 1.5 million characters.
 });

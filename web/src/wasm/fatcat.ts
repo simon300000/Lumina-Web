@@ -14,6 +14,7 @@ import {
 import { pyJsonLoads } from "../lib/python_json.ts";
 import { CallArgs, allocate, decodeUtf8 } from "./call.ts";
 import { type EmscriptenModule, loadWasm } from "./loader";
+import { fetchSiteFile } from "../engine/site_files";
 
 interface FatcatModule extends EmscriptenModule {
   FS: {
@@ -211,9 +212,9 @@ async function readDataPack(): Promise<Uint8Array> {
     const { readFile } = await import("node:fs/promises");
     return new Uint8Array(await readFile(new URL("../../../build/wasm/fatcat/fatcat-data.bin", import.meta.url)));
   }
-  const response = await fetch("/wasm/fatcat/fatcat-data.bin");
-  if (!response.ok) throw new RuntimeError(`Fat Cat data could not be loaded: HTTP ${response.status}`);
-  return new Uint8Array(await response.arrayBuffer());
+  // The site publishes it next to fatcat.wasm, in the same versioned folder. A file that cannot be
+  // loaded is a ResourceLoadError.
+  return new Uint8Array(await (await fetchSiteFile("wasm/fatcat/fatcat-data.bin")).arrayBuffer());
 }
 
 /**

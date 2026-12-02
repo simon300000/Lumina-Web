@@ -23,6 +23,8 @@ export type Fault =
 export type Handler = (request: RecordedRequest, response: ServerResponse) => void | Promise<void>;
 
 export class MockServer {
+  /** The ports of all mock servers of this process. The browser tests allow them in `LocalProxy`. */
+  static readonly ports = new Set<number>();
   readonly requests: RecordedRequest[] = [];
   readonly preflights: RecordedRequest[] = [];
   /** Origin allowed by CORS; "*" for any. null disables CORS headers. */
@@ -51,6 +53,7 @@ export class MockServer {
     this.server = createServer((request, response) => void this.handle(request, response));
     await new Promise<void>((done) => this.server!.listen(port, "127.0.0.1", done));
     this.port = (this.server.address() as AddressInfo).port;
+    MockServer.ports.add(this.port);
   }
 
   async stop(): Promise<void> {
