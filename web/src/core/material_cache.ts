@@ -25,20 +25,21 @@ import { atan2 } from "../lib/atan2";
 import { cdist } from "../lib/cdist";
 import { fma } from "../lib/fma";
 import { CKDTree } from "../lib/kdtree";
-import { dot } from "../lib/np_reduce";
-import { argpartitionRows, argsortRows, argsortStable } from "../lib/np_sort";
+import { dot, mean } from "../lib/np_reduce";
+import { argpartitionRows, argsortRows, argsortStable, lexsort } from "../lib/np_sort";
 import { type NpyArray, loadNpy, saveNpy } from "../lib/npy";
-import { pyBool, pyRound, pyTypeName } from "../lib/py_builtins";
+import { pyBool, pyRepr, pyRound, pyTypeName } from "../lib/py_builtins";
 import { degrees, floatMod, numpySin, radians } from "../lib/py_math";
 import {
   type JsonValue, PyFloat, compareCodePoints, floatRepr, pyFloat, pyJsonDumps, pyJsonLoads,
 } from "../lib/python_json";
 import { decodeUtf8 } from "../lib/utf8";
 import { ZipFileWriter, openZipFile } from "../lib/zip_file";
-import type { OpenCV } from "../wasm/opencv";
+import { COLOR_RGB2Lab, type OpenCV } from "../wasm/opencv";
 import {
   type ColorSuggestion, DEFAULT_SUGGEST_MIN_SPACING, DEFAULT_SUGGEST_TOP_K, MIN_LAYER_COUNT,
-  MITM_MAX_LAYER_COUNT as MAX_LAYER_COUNT, type MaterialParams, greedyLabSpacingDedup, rgbToLab,
+  MITM_MAX_LAYER_COUNT as MAX_LAYER_COUNT, type MaterialParams, ALLOWED_LAYER_HEIGHTS_MM, computeMaterialAffines,
+  enumerateCumulativeAffines, forwardModel, greedyLabSpacingDedup, linearToSrgbFloat, linearToSrgbUint8, rgbToLab,
 } from "./material_color_solver";
 
 const log = getLogger("core.material_cache");
@@ -1018,6 +1019,395 @@ export class MaterialSolverCache {
     }
     return out;
   }
+}
+
+// ---------------------------------------------------------------------------- build
+
+/** Target size of one temporary chunk array (`_CHUNK_TARGET_BYTES`). */
+const CHUNK_TARGET_BYTES = 64 * 1024 * 1024;
+
+/**
+ * `_lab_to_bucket_index()` of one Lab colour: the flat bucket index with upstream's int32 arithmetic (it wraps
+ * around at grid 2048), and the bucket centre.
+ */
+function labToBucket(L0: number, a0: number, b0: number, grid: number, center: Float64Array): number {
+  const clip = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
+  const L = clip(L0, 0.0, 100.0);
+  const a = clip(a0, -128.0, 127.0);
+  const b = clip(b0, -128.0, 127.0);
+  const LStep = 100.0 / grid;
+  const abStep = 256.0 / grid;
+  // astype(int32) truncates towards zero; NaN and overflow are not reachable after clipping finite values.
+  const index = (v: number) => clip(Math.trunc(v), 0, grid - 1);
+  const LIdx = index(L / LStep);
+  const aIdx = index((a + 128.0) / abStep);
+  const bIdx = index((b + 128.0) / abStep);
+  center[0] = LIdx * LStep + LStep * 0.5;
+  center[1] = aIdx * abStep + abStep * 0.5 - 128.0;
+  center[2] = bIdx * abStep + abStep * 0.5 - 128.0;
+  return (Math.imul(LIdx, (grid * grid) | 0) + Math.imul(aIdx, grid) + bIdx) | 0;
+}
+
+/** `_linear_to_lab()`: linear RGB rows to OpenCV float32 Lab (via float32 sRGB), as float64. */
+function linearToLab(cv: OpenCV, linear: Float64Array): Float64Array {
+  if (linear.length === 0) return new Float64Array(0);
+  const srgb = Float32Array.from(linearToSrgbFloat(linear));
+  const lab = cv.cvtColor({ data: srgb, height: linear.length / 3, width: 1, channels: 3 }, COLOR_RGB2Lab).data;
+  return Float64Array.from(lab);
+}
+
+/**
+ * Columns of a `_CacheRun`, sorted by key with unique keys. Upstream's uint64 key is
+ * `(bucket + 2 ** 31) << 24 | packed sRGB`; it is kept as its two parts, which sort the same way.
+ */
+interface CacheRun {
+  bucket: Uint32Array;
+  packed: Uint32Array;
+  delta: Float64Array;
+  recipes: Int8Array;
+  srgb: Uint8Array;
+  lab: Float64Array;
+}
+
+const runRows = (run: CacheRun) => run.delta.length;
+/** `_CacheRun.nbytes` with upstream's dtypes (uint64 key, float64 delta, int8 recipes, uint8 sRGB, float64 Lab). */
+const runBytes = (run: CacheRun, N: number) => runRows(run) * (8 + 8 + N + 3 + 24);
+
+/** `_groupby_argmin()` on (bucket, packed) keys: rows of the smallest delta per key, by key; ties keep row order. */
+function groupbyArgmin(bucket: Uint32Array, packed: Uint32Array, delta: Float64Array): Int32Array {
+  const order = lexsort([delta, packed, bucket]);
+  const rows: number[] = [];
+  for (let i = 0; i < order.length; i++) {
+    const row = order[i]!;
+    const previous = i > 0 ? order[i - 1]! : -1;
+    if (i === 0 || bucket[row] !== bucket[previous] || packed[row] !== packed[previous]) rows.push(row);
+  }
+  return Int32Array.from(rows);
+}
+
+function takeRun(source: CacheRun, rows: Int32Array, N: number): CacheRun {
+  const out: CacheRun = {
+    bucket: new Uint32Array(rows.length), packed: new Uint32Array(rows.length), delta: new Float64Array(rows.length),
+    recipes: new Int8Array(rows.length * N), srgb: new Uint8Array(rows.length * 3), lab: new Float64Array(rows.length * 3),
+  };
+  rows.forEach((row, i) => {
+    out.bucket[i] = source.bucket[row]!;
+    out.packed[i] = source.packed[row]!;
+    out.delta[i] = source.delta[row]!;
+    out.recipes.set(source.recipes.subarray(row * N, (row + 1) * N), i * N);
+    out.srgb.set(source.srgb.subarray(row * 3, row * 3 + 3), i * 3);
+    out.lab.set(source.lab.subarray(row * 3, row * 3 + 3), i * 3);
+  });
+  return out;
+}
+
+function concatRuns(left: CacheRun, right: CacheRun): CacheRun {
+  const join = <T extends Uint32Array | Float64Array | Int8Array | Uint8Array>(a: T, b: T): T => {
+    const out = new (a.constructor as new (n: number) => T)(a.length + b.length);
+    out.set(a);
+    out.set(b, a.length);
+    return out;
+  };
+  return {
+    bucket: join(left.bucket, right.bucket), packed: join(left.packed, right.packed), delta: join(left.delta, right.delta),
+    recipes: join(left.recipes, right.recipes), srgb: join(left.srgb, right.srgb), lab: join(left.lab, right.lab),
+  };
+}
+
+/** `_merge_cache_runs()`: the stable sort lets the older (left) run win equal keys and deltas. */
+function mergeCacheRuns(left: CacheRun, right: CacheRun, N: number): CacheRun {
+  const joined = concatRuns(left, right);
+  return takeRun(joined, groupbyArgmin(joined.bucket, joined.packed, joined.delta), N);
+}
+
+/** `_CacheRuns`: binary compaction of the sorted runs. */
+class CacheRuns {
+  readonly levels: (CacheRun | null)[] = [];
+
+  constructor(private readonly N: number) {}
+
+  add(run: CacheRun): void {
+    let level = 0;
+    while (level < this.levels.length && this.levels[level] !== null) {
+      const previous = this.levels[level]!;
+      this.checkMerge(previous, run);
+      run = mergeCacheRuns(previous, run, this.N);
+      this.levels[level] = null;
+      level += 1;
+    }
+    if (level === this.levels.length) this.levels.push(run);
+    else this.levels[level] = run;
+  }
+
+  checkMerge(left: CacheRun, right: CacheRun): void {
+    const resident = this.levels.reduce((total, run) => total + (run === null ? 0 : runBytes(run, this.N)), 0);
+    const working = 2 * (runBytes(left, this.N) + runBytes(right, this.N)) + 64 * (runRows(left) + runRows(right));
+    if (resident + working > EXHAUSTIVE_CACHE_BUILD_MAX_BYTES) {
+      throw new ValueError("穷举缓存内存预算不足，请构建候选运行时。 / Exhaustive cache memory budget exceeded; use the candidate runtime.");
+    }
+  }
+
+  get rowCount(): number {
+    return this.levels.reduce((total, run) => total + (run === null ? 0 : runRows(run)), 0);
+  }
+
+  finish(): CacheRun {
+    let result: CacheRun | null = null;
+    // Larger levels contain earlier chunks, so merge in chronological order.
+    for (let level = this.levels.length - 1; level >= 0; level--) {
+      const run = this.levels[level];
+      if (run === null || run === undefined) continue;
+      this.levels[level] = null;
+      if (result === null) {
+        result = run;
+      } else {
+        this.checkMerge(result, run);
+        result = mergeCacheRuns(result, run, this.N);
+      }
+    }
+    if (result === null) throw new Error("AssertionError");
+    return result;
+  }
+}
+
+/** `_compute_uniform_recipes()`: the pure recipe of each material (canonical order) and its sRGB. */
+function computeUniformRecipes(
+  materials: readonly MaterialParams[], layerCount: number, layerHeightMm: number, substrate: string,
+): [NumericArray, NumericArray] {
+  const M = materials.length;
+  const recipes = new Uint8Array(M * layerCount);
+  const srgb = new Uint8Array(M * 3);
+  const substrateLinear = substrate === "black" ? new Float64Array(3) : Float64Array.of(1, 1, 1);
+  for (let i = 0; i < M; i++) {
+    recipes.fill(i, i * layerCount, (i + 1) * layerCount);
+    const linear = forwardModel(new Int32Array(layerCount).fill(i), materials, layerHeightMm, substrateLinear);
+    srgb.set(linearToSrgbUint8(linear), i * 3);
+  }
+  return [
+    { dtype: "uint8", shape: [M, layerCount], data: recipes },
+    { dtype: "uint8", shape: [M, 3], data: srgb },
+  ];
+}
+
+export type BuildProgressCallback = (fraction: number, info: Record<string, number | boolean>) => void;
+
+export interface BuildOptions {
+  gridResolution?: number;
+  progressCallback?: BuildProgressCallback | null;
+  /** "auto" (exact when eligible), "exact" or "bucketed". */
+  mode?: string;
+  /** Called between chunks (for example TaskContext.checkCancelled). */
+  checkCancelled?: () => void;
+}
+
+const nowSeconds = () => Date.now() / 1000;
+const builtAt = () => `${new Date().toISOString().slice(0, 19)}Z`;
+
+/** The two MITM halves: bottom colours on the substrate, top affines, and both recipe tables. */
+function enumerateHalves(materials: readonly MaterialParams[], layerCount: number, layerHeightMm: number, substrate: string) {
+  const affines = computeMaterialAffines(materials, layerHeightMm);
+  const substrateLinear = substrate === "black" ? [0, 0, 0] : [1, 1, 1];
+  const topDepth = Math.floor((layerCount + 1) / 2);
+  const bottomDepth = layerCount - topDepth;
+  const [botAlpha, botBeta, botRecipes] = enumerateCumulativeAffines(affines, bottomDepth);
+  const botColors = botAlpha.map((v, i) => v * substrateLinear[i % 3]! + botBeta[i]!);
+  const [topAlpha, topBeta, topRecipes] = enumerateCumulativeAffines(affines, topDepth);
+  return { topDepth, bottomDepth, botColors, botRecipes, topAlpha, topBeta, topRecipes, kBot: botColors.length / 3, kTop: topAlpha.length / 3 };
+}
+
+/** Final linear colours of tops [start, end) over every bottom: (sub * K_bot, 3), and their recipes (bottom first). */
+function combineChunk(h: ReturnType<typeof enumerateHalves>, start: number, end: number, N: number): [Float64Array, Int8Array] {
+  const rows = (end - start) * h.kBot;
+  const linear = new Float64Array(rows * 3);
+  const recipes = new Int8Array(rows * N);
+  let r = 0;
+  for (let t = start; t < end; t++) {
+    for (let k = 0; k < h.kBot; k++, r++) {
+      for (let c = 0; c < 3; c++) {
+        linear[r * 3 + c] = h.topAlpha[t * 3 + c]! * h.botColors[k * 3 + c]! + h.topBeta[t * 3 + c]!;
+      }
+      recipes.set(h.botRecipes.subarray(k * h.bottomDepth, (k + 1) * h.bottomDepth), r * N);
+      recipes.set(h.topRecipes.subarray(t * h.topDepth, (t + 1) * h.topDepth), r * N + h.bottomDepth);
+    }
+  }
+  return [linear, recipes];
+}
+
+/** `_build_exact_cache()`: the whole M ** N table. */
+async function buildExactCache(
+  cv: OpenCV, materials: readonly MaterialParams[], cacheId: string, layerCount: number, layerHeightMm: number,
+  substrate: string, options: BuildOptions, startTime: number,
+): Promise<MaterialSolverCache> {
+  const h = enumerateHalves(materials, layerCount, layerHeightMm, substrate);
+  const total = h.kTop * h.kBot;
+  const recipes = new Int8Array(total * layerCount);
+  const srgb = new Uint8Array(total * 3);
+  const lab = new Float32Array(total * 3);
+  const chunkSize = Math.max(1, Math.min(h.kTop, Math.floor(CHUNK_TARGET_BYTES / Math.max(h.kBot * 24, 1))));
+  const chunks = Math.ceil(h.kTop / chunkSize);
+  let offset = 0;
+  for (let chunk = 0, start = 0; start < h.kTop; chunk++, start += chunkSize) {
+    options.checkCancelled?.();
+    const end = Math.min(start + chunkSize, h.kTop);
+    const [linear, chunkRecipes] = combineChunk(h, start, end, layerCount);
+    const rows = linear.length / 3;
+    srgb.set(linearToSrgbUint8(linear), offset * 3);
+    lab.set(linearToLab(cv, linear), offset * 3);
+    recipes.set(chunkRecipes, offset * layerCount);
+    offset += rows;
+    options.progressCallback?.((chunk + 1) / Math.max(chunks, 1), {
+      chunk_index: chunk + 1, total_chunks: chunks, valid_bucket_count: offset, elapsed_seconds: nowSeconds() - startTime,
+    });
+  }
+  const buildTime = nowSeconds() - startTime;
+  const metadata: Metadata = {
+    schema_version: CACHE_SCHEMA_VERSION,
+    color_precision: "continuous_lab",
+    mode: "exact",
+    cache_id: cacheId,
+    solver_version: CACHE_SOLVER_VERSION,
+    canonical_materials: await describePalette(materials),
+    layer_count: Math.trunc(layerCount),
+    layer_height_mm: pyFloat(layerHeightMm),
+    substrate,
+    grid_resolution: 0,
+    total_combinations: total,
+    valid_cell_count: offset,
+    total_cell_count: total,
+    mean_delta_e: pyFloat(0.0),
+    max_delta_e: pyFloat(0.0),
+    build_time_seconds: pyFloat(buildTime),
+    built_at: builtAt(),
+  };
+  log.info(
+    `Built EXACT material solver cache: palette=${cacheId} M=${materials.length} N=${layerCount} combinations=${total} build=${buildTime.toFixed(1)}s`,
+    {
+      event: "material_solver_cache_built", cache_id: cacheId, layer_count: layerCount, layer_height_mm: layerHeightMm,
+      substrate, mode: "exact", total_combinations: total, valid_cell_count: offset, build_time_seconds: buildTime,
+    },
+  );
+  const [uniformRecipes, uniformSrgb] = computeUniformRecipes(materials, layerCount, layerHeightMm, substrate);
+  metadata.uniform_recipe_count = uniformRecipes.shape[0]!;
+  return new MaterialSolverCache(lab, recipes, srgb, lab, new Float32Array(offset), uniformRecipes, uniformSrgb, metadata);
+}
+
+/**
+ * `build_material_solver_cache()`: enumerate every recipe (MITM halves combined chunk by chunk) and keep the exact
+ * table (auto mode when M <= 10, N <= 5, M ** N <= 100,000, or mode "exact") or one recipe per (Lab bucket, sRGB).
+ */
+export async function buildMaterialSolverCache(
+  cv: OpenCV, materials: readonly MaterialParams[], layerCount: number, layerHeightMm: number, substrate = "white",
+  options: BuildOptions = {},
+): Promise<MaterialSolverCache> {
+  const { gridResolution = DEFAULT_GRID_RESOLUTION, mode = "auto" } = options;
+  if (layerCount < MIN_LAYER_COUNT || layerCount > MAX_LAYER_COUNT) {
+    throw new ValueError(`layer_count must be ${MIN_LAYER_COUNT}-${MAX_LAYER_COUNT}, got ${layerCount}`);
+  }
+  if (materials.length === 0) throw new ValueError("At least one material must be provided");
+  if (!ALLOWED_LAYER_HEIGHTS_MM.includes(layerHeightMm)) {
+    throw new ValueError(
+      `layer_height_mm must be one of (${ALLOWED_LAYER_HEIGHTS_MM.map(floatRepr).join(", ")}), got ${floatRepr(layerHeightMm)}`,
+    );
+  }
+  if (substrate !== "white" && substrate !== "black") {
+    throw new ValueError(`substrate must be 'white' or 'black', got ${pyRepr(substrate)}`);
+  }
+  if (gridResolution < 8 || gridResolution > 2048) {
+    throw new ValueError(`grid_resolution must be in [8, 2048], got ${gridResolution}`);
+  }
+  validateExhaustiveCacheBuild(materials.length, layerCount);
+  const startTime = nowSeconds();
+  const canonical = (await canonicalPaletteOrder(materials)).map((i) => materials[i]!);
+  const cacheId = newCacheId();
+  if (mode === "exact" || (mode === "auto" && isExactModeEligible(materials.length, layerCount))) {
+    return buildExactCache(cv, canonical, cacheId, layerCount, layerHeightMm, substrate, options, startTime);
+  }
+
+  const N = layerCount;
+  const h = enumerateHalves(canonical, layerCount, layerHeightMm, substrate);
+  const total = h.kTop * h.kBot;
+  const totalBuckets = gridResolution ** 3;
+  const runs = new CacheRuns(N);
+  const chunkSize = Math.max(1, Math.min(h.kTop, Math.floor(CHUNK_TARGET_BYTES / Math.max(h.kBot * 256, 1))));
+  const chunks = Math.ceil(h.kTop / chunkSize);
+  const center = new Float64Array(3);
+  for (let chunk = 0, start = 0; start < h.kTop; chunk++, start += chunkSize) {
+    options.checkCancelled?.();
+    const end = Math.min(start + chunkSize, h.kTop);
+    const [linear, recipes] = combineChunk(h, start, end, N);
+    const rows = linear.length / 3;
+    const srgb = linearToSrgbUint8(linear);
+    const lab = linearToLab(cv, linear);
+    const bucket = new Uint32Array(rows);
+    const packed = new Uint32Array(rows);
+    const delta = new Float64Array(rows);
+    for (let r = 0; r < rows; r++) {
+      const index = labToBucket(lab[r * 3]!, lab[r * 3 + 1]!, lab[r * 3 + 2]!, gridResolution, center);
+      bucket[r] = (index + 2 ** 31) >>> 0;
+      packed[r] = (srgb[r * 3]! << 16) | (srgb[r * 3 + 1]! << 8) | srgb[r * 3 + 2]!;
+      let s = 0;
+      for (let c = 0; c < 3; c++) {
+        const d = lab[r * 3 + c]! - center[c]!;
+        s += d * d;
+      }
+      delta[r] = Math.sqrt(s);
+    }
+    const best = groupbyArgmin(bucket, packed, delta);
+    if (best.length === 0) continue;
+    runs.add(takeRun({ bucket, packed, delta, recipes, srgb, lab }, best, N));
+    options.progressCallback?.((chunk + 1) / Math.max(chunks, 1), {
+      chunk_index: chunk + 1, total_chunks: chunks, valid_bucket_count: runs.rowCount,
+      valid_bucket_count_is_upper_bound: true, elapsed_seconds: nowSeconds() - startTime,
+    });
+  }
+  const best = runs.finish();
+  const validCount = runRows(best);
+  const achievedLab = Float32Array.from(best.lab);
+  const centerDeltaE = Float32Array.from(best.delta);
+  const labCenters = new Float32Array(validCount * 3);
+  for (let r = 0; r < validCount; r++) {
+    labToBucket(best.lab[r * 3]!, best.lab[r * 3 + 1]!, best.lab[r * 3 + 2]!, gridResolution, center);
+    labCenters.set(center, r * 3);
+  }
+  options.progressCallback?.(1.0, {
+    chunk_index: chunks, total_chunks: chunks, valid_bucket_count: validCount, elapsed_seconds: nowSeconds() - startTime,
+  });
+  const buildTime = nowSeconds() - startTime;
+  let maxDe = -Infinity;
+  for (const v of centerDeltaE) if (v > maxDe || Number.isNaN(v)) maxDe = v;
+  const meanDe = validCount > 0 ? (mean(centerDeltaE) as number) : 0.0;
+  const metadata: Metadata = {
+    schema_version: CACHE_SCHEMA_VERSION,
+    color_precision: "continuous_lab",
+    cache_id: cacheId,
+    solver_version: CACHE_SOLVER_VERSION,
+    canonical_materials: await describePalette(canonical),
+    layer_count: Math.trunc(layerCount),
+    layer_height_mm: pyFloat(layerHeightMm),
+    substrate,
+    grid_resolution: Math.trunc(gridResolution),
+    total_combinations: total,
+    valid_cell_count: validCount,
+    total_cell_count: totalBuckets,
+    mean_delta_e: pyFloat(meanDe),
+    max_delta_e: pyFloat(validCount > 0 ? maxDe : 0.0),
+    build_time_seconds: pyFloat(buildTime),
+    built_at: builtAt(),
+  };
+  log.info(
+    `Built material solver cache: palette=${cacheId} N=${layerCount} t=${layerHeightMm.toFixed(2)} substrate=${substrate} ` +
+      `valid_cells=${validCount}/${totalBuckets} mean_ΔE=${meanDe.toFixed(2)} build=${buildTime.toFixed(1)}s`,
+    {
+      event: "material_solver_cache_built", cache_id: cacheId, layer_count: layerCount, layer_height_mm: layerHeightMm,
+      substrate, valid_cell_count: validCount, total_cell_count: totalBuckets, mean_delta_e: meanDe,
+      build_time_seconds: buildTime,
+    },
+  );
+  const [uniformRecipes, uniformSrgb] = computeUniformRecipes(canonical, layerCount, layerHeightMm, substrate);
+  metadata.uniform_recipe_count = uniformRecipes.shape[0]!;
+  return new MaterialSolverCache(
+    labCenters, best.recipes, best.srgb, achievedLab, centerDeltaE, uniformRecipes, uniformSrgb, metadata,
+  );
 }
 
 // ---------------------------------------------------------------------------- persistence
