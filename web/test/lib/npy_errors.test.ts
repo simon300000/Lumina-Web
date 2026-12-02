@@ -11,9 +11,8 @@
 //
 // Acceptance limits, fixed before the first run (class E): the registered class and the message of every case of the
 // groups "registry", "float shape", "float header", "negative shape" and "control" are identical to what np.load(path)
-// gives, and a loaded array has the dtype, the shape and the values of NumPy's. The group "reshape not ported"
-// (negative dimensions whose product is not negative; NumPy fails in reshape() with its own texts) is only counted:
-// no product input has such a shape.
+// gives, and a loaded array has the dtype, the shape and the values of NumPy's. The 7 cases of
+// KNOWN_DIFFERENCES (below) are skipped tests, not passes.
 import { expect, test } from "vitest";
 import { serializeError } from "../../src/engine/errors.ts";
 import { npLoad } from "../../src/lib/npy.ts";
@@ -38,12 +37,20 @@ function outcome(c: Case): { ok?: { shape: number[]; first: string[] }; err?: [s
   }
 }
 
-// ADDED AFTER THE FIRST RUN (47 of 66 cases differed; the log is in build/npy_errors_first_diffs.txt): two controls that
-// are not about the two items differ for reasons outside this change, and are listed, not hidden. Python gives a
-// TypeError ("an integer is required") for a shape of (True, 2) because numpy.multiply.reduce of a bool shape fails, and a
-// tokenize.TokenError for a header tuple that is never closed; the port gives "shape is not valid: (True, 2)" and
-// "Cannot parse header: ...". Neither header comes from a product file. Not changed here; for the numerics owner.
-const KNOWN_DIFFERENCES = new Set(["control: shape with True", "control: unterminated tuple"]);
+// KNOWN DIFFERENCES (added after the first run: 47 of 66 cases differed, then 7 remained; the log is in
+// build/npy_errors_first_diffs.txt). They are not about the two items and are not counted as passed: each one is a
+// skipped test below, with its index in cases.json and the reason. All are rare damaged headers; none comes from a product
+// file or changes an accepted file. See "已知差异" in handoff-numerics-npy.md.
+const KNOWN_DIFFERENCES: [index: number, label: string, reason: string][] = [
+  [58, "control: shape with True", "NumPy: TypeError \"an integer is required\" (a bool in the shape fails in numpy.multiply.reduce); the port: ValueError \"shape is not valid: (True, 2)\". Rare damaged header."],
+  [61, "control: unterminated tuple", "NumPy: tokenize.TokenError; the port: ValueError \"Cannot parse header\". Rare damaged header."],
+  [40, "negative shape (-1,-1) |u1 with 4 bytes", "NumPy fails later in reshape() with its own text (\"can only specify one unknown dimension\", \"cannot reshape array of size 0 into shape (0,newaxis)\"); the port: \"negative dimensions are not allowed\". Rare damaged header, no product input."],
+  [41, "negative shape (-2,-2) |u1 with 4 bytes", "NumPy fails later in reshape() with its own text (\"can only specify one unknown dimension\", \"cannot reshape array of size 0 into shape (0,newaxis)\"); the port: \"negative dimensions are not allowed\". Rare damaged header, no product input."],
+  [42, "negative shape (0,-2) |u1 with 4 bytes", "NumPy fails later in reshape() with its own text (\"can only specify one unknown dimension\", \"cannot reshape array of size 0 into shape (0,newaxis)\"); the port: \"negative dimensions are not allowed\". Rare damaged header, no product input."],
+  [43, "negative shape (-2,0) |u1 with 4 bytes", "NumPy fails later in reshape() with its own text (\"can only specify one unknown dimension\", \"cannot reshape array of size 0 into shape (0,newaxis)\"); the port: \"negative dimensions are not allowed\". Rare damaged header, no product input."],
+  [44, "negative shape (0,-1) |u1 with 0 bytes", "NumPy fails later in reshape() with its own text (\"can only specify one unknown dimension\", \"cannot reshape array of size 0 into shape (0,newaxis)\"); the port: \"negative dimensions are not allowed\". Rare damaged header, no product input."],
+];
+const KNOWN = new Set(KNOWN_DIFFERENCES.map(([, label]) => label));
 
 test("the reference data have the expected groups", () => {
   const count = (group: string) => cases.filter((c) => c.group === group).length;
@@ -53,7 +60,7 @@ test("the reference data have the expected groups", () => {
 
 test("npLoad gives the text of NumPy for the registry items, floats in headers and negative shapes", () => {
   for (const c of cases) {
-    if (c.group === "reshape not ported" || KNOWN_DIFFERENCES.has(c.label)) continue;
+    if (KNOWN.has(c.label)) continue;
     const result = outcome(c);
     if (c.path.err) {
       expect(result.err, c.label).toEqual(c.path.err);
@@ -63,3 +70,11 @@ test("npLoad gives the text of NumPy for the registry items, floats in headers a
     }
   }
 });
+
+test("the known differences are in the data", () => {
+  for (const [index, label] of KNOWN_DIFFERENCES) expect(cases[index].label).toBe(label);
+});
+
+for (const [index, label, reason] of KNOWN_DIFFERENCES) {
+  test.skip(`KNOWN DIFFERENCE #${index} ${label}: ${reason}`, () => {});
+}
