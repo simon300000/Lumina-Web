@@ -26,10 +26,10 @@
  * comparison. Differences in this order are still counted and reported, because the order of
  * polygons decides the order of some later lists. Ring direction and all collinear points are kept.
  *
- * A case outside these rules fails, unless it is listed with its measured cause in
- * svg_core_exceptions.ts. An entry is only allowed when the two native platforms themselves
- * disagree with each other by the same rules, and WebAssembly matches one of them or lies
- * between them, or when the cause was proven by another measurement given in the entry.
+ * The reference platform is macOS arm64. Every case must pass against it, without exceptions. (The
+ * first version allowed documented exceptions. They are no longer needed, so that rule was
+ * removed; the limits are unchanged.) The x86-64 wheels are supplementary: WebAssembly must differ
+ * from each of them in exactly the cases where the arm64 wheel also differs from it.
  */
 export const TOLERANCE = {
   color: 1e-12,

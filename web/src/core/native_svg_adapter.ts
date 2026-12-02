@@ -4,7 +4,9 @@
 
 /** Thin, fail-closed adapter for the native SVG geometry engine. */
 
-import { ImportError, OSError, ValueError } from "../engine/errors";
+import { ValueError } from "../engine/errors";
+import { isclose } from "../lib/np_math";
+import { addReduceat, sum } from "../lib/np_reduce";
 import {
   type Bounds, type Geometry, type MultiPolygon, type Polygon,
   box, geosVersionString, multipolygonsFromRaggedArray, setPrecision,
@@ -34,17 +36,13 @@ export interface NativeSvgModule {
 }
 
 /**
- * `_load_native_module()` with `except (ImportError, OSError)`: null means that svg-core itself
- * cannot be loaded, and only then is the legacy parser used. Other errors are passed on.
+ * `_load_native_module()`. In Python, an extension that is not installed selects the legacy parser. The site
+ * always contains svg-core, so here every failure is an internal error and is passed on. Only an
+ * "unsupported" result selects the legacy parser.
  */
-export async function loadNativeModule(threads: number): Promise<NativeSvgModule | null> {
-  try {
-    await svgCore.initSvgCore({ threads });
-    return svgCore;
-  } catch (error) {
-    if (error instanceof ImportError || error instanceof OSError) return null;
-    throw error;
-  }
+export async function loadNativeModule(threads: number): Promise<NativeSvgModule> {
+  await svgCore.initSvgCore({ threads });
+  return svgCore;
 }
 
 /** Request one whole-document execution of Lumina's legacy SVG path. */
@@ -356,12 +354,10 @@ function collectionPaintMetadata(
     const kind = sourceKinds[index]!;
     const drawIndex = drawIndices[index]!;
     const sourceIndex = sourceIndices[index]!;
-    let weightSum = 0;
     for (let i = start; i < end; i += 1) {
       if (i > start && contributorDrawIndices[i]! <= contributorDrawIndices[i - 1]!) {
         throw internalError("The native SVG result returned unordered paint provenance.", "invalid_provenance_schema");
       }
-      weightSum += contributorWeights[i]!;
     }
     const identityIsValid = kind === SOURCE_KIND_COMPOSITE
       ? allowComposite && drawIndex === -1 && sourceIndex === -1 && end - start >= 2
@@ -369,9 +365,13 @@ function collectionPaintMetadata(
         && drawIndex === contributorDrawIndices[start]
         && sourceIndex === contributorSourceIndices[start]
         && kind === contributorSourceKinds[start];
-    // The tolerance is about 4,500 times the rounding error of this sum.
+    // NumPy's order of addition decides some cases at the limit. Both values are Python floats there.
+    const weightSum = sum(contributorWeights.subarray(start, end));
     const weightTolerance = 1e-12 * Math.max(1, end - start);
-    if (!identityIsValid || !(Math.abs(weightSum - rgbaF64[4 * index + 3]!) <= weightTolerance)) {
+    if (
+      !identityIsValid
+      || !isclose(weightSum, rgbaF64[4 * index + 3]!, { rtol: 0, atol: weightTolerance })[0]
+    ) {
       throw internalError("The native SVG result returned inconsistent paint provenance.", "invalid_provenance_schema");
     }
   }
@@ -449,21 +449,18 @@ function validateVisibleProvenance(raw: CollectionPaintMetadata, visible: Collec
     || raw.sourceKinds[position] !== visible.contributorSourceKinds[i])) {
     throw internalError("The native SVG result referenced a mismatched source paint.", "invalid_provenance_schema");
   }
-  for (let index = 0; index < visible.drawIndices.length; index += 1) {
-    const start = visible.contributorOffsets[index]!;
-    const end = visible.contributorOffsets[index + 1]!;
-    const tolerance = 1e-12 * Math.max(1, end - start);
-    const alpha = visible.rgbaF64[4 * index + 3]!;
-    for (let channel = 0; channel < 3; channel += 1) {
-      let reconstructed = 0;
-      for (let i = start; i < end; i += 1) {
-        reconstructed += raw.rgbaF64[4 * positions[i]! + channel]! * visible.contributorWeights[i]!;
-      }
-      const expected = visible.rgbaF64[4 * index + channel]! * alpha;
-      if (!(Math.abs(reconstructed - expected) <= tolerance)) {
-        throw internalError("The native SVG result returned inconsistent composite color.", "invalid_provenance_schema");
-      }
-    }
+  // The offsets increase strictly from 0 to the number of contributors, and all values are finite (see
+  // `collectionPaintMetadata`). NumPy's order of addition decides some cases at the limit.
+  const count = visible.drawIndices.length;
+  const weightedRgb = Float64Array.from({ length: 3 * positions.length }, (_, i) =>
+    raw.rgbaF64[4 * positions[Math.floor(i / 3)]! + (i % 3)]! * visible.contributorWeights[Math.floor(i / 3)]!);
+  const reconstructed = addReduceat(weightedRgb, visible.contributorOffsets.slice(0, -1), 3);
+  const expected = Float64Array.from({ length: 3 * count }, (_, i) =>
+    visible.rgbaF64[4 * Math.floor(i / 3) + (i % 3)]! * visible.rgbaF64[4 * Math.floor(i / 3) + 3]!);
+  const atol = Float64Array.from({ length: count }, (_, index) =>
+    1e-12 * Math.max(1, visible.contributorOffsets[index + 1]! - visible.contributorOffsets[index]!));
+  if (!isclose(reconstructed, expected, { rtol: 0, atol, columns: 3 }).every((value) => value === 1)) {
+    throw internalError("The native SVG result returned inconsistent composite color.", "invalid_provenance_schema");
   }
 }
 

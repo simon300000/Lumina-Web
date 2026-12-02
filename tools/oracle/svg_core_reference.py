@@ -13,6 +13,7 @@ import math
 import os
 import platform
 import resource
+import signal
 import sys
 import time
 from pathlib import Path
@@ -93,11 +94,12 @@ def run(function, case):
 
 
 def isolated(function, case):
-    """Runs a case that may crash the process."""
+    """Runs a case that may crash. "crash" holds the signal; 14 means no result after 10 minutes."""
     read, write = os.pipe()
     pid = os.fork()
     if pid == 0:
         os.close(read)
+        signal.alarm(600)
         with os.fdopen(write, "wb") as stream:
             stream.write(json.dumps(run(function, case)).encode())
         os._exit(0)

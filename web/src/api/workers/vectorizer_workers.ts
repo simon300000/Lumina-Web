@@ -3,10 +3,10 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Not needed here: `_native_image_input` works around Windows paths. The file bytes are always used.
-import { DecompressionBombError, OSError, RuntimeError, isMemoryError } from "../../engine/errors";
+import { DecompressionBombError, MemoryError, OSError, RuntimeError, isMemoryError } from "../../engine/errors";
 import { readFileBytes, removeFile, writeFile } from "../../engine/storage";
 import type { Image } from "../../lib/pillow_image";
-import { initImageCodec, openImage } from "../../lib/pillow_open";
+import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
 import { encodePng } from "../../lib/pillow_png";
 import { TiffImageFile } from "../../lib/pillow_tiff";
 import { Cv2Error, IMREAD_COLOR, IMREAD_UNCHANGED, loadOpenCV } from "../../wasm/opencv";
@@ -14,6 +14,7 @@ import {
   type VectorizerImage, type VectorizerModule, type VectorizerResult, VectorizerJob, checkVectorizerMemory,
   jpegIccAction, loadVectorizer,
 } from "../../wasm/vectorizer";
+import { fileExtension } from "../file_bridge";
 import type { VectorizeParams } from "../schemas/vectorizer";
 import { getLogger } from "../structured_logging";
 
@@ -48,13 +49,16 @@ function tagEquals(image: Image, tag: number, value: number): boolean {
  * Re-encode WebP/TIFF content as a lossless PNG, with Pillow's decoded pixels and alpha. Pillow applies the
  * TIFF Orientation tag, but not WebP EXIF orientation. Returns null for other formats, and when Pillow
  * cannot open, decode or size-check the file: the native loader then gets the original file.
+ *
+ * The original opens the file by its path, so `extension` is that of the temporary file. Its worker process
+ * has not registered HEIF (tools/oracle/gen_vectorizer_open_order.py).
  */
-export async function transcodeForNativeLoader(file: Uint8Array): Promise<Uint8Array | null> {
+export async function transcodeForNativeLoader(file: Uint8Array, extension: string): Promise<Uint8Array | null> {
   if (!isNativeUnreadable(file)) return null;
   await initImageCodec();
   let image: Image;
   try {
-    image = openImage(file);
+    image = await openImageAsync(file, { extension, heif: false });
     if (image.format !== "WEBP" && image.format !== "TIFF") return null;
     image.load();
   } catch (error) {
@@ -133,7 +137,10 @@ export async function vectorizeFile(
       job.dispose();
     }
   } catch (error) {
-    // The desktop binding reports OpenCV errors, including failed allocations, as RuntimeError.
+    // The desktop binding reports std::bad_alloc as MemoryError (the route does not catch it), and OpenCV
+    // errors, including failed cv::Mat allocations, as RuntimeError. Failed browser allocations outside C++
+    // and crashed modules are reported the same way as OpenCV errors.
+    if (error instanceof MemoryError) throw error;
     if (
       isMemoryError(error) || error instanceof WebAssembly.RuntimeError ||
       error instanceof Cv2Error
@@ -152,7 +159,9 @@ export async function workerVectorize(
     log.info("Worker vectorization started", { event: "worker_vectorize_started", image_path, params });
 
     const file = await readFileBytes(image_path);
-    const result = await vectorizeFile((await transcodeForNativeLoader(file)) ?? file, params);
+    // The temporary file keeps the suffix of the upload (`upload_to_tempfile`), as in the original.
+    const png = await transcodeForNativeLoader(file, fileExtension(image_path));
+    const result = await vectorizeFile(png ?? file, params);
 
     let svg = result.svg_content;
     if (!svg.includes("data-lumina-origin=")) {

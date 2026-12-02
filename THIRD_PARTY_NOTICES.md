@@ -6,7 +6,11 @@ Each component keeps its own license files. Notices for the original application
 | Component | Version | Used for | License |
 |---|---|---|---|
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
-| LunaSVG (Neroued fork) with PlutoVG, Clipper2, and code derived from FreeType, stb and ChromaPrint3D | see [native/lumina-svg-core/THIRD_PARTY_NOTICES.md](native/lumina-svg-core/THIRD_PARTY_NOTICES.md) | `svg-core.wasm`; LunaSVG and Clipper2 are built with the patches in `native/lumina-svg-core/patches/` | MIT, BSL-1.0, FTL, MIT/public domain and Apache-2.0; texts in `native/lumina-svg-core/THIRD_PARTY_LICENSES/` |
+| [fatcat-metadata](https://github.com/MOVIBALE/fatcat-metadata) | 0.1.11 (`third_party/fatcat-metadata`, changed by [this patch](native/wasm/fatcat/patches/0001-32-bit-extruder-index.patch)); `wasm/fatcat_neroued.ts` is ported from its Python adapter | `fatcat.wasm` and `fatcat-data.bin` | AGPL-3.0-only (`LICENSE`, `NOTICE.md`, `COPYRIGHT.md`). The data pack contains slicer presets; their sources and licenses are in `third_party/fatcat-metadata/licenses/third-party/` (see `manifest.json` there) |
+| [neroued_3mf](https://github.com/neroued/neroued_3mf) | 0.4.2 (`third_party/neroued_3mf`, changed by [this patch](native/wasm/n3mf/patches/0001-64-bit-sizes-and-4gib-limit.patch)) | `n3mf.wasm` | AGPL-3.0-or-later (`LICENSE`) |
+| [JSON for Modern C++](https://github.com/nlohmann/json) | 3.12.0 (archive SHA-256 in [build.sh](native/wasm/fatcat/build.sh)) | `fatcat.wasm` | MIT ([text](native/wasm/fatcat/licenses/nlohmann-json.txt)) |
+| [TinyXML-2](https://github.com/leethomason/tinyxml2) | 10.0.0 (archive SHA-256 in build.sh) | `fatcat.wasm` | Zlib ([text](native/wasm/fatcat/licenses/tinyxml2.txt)) |
+| [zlib](https://zlib.net/) | 1.3.1 (release archive, SHA-256 in [build.sh](native/wasm/n3mf/build.sh)) | `n3mf.wasm` | Zlib ([text](native/wasm/n3mf/licenses/zlib.txt)) |
 | [bzip2](https://sourceware.org/bzip2/) (libbzip2) | 1.0.8 | Decoder, changed and rewritten in TypeScript in `web/src/lib/bz2.ts`, for bzip2 data in ZIP files. The random table is also in `tools/oracle/zip_streams.py`. | bzip2 ([text](web/licenses/bzip2.txt)). Copyright (c) 1996-2019 Julian R Seward |
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4, archive SHA-256 `0014c788…f55b2591d9` | LZMA decoder, rewritten in TypeScript in `web/src/lib/lzma.ts`, for LZMA data in ZIP files. This software includes code from XZ Utils. | 0BSD ([text](web/licenses/xz-0BSD.txt)). Copyright (C) The XZ Utils authors and contributors |
 | [zlib](https://zlib.net/) | 1.3.2 license text | Checks and error texts of `inflate()`, followed in `web/src/lib/inflate.ts` | Zlib (`third_party/opencv5/3rdparty/zlib/LICENSE`). (C) 1995-2026 Jean-loup Gailly and Mark Adler |
@@ -14,6 +18,7 @@ Each component keeps its own license files. Notices for the original application
 | [Unicode Character Database](https://www.unicode.org/Public/15.0.0/) | 15.0.0, read through CPython 3.12.16 by `tools/oracle/gen_lib_text.py` | Lower case, case folding and decimal digits in `web/src/lib/unicode15.json` | Unicode-3.0 ([text](web/licenses/unicode-3.0.txt)). Copyright © 1991-2026 Unicode, Inc. |
 | [Lumina Workshop SDK](https://github.com/lumina-layer-studio/Lumina-Workshop-SDK) (npm `@lumina/workshop-sdk`) | 1.0.1, see [below](#lumina-workshop-sdk) | Workshop host in the original interface, unchanged | GPL-3.0-or-later ([text](upstream/third_party/interface-assets/GPL-3.0.txt)). Copyright (C) Lumina Layer Studio contributors |
 | [OpenCV](https://github.com/opencv/opencv) `core`, `imgproc` | 4.13.0 (`third_party/opencv4`) | image to SVG | Apache-2.0 (`LICENSE`, `COPYRIGHT`) |
+| Carotene (NVIDIA, in OpenCV), ported in `native/wasm/vectorizer/carotene_magnitude.hpp` | 0.0.1, from OpenCV `fe38fc60` (`third_party/opencv4/hal/carotene`) | `cv::magnitude` in image to SVG | BSD-3-Clause, in that file. Copyright (C) 2014-2015, NVIDIA Corporation |
 | [Clipper2](https://github.com/AngusJohnson/Clipper2) | 2.0.1 (`third_party/Clipper2`, unpatched) | image to SVG | BSL-1.0 |
 | [Potrace](https://potrace.sourceforge.net/) (`potracelib`) | 1.16, archive SHA-256 `be8248a1…5eb7acc` | image to SVG | GPL-2.0-or-later, used under GPL-3.0-or-later (`COPYING`, `README`). Copyright (C) 2001-2019 Peter Selinger |
 | [Little CMS](https://github.com/mm2/Little-CMS) | 2.19, archive SHA-256 `49e7e134…f552216` | JPEG color profiles in image to SVG | MIT (`LICENSE`). Copyright (c) 2023 Marti Maria Saguer |
@@ -46,6 +51,8 @@ Each component keeps its own license files. Notices for the original application
 | [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
 | Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
 | [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `cross`, `norm`, `det` (3x3), `add.reduceat` and row `einsum` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts`, `np_reduce.ts` and `det3.ts`; `linspace`, `interp`, `isclose` and `allclose` in `web/src/lib/np_math.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| LunaSVG (Neroued fork) with PlutoVG, Clipper2, and code derived from FreeType, stb and ChromaPrint3D | see [native/lumina-svg-core/THIRD_PARTY_NOTICES.md](native/lumina-svg-core/THIRD_PARTY_NOTICES.md) | `svg-core.wasm`; LunaSVG and Clipper2 are built with the patches in `native/lumina-svg-core/patches/` and `native/wasm/svg-core/patches/` | MIT, BSL-1.0, FTL, MIT/public domain and Apache-2.0; texts in `native/lumina-svg-core/THIRD_PARTY_LICENSES/` |
+| [msgpack-python](https://github.com/msgpack/msgpack-python) | 1.2.4 (PyPI source archive; reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | `unpackb` and `packb` ported to TypeScript in `web/src/lib/msgpack.ts` | Apache-2.0 ([notice](web/src/lib/licenses/msgpack-python.txt), the package's own COPYING; [full text](web/src/lib/licenses/apache-2.0.txt)). Copyright (C) 2008-2011 INADA Naoki |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
@@ -72,14 +79,36 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
   https://libgeos.org) — LGPL-2.1, see `third_party/geos/COPYING`. Built as the separate WebAssembly module
   `geos.wasm` by `native/wasm/geos/build.sh`. Our changes are in `native/wasm/geos/patches/` and are applied
   only to the build copy. To use a modified GEOS, change the sources or patches, run the script again, and
-  replace `geos.js` and `geos.wasm`. GEOS also contains Ryu and nlohmann/json; their notices are in its source.
+  replace `geos.js` and `geos.wasm`. GEOS also contains Ryu and nlohmann/json; their notices are copied to `web/licenses/third_party/geos/`.
 - **Shapely 2.2.0** (https://github.com/shapely/shapely) — BSD-3-Clause, Copyright (c) 2007 Sean C. Gillies,
   2019 Casper van der Wel, 2007-2022 Shapely Contributors. Parts of `native/wasm/geos/binding.cpp` and
   `web/src/wasm/geos.ts` follow its code. License text: `native/wasm/geos/LICENSE.shapely`.
 - **earcut.hpp 3.2.3** (`third_party/earcut.hpp`, commit `c68c8835ccff2b7532d31d8fa8dfcf398f629498`,
-  https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
+  https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE` (copy in
+  `web/licenses/third_party/earcut.hpp/LICENSE`).
 - **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
   code. License text: `web/src/lib/LICENSE.trimesh`.
+
+## License page
+
+The site publishes `/licenses/index.html` with the license texts (see `web/licenses-plugin.ts` and
+`web/licenses-list.ts`). It lists the npm packages whose code is in the published files, and the build fails if
+a text is missing. Texts from submodules, Emscripten and downloads are copied by `tools/licenses/extract.mjs`;
+their sources and SHA-256 are in [web/licenses/SOURCES.json](web/licenses/SOURCES.json).
+
+- **@react-three/fiber 9.6.1** (npm, MIT): the package has no license file. The text is taken from tag `v9.6.1`
+  (`2a528745e9aa7c9e6cca41e404b59d45cf0d0cc7`) of https://github.com/pmndrs/react-three-fiber, whose
+  `packages/fiber/package.json` has version 9.6.1: [LICENSE](web/licenses/npm/@react-three__fiber@9.6.1/LICENSE).
+- **Emscripten 7.0.1 runtime**: the JavaScript glue and the libraries linked into every WASM module (musl,
+  dlmalloc, compiler-rt, and libc++ and libc++abi for C++). Texts in `web/licenses/toolchain/emscripten-7.0.1/`.
+  Which libraries each module links is taken from the default build settings and still has to be confirmed by
+  its owner.
+- **ChromaPrint3D data**: the license is published unchanged from
+  `upstream/native/lumina-svg-core/THIRD_PARTY_LICENSES/ChromaPrint3D.txt`; the data is described in
+  [upstream/THIRD_PARTY_NOTICES.md](upstream/THIRD_PARTY_NOTICES.md).
+
+Before a public release, the address of the corresponding source and a description of the changes must be added.
+They do not exist yet.
 
 ## NumPy licenses
 

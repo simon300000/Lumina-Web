@@ -3,16 +3,20 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Native ChromaPrint3D sources: ColorDB JSON, stage model JSON, representative recipe JSON and ModelPackage v2
-// msgpack. The functions that find related files are added separately. synthesize_rgb_and_stacks_from_model_package
-// is not ported, because nothing calls it.
-import { OverflowError, PyTypeError, ValueError } from "../engine/errors";
+// msgpack. synthesize_rgb_and_stacks_from_model_package is not ported, because nothing calls it.
+import { FileNotFoundError, OSError, PyTypeError, ValueError } from "../engine/errors";
+import { decodeUtf8 } from "../lib/utf8";
+import { readStaticData } from "../engine/static_data";
+import { ResourceLoadError } from "../engine/site_files";
+import { listFilePaths, readFile, readFileBytes } from "../engine/storage";
+import { getUserFile, listUserFiles, readUserFileBytes } from "../engine/user_files";
 import { mean } from "../lib/np_reduce";
 import { formatFixed, pyBool, pyInt, pyIterate, pyLower, pySplit, pyStr, pyStrip, pyTypeName } from "../lib/py_builtins";
-import { PyFloat, pyFloat } from "../lib/python_json";
+import { PyFloat, compareCodePoints, pyFloat } from "../lib/python_json";
 import {
-  COLOR_BGR2Lab, COLOR_BGR2RGB, COLOR_Lab2BGR, COLOR_RGB2BGR, type OpenCV,
+  COLOR_BGR2Lab, COLOR_BGR2RGB, COLOR_Lab2BGR, COLOR_RGB2BGR, type OpenCV, loadOpenCV,
 } from "../wasm/opencv";
-import { type LutDict, dictGet, isDict, toPyFloat, toPyInt } from "./lut_payload";
+import { type LutDict, dictGet, isDict, lutJsonLoads, lutMsgpackLoads, toPyFloat, toPyInt } from "./lut_payload";
 
 export const SOURCE_KIND_COLORD_DB = "colordb_backed";
 export const SOURCE_KIND_STAGE_MODEL = "predictive_stage_model";
@@ -156,7 +160,8 @@ export function parseReferenceRecipeInteger(value: unknown): number | null {
   return integer >= INT32_MIN && integer <= INT32_MAX ? Number(integer) : null;
 }
 
-function recipeColorLayers(rawRecipes: unknown, meta: LutDict): number {
+/** `_recipe_color_layers`: the colour layers of a representative recipe JSON. */
+export function recipeColorLayers(rawRecipes: unknown, meta: LutDict): number {
   let colorLayers: number | bigint;
   try {
     colorLayers = toPyInt(dictGet(meta, "color_layers", 0));
@@ -289,8 +294,8 @@ function float32Values(bytes: Uint8Array): Float32Array {
  */
 export function buildModelPackageRuntimePayload(path: string, payload: unknown = null): LutDict {
   if (payload === null) {
-    // Not connected yet: a plain Error, so that no handler of upstream's errors can take it for a file error.
-    throw new Error(`Reading model packages needs lib/msgpack.ts, which is not in main yet: ${path}`);
+    // Reading is asynchronous here. A plain Error, because this is a mistake of the caller.
+    throw new Error(`Use buildModelPackageRuntimePayloadFromFile() to read the model package ${path}`);
   }
   if (!isDict(payload)) throw new ValueError("Invalid model package payload");
   const modesRaw = dictGet(payload, "modes", []);
@@ -463,4 +468,514 @@ export function standardLabToRgbUint8(cv: OpenCV, labArray: ArrayLike<number>): 
     lab[i + 2] = clip(Math.fround(lab[i + 2]! + 128));
   }
   return opencvLabToRgbUint8(cv, lab);
+}
+
+let openCv: Promise<OpenCV> | null = null;
+
+/** One OpenCV instance per Worker for LUT colour conversions, loaded the first time it is needed. */
+export function nativeOpenCV(): Promise<OpenCV> {
+  openCv ??= loadOpenCV();
+  return openCv;
+}
+
+// ---- files ----
+//
+// Without reference/ChromaPrint3D, upstream uses the data bundled in assets/native_sources/ChromaPrint3D. These six
+// files are published unchanged as static data (Apache-2.0). Paths are upstream paths for bundled files and library
+// paths ("lut-preset/...") for the user's files. Nothing else can be read: an absolute or ".." path that upstream
+// would resolve against its working folder is treated as a missing file.
+
+const BUNDLED_DATA_ROOT = "assets/native_sources/ChromaPrint3D/data";
+export const REFERENCE_DB_ROOT = `${BUNDLED_DATA_ROOT}/dbs`;
+export const REFERENCE_MODEL_PACK_ROOT = `${BUNDLED_DATA_ROOT}/model_packs`;
+export const REFERENCE_FORWARD_MODEL_ROOT = `${BUNDLED_DATA_ROOT}/models/forward`;
+export const BUNDLED_NATIVE_FILES: readonly string[] = [
+  `${REFERENCE_DB_ROOT}/PLA/BambuLab/CMYW_008_5L.json`,
+  `${REFERENCE_DB_ROOT}/PLA/BambuLab/RYBWCMKG_004_10L_001.json`,
+  `${REFERENCE_DB_ROOT}/PLA/BambuLab/RYBWCMKG_008_5L_001.json`,
+  `${REFERENCE_DB_ROOT}/PLA/BambuLab/RYBW_008_5L.json`,
+  `${REFERENCE_MODEL_PACK_ROOT}/bambulab_pla.msgpack`,
+  `${REFERENCE_FORWARD_MODEL_ROOT}/bambulab_pla_stage_B.json`,
+];
+
+/** `/`-joined parts without "." and with ".." applied. Null if ".." leaves the top. */
+export function resolveRelativePath(path: string): string | null {
+  const parts: string[] = [];
+  for (const part of path.split("/")) {
+    if (part === "" || part === ".") continue;
+    if (part === "..") {
+      if (parts.length === 0) return null;
+      parts.pop();
+    } else parts.push(part);
+  }
+  return parts.join("/");
+}
+
+/** `str(Path(path).resolve())`: a relative path, or the text itself when it cannot be one. */
+export function resolveNativePath(path: string): string {
+  return path.startsWith("/") ? path : (resolveRelativePath(path) ?? path);
+}
+
+const LUTS_ROOT = "lut-preset";
+const isLibraryPath = (path: string) => path.startsWith(`${LUTS_ROOT}/`);
+
+/**
+ * Reads a LUT file: a user's library file, a bundled file or a temporary file of `engine/storage` (such as the
+ * runtime LUT of a multi-LUT selection). Any other path is a missing file.
+ */
+export async function readNativeFile(path: string): Promise<Uint8Array<ArrayBuffer>> {
+  if (BUNDLED_NATIVE_FILES.includes(path)) return readStaticData(path);
+  if (isLibraryPath(path)) return readUserFileBytes(path);
+  try {
+    return await readFileBytes(path);
+  } catch (error) {
+    // An invalid storage path, such as an absolute one, is a file that does not exist here.
+    if (error instanceof OSError && !(error instanceof FileNotFoundError)) {
+      throw new FileNotFoundError(2, "No such file or directory", path);
+    }
+    throw error;
+  }
+}
+
+export async function nativeFileExists(path: string): Promise<boolean> {
+  if (BUNDLED_NATIVE_FILES.includes(path)) return true;
+  if (isLibraryPath(path)) return (await getUserFile(path)) !== undefined;
+  try {
+    return (await readFile(path)) !== null;
+  } catch (error) {
+    if (error instanceof OSError) return false;
+    throw error;
+  }
+}
+
+/** `json.loads(Path(path).read_text(encoding="utf-8"))`. */
+async function readNativeJson(path: string): Promise<unknown> {
+  return lutJsonLoads(decodeUtf8(await readNativeFile(path)));
+}
+
+/** The bundled files directly in `directory` (`glob("*.json")`) or below it (`rglob`), sorted like `sorted(Path)`. */
+function bundledFiles(directory: string, recursive: boolean, extension: string): string[] {
+  const resolved = resolveRelativePath(directory);
+  if (resolved === null) return [];
+  return BUNDLED_NATIVE_FILES
+    .filter((path) => path.startsWith(`${resolved}/`) && path.endsWith(extension))
+    .filter((path) => recursive || !path.slice(resolved.length + 1).includes("/"))
+    .sort(comparePaths);
+}
+
+/** `Path` ordering: part by part. */
+function comparePaths(a: string, b: string): number {
+  const left = a.split("/");
+  const right = b.split("/");
+  for (let i = 0; i < Math.min(left.length, right.length); i++) {
+    if (left[i] !== right[i]) return left[i]! < right[i]! ? -1 : 1;
+  }
+  return left.length - right.length;
+}
+
+/** `Path(directory).exists()` for a bundled folder. */
+const bundledFolderExists = (directory: string) => bundledFiles(directory, true, "").length > 0;
+
+/** Discovered native assets of one source. `NativeReferenceContext` of upstream. */
+export interface NativeReferenceContext {
+  source_kind: string;
+  primary_path: string;
+  package_path: string | null;
+  stage_model_path: string | null;
+  recipe_path: string | null;
+  db_paths: string[];
+  supported_modes: LutDict[];
+  channel_keys: string[];
+  vendor: string | null;
+  material_type: string | null;
+}
+
+export function nativeContext(
+  fields: Partial<NativeReferenceContext> & Pick<NativeReferenceContext, "source_kind" | "primary_path">,
+): NativeReferenceContext {
+  return {
+    package_path: null, stage_model_path: null, recipe_path: null, db_paths: [], supported_modes: [], channel_keys: [],
+    vendor: null, material_type: null, ...fields,
+  };
+}
+
+function channelKeySetsMatch(expected: Iterable<unknown>, candidate: Iterable<unknown>): boolean {
+  const a = normalizeChannelKeys(expected);
+  const b = normalizeChannelKeys(candidate);
+  return a.length > 0 && a.length === b.length && a.every((key) => b.includes(key));
+}
+
+function channelKeySetContains(expected: Iterable<unknown>, candidate: Iterable<unknown>): boolean {
+  const a = new Set(normalizeChannelKeys(expected));
+  const b = normalizeChannelKeys(candidate);
+  return a.size > 0 && b.length > 0 && b.every((key) => a.has(key));
+}
+
+export function extractStageModelChannelKeys(data: unknown): string[] {
+  if (!isDict(data)) return [];
+  const explicit = dictGet(data, "channel_keys");
+  if (Array.isArray(explicit)) return explicit.map(pyStr).filter((key) => key !== "");
+  const params = dictGet(data, "parameters", new Map());
+  const channels = isDict(params) ? dictGet(params, "channels") : null;
+  if (!Array.isArray(channels)) return [];
+  const keys: string[] = [];
+  for (const channel of channels as unknown[]) {
+    if (!isDict(channel)) continue;
+    const color = pyStrip(pyStr(dictGet(channel, "color_name", "")));
+    const material = pyStrip(pyStr(dictGet(channel, "material", "PLA Basic"))) || "PLA Basic";
+    if (color) keys.push(buildChannelKey(color, material));
+  }
+  return keys;
+}
+
+export function extractColordbChannelKeys(data: unknown): string[] {
+  if (!isDict(data)) return [];
+  const palette = dictGet(data, "palette");
+  if (!Array.isArray(palette)) return [];
+  const keys: string[] = [];
+  for (const item of palette as unknown[]) {
+    if (!isDict(item)) continue;
+    const color = pyStrip(pyStr(dictGet(item, "color", "")));
+    const material = pyStrip(pyStr(dictGet(item, "material", "PLA Basic"))) || "PLA Basic";
+    if (color) keys.push(buildChannelKey(color, material));
+  }
+  return keys;
+}
+
+/**
+ * Rethrows errors that `except Exception` must not hide in the browser: a site file that could not be loaded is a
+ * network or version problem, not a damaged or missing LUT, so it must not change which sources are used.
+ */
+export function rethrowSiteErrors(error: unknown): void {
+  if (error instanceof ResourceLoadError) throw error;
+}
+
+/** A check that reads a JSON file and treats any error as "not compatible", like upstream's `except Exception`. */
+async function compatibleJson(path: string, check: (data: unknown) => boolean): Promise<boolean> {
+  let data: unknown;
+  try {
+    data = await readNativeJson(path);
+  } catch (error) {
+    rethrowSiteErrors(error);
+    return false;
+  }
+  return check(data);
+}
+
+/** The compatible ColorDBs of exactly one layer mode, sorted. Unreadable files and other payloads are skipped. */
+export async function selectNativeDbPathsForMode(
+  dbPaths: Iterable<string>, colorLayers: number, layerHeightMm: number,
+  expectedChannelKeys: Iterable<unknown> | null = null, layerOrder: string | null = null,
+): Promise<string[]> {
+  const matched: string[] = [];
+  const expected = [...(expectedChannelKeys ?? [])];
+  for (const path of dbPaths) {
+    let data: unknown;
+    try {
+      data = await readNativeJson(path);
+    } catch (error) {
+      rethrowSiteErrors(error);
+      continue;
+    }
+    if (!looksLikeReferenceColordb(data)) continue;
+    if (expected.length > 0 && !channelKeySetContains(expected, extractColordbChannelKeys(data))) continue;
+    const map = data as LutDict;
+    const dbLayers = Number(toPyInt(dictGet(map, "max_color_layers", firstRecipeLength(map))));
+    const dbHeight = toPyFloat(dictGet(map, "layer_height_mm", 0.08));
+    const dbOrder = pyStr(dictGet(map, "layer_order", "Top2Bottom"));
+    if (dbLayers !== colorLayers || Math.abs(dbHeight - layerHeightMm) > 1e-3) continue;
+    if (layerOrder && dbOrder !== layerOrder) continue;
+    matched.push(resolveNativePath(path));
+  }
+  return [...new Set(matched)].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
+export const isCompatibleStageModel = (path: string, keys: Iterable<unknown>) =>
+  compatibleJson(path, (data) => channelKeySetsMatch(keys, extractStageModelChannelKeys(data)));
+
+export const isCompatibleColordb = (path: string, keys: Iterable<unknown>) =>
+  compatibleJson(path, (data) => channelKeySetContains(keys, extractColordbChannelKeys(data)));
+
+export async function isCompatibleModelPackage(path: string, keys: Iterable<unknown>): Promise<boolean> {
+  let context: NativeReferenceContext;
+  try {
+    context = await parseModelPackageFile(path);
+  } catch (error) {
+    rethrowSiteErrors(error);
+    return false;
+  }
+  return channelKeySetsMatch(keys, context.channel_keys);
+}
+
+async function filterCompatiblePaths(
+  paths: Iterable<string>, keys: Iterable<unknown>, check: (path: string, keys: Iterable<unknown>) => Promise<boolean>,
+): Promise<string[]> {
+  const expected = [...keys];
+  const compatible: string[] = [];
+  for (const path of paths) if (await check(path, expected)) compatible.push(path);
+  return compatible;
+}
+
+const vendorToken = (vendor: string) => pyLower(vendor).replaceAll(" ", "");
+
+export function globalStageModelFor(vendor: string | null, materialType: string | null): string | null {
+  if (!vendor || !materialType) return null;
+  const candidate = `${REFERENCE_FORWARD_MODEL_ROOT}/${vendorToken(vendor)}_${pyLower(materialType)}_stage_B.json`;
+  return BUNDLED_NATIVE_FILES.includes(candidate) ? candidate : null;
+}
+
+export function globalModelPackFor(vendor: string | null, materialType: string | null): string | null {
+  if (!vendor || !materialType) return null;
+  const candidate = `${REFERENCE_MODEL_PACK_ROOT}/${vendorToken(vendor)}_${pyLower(materialType)}.msgpack`;
+  return BUNDLED_NATIVE_FILES.includes(candidate) ? candidate : null;
+}
+
+export function globalDbsFor(vendor: string | null, materialType: string | null): string[] {
+  if (!materialType) return [];
+  const materialRoot = `${REFERENCE_DB_ROOT}/${materialType}`;
+  if (vendor && bundledFolderExists(`${materialRoot}/${vendor}`)) return bundledFiles(`${materialRoot}/${vendor}`, false, ".json");
+  if (bundledFolderExists(materialRoot)) return bundledFiles(materialRoot, true, ".json");
+  return [];
+}
+
+/** The context of a parsed ModelPackage v2. Reads the bundled stage model and ColorDBs that may belong to it. */
+export async function parseModelPackagePayload(payload: unknown, path: string): Promise<NativeReferenceContext> {
+  if (!isDict(payload)) throw new ValueError("Invalid model package payload");
+  const supportedModes: LutDict[] = [];
+  const modesRaw = dictGet(payload, "modes", []);
+  if (Array.isArray(modesRaw)) {
+    for (const item of modesRaw as unknown[]) {
+      if (!isDict(item)) continue;
+      try {
+        supportedModes.push(supportedModeDict(
+          toPyInt(dictGet(item, "color_layers", 0)),
+          toPyFloat(dictGet(item, "layer_height_mm", 0.0)),
+          pyStr(dictGet(item, "layer_order", "Top2Bottom")),
+        ));
+      } catch (error) {
+        if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+      }
+    }
+  }
+  const rawScope = dictGet(payload, "scope");
+  const scope: LutDict = isDict(rawScope) ? rawScope : new Map();
+  const channelKeys = pyIterate(dictGet(payload, "channel_keys", [])).map(pyStr).filter((key) => key !== "");
+  const vendorValue = dictGet(scope, "vendor");
+  const materialValue = dictGet(scope, "material_type");
+  const vendor = vendorValue === null ? null : pyStr(vendorValue);
+  const materialType = materialValue === null ? null : pyStr(materialValue);
+  let stageModelPath = globalStageModelFor(vendor, materialType);
+  if (stageModelPath && !(await isCompatibleStageModel(stageModelPath, channelKeys))) stageModelPath = null;
+  const explicit = dictGet(payload, "selected_db_paths");
+  const dbPaths = Array.isArray(explicit) && explicit.length > 0
+    ? (explicit as unknown[]).map(pyStr).filter((item) => item !== "").map(resolveNativePath)
+    : await filterCompatiblePaths(globalDbsFor(vendor, materialType), channelKeys, isCompatibleColordb);
+  return nativeContext({
+    source_kind: SOURCE_KIND_PACKAGE,
+    primary_path: path,
+    package_path: path,
+    stage_model_path: stageModelPath,
+    db_paths: dbPaths,
+    supported_modes: supportedModes,
+    channel_keys: channelKeys,
+    vendor,
+    material_type: materialType,
+  });
+}
+
+/** `msgpack.unpackb(Path(path).read_bytes(), raw=False)`. */
+export async function readModelPackage(path: string): Promise<unknown> {
+  return lutMsgpackLoads(await readNativeFile(path));
+}
+
+export async function parseModelPackageFile(path: string): Promise<NativeReferenceContext> {
+  return parseModelPackagePayload(await readModelPackage(path), path);
+}
+
+/** `build_model_package_runtime_payload(path)` without a parsed payload: reads the file first. */
+export async function buildModelPackageRuntimePayloadFromFile(path: string): Promise<LutDict> {
+  return buildModelPackageRuntimePayload(path, await readModelPackage(path));
+}
+
+/** Vendor and material type of a bundled ColorDB: `dbs/<material>/<vendor>/...`. */
+function inferVendorMaterialFromDbPath(path: string): [vendor: string | null, materialType: string | null] {
+  if (!path.startsWith(`${REFERENCE_DB_ROOT}/`)) return [null, null];
+  const parts = path.slice(REFERENCE_DB_ROOT.length + 1).split("/");
+  return parts.length >= 3 ? [parts[1]!, parts[0]!] : [null, null];
+}
+
+function channelKeysOfPalette(palette: unknown): string[] {
+  return pyIterate(palette).filter(isDict).map((item) =>
+    buildChannelKey(pyStr(dictGet(item, "color", "")), pyStr(dictGet(item, "material", "PLA Basic"))));
+}
+
+/** `len(value)` for parsed JSON and msgpack values. */
+function pyLen(value: unknown): number {
+  if (typeof value === "string") return [...value].length;
+  if (Array.isArray(value) || value instanceof Uint8Array) return value.length;
+  if (isDict(value)) return value.size;
+  throw new PyTypeError(`object of type '${pyTypeName(value)}' has no len()`);
+}
+
+/** `data.get("entries", [])[0].get("recipe", [])`, which upstream evaluates even when it is not used. */
+function firstRecipeLength(data: LutDict): number {
+  const entries = dictGet(data, "entries", []);
+  if (!pyBool(entries)) return 0;
+  const first = Array.isArray(entries) ? entries[0] : pyIterate(entries)[0];
+  return pyLen(dictGet(first, "recipe", []));
+}
+
+/**
+ * The native assets of a source file. `data` is its parsed content; without it, a JSON file is read. Model
+ * packages are read again from their file, as upstream does. Stage models also use the model package and ColorDBs
+ * next to them or bundled for their vendor and material.
+ */
+export async function discoverNativeReferenceContext(
+  path: string, data?: unknown,
+): Promise<NativeReferenceContext | null> {
+  const resolved = resolveNativePath(path);
+  if (resolved.toLowerCase().endsWith(".msgpack")) return parseModelPackageFile(resolved);
+  let content = data;
+  if (content === undefined && resolved.toLowerCase().endsWith(".json")) {
+    try {
+      content = await readNativeJson(resolved);
+    } catch (error) {
+      rethrowSiteErrors(error);
+      return null;
+    }
+  }
+  if (looksLikeReferenceRecipeSet(content)) {
+    const map = content as LutDict;
+    const rawMeta = dictGet(map, "meta");
+    const meta: LutDict = isDict(rawMeta) ? rawMeta : new Map();
+    const palette = dictGet(map, "palette", []);
+    return nativeContext({
+      source_kind: SOURCE_KIND_PACKAGE,
+      primary_path: resolved,
+      recipe_path: resolved,
+      supported_modes: [supportedModeDict(
+        recipeColorLayers(dictGet(map, "recipes", []), meta),
+        dictGet(meta, "layer_height_mm", 0.08),
+        pyStr(dictGet(meta, "layer_order", "Top2Bottom")),
+      )],
+      channel_keys: Array.isArray(palette) ? channelKeysOfPalette(palette) : [],
+    });
+  }
+  if (looksLikeReferenceColordb(content)) {
+    const map = content as LutDict;
+    const [vendor, materialType] = inferVendorMaterialFromDbPath(resolved);
+    const layers = dictGet(map, "max_color_layers", firstRecipeLength(map));
+    return nativeContext({
+      source_kind: SOURCE_KIND_COLORD_DB,
+      primary_path: resolved,
+      db_paths: [resolved],
+      supported_modes: [supportedModeDict(
+        toPyInt(layers), dictGet(map, "layer_height_mm", 0.08), pyStr(dictGet(map, "layer_order", "Top2Bottom")),
+      )],
+      channel_keys: channelKeysOfPalette(dictGet(map, "palette", [])),
+      vendor,
+      material_type: materialType,
+    });
+  }
+  if (looksLikeReferenceStageModel(content)) {
+    const map = content as LutDict;
+    const [vendor, materialType] = inferVendorMaterialFromStagePath(resolved);
+    const channelKeys = extractStageModelChannelKeys(map);
+    const selectedDbPaths = dictGet(map, "selected_db_paths");
+    let packages: string[];
+    let dbPaths: string[];
+    if (Array.isArray(selectedDbPaths) && selectedDbPaths.length > 0) {
+      dbPaths = (selectedDbPaths as unknown[]).map(pyStr).filter((item) => item !== "").map(resolveNativePath);
+      packages = [];
+    } else {
+      packages = await findNearbyMsgpack(resolved);
+      dbPaths = await findNearbyJson(resolved, looksLikeReferenceColordb);
+    }
+    const globalPackage = globalModelPackFor(vendor, materialType);
+    if (globalPackage && !packages.includes(globalPackage)) packages.unshift(globalPackage);
+    if (!pyBool(selectedDbPaths)) {
+      const globalDbs = globalDbsFor(vendor, materialType);
+      if (globalDbs.length > 0) dbPaths = [...new Set([...globalDbs, ...dbPaths])];
+    }
+    packages = await filterCompatiblePaths(packages, channelKeys, isCompatibleModelPackage);
+    dbPaths = await filterCompatiblePaths(dbPaths, channelKeys, isCompatibleColordb);
+    const supportedModes = packages.length > 0 ? (await parseModelPackageFile(packages[0]!)).supported_modes : [];
+    return nativeContext({
+      source_kind: SOURCE_KIND_STAGE_MODEL,
+      primary_path: resolved,
+      package_path: packages[0] ?? null,
+      stage_model_path: resolved,
+      db_paths: dbPaths,
+      supported_modes: supportedModes,
+      channel_keys: channelKeys,
+      vendor,
+      material_type: materialType,
+    });
+  }
+  return null;
+}
+
+/** Vendor and material type from a stage model name: `<vendor>_<material>[_stage_B].json`. */
+function inferVendorMaterialFromStagePath(path: string): [vendor: string | null, materialType: string | null] {
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  const dot = name.lastIndexOf(".");
+  let stem = pyLower(dot > 0 ? name.slice(0, dot) : name);
+  if (stem.endsWith("_stage_b")) stem = stem.slice(0, -8);
+  const parts = stem.split("_");
+  return parts.length >= 2 ? [parts[0]!.replaceAll("bambulab", "BambuLab"), parts[1]!.toUpperCase()] : [null, null];
+}
+
+const parentOf = (path: string) => (path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "");
+
+/**
+ * The files directly in `directory` with this extension (`Path(directory).glob("*.ext")`, which includes names
+ * starting with "."). Folders that can be listed here: bundled folders, folders of the user's LUT library, and the
+ * temporary folder of an engine. Any other folder, such as the folder above the library, has no files here.
+ */
+async function filesIn(directory: string, extension: string): Promise<string[]> {
+  const direct = (paths: string[]) => paths.filter((path) =>
+    path.startsWith(`${directory}/`) && !path.slice(directory.length + 1).includes("/") && path.endsWith(extension));
+  if (directory === BUNDLED_DATA_ROOT || directory.startsWith(`${BUNDLED_DATA_ROOT}/`)) {
+    return bundledFiles(directory, false, extension);
+  }
+  if (directory === LUTS_ROOT || directory.startsWith(`${LUTS_ROOT}/`)) {
+    return direct((await listUserFiles(directory)).map((file) => file.path));
+  }
+  // A temporary file is `<engine id>/<name>`.
+  if (directory !== "" && !directory.includes("/") && directory !== "assets") return direct(await listFilePaths());
+  return [];
+}
+
+/** The folder of `path` and the folder above it (upstream: unless it is the file system root). */
+function nearbyRoots(path: string): string[] {
+  const parent = parentOf(path);
+  return parent === "" ? [parent] : [parent, parentOf(parent)];
+}
+
+/** `_find_nearby_json`: readable JSON files next to `path` or one folder up that pass `predicate`, sorted. */
+async function findNearbyJson(path: string, predicate: (data: unknown) => boolean): Promise<string[]> {
+  const results: string[] = [];
+  for (const root of nearbyRoots(path)) {
+    for (const candidate of await filesIn(root, ".json")) {
+      if (results.includes(candidate)) continue;
+      let data: unknown;
+      try {
+        data = await readNativeJson(candidate);
+      } catch (error) {
+        rethrowSiteErrors(error);
+        continue;
+      }
+      if (predicate(data)) results.push(candidate);
+    }
+  }
+  return results.sort(compareCodePoints);
+}
+
+/** `_find_nearby_msgpack`: msgpack files next to `path` or one folder up, sorted. */
+async function findNearbyMsgpack(path: string): Promise<string[]> {
+  const results: string[] = [];
+  for (const root of nearbyRoots(path)) {
+    for (const candidate of await filesIn(root, ".msgpack")) if (!results.includes(candidate)) results.push(candidate);
+  }
+  return results.sort(compareCodePoints);
 }

@@ -45,9 +45,15 @@ export interface TaskContext {
  *   "vectorizer.run": async () => (await import("../api/workers/vectorizer_worker")).workerVectorize,
  */
 export const TASKS = {
+  "feedback.archive": async () => (await import("../api/workers/feedback_worker")).writeArchive,
+  "feedback.hash": async () => (await import("../api/workers/feedback_worker")).hashFiles,
+  "feedback.proof_of_work": async () => (await import("../api/workers/feedback_worker")).solveProofOfWork,
   ...e2eTasks,
   "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
   "vector.material": async () => (await import("../core/vector_material_meshing")).buildMaterialMesh,
+  "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
+  "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,
+  "system.prepare_browser_preview": async () => (await import("../api/workers/system_images")).prepareBrowserPreview,
 };
 
 type Tasks = typeof TASKS;

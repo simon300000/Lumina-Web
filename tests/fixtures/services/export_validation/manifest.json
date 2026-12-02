@@ -1,0 +1,11 @@
+{
+ "generator": "gen_services_export_validation.py",
+ "source": "Lumina-Layers ec3df716 api/export_device_validation.py run in the oracle sandbox",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 37472,
+   "sha256": "afe1e95b1dd5b32ff96d264a411bc0a832a2c7b139cd956f578a51c18fd749ea"
+  }
+ }
+}

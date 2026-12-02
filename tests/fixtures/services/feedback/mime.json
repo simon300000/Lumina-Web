@@ -1,0 +1,803 @@
+{
+ "python": "3.12.16",
+ "platform": "darwin arm64",
+ "macos": "27.2.1",
+ "initialized_before": false,
+ "known_files": [
+  {
+   "path": "/etc/mime.types",
+   "is_file": false,
+   "error": "FileNotFoundError",
+   "errno": 2
+  },
+  {
+   "path": "/etc/httpd/mime.types",
+   "is_file": false,
+   "error": "FileNotFoundError",
+   "errno": 2
+  },
+  {
+   "path": "/etc/httpd/conf/mime.types",
+   "is_file": false,
+   "error": "FileNotFoundError",
+   "errno": 2
+  },
+  {
+   "path": "/etc/apache/mime.types",
+   "is_file": false,
+   "error": "FileNotFoundError",
+   "errno": 2
+  },
+  {
+   "path": "/etc/apache2/mime.types",
+   "is_file": true,
+   "bytes": 61375,
+   "sha256": "57265fdf030202387c23e44283d440cab368a031214566b538b4b27064ed23df",
+   "extensions": 1010,
+   "added": 888,
+   "replaced": {
+    ".3g2": [
+     "audio/3gpp2",
+     "video/3gpp2"
+    ],
+    ".3gp": [
+     "audio/3gpp",
+     "video/3gpp"
+    ],
+    ".aac": [
+     "audio/aac",
+     "audio/x-aac"
+    ],
+    ".bat": [
+     "text/plain",
+     "application/x-msdownload"
+    ],
+    ".c": [
+     "text/plain",
+     "text/x-c"
+    ],
+    ".dll": [
+     "application/octet-stream",
+     "application/x-msdownload"
+    ],
+    ".exe": [
+     "application/octet-stream",
+     "application/x-msdownload"
+    ],
+    ".h": [
+     "text/plain",
+     "text/x-c"
+    ],
+    ".ico": [
+     "image/vnd.microsoft.icon",
+     "image/x-icon"
+    ],
+    ".m3u": [
+     "application/vnd.apple.mpegurl",
+     "audio/x-mpegurl"
+    ],
+    ".m3u8": [
+     "application/vnd.apple.mpegurl",
+     "application/x-mpegurl"
+    ],
+    ".man": [
+     "application/x-troff-man",
+     "text/troff"
+    ],
+    ".me": [
+     "application/x-troff-me",
+     "text/troff"
+    ],
+    ".mif": [
+     "application/x-mif",
+     "application/vnd.mif"
+    ],
+    ".ms": [
+     "application/x-troff-ms",
+     "text/troff"
+    ],
+    ".obj": [
+     "application/octet-stream",
+     "application/x-tgif"
+    ],
+    ".opus": [
+     "audio/opus",
+     "audio/ogg"
+    ],
+    ".ram": [
+     "application/x-pn-realaudio",
+     "audio/x-pn-realaudio"
+    ],
+    ".rdf": [
+     "application/xml",
+     "application/rdf+xml"
+    ],
+    ".roff": [
+     "application/x-troff",
+     "text/troff"
+    ],
+    ".sgm": [
+     "text/x-sgml",
+     "text/sgml"
+    ],
+    ".sgml": [
+     "text/x-sgml",
+     "text/sgml"
+    ],
+    ".srt": [
+     "text/plain",
+     "application/x-subrip"
+    ],
+    ".t": [
+     "application/x-troff",
+     "text/troff"
+    ],
+    ".tr": [
+     "application/x-troff",
+     "text/troff"
+    ],
+    ".wsdl": [
+     "application/xml",
+     "application/wsdl+xml"
+    ],
+    ".xml": [
+     "text/xml",
+     "application/xml"
+    ]
+   }
+  },
+  {
+   "path": "/usr/local/etc/httpd/conf/mime.types",
+   "is_file": false,
+   "error": "FileNotFoundError",
+   "errno": 2
+  },
+  {
+   "path": "/usr/local/lib/netscape/mime.types",
+   "is_file": false,
+   "error": "FileNotFoundError",
+   "errno": 2
+  },
+  {
+   "path": "/usr/local/etc/httpd/conf/mime.types",
+   "is_file": false,
+   "error": "FileNotFoundError",
+   "errno": 2
+  },
+  {
+   "path": "/usr/local/etc/mime.types",
+   "is_file": false,
+   "error": "FileNotFoundError",
+   "errno": 2
+  }
+ ],
+ "windows_registry_module": false,
+ "results": [
+  {
+   "group": "original_image",
+   "name": "original.arw",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.bmp",
+   "original": "image/bmp",
+   "builtin": "image/bmp",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.cr2",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.cr3",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.dng",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.gif",
+   "original": "image/gif",
+   "builtin": "image/gif",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.heic",
+   "original": "image/heic",
+   "builtin": "image/heic",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.heif",
+   "original": "image/heif",
+   "builtin": "image/heif",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.jfif",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.jpeg",
+   "original": "image/jpeg",
+   "builtin": "image/jpeg",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.jpg",
+   "original": "image/jpeg",
+   "builtin": "image/jpeg",
+   "source": "same",
+   "builtin_not_strict": "image/jpg"
+  },
+  {
+   "group": "original_image",
+   "name": "original.nef",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.orf",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.pef",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.png",
+   "original": "image/png",
+   "builtin": "image/png",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.raf",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.raw",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.rw2",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.srw",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.svg",
+   "original": "image/svg+xml",
+   "builtin": "image/svg+xml",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.tif",
+   "original": "image/tiff",
+   "builtin": "image/tiff",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.tiff",
+   "original": "image/tiff",
+   "builtin": "image/tiff",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "original_image",
+   "name": "original.webp",
+   "original": "image/webp",
+   "builtin": "application/octet-stream",
+   "source": "system",
+   "builtin_not_strict": "image/webp"
+  },
+  {
+   "group": "other_image_names",
+   "name": "original.jpe",
+   "original": "image/jpeg",
+   "builtin": "image/jpeg",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_image_names",
+   "name": "original.pjp",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_image_names",
+   "name": "original.pjpeg",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_image_names",
+   "name": "original.svgz",
+   "original": "image/svg+xml",
+   "builtin": "image/svg+xml",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "no_extension",
+   "name": "original.bin",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.3mf",
+   "original": "model/3mf",
+   "builtin": "model/3mf",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.zip",
+   "original": "application/zip",
+   "builtin": "application/zip",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.glb",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.stl",
+   "original": "application/vnd.ms-pki.stl",
+   "builtin": "application/octet-stream",
+   "source": "system",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.obj",
+   "original": "application/x-tgif",
+   "builtin": "application/octet-stream",
+   "source": "system",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.npy",
+   "original": "application/x-numpy",
+   "builtin": "application/x-numpy",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.npz",
+   "original": "application/zip",
+   "builtin": "application/zip",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.json",
+   "original": "application/json",
+   "builtin": "application/json",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.msgpack",
+   "original": "application/x-msgpack",
+   "builtin": "application/x-msgpack",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.md",
+   "original": "text/markdown",
+   "builtin": "text/markdown",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.txt",
+   "original": "text/plain",
+   "builtin": "text/plain",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.log",
+   "original": "text/plain",
+   "builtin": "application/octet-stream",
+   "source": "system",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.pdf",
+   "original": "application/pdf",
+   "builtin": "application/pdf",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.xlsx",
+   "original": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "builtin": "application/octet-stream",
+   "source": "system",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.xyz",
+   "original": "chemical/x-xyz",
+   "builtin": "application/octet-stream",
+   "source": "system",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "other_files",
+   "name": "original.lumina-workshop",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.png",
+   "original": "image/png",
+   "builtin": "image/png",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.PNG",
+   "original": "image/png",
+   "builtin": "image/png",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.jpg",
+   "original": "image/jpeg",
+   "builtin": "image/jpeg",
+   "source": "same",
+   "builtin_not_strict": "image/jpg"
+  },
+  {
+   "group": "samples",
+   "name": "a.jfif",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.JPEG",
+   "original": "image/jpeg",
+   "builtin": "image/jpeg",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.webp",
+   "original": "image/webp",
+   "builtin": "application/octet-stream",
+   "source": "system",
+   "builtin_not_strict": "image/webp"
+  },
+  {
+   "group": "samples",
+   "name": "a.heic",
+   "original": "image/heic",
+   "builtin": "image/heic",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.heif",
+   "original": "image/heif",
+   "builtin": "image/heif",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.svg",
+   "original": "image/svg+xml",
+   "builtin": "image/svg+xml",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.svgz",
+   "original": "image/svg+xml",
+   "builtin": "image/svg+xml",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.bmp",
+   "original": "image/bmp",
+   "builtin": "image/bmp",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.gif",
+   "original": "image/gif",
+   "builtin": "image/gif",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.tif",
+   "original": "image/tiff",
+   "builtin": "image/tiff",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.tiff",
+   "original": "image/tiff",
+   "builtin": "image/tiff",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.dng",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.cr2",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.3mf",
+   "original": "model/3mf",
+   "builtin": "model/3mf",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.npy",
+   "original": "application/x-numpy",
+   "builtin": "application/x-numpy",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.npz",
+   "original": "application/zip",
+   "builtin": "application/zip",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.msgpack",
+   "original": "application/x-msgpack",
+   "builtin": "application/x-msgpack",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.zip",
+   "original": "application/zip",
+   "builtin": "application/zip",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.json",
+   "original": "application/json",
+   "builtin": "application/json",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.tar.gz",
+   "original": "application/x-tar",
+   "builtin": "application/x-tar",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.tgz",
+   "original": "application/x-tar",
+   "builtin": "application/x-tar",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.gz",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.Z",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.txt",
+   "original": "text/plain",
+   "builtin": "text/plain",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.bin",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": ".png",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.",
+   "original": "application/octet-stream",
+   "builtin": "application/octet-stream",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.b.PnG",
+   "original": "image/png",
+   "builtin": "image/png",
+   "source": "same",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "a.xyz",
+   "original": "chemical/x-xyz",
+   "builtin": "application/octet-stream",
+   "source": "system",
+   "builtin_not_strict": null
+  },
+  {
+   "group": "samples",
+   "name": "文件.pdf",
+   "original": "application/pdf",
+   "builtin": "application/pdf",
+   "source": "same",
+   "builtin_not_strict": null
+  }
+ ],
+ "added_extensions": 888,
+ "replaced_extensions": 27
+}

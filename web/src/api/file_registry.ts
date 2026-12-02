@@ -175,16 +175,16 @@ export class FileRegistry {
     return entry === null ? 0 : this.cleanupEntries([entry], true);
   }
 
-  /** Delete every registered file of this engine. Files used by other tabs are kept. */
-  async clearAll(): Promise<number> {
-    return this.cleanupEntries(await this.listClearable());
-  }
-
-  /** Entries that `clearAll` deletes: this engine's, and those of engines that are no longer running. */
-  async listClearable(): Promise<FileEntry[]> {
+  /**
+   * Delete every registered file of this engine and of engines that are no longer running. Files used by
+   * other tabs are kept. `remove` deletes one file and returns whether it is gone.
+   */
+  async clearAll(remove: typeof removeFile = removeFile): Promise<number> {
+    // List the entries before the engines: an engine that starts later cannot own a listed entry.
+    const entries = await this.allEntries();
     const running = await runningEngineIds();
     running.delete(getEngineId());
-    return (await this.allEntries()).filter((entry) => !running.has(entry.engine_id));
+    return this.cleanupEntries(entries.filter((entry) => !running.has(entry.engine_id)), false, remove);
   }
 
   private allEntries(): Promise<FileEntry[]> {
@@ -202,10 +202,14 @@ export class FileRegistry {
     return true;
   }
 
-  private async cleanupEntries(entries: FileEntry[], expireFailedSessionBound = false): Promise<number> {
+  private async cleanupEntries(
+    entries: FileEntry[],
+    expireFailedSessionBound = false,
+    remove: typeof removeFile = removeFile,
+  ): Promise<number> {
     let removed = 0;
     for (const entry of entries) {
-      if (await removeFile(entry.path)) {
+      if (await remove(entry.path)) {
         if (await this.removeEntry(entry)) removed += 1;
       } else if (expireFailedSessionBound) {
         await updateEntry(entry.file_id, (current) =>

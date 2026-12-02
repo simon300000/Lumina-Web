@@ -1,0 +1,57 @@
+--- a/src/zip.cpp
++++ b/src/zip.cpp
+@@ -213,7 +213,11 @@
+     std::vector<uint8_t> *buf_sink = nullptr;
+     std::ofstream file_sink;
+     std::ostream *stream_sink = nullptr;
+-    std::size_t sink_size = 0;
++    // 64-bit even when std::size_t is not. This version writes incomplete ZIP64 records, so
++    // the archive and each entry must stay below the 4 GiB limit of a normal ZIP file.
++    static constexpr uint64_t kMaxSize = 0xFFFFFFFEu;
++    uint64_t sink_size = 0;
++    bool too_large = false;
+ 
+     WriteOptions options;
+     std::vector<CentralDirEntry> central_entries;
+@@ -224,7 +228,7 @@
+     bool stream_is_deflating = false;
+     std::string stream_filename;
+     uint64_t stream_local_header_offset = 0;
+-    std::size_t stream_data_start = 0;
++    uint64_t stream_data_start = 0;
+     uint64_t stream_uncompressed = 0;
+ 
+ #if defined(NEROUED_3MF_HAS_ZLIB)
+@@ -268,8 +272,15 @@
+     }
+ 
+     // -- Sink operations (no virtual dispatch) --
++
++    void CheckSize(uint64_t size) {
++        // Stays set because XmlStreamBuffer flushes again while the stack unwinds.
++        if (size > kMaxSize) { too_large = true; }
++        if (too_large) { throw IOError("3MF files and entries of 4 GiB or more are not supported"); }
++    }
+ 
+     void SinkAppend(const void *data, std::size_t len) {
++        CheckSize(sink_size + len);
+         switch (sink_kind) {
+         case SinkKind::Buffer: {
+             auto *p = static_cast<const uint8_t *>(data);
+@@ -288,7 +299,7 @@
+         sink_size += len;
+     }
+ 
+-    std::size_t SinkSize() const { return sink_size; }
++    uint64_t SinkSize() const { return sink_size; }
+ 
+     void SinkAppendU16(uint16_t v) {
+         uint8_t b[2] = {static_cast<uint8_t>(v & 0xffu), static_cast<uint8_t>((v >> 8) & 0xffu)};
+@@ -581,6 +592,7 @@
+     if (!impl_->in_stream_entry) { throw InputError("Not in a streaming entry"); }
+     if (len == 0) { return; }
+ 
++    impl_->CheckSize(impl_->stream_uncompressed + len);
+     impl_->UpdateStreamCrc(data, len);
+     impl_->stream_uncompressed += len;
+ 
