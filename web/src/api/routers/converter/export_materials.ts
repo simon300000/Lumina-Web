@@ -7,7 +7,7 @@
 // NotImplementedError: material_lut_provider.load_materials (material archives),
 // LUTManager.resolve_source_selection (a request without a session LUT path) and
 // core.converter._resolve_material_archive_backing_color_id (separate backing of a material archive).
-// The routes answer such a NotImplementedError with 501. Project resources answer 501 in stageProjectResources.
+// The routes answer such a NotImplementedError with 501.
 import { ColorSystem } from "../../../config/color_system";
 import type { LUTMetadata } from "../../../config/lut_metadata";
 import { CoreValidationError } from "../../../core/errors";

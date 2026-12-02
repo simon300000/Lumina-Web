@@ -1,0 +1,42 @@
+{
+    "palette": {
+        "White": {
+            "material": "PETG"
+        },
+        "Blue": {
+            "material": "PETG"
+        }
+    },
+    "manufacturer": "",
+    "type": "",
+    "max_color_layers": 5,
+    "layer_height_mm": 0.08,
+    "line_width_mm": 0.42,
+    "base_layers": 10,
+    "base_channel_idx": 0,
+    "layer_order": "Top2Bottom",
+    "color_mode": "5-Color Extended",
+    "name": "lut",
+    "entries": [
+        {
+            "rgb": [
+                1,
+                2,
+                3
+            ],
+            "hex": "#010203",
+            "lab": [
+                0.392157,
+                0.0,
+                -1.0
+            ],
+            "recipe": [
+                "White",
+                "Blue",
+                "White",
+                "Blue",
+                "White"
+            ]
+        }
+    ]
+}

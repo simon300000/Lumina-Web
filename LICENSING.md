@@ -16,6 +16,8 @@ Under AGPL section 7(b), keep this attribution in source notices and in the soft
 | `third_party/fatcat-metadata/` | 0.1.11 `08cf5302a73326df0748c15ae265127a4d295798` | AGPL-3.0-only; bundled presets have their own notices |
 | `third_party/neroued_3mf/` | 0.4.2 `656f87c55caf742cef2e958a7fc5199cdba2c6f0` | AGPL-3.0-or-later (a commercial license is also offered; not used here) |
 | `third_party/lunasvg/`, `Clipper2/`, `spdlog/`, `geos/`, `earcut.hpp/`, `expat/`, `opencv*/`, `emsdk/` | submodule commits | See each component's license files |
+| `third_party/manifold/` | v3.5.5 `32271a1a999ce721ffaf5ab10e9746ceeb696547` | Apache-2.0 (parts MIT and Zlib; texts in `native/wasm/manifold/licenses/`) |
+| `third_party/Clipper2-manifold/` | Clipper2 `46f639177fe418f9689e8ddb74f08a870c71f5b4`, the commit Manifold v3.5.5 pins | BSL-1.0 |
 | `native/wasm/expat/binding.c`, `native/wasm/expat/python_codecs.h`, `web/src/lib/element_tree.ts` | partly from CPython `v3.12.16` | AGPL-3.0-only AND PSF-2.0 (`native/wasm/expat/LICENSE.cpython`) |
 | npm `@lumina/workshop-sdk` (used by `upstream/frontend`, not changed) | 1.0.1, tag `v1.0.1`, `584aaff39b09dc3945992e04771a8dcea76cf7e9` | GPL-3.0-or-later; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#lumina-workshop-sdk) |
 

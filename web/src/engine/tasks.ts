@@ -58,6 +58,7 @@ export const TASKS = {
   "converter.preview_glb": async () => (await import("../api/workers/converter_workers")).workerBuildPreviewGlb,
   "converter.layer_images": async () => (await import("../api/workers/converter_workers")).workerLayerImages,
   "converter.visible_regions": async () => (await import("../api/visible_region_cache")).buildVisibleRegionsWorker,
+  "converter.keychain_anchor": async () => (await import("../api/workers/keychain")).workerKeychainAnchor,
   "vector.material": async () => (await import("../core/vector_material_meshing")).buildMaterialMesh,
   "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
   "material.candidate_predict": async () => (await import("../core/material_candidate_cache")).predictCandidateChunkTask,

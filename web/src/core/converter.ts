@@ -12,10 +12,12 @@ import { getLogger } from "../api/structured_logging";
 import { ColorSystem } from "../config/color_system";
 import { readFileBytes } from "../engine/storage";
 import { loadNpy } from "../lib/npy";
-import { pyBool } from "../lib/py_builtins";
+import { pyBool, pyIntNumber } from "../lib/py_builtins";
+import { PyTypeError, ValueError } from "../engine/errors";
+import { inferMaterialArchiveBaseChannelIdx } from "./material_lut_synthesis";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "./material_dynamic_errors";
 import {
-  NotPortedError, type PipelineContext, type PipelineEnvironment, runPreviewPipeline, runRasterPipeline,
+  type PipelineContext, type PipelineEnvironment, runPreviewPipeline, runRasterPipeline,
 } from "./pipeline/coordinator";
 // Registers the SVG vector branches with the coordinator (setVectorBranches), as upstream's coordinator imports
 // core.pipeline.vector_branch.
@@ -29,15 +31,50 @@ function raiseDynamicMaterialPipelineError(ctx: PipelineContext): void {
   if (failure instanceof DynamicMaterialCandidateError || failure instanceof DynamicMaterialSolverError) throw failure;
 }
 
-/** The board and separate-backing slots. Only a material archive changes them. */
-function resolveBackingColorIds(
+/** _resolve_material_archive_backing_color_id: the backing slot of a material archive. */
+export function resolveMaterialArchiveBackingColorId(
+  selectedMaterials: readonly string[] | null,
+  materialBackingMaterialIndex: unknown,
+): number {
+  if (materialBackingMaterialIndex === null || materialBackingMaterialIndex === undefined) {
+    return inferMaterialArchiveBaseChannelIdx(Array.isArray(selectedMaterials) ? [...selectedMaterials] : [], [], {});
+  }
+  let backingColorId: number;
+  try {
+    backingColorId = pyIntNumber(materialBackingMaterialIndex);
+  } catch (error) {
+    if (error instanceof PyTypeError || error instanceof ValueError) {
+      throw new ValueError("material_backing_material_index must be an integer", { cause: error });
+    }
+    throw error;
+  }
+  if (backingColorId < 0) throw new ValueError("material_backing_material_index must be >= 0");
+  const hasSelection = pyBool(selectedMaterials);
+  if (hasSelection && backingColorId >= selectedMaterials!.length) {
+    throw new ValueError("material_backing_material_index is outside selected_materials range");
+  }
+  if (!hasSelection && backingColorId !== 0) {
+    throw new ValueError("material_backing_material_index requires selected_materials");
+  }
+  return backingColorId;
+}
+
+/**
+ * _resolve_converter_backing_color_ids: the board and separate-backing slots. A material archive with an
+ * explicit backing index overrides backing_color_id, and gives the separate backing slot when there is none.
+ */
+export function resolveConverterBackingColorIds(
   materialSource: string,
+  selectedMaterials: readonly string[] | null,
   materialBackingMaterialIndex: number | null,
   backingColorId: number,
   separateBackingColorId: number | null,
 ): [number, number | null] {
-  if (materialSource === "material_archive" && (materialBackingMaterialIndex !== null || separateBackingColorId === null)) {
-    throw new NotPortedError("The backing of a material archive needs material_lut_synthesis, which is not ported yet");
+  if (materialSource === "material_archive" && materialBackingMaterialIndex !== null) {
+    backingColorId = resolveMaterialArchiveBackingColorId(selectedMaterials, materialBackingMaterialIndex);
+  }
+  if (materialSource === "material_archive" && separateBackingColorId === null) {
+    separateBackingColorId = resolveMaterialArchiveBackingColorId(selectedMaterials, materialBackingMaterialIndex);
   }
   return [backingColorId, separateBackingColorId];
 }
@@ -182,8 +219,9 @@ export async function convertImageTo3d(params: ConvertParams, env: PipelineEnvir
   const unknown = Object.keys(params).filter((key) => !(key in CONVERT_DEFAULTS) && key !== "progress");
   if (unknown.length) throw new TypeError(`convertImageTo3d() got unknown parameters: ${unknown.join(", ")}`);
   const args = { ...CONVERT_DEFAULTS, ...params };
-  const [backingColorId, separateBackingColorId] = resolveBackingColorIds(
-    args.material_source, args.material_backing_material_index, args.backing_color_id, args.separate_backing_color_id,
+  const [backingColorId, separateBackingColorId] = resolveConverterBackingColorIds(
+    args.material_source, args.selected_materials, args.material_backing_material_index, args.backing_color_id,
+    args.separate_backing_color_id,
   );
 
   const ctx: PipelineContext = {};
@@ -234,7 +272,7 @@ export async function generateFinalModel(params: FinalModelParams, env: Pipeline
     ? false : pyBool(args.separate_backing);
   let resolvedBackingColorId: number;
   if (args.material_source === "material_archive") {
-    throw new NotPortedError("The backing of a material archive needs material_lut_synthesis, which is not ported yet");
+    resolvedBackingColorId = resolveMaterialArchiveBackingColorId(args.selected_materials, args.material_backing_material_index);
   } else {
     const map = ColorSystem.get(args.color_mode).map;
     resolvedBackingColorId = Object.hasOwn(map, backingColorName) ? map[backingColorName] : 0;

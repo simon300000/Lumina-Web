@@ -3,7 +3,6 @@
 // upstream ec3df716. The pipeline steps are tested in their own files.
 import { expect, test } from "vitest";
 import { convertImageTo3d, generatePreviewCached } from "../../src/core/converter.ts";
-import { NotPortedError } from "../../src/core/pipeline/coordinator.ts";
 
 const REQUIRED = {
   image_path: "a.png", lut_path: "lut.npy", target_width_mm: 60, spacer_thick: 1.2, structure_mode: "双面",
@@ -17,13 +16,17 @@ test("parameters are checked like a Python call", async () => {
   await expect(generatePreviewCached({ lut_path: "x" })).rejects.toThrow(TypeError);
 });
 
-test("pipeline errors are status messages; unported options throw", async () => {
+test("pipeline errors are status messages", async () => {
   // modeling_mode defaults to vector, which needs an SVG.
   expect((await convertImageTo3d(REQUIRED))[3]).toMatch(/^⚠️ Vector Native mode requires SVG files!/);
   const preview = await generatePreviewCached({ image_path: "a.png", lut_path: "x", target_width_mm: 60, color_mode: "BW" });
   expect(preview.slice(0, 2)).toEqual([null, null]);
   expect(preview[2]).toMatch(/^\[P03\] /);
-  await expect(convertImageTo3d({ ...REQUIRED, material_source: "material_archive" })).rejects.toThrow(NotPortedError);
+  // A material archive resolves its backing slot, then fails in S01 like any non-SVG vector input.
+  expect((await convertImageTo3d({ ...REQUIRED, material_source: "material_archive" }))[3])
+    .toMatch(/^⚠️ Vector Native mode requires SVG files!/);
+  await expect(convertImageTo3d({ ...REQUIRED, material_source: "material_archive", material_backing_material_index: 1 }))
+    .rejects.toThrow("material_backing_material_index requires selected_materials");
 });
 
 test("a pipeline error is returned as the status message", async () => {
