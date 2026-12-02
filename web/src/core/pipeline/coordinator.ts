@@ -21,6 +21,7 @@ import { type MeshContext, run as runS07 } from "./s07_mesh_generation";
 import { run as runS12 } from "./s12_result_assembly";
 import { run as runS05 } from "./s05_preview_generation";
 import { run as runS10 } from "./s10_color_recipe";
+import { run as runP06 } from "./p06_bed_rendering";
 import { initGeos } from "../../wasm/geos";
 
 /** The loop of S05 uses GEOS, which has to be loaded first. */
@@ -102,7 +103,7 @@ export const PREVIEW_STEPS: StepDefinition[] = [
   step("P03", notPorted("P03", "load_lut (lutcore) and the edit modules (converterapi)"), 0.2, 0.55),
   step("P04", runP04, 0.55, 0.7),
   step("P05", runP05, 0.7, 0.8),
-  step("P06", notPorted("P06", "BedManager and preview_color_utils"), 0.8, 1.0),
+  step("P06", runP06, 0.8, 1.0),
 ];
 
 function reportProgress(ctx: PipelineContext, value: number, desc = ""): void {
