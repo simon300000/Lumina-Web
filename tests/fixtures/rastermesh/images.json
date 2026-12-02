@@ -1,0 +1,4825 @@
+{
+ "wireframe": [
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "2cc349249e7d4f1678a642acca7ceeee687b9ad2dba43669efe87db2bc27e596",
+    "array": "2cc349249e7d4f16"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "8121036926924ad56ae6c737ed509f885ad032dae0e5399cd7f34b8c9b60b793"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "2cc349249e7d4f1678a642acca7ceeee687b9ad2dba43669efe87db2bc27e596",
+    "array": "2cc349249e7d4f16"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.6,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "8121036926924ad56ae6c737ed509f885ad032dae0e5399cd7f34b8c9b60b793"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "2cc349249e7d4f1678a642acca7ceeee687b9ad2dba43669efe87db2bc27e596",
+    "array": "2cc349249e7d4f16"
+   },
+   "pixel_scale": 0.42,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "8121036926924ad56ae6c737ed509f885ad032dae0e5399cd7f34b8c9b60b793"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "2cc349249e7d4f1678a642acca7ceeee687b9ad2dba43669efe87db2bc27e596",
+    "array": "2cc349249e7d4f16"
+   },
+   "pixel_scale": 0.05,
+   "wire_width_mm": 0.75,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "8121036926924ad56ae6c737ed509f885ad032dae0e5399cd7f34b8c9b60b793"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "2cc349249e7d4f1678a642acca7ceeee687b9ad2dba43669efe87db2bc27e596",
+    "array": "2cc349249e7d4f16"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.05,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "8121036926924ad56ae6c737ed509f885ad032dae0e5399cd7f34b8c9b60b793"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     24,
+     30,
+     3
+    ],
+    "sha256": "cdaa7c93c7f08ac3bc2670053badecda07f34cb44dad0a42f112c1cdcc9bbc06",
+    "array": "cdaa7c93c7f08ac3"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     24,
+     30
+    ],
+    "sha256": "103ec3da25a5d5f98afa0078de8c3be239d6f92f1804afd323f1f1a8225ad320"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     24,
+     30,
+     3
+    ],
+    "sha256": "cdaa7c93c7f08ac3bc2670053badecda07f34cb44dad0a42f112c1cdcc9bbc06",
+    "array": "cdaa7c93c7f08ac3"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.6,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     24,
+     30
+    ],
+    "sha256": "103ec3da25a5d5f98afa0078de8c3be239d6f92f1804afd323f1f1a8225ad320"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     24,
+     30,
+     3
+    ],
+    "sha256": "cdaa7c93c7f08ac3bc2670053badecda07f34cb44dad0a42f112c1cdcc9bbc06",
+    "array": "cdaa7c93c7f08ac3"
+   },
+   "pixel_scale": 0.42,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     24,
+     30
+    ],
+    "sha256": "d8b3c817138db62f43e0bd51e36967d2b71ab9723537ba93bc0181f718049e16"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     24,
+     30,
+     3
+    ],
+    "sha256": "cdaa7c93c7f08ac3bc2670053badecda07f34cb44dad0a42f112c1cdcc9bbc06",
+    "array": "cdaa7c93c7f08ac3"
+   },
+   "pixel_scale": 0.05,
+   "wire_width_mm": 0.75,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     24,
+     30
+    ],
+    "sha256": "103ec3da25a5d5f98afa0078de8c3be239d6f92f1804afd323f1f1a8225ad320"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     24,
+     30,
+     3
+    ],
+    "sha256": "cdaa7c93c7f08ac3bc2670053badecda07f34cb44dad0a42f112c1cdcc9bbc06",
+    "array": "cdaa7c93c7f08ac3"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.05,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     24,
+     30
+    ],
+    "sha256": "d8b3c817138db62f43e0bd51e36967d2b71ab9723537ba93bc0181f718049e16"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "6c36c4002dc64d6c7ba4e74fca01def642274a8eea5b116b54a54f1cc1384297",
+    "array": "6c36c4002dc64d6c"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "0311773c2ba51ca595a2e890f4a14f3890f3f6d55330c1de627eeeb623615f21"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "6c36c4002dc64d6c7ba4e74fca01def642274a8eea5b116b54a54f1cc1384297",
+    "array": "6c36c4002dc64d6c"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.6,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "3e785652a58562118eb091d49e025e6a9eac16b6c1e201eb6225866676b1b28d"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "6c36c4002dc64d6c7ba4e74fca01def642274a8eea5b116b54a54f1cc1384297",
+    "array": "6c36c4002dc64d6c"
+   },
+   "pixel_scale": 0.42,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "d29f0e5b6ff63d0c5d632f03ea80dea9f9f872dddf3c52787b921c0708c344b8"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "6c36c4002dc64d6c7ba4e74fca01def642274a8eea5b116b54a54f1cc1384297",
+    "array": "6c36c4002dc64d6c"
+   },
+   "pixel_scale": 0.05,
+   "wire_width_mm": 0.75,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "9c4f31f8e2cbddf8e001f85d94989f636ec57f77e4aede2907ab2b4ea451a91b"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "6c36c4002dc64d6c7ba4e74fca01def642274a8eea5b116b54a54f1cc1384297",
+    "array": "6c36c4002dc64d6c"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.05,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "d29f0e5b6ff63d0c5d632f03ea80dea9f9f872dddf3c52787b921c0708c344b8"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "74953caaa25a5a84467ca6dc9a3c5d49224be518d738fc08e9b240fe7c5127b0",
+    "array": "74953caaa25a5a84"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "b6009ab48734ebf3ae60b322e309030525dee8e9e09f3e8b308dc9cbe54d05c8"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "74953caaa25a5a84467ca6dc9a3c5d49224be518d738fc08e9b240fe7c5127b0",
+    "array": "74953caaa25a5a84"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.6,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "f5781fe4c6fa1e496b9b0a75d8bff3bd9093b9a5187ff7e73687b0b107eb2b08"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "74953caaa25a5a84467ca6dc9a3c5d49224be518d738fc08e9b240fe7c5127b0",
+    "array": "74953caaa25a5a84"
+   },
+   "pixel_scale": 0.42,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "fb26b1278cb2b4f07a6ff7c0f88f68110b225205d2850f34df74bb2cf7c9f04a"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "74953caaa25a5a84467ca6dc9a3c5d49224be518d738fc08e9b240fe7c5127b0",
+    "array": "74953caaa25a5a84"
+   },
+   "pixel_scale": 0.05,
+   "wire_width_mm": 0.75,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "131eb020d3381c8c2c8a61c0ea9b345e5623eff33a6124510c4f37c880ea08ed"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "74953caaa25a5a84467ca6dc9a3c5d49224be518d738fc08e9b240fe7c5127b0",
+    "array": "74953caaa25a5a84"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.05,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "fb26b1278cb2b4f07a6ff7c0f88f68110b225205d2850f34df74bb2cf7c9f04a"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "37ca7f133c75adf2bb5d94bc61e6b87d8fc6b854208cec4e6f931f0e13a60fa6",
+    "array": "37ca7f133c75adf2"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "f2f355289ec76c1e20d0a55588f08602d9b83e4f5bc7e07d67d825e05f06e619"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "37ca7f133c75adf2bb5d94bc61e6b87d8fc6b854208cec4e6f931f0e13a60fa6",
+    "array": "37ca7f133c75adf2"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.6,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "41f16e5d68e91f2f553638b151b8d6f542020e4bb0ce6bccf1a1c65f7688bc8b"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "37ca7f133c75adf2bb5d94bc61e6b87d8fc6b854208cec4e6f931f0e13a60fa6",
+    "array": "37ca7f133c75adf2"
+   },
+   "pixel_scale": 0.42,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "d8e7167824ef672c1602e478bb7c344f41950c7b89cb3275f42ed8d543c6cf1a"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "37ca7f133c75adf2bb5d94bc61e6b87d8fc6b854208cec4e6f931f0e13a60fa6",
+    "array": "37ca7f133c75adf2"
+   },
+   "pixel_scale": 0.05,
+   "wire_width_mm": 0.75,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "9aff38204328d2d896eebc4dae4d76ddc721fe2a8fd45d2fcee4d2dc01042e84"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "37ca7f133c75adf2bb5d94bc61e6b87d8fc6b854208cec4e6f931f0e13a60fa6",
+    "array": "37ca7f133c75adf2"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.05,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "d8e7167824ef672c1602e478bb7c344f41950c7b89cb3275f42ed8d543c6cf1a"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "e1dc3322212c3bdb9b9297f3543dec5fa9ecbff59a932a75593e880e6270878c",
+    "array": "e1dc3322212c3bdb"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "8afa3ed2fb86b786c3323c7bcbec643d3b4c08beca1e547eadcd4ed9daffb09a"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "e1dc3322212c3bdb9b9297f3543dec5fa9ecbff59a932a75593e880e6270878c",
+    "array": "e1dc3322212c3bdb"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.6,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "2edccb0847dd8e27d0dd3d24f6814a0e0f66b58ef7d5e7a374634c7d924cdd67"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "e1dc3322212c3bdb9b9297f3543dec5fa9ecbff59a932a75593e880e6270878c",
+    "array": "e1dc3322212c3bdb"
+   },
+   "pixel_scale": 0.42,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "2294c406d9f22368a521afc3618b3a3e4c97784611110bf7af989194f1f99106"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "e1dc3322212c3bdb9b9297f3543dec5fa9ecbff59a932a75593e880e6270878c",
+    "array": "e1dc3322212c3bdb"
+   },
+   "pixel_scale": 0.05,
+   "wire_width_mm": 0.75,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "317b8fe2a407fe1f51874e877be0d721279129cefc16e5063f887e07041ab954"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "e1dc3322212c3bdb9b9297f3543dec5fa9ecbff59a932a75593e880e6270878c",
+    "array": "e1dc3322212c3bdb"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.05,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "2294c406d9f22368a521afc3618b3a3e4c97784611110bf7af989194f1f99106"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "1d4d8daa699af88fc0c2363b7e945962b7413fe3d1b09f60296dcb087a88c23e",
+    "array": "1d4d8daa699af88f"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "23f91c96a49d61afde37c7e9e62a3e2b6effcd75ecb374f4563f47f8933151ee"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "1d4d8daa699af88fc0c2363b7e945962b7413fe3d1b09f60296dcb087a88c23e",
+    "array": "1d4d8daa699af88f"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.6,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "65ab6fdd1ed9508902ec56120c69370b43af0ec880a7e35730b0ae61898d840a"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "1d4d8daa699af88fc0c2363b7e945962b7413fe3d1b09f60296dcb087a88c23e",
+    "array": "1d4d8daa699af88f"
+   },
+   "pixel_scale": 0.42,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "cfe5366d95f44c6acc2d7fcd65c71aec8362d98922ee9e50e7e3881a7dace43a"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "1d4d8daa699af88fc0c2363b7e945962b7413fe3d1b09f60296dcb087a88c23e",
+    "array": "1d4d8daa699af88f"
+   },
+   "pixel_scale": 0.05,
+   "wire_width_mm": 0.75,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "bae8ffc0a56b1b45265bbe63124eb5af728bc8eed6375ea4077f46bc6558455f"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "1d4d8daa699af88fc0c2363b7e945962b7413fe3d1b09f60296dcb087a88c23e",
+    "array": "1d4d8daa699af88f"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.05,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "cfe5366d95f44c6acc2d7fcd65c71aec8362d98922ee9e50e7e3881a7dace43a"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "f317c087836ac305b1d82ffaefd7d641c360d6519a954d5be9c1cef7ecf7b983",
+    "array": "f317c087836ac305"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "1d1bedaee88d6c90fb63dae6676862cef355fd85b766d3dc6b9193e0135abdec"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "f317c087836ac305b1d82ffaefd7d641c360d6519a954d5be9c1cef7ecf7b983",
+    "array": "f317c087836ac305"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.6,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "e748634e2d3d5200b301c34a5a8462c158da74b528b0ab52228c7e3192e4f54e"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "f317c087836ac305b1d82ffaefd7d641c360d6519a954d5be9c1cef7ecf7b983",
+    "array": "f317c087836ac305"
+   },
+   "pixel_scale": 0.42,
+   "wire_width_mm": 0.4,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "ffd67611b6a0738d9efc97ac5a2b5f5eece89b57a17d1fcab848b277ad6d2f6d"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "f317c087836ac305b1d82ffaefd7d641c360d6519a954d5be9c1cef7ecf7b983",
+    "array": "f317c087836ac305"
+   },
+   "pixel_scale": 0.05,
+   "wire_width_mm": 0.75,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "1a8cae87ed96134a7abc2da2e3942fac73a3e724eead1c9ab16fba2f03d7dbdc"
+   }
+  },
+  {
+   "rgb": {
+    "dtype": "uint8",
+    "shape": [
+     40,
+     48,
+     3
+    ],
+    "sha256": "f317c087836ac305b1d82ffaefd7d641c360d6519a954d5be9c1cef7ecf7b983",
+    "array": "f317c087836ac305"
+   },
+   "pixel_scale": 0.1,
+   "wire_width_mm": 0.05,
+   "result": {
+    "dtype": "bool",
+    "shape": [
+     40,
+     48
+    ],
+    "sha256": "ffd67611b6a0738d9efc97ac5a2b5f5eece89b57a17d1fcab848b277ad6d2f6d"
+   }
+  }
+ ],
+ "heightmaps": [
+  {
+   "file": "almost_low.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "27e7877c962a7f12787e73e45b205dbd9c9ab5ac4910d106c5194177fdd24bf0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "27e7877c962a7f12787e73e45b205dbd9c9ab5ac4910d106c5194177fdd24bf0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "d77715894b42e083f68274d5643e6305eeec4ea2906cfe499da020b2531da36b",
+       "array": "d77715894b42e083"
+      },
+      "stats": {
+       "min_mm": 2.3325490951538086,
+       "max_mm": 2.3772549629211426,
+       "avg_mm": 2.361607789993286
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "e0075ff391ce36e200506ac3286ad58f196a6c72088ba2a95533a7503f8ac3ef",
+       "array": "e0075ff391ce36e2"
+      },
+      "stats": {
+       "min_mm": 0.8556863069534302,
+       "max_mm": 0.8815686702728271,
+       "avg_mm": 0.8725099563598633
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "99609ef9bfb1c710701d99d7977f5f6f55ee2fafc8a0be6de84bdb5e7738852f"
+      },
+      "stats": {
+       "min_mm": 2.3325490951538086,
+       "max_mm": 2.3772549629211426,
+       "avg_mm": 2.361855983734131
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a346021c8f68493cd4927d34cea8c6e180daa26b989b7ec39ea915fe98d1d1bc"
+      },
+      "stats": {
+       "min_mm": 0.8556863069534302,
+       "max_mm": 0.8815686702728271,
+       "avg_mm": 0.8726536631584167
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "d66df7f1857ac9e98ad2f9d304678813aa030ed4d775bc5e933f3bcb6f074f2a"
+      },
+      "stats": {
+       "min_mm": 2.3325490951538086,
+       "max_mm": 2.3772549629211426,
+       "avg_mm": 2.361894369125366
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "fa28f5c5081f027531606d2859f6d6cd29eb5315828ae52cfdff189065394941"
+      },
+      "stats": {
+       "min_mm": 0.8556863069534302,
+       "max_mm": 0.8815686702728271,
+       "avg_mm": 0.8726757168769836
+      },
+      "warnings": [],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "broken.png",
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/broken.png"
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/broken.png"
+     }
+    }
+   ]
+  },
+  {
+   "file": "empty.png",
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/empty.png (OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1313: error: (-215:Assertion failed) !buf.empty() in function 'imdecode_'\n)"
+     }
+    }
+   ]
+  },
+  {
+   "file": "flat.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "2b0af47d4cc18a5fc8dfdc0b3708b9a5688ac90b7699325cfcaeb859f4348dbf"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "2b0af47d4cc18a5fc8dfdc0b3708b9a5688ac90b7699325cfcaeb859f4348dbf"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "5986fd6fc8f1335ff525fdfc028f0a94ae8f15551e838486350e8f27163453d1",
+       "array": "5986fd6fc8f1335f"
+      },
+      "stats": {
+       "min_mm": 2.3474512100219727,
+       "max_mm": 2.3474512100219727,
+       "avg_mm": 2.3474507331848145
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "605087e4d75f1b6468186487f599a8505f5010c4ed38f057d67a417de61743d4",
+       "array": "605087e4d75f1b64"
+      },
+      "stats": {
+       "min_mm": 0.8643137812614441,
+       "max_mm": 0.8643137812614441,
+       "avg_mm": 0.8643138408660889
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "c5255e317c03b63411650fb2ca161ad18ff3e07d7421eb97b9dbc05fe1dc45ea"
+      },
+      "stats": {
+       "min_mm": 2.3474512100219727,
+       "max_mm": 2.3474512100219727,
+       "avg_mm": 2.3474507331848145
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "005bb0f8e81f17759f01187aadca0a774f7db4d8ff6da7439f61049d99cfbd5a"
+      },
+      "stats": {
+       "min_mm": 0.8643137812614441,
+       "max_mm": 0.8643137812614441,
+       "avg_mm": 0.8643137216567993
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "98e8e9dd1b92e419d5846cba65e18741f6bf9cdd63fc4f803c79b7654f2ab23c"
+      },
+      "stats": {
+       "min_mm": 2.3474512100219727,
+       "max_mm": 2.3474512100219727,
+       "avg_mm": 2.3474509716033936
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "6d9248e944c00f3cb03742dd5bf6cab7d34b89557302a5d4c0347637aa20548a"
+      },
+      "stats": {
+       "min_mm": 0.8643137812614441,
+       "max_mm": 0.8643137812614441,
+       "avg_mm": 0.8643137216567993
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "gray.bmp",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "6bdf691def536bbaa878b2219604e230b597ff13cdf486513f272d4b8107afe3"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "6bdf691def536bbaa878b2219604e230b597ff13cdf486513f272d4b8107afe3"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "cb8b3948d6136ac1c67161950c9cd3a9244c6c030ca4de2827b9a1cf33f77dbd",
+       "array": "cb8b3948d6136ac1"
+      },
+      "stats": {
+       "min_mm": 1.2447059154510498,
+       "max_mm": 4.8062744140625,
+       "avg_mm": 3.0254902839660645
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "41877e142b9073604eee48be4425ccc49f5bb124b61a40c5f605488fc842e85e",
+       "array": "41877e142b907360"
+      },
+      "stats": {
+       "min_mm": 0.22588235139846802,
+       "max_mm": 2.2878432273864746,
+       "avg_mm": 1.2568628787994385
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "3f7e74313802c6cff33c6f614f66876129aeef0e655e84e51bcd5f5586fb2fe9"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.850980758666992,
+       "avg_mm": 3.0254902839660645
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a63354a14619259c9194827f52ee73fac91c044f67a1ed5d9f4a84753cb1df28"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.313725471496582,
+       "avg_mm": 1.256862759590149
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "4fedb948e0f056067462e3a39dfab976619b1d489299b7c9688d70e5c80ca74b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.850980758666992,
+       "avg_mm": 3.0255722999572754
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "9338064fdf92cac47eac134e57ec7ddde7ec7c01b212e70f2e23a9e54252f169"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.313725471496582,
+       "avg_mm": 1.2569102048873901
+      },
+      "warnings": [],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "gray.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "6bdf691def536bbaa878b2219604e230b597ff13cdf486513f272d4b8107afe3"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "6bdf691def536bbaa878b2219604e230b597ff13cdf486513f272d4b8107afe3"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "cb8b3948d6136ac1c67161950c9cd3a9244c6c030ca4de2827b9a1cf33f77dbd",
+       "array": "cb8b3948d6136ac1"
+      },
+      "stats": {
+       "min_mm": 1.2447059154510498,
+       "max_mm": 4.8062744140625,
+       "avg_mm": 3.0254902839660645
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "41877e142b9073604eee48be4425ccc49f5bb124b61a40c5f605488fc842e85e",
+       "array": "41877e142b907360"
+      },
+      "stats": {
+       "min_mm": 0.22588235139846802,
+       "max_mm": 2.2878432273864746,
+       "avg_mm": 1.2568628787994385
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "3f7e74313802c6cff33c6f614f66876129aeef0e655e84e51bcd5f5586fb2fe9"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.850980758666992,
+       "avg_mm": 3.0254902839660645
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a63354a14619259c9194827f52ee73fac91c044f67a1ed5d9f4a84753cb1df28"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.313725471496582,
+       "avg_mm": 1.256862759590149
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "4fedb948e0f056067462e3a39dfab976619b1d489299b7c9688d70e5c80ca74b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.850980758666992,
+       "avg_mm": 3.0255722999572754
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "9338064fdf92cac47eac134e57ec7ddde7ec7c01b212e70f2e23a9e54252f169"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.313725471496582,
+       "avg_mm": 1.2569102048873901
+      },
+      "warnings": [],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "gray.tiff",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "6bdf691def536bbaa878b2219604e230b597ff13cdf486513f272d4b8107afe3"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "6bdf691def536bbaa878b2219604e230b597ff13cdf486513f272d4b8107afe3"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "cb8b3948d6136ac1c67161950c9cd3a9244c6c030ca4de2827b9a1cf33f77dbd",
+       "array": "cb8b3948d6136ac1"
+      },
+      "stats": {
+       "min_mm": 1.2447059154510498,
+       "max_mm": 4.8062744140625,
+       "avg_mm": 3.0254902839660645
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "41877e142b9073604eee48be4425ccc49f5bb124b61a40c5f605488fc842e85e",
+       "array": "41877e142b907360"
+      },
+      "stats": {
+       "min_mm": 0.22588235139846802,
+       "max_mm": 2.2878432273864746,
+       "avg_mm": 1.2568628787994385
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "3f7e74313802c6cff33c6f614f66876129aeef0e655e84e51bcd5f5586fb2fe9"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.850980758666992,
+       "avg_mm": 3.0254902839660645
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a63354a14619259c9194827f52ee73fac91c044f67a1ed5d9f4a84753cb1df28"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.313725471496582,
+       "avg_mm": 1.256862759590149
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "4fedb948e0f056067462e3a39dfab976619b1d489299b7c9688d70e5c80ca74b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.850980758666992,
+       "avg_mm": 3.0255722999572754
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "9338064fdf92cac47eac134e57ec7ddde7ec7c01b212e70f2e23a9e54252f169"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.313725471496582,
+       "avg_mm": 1.2569102048873901
+      },
+      "warnings": [],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "gray16.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "83f86a82fc54fe7b0f43ea0a7b0381a60d0c929b92f68038195fa8132a1ac29d"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "83f86a82fc54fe7b0f43ea0a7b0381a60d0c929b92f68038195fa8132a1ac29d"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "9779bfeffe7c4a3a03cddd8cc9fa148537bd885ca5c4a38dc90d1d8b740c74d7",
+       "array": "9779bfeffe7c4a3a"
+      },
+      "stats": {
+       "min_mm": 1.2447059154510498,
+       "max_mm": 4.880784034729004,
+       "avg_mm": 3.0633351802825928
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "97b04effca6ce956c3b53a2ab9cf8bbbba27010a18e89543d14c54f536f584d7",
+       "array": "97b04effca6ce956"
+      },
+      "stats": {
+       "min_mm": 0.22588235139846802,
+       "max_mm": 2.3309805393218994,
+       "avg_mm": 1.2787729501724243
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "2c347740c955bd886a17b59eee404ca941caccb5ea37b3dfad7dc47b3e75229d"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.925490379333496,
+       "avg_mm": 3.063291549682617
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "9a76092c724285bc3797112af448018c6d87b6ea698cec8835ba33662c36d1b2"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.356862783432007,
+       "avg_mm": 1.278747797012329
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "dde2f571bd3133054f31ad7e345e8283618955863174e2da7d68e73f8fed96ae"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.925490379333496,
+       "avg_mm": 3.063218832015991
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "edbe2465865dc54aea392740319707b94eb7e81326d1433ae7e31c882865f128"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.356862783432007,
+       "avg_mm": 1.2787055969238281
+      },
+      "warnings": [],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "gray16.tiff",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "83f86a82fc54fe7b0f43ea0a7b0381a60d0c929b92f68038195fa8132a1ac29d"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "83f86a82fc54fe7b0f43ea0a7b0381a60d0c929b92f68038195fa8132a1ac29d"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "9779bfeffe7c4a3a03cddd8cc9fa148537bd885ca5c4a38dc90d1d8b740c74d7",
+       "array": "9779bfeffe7c4a3a"
+      },
+      "stats": {
+       "min_mm": 1.2447059154510498,
+       "max_mm": 4.880784034729004,
+       "avg_mm": 3.0633351802825928
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "97b04effca6ce956c3b53a2ab9cf8bbbba27010a18e89543d14c54f536f584d7",
+       "array": "97b04effca6ce956"
+      },
+      "stats": {
+       "min_mm": 0.22588235139846802,
+       "max_mm": 2.3309805393218994,
+       "avg_mm": 1.2787729501724243
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "2c347740c955bd886a17b59eee404ca941caccb5ea37b3dfad7dc47b3e75229d"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.925490379333496,
+       "avg_mm": 3.063291549682617
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "9a76092c724285bc3797112af448018c6d87b6ea698cec8835ba33662c36d1b2"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.356862783432007,
+       "avg_mm": 1.278747797012329
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "dde2f571bd3133054f31ad7e345e8283618955863174e2da7d68e73f8fed96ae"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.925490379333496,
+       "avg_mm": 3.063218832015991
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "edbe2465865dc54aea392740319707b94eb7e81326d1433ae7e31c882865f128"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.356862783432007,
+       "avg_mm": 1.2787055969238281
+      },
+      "warnings": [],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "low.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ea2ad83f6db4df63587ef3b42c1afcf81a3064c67287c0511b366e18bb7f6826"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ea2ad83f6db4df63587ef3b42c1afcf81a3064c67287c0511b366e18bb7f6826"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "93ec26c03932087dbf1855f9b8af1c207a72bea9db6df85004212896a23340c7",
+       "array": "93ec26c03932087d"
+      },
+      "stats": {
+       "min_mm": 2.3474512100219727,
+       "max_mm": 2.3772549629211426,
+       "avg_mm": 2.361732006072998
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "[WARNING] Heightmap contrast is very low (std=0.98); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "[WARNING] Heightmap contrast is very low (std=0.98); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "185c9e3b1821dc7069c2b7d6bf7830662d4cd11b8a62159c93ce0a229cb7caa3",
+       "array": "185c9e3b1821dc70"
+      },
+      "stats": {
+       "min_mm": 0.8643137812614441,
+       "max_mm": 0.8815686702728271,
+       "avg_mm": 0.8725818395614624
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "[WARNING] Heightmap contrast is very low (std=0.98); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "088ffb1da495191cf353de1fbf1e354cfa8fe6602af3e2d1d85c65906b1ea17f"
+      },
+      "stats": {
+       "min_mm": 2.3474512100219727,
+       "max_mm": 2.3772549629211426,
+       "avg_mm": 2.3617565631866455
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=1.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=1.00); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "c35eeae659ed8122f67b2c8125c4bfadc9887b540e232aff9e0ec100ea19bb88"
+      },
+      "stats": {
+       "min_mm": 0.8643137812614441,
+       "max_mm": 0.8815686702728271,
+       "avg_mm": 0.8725962042808533
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=1.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "893defa28b74bb1d2a7bfe6a28c7d3c14e37aa5b2935e4ae64396b76397c3490"
+      },
+      "stats": {
+       "min_mm": 2.3474512100219727,
+       "max_mm": 2.3772549629211426,
+       "avg_mm": 2.3616976737976074
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.99); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.99); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "af43af96b94e5932edb42db1db91df4190655f7bf7002621c4640c3b3fc2c9f6"
+      },
+      "stats": {
+       "min_mm": 0.8643137812614441,
+       "max_mm": 0.8815686702728271,
+       "avg_mm": 0.8725621700286865
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.99); relief effect may be weak."
+      ],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "pixel.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       1,
+       1
+      ],
+      "sha256": "73aab9d8d1f33e5404a829fdaf92e8f2800f65c9b3ede3f0de93fa04c7dc77e9",
+      "array": "73aab9d8d1f33e54"
+     },
+     "original_size": [
+      1,
+      1
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       1,
+       1
+      ],
+      "sha256": "73aab9d8d1f33e5404a829fdaf92e8f2800f65c9b3ede3f0de93fa04c7dc77e9",
+      "array": "73aab9d8d1f33e54"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "1e60717a2bfd63bcbdfdcb427a8dc585af994d086157c03bcac524f1f0998a5b",
+       "array": "1e60717a2bfd63bc"
+      },
+      "stats": {
+       "min_mm": 1.3341176509857178,
+       "max_mm": 1.3341176509857178,
+       "avg_mm": 1.3341177701950073
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "62ac1740d3f926e12a6cb16fa23ba1a18e518e177bd79a3bda17ffc876008268",
+       "array": "62ac1740d3f926e1"
+      },
+      "stats": {
+       "min_mm": 0.27764707803726196,
+       "max_mm": 0.27764707803726196,
+       "avg_mm": 0.2776470482349396
+      },
+      "warnings": [
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "3f926fce488d89e0b7030dd9baf305f007c3ef8d7bb3dee8eca351c0f5ca5fc9"
+      },
+      "stats": {
+       "min_mm": 1.3341176509857178,
+       "max_mm": 1.3341176509857178,
+       "avg_mm": 1.3341177701950073
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 40%; this may distort relief details (heightmap: 1x1, target: 50x30).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 40%; this may distort relief details (heightmap: 1x1, target: 50x30).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "ea16816afe2c986f66a62f5e5a428a48c571033f08e502f69d31e3ac85e0d173"
+      },
+      "stats": {
+       "min_mm": 0.27764707803726196,
+       "max_mm": 0.27764707803726196,
+       "avg_mm": 0.2776470482349396
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 40%; this may distort relief details (heightmap: 1x1, target: 50x30).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "b544790dfb4b019208fa1ef368b8112a28498db3cf8316376f4e17e4436f1ace"
+      },
+      "stats": {
+       "min_mm": 1.3341176509857178,
+       "max_mm": 1.3341176509857178,
+       "avg_mm": 1.3341176509857178
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 29%; this may distort relief details (heightmap: 1x1, target: 91x65).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 29%; this may distort relief details (heightmap: 1x1, target: 91x65).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak.",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "345b3d5beb5ddd3621d0d5238bd89b3ccf2d2be1aef73949224fde1d4659f7fe"
+      },
+      "stats": {
+       "min_mm": 0.27764707803726196,
+       "max_mm": 0.27764707803726196,
+       "avg_mm": 0.2776470482349396
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 29%; this may distort relief details (heightmap: 1x1, target: 91x65).",
+       "[WARNING] Heightmap contrast is very low (std=0.00); relief effect may be weak."
+      ],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "rgb.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "8a4b84a078890866993271f2769e0eb553cf6d334e1ac512d2181b9bba87958c"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "8a4b84a078890866993271f2769e0eb553cf6d334e1ac512d2181b9bba87958c"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "8feccf9aa43d6bb0af6220b684ea9a98f512b0d69b6d885c8ec34dc9775744bf",
+       "array": "8feccf9aa43d6bb0"
+      },
+      "stats": {
+       "min_mm": 1.6619608402252197,
+       "max_mm": 4.4188232421875,
+       "avg_mm": 3.044738531112671
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "5f34e1d68383f905fa2043961ad3c753db054a493f85cdbab790c2aedf4da592",
+       "array": "5f34e1d68383f905"
+      },
+      "stats": {
+       "min_mm": 0.46745097637176514,
+       "max_mm": 2.0635294914245605,
+       "avg_mm": 1.268006682395935
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "d6383bbb2932db7637bd304a69014d223cf3df1328eaadf663c829106224c8eb"
+      },
+      "stats": {
+       "min_mm": 1.6321568489074707,
+       "max_mm": 4.448627471923828,
+       "avg_mm": 3.042478561401367
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a3f119eaa1be6da6647dbbc413a21298f042144286c62ad3d84c49129e88fd67"
+      },
+      "stats": {
+       "min_mm": 0.4501960873603821,
+       "max_mm": 2.080784320831299,
+       "avg_mm": 1.2666981220245361
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "ca0937d706d7fa854951b33a6a3de4996c80b183c3cc0daf6a0a20ddc1d86300"
+      },
+      "stats": {
+       "min_mm": 1.6321568489074707,
+       "max_mm": 4.448627471923828,
+       "avg_mm": 3.042602777481079
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "6bbc7b8f559e47c46f74168e1e4161b840c89004bd45f68f38fb315f0b61d2f4"
+      },
+      "stats": {
+       "min_mm": 0.4501960873603821,
+       "max_mm": 2.080784320831299,
+       "avg_mm": 1.2667701244354248
+      },
+      "warnings": [],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "rgba.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "8a4b84a078890866993271f2769e0eb553cf6d334e1ac512d2181b9bba87958c"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "8a4b84a078890866993271f2769e0eb553cf6d334e1ac512d2181b9bba87958c"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "8feccf9aa43d6bb0af6220b684ea9a98f512b0d69b6d885c8ec34dc9775744bf",
+       "array": "8feccf9aa43d6bb0"
+      },
+      "stats": {
+       "min_mm": 1.6619608402252197,
+       "max_mm": 4.4188232421875,
+       "avg_mm": 3.044738531112671
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "5f34e1d68383f905fa2043961ad3c753db054a493f85cdbab790c2aedf4da592",
+       "array": "5f34e1d68383f905"
+      },
+      "stats": {
+       "min_mm": 0.46745097637176514,
+       "max_mm": 2.0635294914245605,
+       "avg_mm": 1.268006682395935
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "d6383bbb2932db7637bd304a69014d223cf3df1328eaadf663c829106224c8eb"
+      },
+      "stats": {
+       "min_mm": 1.6321568489074707,
+       "max_mm": 4.448627471923828,
+       "avg_mm": 3.042478561401367
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a3f119eaa1be6da6647dbbc413a21298f042144286c62ad3d84c49129e88fd67"
+      },
+      "stats": {
+       "min_mm": 0.4501960873603821,
+       "max_mm": 2.080784320831299,
+       "avg_mm": 1.2666981220245361
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "ca0937d706d7fa854951b33a6a3de4996c80b183c3cc0daf6a0a20ddc1d86300"
+      },
+      "stats": {
+       "min_mm": 1.6321568489074707,
+       "max_mm": 4.448627471923828,
+       "avg_mm": 3.042602777481079
+      },
+      "warnings": [],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "6bbc7b8f559e47c46f74168e1e4161b840c89004bd45f68f38fb315f0b61d2f4"
+      },
+      "stats": {
+       "min_mm": 0.4501960873603821,
+       "max_mm": 2.080784320831299,
+       "avg_mm": 1.2667701244354248
+      },
+      "warnings": [],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "wide.png",
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       20,
+       310
+      ],
+      "sha256": "4f55120d142b444c66148efdb75c6b4125c2d7f963137b050701c8d62b8602b8"
+     },
+     "original_size": [
+      310,
+      20
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       12,
+       200
+      ],
+      "sha256": "b9f933db1e63782dc40c72d8d117b89ab0fe604fefbc220bef833dfe284df4f1"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "f668a3634d315b1c8f67178f68eb03421a6ae9789776b41369d9a70c049eaac9",
+       "array": "f668a3634d315b1c"
+      },
+      "stats": {
+       "min_mm": 1.3341176509857178,
+       "max_mm": 4.955294132232666,
+       "avg_mm": 3.1831095218658447
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 1192%; this may distort relief details (heightmap: 310x20, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "667488ef3bd9a55496bb8ca399061b347ceb79eceb234bb06219f41adc6fc1a1",
+       "array": "667488ef3bd9a554"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.2000000476837158
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 1192%; this may distort relief details (heightmap: 310x20, target: 24x20).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        20,
+        24
+       ],
+       "sha256": "ba677e28530c8c78808a4d21f45404e0fd3a0e5bb916690f08c1b450030c28c0",
+       "array": "ba677e28530c8c78"
+      },
+      "stats": {
+       "min_mm": 0.27764707803726196,
+       "max_mm": 2.374117851257324,
+       "avg_mm": 1.3481160402297974
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 1192%; this may distort relief details (heightmap: 310x20, target: 24x20)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "0031125e449f7844ba8662268d74261ef62660f8df285d9bbb5c4ab0577fe89f"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 4.94039249420166,
+       "avg_mm": 3.0606589317321777
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 830%; this may distort relief details (heightmap: 310x20, target: 50x30)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "a7f4640f867ad986f410d066fbd5ca0f96c08115df5de706d70630491675b03b"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999998092651367
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 830%; this may distort relief details (heightmap: 310x20, target: 50x30).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        30,
+        50
+       ],
+       "sha256": "3f61ad5fceb3e25f7146b1ea94151ae2d678b468fb4d1f6b8c80871f84ce843a"
+      },
+      "stats": {
+       "min_mm": 0.20000000298023224,
+       "max_mm": 2.365490198135376,
+       "avg_mm": 1.2772235870361328
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 830%; this may distort relief details (heightmap: 310x20, target: 50x30)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "4b7c571e863377a69df034d10d2a39cff154f997e231dc8bb3afc839aa449bb0"
+      },
+      "stats": {
+       "min_mm": 1.2894117832183838,
+       "max_mm": 4.94039249420166,
+       "avg_mm": 3.0928587913513184
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 1007%; this may distort relief details (heightmap: 310x20, target: 91x65)."
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "23861c15aa57316ee5ea643c877609cf202496be32c9a7b528a9351df2692113"
+      },
+      "stats": {
+       "min_mm": 1.2000000476837158,
+       "max_mm": 1.2000000476837158,
+       "avg_mm": 1.1999999284744263
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 1007%; this may distort relief details (heightmap: 310x20, target: 91x65).",
+       "WARNING: max_relief_height (0.5mm) < base_thickness (1.2mm), clamping to base_thickness"
+      ],
+      "error": null
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": true,
+      "height_matrix": {
+       "dtype": "float32",
+       "shape": [
+        65,
+        91
+       ],
+       "sha256": "b78f7936bec3d2eb8ddb953394ea4a1156db12d9b6222f70250ea12228cf18cc"
+      },
+      "stats": {
+       "min_mm": 0.251764714717865,
+       "max_mm": 2.365490198135376,
+       "avg_mm": 1.295865774154663
+      },
+      "warnings": [
+       "⚠️ Aspect ratio deviation is 1007%; this may distort relief details (heightmap: 310x20, target: 91x65)."
+      ],
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "file": "absent.png",
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+    }
+   },
+   "process": [
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    },
+    {
+     "target": [
+      24,
+      20
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    },
+    {
+     "target": [
+      50,
+      30
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 5.0,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 0.5,
+     "base": 1.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    },
+    {
+     "target": [
+      91,
+      65
+     ],
+     "max": 2.4,
+     "base": 0.2,
+     "result": {
+      "success": false,
+      "height_matrix": null,
+      "stats": null,
+      "warnings": [],
+      "error": "无法读取高度图文件: <heightmaps>/absent.png ([Errno 2] No such file or directory: '<heightmaps>/absent.png')"
+     }
+    }
+   ]
+  }
+ ],
+ "aspect": [
+  {
+   "args": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "result": null
+  },
+  {
+   "args": [
+    12,
+    10,
+    10,
+    10
+   ],
+   "result": null
+  },
+  {
+   "args": [
+    121,
+    100,
+    100,
+    100
+   ],
+   "result": "⚠️ Aspect ratio deviation is 21%; this may distort relief details (heightmap: 121x100, target: 100x100)."
+  },
+  {
+   "args": [
+    8,
+    10,
+    10,
+    10
+   ],
+   "result": null
+  },
+  {
+   "args": [
+    79,
+    100,
+    100,
+    100
+   ],
+   "result": "⚠️ Aspect ratio deviation is 21%; this may distort relief details (heightmap: 79x100, target: 100x100)."
+  },
+  {
+   "args": [
+    10,
+    0,
+    5,
+    5
+   ],
+   "result": "[WARNING] ⚠️ Invalid dimensions: height cannot be zero for aspect-ratio check."
+  },
+  {
+   "args": [
+    5,
+    5,
+    5,
+    0
+   ],
+   "result": "[WARNING] ⚠️ Invalid dimensions: height cannot be zero for aspect-ratio check."
+  },
+  {
+   "args": [
+    5,
+    5,
+    0,
+    5
+   ],
+   "error": "ZeroDivisionError",
+   "message": "float division by zero"
+  }
+ ]
+}

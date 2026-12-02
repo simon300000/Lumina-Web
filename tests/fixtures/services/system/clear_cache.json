@@ -1,0 +1,158 @@
+{
+ "cleanup": [
+  {
+   "name": "empty",
+   "tree": {},
+   "deleted": 0,
+   "freed": 0,
+   "remaining": []
+  },
+  {
+   "name": "main_only",
+   "tree": {
+    "a.3mf": 10,
+    "b.GLB": 20,
+    "c.png": 30,
+    "d.jpg": 40,
+    "e.txt": 50,
+    "f.JPEG": 60,
+    "g.npy": 70,
+    "h.3MF": 5,
+    "noext": 7,
+    ".png": 3
+   },
+   "deleted": 6,
+   "freed": 155,
+   "remaining": [
+    ".png",
+    "f.JPEG",
+    "g.npy",
+    "noext"
+   ]
+  },
+  {
+   "name": "protected",
+   "tree": {
+    "lumina_stats.txt": 100,
+    "lumina_lut.json": 200,
+    "x.txt": 1
+   },
+   "deleted": 1,
+   "freed": 1,
+   "remaining": [
+    "lumina_lut.json",
+    "lumina_stats.txt"
+   ]
+  },
+  {
+   "name": "subdirs",
+   "tree": {
+    "temp/a.bin": 11,
+    "temp/b": 12,
+    "temp/sub/c.png": 13,
+    "models/m.stl": 14,
+    "models/n.3mf": 15,
+    "models/inner/x.glb": 16,
+    "keep.json": 17,
+    "k.png": 18
+   },
+   "deleted": 5,
+   "freed": 70,
+   "remaining": [
+    "keep.json",
+    "models/inner/x.glb",
+    "temp/sub/c.png"
+   ]
+  },
+  {
+   "name": "mixed",
+   "tree": {
+    "temp/a.txt": 1,
+    "models/b.glb": 2,
+    "c.3mf": 3,
+    "lumina_stats.txt": 4,
+    "d.zip": 5,
+    "sub/e.png": 6,
+    "sub/other/f.3mf": 7,
+    "zero.png": 0,
+    "emptydir": null
+   },
+   "deleted": 4,
+   "freed": 6,
+   "remaining": [
+    "d.zip",
+    "lumina_stats.txt",
+    "sub/e.png",
+    "sub/other/f.3mf"
+   ]
+  },
+  {
+   "name": "missing_dir",
+   "tree": null,
+   "deleted": 0,
+   "freed": 0,
+   "remaining": []
+  }
+ ],
+ "endpoint": [
+  {
+   "registry": 0,
+   "sessions": 0,
+   "tree": {},
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 0 files deleted",
+    "deleted_files": 0,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 0,
+     "sessions_cleaned": 0,
+     "output_files_cleaned": 0
+    }
+   }
+  },
+  {
+   "registry": 3,
+   "sessions": 2,
+   "tree": {
+    "a.3mf": 10,
+    "b.png": 5,
+    "c.bin": 7,
+    "temp/t": 4
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 8 files deleted",
+    "deleted_files": 8,
+    "freed_bytes": 19,
+    "details": {
+     "registry_cleaned": 3,
+     "sessions_cleaned": 2,
+     "output_files_cleaned": 3
+    }
+   }
+  }
+ ],
+ "forbidden_origin": {
+  "status": 403,
+  "body": {
+   "detail": "Cache cleanup is only available from the Lumina Studio local app."
+  }
+ },
+ "constants": {
+  "cleanable": [
+   ".3mf",
+   ".glb",
+   ".jpg",
+   ".png",
+   ".txt"
+  ],
+  "protected": [
+   "lumina_lut.json",
+   "lumina_stats.txt"
+  ],
+  "forbidden_detail": "Cache cleanup is only available from the Lumina Studio local app."
+ }
+}

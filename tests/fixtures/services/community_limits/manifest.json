@@ -1,0 +1,20 @@
+{
+ "generator": "gen_services_community_limits.py",
+ "source": "made by this generator",
+ "license": "AGPL-3.0-only",
+ "httpx": "0.29.0",
+ "files": {
+  "environment.json": {
+   "bytes": 10734,
+   "sha256": "1d9701769af82a45ad80303a93584f21c3977d3ed1f3c1812f1faf166e2595ee"
+  },
+  "timeouts.json": {
+   "bytes": 1240,
+   "sha256": "e4ecbce1ab0c13353928392e31d0675134210c40b8e139aa3fa95fc52e9ef927"
+  },
+  "transfers.json": {
+   "bytes": 1023,
+   "sha256": "5598e630534a7c6901d668acba91581a405595e9ead6ad86b7a4a851d02c8b96"
+  }
+ }
+}
