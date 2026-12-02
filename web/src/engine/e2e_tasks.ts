@@ -40,6 +40,7 @@ const tasks = {
     const results = await context.map("e2e.add", payloads, (item) => [item.a.buffer as ArrayBuffer]);
     return { threads: context.threads, values: results.map((result) => result[0]) };
   },
+  "e2e.decode": async () => (await import("./e2e_decoders")).decodeForTest,
   /** Analyzes an SVG with svg-core in this Worker and returns a hash of the complete result. */
   "e2e.svgCore": async () => async (
     payload: { svg: string; width?: number; replayThreads?: string },
