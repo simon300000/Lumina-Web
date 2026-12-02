@@ -29,6 +29,7 @@ import type { Image } from "../lib/pillow_image";
 import { loadFatcat } from "../wasm/fatcat";
 import { workerPool } from "./dependencies";
 import { setFeedbackLutPathResolver, setFeedbackTemplateLoader } from "./feedback_ports";
+import { wireLutRegistry } from "./lut_registry_wiring";
 import { MachineRegistryFileError, ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
 import { type PrintPhoto, type PrintPhotoCodec, setPrintPhotoCodec } from "./print_photo_codec";
 import { connection } from "./services/resource_contribution";
@@ -125,6 +126,7 @@ export function wirePorts(): void {
   setFeedbackLutPathResolver(lutPath);
   setFeedbackTemplateLoader(loadSavedTemplate);
   setResourceContribution(connection);
+  wireLutRegistry();
   setResourceContributionDeps({
     ...registryContributionDeps,
     getLutPath: lutPath,

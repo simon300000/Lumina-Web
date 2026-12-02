@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * Connects the functions of other modules that installing public resources needs, until those modules are
- * ported. Only included with `LUMINA_E2E=1`, and only used after a test calls the route. The browser tests
- * install `.npy` LUTs, so the loaders of other formats are not needed and fail.
+ * Connects the functions of the material solver (`core/material_lut_synthesis.py`, not ported yet) that installing
+ * public materials needs. Only included with `LUMINA_E2E=1`, and only used after a test calls the route.
  */
 import { startMaterialSyncAutoRefreshTasks } from "../material_sync_scheduler";
 import { snapshotActivity } from "../../core/public_catalog";
@@ -13,21 +12,10 @@ import { get, isDict } from "../../core/single_stage/python_support";
 import { ValueError } from "../../engine/errors";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
-import { listUserFiles } from "../../engine/user_files";
 import { toNumber } from "../../lib/python_json";
-import { setLutManager, setLutRouter } from "../services/lut_registry_ports";
 
 function notNeeded(): never {
   throw new Error("The registry browser tests do not use this function");
-}
-
-async function getAllLutFiles(): Promise<Map<string, string>> {
-  const paths = (await listUserFiles("lut-preset")).map(({ path }) => path);
-  return new Map(
-    paths
-      .filter((path) => path.endsWith(".npy") && !path.startsWith("lut-preset/_sync/"))
-      .map((path) => [path.slice("lut-preset/".length, -".npy".length).replaceAll("/", " - "), path]),
-  );
 }
 
 /** `_solver_vector` in `core/material_lut_synthesis.py`. */
@@ -56,14 +44,7 @@ export function createE2eRegistryRouter(): APIRouter {
   const router = new APIRouter("/registry");
 
   router.post("/connect", {}, () => {
-    setLutManager({
-      getAllLutFiles,
-      invalidatePresetCache: () => undefined, // `getAllLutFiles` has no cache.
-      isModelPackagePayload: notNeeded,
-      loadKeyedJsonFlatList: notNeeded,
-      loadKeyedPayload: notNeeded,
-    });
-    setLutRouter({ invalidateLutDetailsServiceCache: () => undefined }); // The LUT details are not ported yet.
+    // The LUT ports are connected by `api/ports_wiring.ts`, like in the normal site.
     setMaterialLutSynthesis({ loadMaterialParams: notNeeded, validateStageASolverParameters });
     return { ok: true };
   });
