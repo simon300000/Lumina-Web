@@ -9,13 +9,15 @@
 // Differences: NumPy's mmap is not available, so `mmapMode`/`mmap` load the whole array, which is writable;
 // `free_bytes` is always unknown (browsers do not report the free space of a volume); files are written under a
 // random name ending in .npy and are visible only once complete, instead of being renamed from .tmp.
-import { PreviewCacheStorageError } from "../core/errors";
+import { PreviewCacheShortWriteError, PreviewCacheStorageError } from "../core/errors";
 import { type NdArray, isNdArray } from "../core/ndarray";
 import {
   AttributeError, KeyError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
 } from "../engine/errors";
-import { getEngineId, newTempPath, openFileWriter, readFileBytes, removeFile } from "../engine/storage";
-import { type NpyArray, loadNpy, saveNpy } from "../lib/npy";
+import {
+  ShortWriteError, getEngineId, newTempPath, openFileWriter, readFileBytes, removeFile,
+} from "../engine/storage";
+import { type NpyArray, loadNpy, readNpyArrayHeader, readNpyMagic, saveNpy } from "../lib/npy";
 import { pyBool, pyGet, pyGetItem, pyInt, pyIntNumber, pyRepr, pyStr, pyStrip, pyTypeName } from "../lib/py_builtins";
 import type { SessionData, SessionStore } from "./session_store";
 import { getLogger } from "./structured_logging";
@@ -284,12 +286,15 @@ const nbytes = (array: NdArray) => array.data.byteLength;
 const WRITE_CHUNK_BYTES = 4 * 1024 * 1024;
 
 /**
- * `_storage_error_type`. Browsers report a full volume or quota as `StorageQuotaError` (errno 28). Python's
- * short-write rule (NumPy's "N requested and M written" text) needs a dedicated class from engine/storage.ts,
- * which does not exist yet; until then a short write is re-raised as the OSError it is.
+ * `_storage_error_type`. Browsers report a full volume or quota as `StorageQuotaError` (errno 28). NumPy's
+ * "N requested and M written" text is engine/storage.ts's `ShortWriteError`, which counts bytes (item size 1).
+ * The browser does not report free space, so a short write is never reclassified as a full volume.
  */
-function storageErrorType(error: OSError): typeof PreviewCacheStorageError | null {
-  return error.errno === 28 ? PreviewCacheStorageError : null;
+function storageErrorType(error: OSError, array: NdArray | null): typeof PreviewCacheStorageError | null {
+  if (error.errno === 28) return PreviewCacheStorageError;
+  if ((error.errno !== undefined && error.errno !== null) || array === null) return null;
+  if (!(error instanceof ShortWriteError) || error.written >= error.requested) return null;
+  return PreviewCacheShortWriteError;
 }
 
 /** `preview_cache_write`: classify a failed write. */
@@ -311,10 +316,11 @@ export async function previewCacheWrite<T>(
       free_bytes: "unknown",
       errno: error.errno ?? "unreported",
       winerror: null,
-      error_type: error.name,
+      // NumPy's short write is a plain OSError.
+      error_type: error instanceof ShortWriteError ? "OSError" : error.name,
       error_message: error.message,
     });
-    const storageError = storageErrorType(error);
+    const storageError = storageErrorType(error, array);
     if (storageError !== null) throw new storageError(fieldName, requestedBytes, null);
     throw error;
   }
@@ -373,14 +379,26 @@ async function writeNewArrayField(fieldName: string, array: NdArray, revision: n
 }
 
 /**
- * `np.load(path, allow_pickle=False)`. Object and pickled data are rejected.
- * Waiting for numerics: with `mmapMode`, NumPy reports object dtypes and short files with other texts
- * ("Array can't be memory-mapped: ...", "mmap length is greater than file size"); that needs the header
- * parser of lib/npy.ts. Reading the data part alone (one copy instead of two) needs it too.
+ * `np.load(path, mmap_mode=..., allow_pickle=False)`. Object and pickled data are rejected. With `mmapMode`, NumPy's
+ * `open_memmap` checks the header first and reports object dtypes and short files with its own texts; the data is
+ * then read like without it (the browser has no memory map).
  */
-async function loadArrayFile(path: unknown, _mmapMode: string | null): Promise<NdArray> {
-  return loadNpy(await readFileBytes(path as string)) as NdArray;
+async function loadArrayFile(path: unknown, mmapMode: string | null): Promise<NdArray> {
+  const bytes = await readFileBytes(path as string);
+  if (mmapMode !== null && bytes.length >= NPY_MAGIC.length && NPY_MAGIC.every((b, i) => bytes[i] === b)) {
+    const [major, minor] = readNpyMagic(bytes);
+    if (minor === 0 && major >= 1 && major <= 3) {
+      const header = readNpyArrayHeader(bytes, major as 1 | 2 | 3);
+      if (header.dtype.hasObject) throw new ValueError("Array can't be memory-mapped: Python objects in dtype.");
+      const size = header.shape.reduce((n, d) => n * d, 1);
+      if (header.dataOffset + size * header.dtype.itemsize > bytes.length) {
+        throw new ValueError("mmap length is greater than file size");
+      }
+    }
+  }
+  return loadNpy(bytes) as NdArray;
 }
+const NPY_MAGIC = [0x93, 0x4e, 0x55, 0x4d, 0x50, 0x59];
 
 interface Written {
   name: string;

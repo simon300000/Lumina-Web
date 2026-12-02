@@ -20,11 +20,10 @@
 // Exceptions to the description, decided here before any result was seen:
 // 1. Log lines: `artifact_dir` is the engine's directory instead of TEMP_DIR (both written as "<dir>"); an
 //    `error_type` of StorageQuotaError is compared as "OSError", because it is the browser's OSError(ENOSPC).
-// 2. Short writes (`waiting_short_write`): engine/storage.ts has no ShortWriteError yet, and the Web cannot tell a
-//    short write by its text. These cases run in their own test, which fails until the class exists. Their log
-//    `error_message` is not compared, because the browser's text is not NumPy's.
-// 3. replacement_history.ts imports ./selection_state, which is ported in another branch. Until that is merged,
-//    the history cases fail at the import. They are not skipped.
+// 2. Short writes (`waiting_short_write`): engine/storage.ts's ShortWriteError stands for NumPy's
+//    "N requested and M written" OSError. Their log `error_message` is not compared, because the browser's text
+//    is not NumPy's.
+// 3. (Resolved: selection_state is merged.)
 // 4. ColorChecker decoding, display conversion and JPEG encoding belong to the calibration module. Both sides use
 //    the same stubs (see the generator), so the resource cases test only registration, ownership, cleanup and
 //    errors. preview_dimensions (core/preview_sizing.py, rasterpipe) is replaced by the identity, which equals
@@ -78,8 +77,8 @@ vi.mock("../src/engine/storage", async (importOriginal) => {
       enospc: () => new StorageQuotaError(28, "No space left on device"),
       eio: () => new OSError(5, "Input/output error"),
       eacces: () => new PermissionError(13, "Permission denied"),
-      // What OpfsWriter.write throws when nothing was written.
-      short: () => new OSError("Failed to write file bytes"),
+      // What OpfsWriter.write throws when the volume stops taking bytes.
+      short: () => new actual.ShortWriteError(8, 7),
       plain: () => new OSError("storage backend disconnected"),
     })[kind]!();
   async function openFileWriter(path: string = actual.newTempPath()) {
@@ -300,7 +299,9 @@ class Describer {
     if (value instanceof Uint8Array) return { bytes: base64(value) };
     if (isNdArray(value)) {
       const ref = this.track(value.data, at);
-      return ref ?? { a: [value.dtype, [...value.shape], base64(value.data as ArrayBufferView)] };
+      // The generator describes arrays through np.ascontiguousarray, which makes a 0-d array 1-d.
+      const shape = value.shape.length === 0 ? [1] : [...value.shape];
+      return ref ?? { a: [value.dtype, shape, base64(value.data as ArrayBufferView)] };
     }
     if (Array.isArray(value)) {
       const ref = this.track(value, at);
@@ -774,7 +775,7 @@ describe("preview_cache_artifacts and preview_cache_memory", () => {
   }
 });
 
-describe("waiting: engine/storage.ts ShortWriteError (fails until it exists)", () => {
+describe("short writes (engine/storage.ts ShortWriteError)", () => {
   for (const name of reference.waiting_short_write) {
     test(name, async () => {
       await runCase(name, { ignoreLogMessage: true });
