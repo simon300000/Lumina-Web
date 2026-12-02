@@ -10,8 +10,8 @@
 // mesh owner before changing one of them.
 //
 // Not ported yet, and raising VectorNotPortedError instead: the dynamic material projection of replacements (and
-// the dynamic layer count of MaterialVectorMatcher), and the hue-aware matcher (hue_weight > 0). Replacement records
-// with a material archive still stop in rematchStaticVectorReplacementRecords (replacements.ts). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
+// the dynamic layer count of MaterialVectorMatcher), and the hue-aware matcher (hue_weight > 0).
+// `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
 import { ColorSystem } from "../../config/color_system.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
@@ -47,7 +47,9 @@ import { clipOcclusion, postprocessClippedShapes } from "./legacy_occlusion.ts";
 import { type LegacyProcessor, parseSvg } from "./legacy_parse.ts";
 import { isVectorHandledError } from "./legacy_normalize.ts";
 import { loadParseClipCacheArtifact } from "./parse_clip_cache.ts";
-import { normaliseVectorReplacementInput, rematchStaticVectorReplacementRecords } from "./replacements.ts";
+import {
+  normaliseVectorReplacementInput, rematchStaticVectorReplacementRecords, replacementSourceColorsToSolve,
+} from "./replacements.ts";
 import { ColorReplacementManager } from "../color_replacement.ts";
 
 /**
@@ -459,6 +461,8 @@ export class VectorProcessor implements LegacyProcessor {
     stageTimings.fill_dedup_s = 0.0;
     stageTimings.material_solve_s = 0.0;
     const matchStarted = now();
+    const replacementSources = replacementSourceColorsToSolve(colorReplacements, this);
+    if (replacementSources.length) await matcher.solve_for_fills!(replacementSources);
     const rematched = rematchStaticVectorReplacementRecords(colorReplacements, this);
     const { byMatched, bySource, legacy } = normaliseVectorReplacementInput(rematched);
     const dynamicReplacementProjection = Boolean((byMatched.size || bySource.size)
