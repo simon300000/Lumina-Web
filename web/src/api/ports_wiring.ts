@@ -13,9 +13,10 @@
  * compute tasks; the print photo decoder (`lib/pillow_open.ts`); the feedback LUT path and template loader; and the
  * LUT functions of `setResourceContributionDeps` (lutcore `utils/lut_manager`, and the parser and display functions
  * through `core/resource_contribution_wiring.ts`), and its material, LUT-sync and public-catalog functions (registry,
- * through `core/resource_contribution_registry_wiring.ts`; `measuredGradientPreview` is not ported yet); and the
+ * through `core/resource_contribution_registry_wiring.ts`; `measuredGradientPreview` from lutcore `material_runs`); and the
  * contribution connection for registry's download records (`setResourceContribution`); and the material solver's
- * archive loading for the material library (`setMaterialLutSynthesis`, lutcore `core/material_lut_synthesis`).
+ * archive loading and verification runs for the material library (`setMaterialLutSynthesis`, `setMaterialRuns`, lutcore
+ * `core/material_lut_synthesis` and `core/single_stage/material_runs`).
  */
 import { DEFAULT_SLICER_ID, SUPPORTED_SLICERS, listPrinterProfiles } from "../config/printers";
 import {
@@ -25,7 +26,8 @@ import { type DeviceProfile, loadMachineRegistry, resolveInstalledBedModel, reso
 import { setResourceContributionDeps } from "../core/resource_contribution_deps";
 import { registryContributionDeps } from "../core/resource_contribution_registry_wiring";
 import { loadMaterialParams, validateStageASolverParameters } from "../core/material_lut_synthesis";
-import { setMaterialLutSynthesis, setResourceContribution } from "../core/single_stage/material_ports";
+import { setMaterialLutSynthesis, setMaterialRuns, setResourceContribution } from "../core/single_stage/material_ports";
+import { materialRuns } from "../core/single_stage/material_runs";
 import { OSError } from "../engine/errors";
 import type { Image } from "../lib/pillow_image";
 import { loadFatcat } from "../wasm/fatcat";
@@ -140,9 +142,11 @@ export function wirePorts(): void {
     loadMaterialParams: (directoryName, { tree, materialsDir }) => loadMaterialParams(directoryName, { tree, materialsDir }),
     validateStageASolverParameters,
   });
+  setMaterialRuns(materialRuns);
   wireLutRegistry();
   setResourceContributionDeps({
     ...registryContributionDeps,
+    measuredGradientPreview: (archive) => materialRuns.measuredGradientPreview(archive),
     getLutPath: lutPath,
     // `get_all_lut_files()` is a dict: its items in the same order.
     getAllLutFiles: async () => [...(await (await lutManager()).getAllLutFiles())],

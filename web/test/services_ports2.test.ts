@@ -59,7 +59,7 @@ beforeAll(async () => {
 afterAll(() => setLogSink(() => undefined));
 
 describe("wirePorts()", () => {
-  it("connects everything main implements; preview_resources and measuredGradientPreview still fail clearly", () => {
+  it("connects everything main implements; preview_resources still fails clearly", () => {
     for (const name of ["listPrinterProfiles", "supportedSlicers", "defaultSlicerId", "loadMachineRegistry",
       "machineRegistryAssetExists", "resolveInstalledBedModel", "templates", "heightmapLoadAndValidate",
       "prepareBrowserPreview"] as const) {
@@ -75,7 +75,7 @@ describe("wirePorts()", () => {
       "readInstalledLutIndex", "safeIndexInstalledPath", "registryUrl", "isStaticCatalog", "snapshotActivity"] as const) {
       expect(typeof contributionDeps[name], name).toBe("function");
     }
-    expect(() => contributionDeps.measuredGradientPreview).toThrow(NotImplementedError);
+    expect(typeof contributionDeps.measuredGradientPreview).toBe("function");
   });
 
   it("injects the published registry.json and FatCat's PrusaSlicer picker asset index", () => {

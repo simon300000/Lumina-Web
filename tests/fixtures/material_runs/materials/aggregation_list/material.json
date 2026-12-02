@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.1",
+  "kind": "lumina_stage_a_material",
+  "verification_runs": [
+    {
+      "captured_at": "2026-03-04T05:00:00+00:00",
+      "params": {
+        "white_C0": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      }
+    }
+  ],
+  "aggregation": [
+    "raw"
+  ]
+}

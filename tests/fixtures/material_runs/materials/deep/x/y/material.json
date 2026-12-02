@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1",
+  "kind": "lumina_stage_a_material",
+  "verification_runs": [
+    {
+      "captured_at": "2026-03-04T08:00:00+08:00",
+      "params": {
+        "E": [
+          0.6,
+          0.1,
+          0.12
+        ],
+        "k": [
+          3.0,
+          5.0,
+          4.0
+        ],
+        "white_C0": [
+          0.85,
+          0.86,
+          0.95
+        ],
+        "black_C0": [
+          0.02,
+          0.025,
+          0.03
+        ]
+      },
+      "fit_summary": {
+        "colors": [
+          "x"
+        ],
+        "warnings": [],
+        "overall_validation": {
+          "mean_delta_e": 1.2,
+          "max_delta_e": 2.4,
+          "rmse_linear": 0.01,
+          "channel_rmse": [
+            0.01,
+            0.02,
+            0.03
+          ]
+        }
+      },
+      "material_summary": {
+        "estimated_rgb": [
+          200,
+          30,
+          40
+        ],
+        "layer_height_mm": 0.04
+      },
+      "source": {
+        "white_detected_orientation": "up",
+        "black_detected_orientation": "down",
+        "image_source": "raw"
+      }
+    }
+  ]
+}
