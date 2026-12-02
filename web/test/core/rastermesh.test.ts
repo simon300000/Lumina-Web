@@ -65,6 +65,9 @@
 // np.isclose() in validate_output gets Python floats, but `atol` is an np.float64 for large volumes
 //   (boundary.json, "isclose"). The Web call must use the same type: number or Float64Array.
 //
+// A 1600 x 1600 image (large.json), written before its first Web run: S06 and S07 are E, like the small
+//   cases. Both sides make the input with the same integer formulas; only digests of outputs are in Git.
+//
 // S08 (s08.json), written before its port. Meshes, face colors, names, the order of the scene, preview
 //   colors, loop data and flags are E, like S07. Its helpers are compared on their own. S08 runs on
 //   upstream's S07 input, so S07 is tested again. Errors that S08 logs and skips must be skipped the same way.

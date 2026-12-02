@@ -1,0 +1,647 @@
+{
+ "cases": {
+  "double": {
+   "s06": {
+    "full_matrix": {
+     "dtype": "int64",
+     "shape": [
+      11,
+      1600,
+      1600
+     ],
+     "sha256": "394a2d3406b809cbfc728c3ba3c3e04e8de5a596f51f5d16a8bf403a7fa9dc6d"
+    },
+    "voxel_z_edges": {
+     "dtype": "int64",
+     "shape": [
+      12
+     ],
+     "sha256": "46b59d4f8159d482f411d7d12eead9a30d3a4983837f0d86192542183dda571c",
+     "array": "46b59d4f8159d482"
+    },
+    "backing_metadata": {
+     "backing_color_id": 0,
+     "backing_z_range": [
+      5,
+      19
+     ],
+     "backing_z_min_map": {
+      "dtype": "int64",
+      "shape": [
+       1600,
+       1600
+      ],
+      "sha256": "571a07c2564ff9515fb7a4ecba7cfd4a94ffb3781520958dca48995763e44957"
+     },
+     "backing_z_max_map": {
+      "dtype": "int64",
+      "shape": [
+       1600,
+       1600
+      ],
+      "sha256": "9c16e8fa6b23853c4828e02aab3ebaf2e1537ba4210d2def5974d1c0d30ba518"
+     },
+     "voxel_z_edges": {
+      "dtype": "int64",
+      "shape": [
+       12
+      ],
+      "sha256": "46b59d4f8159d482f411d7d12eead9a30d3a4983837f0d86192542183dda571c",
+      "array": "46b59d4f8159d482"
+     }
+    },
+    "total_layers": 25,
+    "heightmap_stats": null,
+    "structure_mode": "双面",
+    "spacer_thick": 1.2,
+    "layer_height_mm": 0.08,
+    "bambu_base_height_mm": 1.2,
+    "bambu_color_height_mm": 0.4,
+    "bambu_face_orientation": "double",
+    "enable_base_layer_height_modifier": true
+   },
+   "s07": {
+    "scene": [
+     {
+      "name": "White",
+      "mesh": {
+       "vertices": {
+        "dtype": "float64",
+        "shape": [
+         57619,
+         3
+        ],
+        "sha256": "9a46927e3606af2bf6a174747cc4fd75b1a3c373eceeae2bac15d50a5f1d54df"
+       },
+       "faces": {
+        "dtype": "int64",
+        "shape": [
+         107166,
+         3
+        ],
+        "sha256": "deab81c6c0ae81de4c1ee4e043d3f74b5a69d2536b303831cf683655a2f961c3"
+       },
+       "metadata": {
+        "layered_mesh_stats": {
+         "source_voxel_count": 33936835,
+         "component_count": 2019,
+         "exposed_unit_face_count": 12215794,
+         "merged_patch_count": 40527,
+         "component_chunk_count": 150,
+         "peak_component_patch_count": 11155,
+         "vertex_count": 57619,
+         "face_count": 107166,
+         "lattice_float32_bytes": 1977420,
+         "materialized_bytes": 3954840,
+         "source_contact_edge_pair_count": 122760,
+         "source_contact_point_pair_count": 238878,
+         "source_contact_normalized_edge_count": 0
+        },
+        "integer_topology_scale": 2,
+        "raster_surface_stats": {
+         "patch_count": 40527,
+         "lattice_patch_count": 40527,
+         "boundary_rasterized": false,
+         "boundary_enabled": false,
+         "material_dilation_applied": false
+        },
+        "name": "White"
+       },
+       "ranges": {
+        "dtype": "int64",
+        "shape": [
+         2019,
+         4
+        ],
+        "sha256": "3fc124df741f994721d63fa726082df7896ba7683f18ddd9a7dcd6648a25ea29"
+       },
+       "conditional": true
+      },
+      "face_color": [
+       0,
+       20,
+       30,
+       255
+      ]
+     },
+     {
+      "name": "Red",
+      "mesh": {
+       "vertices": {
+        "dtype": "float64",
+        "shape": [
+         52852,
+         3
+        ],
+        "sha256": "c72184ee7899c0676a79914058bf392038c4f7c1c0671a8e375c10a1dfefa18d"
+       },
+       "faces": {
+        "dtype": "int64",
+        "shape": [
+         95592,
+         3
+        ],
+        "sha256": "52f9bb355de0ceb71ef9d6fe9904aaa6335ead8db8713cc9c1bd0e669650a46d"
+       },
+       "metadata": {
+        "layered_mesh_stats": {
+         "source_voxel_count": 4825776,
+         "component_count": 2528,
+         "exposed_unit_face_count": 10119248,
+         "merged_patch_count": 37184,
+         "component_chunk_count": 149,
+         "peak_component_patch_count": 384,
+         "vertex_count": 52852,
+         "face_count": 95592,
+         "lattice_float32_bytes": 1781328,
+         "materialized_bytes": 3562656,
+         "source_contact_edge_pair_count": 123032,
+         "source_contact_point_pair_count": 238878,
+         "source_contact_normalized_edge_count": 0
+        },
+        "integer_topology_scale": 2,
+        "raster_surface_stats": {
+         "patch_count": 37184,
+         "lattice_patch_count": 37184,
+         "boundary_rasterized": false,
+         "boundary_enabled": false,
+         "material_dilation_applied": false
+        },
+        "name": "Red"
+       },
+       "ranges": {
+        "dtype": "int64",
+        "shape": [
+         2528,
+         4
+        ],
+        "sha256": "e8eec2ad1f8a9a50655764cbd88a57ba84e27fce4a9cef3ebfe0d8a1b91513c4"
+       },
+       "conditional": true
+      },
+      "face_color": [
+       10,
+       20,
+       30,
+       255
+      ]
+     },
+     {
+      "name": "Yellow",
+      "mesh": {
+       "vertices": {
+        "dtype": "float64",
+        "shape": [
+         50864,
+         3
+        ],
+        "sha256": "cbf9f1632d0cf576a7e3604f80190daa16e664d349633b757dfa8725d4cc689f"
+       },
+       "faces": {
+        "dtype": "int64",
+        "shape": [
+         91600,
+         3
+        ],
+        "sha256": "71d4e0c4b30a0184f4d01b8473a500bc718d340d8b849dee1026b1dcd862dd87"
+       },
+       "metadata": {
+        "layered_mesh_stats": {
+         "source_voxel_count": 4844682,
+         "component_count": 2532,
+         "exposed_unit_face_count": 10157340,
+         "merged_patch_count": 35864,
+         "component_chunk_count": 149,
+         "peak_component_patch_count": 384,
+         "vertex_count": 50864,
+         "face_count": 91600,
+         "lattice_float32_bytes": 1709568,
+         "materialized_bytes": 3419136,
+         "source_contact_edge_pair_count": 123044,
+         "source_contact_point_pair_count": 238878,
+         "source_contact_normalized_edge_count": 0
+        },
+        "integer_topology_scale": 2,
+        "raster_surface_stats": {
+         "patch_count": 35864,
+         "lattice_patch_count": 35864,
+         "boundary_rasterized": false,
+         "boundary_enabled": false,
+         "material_dilation_applied": false
+        },
+        "name": "Yellow"
+       },
+       "ranges": {
+        "dtype": "int64",
+        "shape": [
+         2532,
+         4
+        ],
+        "sha256": "a0937e13889b735703d721d811ef158cf3d4aa763fb81a2bd68327676f7dd991"
+       },
+       "conditional": true
+      },
+      "face_color": [
+       20,
+       20,
+       30,
+       255
+      ]
+     },
+     {
+      "name": "Blue",
+      "mesh": {
+       "vertices": {
+        "dtype": "float64",
+        "shape": [
+         53180,
+         3
+        ],
+        "sha256": "1632c7a7c9a2b86437cf4627685a09df0c8c075f4d2ee190a0454abbc85014f3"
+       },
+       "faces": {
+        "dtype": "int64",
+        "shape": [
+         96296,
+         3
+        ],
+        "sha256": "4f354f04f29cf9015f84eda9211ae874d32df9a84e55b1a4f60486d56ff56792"
+       },
+       "metadata": {
+        "layered_mesh_stats": {
+         "source_voxel_count": 4876482,
+         "component_count": 2516,
+         "exposed_unit_face_count": 10223064,
+         "merged_patch_count": 37408,
+         "component_chunk_count": 149,
+         "peak_component_patch_count": 384,
+         "vertex_count": 53180,
+         "face_count": 96296,
+         "lattice_float32_bytes": 1793712,
+         "materialized_bytes": 3587424,
+         "source_contact_edge_pair_count": 123048,
+         "source_contact_point_pair_count": 238878,
+         "source_contact_normalized_edge_count": 0
+        },
+        "integer_topology_scale": 2,
+        "raster_surface_stats": {
+         "patch_count": 37408,
+         "lattice_patch_count": 37408,
+         "boundary_rasterized": false,
+         "boundary_enabled": false,
+         "material_dilation_applied": false
+        },
+        "name": "Blue"
+       },
+       "ranges": {
+        "dtype": "int64",
+        "shape": [
+         2516,
+         4
+        ],
+        "sha256": "8defdd7f59c8971a2164fed76da7269189323d9c7b1e80ff90689d3c8db7bd2d"
+       },
+       "conditional": true
+      },
+      "face_color": [
+       30,
+       20,
+       30,
+       255
+      ]
+     }
+    ],
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "transform": {
+     "dtype": "float64",
+     "shape": [
+      4,
+      4
+     ],
+     "sha256": "92f32303b7cb6b8520b64a1cc3b5b5d820b13a2fe48ca7d5e1a021ff59e873c2",
+     "array": "92f32303b7cb6b85"
+    }
+   }
+  },
+  "relief": {
+   "s06": {
+    "full_matrix": {
+     "dtype": "int64",
+     "shape": [
+      25,
+      1600,
+      1600
+     ],
+     "sha256": "3d8ece53e484b118a7388c4fe5d748a899debf2108d3a39de319e3cd2b763287"
+    },
+    "voxel_z_edges": null,
+    "backing_metadata": {
+     "backing_color_id": 0,
+     "backing_z_range": [
+      0,
+      19
+     ],
+     "backing_z_min_map": {
+      "dtype": "int64",
+      "shape": [
+       1600,
+       1600
+      ],
+      "sha256": "edd06cbc971268e529430c14b8797a95b9a3e2fcdd349e81ca13dbf6569fac05"
+     },
+     "backing_z_max_map": {
+      "dtype": "int64",
+      "shape": [
+       1600,
+       1600
+      ],
+      "sha256": "e491637e75a5e2c7f16a7b8547c9bdb21e6a1dfeeb9be342be0f063637f2679e"
+     },
+     "is_relief": true,
+     "max_height_mm": 2.0
+    },
+    "total_layers": 25,
+    "heightmap_stats": null,
+    "structure_mode": "双面",
+    "spacer_thick": 1.2,
+    "layer_height_mm": 0.08,
+    "bambu_base_height_mm": 1.2,
+    "bambu_color_height_mm": 0.4,
+    "bambu_face_orientation": "up",
+    "enable_base_layer_height_modifier": false
+   },
+   "s07": {
+    "scene": [
+     {
+      "name": "White",
+      "mesh": {
+       "vertices": {
+        "dtype": "float64",
+        "shape": [
+         67287,
+         3
+        ],
+        "sha256": "97f4cc4e4cbcc5f04f60abb53d01b12448546fa903cda598e19a6b9beee79f0d"
+       },
+       "faces": {
+        "dtype": "int64",
+        "shape": [
+         130774,
+         3
+        ],
+        "sha256": "5e11cbf7811713d5f82987994466653ba0ec9fa636d63fe162d205e6609ae965"
+       },
+       "metadata": {
+        "layered_mesh_stats": {
+         "source_voxel_count": 21290693,
+         "component_count": 1494,
+         "exposed_unit_face_count": 8193452,
+         "merged_patch_count": 45131,
+         "component_chunk_count": 221,
+         "peak_component_patch_count": 32739,
+         "vertex_count": 67287,
+         "face_count": 130774,
+         "lattice_float32_bytes": 2376732,
+         "materialized_bytes": 4753464,
+         "source_contact_edge_pair_count": 32688,
+         "source_contact_point_pair_count": 61856,
+         "source_contact_normalized_edge_count": 3220
+        },
+        "integer_topology_scale": 2,
+        "raster_surface_stats": {
+         "patch_count": 45131,
+         "lattice_patch_count": 45131,
+         "boundary_rasterized": false,
+         "boundary_enabled": false,
+         "material_dilation_applied": false
+        },
+        "name": "White"
+       },
+       "ranges": {
+        "dtype": "int64",
+        "shape": [
+         1494,
+         4
+        ],
+        "sha256": "382c87072bc6145e51ad9eec24d7ca64182c81bc8df05ec618ff5da1446d32cb"
+       },
+       "conditional": true
+      },
+      "face_color": [
+       0,
+       20,
+       30,
+       255
+      ]
+     },
+     {
+      "name": "Red",
+      "mesh": {
+       "vertices": {
+        "dtype": "float64",
+        "shape": [
+         53462,
+         3
+        ],
+        "sha256": "baca43b2ff6b08663be4f1a5044e44d7d3f0f9b8c5520e83309bfa4e70419d9b"
+       },
+       "faces": {
+        "dtype": "int64",
+        "shape": [
+         88328,
+         3
+        ],
+        "sha256": "5ebfaf69685fad4df0db2b4fe7bfec1c81519b532c795ccbca5860538f239658"
+       },
+       "metadata": {
+        "layered_mesh_stats": {
+         "source_voxel_count": 2412888,
+         "component_count": 4649,
+         "exposed_unit_face_count": 5264594,
+         "merged_patch_count": 38762,
+         "component_chunk_count": 623,
+         "peak_component_patch_count": 148,
+         "vertex_count": 53462,
+         "face_count": 88328,
+         "lattice_float32_bytes": 1701480,
+         "materialized_bytes": 3402960,
+         "source_contact_edge_pair_count": 61991,
+         "source_contact_point_pair_count": 115785,
+         "source_contact_normalized_edge_count": 0
+        },
+        "integer_topology_scale": 2,
+        "raster_surface_stats": {
+         "patch_count": 38762,
+         "lattice_patch_count": 38762,
+         "boundary_rasterized": false,
+         "boundary_enabled": false,
+         "material_dilation_applied": false
+        },
+        "name": "Red"
+       },
+       "ranges": {
+        "dtype": "int64",
+        "shape": [
+         4649,
+         4
+        ],
+        "sha256": "1d0526cdfb0de0c1d82122d1e0ab58b5535e5701e23460d38bd2a0f37d334013"
+       },
+       "conditional": true
+      },
+      "face_color": [
+       10,
+       20,
+       30,
+       255
+      ]
+     },
+     {
+      "name": "Yellow",
+      "mesh": {
+       "vertices": {
+        "dtype": "float64",
+        "shape": [
+         52638,
+         3
+        ],
+        "sha256": "5e4da63bbfd1c41733bd694dc55f5158a31c2e4208ee62ab4a7f8e69e9114ea5"
+       },
+       "faces": {
+        "dtype": "int64",
+        "shape": [
+         86644,
+         3
+        ],
+        "sha256": "8ac11b3a77a4beec298730ed3ed537bfaa57b196b685b7f1b069890ce32cc25a"
+       },
+       "metadata": {
+        "layered_mesh_stats": {
+         "source_voxel_count": 2422341,
+         "component_count": 4658,
+         "exposed_unit_face_count": 5284680,
+         "merged_patch_count": 38218,
+         "component_chunk_count": 623,
+         "peak_component_patch_count": 148,
+         "vertex_count": 52638,
+         "face_count": 86644,
+         "lattice_float32_bytes": 1671384,
+         "materialized_bytes": 3342768,
+         "source_contact_edge_pair_count": 62008,
+         "source_contact_point_pair_count": 115796,
+         "source_contact_normalized_edge_count": 0
+        },
+        "integer_topology_scale": 2,
+        "raster_surface_stats": {
+         "patch_count": 38218,
+         "lattice_patch_count": 38218,
+         "boundary_rasterized": false,
+         "boundary_enabled": false,
+         "material_dilation_applied": false
+        },
+        "name": "Yellow"
+       },
+       "ranges": {
+        "dtype": "int64",
+        "shape": [
+         4658,
+         4
+        ],
+        "sha256": "cf25b6175de0f871ef7321d6b1dc0aad02472334d8fea1b1b9e02c71b9262e9f"
+       },
+       "conditional": true
+      },
+      "face_color": [
+       20,
+       20,
+       30,
+       255
+      ]
+     },
+     {
+      "name": "Blue",
+      "mesh": {
+       "vertices": {
+        "dtype": "float64",
+        "shape": [
+         53944,
+         3
+        ],
+        "sha256": "b192071ba5800bd398925dae10c651facdbd00816e2aada3ae4b4b422dbd0bda"
+       },
+       "faces": {
+        "dtype": "int64",
+        "shape": [
+         89176,
+         3
+        ],
+        "sha256": "e2aaf089b94704fa3580bf4b15f4573039fd060582870597dc8e47e9ea9cfefa"
+       },
+       "metadata": {
+        "layered_mesh_stats": {
+         "source_voxel_count": 2438241,
+         "component_count": 4678,
+         "exposed_unit_face_count": 5319240,
+         "merged_patch_count": 39104,
+         "component_chunk_count": 623,
+         "peak_component_patch_count": 148,
+         "vertex_count": 53944,
+         "face_count": 89176,
+         "lattice_float32_bytes": 1717440,
+         "materialized_bytes": 3434880,
+         "source_contact_edge_pair_count": 62020,
+         "source_contact_point_pair_count": 115792,
+         "source_contact_normalized_edge_count": 0
+        },
+        "integer_topology_scale": 2,
+        "raster_surface_stats": {
+         "patch_count": 39104,
+         "lattice_patch_count": 39104,
+         "boundary_rasterized": false,
+         "boundary_enabled": false,
+         "material_dilation_applied": false
+        },
+        "name": "Blue"
+       },
+       "ranges": {
+        "dtype": "int64",
+        "shape": [
+         4678,
+         4
+        ],
+        "sha256": "2f180df40b5c7ff970d1b15d5db9eb792048f0c318e00c5dac6e79dcda6e27d7"
+       },
+       "conditional": true
+      },
+      "face_color": [
+       30,
+       20,
+       30,
+       255
+      ]
+     }
+    ],
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "transform": {
+     "dtype": "float64",
+     "shape": [
+      4,
+      4
+     ],
+     "sha256": "92f32303b7cb6b8520b64a1cc3b5b5d820b13a2fe48ca7d5e1a021ff59e873c2",
+     "array": "92f32303b7cb6b85"
+    }
+   }
+  }
+ }
+}
