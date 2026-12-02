@@ -159,8 +159,9 @@ def local(text: str) -> str:
     """Upstream stores resolved absolute paths. Keep them relative to the library, like the paths of the Web
     library ("lut-preset/..."), so that no local folder ends up in the fixture."""
     prefix = json.dumps(str(OUT) + "/", ensure_ascii=False)[1:-1]
-    assert "/Users/" not in text.replace(prefix, ""), "an absolute path is left"
-    return text.replace(prefix, "")
+    result = text.replace(prefix, "")
+    assert "/Users/" not in result and "/private/" not in result, "an absolute path is left"
+    return result
 
 
 def attempt(function: Callable[[], Any]) -> Any:
@@ -191,4 +192,6 @@ save_json(OUT / "expected.json", {
                                                  ("x", "BIQU.npy", 1296, None), ("x", "a.npy", 32, "bw"), ("x", "a.npy", 0, None),
                                                  ("x", "a.npy", 7, "merged"), ("İx", "a.json", 2, "cmyw")]],
 })
+written = (OUT / "expected.json").read_text(encoding="utf-8")
+assert "/Users/" not in written and "/private/" not in written, "a local path was written"
 print(len(files), "LUTs,", len(loads), "files")
