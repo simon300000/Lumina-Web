@@ -2,13 +2,11 @@
 // Ported from Lumina-Layers (Lumina Studio) core/material_color_solver.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Material colour solver: the Beer-Lambert model of printed layers. This file has the basic part: the constants,
+// Material colour solver: the Beer-Lambert model of printed layers. First the basic part (the constants,
 // MaterialParams, the sRGB/linear conversions, rgb_to_lab, the forward models, predict_material_recipe_srgb,
-// find_white_material_index and forward_batch_model.
-//
-// Not ported yet (they come next, in this file): the beam search and MITM solvers (solve_image_colors,
-// solve_image_colors_optimal), map_pixels_to_materials, suggest_colors_for_target and
-// ensure_not_worse_than_smaller_N.
+// find_white_material_index and forward_batch_model), then the solvers: beam search (solve_image_colors), the MITM
+// solver (solve_image_colors_optimal), map_pixels_to_materials, suggest_colors_for_target and
+// ensure_not_worse_than_smaller_N. Functions that need OpenCV take it as their first argument.
 //
 // Arrays: a NumPy (..., 3) array is a flat array of its values in C order. Vectors of three values are Float64Array
 // (linear RGB, k) or Uint8Array (sRGB). Math.pow and Math.exp are used where NumPy calls libm's pow and exp; they can
