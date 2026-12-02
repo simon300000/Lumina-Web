@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_large_format.py",
+ "source": "SVG files of tests/fixtures/common (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 3491,
+   "sha256": "78bfe65710ab13abb728141c763f4bcbbee5dbec94ff403703673d89ed6302b9"
+  }
+ }
+}
