@@ -8,7 +8,6 @@
  * Upstream uses threads that share the voxels. Here, compute Workers share them in a SharedArrayBuffer.
  * The engine limits the threads, in place of upstream's CPU detection and environment variables.
  *
- * Unfinished: the scene is a plain list until the shared `Trimesh`, `Scene` and export parts are in main.
  */
 
 import { getLogger } from "../../api/structured_logging.ts";
@@ -17,12 +16,13 @@ import {
 } from "../../engine/errors.ts";
 import { readFileBytes } from "../../engine/storage.ts";
 import { type TaskContext, transferResult } from "../../engine/tasks.ts";
-import { pyInt } from "../../lib/py_builtins.ts";
 import { pyJsonLoads, toNumber } from "../../lib/python_json.ts";
+import { Scene, Trimesh } from "../../lib/trimesh.ts";
 import type { NumberArray } from "../../lib/types.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
 import { type Geometry, Polygon, initGeos } from "../../wasm/geos.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh } from "../layered_meshing.ts";
+import { setMeshExportPartRanges } from "../mesh_export_parts.ts";
 import {
   type BaseMesher, HighFidelityMesher, type MesherConfig, type ModelingMode, getMesher,
 } from "../mesh_generators.ts";
@@ -36,13 +36,6 @@ const GRID_BYTES_PER_VOXEL = 10;
 const BYTES_PER_FACE_RUN = 512;
 
 type Rgba = readonly number[];
-
-/** A geometry of the scene. `name` is unique; `mesh.metadata.name` is the slot name. */
-export interface SceneMesh {
-  name: string;
-  mesh: SurfaceMesh;
-  faceColor: Rgba;
-}
 
 export interface MeshContext {
   full_matrix: NdArray<NumberArray>;
@@ -59,7 +52,7 @@ export interface MeshContext {
   disable_material_dilation?: boolean;
   _bench_enabled?: boolean;
   // Results
-  scene?: SceneMesh[];
+  scene?: Scene;
   valid_slot_names?: string[];
   /** Row-major 4x4 matrix from pixels and layers to mm. */
   transform?: Float64Array;
@@ -269,26 +262,23 @@ export async function loadBoundaryGeometry(path: string | null | undefined): Pro
   return geometry;
 }
 
-/** `trimesh.util.unique_name()`. */
-export function uniqueName(start: string, contains: ReadonlySet<string>): string {
-  if (start !== "" && !contains.has(start)) return start;
-  let increment = 0n;
-  let prefix = start === "" ? "geometry" : start;
-  const split = start.lastIndexOf("_");
-  if (split >= 0) {
-    try {
-      increment = pyInt(start.slice(split + 1), 10);
-      prefix = start.slice(0, split);
-    } catch (error) {
-      // trimesh ignores every error here. Text can only raise this one.
-      if (!(error instanceof ValueError)) throw error;
-    }
+/** Rows of four values. */
+function* rowsOfFour(values: Float64Array): Generator<Float64Array> {
+  for (let at = 0; at < values.length; at += 4) yield values.subarray(at, at + 4);
+}
+
+/**
+ * The `Trimesh` of a mesh from the builder, with its export parts. It uses the arrays of `surface` (and its
+ * metadata) without copying them. The array of ranges is not needed afterwards.
+ */
+export function toTrimesh(surface: SurfaceMesh): Trimesh {
+  const mesh = new Trimesh(surface.vertices, surface.faces, surface.metadata);
+  if (surface.exportPartRanges.length > 0) {
+    setMeshExportPartRanges(mesh, rowsOfFour(surface.exportPartRanges), {
+      onlyWhenCombinedUnsafe: surface.exportPartsOnlyWhenUnsafe,
+    });
   }
-  for (let index = increment + 1n; index < 2n + increment + BigInt(contains.size); index++) {
-    const name = `${prefix}_${index}`;
-    if (!contains.has(name)) return name;
-  }
-  throw new ValueError("Unable to establish unique name!");
+  return mesh;
 }
 
 /**
@@ -298,7 +288,7 @@ export function uniqueName(start: string, contains: ReadonlySet<string>): string
  * determinant, which this does not.
  */
 export function applyDiagonalTransform(
-  vertices: Float64Array, scales: readonly [number, number, number], offsets: readonly [number, number, number],
+  vertices: Float64Array | Float32Array, scales: readonly [number, number, number], offsets: readonly [number, number, number],
 ): void {
   // Every other element of the matrix minus the identity is 0.
   const changes = [0, ...scales.map((scale) => scale - 1), ...offsets];
@@ -350,7 +340,7 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
 
   const threads = options.mesher ? 1 : context?.threads ?? 1;
   const { workers, limit } = planWorkers(volume, slotNames.length, threads, context?.availableBytes ?? null);
-  const scene: SceneMesh[] = [];
+  const scene = new Scene();
   const validSlotNames: string[] = [];
   const errors = new Map<number, Error>();
   let computeSeconds = 0;
@@ -403,18 +393,19 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
       throw new ValueError("Material mesh generation failed; refusing partial model export", { cause: failed[0][1] });
     }
 
-    const names = new Set<string>();
-    meshes.forEach((mesh, materialId) => {
-      if (mesh === null) return;
+    const added: SurfaceMesh[] = [];
+    meshes.forEach((surface, materialId) => {
+      if (surface === null) return;
       const applyStart = performance.now();
       const slotName = slotNames[materialId];
-      applyDiagonalTransform(mesh.vertices, [pixelScale, pixelScale, layerHeightMm], [0, 0, 0]);
-      mesh.metadata.name = slotName;
-      const name = uniqueName(slotName, names);
-      names.add(name);
+      applyDiagonalTransform(surface.vertices, [pixelScale, pixelScale, layerHeightMm], [0, 0, 0]);
+      const mesh = toTrimesh(surface);
       const colors = ctx.preview_colors;
-      const faceColor = colors instanceof Map ? colors.get(materialId) : (colors as Record<number, Rgba>)[materialId];
-      scene.push({ name, mesh, faceColor: faceColor! });
+      mesh.visual.faceColors = (colors instanceof Map ? colors.get(materialId)
+        : (colors as Record<number, Rgba>)[materialId])!;
+      mesh.metadata.name = slotName;
+      scene.addGeometry(mesh, slotName, slotName);
+      added.push(surface);
       validSlotNames.push(slotName);
       applySeconds += (performance.now() - applyStart) / 1000;
       if (slotNames.length <= 8) {
@@ -427,7 +418,8 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
         });
       }
     });
-    for (const { mesh } of scene) arrays.keep(mesh.vertices, mesh.faces, mesh.exportPartRanges);
+    // Only the vertices and faces of the scene stay in use.
+    for (const surface of added) arrays.keep(surface.vertices, surface.faces);
     if (boundaryMask !== null) arrays.keep(boundaryMask.data);
   } finally {
     arrays.releaseAll();

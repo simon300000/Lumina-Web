@@ -86,7 +86,7 @@ export function staticFiles(versioned: boolean): Map<string, StaticFile> {
     const path = entry.to.startsWith("/data/") ? entry.to.slice(1) : "";
     // `/data/a/b.json` becomes `/data/<version>/a/b.json`.
     const url = path ? `/data/_/${path.slice("data/".length)}` : entry.to;
-    add(join(UPSTREAM_DIR, entry.from), path, versioned || !path ? url : entry.to, entry.extensions);
+    add(join(UPSTREAM_DIR, entry.from), path, versioned || !path ? url : entry.to, entry.extensions, entry.onDemand);
   }
   for (const directory of [WASM_DIR, ...(process.env.LUMINA_E2E === "1" ? [E2E_WASM_DIR] : [])]) {
     if (!existsSync(directory)) continue;
