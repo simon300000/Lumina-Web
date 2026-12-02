@@ -2,10 +2,14 @@
 // Ported from Lumina-Layers (Lumina Studio) core/pipeline/s05_preview_generation.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Only _calculate_loop_position and _calculate_loop_info so far. run() and _draw_loop_on_preview need
-// preview_color_utils, which is not ported yet, so S05 is not complete.
-
+import { getLogger } from "../../api/structured_logging";
+import { KeyError, ValueError } from "../../engine/errors";
+import { Image } from "../../lib/pillow_image";
 import { pyIntNumber } from "../../lib/py_builtins";
+import { keychainLoopFootprint } from "../geometry_utils";
+import { drawKeychainFootprint } from "./p06_bed_rendering";
+import { asUint8Image, toImage } from "./pipeline_context";
+import { buildMaterialPreviewWarningExtra, resolveMaterialPreview } from "./preview_color_utils";
 import { argsort, negative, unique } from "../../lib/np_sort";
 import type { ImageArray, TypedArray } from "../../lib/types";
 import { LoopProfile, solveRasterLoop } from "../keychain_attachment";
@@ -152,4 +156,102 @@ export function calculateLoopInfo({
     color_id: colorId,
     angle_deg: angleDeg,
   };
+}
+
+const log = getLogger("core.pipeline.s05_preview_generation");
+
+function required(ctx: Record<string, any>, key: string): any {
+  if (!(key in ctx)) throw new KeyError(key);
+  return ctx[key];
+}
+
+/** Draws the loop on the RGBA preview with its resolved colour, or the colour of its material. */
+function drawLoopOnPreview(
+  previewRgba: ImageArray,
+  loopInfo: Record<string, any>,
+  colorConf: Record<string, any>,
+  pixelScale: number,
+): ImageArray {
+  const preview = Image.fromArray(previewRgba);
+  let rgba = loopInfo.color_rgba;
+  if (rgba === null || rgba === undefined) {
+    const resolution = resolveMaterialPreview({
+      materialId: loopInfo.color_id, slotNames: colorConf.slots, previewColors: colorConf.preview, colorConf,
+    });
+    if (!resolution.isResolved) throw new ValueError("Loop material preview color is unavailable for drawing");
+    rgba = resolution.rgba;
+  }
+  const footprint = keychainLoopFootprint(
+    loopInfo.width_mm, loopInfo.length_mm, loopInfo.hole_dia_mm, loopInfo.attach_x_mm, loopInfo.attach_y_mm,
+    loopInfo.angle_deg ?? 0.0,
+  );
+  drawKeychainFootprint(preview, footprint, [0, preview.height], 1 / pixelScale, rgba);
+  return preview.toUint8Array();
+}
+
+/** S05: the 2D preview, with the keychain loop if one is wanted. Call initGeos() first when it is. */
+export function run(ctx: Record<string, any>): Record<string, any> {
+  const started = performance.now();
+  const matchedRgb = required(ctx, "matched_rgb");
+  const maskSolid: ImageArray = toImage(required(ctx, "mask_solid"));
+  const targetW: number = required(ctx, "target_w");
+  const targetH: number = required(ctx, "target_h");
+  const pixelScale: number = required(ctx, "pixel_scale");
+  const colorConf = required(ctx, "color_conf");
+
+  // preview_rgba[mask_solid, :3] = matched_rgb[mask_solid]; the assignment converts to uint8.
+  const source = asUint8Image(matchedRgb).data;
+  let previewRgba: ImageArray = { data: new Uint8Array(targetH * targetW * 4), height: targetH, width: targetW, channels: 4 };
+  for (let i = 0; i < maskSolid.data.length; i++) {
+    if (!maskSolid.data[i]) continue;
+    previewRgba.data.set(source.subarray(i * 3, i * 3 + 3), i * 4);
+    previewRgba.data[i * 4 + 3] = 255;
+  }
+
+  let loopInfo: Record<string, any> | null = null;
+  const addLoop = ctx.add_loop ?? false;
+  if (addLoop) {
+    loopInfo = calculateLoopInfo({
+      loopPos: ctx.loop_pos ?? null,
+      loopWidth: ctx.loop_width ?? 5.0,
+      loopLength: ctx.loop_length ?? 10.0,
+      loopHole: ctx.loop_hole ?? 3.0,
+      maskSolid,
+      materialMatrix: required(ctx, "material_matrix"),
+      targetW, targetH, pixelScale,
+      angleDeg: ctx.loop_angle ?? 0.0,
+      offsetX: ctx.loop_offset_x ?? 0.0,
+      offsetY: ctx.loop_offset_y ?? 0.0,
+      positionPreset: ctx.loop_position_preset || "top-center",
+      backingMask: ctx.backing_mask ? toImage(ctx.backing_mask) : null,
+    }) as Record<string, any> | null;
+    if (loopInfo) {
+      const slotNames = ctx.slot_names;
+      const previewColors = ctx.preview_colors;
+      const resolution = resolveMaterialPreview({ materialId: loopInfo.color_id, slotNames, previewColors, colorConf });
+      if (!resolution.isResolved) {
+        log.warning("Loop material preview metadata is unresolved", buildMaterialPreviewWarningExtra(resolution, {
+          slotNames, previewColors, colorConf, materialSource: ctx.material_source ?? "lut",
+        }));
+        throw new ValueError("Loop material identity or preview color is unavailable");
+      }
+      loopInfo.material_name = resolution.material_name;
+      loopInfo.color_rgba = [...resolution.rgba!];
+      loopInfo.color_source = resolution.source;
+      previewRgba = drawLoopOnPreview(previewRgba, loopInfo, colorConf, pixelScale);
+    }
+  }
+
+  ctx.preview_rgba = previewRgba;
+  ctx.preview_img = Image.fromArray(previewRgba);
+  ctx.loop_info = loopInfo;
+  const elapsed = (performance.now() - started) / 1000;
+  const timings = ctx._hifi_timings ?? {};
+  timings.preview_gen_s = elapsed;
+  ctx._hifi_timings = timings;
+  log.debug(`preview_gen done: ${elapsed.toFixed(3)}s`, {
+    event: "s05_preview_gen_done", duration_ms: Math.round(elapsed * 1e6) / 1000, width: targetW, height: targetH,
+    loop_enabled: Boolean(addLoop), loop_added: loopInfo !== null,
+  });
+  return ctx;
 }

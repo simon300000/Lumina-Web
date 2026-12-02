@@ -2,8 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/lut_color_matcher.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Not ported yet: match_colors_to_lut, the native model fallback and the hue matcher. They need
-// predictive_lut and color_matching_hue_aware.
+// Not ported yet: match_colors_to_lut and the native model fallback. They need predictive_lut.
 
 import { ValueError } from "../../../engine/errors";
 import { KDTree } from "../../../lib/kdtree";
@@ -13,6 +12,7 @@ import { argsort, searchsorted } from "../../../lib/np_sort";
 import type { NpyArray } from "../../../lib/npy";
 import type { ImageArray } from "../../../lib/types";
 import { COLOR_BGR2Lab, COLOR_RGB2BGR, type OpenCV } from "../../../wasm/opencv";
+import type { HueAwareColorMatcher } from "../../color_matching_hue_aware";
 import type { MaterialMatrix } from "../../recipe_order";
 import { checkTaskCancelled } from "../../task_cancellation";
 
@@ -163,13 +163,15 @@ export interface DbMatchOptions {
   lutRgb?: LutColors | null;
   /** For predictive matching: both sets of colors in the runtime's float32 Lab encoding. */
   runtimeLab?: { unique: Float32Array; lut: Float32Array } | null;
+  /** Prefers LUT colors with a similar hue; then there is no tie-breaking. */
+  hueMatcher?: HueAwareColorMatcher | null;
 }
 
 /** The nearest LUT entry of each color, and its Lab distance as float32. */
 export function matchColorsToDb(
   cv: OpenCV,
   uniqueColors: Uint8Array,
-  { lutLab, tree, lutRgb = null, runtimeLab = null }: DbMatchOptions,
+  { lutLab, tree, lutRgb = null, runtimeLab = null, hueMatcher = null }: DbMatchOptions,
 ): { indices: Int32Array; distances: Float32Array } {
   if (uniqueColors.length === 0) return { indices: new Int32Array(0), distances: new Float32Array(0) };
 
@@ -188,6 +190,12 @@ export function matchColorsToDb(
   }
 
   const uniqueLab = rgbToLab(cv, uniqueColors);
+  if (hueMatcher !== null) {
+    const indices = hueMatcher.matchColorsBatch(uniqueColors, 32);
+    const differences = uniqueLab.map((value, i) => value - lutLab[indices[Math.floor(i / 3)] * 3 + (i % 3)]);
+    const distances = norm({ data: differences, shape: [indices.length, 3] }, 1);
+    return { indices, distances: Float32Array.from(distances) };
+  }
   if (tree === null) throw new ValueError("KDTree is required for DB LUT matching");
   const { distances, indices } = tree.query(uniqueLab);
   const resolved = breakNearestTiesByRgbDistance(uniqueColors, uniqueLab, lutLab, lutRgb, tree, distances, indices);

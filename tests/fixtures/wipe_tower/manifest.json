@@ -1,0 +1,19 @@
+{
+ "generator": "gen_wipe_tower.py",
+ "source": "Synthetic layouts; expected values from Lumina-Layers ec3df716",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "depths.json": {
+   "bytes": 109912,
+   "sha256": "72ff06c2e5ce8d183198be1a6b442bceacb6ec3850419b1f1596824ea066b0ae"
+  },
+  "hypot.json": {
+   "bytes": 124170,
+   "sha256": "efb420e9eb9c5cad8b9fb4e9b3b4397d80d43b9334b028966cdce01bd2f9bf28"
+  },
+  "layouts.json": {
+   "bytes": 1044670,
+   "sha256": "9c697feeeb5b1a46009494c78112b0e67f49ff3957aab45d84b0d2ddad7a3582"
+  }
+ }
+}

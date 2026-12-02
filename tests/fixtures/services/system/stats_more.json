@@ -1,0 +1,849 @@
+{
+ "load": [
+  {
+   "name": "carriage_return",
+   "file": "calibrations:1\rconversions:2\n",
+   "all": [
+    [
+     "calibrations",
+     1
+    ],
+    [
+     "conversions",
+     2
+    ]
+   ],
+   "keys": [
+    "conversions",
+    "constructor",
+    "__proto__",
+    "toString",
+    "conversions"
+   ],
+   "increments": [
+    {
+     "result": 3,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 4,
+     "printed": "",
+     "logged": []
+    }
+   ],
+   "file_after": "calibrations:1\nconversions:4\nconstructor:1\n__proto__:1\ntoString:1\n"
+  },
+  {
+   "name": "duplicate_key",
+   "file": "conversions:1\nconversions:8\n",
+   "all": [
+    [
+     "conversions",
+     8
+    ]
+   ],
+   "keys": [
+    "conversions",
+    "constructor",
+    "__proto__",
+    "toString",
+    "conversions"
+   ],
+   "increments": [
+    {
+     "result": 9,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 10,
+     "printed": "",
+     "logged": []
+    }
+   ],
+   "file_after": "conversions:10\nconstructor:1\n__proto__:1\ntoString:1\n"
+  },
+  {
+   "name": "object_property_names",
+   "file": "constructor:4\n__proto__:5\ntoString:6\n",
+   "all": [
+    [
+     "constructor",
+     4
+    ],
+    [
+     "__proto__",
+     5
+    ],
+    [
+     "toString",
+     6
+    ]
+   ],
+   "keys": [
+    "conversions",
+    "constructor",
+    "__proto__",
+    "toString",
+    "conversions"
+   ],
+   "increments": [
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 5,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 6,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 7,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 2,
+     "printed": "",
+     "logged": []
+    }
+   ],
+   "file_after": "constructor:5\n__proto__:6\ntoString:7\nconversions:2\n"
+  },
+  {
+   "name": "integer_keys_keep_their_order",
+   "file": "conversions:1\n10:2\n9:3\n",
+   "all": [
+    [
+     "conversions",
+     1
+    ],
+    [
+     "10",
+     2
+    ],
+    [
+     "9",
+     3
+    ]
+   ],
+   "keys": [
+    "conversions",
+    "constructor",
+    "__proto__",
+    "toString",
+    "conversions"
+   ],
+   "increments": [
+    {
+     "result": 2,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 3,
+     "printed": "",
+     "logged": []
+    }
+   ],
+   "file_after": "conversions:3\n10:2\n9:3\nconstructor:1\n__proto__:1\ntoString:1\n"
+  },
+  {
+   "name": "empty_key",
+   "file": ":7\n",
+   "all": [
+    [
+     "",
+     7
+    ]
+   ],
+   "keys": [
+    "conversions",
+    "constructor",
+    "__proto__",
+    "toString",
+    "conversions"
+   ],
+   "increments": [
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 2,
+     "printed": "",
+     "logged": []
+    }
+   ],
+   "file_after": ":7\nconversions:2\nconstructor:1\n__proto__:1\ntoString:1\n"
+  },
+  {
+   "name": "one_bad_line",
+   "file": "conversions:5\ncalibrations:x\n",
+   "all": [
+    [
+     "calibrations",
+     0
+    ],
+    [
+     "extractions",
+     0
+    ],
+    [
+     "conversions",
+     0
+    ]
+   ],
+   "keys": [
+    "conversions",
+    "constructor",
+    "__proto__",
+    "toString",
+    "conversions"
+   ],
+   "increments": [
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 2,
+     "printed": "",
+     "logged": []
+    }
+   ],
+   "file_after": "calibrations:0\nextractions:0\nconversions:2\nconstructor:1\n__proto__:1\ntoString:1\n"
+  },
+  {
+   "name": "other_line_separators",
+   "file": "a conversions:5\n",
+   "all": [
+    [
+     "a conversions",
+     5
+    ]
+   ],
+   "keys": [
+    "conversions",
+    "constructor",
+    "__proto__",
+    "toString",
+    "conversions"
+   ],
+   "increments": [
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 1,
+     "printed": "",
+     "logged": []
+    },
+    {
+     "result": 2,
+     "printed": "",
+     "logged": []
+    }
+   ],
+   "file_after": "a conversions:5\nconversions:2\nconstructor:1\n__proto__:1\ntoString:1\n"
+  }
+ ],
+ "failures": [
+  {
+   "failure": "open_error",
+   "file": null,
+   "calls": {
+    "increment_conversions": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 0,
+     "extractions": 0,
+     "conversions": 0
+    }
+   }
+  },
+  {
+   "failure": "open_error",
+   "file": "calibrations:3\nextractions:4\nconversions:5\n",
+   "calls": {
+    "increment_conversions": {
+     "result": 6,
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 3,
+      "extractions": 4,
+      "conversions": 5
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 3,
+     "extractions": 4,
+     "conversions": 5
+    }
+   }
+  },
+  {
+   "failure": "write_error",
+   "file": null,
+   "calls": {
+    "increment_conversions": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 0,
+     "extractions": 0,
+     "conversions": 0
+    }
+   }
+  },
+  {
+   "failure": "write_error",
+   "file": "calibrations:3\nextractions:4\nconversions:5\n",
+   "calls": {
+    "increment_conversions": {
+     "result": 6,
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 3,
+      "extractions": 4,
+      "conversions": 5
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 3,
+     "extractions": 4,
+     "conversions": 5
+    }
+   }
+  },
+  {
+   "failure": "close_error",
+   "file": null,
+   "calls": {
+    "increment_conversions": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 0,
+     "extractions": 0,
+     "conversions": 0
+    }
+   }
+  },
+  {
+   "failure": "close_error",
+   "file": "calibrations:3\nextractions:4\nconversions:5\n",
+   "calls": {
+    "increment_conversions": {
+     "result": 6,
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 3,
+      "extractions": 4,
+      "conversions": 5
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "",
+     "next_increment": 1
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 3,
+     "extractions": 4,
+     "conversions": 5
+    }
+   }
+  },
+  {
+   "failure": "read_error",
+   "file": null,
+   "calls": {
+    "increment_conversions": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:0\nextractions:0\nconversions:1\n",
+     "next_increment": 2
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:0\nextractions:0\nconversions:0\nother:1\n",
+     "next_increment": 1
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:0\nextractions:0\nconversions:0\n",
+     "next_increment": 1
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 0,
+     "extractions": 0,
+     "conversions": 0
+    }
+   }
+  },
+  {
+   "failure": "read_error",
+   "file": "calibrations:3\nextractions:4\nconversions:5\n",
+   "calls": {
+    "increment_conversions": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:0\nextractions:0\nconversions:1\n",
+     "next_increment": 2
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:0\nextractions:0\nconversions:0\nother:1\n",
+     "next_increment": 1
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:0\nextractions:0\nconversions:0\n",
+     "next_increment": 1
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 0,
+     "extractions": 0,
+     "conversions": 0
+    }
+   }
+  },
+  {
+   "failure": "both_errors",
+   "file": null,
+   "calls": {
+    "increment_conversions": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": null,
+     "next_increment": 1
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 0,
+     "extractions": 0,
+     "conversions": 0
+    }
+   }
+  },
+  {
+   "failure": "both_errors",
+   "file": "calibrations:3\nextractions:4\nconversions:5\n",
+   "calls": {
+    "increment_conversions": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "increment_other": {
+     "result": 1,
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "get_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    },
+    "reset_all": {
+     "result": {
+      "calibrations": 0,
+      "extractions": 0,
+      "conversions": 0
+     },
+     "printed": "",
+     "logged": [],
+     "file_after": "calibrations:3\nextractions:4\nconversions:5\n",
+     "next_increment": 6
+    }
+   },
+   "route": {
+    "status": 200,
+    "body": {
+     "calibrations": 0,
+     "extractions": 0,
+     "conversions": 0
+    }
+   }
+  }
+ ]
+}

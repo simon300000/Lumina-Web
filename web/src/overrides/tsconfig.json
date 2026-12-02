@@ -1,0 +1,15 @@
+{
+  "extends": "../../../upstream/frontend/tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": null,
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@upstream-src/*": ["../../../upstream/frontend/src/*"],
+      "@upstream-package": ["../../../upstream/frontend/package.json"],
+      "react": ["../../../upstream/frontend/node_modules/@types/react"],
+      "react/jsx-runtime": ["../../../upstream/frontend/node_modules/@types/react/jsx-runtime"]
+    }
+  },
+  "include": ["."]
+}

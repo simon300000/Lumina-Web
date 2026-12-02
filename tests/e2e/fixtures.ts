@@ -8,6 +8,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { expect, test as base, type Page } from "@playwright/test";
+import { LocalProxy, withLocalProxy } from "./local_proxy";
 
 export { expect };
 export type { Page };
@@ -81,7 +82,7 @@ export function createNextVersion(): string {
   return next;
 }
 
-export const test = base.extend<{ site: Site }>({
+const siteTest = base.extend<{ site: Site }>({
   context: async ({ context, contextOptions, browserName, playwright }, use) => {
     if (browserName !== "webkit") return use(context);
     // Playwright's WebKit only supports OPFS with a profile directory, so use a new one for each test.
@@ -101,6 +102,55 @@ export const test = base.extend<{ site: Site }>({
     const leaked = site.requests.filter((request) =>
       / \/api(\/|$)/.test(request) && !request.startsWith("GET /api/system/machine-registry/assets/"));
     expect(leaked).toEqual([]);
+  },
+});
+
+const LOCAL = new Set(["127.0.0.1", "localhost", "[::1]"]);
+/** Requests to other hosts in this Playwright worker. Each one also fails its test. */
+let refusedCount = 0;
+let attemptedCount = 0;
+
+/**
+ * The browser may only use servers on this machine. From its start, it sends all requests to other hosts through
+ * `LocalProxy`, which refuses them. The test fails if there was one. `services_network.spec.ts` checks which
+ * requests the proxy sees, and lists what is not checked. WebKit connects directly to this machine (see
+ * `withLocalProxy`).
+ */
+export const test = siteTest.extend<{ externalRequests: string[] }, { localProxy: LocalProxy }>({
+  localProxy: [async ({ browserName }, use) => {
+    const proxy = new LocalProxy();
+    await proxy.start();
+    await use(proxy);
+    // The browser has closed. This also covers requests that it made between tests.
+    const refused = proxy.takeRefused();
+    refusedCount += refused.length;
+    await proxy.stop();
+    console.log(`[local proxy] ${browserName}: ${proxy.forwarded.length} requests to this machine, ` +
+      `${refusedCount} refused and ${attemptedCount} attempted requests to other hosts`);
+    expect(refused, "the proxy refused requests to other hosts").toEqual([]);
+  }, { scope: "worker" }],
+  launchOptions: [async ({ launchOptions, browserName, localProxy }, use) => {
+    await use(withLocalProxy(browserName, launchOptions, localProxy.url));
+  }, { scope: "worker" }],
+  /** Also has requests that the browser refused itself, before they reached the proxy. */
+  // eslint-disable-next-line no-empty-pattern
+  externalRequests: async ({}, use) => use([]),
+  // Tests without a page do not start a browser, so the checks are part of the context.
+  context: async ({ context, browserName, localProxy, externalRequests }, use) => {
+    context.on("request", (request) => {
+      const url = new URL(request.url());
+      if (/^https?:$/.test(url.protocol) && !LOCAL.has(url.hostname)) externalRequests.push(request.url());
+    });
+    const before = localProxy.forwarded.length;
+    await use(context);
+    // The first test of a browser also includes the requests made while it started.
+    const refused = localProxy.takeRefused();
+    refusedCount += refused.length;
+    attemptedCount += externalRequests.length;
+    // WebKit connects directly to this machine, so there is nothing to count.
+    if (browserName !== "webkit") expect(localProxy.forwarded.length, "the browser did not use the proxy").toBeGreaterThan(before);
+    expect(refused, "the proxy refused requests to other hosts").toEqual([]);
+    expect(externalRequests, "requests to other hosts were attempted").toEqual([]);
   },
 });
 

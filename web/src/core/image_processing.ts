@@ -3,11 +3,12 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The LUT data comes from load_lut (lut_loader), which is passed in because LUT files are read
-// asynchronously. Not ported yet, and these throw NotImplementedError: SVG input (svg_rasterizer), hue
-// matching and predictive matching (they need lutcore).
+// asynchronously. Not ported yet, and these throw NotImplementedError: SVG input (svg_rasterizer) and
+// predictive matching (it needs predictive_lut of lutcore).
 
 import { getLogger } from "../api/structured_logging";
 import { PrinterConfig } from "../config/printer_config";
+import { HueAwareColorMatcher } from "./color_matching_hue_aware";
 import { NotImplementedError, ValueError } from "../engine/errors";
 import type { KDTree } from "../lib/kdtree";
 import type { NpyArray } from "../lib/npy";
@@ -65,6 +66,9 @@ export interface LutData {
 }
 
 export interface ProcessorSettings {
+  /** The LUT file, as upstream's processor keeps it (S10 writes its name in the recipe report). */
+  lut_path?: string;
+  color_mode?: string;
   hue_weight?: number;
   chroma_gate?: number;
   model_enable?: boolean;
@@ -120,9 +124,20 @@ export class LuminaImageProcessor {
   readonly auto_dynamic_range: boolean;
   readonly svg_pixels_per_mm: number;
   enable_cleanup = true;
+  hue_matcher: HueAwareColorMatcher | null = null;
   lastUniqueColors = 0;
   lastPixelSkipCount = 0;
   readonly lut: LutData;
+  readonly lut_path: string | undefined;
+  readonly color_mode: string;
+
+  get lut_rgb(): LutColors {
+    return this.lut.lut_rgb;
+  }
+
+  get ref_stacks(): MaterialMatrix {
+    return this.lut.ref_stacks;
+  }
   last_match_info: Record<string, unknown>;
 
   constructor(cv: OpenCV, settings: ProcessorSettings, lutData: LutData) {
@@ -135,6 +150,8 @@ export class LuminaImageProcessor {
     this.auto_dynamic_range = settings.auto_dynamic_range ?? false;
     this.svg_pixels_per_mm = normalizeSvgPixelsPerMm(settings.svg_pixels_per_mm ?? null);
     this.lut = lutData;
+    this.lut_path = settings.lut_path;
+    this.color_mode = settings.color_mode ?? "";
     this.last_match_info = this.initialMatchInfo();
     if (this.use_lut_constrained && this.hue_weight > 0) {
       log.info("Hue protection ignored for LUT-constrained matching", {
@@ -144,11 +161,15 @@ export class LuminaImageProcessor {
       });
       this.hue_weight = 0.0;
     }
+    // _init_hue_matcher
+    const { lut_rgb: rgb, lut_lab: lab } = this.lut;
+    if (this.hue_weight > 0 && rgb.data.length > 0 && lab.length > 0) {
+      this.hue_matcher = new HueAwareColorMatcher(
+        cv, rgb.data, lab, { hueWeight: this.hue_weight, chromaGate: this.chroma_gate },
+      );
+    }
   }
 
-  private get usesHueMatcher(): boolean {
-    return this.hue_weight > 0 && this.lut.lut_rgb.data.length > 0 && this.lut.lut_lab.length > 0;
-  }
 
   private initialMatchInfo(): Record<string, unknown> {
     const lut = this.lut;
@@ -204,12 +225,11 @@ export class LuminaImageProcessor {
   }
 
   private match(uniqueColors: Uint8Array): Int32Array {
-    if (this.usesHueMatcher) throw new NotImplementedError("Hue matching needs lutcore, which is not ported yet");
     if (this.lut.predictive_runtime != null) {
       throw new NotImplementedError("Predictive matching needs lutcore, which is not ported yet");
     }
     const { indices } = matchColorsToDb(this.cv, uniqueColors, {
-      lutLab: this.lut.lut_lab, tree: this.lut.kdtree, lutRgb: this.lut.lut_rgb,
+      lutLab: this.lut.lut_lab, tree: this.lut.kdtree, lutRgb: this.lut.lut_rgb, hueMatcher: this.hue_matcher,
     });
     this.last_match_info = this.initialMatchInfo();
     return indices;

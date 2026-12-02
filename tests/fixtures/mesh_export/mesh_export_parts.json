@@ -1,0 +1,900 @@
+{
+ "single": [
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     12
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": false
+    }
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     12
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": true
+    }
+   }
+  },
+  {
+   "size": [
+    16,
+    24
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     12
+    ],
+    [
+     8,
+     16,
+     12,
+     24
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ],
+      [
+       8,
+       16,
+       12,
+       24
+      ]
+     ],
+     "conditional": false
+    }
+   }
+  },
+  {
+   "size": [
+    16,
+    24
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     12
+    ],
+    [
+     8,
+     16,
+     12,
+     24
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ],
+      [
+       8,
+       16,
+       12,
+       24
+      ]
+     ],
+     "conditional": true
+    }
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must cover the complete mesh"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must cover the complete mesh"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     7,
+     0,
+     12
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must cover the complete mesh"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     7,
+     0,
+     12
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must cover the complete mesh"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     11
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must cover the complete mesh"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     11
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must cover the complete mesh"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     1,
+     8,
+     0,
+     12
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     1,
+     8,
+     0,
+     12
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     1,
+     12
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     1,
+     12
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     0,
+     0,
+     12
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     0,
+     0,
+     12
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     0
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     0
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     9,
+     0,
+     12
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     9,
+     0,
+     12
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     13
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     13
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "Invalid 3MF mesh part range"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "Invalid 3MF mesh part range"
+   }
+  },
+  {
+   "size": [
+    16,
+    24
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     12
+    ],
+    [
+     9,
+     16,
+     12,
+     24
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    16,
+    24
+   ],
+   "ranges": [
+    [
+     0,
+     8,
+     0,
+     12
+    ],
+    [
+     9,
+     16,
+     12,
+     24
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "error": "3MF mesh part ranges must be contiguous and non-empty"
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0.5,
+     8.9,
+     0,
+     12
+    ]
+   ],
+   "conditional": false,
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": false
+    }
+   }
+  },
+  {
+   "size": [
+    8,
+    12
+   ],
+   "ranges": [
+    [
+     0.5,
+     8.9,
+     0,
+     12
+    ]
+   ],
+   "conditional": true,
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": true
+    }
+   }
+  }
+ ],
+ "combined": [
+  {
+   "total": [
+    24,
+    36
+   ],
+   "sources": [
+    {
+     "size": [
+      8,
+      12
+     ],
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": true
+    },
+    {
+     "size": [
+      16,
+      24
+     ],
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ],
+      [
+       8,
+       16,
+       12,
+       24
+      ]
+     ],
+     "conditional": true
+    }
+   ],
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ],
+      [
+       8,
+       16,
+       12,
+       24
+      ],
+      [
+       16,
+       24,
+       24,
+       36
+      ]
+     ],
+     "conditional": true
+    }
+   }
+  },
+  {
+   "total": [
+    24,
+    36
+   ],
+   "sources": [
+    {
+     "size": [
+      16,
+      24
+     ],
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ],
+      [
+       8,
+       16,
+       12,
+       24
+      ]
+     ],
+     "conditional": true
+    },
+    {
+     "size": [
+      8,
+      12
+     ],
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": false
+    }
+   ],
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ],
+      [
+       8,
+       16,
+       12,
+       24
+      ],
+      [
+       16,
+       24,
+       24,
+       36
+      ]
+     ],
+     "conditional": false
+    }
+   }
+  },
+  {
+   "total": [
+    16,
+    24
+   ],
+   "sources": [
+    {
+     "size": [
+      8,
+      12
+     ],
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": true
+    },
+    {
+     "size": [
+      8,
+      12
+     ],
+     "ranges": null,
+     "conditional": false
+    }
+   ],
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ],
+      [
+       8,
+       16,
+       12,
+       24
+      ]
+     ],
+     "conditional": false
+    }
+   }
+  },
+  {
+   "total": [
+    8,
+    12
+   ],
+   "sources": [
+    {
+     "size": [
+      8,
+      12
+     ],
+     "ranges": null,
+     "conditional": false
+    }
+   ],
+   "expected": {
+    "value": {
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": false
+    }
+   }
+  },
+  {
+   "total": [
+    0,
+    0
+   ],
+   "sources": [],
+   "expected": {
+    "error": "Concatenated 3MF mesh sources must not be empty"
+   }
+  },
+  {
+   "total": [
+    8,
+    12
+   ],
+   "sources": [
+    {
+     "size": [
+      0,
+      12
+     ],
+     "ranges": null,
+     "conditional": false
+    }
+   ],
+   "expected": {
+    "error": "Concatenated 3MF mesh sources must be non-empty"
+   }
+  },
+  {
+   "total": [
+    8,
+    12
+   ],
+   "sources": [
+    {
+     "size": [
+      8,
+      0
+     ],
+     "ranges": null,
+     "conditional": false
+    }
+   ],
+   "expected": {
+    "error": "Concatenated 3MF mesh sources must be non-empty"
+   }
+  },
+  {
+   "total": [
+    9,
+    12
+   ],
+   "sources": [
+    {
+     "size": [
+      8,
+      12
+     ],
+     "ranges": null,
+     "conditional": false
+    }
+   ],
+   "expected": {
+    "error": "Concatenated 3MF mesh arrays do not match their sources"
+   }
+  },
+  {
+   "total": [
+    8,
+    13
+   ],
+   "sources": [
+    {
+     "size": [
+      8,
+      12
+     ],
+     "ranges": [
+      [
+       0,
+       8,
+       0,
+       12
+      ]
+     ],
+     "conditional": true
+    }
+   ],
+   "expected": {
+    "error": "Concatenated 3MF mesh arrays do not match their sources"
+   }
+  }
+ ]
+}
