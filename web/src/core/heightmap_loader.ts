@@ -115,7 +115,12 @@ function checkContrast(grayscale: ImageArray): string | null {
 async function decodeWithPillow(cv: OpenCV, bytes: Uint8Array, filename: string): Promise<ImageArray | null> {
   await initImageCodec();
   try {
-    const image = await openImageAsync(bytes, { filename });
+    // Pillow opens the path, so it tries the plugin of its extension first (os.path.splitext()).
+    const name = filename.slice(filename.lastIndexOf("/") + 1);
+    const dot = name.lastIndexOf(".");
+    const start = name.search(/[^.]/); // leading dots do not start an extension
+    const extension = start >= 0 && dot > start ? name.slice(dot) : "";
+    const image = await openImageAsync(bytes, { filename, extension });
     return cv.cvtColor(image.convert("RGB").toUint8Array(), COLOR_RGB2BGR);
   } catch (error) {
     if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError) return null;

@@ -101,7 +101,7 @@ type Labels = IntegerArray | Uint8Array;
 
 /** The reserved arrays of one calculation. Call `releaseAll` in a `finally`. */
 export class MeshArrays extends ReservedArrays {
-  constructor(private readonly reserve?: ReserveMemory) {
+  constructor(readonly reserve?: ReserveMemory) {
     super(reserve);
   }
 
@@ -777,8 +777,9 @@ function tokenVertices(
     keys.set(segment, axis, firstFixed, secondFixed, Math.min(from, to), Math.max(from, to));
   }
   checkTaskCancelled();
-  // To do: pass on reserve() once argsort and connectedComponents support it.
-  const order = allocations.track(argsort(keys.values));
+  // Arrays that argsort and connectedComponents return are already reserved.
+  const order = argsort(keys.values, allocations.reserve);
+  allocations.adopt(order);
   checkTaskCancelled();
 
   let fourCount = 0;
@@ -853,8 +854,8 @@ function tokenVertices(
   allocations.release(order, keys.values);
   checkTaskCancelled();
 
-  const { labels } = connectedComponents(tokenCount, relationFirst, relationSecond);
-  allocations.track(labels);
+  const { labels } = connectedComponents(tokenCount, relationFirst, relationSecond, allocations.reserve);
+  allocations.adopt(labels);
   allocations.release(relationFirst, relationSecond);
   for (let index = 0; index < fourSurfaces.length; index += 2) {
     const a = fourSurfaces[index];
