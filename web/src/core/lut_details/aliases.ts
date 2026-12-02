@@ -4,6 +4,7 @@
 //
 // Alias resolution for LUT details search. The alias file is static data (`readStaticData`).
 import { PyTypeError } from "../../engine/errors";
+import { decodeUtf8 } from "../../lib/utf8";
 import { readStaticData } from "../../engine/static_data";
 import { isPySpace, pyCasefold, pyStr, pyStrip } from "../../lib/py_builtins";
 import { dictGet, isDict, lutJsonLoads } from "../lut_payload";
@@ -55,7 +56,7 @@ export class AliasResolver {
 
   /** Load alias data from a static data JSON file. */
   static async fromFile(path: string): Promise<AliasResolver> {
-    const data = lutJsonLoads(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await readStaticData(path)));
+    const data = lutJsonLoads(decodeUtf8(await readStaticData(path)));
     const table = (key: string) => {
       const raw = dictGet(data, key, new Map());
       const result = new Map<string, string[]>();

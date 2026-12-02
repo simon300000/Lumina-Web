@@ -5,6 +5,7 @@
 // Native ChromaPrint3D sources: ColorDB JSON, stage model JSON, representative recipe JSON and ModelPackage v2
 // msgpack. synthesize_rgb_and_stacks_from_model_package is not ported, because nothing calls it.
 import { FileNotFoundError, OSError, PyTypeError, ValueError } from "../engine/errors";
+import { decodeUtf8 } from "../lib/utf8";
 import { readStaticData } from "../engine/static_data";
 import { ResourceLoadError } from "../engine/site_files";
 import { listFilePaths, readFile, readFileBytes } from "../engine/storage";
@@ -549,7 +550,7 @@ export async function nativeFileExists(path: string): Promise<boolean> {
 
 /** `json.loads(Path(path).read_text(encoding="utf-8"))`. */
 async function readNativeJson(path: string): Promise<unknown> {
-  return lutJsonLoads(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await readNativeFile(path)));
+  return lutJsonLoads(decodeUtf8(await readNativeFile(path)));
 }
 
 /** The bundled files directly in `directory` (`glob("*.json")`) or below it (`rglob`), sorted like `sorted(Path)`. */

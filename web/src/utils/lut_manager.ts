@@ -9,6 +9,7 @@
 //
 // Saving, uploading and deleting LUTs are added separately.
 import { getLogger } from "../api/structured_logging";
+import { decodeUtf8 } from "../lib/utf8";
 import { ColorSystem } from "../config/color_system";
 import { LUTMetadata, type PaletteEntry, paletteEntry } from "../config/lut_metadata";
 import { PrinterConfig } from "../config/printer_config";
@@ -88,7 +89,7 @@ async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
 /** `json.load(open(path, encoding="utf-8"))`, with every object as a Map. */
 async function readJsonFile(path: string): Promise<unknown> {
   const bytes = await readNativeFile(path);
-  return lutJsonLoads(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes));
+  return lutJsonLoads(decodeUtf8(bytes));
 }
 
 function errorFields(error: unknown): { error_type: string; error_message: string } {

@@ -6,6 +6,7 @@
 // `readNativeFile` accepts; upstream's `Path.resolve()` is not needed for them. Arrays are flat C-order data:
 // `rgb` is uint8 (N, 3) and `lab` is float32 (N, 3) standard L*a*b*.
 import type { LUTMetadata } from "../../config/lut_metadata";
+import { decodeUtf8 } from "../../lib/utf8";
 import { NotImplementedError, PyTypeError, ValueError } from "../../engine/errors";
 import type { NpyArray } from "../../lib/npy";
 import { pyBool, pyInt, pyLower, pyStr, pyStrip } from "../../lib/py_builtins";
@@ -120,7 +121,7 @@ export class LutParser {
     const suffix = extensionOf(path).toLowerCase();
     if (suffix === ".json") {
       // Not yet Python's UnicodeDecodeError for invalid UTF-8: the shared decoder is not in main.
-      return lutJsonLoads(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await readNativeFile(path)));
+      return lutJsonLoads(decodeUtf8(await readNativeFile(path)));
     }
     if (suffix === ".msgpack") return lutMsgpackLoads(await readNativeFile(path));
     return null;
