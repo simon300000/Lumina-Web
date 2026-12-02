@@ -2,17 +2,38 @@
 // Ported from Lumina-Layers (Lumina Studio) core/pipeline/s11_glb_preview.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Only the parts that do not need trimesh. Meshes, generate_segmented_glb, generate_realtime_glb and run
-// are not ported yet, so S11 is not complete.
+// The scene of the segmented GLB, as a standard installation builds it: without rasterio, every mesh uses
+// the Shapely v1 kernel. run() stops with NotPortedError where upstream exports the GLB, because the GLB
+// writer is not ported yet.
+// Not ported: the material-archive branch of generate_segmented_glb (material_matrix: run() never uses it),
+// generate_realtime_glb with _create_preview_mesh, generate_empty_bed_glb, the v2 kernel (rasterio and
+// manifold3d), and the sorting of index buffers for gzip, which belongs to the export.
 
+import { getLogger } from "../../api/structured_logging";
 import { PrinterConfig } from "../../config/printer_config";
-import { PyTypeError, ValueError } from "../../engine/errors";
-import { pyFloatValue } from "../../lib/py_builtins";
+import { AttributeError, KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
+import { pyFloatValue, pyIntNumber } from "../../lib/py_builtins";
 import { argsort, negative, unique } from "../../lib/np_sort";
+import { Scene, Trimesh } from "../../lib/trimesh";
+import { applyTransform, concatenate, extrudePolygon } from "../../lib/trimesh_ops";
 import type { ImageArray } from "../../lib/types";
-import { type Geometry, MultiPolygon, Polygon, box, unionAll } from "../../wasm/geos";
-import { CHAIN_APPROX_SIMPLE, INTER_NEAREST, RETR_EXTERNAL, type OpenCV } from "../../wasm/opencv";
+import { initEarcut } from "../../wasm/earcut";
+import { type Geometry, MultiPolygon, Polygon, box, initGeos, unionAll } from "../../wasm/geos";
+import {
+  CHAIN_APPROX_SIMPLE, INTER_NEAREST, RETR_EXTERNAL, type OpenCV, loadOpenCV,
+} from "../../wasm/opencv";
+import { resolveLayerHeightMm } from "../print_layers";
 import { checkTaskCancelled } from "../task_cancellation";
+
+const log = getLogger("core.pipeline.s11_glb_preview");
+
+/**
+ * A step that cannot run yet because a port that it needs is not in main. The same as NotPortedError in
+ * coordinator.ts, which cannot be imported here: the coordinator imports this module.
+ */
+export class NotPortedError extends Error {}
+
+export const PREVIEW_CANVAS_BOUNDS_NODE_NAME = "preview_canvas_bounds";
 
 const GLB_SIMPLIFY_THRESHOLD_PIXELS = 500_000;
 const GLB_TARGET_PIXELS = 300_000;
@@ -178,4 +199,350 @@ export function mergeLowFrequencyColors(
  */
 export function resolveKernelChoice(): "rasterio_manifold3d" {
   return "rasterio_manifold3d";
+}
+
+// ---------------------------------------------------------------- meshes
+
+/** Upstream logs these once per process, at the first mesh, when rasterio cannot be imported. */
+let kernelWarningsLogged = false;
+
+function logKernelFallback(): void {
+  if (kernelWarningsLogged) return;
+  kernelWarningsLogged = true;
+  log.warning("GLB kernel v2 unavailable, will fall back to shapely_v1", {
+    event: "glb_kernel_v2_unavailable",
+    error_type: "ModuleNotFoundError",
+    error_message: "No module named 'rasterio'",
+  });
+  log.warning("LUMINA_GLB_KERNEL=v2 requested but unavailable, using shapely_v1", {
+    event: "glb_kernel_v2_requested_unavailable",
+    import_error: "ModuleNotFoundError: No module named 'rasterio'",
+    error_type: "ImportError",
+    fallback_kernel: "shapely_v1",
+  });
+}
+
+const isExtrusionError = (error: unknown): boolean =>
+  [ValueError, PyTypeError, RuntimeError, AttributeError].some((type) => error instanceof type);
+
+/**
+ * `_build_color_extruded_mesh` of a standard installation (the Shapely v1 kernel): the pixel polygons of the
+ * nonzero pixels, extruded from 0 to `totalLayers`, with one colour on every face. Null for an empty mask.
+ * `height` is the image height; Y points up. Call initGeos() and initEarcut() first.
+ */
+export function buildColorExtrudedMesh(
+  mask: ImageArray, height: number, totalLayers: number, rgba: readonly number[],
+): Trimesh | null {
+  logKernelFallback();
+  if (!mask.data.some((value) => value !== 0)) return null;
+  const polygons = colorRegionPolygons(mask, height);
+  if (polygons.length === 0) return null;
+  const meshes: Trimesh[] = [];
+  let failures = 0;
+  for (const polygon of polygons) {
+    try {
+      meshes.push(extrudePolygon(polygon, totalLayers));
+    } catch (error) {
+      if (!isExtrusionError(error)) throw error;
+      failures += 1;
+    }
+  }
+  if (meshes.length === 0) {
+    log.warning(
+      `Color mesh extrusion failed for all components: components=${polygons.length}, extrude_fail=${failures}`,
+    );
+    return null;
+  }
+  const result = meshes.length > 1 ? concatenate(meshes) : meshes[0];
+  result.visual.faceColors = [...rgba];
+  return result;
+}
+
+/** A trimesh `PBRMaterial` with a name and a base colour, which upstream gives each colour mesh. */
+export interface PbrMaterial {
+  name: string;
+  /** RGBA, uint8. */
+  baseColorFactor: Uint8Array;
+}
+
+/** The scene before the GLB export, with the material of each geometry that has one instead of face colours. */
+export interface SegmentedGlbScene {
+  scene: Scene;
+  /** Geometry name → material. */
+  materials: Map<string, PbrMaterial>;
+  /** The same as `cache.color_contours`. */
+  colorContours: Map<string, Contours>;
+}
+
+/** The keys of the preview cache that generate_segmented_glb reads. */
+export interface SegmentedGlbCache {
+  matched_rgb?: ImageArray | null;
+  mask_solid?: ImageArray | null;
+  backing_mask?: ImageArray | null;
+  target_width_mm?: unknown;
+  layer_height_mm?: unknown;
+  material_source?: unknown;
+  material_layer_height_mm?: unknown;
+  material_matrix?: unknown;
+  glb_max_meshes?: unknown;
+  /** Written: the contours of each colour ("rrggbb"), in the order of the colours. */
+  color_contours?: Map<string, Contours>;
+}
+
+const scaleMatrix = (x: number, y: number, z: number): number[] =>
+  [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1];
+
+function minimumZ(mesh: Trimesh): number {
+  let minimum = Infinity;
+  for (let i = 2; i < mesh.vertices.length; i += 3) minimum = Math.min(minimum, mesh.vertices[i]);
+  return minimum;
+}
+
+const hex2 = (value: number): string => value.toString(16).padStart(2, "0");
+
+/** Unique sorted codes, the index of each value's code, and the counts. */
+function uniqueCodes(values: Uint32Array): { codes: number[]; inverse: Uint32Array; counts: Float64Array } {
+  const codes = unique(values).values as Uint32Array;
+  const position = new Map<number, number>();
+  codes.forEach((code, index) => position.set(code, index));
+  const inverse = new Uint32Array(values.length);
+  const counts = new Float64Array(codes.length);
+  values.forEach((code, index) => {
+    const at = position.get(code)!;
+    inverse[index] = at;
+    counts[at] += 1;
+  });
+  return { codes: [...codes], inverse, counts };
+}
+
+/**
+ * `generate_segmented_glb` up to the export: one mesh per colour (rare colours merged first), the backing
+ * plate, the outline of a batch preview, and an invisible rectangle of the canvas. Writes
+ * `cache.color_contours`. Null where upstream returns None without exporting. Only the raster LUT branch,
+ * which run() uses. Call initGeos() and initEarcut() first.
+ */
+export function buildSegmentedGlbScene(
+  cv: OpenCV,
+  cache: SegmentedGlbCache,
+  { maxMeshes = 128, outlineMesh = null, totalLayers = 25 }: {
+    maxMeshes?: number; outlineMesh?: Trimesh | null; totalLayers?: number;
+  } = {},
+): SegmentedGlbScene | null {
+  checkTaskCancelled();
+  let rgb = cache.matched_rgb ?? null;
+  let solid = cache.mask_solid ?? null;
+  if (rgb === null || solid === null) return null;
+  if (cache.material_source === "material_archive" && cache.material_matrix != null) {
+    throw new NotPortedError("The material-archive branch of generate_segmented_glb is not ported yet");
+  }
+  let backing = cache.backing_mask ?? null;
+  if (backing !== null && (backing.height !== solid.height || backing.width !== solid.width)) {
+    log.warning("Backing mask shape mismatch; falling back to mask_solid", {
+      event: "segmented_glb_backing_mask_mismatch",
+      backing_mask_shape: [backing.height, backing.width],
+      mask_solid_shape: [solid.height, solid.width],
+    });
+    backing = null;
+  }
+  const override = cache.glb_max_meshes;
+  if (typeof override === "number" && Number.isInteger(override) && override > maxMeshes) maxMeshes = override;
+
+  let { height, width } = rgb;
+  let scene: Scene | null = null;
+  try {
+    // 1. Downsample large images.
+    checkTaskCancelled();
+    const factor = resolveGlbDownsampleFactor(width * height);
+    if (factor > 1) {
+      log.debug(`Downsampling by ${factor}x`);
+      const size = [Math.floor(width / factor), Math.floor(height / factor)] as const;
+      rgb = cv.resize(rgb, size, INTER_NEAREST);
+      solid = cv.resize(solid, size, INTER_NEAREST);
+      if (backing !== null) backing = cv.resize(backing, size, INTER_NEAREST);
+      [width, height] = size;
+    }
+
+    // 2. The colours of the solid pixels.
+    checkTaskCancelled();
+    const solidIndices: number[] = [];
+    for (let i = 0; i < width * height; i++) if (solid.data[i]) solidIndices.push(i);
+    if (solidIndices.length === 0) {
+      log.warning("No solid pixels, returning None");
+      return null;
+    }
+    const solidCodes = Uint32Array.from(solidIndices, (i) => {
+      const p = i * rgb!.channels;
+      return ((rgb!.data[p] << 16) | (rgb!.data[p + 1] << 8) | rgb!.data[p + 2]) >>> 0;
+    });
+    let { codes, inverse, counts } = uniqueCodes(solidCodes);
+
+    // 3. Merge rare colours.
+    checkTaskCancelled();
+    if (codes.length > maxMeshes) {
+      const colors = new Uint8Array(codes.length * 3);
+      codes.forEach((code, i) => colors.set([(code >> 16) & 0xff, (code >> 8) & 0xff, code & 0xff], i * 3));
+      const merged = mergeLowFrequencyColors(colors, counts, maxMeshes);
+      const mergedCodes = Array.from({ length: codes.length }, (_, i) =>
+        ((merged[i * 3] << 16) | (merged[i * 3 + 1] << 8) | merged[i * 3 + 2]) >>> 0);
+      ({ codes, inverse, counts } = uniqueCodes(Uint32Array.from(inverse, (index) => mergedCodes[index])));
+      log.debug(`After merge: ${codes.length} colors`);
+    }
+    const colorIndices: number[][] = codes.map(() => []);
+    inverse.forEach((index, i) => colorIndices[index].push(solidIndices[i]));
+
+    // 4. A mesh and the contours of each colour.
+    checkTaskCancelled();
+    scene = new Scene();
+    const materials = new Map<string, PbrMaterial>();
+    const contours = new Map<string, Contours>();
+    const pixelScale = resolveGlbPixelScale(cache.target_width_mm, width);
+    const layerHeightMm = resolveLayerHeightMm(cache);
+    const scale = scaleMatrix(pixelScale, pixelScale, layerHeightMm);
+    const match = new Uint8Array(width * height);
+    const matchImage: ImageArray = { data: match, height, width, channels: 1 };
+    codes.forEach((code, index) => {
+      checkTaskCancelled();
+      const rgba = [(code >> 16) & 0xff, (code >> 8) & 0xff, code & 0xff, 255];
+      const hex = rgba.slice(0, 3).map(hex2).join("");
+      const indices = colorIndices[index];
+      if (indices.length === 0) return;
+      for (const i of indices) match[i] = 255;
+      const extruded = buildColorExtrudedMesh(matchImage, height, totalLayers, rgba);
+      if (extruded !== null) {
+        // Upstream replaces the face colours with a material, then scales.
+        const mesh = applyTransform(extruded, scale);
+        mesh.visual.faceColors = null;
+        const minZ = minimumZ(mesh);
+        if (minZ !== 0) for (let i = 2; i < mesh.vertices.length; i += 3) mesh.vertices[i] -= minZ;
+        const node = scene!.addGeometry(mesh, null, `color_${hex}`);
+        materials.set(scene!.nodes.get(node)!, { name: `color_${hex}_material`, baseColorFactor: Uint8Array.from(rgba) });
+      }
+      const found = extractMaskContours(cv, matchImage, pixelScale);
+      if (found.length) contours.set(hex, found);
+      for (const i of indices) match[i] = 0;
+    });
+    if (scene.geometry.size === 0) {
+      log.warning("No meshes generated");
+      return null;
+    }
+
+    // 4.5 The backing plate.
+    checkTaskCancelled();
+    const backingSource = backing ?? solid;
+    const plate = buildColorExtrudedMesh(backingSource, height, 1, [245, 245, 245, 255]);
+    if (plate === null) {
+      log.warning("Backing plate skipped: mask extrusion returned no mesh");
+    } else {
+      const mesh = applyTransform(plate, scale);
+      mesh.visual.faceColors = [245, 245, 245, 255];
+      scene.addGeometry(mesh, null, "backing_plate");
+    }
+    if (outlineMesh !== null) scene.addGeometry(outlineMesh, "Outline", "Outline");
+
+    checkTaskCancelled();
+    if (width > 0 && height > 0 && pixelScale > 0) {
+      const canvasWidth = width * pixelScale;
+      const canvasHeight = height * pixelScale;
+      const canvas = new Trimesh(
+        Float64Array.of(0, 0, 0, canvasWidth, 0, 0, canvasWidth, canvasHeight, 0, 0, canvasHeight, 0),
+        Uint32Array.of(0, 1, 2, 0, 2, 3),
+      );
+      canvas.visual.faceColors = [0, 0, 0, 0];
+      scene.addGeometry(canvas, null, PREVIEW_CANVAS_BOUNDS_NODE_NAME);
+    }
+    cache.color_contours = contours;
+    log.debug(`Extracted contours for ${contours.size} colors`);
+    return { scene, materials, colorContours: contours };
+  } catch (error) {
+    if (![OSError, ValueError, PyTypeError, RuntimeError].some((type) => error instanceof type)) throw error;
+    log.error("Segmented GLB export failed", {
+      event: "segmented_glb_export_failed",
+      error_type: (error as Error).name,
+      error_message: (error as Error).message,
+      width,
+      height,
+      geometry_count: scene?.geometry.size ?? 0,
+      max_meshes: maxMeshes,
+      kernel: resolveKernelChoice(),
+      error,
+    });
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------- stage
+
+/** The S11 keys of the pipeline context. */
+export interface GlbPreviewContext extends Record<string, unknown> {
+  matched_rgb: ImageArray;
+  mask_solid: ImageArray;
+  pixel_scale: number;
+  image_path: string;
+  total_layers?: number;
+  layer_height_mm?: unknown;
+  material_source?: unknown;
+  material_layer_height_mm?: unknown;
+  preview_glb_path?: string | null;
+  high_precision_3d_preview?: boolean;
+  quantize_colors?: unknown;
+  batch_preview?: boolean;
+  preview_outline_mesh?: Trimesh | null;
+  progress?: ((fraction: number, message: string) => void) | null;
+  // Results
+  glb_path?: string | null;
+  _hifi_timings?: Record<string, unknown>;
+}
+
+/**
+ * S11: the segmented GLB preview. Builds the scene as upstream does, then throws NotPortedError where
+ * upstream exports it. Without a scene (no solid pixels, no meshes or a handled error), `glb_path` is null
+ * as in upstream.
+ */
+export async function run(ctx: GlbPreviewContext, { cv }: { cv?: OpenCV } = {}): Promise<GlbPreviewContext> {
+  const start = performance.now();
+  if (typeof ctx.preview_glb_path === "string") {
+    throw new NotPortedError("Reusing preview_glb_path is not ported yet: it needs the GLB files");
+  }
+  const result = await buildGlbPreviewScene(ctx, cv);
+  if (result !== null) {
+    throw new NotPortedError("The GLB export of S11 is not ported yet: it needs the GLB writer");
+  }
+  ctx.glb_path = null;
+  const seconds = (performance.now() - start) / 1000;
+  log.debug(`glb_preview done: ${seconds.toFixed(3)}s`);
+  (ctx._hifi_timings ??= {}).glb_preview_s = seconds;
+  return ctx;
+}
+
+/** What run() does before the export: the preview cache of the context, and its scene. */
+export async function buildGlbPreviewScene(ctx: GlbPreviewContext, cv?: OpenCV): Promise<SegmentedGlbScene | null> {
+  for (const key of ["matched_rgb", "mask_solid", "pixel_scale", "image_path"]) {
+    if (!(key in ctx)) throw new KeyError(key);
+  }
+  ctx.progress?.(0.90, "生成 3D 预览中... | Generating 3D preview...");
+  const { matched_rgb: rgb, mask_solid: mask, pixel_scale: pixelScale } = ctx;
+  const cache: SegmentedGlbCache & Record<string, unknown> = {
+    matched_rgb: rgb,
+    mask_solid: mask,
+    target_w: rgb.width,
+    target_h: rgb.height,
+    target_width_mm: pixelScale * rgb.width,
+    layer_height_mm: resolveLayerHeightMm(ctx),
+  };
+  if (ctx.high_precision_3d_preview) {
+    let budget = 0;
+    try {
+      budget = pyIntNumber(ctx.quantize_colors || 0);
+    } catch (error) {
+      if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+    }
+    if (budget > 128) cache.glb_max_meshes = budget;
+  }
+  let options = {};
+  if (ctx.batch_preview) {
+    if (!("total_layers" in ctx)) throw new KeyError("total_layers");
+    options = { outlineMesh: ctx.preview_outline_mesh ?? null, totalLayers: ctx.total_layers };
+  }
+  await Promise.all([initGeos(), initEarcut()]);
+  return buildSegmentedGlbScene(cv ?? await loadOpenCV(), cache, options);
 }

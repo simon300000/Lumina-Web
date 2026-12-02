@@ -7,6 +7,7 @@ import {
 } from "../../src/core/pipeline/s08_auxiliary_meshes.ts";
 import { run as runMeshes } from "../../src/core/pipeline/s07_mesh_generation.ts";
 import { openFileWriter } from "../../src/engine/storage.ts";
+import { Trimesh } from "../../src/lib/trimesh.ts";
 import type { NumberArray } from "../../src/lib/types.ts";
 import { initGeos } from "../../src/wasm/geos.ts";
 import { Fixture, type Json, MemoryTracker, sceneBytes } from "./rastermesh_support.ts";
@@ -101,32 +102,65 @@ async function context(source: string, option: string, entry: Json): Promise<Aux
   return Object.assign(ctx, extra);
 }
 
-describe("S08", () => {
-  const rows = s08.index.runs.map((entry: Json) => [`${entry.source} ${entry.option}`, entry]) as [string, Json][];
-  it.each(rows)("adds the meshes of %s", async (_, entry) => {
-    const ctx = await context(entry.source, entry.option, entry);
-    const before = ctx.scene!.geometry.size;
-    const bytesBefore = sceneBytes(ctx.scene!);
-    const tracker = new MemoryTracker();
-    if (entry.option === "loop") {
-      await expect(run(ctx, { reserve: tracker.reserve })).rejects.toThrow("not in main yet");
-      expect(tracker.used).toBe(0);
-      return;
+/**
+ * Known differences: the X and Y of the keychain loop's vertices. They are copies of the loop's footprint,
+ * which uses sin, cos and a matrix product whose last digits can differ (level N, 1e-12, in
+ * geometry_utils.test.ts). The reference is unchanged. These runs are skipped with names that start with
+ * "known differences:". The last test runs them, requires that only those vertices differ and only by
+ * 1e-12, absolute or relative, and that exactly these runs differ.
+ */
+const KNOWN_DIFFERENCES = ["double loop", "single loop"];
+
+/** Runs S08 and compares it with the reference. Returns whether the loop's vertices are identical. */
+async function checkRun(entry: Json, { loopTolerance = false } = {}): Promise<boolean> {
+  const ctx = await context(entry.source, entry.option, entry);
+  const before = ctx.scene!.geometry.size;
+  const bytesBefore = sceneBytes(ctx.scene!);
+  const tracker = new MemoryTracker();
+  await run(ctx, { reserve: tracker.reserve });
+  const expected = entry.result;
+  const added = [...ctx.scene!.geometry].slice(before);
+  expect(added.map(([name]) => name)).toEqual(expected.added.map(({ name }: Json) => name));
+  let identical = true;
+  added.forEach(([name, mesh], index) => {
+    const reference = expected.added[index].mesh;
+    if (loopTolerance && name === "Keychain_Loop") {
+      const values = s08.array(reference.vertices).data as Float64Array;
+      expect([mesh.vertexCount, 3]).toEqual(reference.vertices.shape);
+      const wrong = Array.from(mesh.vertices, (value, i) => [i, value, values[i]] as const).filter(([i, value, upstream]) =>
+        !Object.is(value, upstream) && (i % 3 === 2 || !(Math.abs(value - upstream) <= 1e-12 * Math.max(1, Math.abs(upstream)))));
+      expect(wrong).toEqual([]);
+      identical = mesh.vertices.every((value, i) => Object.is(value, values[i]));
+      const copy = new Trimesh(Float64Array.from(values), mesh.faces, mesh.metadata);
+      copy.visual.copyFrom(mesh.visual);
+      s08.expectTrimesh(copy, reference, expected.added[index].face_color);
+    } else {
+      s08.expectTrimesh(mesh, reference, expected.added[index].face_color);
     }
-    await run(ctx, { reserve: tracker.reserve });
-    const expected = entry.result;
-    const added = [...ctx.scene!.geometry].slice(before);
-    expect(added.map(([name]) => name)).toEqual(expected.added.map(({ name }: Json) => name));
-    added.forEach(([, mesh], index) => {
-      s08.expectTrimesh(mesh, expected.added[index].mesh, expected.added[index].face_color);
-    });
-    expect(ctx.valid_slot_names).toEqual(expected.valid_slot_names);
-    expect(Object.fromEntries(Object.entries(ctx.preview_colors).map(([key, value]) => [key, [...value as NumberArray]])))
-      .toEqual(expected.preview_colors);
-    expect([ctx.loop_added, ctx.outline_added]).toEqual([expected.loop_added, expected.outline_added]);
-    if (expected.preview_outline === null) expect(ctx.preview_outline_mesh).toBeUndefined();
-    else s08.expectTrimesh(ctx.preview_outline_mesh!, expected.preview_outline);
-    expect(tracker.used).toBe(sceneBytes(ctx.scene!) - bytesBefore);
   });
-  it.todo("adds keychain loops (needs create_keychain_loop, resolve_material_preview and Trimesh in main)");
+  expect(ctx.valid_slot_names).toEqual(expected.valid_slot_names);
+  expect(Object.fromEntries(Object.entries(ctx.preview_colors).map(([key, value]) => [key, [...value as NumberArray]])))
+    .toEqual(expected.preview_colors);
+  expect([ctx.loop_added, ctx.outline_added]).toEqual([expected.loop_added, expected.outline_added]);
+  if (expected.preview_outline === null) expect(ctx.preview_outline_mesh).toBeUndefined();
+  else s08.expectTrimesh(ctx.preview_outline_mesh!, expected.preview_outline);
+  expect(tracker.used).toBe(sceneBytes(ctx.scene!) - bytesBefore);
+  return identical;
+}
+
+describe("S08", () => {
+  for (const entry of s08.index.runs as Json[]) {
+    const name = `${entry.source} ${entry.option}`;
+    if (KNOWN_DIFFERENCES.includes(name)) it.skip(`known differences: adds the meshes of ${name}`, () => checkRun(entry));
+    else it(`adds the meshes of ${name}`, () => checkRun(entry));
+  }
+
+  it("the known differences are exactly the runs that differ", async () => {
+    const differ: string[] = [];
+    for (const entry of (s08.index.runs as Json[]).filter((item) => item.option === "loop")) {
+      if (!await checkRun(entry, { loopTolerance: true })) differ.push(`${entry.source} ${entry.option}`);
+    }
+    // The other runs have no loop and are compared exactly above.
+    expect(differ).toEqual(KNOWN_DIFFERENCES);
+  });
 });
