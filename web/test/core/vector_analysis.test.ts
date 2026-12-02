@@ -31,7 +31,14 @@
 // path, replaced by a placeholder in the reference), native_build_identity (the hash of the native module, which
 // is another file in the Web) and native_replay_worker_count (the number of threads). This was added after the
 // first generation stopped on the local path, before any Web result existed. svg_coordinate_domain is compared field by field under the same
-// rules. Features that are not on the default path (hue_weight > 0, hole compensation, colour replacements,
+// rules.
+//
+// Hole compensation (added 2026-12-02, before its reference and implementation): the cases of
+// tests/fixtures/vector_analysis_holes/ (tools/oracle/gen_vector_analysis_holes.py) use the same rules, with
+// svg_hole_compensation_enabled and the given limits. svg_holes_filled and svg_hole_added_area_mm2 of
+// stage_timings are compared (E and float rules), the compensation time is not.
+//
+// Features that are not on the default path (hue_weight > 0, hole compensation, colour replacements,
 // material archives) are not covered here; until they are ported they must raise, not be skipped.
 import { existsSync, readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
