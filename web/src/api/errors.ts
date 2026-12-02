@@ -19,7 +19,7 @@ import {
 } from "../core/errors";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../core/material_dynamic_errors";
 import { WorkshopBackendError } from "../core/workshop/errors";
-import { ResourceLoadError } from "../engine/errors";
+import { ResourceLoadError } from "../engine/site_files";
 import { HTTPException } from "../engine/http";
 
 /** Response for a file of the site that could not be loaded. The user can try again. */

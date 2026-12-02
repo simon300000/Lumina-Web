@@ -4,6 +4,7 @@
 import { CoreValidationError } from "../core/errors";
 import { type EmscriptenModule, loadWasm } from "../wasm/loader";
 import { BuiltinError } from "./errors";
+import { siteFileUrl } from "./site_files";
 import { checkTaskCancelled } from "../core/task_cancellation";
 import { openFileWriter } from "./storage";
 import type { TaskContext } from "./tasks";
@@ -41,7 +42,7 @@ const tasks = {
   },
   /** Reads a cached file and then keeps its Worker busy, so that the next task needs another Worker. */
   "e2e.fetch": async () => async (payload: { id: string; ms: number }) => {
-    const response = await fetch(`/data/machine_registry/registry.json?id=${payload.id}`);
+    const response = await fetch(`${siteFileUrl("data/machine_registry/registry.json")}?id=${payload.id}`);
     await response.arrayBuffer();
     await new Promise((resolve) => setTimeout(resolve, payload.ms));
     // Only the service worker adds this header. Without it, the request did not go through the service worker.

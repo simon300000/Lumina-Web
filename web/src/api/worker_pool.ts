@@ -6,7 +6,8 @@
 // at a checkpoint, otherwise its Worker is terminated and replaced. Session data stays in the engine.
 import { TaskCancelled, checkTaskCancelled, taskCancellationScope } from "../core/task_cancellation";
 import { BrokenProcessPool, ComputeWorker } from "../engine/compute_client";
-import { ResourceLoadError, RuntimeError, isMemoryError } from "../engine/errors";
+import { RuntimeError, isMemoryError } from "../engine/errors";
+import { ResourceLoadError } from "../engine/site_files";
 import { type TaskContext, type TaskName, type TaskPayload, type TaskResult, loadTask } from "../engine/tasks";
 import { getLogger } from "./structured_logging";
 

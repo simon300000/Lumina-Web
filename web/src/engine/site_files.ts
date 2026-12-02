@@ -8,7 +8,20 @@
  * page can never load the JavaScript of one version with the WASM of another. Use these functions instead of
  * writing a URL, and load other files of a module relative to its JavaScript.
  */
-import { ResourceLoadError } from "./errors";
+import { registerError } from "./errors";
+
+/**
+ * A file of the site (code, WASM or data) could not be loaded: offline before its first use, missing, or with
+ * another version on the server. It is not a Python error, so code that handles Python errors does not treat
+ * it as a problem with the user's input. The API answers 503 with the code `resource_load_failed`, and the
+ * Worker that saw it is replaced, so the next request can load the file again.
+ */
+export class ResourceLoadError extends Error {
+  constructor(readonly resource: string, options?: ErrorOptions) {
+    super(`Could not load ${resource}`, options);
+  }
+}
+registerError("ResourceLoadError", ResourceLoadError);
 
 /** The URL of a published file. `path` is `wasm/<module>/<file>` or `data/<upstream path>`. */
 export function siteFileUrl(path: string): string {

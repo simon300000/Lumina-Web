@@ -5,7 +5,8 @@
 // Differences from the server version: `AsyncJobMiddleware` is not needed because requests have no proxy
 // timeout, CORS and serving the frontend do not apply, and cleanup only runs while a page is open.
 import { PreviewCacheStorageError } from "../core/errors";
-import { ResourceLoadError, isMemoryError } from "../engine/errors";
+import { isMemoryError } from "../engine/errors";
+import { ResourceLoadError } from "../engine/site_files";
 import { type EngineRequest, HTTPException, HttpResponse, jsonResponse } from "../engine/http";
 import { STORAGE_PATH_HEADER } from "../engine/protocol";
 import { APIRouter, RequestValidationError, dispatch } from "../engine/router";

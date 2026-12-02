@@ -9,7 +9,7 @@
  * `submit(…, { transfer })` and return `transferResult(value)`.
  */
 import { e2eTasks } from "./e2e_tasks";
-import { ResourceLoadError } from "./errors";
+import { ResourceLoadError } from "./site_files";
 
 export interface TaskContext {
   /** How many threads this task may use in total, including its own: WASM pthreads plus this Worker. */
