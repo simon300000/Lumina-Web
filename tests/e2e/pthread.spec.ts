@@ -17,6 +17,12 @@
  *  - "COEP on all responses": the import() response can also be used for a Worker.
  *  - "blob": one blob URL for all pthreads of a module, from a script checked with Subresource Integrity.
  *  - "different outer URLs": each outer Worker has its own ?instance=, and its pthreads still share one URL.
+ *
+ * Known differences, not passed: in WebKit, the five cases that start 6 outer Workers with the same URL at once
+ * fail, because only one of them is controlled by the SW. These tests check the browser directly. The app uses
+ * shell's fix instead (a different URL for each compute Worker, see startComputeWorker), which the last case and
+ * svg_core_workers.spec.ts check. In WebKit, those five are skipped as "known differences: ...", and "known
+ * differences: in WebKit, ..." passes only while each of them still fails in that way.
  *    Added after the first run (54 tests, 15 failures, all in WebKit: every case that starts 6 outer Workers
  *    at once). In those, only one outer Worker was controlled by the SW. The rules were not changed.
  */
@@ -26,7 +32,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { extname, join } from "node:path";
-import { expect, REPO_DIR, test as base } from "./fixtures";
+import { expect, REPO_DIR, test as base, type Page } from "./fixtures";
 
 type Mode = "plain" | "url" | "other-url" | "blob";
 
@@ -99,9 +105,14 @@ const CASES: { name: string; mode: Mode; parallel: boolean; coep?: "all"; instan
   { name: "pthreads with different outer URLs, 6 at once", mode: "url", parallel: true, instances: true },
 ];
 
-for (const { name, mode, parallel, coep, instances } of CASES) {
-  test(name, async ({ page, server, browserName }) => {
-    test.setTimeout(150_000);
+const KNOWN = (browserName: string, instances?: boolean, parallel?: boolean) =>
+  browserName === "webkit" && parallel === true && instances !== true;
+
+async function runCase(
+  page: Page, server: { url: string; requests: string[] }, browserName: string,
+  { name, mode, parallel, coep, instances }: (typeof CASES)[number],
+) {
+  {
     const blocked: string[] = [];
     page.on("console", (message) => {
       if (/embedder/i.test(message.text())) blocked.push(message.text());
@@ -156,11 +167,35 @@ for (const { name, mode, parallel, coep, instances } of CASES) {
     const expected = mode === "plain"
       ? THREADS.map(() => "isolated")
       : THREADS.map((threads) => (threads * (threads + 1)) / 2);
+    const errors = reports.flatMap((report) => report.events).filter((event) => event.type.includes("error"));
+    return { details, expected, errors, blocked, direct };
+  }
+}
+
+for (const testCase of CASES) {
+  test(testCase.name, async ({ page, server, browserName }) => {
+    test.skip(KNOWN(browserName, testCase.instances, testCase.parallel),
+      "known differences: WebKit lets the SW control only one of 6 outer Workers started at once with one URL");
+    test.setTimeout(150_000);
+    const { details, expected, errors, blocked, direct } = await runCase(page, server, browserName, testCase);
     expect(details.outcomes).toEqual(expected);
     expect(details.controlled).toEqual(THREADS.map(() => "sw"));
     expect(details.isolated).toEqual(THREADS.map(() => true));
-    expect(reports.flatMap((report) => report.events).filter((event) => event.type.includes("error"))).toEqual([]);
+    expect(errors).toEqual([]);
     expect(blocked).toEqual([]);
     expect(direct).toEqual([]);
   });
 }
+
+test("known differences: in WebKit, exactly the listed cases fail, with one controlled outer Worker",
+  async ({ page, server, browserName }) => {
+    test.skip(browserName !== "webkit", "the differences are only in WebKit");
+    test.setTimeout(600_000);
+    const known = CASES.filter((testCase) => KNOWN(browserName, testCase.instances, testCase.parallel));
+    expect(known.map((testCase) => testCase.name)).toHaveLength(5);
+    for (const testCase of known) {
+      const { details, expected } = await runCase(page, server, browserName, testCase);
+      expect(details.controlled.filter((value) => value === "sw"), testCase.name).toHaveLength(1);
+      expect(details.outcomes, testCase.name).not.toEqual(expected);
+    }
+  });

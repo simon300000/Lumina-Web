@@ -4,6 +4,7 @@
 
 import { afterAll, expect, it, vi } from "vitest";
 import { ImportError, MemoryError, RuntimeError } from "../../src/engine/errors";
+import { ResourceLoadError } from "../../src/engine/site_files";
 import type { EmscriptenModule } from "../../src/wasm/loader";
 
 type Module = EmscriptenModule & { _lsc_analyze: (...args: number[]) => number; PThread: { terminateAllThreads(): void } };
@@ -80,6 +81,10 @@ it("reports load failures as internal errors, and a lack of memory as such", asy
     expect((failure as Error).cause).toBe(error);
     await expect(loadNativeModule(1)).rejects.toBeInstanceOf(RuntimeError);
   }
+  // The engine answers 503 for a file of the site that cannot be loaded, so it is passed on unchanged.
+  loadError = new ResourceLoadError("wasm/svg-core/svg-core.js");
+  await expect(core.initSvgCore({ threads: 1 })).rejects.toBe(loadError);
+  await expect(loadNativeModule(1)).rejects.toBe(loadError);
   loadError = new RangeError("WebAssembly.Memory(): could not allocate memory");
   await expect(core.initSvgCore({ threads: 1 })).rejects.toBeInstanceOf(MemoryError);
   loadError = null;

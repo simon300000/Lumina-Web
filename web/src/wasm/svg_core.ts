@@ -15,6 +15,7 @@
  */
 
 import { MemoryError, RuntimeError, ValueError, isMemoryError } from "../engine/errors";
+import { ResourceLoadError } from "../engine/site_files";
 import { type EmscriptenModule, loadWasm, unloadWasm } from "./loader";
 
 export const SVG_CORE_VERSION = "0.3.5";
@@ -132,9 +133,10 @@ let pending: Promise<unknown> = Promise.resolve();
  * Loads the module. A different thread limit replaces the instance and its Workers.
  *
  * Never throws `ImportError`, so no failure here selects the legacy parser. The site always contains
- * svg-core, so a file that cannot be loaded (network, integrity check, compilation) is an internal
- * error (`RuntimeError`), unlike a Python extension that is not installed. If a thread fails, the
- * engine ends this whole Worker, and the task gets `BrokenProcessPool`.
+ * svg-core, unlike a Python extension that may not be installed. A file that cannot be loaded is the
+ * engine's `ResourceLoadError` (503, the user can try again); other failures are internal errors
+ * (`RuntimeError`). If a thread fails, the engine ends this whole Worker, and the task gets
+ * `BrokenProcessPool`.
  */
 export function initSvgCore(options: SvgCoreOptions): Promise<void> {
   const load = async () => {
@@ -150,6 +152,7 @@ export function initSvgCore(options: SvgCoreOptions): Promise<void> {
     try {
       instance = await loadWasm<SvgCoreModule>("svg-core", { fresh: true, threads });
     } catch (error) {
+      if (error instanceof ResourceLoadError) throw error;
       if (isMemoryError(error)) throw new MemoryError(String(error), { cause: error });
       throw new RuntimeError(`svg-core could not be loaded: ${String(error)}`, { cause: error });
     }
