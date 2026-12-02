@@ -15,7 +15,6 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { type LogLevel, setLogSink } from "../../src/api/structured_logging.ts";
-import { NotPortedError } from "../../src/core/pipeline/not_ported.ts";
 import {
   type GlbPreviewContext, buildColorExtrudedMesh, buildGlbPreviewScene, generateSegmentedGlb, run,
   sortTriangleIndexBuffersForGzip,
@@ -180,11 +179,12 @@ describe("S11 run", () => {
       .toBe(true);
   });
 
-  test("a branch that is not ported is not swallowed", async () => {
+  // The material-archive branch is compared in glb_archive.test.ts; a matrix that is not an array is ignored.
+  test("a material matrix that is not an array gives the LUT meshes", async () => {
     const ctx = { ...context(reference.cases[0]) };
-    await expect(generateSegmentedGlb(cv, {
+    expect(await generateSegmentedGlb(cv, {
       matched_rgb: ctx.matched_rgb, mask_solid: ctx.mask_solid, material_source: "material_archive", material_matrix: {},
-    })).rejects.toThrow(NotPortedError);
+    })).toMatch(/\.glb$/);
   });
 });
 

@@ -18,6 +18,7 @@ import {
   applyMaterialArchiveBranch, resolveLutPathOrError, shouldUseOpacitySafeSvgRasterFallback, validateVectorSvgInput,
 } from "./input_validation_common";
 import { buildLutMaterialTypes, buildPalettePreviewColors } from "./preview_color_utils";
+import { previewColorMap } from "./pipeline_context";
 
 const log = getLogger("core.pipeline.s01_input_validation");
 
@@ -151,7 +152,7 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
     const { colorConf, slotNames, previewColors, metadata } = await resolveLutPalette(ctx, actualLutPath, colorMode, "s01");
     ctx.color_conf = colorConf;
     ctx.slot_names = slotNames;
-    ctx.preview_colors = previewColors;
+    ctx.preview_colors = previewColorMap(previewColors);
     ctx.material_types = buildLutMaterialTypes(metadata, slotNames);
   }
 

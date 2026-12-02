@@ -72,6 +72,15 @@ export interface NpyImage {
   data: ArrayLike<number | bigint> & ArrayBufferView;
 }
 
+/**
+ * A preview-colour dict ({slot index: RGBA}) as a Map with number keys, the form that S09 and the 3MF writer take
+ * (Python dicts with int keys). A ColorSystem preview is a plain object; a Map is returned as it is.
+ */
+export function previewColorMap(value: unknown): unknown {
+  if (value instanceof Map || !isDict(value)) return value;
+  return new Map(Object.entries(value).map(([key, color]) => [/^-?\d+$/.test(key) ? Number(key) : key, color]));
+}
+
 /** The image of an ImageArray or of a { dtype, shape, data }, without a conversion. */
 export function toImage(value: any): ImageArray<any> {
   if (typeof value?.dtype === "string") {
