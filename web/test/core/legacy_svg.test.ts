@@ -146,7 +146,7 @@ function check<T>(
   const total = newReport();
   let failed = 0;
   let skipped = 0;
-  const known = KNOWN_DIFFERENCES[label] ?? [];
+  const known = [...(KNOWN_DIFFERENCES[label] ?? []), ...(UNRESOLVED[label] ?? [])];
   const found: Found = { differing: [], skipped: [] };
   cases.forEach((item, index) => {
     const report = newReport();
@@ -596,12 +596,9 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
     "random/13 {\"expand\":false,\"width\":40}",
     "random/22 {\"expand\":true,\"width\":40}",
     "random/22 {\"expand\":false,\"width\":123.4}",
-    "random/27 {\"expand\":true,\"width\":123.4}",
     "random/32 {\"expand\":true,\"width\":40}",
     "random/32 {\"expand\":false,\"width\":123.4}",
     "random/34 {\"expand\":true,\"width\":40}",
-    "random/45 {\"expand\":false,\"width\":40}",
-    "random/45 {\"expand\":true,\"width\":123.4,\"bands\":16}",
     "random/46 {\"expand\":true,\"width\":40}",
     "random/46 {\"expand\":false,\"width\":123.4}",
     "random/47 {\"expand\":true,\"width\":123.4}",
@@ -618,8 +615,6 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
     "random/146 {\"expand\":true,\"width\":40}",
     "random/152 {\"expand\":true,\"width\":40}",
     "random/152 {\"expand\":false,\"width\":123.4}",
-    "random/161 {\"expand\":false,\"width\":40}",
-    "random/161 {\"expand\":true,\"width\":123.4}",
     "random/165 {\"expand\":false,\"width\":40}",
     "random/165 {\"expand\":true,\"width\":123.4,\"bands\":16}",
     "random/181 {\"expand\":false,\"width\":40}",
@@ -627,12 +622,6 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
     "random/194 {\"expand\":true,\"width\":40}",
     "random/194 {\"expand\":false,\"width\":123.4}",
     "random/196 {\"expand\":true,\"width\":40}",
-    "random/197 {\"expand\":false,\"width\":40}",
-    "random/197 {\"expand\":true,\"width\":123.4}",
-    "random/200 {\"expand\":true,\"width\":40}",
-    "random/200 {\"expand\":false,\"width\":123.4,\"bands\":16}",
-    "random/204 {\"expand\":true,\"width\":40}",
-    "random/204 {\"expand\":false,\"width\":123.4}",
     "random/205 {\"expand\":false,\"width\":40}",
     "random/205 {\"expand\":true,\"width\":123.4,\"bands\":16}",
     "random/210 {\"expand\":true,\"width\":40}",
@@ -648,23 +637,15 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
     "random/269 {\"expand\":true,\"width\":123.4}",
     "random/281 {\"expand\":false,\"width\":40}",
     "random/281 {\"expand\":true,\"width\":123.4}",
-    "random/284 {\"expand\":true,\"width\":40}",
-    "random/284 {\"expand\":false,\"width\":123.4}",
-    "random/297 {\"expand\":true,\"width\":123.4}",
     "random/298 {\"expand\":true,\"width\":40}",
     "random/298 {\"expand\":false,\"width\":123.4}",
     "random/300 {\"expand\":false,\"width\":123.4,\"bands\":16}",
-    "random/304 {\"expand\":false,\"width\":123.4}",
     "random/312 {\"expand\":true,\"width\":40}",
     "random/313 {\"expand\":false,\"width\":40}",
     "random/313 {\"expand\":true,\"width\":123.4}",
-    "random/324 {\"expand\":true,\"width\":40}",
-    "random/324 {\"expand\":false,\"width\":123.4}",
     "random/326 {\"expand\":true,\"width\":40}",
     "random/333 {\"expand\":false,\"width\":40}",
     "random/336 {\"expand\":true,\"width\":40}",
-    "random/343 {\"expand\":false,\"width\":40}",
-    "random/343 {\"expand\":true,\"width\":123.4}",
     "random/350 {\"expand\":true,\"width\":40}",
   ],
   "surface": [
@@ -673,17 +654,54 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
   ],
 };
 
+/**
+ * UNRESOLVED (not known differences, not passed; main decides): the 19 random runs that only run with the real OpenCV
+ * module (gradients). They can change the number of parts (7 runs), boundaries by up to about 0.01 mm and areas by up
+ * to about 0.04 mm2; the colours and the area of each colour stay the same. Cause found in legacysvg-cv 08525b9f: the
+ * last bits of sin/cos/tan/atan2 (see the comment above). Listed separately until main accepts or rejects them.
+ */
+const UNRESOLVED: Record<string, readonly string[]> = {
+  "random": [
+    "random/27 {\"expand\":true,\"width\":123.4}",
+    "random/45 {\"expand\":false,\"width\":40}",
+    "random/45 {\"expand\":true,\"width\":123.4,\"bands\":16}",
+    "random/161 {\"expand\":false,\"width\":40}",
+    "random/161 {\"expand\":true,\"width\":123.4}",
+    "random/197 {\"expand\":false,\"width\":40}",
+    "random/197 {\"expand\":true,\"width\":123.4}",
+    "random/200 {\"expand\":true,\"width\":40}",
+    "random/200 {\"expand\":false,\"width\":123.4,\"bands\":16}",
+    "random/204 {\"expand\":true,\"width\":40}",
+    "random/204 {\"expand\":false,\"width\":123.4}",
+    "random/284 {\"expand\":true,\"width\":40}",
+    "random/284 {\"expand\":false,\"width\":123.4}",
+    "random/297 {\"expand\":true,\"width\":123.4}",
+    "random/304 {\"expand\":false,\"width\":123.4}",
+    "random/324 {\"expand\":true,\"width\":40}",
+    "random/324 {\"expand\":false,\"width\":123.4}",
+    "random/343 {\"expand\":false,\"width\":40}",
+    "random/343 {\"expand\":true,\"width\":123.4}",
+  ],
+};
+
+for (const [label, names] of Object.entries(UNRESOLVED)) {
+  test.skip.each(names)(`unresolved: ${label}: %s`, () => {});
+}
 for (const [label, names] of Object.entries(KNOWN_DIFFERENCES)) {
   test.skip.each(names)(`known differences: ${label}: %s`, () => {});
 }
 
-test("the cases that differ are exactly the known differences", () => {
+test("the cases that differ are exactly the known differences and the unresolved cases", () => {
   const actual: Record<string, string[]> = {};
   const expected: Record<string, string[]> = {};
   for (const [label, found] of results) {
     if (found.differing.length > 0) actual[label] = [...found.differing].sort();
   }
-  for (const [label, names] of Object.entries(KNOWN_DIFFERENCES)) {
+  const listed: Record<string, string[]> = {};
+  for (const list of [KNOWN_DIFFERENCES, UNRESOLVED]) {
+    for (const [label, names] of Object.entries(list)) (listed[label] ??= []).push(...names);
+  }
+  for (const [label, names] of Object.entries(listed)) {
     const skipped = results.get(label)?.skipped ?? [];
     const wanted = names.filter((name) => !skipped.includes(name));
     if (wanted.length > 0) expected[label] = [...wanted].sort();
