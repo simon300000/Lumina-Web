@@ -34,6 +34,9 @@ const isClose = (a: unknown, b: unknown) =>
   a === b || (typeof a === "number" && typeof b === "number" &&
     (Math.abs(a - b) <= 1e-12 || Math.abs(a - b) <= 1e-12 * Math.abs(b)));
 
+/** Directions of `pairs` where `< 45` differs from upstream. See the known difference below. */
+export const KNOWN_45_DEGREE_DIFFERENCES = [26264];
+
 /** The positions with another value. */
 function differences(values: ArrayLike<number>, wanted: ArrayLike<number>): number[] {
   expect(values.length).toBe(wanted.length);
@@ -65,8 +68,15 @@ describe("color_matching_hue_aware", () => {
       .toEqual({ equal: fixture.directions.equal, hues: fixture.directions.hues });
   });
 
-  it("compares differences of exactly 45 degrees in the same way (E)", () => {
+  // Known difference, added after the results (coordinator's rule): with the correctly rounded atan2, a = 121,
+  // b = 81 and a = 20, b = 101 differ by exactly 45 degrees, so `< 45` is false. Upstream's macOS atan2 is 1 ulp
+  // smaller for the second hue, so it is true there. The strict test stays and is skipped; it does not pass.
+  it.skip("known differences: compares differences of exactly 45 degrees in the same way (E)", () => {
     expectSame(actual.pairs, arrays.pairs_below_45);
+  });
+
+  it("differs at exactly 45 degrees only in the known difference", () => {
+    expect(differences(actual.pairs, arrays.pairs_below_45)).toEqual(KNOWN_45_DEGREE_DIFFERENCES);
   });
 
   it("finds the same colours when a 45 degree comparison decides (E)", () => {
