@@ -1,0 +1,319 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) core/image_processing.py @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// The LUT data comes from load_lut (lut_loader), which is passed in because LUT files are read
+// asynchronously. Not ported yet, and these throw NotImplementedError: SVG input (svg_rasterizer), hue
+// matching and predictive matching (they need lutcore).
+
+import { getLogger } from "../api/structured_logging";
+import { PrinterConfig } from "../config/printer_config";
+import { NotImplementedError, ValueError } from "../engine/errors";
+import type { KDTree } from "../lib/kdtree";
+import type { NpyArray } from "../lib/npy";
+import { openImageAsync } from "../lib/pillow_open";
+import type { Image } from "../lib/pillow_image";
+import { unique } from "../lib/np_sort";
+import type { ImageArray } from "../lib/types";
+import type { OpenCV } from "../wasm/opencv";
+import { cleanupIsolatedPixels } from "./isolated_pixel_cleanup";
+import { applyBilateralFilter } from "./pipeline/processing_ops/bilateral_filter";
+import { applyAutoDynamicRange, computeTargetLRange } from "./pipeline/processing_ops/dynamic_range_compressor";
+import { quantizeColors } from "./pipeline/processing_ops/kmeans_quantizer";
+import { type LutColors, mapPixelsToLut, matchColorsToDb } from "./pipeline/processing_ops/lut_color_matcher";
+import { applyMedianFilter } from "./pipeline/processing_ops/median_filter";
+import type { MaterialMatrix } from "./recipe_order";
+
+const log = getLogger("core.image_processing");
+
+/** config.py of upstream ec3df716. To do: import them once config is in main. */
+const MIN_PRINTABLE_ALPHA = 10;
+const SVG_PIXELS_PER_MM_DEFAULT = 10.0;
+
+/** config.normalize_svg_pixels_per_mm: finite, from 2 to 50, in steps of 0.1. */
+function normalizeSvgPixelsPerMm(value: number | null): number {
+  const raw = value ?? SVG_PIXELS_PER_MM_DEFAULT;
+  if (!Number.isFinite(raw)) throw new ValueError("svg_pixels_per_mm must be a finite number");
+  if (raw < 2.0 || raw > 50.0) throw new ValueError("svg_pixels_per_mm must be between 2 and 50");
+  // Decimal(str(x)) has at most one digit after the point exactly when JavaScript's shortest text has.
+  if (!/^\d+(\.\d)?$/.test(String(raw))) throw new ValueError("svg_pixels_per_mm must use 0.1 increments");
+  return raw;
+}
+
+export type ModelingMode = "high-fidelity" | "pixel" | "vector" | "color-card";
+const DISPLAY_NAMES: Record<string, string> = {
+  "high-fidelity": "High-Fidelity", pixel: "Pixel Art", vector: "Vector", "color-card": "Color Card",
+};
+
+/** What load_lut returns, with the same keys. */
+export interface LutData {
+  lut_rgb: LutColors;
+  lut_lab: Float64Array;
+  ref_stacks: MaterialMatrix;
+  kdtree: KDTree | null;
+  layer_count: number;
+  predictive_runtime?: object | null;
+  predictive_modes?: string[];
+  supported_modes?: object[];
+  source_kind?: string;
+  native_reference_source?: boolean;
+  requested_color_layers?: number;
+  requested_layer_height_mm?: number | null;
+  predictive_warnings?: string[];
+  predictive_threshold?: number | null;
+  predictive_margin?: number | null;
+}
+
+export interface ProcessorSettings {
+  hue_weight?: number;
+  chroma_gate?: number;
+  model_enable?: boolean;
+  model_only?: boolean;
+  use_lut_constrained?: boolean;
+  auto_dynamic_range?: boolean;
+  svg_pixels_per_mm?: number | null;
+}
+
+/** The bytes of an image file, and its name (only its extension is used). */
+export interface ImageFile {
+  bytes: Uint8Array;
+  filename: string;
+}
+
+type U8 = Extract<NpyArray, { dtype: "uint8" }>;
+type Bool = Extract<NpyArray, { dtype: "bool" }>;
+
+export interface DebugData {
+  quantized_image: U8;
+  num_colors: number;
+  bilateral_filtered: U8;
+  /** The same array as bilateral_filtered. */
+  sharpened: U8;
+  filter_settings: { blur_kernel: number; smooth_sigma: number };
+}
+
+export interface ProcessResult {
+  matched_rgb: LutColors;
+  material_matrix: MaterialMatrix;
+  mask_solid: Bool;
+  dimensions: [width: number, height: number];
+  pixel_scale: number;
+  mode_info: { mode: ModelingMode; lut_match_mode: string };
+  lut_match_info: Record<string, unknown>;
+  quantized_image: U8;
+  debug_data?: DebugData;
+}
+
+const npy = (image: ImageArray): U8 => ({
+  dtype: "uint8",
+  shape: image.channels === 1 ? [image.height, image.width] : [image.height, image.width, image.channels],
+  data: image.data,
+});
+
+export class LuminaImageProcessor {
+  readonly cv: OpenCV;
+  hue_weight: number;
+  readonly chroma_gate: number;
+  readonly model_enable: boolean;
+  readonly model_only: boolean;
+  readonly use_lut_constrained: boolean;
+  readonly auto_dynamic_range: boolean;
+  readonly svg_pixels_per_mm: number;
+  enable_cleanup = true;
+  lastUniqueColors = 0;
+  lastPixelSkipCount = 0;
+  readonly lut: LutData;
+  last_match_info: Record<string, unknown>;
+
+  constructor(cv: OpenCV, settings: ProcessorSettings, lutData: LutData) {
+    this.cv = cv;
+    this.hue_weight = settings.hue_weight ?? 0.0;
+    this.chroma_gate = settings.chroma_gate ?? 15.0;
+    this.model_enable = settings.model_enable ?? false;
+    this.model_only = settings.model_only ?? false;
+    this.use_lut_constrained = settings.use_lut_constrained ?? false;
+    this.auto_dynamic_range = settings.auto_dynamic_range ?? false;
+    this.svg_pixels_per_mm = normalizeSvgPixelsPerMm(settings.svg_pixels_per_mm ?? null);
+    this.lut = lutData;
+    this.last_match_info = this.initialMatchInfo();
+    if (this.use_lut_constrained && this.hue_weight > 0) {
+      log.info("Hue protection ignored for LUT-constrained matching", {
+        event: "image_processor_hue_protection_disabled",
+        requested_hue_weight: this.hue_weight,
+        reason: "lut_constrained",
+      });
+      this.hue_weight = 0.0;
+    }
+  }
+
+  private get usesHueMatcher(): boolean {
+    return this.hue_weight > 0 && this.lut.lut_rgb.data.length > 0 && this.lut.lut_lab.length > 0;
+  }
+
+  private initialMatchInfo(): Record<string, unknown> {
+    const lut = this.lut;
+    const predictive = lut.predictive_runtime != null &&
+      (this.model_only || this.model_enable || !lut.native_reference_source);
+    return {
+      match_mode: predictive ? "predictive" : "legacy",
+      source_kind: lut.source_kind ?? "legacy_lookup",
+      native_reference_source: lut.native_reference_source ?? false,
+      predictive_modes: [...(lut.predictive_modes ?? [])],
+      supported_modes: [...(lut.supported_modes ?? [])],
+      requested_color_layers: lut.requested_color_layers ?? lut.layer_count,
+      requested_layer_height_mm: lut.requested_layer_height_mm ?? null,
+      warnings: [...(lut.predictive_warnings ?? [])],
+      predictive_threshold: lut.predictive_threshold ?? null,
+      predictive_margin: lut.predictive_margin ?? null,
+      model_enable: this.model_enable,
+      model_only: this.model_only,
+    };
+  }
+
+  /** Loads the image and resizes it to the target size with NEAREST. */
+  async loadAndResizeImage(
+    file: ImageFile,
+    targetWidthMm: number,
+    modelingMode: ModelingMode,
+    blurKernel: number,
+    smoothSigma: number,
+  ): Promise<{ image: Image; targetW: number; targetH: number; pixelScale: number; blurKernel: number; smoothSigma: number }> {
+    if (file.filename.toLowerCase().endsWith(".svg")) {
+      throw new NotImplementedError("SVG input needs svg_rasterizer, which is not ported yet");
+    }
+    // Upstream opens a temporary file whose suffix is os.path.splitext(filename)[1] or ".tmp"
+    // (api/file_bridge.py:200), so Pillow tries the plugin of that extension first. Its process registers HEIF.
+    const name = file.filename.slice(file.filename.lastIndexOf("/") + 1);
+    const dot = name.lastIndexOf(".");
+    const extension = dot > 0 && /[^.]/.test(name.slice(0, dot)) ? name.slice(dot) : ".tmp";
+    const image = (await openImageAsync(file.bytes, { filename: file.filename, extension })).convert("RGBA");
+    let targetW: number;
+    let pixelScale: number;
+    if (modelingMode === "high-fidelity") {
+      targetW = Math.trunc(targetWidthMm * 10);
+      pixelScale = 1.0 / 10;
+    } else {
+      targetW = Math.trunc(targetWidthMm / PrinterConfig.NOZZLE_WIDTH);
+      pixelScale = PrinterConfig.NOZZLE_WIDTH;
+    }
+    targetW = Math.max(1, targetW);
+    const targetH = Math.max(1, Math.trunc((targetW * image.height) / image.width));
+    return {
+      image: image.resize(targetW, targetH, "NEAREST"), targetW, targetH, pixelScale, blurKernel, smoothSigma,
+    };
+  }
+
+  private match(uniqueColors: Uint8Array): Int32Array {
+    if (this.usesHueMatcher) throw new NotImplementedError("Hue matching needs lutcore, which is not ported yet");
+    if (this.lut.predictive_runtime != null) {
+      throw new NotImplementedError("Predictive matching needs lutcore, which is not ported yet");
+    }
+    const { indices } = matchColorsToDb(this.cv, uniqueColors, {
+      lutLab: this.lut.lut_lab, tree: this.lut.kdtree, lutRgb: this.lut.lut_rgb,
+    });
+    this.last_match_info = this.initialMatchInfo();
+    return indices;
+  }
+
+  /** process_image: the matched colors, recipes and solid mask of an image. */
+  async processImage(
+    file: ImageFile,
+    targetWidthMm: number,
+    modelingMode: ModelingMode,
+    quantizeColorCount: number,
+    blurKernel = 0,
+    smoothSigma = 10,
+  ): Promise<ProcessResult> {
+    const started = performance.now();
+    const loaded = await this.loadAndResizeImage(file, targetWidthMm, modelingMode, blurKernel, smoothSigma);
+    const { targetW, targetH, pixelScale } = loaded;
+    const rgba = loaded.image.toUint8Array();
+    const pixels = targetW * targetH;
+
+    let rgb: ImageArray = { data: new Uint8Array(pixels * 3), height: targetH, width: targetW, channels: 3 };
+    const transparent = new Uint8Array(pixels);
+    for (let i = 0; i < pixels; i++) {
+      rgb.data.set(rgba.data.subarray(i * 4, i * 4 + 3), i * 3);
+      if (rgba.data[i * 4 + 3] < MIN_PRINTABLE_ALPHA) {
+        transparent[i] = 1;
+        this.lastPixelSkipCount++;
+      }
+    }
+    if (this.auto_dynamic_range) {
+      const target = computeTargetLRange(this.lut.lut_lab);
+      if (target !== null) rgb = applyAutoDynamicRange(this.cv, rgb, target[0], target[1]).rgb;
+    }
+
+    let source: ImageArray;
+    let debug: DebugData | undefined;
+    if (modelingMode === "high-fidelity") {
+      const filtered = applyMedianFilter(this.cv, applyBilateralFilter(this.cv, rgb, loaded.smoothSigma), loaded.blurKernel);
+      source = quantizeColors(this.cv, filtered, quantizeColorCount, this.use_lut_constrained
+        ? { lutLab: this.lut.lut_lab, lutRgb: this.lut.lut_rgb.data as Uint8Array, lutTree: this.lut.kdtree, useLutConstrained: true }
+        : {});
+      const filteredCopy = npy({ ...filtered, data: filtered.data.slice() });
+      debug = {
+        quantized_image: npy({ ...source, data: source.data.slice() }),
+        num_colors: 0,
+        bilateral_filtered: filteredCopy,
+        sharpened: filteredCopy,
+        filter_settings: { blur_kernel: loaded.blurKernel, smooth_sigma: loaded.smoothSigma },
+      };
+    } else {
+      source = rgb;
+    }
+
+    // Unique colors, sorted like np.unique of the packed codes (and of the rows).
+    const codes = new Uint32Array(pixels);
+    for (let i = 0; i < pixels; i++) {
+      codes[i] = (source.data[i * 3] << 16) | (source.data[i * 3 + 1] << 8) | source.data[i * 3 + 2];
+    }
+    const uniqueCodes = unique(codes).values;
+    const uniqueColors = new Uint8Array(uniqueCodes.length * 3);
+    uniqueCodes.forEach((code, i) => uniqueColors.set([code >> 16, (code >> 8) & 255, code & 255], i * 3));
+    this.lastUniqueColors = uniqueCodes.length;
+    if (debug) debug.num_colors = uniqueCodes.length;
+
+    const indices = this.match(uniqueColors);
+    let { matchedRgb, materialMatrix } = mapPixelsToLut(source, uniqueColors, indices, this.lut.lut_rgb, this.lut.ref_stacks);
+
+    if (modelingMode === "high-fidelity" && this.enable_cleanup) {
+      const layers = materialMatrix.shape[2];
+      const cleaned = cleanupIsolatedPixels(
+        { data: materialMatrix.data as any, height: targetH, width: targetW, channels: layers },
+        { data: matchedRgb.data as any, height: targetH, width: targetW, channels: 3 },
+      );
+      matchedRgb = { ...matchedRgb, data: cleaned.rgb.data } as LutColors;
+      materialMatrix = { ...materialMatrix, data: cleaned.materialMatrix.data } as MaterialMatrix;
+    }
+    const layers = materialMatrix.shape[2];
+    const air = typeof materialMatrix.data[0] === "bigint" ? -1n : -1;
+    const material = materialMatrix.data as unknown as { [index: number]: number | bigint };
+    for (let i = 0; i < pixels; i++) {
+      if (transparent[i]) for (let l = 0; l < layers; l++) material[i * layers + l] = air;
+    }
+
+    const result: ProcessResult = {
+      matched_rgb: matchedRgb,
+      material_matrix: materialMatrix,
+      mask_solid: { dtype: "bool", shape: [targetH, targetW], data: transparent.map((t) => 1 - t) },
+      dimensions: [targetW, targetH],
+      pixel_scale: pixelScale,
+      mode_info: { mode: modelingMode, lut_match_mode: String(this.last_match_info.match_mode ?? "legacy") },
+      lut_match_info: { ...this.last_match_info },
+      quantized_image: debug ? debug.quantized_image : npy({ ...rgb, data: rgb.data.slice() }),
+    };
+    if (debug) result.debug_data = debug;
+    log.info("Image processing completed", {
+      event: "image_processor_done",
+      duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
+      unique_colors: this.lastUniqueColors,
+      final_size: [targetW, targetH],
+      pixel_skip_count: this.lastPixelSkipCount,
+      mode: DISPLAY_NAMES[modelingMode] ?? modelingMode,
+      pixel_scale: pixelScale,
+      match_mode: this.last_match_info.match_mode,
+    });
+    return result;
+  }
+}

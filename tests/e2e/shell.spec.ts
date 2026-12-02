@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { api, apiJson, createNextVersion, expect, openApp, test } from "./fixtures";
+import { E2E_DIST, api, apiJson, createNextVersion, expect, openApp, registryPath, test } from "./fixtures";
 
 test("first visit reloads once, isolates the page and shows the main interface", async ({ page, site }) => {
   let navigations = 0;
@@ -61,7 +61,7 @@ test("opens again offline with saved data and cached static files", async ({ pag
   await page.reload();
   await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
   expect((await api(page, "GET", image)).status).toBe(200);
-  expect((await api(page, "GET", "/data/machine_registry/registry.json")).status).toBe(200);
+  expect((await api(page, "GET", registryPath(E2E_DIST))).status).toBe(200);
   expect(await apiJson(page, "GET", "/api/e2e/library?path=materials/a/material.json")).toEqual({ text: "saved" });
   expect(await apiJson(page, "GET", "/api/e2e/large/cache")).toEqual({ text: "large" });
   await site.start();

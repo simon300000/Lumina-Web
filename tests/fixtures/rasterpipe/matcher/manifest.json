@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_matcher.py",
+ "source": "Upstream ec3df716 results for synthetic input (fixed seed)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 89805,
+   "sha256": "c030bd6c3397e269c73ad7707cfa4e39d8da8af6699d650094780d92fe153b67"
+  },
+  "cases.json": {
+   "bytes": 69529,
+   "sha256": "b0689d379e616dbfa8235ac857d012630091b354d96f11df940b2dbf6c7c49d1"
+  }
+ }
+}
