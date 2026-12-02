@@ -94,7 +94,7 @@ function overlaySummary(result: OverlaySceneResult): Json {
     project_slot_names: result.projectSlotNames,
     geometry_names: [...result.scene.geometry.keys()],
     metadata: scalarMetadata(result.scene.metadata),
-    material_types: { ...((result.scene.metadata.material_types as Record<string, unknown>) ?? {}) },
+    material_types: Object.fromEntries((result.scene.metadata.material_types as Map<string, unknown> | undefined) ?? []),
     parts: Object.fromEntries([...result.scene.geometry].map(([name, mesh]) => [name, partMetrics(mesh)])),
   };
 }
@@ -165,6 +165,11 @@ function patternScene(withMetadata = true): Scene {
 }
 
 const CORE = "model_surface/core/models/";
+/** Storage paths are one directory and a name: the fixture directory becomes a flat directory name. */
+const storagePath = (path: string): string => {
+  const cut = path.lastIndexOf("/");
+  return `${path.slice(0, cut).replace(/[^\w.-]/g, "_")}/${path.slice(cut + 1)}`;
+};
 
 beforeAll(async () => {
   await initGeos();
@@ -174,7 +179,7 @@ beforeAll(async () => {
   for (const directory of ["common/luts/", "common/images/", "common/svg/", CORE, "model_surface/assembly/models/"]) {
     const url = new URL(directory, fixtures);
     for (const file of readdirSync(url)) {
-      const writer = await openFileWriter(`${directory}${file}`);
+      const writer = await openFileWriter(storagePath(`${directory}${file}`));
       writer.write(new Uint8Array(readFileSync(new URL(file, url))));
       await writer.close();
     }
@@ -259,9 +264,9 @@ describe("pipeline", () => {
     const actual = await outcomeAsync(async () => {
       const footprint = topFootprint(load(item.model));
       return overlaySummary(await buildSurfaceOverlayScene({
-        modelPath: item.model,
-        artworkImagePath: item.image,
-        lutPath: item.lut,
+        modelPath: storagePath(item.model),
+        artworkImagePath: storagePath(item.image),
+        lutPath: storagePath(item.lut),
         converterParams: item.converter_params,
         footprint,
         pocketDepthMm: 0.4,
