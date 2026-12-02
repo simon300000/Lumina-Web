@@ -1,0 +1,11 @@
+{
+ "generator": "gen_services_lutdeps.py",
+ "source": "Made by this script with the original Lumina Studio code @ ec3df716",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "prepare.json": {
+   "bytes": 443621,
+   "sha256": "9ab00fc73fffeb1742b506ace31effeeb43f9ccd134946474b8f737d9796eba8"
+  }
+ }
+}
