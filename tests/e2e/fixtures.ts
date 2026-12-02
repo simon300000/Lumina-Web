@@ -8,6 +8,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { expect, test as base, type Page } from "@playwright/test";
+import { MockServer } from "../../web/test/mocks/base";
 import { LocalProxy, withLocalProxy } from "./local_proxy";
 
 export { expect };
@@ -36,6 +37,8 @@ const MIME: Record<string, string> = {
 
 /** A static host without special headers. Like many hosts, it returns the page for unknown paths. */
 export class Site {
+  /** The ports of all sites of this process. They stay allowed in `LocalProxy`, as pages can outlive their server. */
+  static readonly ports = new Set<number>();
   readonly requests: string[] = [];
   /** Keeps the same origin while the server is stopped. */
   private port = 0;
@@ -58,6 +61,7 @@ export class Site {
     });
     await new Promise<void>((done) => this.server!.listen(this.port, "127.0.0.1", done));
     this.port = (this.server.address() as AddressInfo).port;
+    Site.ports.add(this.port);
   }
 
   async stop(): Promise<void> {
@@ -105,41 +109,51 @@ const siteTest = base.extend<{ site: Site }>({
   },
 });
 
-const LOCAL = new Set(["127.0.0.1", "localhost", "[::1]"]);
-/** Requests to other hosts in this Playwright worker. Each one also fails its test. */
+function isTestPort(port: number): boolean {
+  const development = process.env.LUMINA_DEV_URL;
+  return Site.ports.has(port) || MockServer.ports.has(port) ||
+    (development !== undefined && Number(new URL(development).port) === port);
+}
+
+/** Requests to other hosts or ports in this Playwright worker. Each one also fails its test or the worker. */
 let refusedCount = 0;
 let attemptedCount = 0;
 
 /**
- * The browser may only use servers on this machine. From its start, it sends all requests to other hosts through
- * `LocalProxy`, which refuses them. The test fails if there was one. `services_network.spec.ts` checks which
- * requests the proxy sees, and lists what is not checked. WebKit connects directly to this machine (see
- * `withLocalProxy`).
+ * The browser may only use the servers of its tests. From its start, it sends its requests through `LocalProxy`,
+ * which refuses other hosts, and all ports on this machine except those of `Site`, `MockServer` and the
+ * development server of `global-setup.ts`. The test fails if there was such a request. Other servers of a test
+ * must be added to `localProxy.allowedPorts`. `services_network.spec.ts` checks which
+ * requests the proxy sees, and lists what is not checked.
+ *
+ * WebKit connects directly to this machine (see `withLocalProxy`), so the proxy cannot refuse ports there. Only
+ * the less complete `externalRequests` can find them.
  */
 export const test = siteTest.extend<{ externalRequests: string[] }, { localProxy: LocalProxy }>({
   localProxy: [async ({ browserName }, use) => {
-    const proxy = new LocalProxy();
+    const proxy = new LocalProxy(isTestPort);
     await proxy.start();
     await use(proxy);
     // The browser has closed. This also covers requests that it made between tests.
     const refused = proxy.takeRefused();
     refusedCount += refused.length;
     await proxy.stop();
-    console.log(`[local proxy] ${browserName}: ${proxy.forwarded.length} requests to this machine, ` +
-      `${refusedCount} refused and ${attemptedCount} attempted requests to other hosts`);
-    expect(refused, "the proxy refused requests to other hosts").toEqual([]);
+    console.log(`[local proxy] ${browserName}: ${proxy.forwarded.length} forwarded requests, ` +
+      `${refusedCount} refused and ${attemptedCount} attempted requests to other hosts or ports`);
+    expect(refused, "the proxy refused requests between the tests").toEqual([]);
   }, { scope: "worker" }],
   launchOptions: [async ({ launchOptions, browserName, localProxy }, use) => {
     await use(withLocalProxy(browserName, launchOptions, localProxy.url));
   }, { scope: "worker" }],
-  /** Also has requests that the browser refused itself, before they reached the proxy. */
+  /** Also has requests that the browser refused itself, and ports that WebKit used directly. No WebSockets. */
   // eslint-disable-next-line no-empty-pattern
   externalRequests: async ({}, use) => use([]),
   // Tests without a page do not start a browser, so the checks are part of the context.
   context: async ({ context, browserName, localProxy, externalRequests }, use) => {
     context.on("request", (request) => {
       const url = new URL(request.url());
-      if (/^https?:$/.test(url.protocol) && !LOCAL.has(url.hostname)) externalRequests.push(request.url());
+      if (!/^https?:$/.test(url.protocol)) return;
+      if (!localProxy.target(url.host, url.protocol === "https:" ? 443 : 80)) externalRequests.push(request.url());
     });
     const before = localProxy.forwarded.length;
     await use(context);
@@ -149,8 +163,8 @@ export const test = siteTest.extend<{ externalRequests: string[] }, { localProxy
     attemptedCount += externalRequests.length;
     // WebKit connects directly to this machine, so there is nothing to count.
     if (browserName !== "webkit") expect(localProxy.forwarded.length, "the browser did not use the proxy").toBeGreaterThan(before);
-    expect(refused, "the proxy refused requests to other hosts").toEqual([]);
-    expect(externalRequests, "requests to other hosts were attempted").toEqual([]);
+    expect(refused, "the proxy refused requests to other hosts or ports").toEqual([]);
+    expect(externalRequests, "requests to other hosts or ports were attempted").toEqual([]);
   },
 });
 
