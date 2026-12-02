@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Shapely 2.2.0 / GEOS 3.14.1 references for relatePattern() in web/src/wasm/geos.ts.
+
+All inputs are generated here. `--check` compares with the committed files and writes nothing.
+"""
+from __future__ import annotations
+
+import json
+import sys
+
+import numpy as np
+import shapely
+from oracle_common import FIXTURES, deterministic, save_json, save_npz, write_manifest
+from shapely import affinity
+from shapely.geometry import GeometryCollection, LineString, MultiPoint, MultiPolygon, Point, Polygon, box
+
+from geos_common import Pool
+
+deterministic()
+OUT = FIXTURES / "geos_relate"
+PATTERN = "**F******"  # the only pattern upstream uses
+ring_hole = Polygon([(0, 0), (10, 0), (10, 10), (0, 10)], [[(3, 3), (3, 7), (7, 7), (7, 3)]])
+
+inputs: dict[str, object] = {
+    "null": None,
+    "empty_polygon": Polygon(),
+    "empty_collection": GeometryCollection(),
+    "point_in": Point(5, 5),
+    "point_edge": Point(10, 5),
+    "point_out": Point(20, 20),
+    "line_in": LineString([(1, 1), (2, 2)]),
+    "line_edge": LineString([(10, 0), (10, 10)]),
+    "line_cross": LineString([(-5, 5), (15, 5)]),
+    "points": MultiPoint([(1, 1), (30, 30)]),
+    "box": box(0, 0, 10, 10),
+    "box_same": Polygon([(10, 10), (0, 10), (0, 0), (10, 0)]),
+    "box_inside": box(2, 2, 4, 4),
+    "box_fills_hole": box(3, 3, 7, 7),
+    "box_overlap": box(5, 5, 15, 15),
+    "box_shared_edge": box(10, 0, 20, 10),
+    "box_touch_corner": box(10, 10, 20, 20),
+    "box_apart": box(40, 40, 50, 50),
+    "box_plus_ulp": box(0, 0, float(np.nextafter(10, 11)), 10),
+    "box_plus_1e-12": box(0, 0, 10 + 1e-12, 10),
+    "box_plus_1e-6": box(0, 0, 10 + 1e-6, 10),
+    "with_hole": ring_hole,
+    "near_parts": MultiPolygon([box(0, 0, 4.999, 10), box(5.001, 0, 10, 10)]),
+    "parts_one_outside": MultiPolygon([box(1, 1, 2, 2), box(20, 1, 21, 2)]),
+    "collection": GeometryCollection([box(1, 1, 2, 2), LineString([(0, 0), (20, 20)])]),
+    "bowtie": Polygon([(0, 0), (10, 10), (10, 0), (0, 10)]),
+    "invalid_hole_outside": Polygon([(0, 0), (4, 0), (4, 4), (0, 4)], [[(8, 8), (9, 8), (9, 9), (8, 9)]]),
+    "invalid_parts_overlap": MultiPolygon([box(0, 0, 6, 6), box(4, 4, 10, 10)]),
+    "fixed_precision": shapely.set_precision(Polygon([(0.04, 0), (9.96, 0.02), (10, 10)]), 0.125),
+    "nan": Polygon([(0, 0), (10, 0), (float("nan"), 10), (0, 10), (0, 0)]),
+    "inf": Polygon([(0, 0), (10, 0), (float("inf"), 10), (0, 10), (0, 0)]),
+    "nan_point": Point(float("nan"), 1),
+    "tiny": affinity.scale(box(0, 0, 1, 1), 1e-150, 1e-150, origin=(0, 0)),
+    "huge": affinity.scale(box(0, 0, 1, 1), 1e150, 1e150, origin=(0, 0)),
+}
+rng = np.random.default_rng(20261202)
+for i in range(16):
+    angles = np.sort(rng.uniform(0, 2 * np.pi, int(rng.integers(3, 24))))
+    radii = rng.uniform(1, 9, len(angles))
+    star = Polygon(np.column_stack((5 + radii * np.cos(angles), 5 + radii * np.sin(angles))))
+    inputs[f"star{i}"] = star
+    if star.is_valid:
+        # The inputs of _finish_normalized_contour: a shape and its closed version.
+        grown = star.buffer(0.03, quad_segs=1, join_style="mitre", mitre_limit=2.0)
+        inputs[f"closed{i}"] = grown.buffer(-0.03, quad_segs=1, join_style="mitre", mitre_limit=2.0)
+
+# Invalid strings, for their errors. No other valid pattern is used by upstream.
+BAD_PATTERNS = ["", "*", "**F*****", "**F*******", "**F******" * 8, "**X******", "**3******", "**F***** ", "**é******",
+                "**F\0*****"]
+SUBJECTS = [("box", "box_inside"), ("box", "box_overlap"), ("box", "bowtie"), ("empty_polygon", "box"), ("null", "box")]
+
+
+def run(a, b, pattern: str) -> dict:
+    try:
+        return {"result": bool(shapely.relate_pattern(a, b, pattern))}
+    except Exception as error:  # the type and the text are part of the reference
+        return {"error": type(error).__name__, "message": str(error)}
+
+
+names = list(inputs)
+assert not any(shapely.is_prepared(geometry) for geometry in inputs.values())
+cases = [{"a": a, "b": b, "pattern": PATTERN, **run(inputs[a], inputs[b], PATTERN)} for a in names for b in names]
+cases += [{"a": a, "b": b, "pattern": p, **run(inputs[a], inputs[b], p)}
+          for p in BAD_PATTERNS for a, b in SUBJECTS]
+
+pool = Pool()
+for geometry in inputs.values():
+    pool.add(geometry)
+arrays = pool.arrays("g")
+result = {"shapely": shapely.__version__, "geos": shapely.geos_version_string, "names": names, "cases": cases}
+
+if "--check" in sys.argv:
+    saved = json.loads((OUT / "relate.json").read_text(encoding="utf-8"))
+    with np.load(OUT / "relate.npz") as npz:
+        same = saved == json.loads(json.dumps(result)) and set(npz.files) == set(arrays) and all(
+            npz[key].tobytes() == arrays[key].tobytes() for key in arrays)
+    print("same" if same else "DIFFERENT")
+    sys.exit(0 if same else 1)
+
+save_json(OUT / "relate.json", result)
+save_npz(OUT / "relate.npz", **arrays)
+write_manifest(OUT, source="generated by this script", license="AGPL-3.0-only")
+errors = [case for case in cases if "error" in case]
+print(len(names), "geometries,", len(cases), "cases,", len(errors), "errors")
+for text in sorted({f"{c['error']}: {c['message']}" for c in errors})[:20]:
+    print(repr(text))

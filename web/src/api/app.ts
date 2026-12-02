@@ -29,8 +29,13 @@ import { router as systemRouter } from "./routers/system";
 import { startContributionWorker } from "./services/contribution_queue";
 import { router as vectorizerRouter } from "./routers/vectorizer";
 import { type LogExtra, getLogger } from "./structured_logging";
+import { wirePorts } from "./ports_wiring";
 
 const log = getLogger("api.app");
+
+// Connect the implementations of the services ports. Here rather than in startApp(), so Node tests that only
+// import the app get them too.
+wirePorts();
 
 const VALIDATION_LOG_MESSAGE_LIMIT = 1200;
 const CLIENT_LOG_FIELD_LIMIT = 256;
