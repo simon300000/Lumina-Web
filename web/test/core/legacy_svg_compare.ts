@@ -57,6 +57,26 @@ function largestMovement(a: Geometry, b: Geometry): number {
 }
 
 /** The largest distance from a vertex or the middle of an edge of `a` to the boundary of `b`. */
+/**
+ * The largest distance between the boundaries of two polygonal geometries (also multi-part), sampled at vertices
+ * and segment midpoints, in both directions.
+ */
+export function boundaryDistance(a: Geometry, b: Geometry): number {
+  const rings = (geometry: Geometry): Float64Array[] =>
+    partsOf(geometry)?.flatMap(rings) ?? (geometry.isEmpty ? [] : [...lines(geometry)]);
+  const directed = (from: Geometry, to: Geometry): number => {
+    const samples: Point[] = [];
+    for (const line of rings(from)) {
+      for (let k = 0; k < line.length; k += 2) {
+        samples.push(new Point(line[k]!, line[k + 1]!));
+        if (k > 0) samples.push(new Point((line[k]! + line[k - 2]!) / 2, (line[k + 1]! + line[k - 1]!) / 2));
+      }
+    }
+    return samples.length === 0 ? 0 : Math.max(...distance(samples, new MultiLineString(rings(to))));
+  };
+  return Math.max(directed(a, b), directed(b, a));
+}
+
 function directedDistance(a: Geometry, b: Geometry): number {
   const samples: Point[] = [];
   for (const line of lines(a)) {

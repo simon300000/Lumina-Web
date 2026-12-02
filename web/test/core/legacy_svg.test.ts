@@ -71,13 +71,13 @@ import { cssToken, directFill, parseOpacity } from "../../src/core/vector_engine
 import { initElementTree, parse, tostring } from "../../src/lib/element_tree.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import { Path, pyTypeName } from "../../src/lib/svgelements/index.ts";
-import { type Geometry, type MaybeGeometry, decodeGeometries, initGeos, unionAll } from "../../src/wasm/geos.ts";
+import { type Geometry, type MaybeGeometry, decodeGeometries, difference, initGeos, unionAll } from "../../src/wasm/geos.ts";
 import { loadOpenCV } from "../../src/wasm/opencv.ts";
 import {
   type DocumentReference, type Encoded, NotVerified, type Report, attempt, bytesOf, checkRun, compareGeometry,
   compareNumber, compareShapes, compareValue, hasRotation, newReport,
 } from "./legacy_svg_cases.ts";
-import { num, sameNumber } from "./legacy_svg_compare.ts";
+import { boundaryDistance, num, sameNumber } from "./legacy_svg_compare.ts";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const logs = vi.hoisted(() => [] as unknown[][]);
@@ -96,7 +96,7 @@ const { finalizeShapes } = await import("../../src/core/vector_engine/legacy_sha
 const { normalizeContoursMany } = await import("../../src/core/vector_engine/legacy_normalize.ts");
 const viewports = await import("../../src/core/vector_engine/legacy_viewport.ts");
 const { samplingTolerance, ARC_BUDGET_RATIO } = await import("../../src/core/vector_engine/legacy_direct.ts");
-const { parseSurfaceLegacySvg, surfaceArtworkSource } = await import("../../src/core/vector_engine/legacy_entry.ts");
+const { analyzeLegacySvg, parseSurfaceLegacySvg, surfaceArtworkSource } = await import("../../src/core/vector_engine/legacy_entry.ts");
 const { surfaceSource } = await import("../../src/core/vector_engine/legacy_filter.ts");
 
 const root = new URL("../../../tests/fixtures/legacysvg/", import.meta.url);
@@ -146,7 +146,7 @@ function check<T>(
   const total = newReport();
   let failed = 0;
   let skipped = 0;
-  const known = [...(KNOWN_DIFFERENCES[label] ?? []), ...(UNRESOLVED[label] ?? [])];
+  const known = [...(KNOWN_DIFFERENCES[label] ?? []), ...(OPENCV_RUNS[label] ?? [])];
   const found: Found = { differing: [], skipped: [] };
   cases.forEach((item, index) => {
     const report = newReport();
@@ -533,7 +533,7 @@ test("documents with text elements are only listed", () => {
  *   with the real OpenCV module (gradients: random/27, 45, 161, 197, 200, 204, 284, 297, 304, 324, 343). With the
  *   inputs of the reference, every gradient of these runs gives the same image, indexes, contours and shapes. With
  *   the results of the reference's sin/cos/tan/atan2 (legacy_svg_sources.test.ts) all 19 runs have no difference.
- *   Those 19 runs are not known differences: they are listed in UNRESOLVED below.
+ *   Those 19 runs are listed separately in OPENCV_RUNS below, with a test of their bounds.
  * - stroke expansion (`expand: true`): VectorProcessor.expand_stroke_to_fill defaults to False and no product code
  *   sets it to True; expanded strokes only reach the product through surface artwork. In the main flow
  *   (`expand: false`) only damaged/bad_number and viewport/use_symbol_transform differ among the documents.
@@ -659,14 +659,27 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
 };
 
 /**
- * UNRESOLVED (not known differences, not passed; main decides): the 19 random runs that only run with the real OpenCV
- * module (gradients). They can change the number of parts (7 runs), boundaries by up to about 0.01 mm and areas by up
- * to about 0.04 mm2; in the runs compared the colours stay the same and the area of each colour changes by up to about
- * 3e-5 (relative), but the effect on the colours and areas of the final model has not been analysed. Cause found in
- * legacysvg-cv 08525b9f: the last bits of sin/cos/tan/atan2 (see the comment above). Not passed and not known
- * differences; listed separately until main accepts or rejects them.
+ * Known differences of the 19 random runs that only run with the real OpenCV module (gradients). Accepted by the
+ * user (2026-12-02). Cause (legacysvg-cv 08525b9f): the last bit of sin/cos/tan/atan2 differs from Apple libm, which
+ * the reference used; with the reference's results of these four functions all 19 runs are identical, and every
+ * gradient step gives the same result from the reference's inputs. Measured effect (per colour, the union of its
+ * shapes): the same set of colours; the area of each colour within 6.2e-5 (relative); thin pieces along a border
+ * between two colours or along the outline, each at most 0.034 mm wide and 0.017 mm2; boundary distances up to
+ * 0.36 mm (sampled, from thin tips); a different number of shapes in 7 of the 19 runs (the extra or missing shapes are
+ * such pieces). They are skipped tests (not passed). The test after them checks the bounds that the user accepted
+ * (2026-12-02, "accept A, no slicing"), so a run that changes a colour or goes further fails. Real gradient documents
+ * (common/gradient.svg, gradient/*, the gradient inputs of upstream) are not listed and stay strict.
+ *
+ * Rules of the bounds test:
+ * - each run gives no error and the same set of colours as the reference;
+ * - per colour, the union of its shapes has an area within OPENCV_MAX_AREA_REL (relative) of the reference, and
+ *   a boundary within OPENCV_MAX_BOUNDARY_MM (sampled at vertices and segment midpoints, both directions);
+ * - per colour, every piece of the two differences (web - reference, reference - web) is at most
+ *   OPENCV_MAX_PIECE_WIDTH_MM wide: an inward buffer of half that width leaves nothing;
+ * - exactly OPENCV_COUNT_CHANGES runs give a different number of shapes.
+ * The first bounds (3e-5, 0.01 mm) failed when the test first ran (WIP d872909f); the user then accepted these.
  */
-const UNRESOLVED: Record<string, readonly string[]> = {
+const OPENCV_RUNS: Record<string, readonly string[]> = {
   "random": [
     "random/27 {\"expand\":true,\"width\":123.4}",
     "random/45 {\"expand\":false,\"width\":40}",
@@ -689,22 +702,78 @@ const UNRESOLVED: Record<string, readonly string[]> = {
     "random/343 {\"expand\":true,\"width\":123.4}",
   ],
 };
+const OPENCV_MAX_AREA_REL = 1e-4;
+const OPENCV_MAX_BOUNDARY_MM = 0.4;
+const OPENCV_MAX_PIECE_WIDTH_MM = 0.05;
+const OPENCV_COUNT_CHANGES = 7;
 
-for (const [label, names] of Object.entries(UNRESOLVED)) {
-  test.skip.each(names)(`unresolved: ${label}: %s`, () => {});
+for (const [label, names] of Object.entries(OPENCV_RUNS)) {
+  test.skip.each(names)(`known differences: ${label} (sin/cos/tan/atan2 with OpenCV): %s`, () => {});
 }
 for (const [label, names] of Object.entries(KNOWN_DIFFERENCES)) {
   test.skip.each(names)(`known differences: ${label}: %s`, () => {});
 }
 
-test("the cases that differ are exactly the known differences and the unresolved cases", () => {
+test("the 19 OpenCV runs keep their colours, and their areas, boundaries and piece widths within the bounds", ({ skip }) => {
+  if (realCv === null) return skip("OpenCV is not built: not verified");
+  const runs = new Map(random.flatMap((item) =>
+    item.runs.map((run) => [`${item.name} ${JSON.stringify(run.options)}` as string, { svg: bytesOf(item.svg), run }] as const)));
+  const problems: string[] = [];
+  let countChanges = 0;
+  let worstArea = 0;
+  let worstBoundary = 0;
+  for (const name of OPENCV_RUNS.random!) {
+    const { svg, run } = runs.get(name)!;
+    const { options } = run;
+    const value = analyzeLegacySvg(svg, {
+      targetWidthMm: options.width, samplingPrecision: options.precision, expandStrokeToFill: options.expand,
+      gradientColorBands: options.bands, singleSubpathFastPath: options.single,
+      directTopLevelPathsFastPath: options.direct,
+    }, realCv);
+    const mm = num(run.parsed!.scale);
+    const byColour = (shapes: [string, Geometry][]): Map<string, Geometry> => {
+      const groups = new Map<string, Geometry[]>();
+      for (const [colour, geom] of shapes) (groups.get(colour) ?? groups.set(colour, []).get(colour)!).push(geom);
+      return new Map([...groups].map(([colour, list]) => [colour, unionAll(list)]));
+    };
+    const wanted = byColour(run.clipped!.map((shape: Encoded) => {
+      const fields = Object.fromEntries(shape);
+      return [JSON.stringify(fields.color), pool[fields.geometry.g]!] as [string, Geometry];
+    }));
+    const actual = byColour(value.clippedShapes.map((shape) => [JSON.stringify(shape.color), shape.geometry]));
+    if (value.clippedShapes.length !== run.clipped!.length) countChanges += 1;
+    const colours = (map: Map<string, Geometry>) => [...map.keys()].sort();
+    if (JSON.stringify(colours(actual)) !== JSON.stringify(colours(wanted))) {
+      problems.push(`${name}: colours ${colours(actual).join(",")} / ${colours(wanted).join(",")}`);
+      continue;
+    }
+    for (const [colour, want] of wanted) {
+      const got = actual.get(colour)!;
+      const relative = want.area === 0 ? (got.area === 0 ? 0 : Infinity) : Math.abs(got.area - want.area) / want.area;
+      const boundary = got.isEmpty && want.isEmpty ? 0 : boundaryDistance(got, want) * mm;
+      worstArea = Math.max(worstArea, relative);
+      worstBoundary = Math.max(worstBoundary, boundary);
+      if (!(relative <= OPENCV_MAX_AREA_REL)) problems.push(`${name} ${colour}: area ${relative} (relative)`);
+      if (!(boundary <= OPENCV_MAX_BOUNDARY_MM)) problems.push(`${name} ${colour}: boundary ${boundary} mm`);
+      for (const [side, piece] of [["web only", difference(got, want)], ["reference only", difference(want, got)]] as const) {
+        const core = piece.buffer(-OPENCV_MAX_PIECE_WIDTH_MM / 2 / mm);
+        if (!core.isEmpty) problems.push(`${name} ${colour}: ${side} wider than ${OPENCV_MAX_PIECE_WIDTH_MM} mm`);
+      }
+    }
+  }
+  console.log("OpenCV runs", JSON.stringify({ countChanges, worstArea, worstBoundary }));
+  expect(problems).toEqual([]);
+  expect(countChanges).toBe(OPENCV_COUNT_CHANGES);
+}, 600_000);
+
+test("the cases that differ are exactly the known differences", () => {
   const actual: Record<string, string[]> = {};
   const expected: Record<string, string[]> = {};
   for (const [label, found] of results) {
     if (found.differing.length > 0) actual[label] = [...found.differing].sort();
   }
   const listed: Record<string, string[]> = {};
-  for (const list of [KNOWN_DIFFERENCES, UNRESOLVED]) {
+  for (const list of [KNOWN_DIFFERENCES, OPENCV_RUNS]) {
     for (const [label, names] of Object.entries(list)) (listed[label] ??= []).push(...names);
   }
   for (const [label, names] of Object.entries(listed)) {
