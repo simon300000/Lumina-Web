@@ -1,0 +1,170 @@
+{
+ "cases": [
+  {
+   "name": "bad_not_svg.svg",
+   "result": {
+    "native_tiling_supported": false,
+    "warnings": [
+     "Native vector large-format is unavailable for this SVG; large-format generation will fall back to raster tiling."
+    ],
+    "unsupported_features": [
+     "parse-error"
+    ]
+   }
+  },
+  {
+   "name": "bad_truncated.svg",
+   "result": {
+    "native_tiling_supported": false,
+    "warnings": [
+     "Native vector large-format is unavailable for this SVG; large-format generation will fall back to raster tiling."
+    ],
+    "unsupported_features": [
+     "parse-error"
+    ]
+   }
+  },
+  {
+   "name": "bad_zero_bytes.svg",
+   "result": {
+    "native_tiling_supported": false,
+    "warnings": [
+     "Native vector large-format is unavailable for this SVG; large-format generation will fall back to raster tiling."
+    ],
+    "unsupported_features": [
+     "parse-error"
+    ]
+   }
+  },
+  {
+   "name": "basic_shapes.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "clip_path.svg",
+   "result": {
+    "native_tiling_supported": false,
+    "warnings": [
+     "Native vector large-format is unavailable for this SVG; large-format generation will fall back to raster tiling. Unsupported features: clipPath, clip-path."
+    ],
+    "unsupported_features": [
+     "clipPath",
+     "clip-path"
+    ]
+   }
+  },
+  {
+   "name": "css.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "empty.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "gradient.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "holes.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "mask_pattern.svg",
+   "result": {
+    "native_tiling_supported": false,
+    "warnings": [
+     "Native vector large-format is unavailable for this SVG; large-format generation will fall back to raster tiling. Unsupported features: mask, pattern."
+    ],
+    "unsupported_features": [
+     "mask",
+     "pattern"
+    ]
+   }
+  },
+  {
+   "name": "nested_viewbox.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "no_fill.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "occlusion.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "paint_order.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "short_arcs.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "strokes.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "touching.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  },
+  {
+   "name": "use_transform.svg",
+   "result": {
+    "native_tiling_supported": true,
+    "warnings": [],
+    "unsupported_features": []
+   }
+  }
+ ]
+}
