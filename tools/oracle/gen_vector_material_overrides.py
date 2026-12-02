@@ -122,11 +122,12 @@ def region_case(name: str, edit) -> dict:
 
 
 def recolor_to_row(arrays: dict, lut_rgb: np.ndarray, ref_stacks: np.ndarray) -> None:
-    present = {tuple(int(v) for v in rgb) for rgb in arrays["matched_rgb"][arrays["mask_solid"].astype(bool)]}
-    rows = [i for i in range(len(lut_rgb)) if tuple(int(v) for v in lut_rgb[i]) not in present]
-    assert rows, "no unused palette row"
-    row = rows[len(rows) // 2]
+    # The palette holds only the solved fills, so the rectangle takes the row of another fill (the circle's).
     selection = region_at(arrays, "basic_shapes", 12, 9)
+    circle = tuple(int(v) for v in arrays["matched_rgb"][int(10 * 600 / 60), int(36 * 600 / 60)])
+    rows = [i for i in range(len(lut_rgb)) if tuple(int(v) for v in lut_rgb[i]) == circle]
+    assert rows, "the circle's colour is not a palette row"
+    row = rows[0]
     arrays["matched_rgb"][selection] = lut_rgb[row]
     matrix = arrays["material_matrix"]
     assert ref_stacks.shape[1] == matrix.shape[2], (ref_stacks.shape, matrix.shape)
