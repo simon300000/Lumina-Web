@@ -69,8 +69,10 @@ describe("wirePorts()", () => {
       expect(() => systemPorts()[name], name).toThrow(NotImplementedError);
     }
     expect(typeof contributionDeps.getLutPath).toBe("function");
-    expect(typeof contributionDeps.getAllLutFiles).toBe("function");
-    for (const name of ["resolveSavedMaterialDir", "measuredGradientPreview", "parseLut", "readInstalledLutIndex"] as const) {
+    for (const name of ["getAllLutFiles", "parseLut", "filamentDisplay", "lutBoardPreview"] as const) {
+      expect(typeof contributionDeps[name], name).toBe("function");
+    }
+    for (const name of ["resolveSavedMaterialDir", "measuredGradientPreview", "readInstalledLutIndex"] as const) {
       expect(() => contributionDeps[name], name).toThrow(NotImplementedError);
     }
   });
