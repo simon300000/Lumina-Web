@@ -220,14 +220,17 @@ describe("VectorProcessor.analyzeSvg", () => {
     expect(third.analyzeSvg(other, 60, null, { native, cv, parseClipCacheArtifact: file }).stage_timings.native_cache_hit).toBe(false);
   });
 
-  for (const wanted of reference.cases) {
+  const caseTest = (
+    wanted: any, svgFile: string, configure: (processor: VectorProcessor) => void, prefix = "", keepCache = false,
+  ) => {
     const legacy = wanted.analysis?.stage_timings?.dict?.some(([k, v]: [string, string]) => k === "geometry_backend" && v === "legacy");
-    const title = `${legacy ? "legacy parser: " : ""}${wanted.name}`;
+    const title = `${prefix}${legacy ? "legacy parser: " : ""}${wanted.name}`;
     it.skipIf(legacy && !EXPAT_AVAILABLE)(legacy && !EXPAT_AVAILABLE ? `missing WASM (expat): ${title}` : title, () => {
-      clearParseClipCache();
+      if (!keepCache) clearParseClipCache();
       const processor = VectorProcessor.fromImgProcessor(rybw4Lut(cv), reference.inputs.color_mode);
       processor.layer_height_mm = reference.inputs.layer_height_mm;
-      const svg = new Uint8Array(readFileSync(new URL(SVG_FILES[wanted.name]!, root)));
+      configure(processor);
+      const svg = new Uint8Array(readFileSync(new URL(svgFile, root)));
       const run = () => processor.analyzeSvg(svg, reference.inputs.target_width_mm, null, { native, cv });
       if (wanted.error) {
         expect(() => run()).toThrow(wanted.error[1]);
@@ -250,5 +253,22 @@ describe("VectorProcessor.analyzeSvg", () => {
       differences(processor.color_mode, wanted.color_mode_after, mm, "color_mode", out);
       expect(out).toEqual([]);
     });
+  };
+
+  for (const wanted of reference.cases) caseTest(wanted, SVG_FILES[wanted.name]!, () => undefined);
+
+  const holes = JSON.parse(readFileSync(new URL("tests/fixtures/vector_analysis_holes/cases.json", root), "utf8"));
+  // The generator ran these cases in this order in one process, so later cases of the same SVG hit the in-memory
+  // parse cache (compensation is not part of its key). Keep that order and the cache between them.
+  it("has the hole-compensation inputs", () => {
+    expect(holes.inputs).toEqual(reference.inputs);
+    clearParseClipCache();
+  });
+  for (const wanted of holes.cases) {
+    caseTest(wanted, `tests/fixtures/common/svg/${wanted.svg}`, (processor) => {
+      processor.svg_hole_compensation_enabled = true;
+      processor.svg_hole_max_area_mm2 = wanted.max_hole_area_mm2;
+      processor.svg_hole_max_width_mm = wanted.max_hole_width_mm;
+    }, "hole compensation: ", true);
   }
 });

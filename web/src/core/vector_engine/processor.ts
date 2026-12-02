@@ -9,14 +9,19 @@
 // parse_warnings and _last_image_vectorizer_bounds). The mesh (block B) reads the fields marked "mesh". Tell the
 // mesh owner before changing one of them.
 //
-// Not ported yet, and raising VectorNotPortedError instead: colour replacements, hole compensation, the
+// Not ported yet, and raising VectorNotPortedError instead: colour replacements, the
 // material-archive matcher hooks, the hue-aware matcher (hue_weight > 0), the palette of .json/.msgpack/.npz LUTs,
 // and the hole filter of the legacy path (core/vector_structure.py, owned by
 // legacysvg). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
 import { ColorSystem } from "../../config/color_system.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
-import { ValueError } from "../../engine/errors.ts";
+import { ImportError, ValueError } from "../../engine/errors.ts";
+import * as svgCore from "../../wasm/svg_core.ts";
+import { CoreDependencyError } from "../errors.ts";
+import {
+  type HoleCompensationKernel, compensateSvgRegions, compensateSvgRegionsInDomain,
+} from "../svg_hole_compensation.ts";
 import type { KDTreeResult } from "../../lib/kdtree.ts";
 import type { OpenCV } from "../../wasm/opencv.ts";
 import type { Geometry, Polygon } from "../../wasm/geos.ts";
@@ -365,9 +370,28 @@ export class VectorProcessor implements LegacyProcessor {
       }));
     }
 
-    // Hole compensation is applied after the cache, before colour matching.
+    // Hole compensation is applied after the cache (which keeps the source geometry), before colour matching.
     if (this.svg_hole_compensation_enabled) {
-      throw new VectorNotPortedError("SVG hole compensation of analyze_svg is not ported yet");
+      const kernel = native === null ? null : (svgCore as unknown as HoleCompensationKernel);
+      const limits = { maxHoleAreaMm2: this.svg_hole_max_area_mm2, maxHoleWidthMm: this.svg_hole_max_width_mm };
+      let compensated;
+      try {
+        compensated = svgCoordinateDomain !== null
+          ? compensateSvgRegionsInDomain(clippedShapes, {
+            native: kernel, silhouette: silhouette as Geometry, domain: svgCoordinateDomain, ...limits,
+          })
+          : compensateSvgRegions(clippedShapes, {
+            native: kernel, silhouette: silhouette as Geometry, scaleFactor, ...limits,
+          });
+      } catch (error) {
+        if (error instanceof ImportError) throw new CoreDependencyError(error.message);
+        throw error;
+      }
+      clippedShapes = compensated.regions as ClippedRecord[];
+      silhouette = compensated.silhouette;
+      stageTimings.svg_hole_compensation_s = compensated.elapsedSeconds;
+      stageTimings.svg_holes_filled = compensated.filledHoles;
+      stageTimings.svg_hole_added_area_mm2 = compensated.addedAreaMm2;
     }
 
     // === Stage 3: colour system ===
