@@ -36,7 +36,9 @@ async function compile(): Promise<WebAssembly.Module> {
     const { getBuiltinModule } = (globalThis as unknown as {
       process: { getBuiltinModule(name: string): { readFileSync(url: URL): Uint8Array<ArrayBuffer> } };
     }).process;
-    const url = new URL("../../../build/wasm/resvg/resvg.wasm", import.meta.url);
+    // A variable, so that Vite does not put a second copy into assets/.
+    const path = "../../../build/wasm/resvg/resvg.wasm";
+    const url = new URL(/* @vite-ignore */ path, import.meta.url);
     return WebAssembly.compile(getBuiltinModule("node:fs").readFileSync(url));
   }
   // The published URL has the version of the file. A file that cannot be loaded is a ResourceLoadError.
