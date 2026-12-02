@@ -530,7 +530,9 @@ test("documents with text elements are only listed", () => {
  * - postprocess 453: two touching triangles; the last bits of the first buffer give a MultiPolygon, not a Polygon.
  * - complete flows: the last bits of sin/cos/atan2 and of GEOS buffers (round caps and joins of strokes, arcs)
  *   change which points simplify keeps, and then parts, their order or later steps. 19 of the random runs only run
- *   with the real OpenCV module (gradients) and were not analysed one by one.
+ *   with the real OpenCV module (gradients: random/27, 45, 161, 197, 200, 204, 284, 297, 304, 324, 343). With the
+ *   inputs of the reference, every gradient of these runs gives the same image, indexes, contours and shapes. With
+ *   the results of the reference's sin/cos/tan/atan2 (legacy_svg_sources.test.ts) all 19 runs have no difference.
  * The last test checks that exactly these cases differ. With `-t` it can fail, because it uses the results of the
  * tests above. Without OpenCV, cases that were skipped are not expected to differ.
  */
