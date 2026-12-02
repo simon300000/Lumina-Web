@@ -54,7 +54,8 @@ function reduceCascade<T>(operation: (a: T, b: T) => T, items: T[]): T {
   if (items.length === 1) return items[0]!;
   if (items.length === 2) return operation(items[0]!, items[1]!);
   let results: T[] = [];
-  for (let round = 0; round < Math.floor(1 + Math.log2(items.length)); round += 1) {
+  const rounds = Math.floor(1 + Math.log2(items.length)); // range() is evaluated once
+  for (let round = 0; round < rounds; round += 1) {
     results = [];
     const odd = items.length % 2;
     for (let i = 0; i < items.length - odd; i += 2) results.push(operation(items[i]!, items[i + 1]!));
