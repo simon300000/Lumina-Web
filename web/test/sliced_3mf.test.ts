@@ -82,6 +82,20 @@ describe("saved projects", () => {
     expect(compareReopened(a, b)).not.toEqual([]);
   });
 
+  it("compares numbers by value only between the input and what Bambu Studio saved", async () => {
+    const input = await open((p) => { p.project.flush_volumes_matrix = ["0", "280.0", "-1.50"]; });
+    const same = await open((p) => { p.project.flush_volumes_matrix = ["0", "280", "-1.5"]; });
+    expect(compareInputWithSliced(input, same)).toEqual([]);
+    expect(compareSlicedProjects(input, same)).not.toEqual([]);
+    expect(compareReopened(input, same)).not.toEqual([]);
+    for (const value of [["0", "281", "-1.5"], ["0", "280", "-1.5", "0"], ["0", "280 ", "-1.5"], ["0", "0x118", "-1.5"]]) {
+      const other = await open((p) => { p.project.flush_volumes_matrix = value; });
+      expect(compareInputWithSliced(input, other), String(value)).not.toEqual([]);
+    }
+    const material = (value: string) => open((p) => { p.project.filament_type = [value, "PLA"]; });
+    expect(compareInputWithSliced(await material("PLA"), await material("PLA "))).not.toEqual([]);
+  });
+
   it("finds changed layer ranges", async () => {
     const [a, b] = [await open(), await open((p) => {
       p.ranges = p.ranges!.replace("1.2", "1.3");

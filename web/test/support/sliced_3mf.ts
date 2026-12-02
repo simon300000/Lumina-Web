@@ -76,9 +76,24 @@ export async function readSavedProject(blob: Blob): Promise<SavedProject> {
 
 const sorted = (value: unknown): string => pyJsonDumps(value, { sortKeys: true });
 
-function settingDifferences(a: Record<string, any>, b: Record<string, any>, keys?: string[]): string[] {
+const NUMBER_TEXT = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+
+/**
+ * Bambu Studio writes numbers again in its own format, such as "280" for "280.0". Only between its input
+ * and what it saved, two strings that are whole numbers, or arrays of them, are compared by value.
+ */
+function sameNumbers(a: unknown, b: unknown): boolean {
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((item, i) => sameNumbers(item, b[i]));
+  return typeof a === "string" && typeof b === "string" && NUMBER_TEXT.test(a) && NUMBER_TEXT.test(b) &&
+    Number(a) === Number(b);
+}
+
+function settingDifferences(
+  a: Record<string, any>, b: Record<string, any>, keys?: string[], byValue = false,
+): string[] {
   return (keys ?? [...new Set([...Object.keys(a), ...Object.keys(b)])])
-    .filter((key) => !(key in a) || !(key in b) || sorted(a[key]) !== sorted(b[key]))
+    .filter((key) => !(key in a) || !(key in b) ||
+      (sorted(a[key]) !== sorted(b[key]) && !(byValue && sameNumbers(a[key], b[key]))))
     .map((key) => `${key}: ${key in a ? sorted(a[key]) : "missing"} and ${key in b ? sorted(b[key]) : "missing"}`);
 }
 
@@ -123,7 +138,7 @@ export function compareInputWithSliced(input: SavedProject, sliced: SavedProject
   const missing = MAIN_SETTINGS.filter((key) => !(key in input.project));
   return [
     ...missing.map((key) => `the input has no ${key}`),
-    ...settingDifferences(input.project, sliced.project, MAIN_SETTINGS.filter((key) => key in input.project)),
+    ...settingDifferences(input.project, sliced.project, MAIN_SETTINGS.filter((key) => key in input.project), true),
     ...sameParts(input, sliced),
     ...(input.ranges !== null && sliced.ranges === null ? ["the layer ranges are missing"] : []),
     ...(input.meshes.length === sliced.meshes.length &&
