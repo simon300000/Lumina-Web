@@ -3,8 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Colour-card 3MF generation: a printable swatch card from the session palette, made through the vector
-// pipeline. The route checks and the task call are ported; core.color_card.generate_color_card_svg is not in
-// main, so a valid request answers 501 before the worker runs (see generateColorCardSvg in generate.ts).
+// pipeline.
 import { DEFAULT_PRINTER_ID, DEFAULT_SLICER_ID } from "../../../config/printers";
 import { NotImplementedError } from "../../../engine/errors";
 import { HTTPException } from "../../../engine/http";

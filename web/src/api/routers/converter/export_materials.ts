@@ -11,6 +11,7 @@
 import { ColorSystem } from "../../../config/color_system";
 import type { LUTMetadata } from "../../../config/lut_metadata";
 import { CoreValidationError } from "../../../core/errors";
+import { loadMaterials } from "../../../core/material_lut_provider";
 import {
   type MaterialSelection, type MaterialSelectionDependencies, requireExportMaterialSelection,
   resolveExportMaterialSelection,
@@ -43,8 +44,14 @@ const notPorted = (what: string) => (): never => {
 
 /** The functions of other modules that core/export_material_selection needs. */
 export const MATERIAL_SELECTION_DEPENDENCIES: MaterialSelectionDependencies = {
-  loadMaterials: notPorted("core/material_lut_provider.load_materials"),
-  resolveSourceSelection: notPorted("LUTManager.resolve_source_selection"),
+  loadMaterials: (directoryNames, options) => loadMaterials(directoryNames, options),
+  async resolveSourceSelection({ sourceKind, lutName, lutNames, materialType, vendor, dbNames }) {
+    const [path] = await LUTManager.resolveSourceSelection({
+      source_kind: sourceKind, lut_name: lutName, lut_names: lutNames, material_type: materialType, vendor,
+      db_names: dbNames,
+    });
+    return path;
+  },
   async loadLutMetadata(path) {
     return (await LUTManager.loadLutWithMetadata(path)).metadata;
   },
