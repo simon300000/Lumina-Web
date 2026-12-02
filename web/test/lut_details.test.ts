@@ -119,7 +119,7 @@ it.each(expected.hulls.map((hull, index) => [index, ...hull] as const))("Lab hul
 });
 
 it("builds the same catalog", async () => {
-  const catalog = plain(await getLutDetailsService().getCatalog()) as Expected["catalog"];
+  const catalog = plain(await (await getLutDetailsService()).getCatalog()) as Expected["catalog"];
   const revisions = new Set(catalog.groups.flatMap((group) => group.items.map((item) => item.revision)));
   expect(revisions.size).toBe(1);
   expect([...revisions][0]).toMatch(/^\d+$/);
@@ -128,7 +128,7 @@ it("builds the same catalog", async () => {
 });
 
 it.each(Object.entries(expected.details))("details of %s", async (name, wanted) => {
-  const service = getLutDetailsService();
+  const service = await getLutDetailsService();
   await service.getCatalog();
   expect(await attempt(async () => {
     const { raw_metadata: raw, ...fields } = await service.getLutDetails(name);
@@ -138,6 +138,6 @@ it.each(Object.entries(expected.details))("details of %s", async (name, wanted) 
 
 it("fails like upstream when every file fails to parse", async () => {
   await useLibrary(join(directory, "broken"));
-  expect(await attempt(async () => plain(await getLutDetailsService().getCatalog()))).toEqual(expected.broken_catalog);
+  expect(await attempt(async () => plain(await (await getLutDetailsService()).getCatalog()))).toEqual(expected.broken_catalog);
   await useLibrary(directory);
 });
