@@ -2,13 +2,12 @@
 // Ported from Lumina-Layers (Lumina Studio) api/routers/converter/source_validation.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// SVG files need ElementTree, which is not in main yet (legacysvg's port): validating one throws
-// NotImplementedError until then.
 import {
-  DecompressionBombError, DecompressionBombWarning, FileNotFoundError, NotImplementedError, OSError, PySyntaxError,
+  DecompressionBombError, DecompressionBombWarning, FileNotFoundError, OSError, ParseError, PySyntaxError,
   UnidentifiedImageError, ValueError, registerError,
 } from "../../../engine/errors";
 import { readFileBytes, fileExists } from "../../../engine/storage";
+import { initElementTree, parse as parseElementTree } from "../../../lib/element_tree";
 import { withBombWarningAsError } from "../../../lib/pillow_core";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
 
@@ -72,6 +71,23 @@ async function validateRasterDocument(bytes: Uint8Array): Promise<void> {
   }
 }
 
+/** `_validate_svg_document`: the file must parse as XML and its root must be an SVG element. */
+async function validateSvgDocument(data: Uint8Array): Promise<void> {
+  await initElementTree();
+  let rootTag: string;
+  try {
+    rootTag = String(parseElementTree(data).tag);
+  } catch (error) {
+    if (error instanceof ParseError) {
+      throw new ConverterSourceValidationError(SOURCE_SVG_INVALID_ERROR, SOURCE_SVG_INVALID_DETAIL);
+    }
+    throw error;
+  }
+  if (rootTag !== "svg" && rootTag !== "{http://www.w3.org/2000/svg}svg") {
+    throw new ConverterSourceValidationError(SOURCE_SVG_INVALID_ERROR, SOURCE_SVG_INVALID_DETAIL);
+  }
+}
+
 /**
  * Validate a stored converter upload before worker submission. Errors opening the file propagate; only
  * decode failures of an opened file are user-input errors.
@@ -83,9 +99,8 @@ export async function validateConverterSource(sourcePath: string): Promise<void>
   const name = sourcePath.split("/").at(-1) ?? "";
   const suffix = /^.+?(\.[^.]*)$/s.exec(name)?.[1] ?? "";
   if (suffix.toLowerCase() === ".svg") {
-    throw new NotImplementedError(
-      "SVG source validation needs xml.etree.ElementTree, which is not ported to main yet (legacysvg)",
-    );
+    await validateSvgDocument(await readFileBytes(sourcePath));
+  } else {
+    await validateRasterDocument(await readFileBytes(sourcePath));
   }
-  await validateRasterDocument(await readFileBytes(sourcePath));
 }

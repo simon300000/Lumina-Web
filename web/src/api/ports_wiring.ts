@@ -35,7 +35,10 @@ import { wireLutRegistry } from "./lut_registry_wiring";
 import { MachineRegistryFileError, ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
 import { type PrintPhoto, type PrintPhotoCodec, setPrintPhotoCodec } from "./print_photo_codec";
 import { connection } from "./services/resource_contribution";
-import { registerPreviewForArtifact, registerPreviewResourceUpload, validatePreviewContext } from "./preview_resources";
+import { colorCheckerPorts } from "../core/colorchecker_adapter";
+import {
+  registerPreviewForArtifact, registerPreviewResourceUpload, setColorCheckerPorts, validatePreviewContext,
+} from "./preview_resources";
 import { type SystemPorts, setSystemPorts } from "./system_ports";
 import { BrowserTemplateStore } from "../core/custom_3mf_template_store";
 
@@ -128,6 +131,7 @@ export function wirePorts(): void {
     registerPreviewResourceUpload,
     registerPreviewForArtifact,
   });
+  setColorCheckerPorts(colorCheckerPorts);
   setPrintPhotoCodec(pillowPrintPhotoCodec);
   setFeedbackLutPathResolver(lutPath);
   setFeedbackTemplateLoader(loadSavedTemplate);

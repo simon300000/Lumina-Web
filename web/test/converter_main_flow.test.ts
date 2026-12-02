@@ -9,7 +9,10 @@ import {
   type PreviewWorkerParams, workerBuildPreviewGlb, workerGenerateModel, workerGeneratePreview,
 } from "../src/api/workers/converter_workers";
 import { loadRecipeOverrideMasks, saveRecipeOverrideMasks } from "../src/core/recipe_override_masks";
-import { openFileWriter, readFileBytes } from "../src/engine/storage";
+import {
+  ConverterSourceValidationError, SOURCE_SVG_INVALID_ERROR, validateConverterSource,
+} from "../src/api/routers/converter/source_validation";
+import { openFileWriter, readFileBytes, writeFile } from "../src/engine/storage";
 import type { NpyArray } from "../src/lib/npy";
 import { initImageCodec } from "../src/wasm/imagecodec";
 import { installMachineRegistry } from "./support/threemf_package";
@@ -75,4 +78,22 @@ test("recipe override mask files keep any region_id", () => {
   const back = loadRecipeOverrideMasks(saveRecipeOverrideMasks(new Map(ids.map((id) => [id, mask]))));
   expect([...back.keys()]).toEqual(ids);
   expect([...back.values()].every((value) => value.dtype === "bool" && [...value.data] + "" === "1,0")).toBe(true);
+});
+
+test("SVG uploads must parse and have an svg root (_validate_svg_document)", async () => {
+  const check = async (text: string) => {
+    const path = await writeFile(text, ".svg");
+    try {
+      await validateConverterSource(path);
+      return "ok";
+    } catch (error) {
+      if (!(error instanceof ConverterSourceValidationError)) throw error;
+      return error.error_code;
+    }
+  };
+  expect(await check("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2\" height=\"2\"/>")).toBe("ok");
+  expect(await check("<?xml version=\"1.0\"?><svg><rect/></svg>")).toBe("ok");
+  for (const bad of ["", "<svg>", "<html><svg/></html>", "<x:svg xmlns:x=\"urn:other\"/>", "not xml"]) {
+    expect(await check(bad), bad).toBe(SOURCE_SVG_INVALID_ERROR);
+  }
 });
