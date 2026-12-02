@@ -36,6 +36,7 @@ from core.vector_engine import VectorProcessor, apply_recipe_overrides_to_analys
 OUT = FIXTURES / "vector_recipe_overrides"
 LUT = FIXTURES / "common" / "luts" / "rybw4.npy"
 SVG = FIXTURES / "common" / "svg"
+EXTRA = FIXTURES / "vector_extra_svg"  # compound.svg: one path of two disjoint rectangles
 COLOR_MODE = "4-Color (RYBW)"
 FIELDS = ["matched_shapes", "slot_names", "preview_colors", "color_conf", "num_layers", "num_channels"]
 GOLD = {"name": "Gold", "hex": "#d4af37"}
@@ -45,7 +46,8 @@ masks_out: dict[str, np.ndarray] = {}
 def analyse(svg: str):
     processor = VectorProcessor(str(LUT), COLOR_MODE)
     processor.layer_height_mm = 0.08
-    analysis = processor.analyze_svg(svg_path=str(SVG / f"{svg}.svg"), target_width_mm=60.0, color_replacements=None)
+    path = EXTRA / f"{svg}.svg" if (EXTRA / f"{svg}.svg").exists() else SVG / f"{svg}.svg"
+    analysis = processor.analyze_svg(svg_path=str(path), target_width_mm=60.0, color_replacements=None)
     return processor, analysis
 
 
@@ -88,6 +90,22 @@ def first_component_box(analysis, h: int, w: int, scale: float) -> np.ndarray | 
     return None
 
 
+def merge_same_recipe(analysis) -> list[int] | None:
+    """Join the first two polygon shapes with the same recipe: shape i gets MultiPolygon([gi, gj]), j is removed."""
+    shapes = analysis.matched_shapes
+    for i, first in enumerate(shapes):
+        for j in range(i + 1, len(shapes)):
+            second = shapes[j]
+            if list(first.get("recipe") or []) != list(second.get("recipe") or []):
+                continue
+            if first["geometry"].geom_type != "Polygon" or second["geometry"].geom_type != "Polygon":
+                continue
+            first["geometry"] = shapely.MultiPolygon([first["geometry"], second["geometry"]])
+            del shapes[j]
+            return [i, j]
+    return None
+
+
 def function_cases() -> list[dict]:
     specs = []
 
@@ -104,15 +122,20 @@ def function_cases() -> list[dict]:
                 {"left": left_half(h, w), "box": centre_box(h, w)}, 8, 0)
     specs.append(("repeat_virtual_target8", "occlusion", repeat_virtual))
 
-    for svg in ["holes", "touching", "basic_shapes", "occlusion", "strokes", "use_transform"]:
-        def compound(analysis, h, w, s):
-            mask = first_component_box(analysis, h, w, s)
-            if mask is None:
-                return None
-            return ([{"region_id": "part", "recipe": [2, 0, 0, 0, 0]},
-                     {"region_id": "gold", "recipe": [4, 4], "virtual_materials": [GOLD]}],
-                    {"part": mask, "gold": np.zeros((h, w), dtype=bool)}, None, 0)
-        specs.append((f"compound_{svg}", svg, compound))
+    # analyze_svg splits disconnected shapes, so a multi-component shape is made here: merge_same_recipe joins the
+    # first two shapes with the same recipe into one MultiPolygon (recorded as "merged", for the Web to repeat).
+    def compound_split(analysis, h, w, s):
+        mask = first_component_box(analysis, h, w, s)
+        if mask is None:
+            return None
+        return ([{"region_id": "part", "recipe": [2, 0, 0, 0, 0]},
+                 {"region_id": "gold", "recipe": [4, 4], "virtual_materials": [GOLD]}],
+                {"part": mask, "gold": np.zeros((h, w), dtype=bool)}, None, 0)
+    specs.append(("compound_split", "compound", compound_split))
+
+    def compound_whole(analysis, h, w, s):
+        return ([{"region_id": "all", "recipe": [2, 0, 0, 0, 0]}], {"all": np.ones((h, w), dtype=bool)}, None, 0)
+    specs.append(("compound_whole", "compound", compound_whole))
 
     def wrong_size(analysis, h, w, s):
         return ([{"region_id": "bad", "recipe": [1, 1, 1, 1, 1]}, {"region_id": "left", "recipe": [2, 1, 2, 1, 2]}],
@@ -126,8 +149,13 @@ def function_cases() -> list[dict]:
     cases = []
     for name, svg, build in specs:
         deterministic()
-        processor, analysis = analyse(svg)
+        try:
+            processor, analysis = analyse(svg)
+        except ValueError as exc:  # an SVG without shapes for analyze_svg: no case
+            print(name, "analyze_svg failed:", exc, flush=True)
+            continue
         h, w, scale = grid(analysis)
+        merged = merge_same_recipe(analysis) if svg == "compound" else None
         spec = build(analysis, h, w, scale)
         if spec is None:
             continue
@@ -135,7 +163,7 @@ def function_cases() -> list[dict]:
         for rid, mask in masks.items():
             masks_out[f"{name}/{rid}"] = mask
         case = {"name": name, "svg": svg, "grid": [h, w], "recipe_overrides": overrides, "target_layers": target,
-                "base_channel_idx": base, "masks": list(masks)}
+                "base_channel_idx": base, "masks": list(masks), "merged": merged}
         try:
             apply_recipe_overrides_to_analysis(
                 analysis, recipe_overrides=overrides, region_masks=masks, target_layers=target,
