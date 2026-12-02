@@ -4,20 +4,24 @@
 //
 // The segmented GLB, as a standard installation builds it: without rasterio, every mesh uses the Shapely v1
 // kernel. The GLB is written to temporary storage; `glb_path` is its storage path.
-// Not ported: the material-archive branch of generate_segmented_glb (material_matrix: run() never uses it;
-// it throws NotPortedError), generate_realtime_glb with _create_preview_mesh, the v2
+// The material-archive branch of generate_segmented_glb (material_matrix) is used by the preview cache of the
+// converter routes; run() never passes one. Not ported: generate_realtime_glb with _create_preview_mesh, the v2
 // kernel (rasterio and manifold3d), and the timings that upstream writes to the cache.
 
 import { getLogger } from "../../api/structured_logging";
 import { PrinterConfig } from "../../config/printer_config";
-import { AttributeError, KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
+import {
+  AttributeError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
+} from "../../engine/errors";
 import { pyFloatValue, pyIntNumber } from "../../lib/py_builtins";
 import { argsort, negative, unique } from "../../lib/np_sort";
 import { writeFile, fileExists } from "../../engine/storage";
 import { basenameWithoutExtension } from "../../lib/python_path";
 import { PBRMaterial, Scene, TextureVisuals, Trimesh } from "../../lib/trimesh";
 import { type GltfBufferItems, type GltfTree, exportSceneGlb } from "../../lib/trimesh_gltf";
-import { applyTransform, concatenate, extrudePolygon } from "../../lib/trimesh_ops";
+import {
+  applyTransform, concatenate, extrudePolygon, removeUnreferencedVertices, updateFaces,
+} from "../../lib/trimesh_ops";
 import type { ImageArray } from "../../lib/types";
 import { initEarcut } from "../../wasm/earcut";
 import { initImageCodec } from "../../wasm/imagecodec";
@@ -388,10 +392,232 @@ export interface SegmentedGlbCache {
   layer_height_mm?: unknown;
   material_source?: unknown;
   material_layer_height_mm?: unknown;
+  /** A material archive's (H, W, N) recipes, Top2Bottom: { dtype, shape, data } or an ImageArray. */
   material_matrix?: unknown;
+  /** The relief identity of each pixel (ImageArray or { dtype, shape, data }); else original_matched_rgb. */
+  height_identity_rgb?: unknown;
+  original_matched_rgb?: unknown;
+  /** Display colours of the materials: by index, by str(index) or by slot name (a Map or a plain object). */
+  preview_colors?: unknown;
+  slot_names?: unknown;
+  color_conf?: unknown;
   glb_max_meshes?: unknown;
   /** Written: the contours of each colour ("rrggbb"), in the order of the colours. */
   color_contours?: Map<string, Contours>;
+}
+
+// ---------------------------------------------------------------- material archives
+
+/** An array as NumPy sees it: { dtype, shape, data } as given, an ImageArray as (H, W) or (H, W, C). */
+function asNdArray(value: unknown): { shape: number[]; data: ArrayLike<number | bigint> } | null {
+  if (value === null || typeof value !== "object") return null;
+  const v = value as Record<string, any>;
+  if (typeof v.dtype === "string" && Array.isArray(v.shape) && v.data !== undefined) return { shape: v.shape, data: v.data };
+  if (typeof v.height === "number" && typeof v.width === "number" && v.data !== undefined) {
+    const channels = typeof v.channels === "number" ? v.channels : 1;
+    return { shape: channels === 1 ? [v.height, v.width] : [v.height, v.width, channels], data: v.data };
+  }
+  return null;
+}
+
+const sameShape = (a: readonly number[], b: readonly number[]): boolean =>
+  a.length === b.length && a.every((n, i) => n === b[i]);
+
+/** `_resolve_height_identity_rgb`: height_identity_rgb, else original_matched_rgb, else the display colours. */
+function resolveHeightIdentityRgb(cache: SegmentedGlbCache, matchedRgb: ImageArray): ImageArray {
+  let candidate = cache.height_identity_rgb;
+  if (candidate === null || candidate === undefined) candidate = cache.original_matched_rgb;
+  // np.asarray(None, dtype=np.uint8) raises TypeError: the display colours are used.
+  const identity = asNdArray(candidate);
+  if (identity === null) return matchedRgb;
+  const matchedShape = [matchedRgb.height, matchedRgb.width, matchedRgb.channels];
+  if (!sameShape(identity.shape, matchedShape)) {
+    log.warning("Height identity shape mismatch; using current matched RGB", {
+      event: "segmented_glb_height_identity_shape_mismatch",
+      error_type: "ValueError",
+      error_message: "height_identity_rgb shape does not match matched_rgb; falling back to current display colours",
+      height_identity_shape: identity.shape,
+      matched_rgb_shape: matchedShape,
+    });
+    return matchedRgb;
+  }
+  return { data: Uint8Array.from(identity.data as ArrayLike<number>), height: matchedRgb.height, width: matchedRgb.width, channels: matchedRgb.channels };
+}
+
+/** A material matrix: (H, W, N) values as numbers. */
+interface LayerMatrix {
+  height: number;
+  width: number;
+  layers: number;
+  data: Int32Array;
+}
+
+/** `_material_matrix_for_segmented_glb`: the material matrix of a material-archive cache, or null. */
+function materialMatrixForSegmentedGlb(cache: SegmentedGlbCache, maskSolid: ImageArray): LayerMatrix | null {
+  if (String(cache.material_source || "lut") !== "material_archive") return null;
+  const raw = cache.material_matrix;
+  if (raw === null || raw === undefined) return null;
+  // np.asarray of anything that is not an array is 0-dimensional.
+  const array = asNdArray(raw) ?? { shape: [], data: [] };
+  const { shape } = array;
+  if (shape.length !== 3 || shape[0] !== maskSolid.height || shape[1] !== maskSolid.width || shape[2]! <= 0) {
+    log.warning("Material-archive preview cache has invalid material_matrix shape", {
+      event: "segmented_glb_material_matrix_invalid",
+      material_matrix_shape: [...shape],
+      mask_solid_shape: [maskSolid.height, maskSolid.width],
+      error_type: "ValueError",
+    });
+    return null;
+  }
+  const data = array.data instanceof Int32Array ? array.data : Int32Array.from(array.data as ArrayLike<number>, Number);
+  return { height: shape[0]!, width: shape[1]!, layers: shape[2]!, data };
+}
+
+/** `_resize_material_matrix_nearest`: cv2.resize(INTER_NEAREST) of each layer. */
+function resizeMaterialMatrixNearest(cv: OpenCV, matrix: LayerMatrix, width: number, height: number): LayerMatrix {
+  const out = new Int32Array(width * height * matrix.layers);
+  const plane = new Int32Array(matrix.height * matrix.width);
+  for (let layer = 0; layer < matrix.layers; layer++) {
+    for (let p = 0; p < plane.length; p++) plane[p] = matrix.data[p * matrix.layers + layer]!;
+    const resized = cv.resize({ data: plane, height: matrix.height, width: matrix.width, channels: 1 }, [width, height], INTER_NEAREST);
+    for (let p = 0; p < width * height; p++) out[p * matrix.layers + layer] = resized.data[p]!;
+  }
+  return { height, width, layers: matrix.layers, data: out };
+}
+
+/** `_coerce_preview_rgba`: an RGBA row of preview colour metadata, or null. */
+function coercePreviewRgba(raw: unknown): number[] | null {
+  const values: number[] = [];
+  const flatten = (value: unknown): boolean => {
+    if (typeof value === "number" || typeof value === "boolean") {
+      const number = Number(value);
+      if (Number.isInteger(number) && (number < 0 || number > 255)) {
+        throw new OverflowError(`Python integer ${number} out of bounds for uint8`);
+      }
+      values.push(Math.trunc(number) & 255);
+      return true;
+    }
+    if (Array.isArray(value) || (ArrayBuffer.isView(value) && !(value instanceof DataView))) {
+      return Array.from(value as ArrayLike<unknown>).every(flatten);
+    }
+    return false;
+  };
+  // None, strings, dicts and other objects: TypeError or ValueError, or fewer than three values.
+  if (!flatten(raw) || values.length < 3) return null;
+  return values.length >= 4 ? values.slice(0, 4) : [values[0]!, values[1]!, values[2]!, 255];
+}
+
+/** `dict.get(key)` of a Map or a plain object (whose keys are strings). */
+function dictGet(dict: unknown, key: unknown): unknown {
+  if (dict instanceof Map) return dict.get(key);
+  const k = String(key);
+  return Object.prototype.hasOwnProperty.call(dict, k) ? (dict as Record<string, unknown>)[k] : undefined;
+}
+
+const isDictLike = (value: unknown): boolean => value instanceof Map || isObject(value);
+
+/** `_preview_rgba_for_material`: the preview colour of a material, else grey. */
+function previewRgbaForMaterial(cache: SegmentedGlbCache, materialId: number): number[] {
+  const candidates: unknown[] = [];
+  const lookup = (colors: unknown, slots: unknown): void => {
+    if (!isDictLike(colors)) return;
+    candidates.push(dictGet(colors, materialId), dictGet(colors, String(materialId)));
+    if (Array.isArray(slots) && materialId < slots.length) candidates.push(dictGet(colors, slots[materialId]));
+  };
+  lookup(cache.preview_colors, cache.slot_names);
+  const conf = cache.color_conf || {};
+  if (isDictLike(conf)) lookup(dictGet(conf, "preview"), dictGet(conf, "slots"));
+  for (const candidate of candidates) {
+    const rgba = coercePreviewRgba(candidate);
+    if (rgba !== null) return rgba;
+  }
+  return [128, 128, 128, 255];
+}
+
+/** `_remove_mesh_horizontal_caps(remove_bottom=True)`: without the faces whose vertices all lie at the lowest Z. */
+function removeMeshBottomCap(mesh: Trimesh): Trimesh | null {
+  if (mesh.faceCount === 0 || mesh.vertexCount === 0) return null;
+  let minZ = Infinity;
+  for (const vertex of mesh.faces) minZ = Math.min(minZ, mesh.vertices[vertex * 3 + 2]!);
+  // np.isclose(z, min_z, atol=1e-9): |z - min_z| <= 1e-9 + 1e-5 * |min_z|.
+  const close = (z: number) => Math.abs(z - minZ) <= 1e-9 + 1e-5 * Math.abs(minZ);
+  const keep = new Uint8Array(mesh.faceCount);
+  for (let face = 0; face < keep.length; face++) {
+    const allLow = [0, 1, 2].every((corner) => close(mesh.vertices[mesh.faces[face * 3 + corner]! * 3 + 2]!));
+    keep[face] = allLow ? 0 : 1;
+  }
+  if (!keep.some((v) => v === 1)) return null;
+  return removeUnreferencedVertices(updateFaces(mesh, (face) => keep[face] === 1));
+}
+
+/** `_concatenate_layered_mesh_parts`: the parts concatenated, with the metadata added; null without parts. */
+function concatenateLayeredMeshParts(parts: readonly Trimesh[], metadata: Record<string, unknown>): Trimesh | null {
+  if (parts.length === 0) return null;
+  const combined = concatenate(parts);
+  Object.assign(combined.metadata, metadata);
+  return combined;
+}
+
+/** `_assign_mesh_material_rgba`. */
+function assignMeshMaterialRgba(mesh: Trimesh, rgba: readonly number[], materialName: string): void {
+  mesh.visual = new TextureVisuals(new PBRMaterial({ name: materialName, baseColorFactor: [...rgba] }));
+}
+
+/** Scales a mesh to millimetres, moves its lowest vertex to Z = 0 and then up by `zOffsetMm`. */
+function placeLayerMesh(mesh: Trimesh, scale: readonly number[], zOffsetMm: number): Trimesh {
+  const placed = applyTransform(mesh, [...scale]);
+  const minZ = minimumZ(placed);
+  if (minZ !== 0) for (let i = 2; i < placed.vertices.length; i += 3) placed.vertices[i] -= minZ;
+  if (zOffsetMm !== 0) for (let i = 2; i < placed.vertices.length; i += 3) placed.vertices[i] += zOffsetMm;
+  return placed;
+}
+
+/**
+ * `_add_material_matrix_color_meshes`: one vertex-range mesh per physical layer below the appearance layer (layer 0
+ * is only the appearance shell), with the display colour of each material in material_segments.
+ */
+function addMaterialMatrixColorMeshes(
+  scene: Scene, cache: SegmentedGlbCache, matrix: LayerMatrix, maskSolid: ImageArray, height: number, pixelScale: number,
+): number {
+  const layerCount = matrix.layers;
+  const layerHeightMm = resolveLayerHeightMm(cache);
+  const scale = scaleMatrix(pixelScale, pixelScale, layerHeightMm);
+  const pixels = matrix.height * matrix.width;
+  let added = 0;
+  for (let layerIdx = 1; layerIdx < layerCount; layerIdx++) {
+    checkTaskCancelled();
+    const ids = new Set<number>();
+    for (let p = 0; p < pixels; p++) {
+      const id = matrix.data[p * layerCount + layerIdx]!;
+      if (maskSolid.data[p] && id >= 0) ids.add(id);
+    }
+    const zOffsetMm = (layerCount - layerIdx - 1) * layerHeightMm;
+    const parts: Trimesh[] = [];
+    const segments: Record<string, number | string>[] = [];
+    let cursor = 0;
+    for (const materialId of [...ids].sort((a, b) => a - b)) {
+      checkTaskCancelled();
+      const match = new Uint8Array(pixels);
+      for (let p = 0; p < pixels; p++) if (maskSolid.data[p] && matrix.data[p * layerCount + layerIdx] === materialId) match[p] = 1;
+      const rgba = previewRgbaForMaterial(cache, materialId);
+      const mesh = buildColorExtrudedMesh({ data: match, height: matrix.height, width: matrix.width, channels: 1 }, height, 1, rgba);
+      if (mesh === null) continue;
+      const placed = placeLayerMesh(mesh, scale, zOffsetMm);
+      segments.push({
+        display_hex: rgba.slice(0, 3).map(hex2).join(""), vertex_start: cursor, vertex_count: placed.vertexCount,
+      });
+      cursor += placed.vertexCount;
+      parts.push(placed);
+    }
+    const combined = concatenateLayeredMeshParts(parts, { material_segments: segments });
+    if (combined === null) continue;
+    const suffix = String(layerIdx).padStart(3, "0");
+    assignMeshMaterialRgba(combined, [255, 255, 255, 255], `layered_physical_${suffix}_palette`);
+    const nodeName = `color_layered_physical_l${suffix}`;
+    scene.addGeometry(combined, nodeName, nodeName);
+    added += 1;
+  }
+  return added;
 }
 
 const scaleMatrix = (x: number, y: number, z: number): number[] =>
@@ -423,8 +649,9 @@ function uniqueCodes(values: Uint32Array): { codes: number[]; inverse: Uint32Arr
 /**
  * `generate_segmented_glb` up to the export: one mesh per colour (rare colours merged first), the backing
  * plate, the outline of a batch preview, and an invisible rectangle of the canvas. Writes
- * `cache.color_contours`. Null where upstream returns None without exporting. Only the raster LUT branch,
- * which run() uses. Call initGeos() and initEarcut() first.
+ * `cache.color_contours`. Null where upstream returns None without exporting. A material-archive cache with a
+ * material matrix gets one appearance mesh (by relief identity) and one mesh per lower physical layer instead of
+ * the colour meshes. Call initGeos() and initEarcut() first.
  */
 export function buildSegmentedGlbScene(
   cv: OpenCV,
@@ -437,9 +664,8 @@ export function buildSegmentedGlbScene(
   let rgb = cache.matched_rgb ?? null;
   let solid = cache.mask_solid ?? null;
   if (rgb === null || solid === null) return null;
-  if (cache.material_source === "material_archive" && cache.material_matrix != null) {
-    throw new NotPortedError("The material-archive branch of generate_segmented_glb is not ported yet");
-  }
+  let identity = resolveHeightIdentityRgb(cache, rgb);
+  let materialMatrix = materialMatrixForSegmentedGlb(cache, solid);
   let backing = cache.backing_mask ?? null;
   if (backing !== null && (backing.height !== solid.height || backing.width !== solid.width)) {
     log.warning("Backing mask shape mismatch; falling back to mask_solid", {
@@ -463,7 +689,9 @@ export function buildSegmentedGlbScene(
       const size = [Math.floor(width / factor), Math.floor(height / factor)] as const;
       rgb = cv.resize(rgb, size, INTER_NEAREST);
       solid = cv.resize(solid, size, INTER_NEAREST);
+      identity = cv.resize(identity, size, INTER_NEAREST);
       if (backing !== null) backing = cv.resize(backing, size, INTER_NEAREST);
+      if (materialMatrix !== null) materialMatrix = resizeMaterialMatrixNearest(cv, materialMatrix, ...size);
       [width, height] = size;
     }
 
@@ -504,6 +732,16 @@ export function buildSegmentedGlbScene(
     const scale = scaleMatrix(pixelScale, pixelScale, layerHeightMm);
     const match = new Uint8Array(width * height);
     const matchImage: ImageArray = { data: match, height, width, channels: 1 };
+    // A material archive: appearance shells by relief identity, one mesh for all of them (layer 0).
+    const appearance = new Uint8Array(width * height);
+    const appearanceImage: ImageArray = { data: appearance, height, width, channels: 1 };
+    const appearanceParts: Trimesh[] = [];
+    const heightSegments: Record<string, number | string>[] = [];
+    let appearanceCursor = 0;
+    const identityCodes = new Uint32Array(width * height);
+    for (let i = 0, p = 0; i < identityCodes.length; i++, p += identity.channels) {
+      identityCodes[i] = ((identity.data[p] << 16) | (identity.data[p + 1] << 8) | identity.data[p + 2]) >>> 0;
+    }
     codes.forEach((code, index) => {
       checkTaskCancelled();
       const rgba = [(code >> 16) & 0xff, (code >> 8) & 0xff, code & 0xff, 255];
@@ -511,6 +749,36 @@ export function buildSegmentedGlbScene(
       const indices = colorIndices[index];
       if (indices.length === 0) return;
       for (const i of indices) match[i] = 255;
+      if (materialMatrix !== null) {
+        const topZOffsetMm = (materialMatrix.layers - 1) * layerHeightMm;
+        const byIdentity = new Map<number, number[]>();
+        for (const i of indices) {
+          const key = identityCodes[i]!;
+          if (!byIdentity.has(key)) byIdentity.set(key, []);
+          byIdentity.get(key)!.push(i);
+        }
+        for (const heightCode of [...byIdentity.keys()].sort((a, b) => a - b)) {
+          checkTaskCancelled();
+          const heightIndices = byIdentity.get(heightCode)!;
+          for (const i of heightIndices) appearance[i] = 1;
+          const shell = buildColorExtrudedMesh(appearanceImage, height, 1, rgba);
+          for (const i of heightIndices) appearance[i] = 0;
+          if (shell === null) continue;
+          const open = removeMeshBottomCap(shell);
+          if (open === null) continue;
+          const placed = placeLayerMesh(open, scale, topZOffsetMm);
+          heightSegments.push({
+            height_key: [(heightCode >> 16) & 0xff, (heightCode >> 8) & 0xff, heightCode & 0xff].map(hex2).join(""),
+            display_hex: hex, vertex_start: appearanceCursor, vertex_count: placed.vertexCount,
+          });
+          appearanceCursor += placed.vertexCount;
+          appearanceParts.push(placed);
+        }
+        const found = extractMaskContours(cv, matchImage, pixelScale);
+        if (found.length) contours.set(hex, found);
+        for (const i of indices) match[i] = 0;
+        return;
+      }
       const extruded = buildColorExtrudedMesh(matchImage, height, totalLayers, rgba);
       if (extruded !== null) {
         // `_assign_mesh_material_rgba`: the face colours become a material. Then upstream scales.
@@ -524,6 +792,14 @@ export function buildSegmentedGlbScene(
       if (found.length) contours.set(hex, found);
       for (const i of indices) match[i] = 0;
     });
+    if (materialMatrix !== null) {
+      const appearanceMesh = concatenateLayeredMeshParts(appearanceParts, { height_segments: heightSegments });
+      if (appearanceMesh !== null) {
+        assignMeshMaterialRgba(appearanceMesh, [255, 255, 255, 255], "layered_appearance_palette");
+        scene.addGeometry(appearanceMesh, "color_layered_appearance_l000", "color_layered_appearance_l000");
+      }
+      addMaterialMatrixColorMeshes(scene, cache, materialMatrix, solid, height, pixelScale);
+    }
     if (scene.geometry.size === 0) {
       log.warning("No meshes generated");
       return null;
