@@ -405,7 +405,7 @@ describe("original rules with JavaScript's own functions: other tests", () => {
     // The stack of this port must not depend on the nesting.
     expect(attempt(() => parseEvents(replay(nested(50_000, "g")), { reify: false }) && null))
       .toEqual({ error: ["RecursionError", "maximum recursion depth exceeded"] });
-  });
+  }, 60_000); // about 5 s on a busy machine: 50,000 nested elements
 
   it("has only the attributes and iterators of the Python classes", () => {
     const names = [
