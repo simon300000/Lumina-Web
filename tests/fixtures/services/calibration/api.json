@@ -13359,7 +13359,7 @@
      ]
     },
     "kit_download_url": {
-     "filename": "Lumina_SingleStage_Kit_20261202_050120.zip",
+     "filename": "Lumina_SingleStage_Kit_20260102_030405.zip",
      "ttl_seconds": 28800,
      "lifecycle": "ephemeral",
      "is_public": true,
@@ -13367,7 +13367,7 @@
      "owner": "single-stage-kit",
      "zip": [
       {
-       "name": "single_stage_white_20261202_050120.3mf",
+       "name": "single_stage_white_20260102_030405.3mf",
        "method": 8,
        "package": {
         "entries": [
@@ -13384,7 +13384,7 @@
           ],
           "flags": 0,
           "size": 2417,
-          "sha256": "38fa080b064fa960bc673d14ef5456a3653fa4470fe4a3abfb10f56ab382c90f"
+          "sha256": "272eeb933aa4feaa3cfffc52fbcce5ac3c291bb149993e9d9a83dae26f4f5d6a"
          },
          {
           "name": "Metadata/project_settings.config",
@@ -13671,7 +13671,7 @@
        "name": "manifest.json",
        "method": 8,
        "size": 912,
-       "sha256": "93f7232040ecb22fa26f3f557559ecf641fd974fa70ab66ebaac35e44c1cd153"
+       "sha256": "f8ad3a8e6e1069b87d63f373d229730db0cbb8c72e9ba8f79e5bf02588d8bcb9"
       },
       {
        "name": "README_single_stage.txt",
@@ -13688,14 +13688,14 @@
      ]
     },
     "manifest_url": {
-     "filename": "Lumina_SingleStage_Manifest_20261202_050120.json",
+     "filename": "Lumina_SingleStage_Manifest_20260102_030405.json",
      "ttl_seconds": 28800,
      "lifecycle": "ephemeral",
      "is_public": true,
      "purpose": null,
      "owner": "single-stage-kit",
      "size": 912,
-     "sha256": "93f7232040ecb22fa26f3f557559ecf641fd974fa70ab66ebaac35e44c1cd153"
+     "sha256": "f8ad3a8e6e1069b87d63f373d229730db0cbb8c72e9ba8f79e5bf02588d8bcb9"
     }
    },
    "response": {

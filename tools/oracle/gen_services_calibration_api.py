@@ -6,7 +6,7 @@
 Writes tests/fixtures/services/calibration/api.json. Runs the calibration router alone in a FastAPI app
 with its own FileRegistry, through TestClient (no network). Fixed as in gen_services_calibration.py:
 ``uuid.uuid4`` (one sequence per request; it also gives the file ids and the export owner id),
-``datetime.now()`` of core/naming.py, ``MODELS_DIR``, ``TEMP_DIR`` of the registry, and ``Stats.increment``
+``datetime.now()`` of core/naming.py and core/single_stage/kit.py, ``MODELS_DIR``, ``TEMP_DIR`` of the registry, and ``Stats.increment``
 (recorded only).
 
 Comparison rules (fixed before any Web result was seen; exact unless stated):
@@ -68,6 +68,7 @@ calibration.MODELS_DIR = str(WORK / "models")
 file_registry_module.TEMP_DIR = str(WORK / "temp")
 import core.single_stage.kit as kit  # noqa: E402
 
+kit.datetime = FixedDatetime  # kit.py stamps its file names with its own datetime.now()
 kit.MODELS_DIR = str(WORK / "models")
 kit.TEMP_DIR = str(WORK / "temp")
 
