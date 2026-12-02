@@ -69,6 +69,9 @@ test("an uploaded LUT image goes from preview to a 3MF download", async ({ page,
   const { session_id: sessionId } = JSON.parse(preview.text) as { session_id: string };
   expect(sessionId).toBeTruthy();
 
+  const groups = await apiJson<{ status: string }>(page, "GET", `/api/convert/gradient-groups/${sessionId}`);
+  expect(groups.status).toBe("ok");
+
   // The segmented GLB preview is built in the background.
   let glb: { status: string; glb_url?: string | null } = { status: "pending" };
   for (const started = Date.now(); glb.status === "pending" && Date.now() - started < 120_000;) {
@@ -85,4 +88,15 @@ test("an uploaded LUT image goes from preview to a 3MF download", async ({ page,
   });
   const threemf = await download(page, generated.download_url);
   expect([threemf.status, threemf.head.slice(0, 2)]).toEqual([200, [0x50, 0x4b]]);
+});
+
+test("bed sizes and the empty bed preview", async ({ page, site }) => {
+  await openApp(page, site);
+  const { beds } = await apiJson<{ beds: { label: string; is_default: boolean }[] }>(
+    page, "GET", "/api/convert/bed-sizes");
+  expect(beds.filter((bed) => bed.is_default).map((bed) => bed.label)).toEqual(["256×256 mm"]);
+  const { preview_3d_url: url } = await apiJson<{ preview_3d_url: string }>(
+    page, "GET", `/api/convert/bed-preview?bed_label=${encodeURIComponent("180×180 mm")}`);
+  const glb = await download(page, url);
+  expect([glb.status, String.fromCharCode(...glb.head)]).toEqual([200, "glTF"]);
 });

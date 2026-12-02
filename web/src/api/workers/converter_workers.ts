@@ -8,7 +8,8 @@
 // externalizePreviewCacheToArtifacts; results only carry paths and the manifest.
 // Differences: no pickle of the cache metadata is written (`cache_data_path` is null; the manifest carries
 // the metadata). The preview_cache_write storage guard is not applied. Parts that need modules not in main
-// throw NotImplementedError: render_color_card_image (color-card mode) and the analytic Vector preview.
+// throw NotImplementedError: the analytic Vector preview.
+import { renderColorCardImage } from "../../core/color_card";
 import { generateFinalModel, generatePreviewCached } from "../../core/converter";
 import { BrowserTemplateStore } from "../../core/custom_3mf_template_store";
 import { setTemplateStore } from "../../core/custom_3mf_templates";
@@ -250,8 +251,9 @@ export async function workerGeneratePreview(
   }
 
   if (mode === "color-card" && cacheData !== null) {
-    const hexList = ((cacheData.color_palette || []) as Record<string, unknown>[]).filter((entry) => "hex" in entry);
-    if (hexList.length) throw new NotImplementedError("core/color_card.render_color_card_image is not ported yet");
+    const hexList = ((cacheData.color_palette || []) as Record<string, unknown>[])
+      .filter((entry) => "hex" in entry).map((entry) => entry.hex);
+    if (hexList.length) previewImg = renderColorCardImage(hexList);
   }
 
   if (previewImg === null || previewImg === undefined) {

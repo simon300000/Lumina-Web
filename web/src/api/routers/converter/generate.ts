@@ -38,6 +38,8 @@ import type { LockToken } from "../../../engine/session_lock";
 import { fileExists, readFile, removeFile, writeFile } from "../../../engine/storage";
 import { readNpyArrayHeader, readNpyMagic, saveNpy } from "../../../lib/npy";
 import { saveRecipeOverrideMasks } from "../../../core/recipe_override_masks";
+import { generateColorCardSvg } from "../../../core/color_card";
+import { inferMaterialArchiveBaseChannelIdx } from "../../../core/material_lut_synthesis";
 import { pyBool, pyFloatValue, pyInt, pyIntNumber, pyRound, pyStr, pyStrip } from "../../../lib/py_builtins";
 import { nativeFileExists } from "../../../core/native_reference";
 import { readWipeTowerPlacementWarnings } from "../../../utils/bambu_3mf_writer";
@@ -83,21 +85,11 @@ type Held = { history?: LockToken; selection?: LockToken };
 
 // ---------------------------------------------------------------- dependencies that are not in main
 
-/** core.color_card.generate_color_card_svg */
-export function generateColorCardSvg(_hexColors: string[], _options: { showLabels: boolean }): Promise<string> {
-  throw new NotImplementedError("core.color_card.generate_color_card_svg is not ported to Lumina-Web yet");
-}
+export { generateColorCardSvg };
 
 /** core.single_stage.record_material_usage (it counts usage in the material library). */
 export function recordMaterialUsage(_options: { directoryNames: string[]; colorMode: unknown }): void {
   throw new NotImplementedError("core.single_stage.record_material_usage is not ported to Lumina-Web yet");
-}
-
-/** core.material_lut_synthesis.infer_material_archive_base_channel_idx */
-function inferMaterialArchiveBaseChannelIdx(_materials: unknown[], _slotNames: unknown[], _previewColors: unknown): number {
-  throw new NotImplementedError(
-    "core.material_lut_synthesis.infer_material_archive_base_channel_idx is not ported to Lumina-Web yet",
-  );
 }
 
 // ---------------------------------------------------------------- small Python helpers

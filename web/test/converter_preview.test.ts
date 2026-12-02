@@ -11,9 +11,8 @@
 // Both sides replace generate_preview_cached with the same fixed cache, and generate_segmented_glb fails
 // with NotImplementedError.
 // Known differences (listed below; their strict tests are skipped, a separate test checks the list):
-// the gradient group analyzer is not ported (no gradient_groups / gradient_region_id_map; gradient-groups
-// answers "unavailable"); no cache pickle and no region map file are written, so two temp files fewer and
-// cleanup-session-files cleans two files fewer.
+// no cache pickle is written (the manifest carries the metadata), so one temp file fewer and
+// cleanup-session-files cleans one file fewer.
 // Node-only tests: failure rollback, cancellation during the task and during publication, and a GLB
 // result that arrives after the session was closed.
 import { createHash } from "node:crypto";
@@ -187,14 +186,10 @@ afterEach(async () => {
 
 // ---------------------------------------------------------------- known differences
 
-const KNOWN_SESSION_DIFFERENCES = ["gradient_groups", "gradient_region_id_map"];
-/**
- * Without the worker's region map, the response hydrates matched_rgb and mask_solid, so the visible-region
- * prewarm succeeds; the original had a region map, did not hydrate them, and its prewarm failed.
- */
-const KNOWN_EXTRA_SESSION_FIELD = "visible_region_component_cache";
-/** The cache pickle and the gradient region map file of the original worker. */
-const KNOWN_MISSING_TEMP_FILES = 2;
+const KNOWN_SESSION_DIFFERENCES: string[] = [];
+const KNOWN_EXTRA_SESSION_FIELDS: string[] = [];
+/** The cache pickle of the original worker. */
+const KNOWN_MISSING_TEMP_FILES = 1;
 
 describe("compared with the original", () => {
   test("preview request errors", async () => {
@@ -232,7 +227,7 @@ describe("compared with the original", () => {
     for (const key of Object.keys(session).sort()) actual[key] = norm(session[key], aliases, key);
     const wanted = { ...expected.session };
     for (const key of KNOWN_SESSION_DIFFERENCES) delete wanted[key];
-    delete actual[KNOWN_EXTRA_SESSION_FIELD]; // built in the background; see the known differences
+    for (const key of KNOWN_EXTRA_SESSION_FIELDS) delete actual[key];
     expect(actual).toEqual(wanted);
     const temps = sessionStore.getTempFilePaths(sessionId).map((p) => aliases.get(p));
     expect(temps).toEqual(expected.temp_files.slice(0, expected.temp_files.length - KNOWN_MISSING_TEMP_FILES));
@@ -257,20 +252,19 @@ describe("compared with the original", () => {
     await sessionStore.close(sessionId);
   });
 
-  test.skip("known differences: session fields, temp files, gradient-groups and cleanup count are identical", () => {});
+  test.skip("known differences: temp files and cleanup count are identical", () => {});
 
   test("known differences are exactly the listed ones", async () => {
     const { body, expected } = await runPreview();
     const sessionId = body.session_id as string;
-    await vi.waitFor(() => expect(sessionStore.get(sessionId)).toHaveProperty(KNOWN_EXTRA_SESSION_FIELD));
+    await waitForGlbJobs();
     const session = sessionStore.get(sessionId)!;
     const missing = Object.keys(expected.session).filter((key) => !(key in session)).sort();
     const extra = Object.keys(session).filter((key) => !(key in expected.session));
-    expect({ missing, extra }).toEqual({ missing: KNOWN_SESSION_DIFFERENCES, extra: [KNOWN_EXTRA_SESSION_FIELD] });
+    expect({ missing, extra }).toEqual({ missing: KNOWN_SESSION_DIFFERENCES, extra: KNOWN_EXTRA_SESSION_FIELDS });
     expect(expected.temp_files.length - sessionStore.getTempFilePaths(sessionId).length).toBe(KNOWN_MISSING_TEMP_FILES);
     const groups = json(await request("GET", `/api/convert/gradient-groups/${sessionId}`));
-    expect(normResponse(groups, sessionId)).not.toEqual(cases.gradient_groups_preview.response);
-    expect(normResponse(groups, sessionId)).toEqual({ session_id: "<session>", status: "unavailable", groups: [] });
+    expect(normResponse(groups, sessionId)).toEqual(cases.gradient_groups_preview.response);
     await sessionStore.close(sessionId);
   });
 

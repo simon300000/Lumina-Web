@@ -11,8 +11,7 @@
 //   to the session (a fake worker's default name is its temporary file name on both sides);
 // * the material-selection recorders receive the same parameters and source context.
 // Both sides use a fake worker and recorders for core/export_material_selection (threemf).
-// Known differences (listed below; their strict tests are skipped, a separate test checks the list):
-// core.color_card.generate_color_card_svg is not ported, so /color-card and color-card mode answer 501.
+// Known differences: none at present (the list below is checked by a separate test).
 // Node-only tests: a download that outlives its session, cancellation, worker failure cleanup, and a snapshot
 // that changed while the worker ran.
 import { createHash } from "node:crypto";
@@ -274,8 +273,8 @@ function recordSelection() {
 
 // ---------------------------------------------------------------- known differences
 
-/** Cases that need core.color_card.generate_color_card_svg (not ported): Web answers 501. */
-const KNOWN_DIFFERENCES = new Set(["generate:generate_color_card_mode", "color_card:ok"]);
+/** Cases whose strict test is skipped because the Web differs (none at present). */
+const KNOWN_DIFFERENCES = new Set<string>();
 
 const same = (actual: unknown, expected: unknown) => isDeepStrictEqual(JSON.parse(JSON.stringify(actual)), expected);
 
