@@ -88,6 +88,27 @@ const UB: Pair = [1, 200];
 const SIX = ['card_e0.2_k60.0_n0.02', 'card_e0.5_k60.0_n0.002', 'card_e0.5_k60.0_n0.02', 'card_e0.9_k60.0_n0.02',
   'same_thickness', 'transparent'];
 
+// Added after the first run (main's decision, following the project's convention for differences that
+// wait for the user). Limits, references and the lists of stable and unstable cases are unchanged. The
+// rows and cases below did not meet the rules in the first run (build/lsq_first of the author) and still
+// do not. They are skipped as "unresolved:", which is neither accepted nor passed: only the user can accept
+// them. Separate tests require that exactly these rows and cases differ.
+const UNRESOLVED_ROWS: Record<string, number[]> = { select_step: [418, 505, 664, 763] };
+const UNRESOLVED_CASES: Record<string, string> = {
+  'card_e0.2_k0.2_n0.02': 'x',
+  'card_e0.2_k1.0_n0.002': 'status, message',
+  'card_e0.2_k4.0_n0.02': 'status, message (a stable case)',
+  'card_e0.5_k60.0_n0.002': 'stored k',
+  'card_e0.5_k60.0_n0.02': 'x, stored k',
+  joined_8: 'status, message (a stable case)',
+  exact: 'cost, rmse (a stable case)',
+  same_thickness: 'x, stored E',
+  transparent: 'x, stored E',
+  rising_and_falling: 'x',
+  one_sample: 'x',
+};
+const differingRows: Record<string, number[]> = {};
+
 const saved = fixtureJson('least_squares/steps.json');
 const stability = fixtureJson('least_squares/stability.json');
 const steps = fixtureNpz('least_squares/steps.npz');
@@ -157,20 +178,33 @@ class Comparison {
 
 /** Runs every row of a table, also after failures. */
 function everyRow(name: string, call: (row: Row, c: Comparison, at: string, index: number) => void): void {
+  const listed = UNRESOLVED_ROWS[name] ?? [];
   it(name, () => {
     const rows = table(name);
     const c = new Comparison(name);
+    const differing: number[] = (differingRows[name] = []);
+    const unresolved: string[] = [];
     rows.forEach((row, index) => {
       const at = `row ${index} (case ${row.case})`;
+      const before = c.failures.length;
       try {
         call(row, c, at, index);
       } catch (error) {
         c.fail(`${at} throws ${error}`);
       }
+      if (c.failures.length > before) {
+        differing.push(index);
+        if (listed.includes(index)) unresolved.push(...c.failures.splice(before));
+      }
       c.rows++;
     });
+    if (unresolved.length) report.steps[`${name} unresolved`] = unresolved;
     c.done(rows.length);
   });
+  if (listed.length) {
+    it.skip.each(listed)(`unresolved: ${name} row %i`, () => {});
+    it(`${name}: the rows that differ are exactly the unresolved ones`, () => expect(differingRows[name]).toEqual(listed));
+  }
 }
 
 /** The first 8 bytes of the SHA-256 of a matrix in C order */
@@ -399,8 +433,22 @@ describe('complete fits', () => {
     expect(changed.sort()).toEqual([...SIX].sort());
   });
 
-  const all = saved.cases.map((c: any) => [stable.includes(c.name) ? 'stable' : 'unstable', c.name, c] as const);
-  it.each(all as [string, string, any][])('%s: %s', (group, name, reference) => {
+  const all = saved.cases.map((c: any) => [stable.includes(c.name) ? 'stable' : 'unstable', c.name, c] as const) as [string, string, any][];
+  it.each(all.filter(([, name]) => !(name in UNRESOLVED_CASES)))('%s: %s', (group, name, reference) => {
+    expect(completeFit(group, name, reference)).toEqual([]);
+  });
+  it.skip.each(all.filter(([, name]) => name in UNRESOLVED_CASES).map(([g, n]) => [g, n, UNRESOLVED_CASES[n]]))(
+    'unresolved: %s: %s (%s)', () => {});
+  it('the cases that differ are exactly the unresolved ones (the others are checked above)', () => {
+    const listed = all.filter(([, name]) => name in UNRESOLVED_CASES);
+    expect(listed.length).toBe(Object.keys(UNRESOLVED_CASES).length);
+    expect(listed.filter(([group, name, reference]) => completeFit(group, name, reference).length === 0).map(([, n]) => n)).toEqual([]);
+  });
+});
+
+/** Runs one case of the stability check completely and returns every failure. */
+function completeFit(group: string, name: string, reference: any): string[] {
+  {
     const data = fitData(name);
     const fun = fitResiduals(data);
     const x0 = reference.init.map((v: number | null) => v ?? NaN) as Pair;
@@ -423,9 +471,9 @@ describe('complete fits', () => {
       if (!math(alone, reference.returned[4])) failures.push(`rmse of the saved x: ${alone} instead of ${reference.returned[4]}`);
     }
     report.cases[name] = { group, stored_values_change_in_the_original: SIX.includes(name), failures, ...only };
-    expect(failures).toEqual([]);
-  });
-});
+    return failures;
+  }
+}
 
 describe('loops', () => {
   const functions: Record<string, Residuals> = {

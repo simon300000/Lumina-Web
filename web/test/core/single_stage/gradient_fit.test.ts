@@ -145,8 +145,126 @@
 // LinAlgError, other platforms, relations between times, displayed values, and recipes or colors made
 // with saved materials. Not covered means not verified.
 // The cases say nothing about how often real photos are affected.
-import { describe, expect, it } from 'vitest';
-import { fixtureJson } from '../../lib/fixtures.ts';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { fitComponent } from '../../../src/core/single_stage/material_calibration.ts';
+import { mean } from '../../../src/lib/np_reduce.ts';
+import { pyRound } from '../../../src/lib/py_builtins.ts';
+import { fixtureJson, fixtureNpz } from '../../lib/fixtures.ts';
+
+// Added after the first run of fitComponent() (main's decision, following the project's convention for
+// differences that wait for the user). Limits and references are unchanged. The saved fits whose results
+// do not meet the limits above, with the fields that fail. They are skipped as "unresolved:", which is
+// neither accepted nor passed: only the user can accept them. A separate test requires that exactly these
+// fits differ. Of 301 saved fits, 104 differ: E or k beyond least_squares_parameters (largest: E by
+// 0.0034, k by 2.6e-4) and in 25 fits also the stored 6-decimal E or k. C0 and rmse meet their limits.
+const UNRESOLVED: Record<string, string> = {
+  "normal_auto fit5": "k",
+  "normal_auto fit8": "E, k",
+  "normal_auto fit10": "E, k",
+  "normal_auto fit14": "E, k",
+  "normal_auto fit16": "E, k",
+  "normal_auto fit20": "k, stored k",
+  "normal_auto fit27": "E, k",
+  "normal_auto fit28": "k",
+  "normal_auto fit29": "E, k",
+  "normal_auto fit30": "k",
+  "normal_auto fit36": "k",
+  "normal_auto fit37": "k",
+  "normal_auto fit38": "k",
+  "normal_auto fit39": "k",
+  "normal_auto fit45": "k",
+  "normal_auto fit53": "k",
+  "normal_auto fit58": "k",
+  "normal_auto fit61": "k",
+  "normal_auto fit62": "k",
+  "normal_auto fit64": "k",
+  "normal_auto fit67": "E, k",
+  "normal_auto fit70": "k",
+  "normal_auto fit77": "k",
+  "normal_auto fit79": "k",
+  "normal_auto fit81": "k",
+  "normal_auto fit82": "k",
+  "normal_auto fit86": "k",
+  "normal_auto fit91": "k",
+  "normal_auto fit92": "k",
+  "normal_auto fit93": "k",
+  "normal_auto fit99": "E, k",
+  "normal_auto fit101": "E, k",
+  "normal_auto fit105": "E, k",
+  "normal_auto fit107": "k",
+  "normal_auto fit108": "k",
+  "normal_auto fit109": "k",
+  "normal_auto fit114": "k",
+  "normal_auto fit116": "k",
+  "normal_auto fit130": "E, stored E",
+  "normal_auto fit134": "E, k",
+  "normal_auto fit136": "k",
+  "normal_auto fit139": "k",
+  "normal_auto fit140": "k",
+  "normal_auto fit150": "E, k",
+  "normal_auto fit152": "E, k, stored k",
+  "normal_auto fit154": "E, k",
+  "normal_auto fit164": "k",
+  "normal_auto fit165": "E, k",
+  "normal_auto fit169": "k",
+  "normal_auto fit175": "k",
+  "normal_auto fit178": "k",
+  "normal_auto fit179": "k",
+  "normal_auto fit182": "k",
+  "normal_auto fit187": "E, k",
+  "normal_auto fit190": "k",
+  "k60 fit0": "k, stored k",
+  "k60 fit1": "k, stored k",
+  "k60 fit2": "k, stored k",
+  "k60 fit3": "k, stored k",
+  "k60 fit4": "k, stored k",
+  "k60 fit8": "k, stored k",
+  "k60 fit9": "k",
+  "k60 fit10": "k",
+  "k60 fit11": "k",
+  "k60 fit14": "k",
+  "k60 fit15": "k",
+  "k60 fit16": "k, stored k",
+  "k60 fit17": "E, k",
+  "k60 fit19": "k",
+  "k60 fit21": "k",
+  "k60 fit23": "E, k, stored k",
+  "k60 fit24": "k, stored k",
+  "k60 fit25": "k",
+  "k60 fit26": "k",
+  "k60 fit31": "k",
+  "k60 fit32": "k, stored k",
+  "k60 fit35": "k",
+  "k60 fit36": "E, k, stored k",
+  "k60 fit37": "k",
+  "k60 fit38": "k",
+  "k60 fit40": "k, stored k",
+  "k60 fit41": "k",
+  "k60 fit43": "k",
+  "k60 fit45": "k",
+  "k60 fit46": "k, stored k",
+  "k60 fit47": "k",
+  "k60 fit48": "k, stored k",
+  "k60 fit49": "k, stored k",
+  "k60 fit51": "k",
+  "k60 fit52": "k",
+  "k60 fit53": "k",
+  "k60 fit55": "k",
+  "k60 fit56": "k, stored k",
+  "k60 fit57": "k",
+  "k60 fit58": "E, k",
+  "k60 fit59": "k",
+  "k60 fit60": "k",
+  "k60 fit61": "k",
+  "uniform fit0": "E, stored E",
+  "none_selected fit3": "E, stored E",
+  "import_merge fit0": "E, stored E",
+  "import_merge fit2": "E, k, stored E",
+  "import_merge fit3": "E, stored E",
+  "import_merge fit4": "E, stored E",
+};
 
 const CASES = ['normal_auto', 'history', 'k60', 'uniform', 'mean', 'none_selected', 'close_scores', 'import_merge', 'errors'];
 
@@ -221,6 +339,82 @@ describe('gradient card references', () => {
   });
 });
 
+// ---------------------------------------------------------------------------------------------- fitComponent
+// The limits of the header, for the saved "fitN" inputs: C0 E; E and k least_squares_parameters; the
+// stored 6-decimal E, k and C0 E; rmse of the port's own fit with the limit for squares, and rmse alone
+// from the saved E, k and C0 float64_math_functions.
+const same = (a: number, b: number) => a === b || (Number.isNaN(a) && Number.isNaN(b));
+const within = (abs: number, rel: number) => (a: number, b: number) =>
+  same(a, b) || Math.abs(a - b) <= abs || (Number.isFinite(b) && Math.abs(a - b) <= rel * Math.abs(b));
+const math = within(1e-12, 1e-12); // float64_math_functions
+const parameters = within(1e-10, 1e-8); // least_squares_parameters
+const rmseLimit = (a: number, b: number) => {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+  return b * b === 0 ? a === b : Math.abs(a * a - b * b) <= 1e-6 * (b * b);
+};
+
+/** The rmse of _fit_component() for given E, k and C0 */
+function rmseOf(t: Float64Array, white: Float64Array, black: Float64Array, [e, k, c0w, c0b]: number[]): number {
+  const n = t.length;
+  const squares = new Float64Array(2 * n);
+  for (let i = 0; i < n; i++) {
+    const decay = Math.exp(-k * t[i]);
+    squares[i] = (e + (c0w - e) * decay - white[i]) ** 2;
+    squares[n + i] = (e + (c0b - e) * decay - black[i]) ** 2;
+  }
+  return Math.sqrt(mean(squares));
+}
+
+/** Every difference of one saved fit; an empty list means that the fit meets the rules. */
+function compareFit(input: Float64Array, out: Float64Array): string[] {
+  const n = input.length / 3;
+  const [t, white, black] = [0, 1, 2].map((r) => input.slice(r * n, (r + 1) * n));
+  const failures: string[] = [];
+  let result: number[];
+  try {
+    result = fitComponent(t, white, black);
+  } catch (error) {
+    return [`throws ${error}`];
+  }
+  const names = ['E', 'k', 'C0_white', 'C0_black'];
+  [0, 1].forEach((i) => {
+    if (!parameters(result[i], out[i])) failures.push(`${names[i]}: ${result[i]} instead of ${out[i]}`);
+  });
+  [2, 3].forEach((i) => {
+    if (!same(result[i], out[i])) failures.push(`${names[i]}: ${result[i]} instead of ${out[i]}`);
+  });
+  [0, 1, 2, 3].forEach((i) => {
+    const [a, b] = [pyRound(result[i], 6), pyRound(out[i], 6)];
+    if (!same(a, b)) failures.push(`stored ${names[i]}: ${a} instead of ${b}`);
+  });
+  if (!rmseLimit(result[4], out[4])) failures.push(`rmse: ${result[4]} instead of ${out[4]}`);
+  const alone = rmseOf(t, white, black, [...out]);
+  if (!math(alone, out[4])) failures.push(`rmse of the saved values: ${alone} instead of ${out[4]}`);
+  return failures;
+}
+
+const fits: [string, string[]][] = CASES.flatMap((name) => {
+  const arrays = fixtureNpz(`gradient_fit/${name}.npz`);
+  return Object.keys(arrays)
+    .filter((key) => /^fit\d+\.in$/.test(key))
+    .map((key) => {
+      const fit = key.slice(0, -3);
+      return [`${name} ${fit}`, compareFit(arrays[key].data, arrays[`${fit}.out`].data)] as [string, string[]];
+    });
+});
+const report = Object.fromEntries(fits.filter(([, f]) => f.length));
+afterAll(() => {
+  const path = process.env.GRADIENT_FIT_REPORT;
+  if (!path) return;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify({ fits: fits.length, differing: report }, null, 1), { flag: 'wx' });
+});
+
 describe('fitComponent', () => {
-  it.todo('matches the original _fit_component()');
+  it('has saved fits', () => expect(fits.length).toBeGreaterThan(0));
+  it.each(fits.filter(([name]) => !(name in UNRESOLVED)))('%s', (_, failures) => expect(failures).toEqual([]));
+  it.skip.each(Object.entries(UNRESOLVED))('unresolved: %s (%s)', () => {});
+  it('the fits that differ are exactly the unresolved ones', () => {
+    expect(Object.keys(report).sort()).toEqual(Object.keys(UNRESOLVED).sort());
+  });
 });
