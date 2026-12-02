@@ -214,29 +214,30 @@ function toCOrder<T>(src: ArrayLike<T>, out: { [i: number]: T }, shape: readonly
   }
 }
 
-/** numpy.load() of a .npy file. */
-export function loadNpy(bytes: Uint8Array): NpyArray {
-  if (bytes.length === 0) throw new EOFError('No data left in file');
-  if (!MAGIC.every((b, i) => bytes[i] === b)) {
-    throw valueError(
-      'This file contains pickled (object) data. If you trust ' +
-        'the file you can load it unsafely using the ' +
-        '`allow_pickle=` keyword argument or `pickle.load()`.',
-    );
-  }
-  const eof = (what: string, want: number, got: number) =>
-    valueError('EOF: reading ' + what + ', expected ' + want + ' bytes got ' + Math.max(0, got));
-  if (bytes.length < 8) throw eof('magic string', 8, bytes.length);
-  const [major, minor] = [bytes[6], bytes[7]];
-  if (minor !== 0 || major < 1 || major > 3) {
-    throw valueError('we only support format version (1,0), (2,0), and (3,0), not (' + major + ', ' + minor + ')');
-  }
+const eofError = (what: string, want: number, got: number) =>
+  valueError('EOF: reading ' + what + ', expected ' + want + ' bytes got ' + Math.max(0, got));
+
+interface ParsedHeader {
+  /** Offset of the header text. */
+  start: number;
+  headerLen: number;
+  shapeLit: Literal;
+  shape: number[];
+  fortran: boolean;
+  descr: Literal;
+}
+
+/**
+ * numpy.lib.format._read_array_header for a file of format version `major` (1, 2 or 3) whose magic string has been read:
+ * the length, the text and its dictionary, with the checks of NumPy. The dtype is left as the literal of `descr`.
+ */
+function parseHeader(bytes: Uint8Array, major: number): ParsedHeader {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const lenSize = major === 1 ? 2 : 4;
-  if (bytes.length < 8 + lenSize) throw eof('array header length', lenSize, bytes.length - 8);
+  if (bytes.length < 8 + lenSize) throw eofError('array header length', lenSize, bytes.length - 8);
   const headerLen = major === 1 ? view.getUint16(8, true) : view.getUint32(8, true);
   const start = 8 + lenSize;
-  if (bytes.length < start + headerLen) throw eof('array header', headerLen, bytes.length - start);
+  if (bytes.length < start + headerLen) throw eofError('array header', headerLen, bytes.length - start);
   const raw = bytes.subarray(start, start + headerLen);
   const header = major === 3 ? new TextDecoder('utf-8', { fatal: true }).decode(raw) : latin1(raw);
   if ([...header].length > MAX_HEADER_SIZE) {
@@ -264,6 +265,109 @@ export function loadNpy(bytes: Uint8Array): NpyArray {
   const fortran = d.get('fortran_order')!;
   if (typeof fortran !== 'boolean') throw valueError('fortran_order is not a valid bool: ' + pyRepr(fortran));
   const descr = d.get('descr')!;
+  return { start, headerLen, shapeLit, shape, fortran, descr };
+}
+
+/** repr() of a Python bytes object. */
+function pyBytesRepr(raw: Uint8Array): string {
+  const quote = raw.includes(39) && !raw.includes(34) ? '"' : "'";
+  let out = '';
+  for (const b of raw) {
+    if (b === 92) out += '\\\\';
+    else if (b === 9) out += '\\t';
+    else if (b === 10) out += '\\n';
+    else if (b === 13) out += '\\r';
+    else if (b === quote.charCodeAt(0)) out += '\\' + quote;
+    else if (b >= 32 && b < 127) out += String.fromCharCode(b);
+    else out += '\\x' + b.toString(16).padStart(2, '0');
+  }
+  return 'b' + quote + out + quote;
+}
+
+/**
+ * numpy.lib.format.read_magic: the format version of a .npy file, without reading anything else. Project import
+ * (core/projects/dependencies.py) accepts only (1, 0) and (2, 0) and says so in its own words.
+ */
+export function readNpyMagic(bytes: Uint8Array): [number, number] {
+  if (bytes.length < 8) throw eofError('magic string', 8, bytes.length);
+  if (!MAGIC.every((b, i) => bytes[i] === b)) {
+    throw valueError("the magic string is not correct; expected b'\\x93NUMPY', got " + pyBytesRepr(bytes.subarray(0, 6)));
+  }
+  return [bytes[6], bytes[7]];
+}
+
+/** The part of a numpy dtype that project import looks at. */
+export interface NpyDtypeInfo {
+  /** numpy's dtype.str (for example '<f8', '|u1', '<U7'); null for a structured dtype. */
+  descr: string | null;
+  itemsize: number;
+  /** numpy's dtype.hasobject: the array would need pickle, which is never allowed. */
+  hasObject: boolean;
+}
+
+export interface NpyHeader {
+  shape: number[];
+  fortranOrder: boolean;
+  dtype: NpyDtypeInfo;
+  /** Offset of the data in the file (numpy's fp.tell() after the header). */
+  dataOffset: number;
+}
+
+const simpleDtype = (descr: string, badDescr: () => Error): NpyDtypeInfo => {
+  const m = /^([<>=|]?)([a-zA-Z?])(\d*)$/.exec(descr);
+  if (!m) throw badDescr();
+  const [, order, kind, sizeText] = m;
+  if (kind === 'O') return { descr: '|O', itemsize: 8, hasObject: true };
+  if (!isKnownDescr(kind, sizeText)) throw badDescr();
+  const itemsize = kind === 'U' ? Number(sizeText || 0) * 4 : kind === 'S' ? Number(sizeText || 0) : (NUMERIC[kind === '?' ? 'b1' : kind + sizeText][1]);
+  const sign = kind === 'S' || itemsize === 1 ? '|' : order === '>' ? '>' : '<';
+  const name = kind === '?' ? 'b1' : kind + (sizeText || '');
+  return { descr: sign + name, itemsize, hasObject: false };
+};
+
+/**
+ * numpy.lib.format.read_array_header_1_0 / read_array_header_2_0 (version 1 or 2; 3 reads a UTF-8 header): the header of
+ * a .npy file whose magic string is valid, without its data and without pickle. For project import
+ * (core/projects/dependencies.py _validate_npy_header), which then checks the dtype and that shape and itemsize fit the
+ * size of the member. Negative or huge shapes are returned as they are. Structured dtypes are understood when every
+ * field is of a simple kind (enough for hasObject and itemsize); other descr values give the error of NumPy.
+ */
+export function readNpyArrayHeader(bytes: Uint8Array, version: 1 | 2 | 3): NpyHeader {
+  const { start, headerLen, shape, fortran, descr } = parseHeader(bytes, version);
+  const badDescr = () => valueError('descr is not a valid dtype descriptor: ' + pyRepr(descr));
+  let dtype: NpyDtypeInfo;
+  if (typeof descr === 'string') {
+    dtype = simpleDtype(descr, badDescr);
+  } else if (descr !== null && typeof descr === 'object' && 'list' in descr && descr.list.length > 0) {
+    const fields = descr.list.map((field) => {
+      if (typeof field !== 'object' || field === null || !('tuple' in field) || field.tuple.length !== 2 || typeof field.tuple[1] !== 'string') {
+        throw badDescr();
+      }
+      return simpleDtype(field.tuple[1], badDescr);
+    });
+    dtype = { descr: null, itemsize: fields.reduce((n, f) => n + f.itemsize, 0), hasObject: fields.some((f) => f.hasObject) };
+  } else {
+    throw badDescr();
+  }
+  return { shape, fortranOrder: fortran, dtype, dataOffset: start + headerLen };
+}
+
+/** numpy.load() of a .npy file. */
+export function loadNpy(bytes: Uint8Array): NpyArray {
+  if (bytes.length === 0) throw new EOFError('No data left in file');
+  if (!MAGIC.every((b, i) => bytes[i] === b)) {
+    throw valueError(
+      'This file contains pickled (object) data. If you trust ' +
+        'the file you can load it unsafely using the ' +
+        '`allow_pickle=` keyword argument or `pickle.load()`.',
+    );
+  }
+  if (bytes.length < 8) throw eofError('magic string', 8, bytes.length);
+  const [major, minor] = [bytes[6], bytes[7]];
+  if (minor !== 0 || major < 1 || major > 3) {
+    throw valueError('we only support format version (1,0), (2,0), and (3,0), not (' + major + ', ' + minor + ')');
+  }
+  const { start, headerLen, shapeLit, shape, fortran, descr } = parseHeader(bytes, major);
   const badDescr = () => valueError('descr is not a valid dtype descriptor: ' + pyRepr(descr));
   if (typeof descr !== 'string') {
     if (descr !== null && typeof descr === 'object' && 'list' in descr && /'[|<>=]?O\d*'/.test(pyRepr(descr))) {
