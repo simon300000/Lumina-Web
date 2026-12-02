@@ -24,14 +24,11 @@ import {
 } from "../../wasm/opencv";
 import { resolveLayerHeightMm } from "../print_layers";
 import { checkTaskCancelled } from "../task_cancellation";
+import { NotPortedError } from "./not_ported";
 
 const log = getLogger("core.pipeline.s11_glb_preview");
 
-/**
- * A step that cannot run yet because a port that it needs is not in main. The same as NotPortedError in
- * coordinator.ts, which cannot be imported here: the coordinator imports this module.
- */
-export class NotPortedError extends Error {}
+export { NotPortedError };
 
 export const PREVIEW_CANVAS_BOUNDS_NODE_NAME = "preview_canvas_bounds";
 
