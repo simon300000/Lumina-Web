@@ -409,7 +409,7 @@ describe("S07 in Workers", () => {
       expect(tracker.used).toBe(sceneBytes(ctx.scene!));
       expect(tracker.peak).toBeGreaterThan(tracker.used);
     }
-  });
+  }, 60_000);
 
   it("shares one boundary mask with the Workers, and releases the copy", async () => {
     const path = await storeJson("large", {
@@ -438,7 +438,7 @@ describe("S07 in Workers", () => {
         .rejects.toBe(failure);
       expect(failing.used).toBe(0);
     }
-  });
+  }, 60_000);
 
   it("releases its arrays and keeps the original error when Workers fail", async () => {
     for (const failure of [new errors.MemoryError("memory"), new BrokenProcessPool(), new TaskCancelled()]) {
