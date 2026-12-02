@@ -216,7 +216,7 @@ export async function captureGenerationSnapshot(
 
 // ---------------------------------------------------------------- constants
 
-const EXPORT_INPUT_ERRORS = [
+export const EXPORT_INPUT_ERRORS = [
   CoatingLayerHeightError, ExternalSpoolSelectionError, KeychainPlacementError, MaterialArchiveUnavailableError,
   NativeMaterialSelectionError, TemplateLayoutError, TemplateMaterialMappingError, TemplateSlotCapacityError,
   WipeTowerLayoutError,
