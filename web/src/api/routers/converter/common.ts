@@ -4,11 +4,10 @@
 
 // Differences: `bind_session_id` has no contextvar here, so `requireSession` does not bind; pickle is not
 // used, so `UnpicklingError` is not one of the handled errors; `_require_preview_cache` and the colour
-// lookup are async because files and OpenCV are. Parts that need modules not in main throw
-// NotImplementedError: `load_lut` (rasterpipe's lut_loader) and `infer_material_archive_base_channel_idx`
-// (material_lut_synthesis).
+// lookup and `load_session_lut_runtime` are async because files and OpenCV are.
 import { inferMaterialArchiveBaseChannelIdx } from "../../../core/material_lut_synthesis";
 import type { NdArray } from "../../../core/ndarray";
+import { fileExists } from "../../../engine/storage";
 import { PrinterConfig } from "../../../config/printer_config";
 import {
   KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError, EOFError,
@@ -21,6 +20,7 @@ import { pyCasefold, pyFloatValue, pyInt, pyStr, pyStrip } from "../../../lib/py
 import type { ImageArray } from "../../../lib/types";
 import type { KDTree } from "../../../lib/kdtree";
 import { COLOR_RGB2LAB, Cv2Error, loadOpenCV } from "../../../wasm/opencv";
+import { type LoadedLutData, loadLut } from "../../../core/pipeline/processing_ops/lut_loader";
 import { normalizeDynamicMaterialSettings } from "../../dynamic_material_settings";
 import { toHttpException } from "../../errors";
 import { computeGradientGroupPayload } from "../../gradient_group_payload";
@@ -539,12 +539,27 @@ export function requireSession(store: SessionStore, sessionId: string): SessionD
   return data;
 }
 
-/** Load the LUT runtime used by this session's colour matching. Needs rasterpipe's `load_lut`. */
-export function loadSessionLutRuntime(
-  _sessionData: SessionData,
-  _options: { colorLayers: number; layerHeightMm: number },
-): never {
-  throw new NotImplementedError("load_lut (core/pipeline/processing_ops/lut_loader.py) is not ported yet");
+/**
+ * `load_session_lut_runtime`: the LUT runtime of this session's colour matching, or null when the session has no
+ * readable LUT path or colour mode.
+ */
+export async function loadSessionLutRuntime(
+  sessionData: SessionData,
+  { colorLayers, layerHeightMm }: { colorLayers: number; layerHeightMm: number },
+): Promise<LoadedLutData | null> {
+  const lutPath: unknown = sessionData.lut_path;
+  const colorMode: unknown = sessionData.color_mode;
+  if (typeof lutPath !== "string" || !lutPath || !(await fileExists(lutPath))) return null;
+  if (typeof colorMode !== "string" || !colorMode) return null;
+  const optionalFloat = (key: string) => (sessionData[key] != null ? Number(sessionData[key]) : null);
+  return loadLut(await loadOpenCV(), lutPath, colorMode, {
+    color_layers: Math.trunc(colorLayers),
+    layer_height_mm: Number(layerHeightMm),
+    model_enable: Boolean(sessionData.model_enable ?? false),
+    model_only: Boolean(sessionData.model_only ?? false),
+    model_threshold: optionalFloat("model_threshold"),
+    model_margin: optionalFloat("model_margin"),
+  });
 }
 
 /** Return the LUT row region replacement writes for each colour, or null without a lookup tree. */
