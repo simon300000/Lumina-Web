@@ -10,10 +10,12 @@ import { getEngineId, newTempPath, openFileWriter, writeFile } from "../../engin
 import { fileRegistry, sessionStore, workerPool } from "../dependencies";
 import { setEnv } from "../environ";
 import { createE2eCommunityRouter } from "./e2e_community";
+import { createE2eRegistryRouter } from "./e2e_registry";
 
 /** A function, so that the normal build can remove these routes. */
 export function createE2eRouter(): APIRouter {
   const router = new APIRouter("/api/e2e");
+  router.include(createE2eRegistryRouter());
   router.include(createE2eCommunityRouter());
 
   /** Set environment values in this engine, such as the address of a mock server. */

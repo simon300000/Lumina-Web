@@ -1,0 +1,1031 @@
+{
+ "platform": "Darwin arm64",
+ "sorted_by": "st_mtime_ns of the material directory, newest first; equal values keep os.walk order",
+ "experiments": [
+  {
+   "name": "save: new material",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": null,
+   "created": true,
+   "parent_changed": null
+  },
+  {
+   "name": "save: merge into the same directory",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "save: override",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "update metadata (in place)",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "first usage record (creates usage_stats.json)",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "second usage record (overwrites usage_stats.json)",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "delete",
+   "target": "新料",
+   "error": null,
+   "target_exists_after": false,
+   "changed": null,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "import (rename of a prepared directory)",
+   "target": "甲",
+   "error": null,
+   "target_exists_after": true,
+   "changed": null,
+   "created": true,
+   "parent_changed": null,
+   "imported_mtime_older_than_import_started": false
+  },
+  {
+   "name": "second import of the same archive imports nothing",
+   "new_directories": 0,
+   "imported": [],
+   "entries": [
+    "_sync",
+    "甲"
+   ]
+  },
+  {
+   "name": "write_text over an existing file (in place)",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": false,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "write_text to a new file",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "temporary file then replace over an existing file",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "remove a file",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "rename a file",
+   "target": "d",
+   "error": null,
+   "target_exists_after": true,
+   "changed": true,
+   "created": false,
+   "parent_changed": null
+  },
+  {
+   "name": "rename the directory inside the same parent",
+   "moved_directory_mtime_changed": false,
+   "new_parent_mtime_changed": true
+  },
+  {
+   "name": "rename the directory into another parent",
+   "moved_directory_mtime_changed": false,
+   "new_parent_mtime_changed": true
+  },
+  {
+   "name": "copytree keeps the source directory mtime",
+   "same_as_source": true
+  },
+  {
+   "name": "mkdir + copy2 files: directory mtime is the last entry creation",
+   "later_than_source": true
+  }
+ ],
+ "orders": {
+  "after three saves": [
+   "丙",
+   "乙",
+   "甲"
+  ],
+  "after the first usage record of the oldest": [
+   "甲",
+   "丙",
+   "乙"
+  ],
+  "after an in-place metadata update of the middle one": [
+   "甲",
+   "丙",
+   "乙"
+  ],
+  "after the second usage record of the oldest": [
+   "甲",
+   "丙",
+   "乙"
+  ],
+  "after deleting the newest": [
+   "甲",
+   "乙"
+  ]
+ },
+ "directory_states": "same, changed, created, removed or absent; '.' is the materials directory",
+ "plain": [
+  {
+   "name": "mkdir -p of two new levels",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "品牌": "created",
+    "品牌/甲": "created",
+    "品牌/甲/子": "absent"
+   }
+  },
+  {
+   "name": "mkdir -p of existing directories",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "absent"
+   }
+  },
+  {
+   "name": "new file",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "changed",
+    "品牌/甲/子": "absent"
+   }
+  },
+  {
+   "name": "new file in a new subdirectory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "changed",
+    "品牌/甲/子": "created"
+   }
+  },
+  {
+   "name": "second new file in the subdirectory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "changed"
+   }
+  },
+  {
+   "name": "overwrite in the subdirectory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "same"
+   }
+  },
+  {
+   "name": "replace in the subdirectory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "changed"
+   }
+  },
+  {
+   "name": "overwrite with open('w')",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "same"
+   }
+  },
+  {
+   "name": "copy2 over an existing file",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "same"
+   }
+  },
+  {
+   "name": "copy2 to a new file",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "changed",
+    "品牌/甲/子": "same"
+   }
+  },
+  {
+   "name": "move a file to another directory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "changed",
+    "品牌/甲": "changed",
+    "品牌/甲/子": "same"
+   }
+  },
+  {
+   "name": "remove a file in the subdirectory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "changed"
+   }
+  },
+  {
+   "name": "remove the last file of the subdirectory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "changed"
+   }
+  },
+  {
+   "name": "remove the empty subdirectory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "changed",
+    "品牌/甲/子": "removed"
+   }
+  },
+  {
+   "name": "new internal directory in a material",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "changed",
+    "品牌/甲/子": "absent"
+   }
+  },
+  {
+   "name": "new file in that internal directory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "absent"
+   }
+  },
+  {
+   "name": "new internal directory in the library",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "品牌": "same",
+    "品牌/甲": "same",
+    "品牌/甲/子": "absent"
+   }
+  },
+  {
+   "name": "new empty directory",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "changed",
+    "品牌/甲": "same",
+    "品牌/甲/子": "absent"
+   }
+  },
+  {
+   "name": "rmtree of the material",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "changed",
+    "品牌/甲": "removed",
+    "品牌/甲/子": "absent"
+   }
+  }
+ ],
+ "moves": [
+  {
+   "name": "move to a parent that does not exist",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "旧": "changed",
+    "旧/料": "removed",
+    "新": "created",
+    "新/二": "created",
+    "新/二/料": "created"
+   },
+   "moved_directory_keeps_its_mtime": true
+  },
+  {
+   "name": "move a directory over an empty directory",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "新": "changed",
+    "新/二": "removed",
+    "旧": "changed"
+   },
+   "moved_directory_keeps_its_mtime": true
+  }
+ ],
+ "deletes": [
+  {
+   "name": "delete one of two materials of a brand",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "changed",
+    "品牌/甲": "removed",
+    "品牌/乙": "same"
+   }
+  },
+  {
+   "name": "delete the last material of a brand",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "品牌": "removed",
+    "品牌/乙": "removed"
+   }
+  },
+  {
+   "name": "delete a material without a brand",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "根": "removed"
+   }
+  },
+  {
+   "name": "delete: an empty sibling stops the cleanup",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "集团": "changed",
+    "集团/品牌": "removed",
+    "集团/空": "same"
+   }
+  },
+  {
+   "name": "delete of a missing material",
+   "error": "FileNotFoundError",
+   "directories": {
+    ".": "same",
+    "集团": "same"
+   }
+  },
+  {
+   "name": "delete: several empty levels are removed",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "集团": "removed",
+    "集团/品牌": "removed"
+   }
+  },
+  {
+   "name": "delete: a remaining file keeps the brand",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "品牌": "changed",
+    "品牌/甲": "removed"
+   }
+  },
+  {
+   "name": "_prune_empty_parents itself",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "空": "removed",
+    "空/二": "removed"
+   }
+  }
+ ],
+ "writers": [
+  {
+   "name": "save: new",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "甲": "created",
+    "品牌": "absent",
+    "品牌/乙": "absent",
+    "_sync": "absent"
+   },
+   "operations": [
+    "mkdir 甲",
+    "create 甲/stage_A_parameters.json",
+    "create 甲/material.json"
+   ]
+  },
+  {
+   "name": "save: new, with a new brand",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "甲": "same",
+    "品牌": "created",
+    "品牌/乙": "created",
+    "_sync": "absent"
+   },
+   "operations": [
+    "mkdir 品牌",
+    "mkdir 品牌/乙",
+    "create 品牌/乙/stage_A_parameters.json",
+    "create 品牌/乙/material.json"
+   ]
+  },
+  {
+   "name": "save: merge",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "absent"
+   },
+   "operations": [
+    "open existing 甲/stage_A_parameters.json",
+    "open existing 甲/material.json"
+   ]
+  },
+  {
+   "name": "save: override",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "absent"
+   },
+   "operations": [
+    "open existing 甲/stage_A_parameters.json",
+    "open existing 甲/material.json"
+   ]
+  },
+  {
+   "name": "update metadata",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "absent"
+   },
+   "operations": [
+    "open existing 甲/material.json",
+    "open existing 甲/stage_A_parameters.json"
+   ]
+  },
+  {
+   "name": "usage: first",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "changed",
+    "品牌": "same",
+    "品牌/乙": "changed",
+    "_sync": "absent"
+   },
+   "operations": [
+    "create 甲/usage_stats.json",
+    "create 品牌/乙/usage_stats.json"
+   ]
+  },
+  {
+   "name": "usage: second",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "absent"
+   },
+   "operations": [
+    "open existing 甲/usage_stats.json",
+    "open existing 品牌/乙/usage_stats.json"
+   ]
+  },
+  {
+   "name": "export",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "absent"
+   },
+   "operations": [
+    "create outside/bundle.zip"
+   ]
+  },
+  {
+   "name": "validate a bundle",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "absent"
+   }
+  },
+  {
+   "name": "sync index: first write",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "created"
+   },
+   "operations": [
+    "mkdir _sync",
+    "create _sync/index.json.tmp-<pid>-<id>",
+    "rename _sync/index.json.tmp-<pid>-<id> -> _sync/index.json"
+   ]
+  },
+  {
+   "name": "sync index: second write",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "changed"
+   },
+   "operations": [
+    "create _sync/index.json.tmp-<pid>-<id>",
+    "replace _sync/index.json.tmp-<pid>-<id> -> _sync/index.json"
+   ]
+  },
+  {
+   "name": "sync lock: first use",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "changed"
+   },
+   "operations": [
+    "create _sync/refresh.lock"
+   ]
+  },
+  {
+   "name": "sync lock: second use",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "same"
+   },
+   "operations": [
+    "open existing _sync/refresh.lock"
+   ]
+  },
+  {
+   "name": "seed state: first write",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "changed"
+   },
+   "operations": [
+    "create _sync/.seed-<id>.tmp",
+    "rename _sync/.seed-<id>.tmp -> _sync/seed.json"
+   ]
+  },
+  {
+   "name": "registry package download file",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "same"
+   },
+   "operations": [
+    "create temp/material_registry_package_<id>.zip"
+   ]
+  },
+  {
+   "name": "import: new materials, one with a new brand",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "甲": "created",
+    "品牌": "created",
+    "品牌/乙": "created",
+    "_sync": "changed"
+   },
+   "operations": [
+    "mkdir _sync/staging",
+    "mkdir _sync/staging/material_archive_import_<id>",
+    "mkdir _sync/staging/material_archive_import_<id>/payload",
+    "create _sync/staging/material_archive_import_<id>/payload/lumina_material_export.json",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials/甲",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/甲/material.json",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/甲/stage_A_parameters.json",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials/品牌",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials/品牌/乙",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/品牌/乙/material.json",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/品牌/乙/stage_A_parameters.json",
+    "create _sync/staging/material_archive_import_<id>/payload/lumina_material_bundle.json",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish/0",
+    "create _sync/staging/material_archive_import_<id>/_publish/0/material.json",
+    "create _sync/staging/material_archive_import_<id>/_publish/0/stage_A_parameters.json",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish/1",
+    "create _sync/staging/material_archive_import_<id>/_publish/1/material.json",
+    "create _sync/staging/material_archive_import_<id>/_publish/1/stage_A_parameters.json",
+    "open existing _sync/refresh.lock",
+    "rename _sync/staging/material_archive_import_<id>/_publish/0 -> 甲",
+    "mkdir 品牌",
+    "rename _sync/staging/material_archive_import_<id>/_publish/1 -> 品牌/乙",
+    "create _sync/index.json.tmp-<pid>-<id>",
+    "replace _sync/index.json.tmp-<pid>-<id> -> _sync/index.json"
+   ]
+  },
+  {
+   "name": "import: the same revisions are skipped",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "same"
+   }
+  },
+  {
+   "name": "rollback to an installed revision",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "changed"
+   },
+   "operations": [
+    "open existing _sync/refresh.lock",
+    "create _sync/index.json.tmp-<pid>-<id>",
+    "replace _sync/index.json.tmp-<pid>-<id> -> _sync/index.json"
+   ]
+  },
+  {
+   "name": "import without a manifest",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "same",
+    "丙": "created",
+    "丙/附件": "created"
+   },
+   "operations": [
+    "mkdir _sync/staging/material_archive_import_<id>",
+    "mkdir _sync/staging/material_archive_import_<id>/payload",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials/丙",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/丙/material.json",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/丙/stage_A_parameters.json",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials/丙/附件",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/丙/附件/x",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish/0",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish/0/附件",
+    "create _sync/staging/material_archive_import_<id>/_publish/0/附件/x",
+    "create _sync/staging/material_archive_import_<id>/_publish/0/stage_A_parameters.json",
+    "create _sync/staging/material_archive_import_<id>/_publish/0/material.json",
+    "open existing _sync/refresh.lock",
+    "rename _sync/staging/material_archive_import_<id>/_publish/0 -> 丙"
+   ]
+  },
+  {
+   "name": "import of an existing name",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "same",
+    "丙": "same",
+    "丙/附件": "same"
+   },
+   "operations": [
+    "mkdir _sync/staging/material_archive_import_<id>",
+    "mkdir _sync/staging/material_archive_import_<id>/payload",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials/丙",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/丙/material.json",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/丙/stage_A_parameters.json",
+    "mkdir _sync/staging/material_archive_import_<id>/payload/materials/丙/附件",
+    "create _sync/staging/material_archive_import_<id>/payload/materials/丙/附件/x",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish/0",
+    "mkdir _sync/staging/material_archive_import_<id>/_publish/0/附件",
+    "create _sync/staging/material_archive_import_<id>/_publish/0/附件/x",
+    "create _sync/staging/material_archive_import_<id>/_publish/0/stage_A_parameters.json",
+    "create _sync/staging/material_archive_import_<id>/_publish/0/material.json",
+    "open existing _sync/refresh.lock",
+    "rename _sync/staging/material_archive_import_<id>/_publish/0 -> 丙_<time>"
+   ]
+  },
+  {
+   "name": "import: the second material is invalid",
+   "error": "FileNotFoundError",
+   "directories": {
+    ".": "changed",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "same",
+    "新品牌": "absent",
+    "新品牌/a": "absent"
+   }
+  },
+  {
+   "name": "the route's backup and restore after a failed save",
+   "error": null,
+   "directories": {
+    ".": "same",
+    "甲": "same",
+    "品牌": "changed",
+    "品牌/乙": "same",
+    "_sync": "same"
+   },
+   "operations": [
+    "mkdir temp/lumina_material_backup_<id>",
+    "mkdir temp/lumina_material_backup_<id>/material",
+    "create temp/lumina_material_backup_<id>/material/stage_A_parameters.json",
+    "create temp/lumina_material_backup_<id>/material/material.json",
+    "open existing 品牌/乙/stage_A_parameters.json",
+    "open existing 品牌/乙/material.json",
+    "create 品牌/乙/新",
+    "mkdir 品牌/.乙.restore-<id>",
+    "create 品牌/.乙.restore-<id>/stage_A_parameters.json",
+    "create 品牌/.乙.restore-<id>/material.json",
+    "rename 品牌/.乙.restore-<id> -> 品牌/乙"
+   ]
+  },
+  {
+   "name": "the route's rollback of a new material",
+   "error": null,
+   "directories": {
+    ".": "changed",
+    "甲": "same",
+    "品牌": "same",
+    "品牌/乙": "same",
+    "_sync": "same",
+    "新品牌": "absent",
+    "新品牌/丁": "absent"
+   }
+  }
+ ],
+ "import_orders": {
+  "import 甲, then 乙": [
+   "乙",
+   "甲",
+   "丙"
+  ],
+  "then the first usage of 甲": [
+   "甲",
+   "乙",
+   "丙"
+  ],
+  "then the first usage of 丙 and the second usage of 甲": [
+   "丙",
+   "甲",
+   "乙"
+  ],
+  "one bundle with 甲, 乙": [
+   "乙",
+   "甲",
+   "丙"
+  ],
+  "one bundle with 乙, 甲": [
+   "甲",
+   "乙",
+   "丙"
+  ],
+  "no manifest, entries of 甲 and then 乙": [
+   "乙",
+   "甲"
+  ],
+  "no manifest, entries of 乙 and then 甲": [
+   "甲",
+   "乙"
+  ],
+  "no manifest, entries of 甲, 乙, and the last file of 甲": [
+   "甲",
+   "乙"
+  ],
+  "no manifest, entries of 甲, 乙, and a new subdirectory of 甲": [
+   "甲",
+   "乙"
+  ],
+  "no manifest, entries of 甲 with a subdirectory, 乙, and another file in that subdirectory": [
+   "乙",
+   "甲"
+  ],
+  "bundle: prepare 甲, prepare 乙, use 丙, install 乙, install 甲": [
+   "丙",
+   "乙",
+   "甲"
+  ],
+  "bundle: both directories are older than the first installation": true,
+  "no manifest: prepare 甲, prepare 乙, use 丙, install 乙, install 甲": [
+   "丙",
+   "乙",
+   "甲"
+  ],
+  "no manifest: both directories are older than the first installation": true
+ },
+ "restore_orders": {
+  "first usage of 甲": [
+   "甲",
+   "乙"
+  ],
+  "after the backup is restored": [
+   "乙",
+   "甲"
+  ]
+ },
+ "ties": {
+  "note": "The order depends on the file system. Only APFS on macOS was tested.",
+  "flat": [
+   {
+    "names": [
+     "甲",
+     "乙",
+     "丙",
+     "丁",
+     "戊"
+    ],
+    "walk_order": [
+     "丁",
+     "乙",
+     "甲",
+     "戊",
+     "丙"
+    ],
+    "same_order_for_each_creation_order": true,
+    "walk_is_creation_order": [
+     false,
+     false,
+     false
+    ],
+    "walk_is_sorted": false,
+    "list_is_walk_order_when_times_are_equal": true
+   },
+   {
+    "names": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    "walk_order": [
+     "a",
+     "f",
+     "c",
+     "d",
+     "e",
+     "b"
+    ],
+    "same_order_for_each_creation_order": true,
+    "walk_is_creation_order": [
+     false,
+     false,
+     false
+    ],
+    "walk_is_sorted": false,
+    "list_is_walk_order_when_times_are_equal": true
+   },
+   {
+    "names": [
+     "PLA",
+     "PETG",
+     "ABS",
+     "品牌",
+     "Z",
+     "0"
+    ],
+    "walk_order": [
+     "品牌",
+     "PETG",
+     "0",
+     "Z",
+     "PLA",
+     "ABS"
+    ],
+    "same_order_for_each_creation_order": true,
+    "walk_is_creation_order": [
+     false,
+     false,
+     false
+    ],
+    "walk_is_sorted": false,
+    "list_is_walk_order_when_times_are_equal": true
+   }
+  ],
+  "nested": {
+   "walk_order": [
+    "品牌/乙",
+    "品牌/丙",
+    "丁",
+    "甲"
+   ],
+   "list_is_walk_order_when_times_are_equal": true
+  },
+  "quick_creations_never_go_back_in_time": true
+ }
+}

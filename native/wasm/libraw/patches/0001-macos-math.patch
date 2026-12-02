@@ -1,0 +1,86 @@
+--- a/src/decoders/dng.cpp
++++ b/src/decoders/dng.cpp
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include "../../internal/dcraw_defs.h"
++#include "macos_math.h"
+ 
+ void LibRaw::vc5_dng_load_raw_placeholder()
+ {
+@@ -185,6 +186,15 @@
+   throw LIBRAW_EXCEPTION_DECODE_JPEG;
+ }
+ 
++// Lumina-Web: pow(i / 255, j) with the results of macOS.
++static double macos_pow(int i, int j)
++{
++  for (const auto &entry : macos_dng_pow)
++    if (entry.index == i * 9 + j)
++      return entry.value;
++  return pow(i / 255.0, j);
++}
++
+ void LibRaw::lossy_dng_load_raw()
+ {
+   if (!image)
+@@ -223,8 +233,9 @@
+       for (i = 0; i < 256; i++)
+       {
+         for (tot = j = 0; j <= deg; j++)
+-          tot += coeff[j] * pow(i / 255.0, (int)j);
+-        cur[c][i] = (ushort)(tot * 0xffff);
++          tot += coeff[j] * macos_pow(i, j);
++        // Lumina-Web: arm64 converts to int first, so negative values wrap around.
++        cur[c][i] = (ushort)(int)(tot * 0xffff);
+       }
+     }
+     order = sorder;
+--- a/src/demosaic/ahd_demosaic.cpp
++++ b/src/demosaic/ahd_demosaic.cpp
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include "../../internal/dcraw_defs.h"
++#include "macos_math.h"
+ 
+ /*
+    Adaptive Homogeneity-Directed interpolation is based on
+@@ -45,6 +46,9 @@
+         cbrt[i] =
+             r > 0.008856f ? pow(r, 1.f / 3.0f) : 7.787f * r + 16.f / 116.0f;
+       }
++      // Lumina-Web: the results of macOS. This also runs when the table already exists.
++      for (const auto &entry : macos_ahd_cbrt)
++        cbrt[entry.index] = entry.value;
+     for (i = 0; i < 3; i++)
+       for (j = 0; j < colors; j++)
+         for (xyz_cam[i][j] = float( k = 0); k < 3; k++)
+--- a/src/metadata/identify_tools.cpp
++++ b/src/metadata/identify_tools.cpp
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include "../../internal/dcraw_defs.h"
++#include "macos_math.h"
+ 
+ short LibRaw::guess_byte_order(int words)
+ {
+@@ -70,7 +71,16 @@
+     sum[~c & 1] += ABS(img[1][c] - img[0][c + 1]);
+   }
+   if (sum[0] >= 1.0 && sum[1] >= 1.0)
+-    return 100.f * logf(sum[0] / sum[1]);
++  {
++    // Lumina-Web: the results of macOS, where they change the conversion to int.
++    float ratio = sum[0] / sum[1], result = logf(ratio);
++    unsigned bits;
++    memcpy(&bits, &ratio, sizeof bits);
++    for (const auto &entry : macos_green_log)
++      if (entry.ratio_bits == bits)
++        result = entry.value;
++    return 100.f * result;
++  }
+   else
+     return 0.f;
+ }

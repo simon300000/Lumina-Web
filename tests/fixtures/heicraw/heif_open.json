@@ -1,0 +1,293 @@
+{
+ "generator": "tools/oracle/gen_heicraw_heif_open.py",
+ "pillow_heif": "1.9.0",
+ "license": "AGPL-3.0-only; all files in heif_open/ are generated",
+ "cases": {
+  "thumbnail.heic": {
+   "heif_file": {
+    "images": 1,
+    "primary": 0,
+    "thumbnails": [
+     32
+    ],
+    "depth_images": 0,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 1,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "aux_other_type.heic": {
+   "heif_file": {
+    "images": 1,
+    "primary": 0,
+    "thumbnails": [],
+    "depth_images": 0,
+    "aux": [
+     "urn:mpeg:hevc:2015:auxid:7"
+    ]
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 1,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "depth.heic": {
+   "heif_file": {
+    "images": 1,
+    "primary": 0,
+    "thumbnails": [],
+    "depth_images": 1,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 1,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "bad_thumbnail_item_type.heic": {
+   "heif_file": {
+    "images": 1,
+    "primary": 0,
+    "thumbnails": [],
+    "depth_images": 0,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 1,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "bad_aux_item_type.heic": {
+   "heif_file": {
+    "images": 1,
+    "primary": 0,
+    "thumbnails": [],
+    "depth_images": 0,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 1,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "bad_depth_item_type.heic": {
+   "heif_file": {
+    "images": 1,
+    "primary": 0,
+    "thumbnails": [],
+    "depth_images": 0,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 1,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "bad_aux_no_type.heic": {
+   "heif_file": {
+    "error": "SyntaxError",
+    "message": "Unsupported feature: Unsupported essential item property: could not parse item property 'zzzz'"
+   },
+   "pillow": {
+    "error": "UnidentifiedImageError",
+    "message": "cannot identify image file <_io.BytesIO object"
+   }
+  },
+  "bad_aux_no_decoder.heic": {
+   "heif_file": {
+    "error": "ValueError",
+    "message": "Invalid input: No 'hvcC' box"
+   },
+   "pillow": {
+    "error": "UnidentifiedImageError",
+    "message": "cannot identify image file <_io.BytesIO object"
+   }
+  },
+  "bad_depth_no_decoder.heic": {
+   "heif_file": {
+    "images": 1,
+    "primary": 0,
+    "thumbnails": [],
+    "depth_images": 0,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 1,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "bad_thumbnail_no_decoder.heic": {
+   "heif_file": {
+    "images": 1,
+    "primary": 0,
+    "thumbnails": [
+     0
+    ],
+    "depth_images": 0,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 1,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "bad_aux_reference.heic": {
+   "heif_file": {
+    "images": 2,
+    "primary": 0,
+    "thumbnails": [],
+    "depth_images": 0,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 2,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  },
+  "bad_thumbnail_reference.heic": {
+   "heif_file": {
+    "images": 2,
+    "primary": 0,
+    "thumbnails": [],
+    "depth_images": 0,
+    "aux": []
+   },
+   "pillow": {
+    "mode": "RGB",
+    "size": [
+     96,
+     64
+    ],
+    "n_frames": 2,
+    "frame": 0,
+    "load": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2516 @@
+[
+ {
+  "name": "valid",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 496,\n      \"package_sha256\": \"a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "valid stored",
+  "package": "UEsDBBQAAAAAAAAAIQAix55+AAEAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbnsic2NoZW1hX3ZlcnNpb24iOiIxLjAiLCJmaWxlcyI6W3sicm9sZSI6Imx1dF9maWxlIiwicGF0aCI6InBheWxvYWQvY2xvdWRfbHV0Lmpzb24iLCJzaGEyNTYiOiIyYmE0NzNiOTMyYzlmZmZkNmYwODNiZmNkOWY4ZjYwMDY5NTNlM2QyZTQxNzg4MDcwNzhiMWU4MjAyMzM0NDE4IiwiYnl0ZXMiOjExNiwiY29udGVudF9oYXNoIjoiMmJhNDczYjkzMmM5ZmZmZDZmMDgzYmZjZDlmOGY2MDA2OTUzZTNkMmU0MTc4ODA3MDc4YjFlODIwMjMzNDQxOCJ9XX1QSwMEFAAAAAAAAAAhABDg5nx0AAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29ueyJjb2xvcl9tb2RlIjoiNC1Db2xvciAoUllCVykiLCJlbnRyaWVzIjpbeyJyZWNpcGUiOlsiV2hpdGUiLCJXaGl0ZSIsIldoaXRlIiwiV2hpdGUiLCJXaGl0ZSJdLCJyZ2IiOlsyNTUsMjU1LDI1NV19XX1QSwECFAMUAAAAAAAAACEAIseefgABAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAAAAAAIQAQ4OZ8dAAAAHQAAAAWAAAAAAAAAAAAAACAATQBAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAANwBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "1f3d7823ec35c5c65961e71930ae49e14b2821b5bbe4e513d52660f37eb2e53c",
+   "package_bytes": 634
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "1f3d7823ec35c5c65961e71930ae49e14b2821b5bbe4e513d52660f37eb2e53c",
+   "package_bytes": 634,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 634,\n      \"package_sha256\": \"1f3d7823ec35c5c65961e71930ae49e14b2821b5bbe4e513d52660f37eb2e53c\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "parent directories",
+  "package": "UEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAAIAAAAcGF5bG9hZC8DAFBLAwQUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb26tjlsKgzAUBfdyv8XmZRLdSikhT2JJjZhYEHHvjXvo78xhOCcUG/1Hq6/fypwXmAD3CDoIc/IFpucJW06+4bRXdcPmVl1jI6s+UtbuYVPenWq+f5dW6KBETQbeFsRoJqgZKbFjCMHxgCQ1wboxyMAR4uNAPXXEMyykRAIJabCXBBFKGcOytcxR7x8Y8w5sXqpfqoq6xH/Ur9f1A1BLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAgAAAAAAAAAAAAAAIABAAAAAHBheWxvYWQvUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABKAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAH3AAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAwADAL4AAAB6AQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "3e26a15853b7647cef9cab4b8d26304b35648f3076fc3ec52121d181524e7636",
+   "package_bytes": 590
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "3e26a15853b7647cef9cab4b8d26304b35648f3076fc3ec52121d181524e7636",
+   "package_bytes": 590,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 590,\n      \"package_sha256\": \"3e26a15853b7647cef9cab4b8d26304b35648f3076fc3ec52121d181524e7636\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "nested parents",
+  "package": "UEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAACAAAAYS8DAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAABAAAAGEvYi8DAFBLAwQUAAAACAAAACEAnZ8FiJQAAAD0AAAAFgAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb26tzVsKgzAUBNC93G/RvMzDrZQiSbyXWKwWkxaKuPfGPfT3DDNzQI4Jn3784J7nbYUBeMugAZoXzDDcDti3BSsv7zJeWLOXL6mK70IX20eurQZy8qLXVUXwysjgpIiOiCZNzMpAcXJkSTOmXS9RTgIVN9Yyw4wNHK1gQkqluK1b4Vuub851A3FbC65lTD6nf6yf9/MHUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAKAAAAYS9iL2MuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAAAAAAAIAAAAAAAAAAgAAAAAAAAAAAAAAgAEAAAAAYS9QSwECFAMUAAAACAAAACEAAAAAAAIAAAAAAAAABAAAAAAAAAAAAAAAgAEiAAAAYS9iL1BLAQIUAxQAAAAIAAAAIQCdnwWIlAAAAPQAAAAWAAAAAAAAAAAAAACAAUYAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAAAoAAAAAAAAAAAAAAIABDgEAAGEvYi9jLmpzb25QSwUGAAAAAAQABADeAAAAhQEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "3f6c2a33c67ebbf148b78c1aa587ff77e1e77af6576630a540821a4e1746081b",
+   "package_bytes": 633
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "3f6c2a33c67ebbf148b78c1aa587ff77e1e77af6576630a540821a4e1746081b",
+   "package_bytes": 633,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 633,\n      \"package_sha256\": \"3f6c2a33c67ebbf148b78c1aa587ff77e1e77af6576630a540821a4e1746081b\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "cloud prefix",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Cloud/Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 496,\n      \"package_sha256\": \"a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "npy",
+  "package": "UEsDBBQAAAAIAAAAIQD42+XskwAAAPEAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq3NWw6DIBCF4b3Ms2kBlYtbaRozDBBMLBqhTY1x78U99PU7yX8OyBT9C8eP3/K0JBiA3xg0EKbZZxgeB2zL7CvP7zJeWLcVS6zyve+3tO4VckTRy0pByT5YbUn2pL0g4qZFK61C3elgOnTccW24IqkE4871kivmhCVkyhtZW3Yv1zFvuwZoScWnMkbM8R/183n+AFBLAwQUAAAACAAAACEAKcOmFE0AAACGAAAABwAAAHgveS5ucHmb7BfqGxDJyFDGUK2eklqcXKRupaBeU2qorqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RpGOgrGmjoKtQpkA67///8zMjEDAFBLAQIUAxQAAAAIAAAAIQD42+XskwAAAPEAAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhACnDphRNAAAAhgAAAAcAAAAAAAAAAAAAAIABxwAAAHgveS5ucHlQSwUGAAAAAAIAAgB5AAAAOQEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "f765fb8bc65c8e2cc193ab6b7a848f94ad1d18917c67201dd56170d2bca07e96",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/a.NPY",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "82faefd9a62d8425b88476f6ba29958ac7cecf4c88e5a2f9ab28ee733a9bb11c",
+   "package_bytes": 456
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "f765fb8bc65c8e2cc193ab6b7a848f94ad1d18917c67201dd56170d2bca07e96",
+   "local_path": "Official/a.NPY",
+   "installed_path": "Cloud/Official/a.NPY",
+   "package_sha256": "82faefd9a62d8425b88476f6ba29958ac7cecf4c88e5a2f9ab28ee733a9bb11c",
+   "package_bytes": 456,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/a.NPY": "f765fb8bc65c8e2cc193ab6b7a848f94ad1d18917c67201dd56170d2bca07e96",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"f765fb8bc65c8e2cc193ab6b7a848f94ad1d18917c67201dd56170d2bca07e96\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/a.NPY\",\n      \"local_path\": \"Official/a.NPY\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 456,\n      \"package_sha256\": \"82faefd9a62d8425b88476f6ba29958ac7cecf4c88e5a2f9ab28ee733a9bb11c\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "logical content hash",
+  "package": "UEsDBBQAAAAIAAAAIQCTFNvbzAAAAAcBAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbhWOTWvDMBBE/4vOJtFKqy/feuu9x1DMStrFKa4dIqcQQv575eubYea9VCsz/9L0x/d23VY1KjhpNSi5LtzUeHmp+7Zwx8tjnw7Ysxvtcyc3ei4b1XNZtkeden76aX1hUG0m43xvmEwYbE7WlCQi1YuONkupSaJ4rX1ylm01jBBi1EGHmIGj0cZaRIh9Kz/3wwPAv78HVbZ153WfZmqHwdfnRz8awWMRT1nQQIJSHTCV6G2NNRXGQGSqTeisx5QDewehGyFiclxIrHr/A1BLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhAJMU29vMAAAABwEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAEAAQAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAACDAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "sha256:164cf6abf42191cd51eac863d8d9ce47aa2d39453649b7e651732c44495ecaf3",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "f2e48279048f981fc4363b8fbc38cdc5c66645f0114ee60af105a7117bed234a",
+   "package_bytes": 545
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "164cf6abf42191cd51eac863d8d9ce47aa2d39453649b7e651732c44495ecaf3",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "f2e48279048f981fc4363b8fbc38cdc5c66645f0114ee60af105a7117bed234a",
+   "package_bytes": 545,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"164cf6abf42191cd51eac863d8d9ce47aa2d39453649b7e651732c44495ecaf3\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 545,\n      \"package_sha256\": \"f2e48279048f981fc4363b8fbc38cdc5c66645f0114ee60af105a7117bed234a\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "manifest hash and file hash",
+  "package": "UEsDBBQAAAAIAAAAIQBZRJKkyQAAAFIBAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OS27DMAxE76K1kYoi9ctVgsKgJBJO4cZB5BQIgty9yrrbbt8M3szT9LrIN88/cuvn7WKOBg7WTEbPq3RzPD3NbVtl4PW+z284sivvyyBXfqwbt4+6bvc2j/zw1YdhMn1h58NouMIUsWR0NatqC2oTFq0ta9JgbcgeBZsTgpiSjTamApKcdYhEkIarPPb3D4Awmbpddrns88J9+Q/76/OPEwJVDVyUHGSozYNwTQFbarkKRWbXMJPHQLlECR7imCei7KWyonn9AlBLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhAFlEkqTJAAAAUgEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAH9AAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAACAAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "164cf6abf42191cd51eac863d8d9ce47aa2d39453649b7e651732c44495ecaf3",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "94a83ebdbf2fc4c97750748b0f92a03d6eb512b8a946e1aae22a10befeb70508",
+   "package_bytes": 542
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "164cf6abf42191cd51eac863d8d9ce47aa2d39453649b7e651732c44495ecaf3",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "94a83ebdbf2fc4c97750748b0f92a03d6eb512b8a946e1aae22a10befeb70508",
+   "package_bytes": 542,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"164cf6abf42191cd51eac863d8d9ce47aa2d39453649b7e651732c44495ecaf3\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 542,\n      \"package_sha256\": \"94a83ebdbf2fc4c97750748b0f92a03d6eb512b8a946e1aae22a10befeb70508\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "missing identity",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "",
+   "revision_id": null,
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "lut_id and revision_id are required",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "numeric identity",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": 12,
+   "revision_id": 3,
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "value": {
+   "lut_id": "12",
+   "revision_id": "3",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"12\": \"3\"\n  },\n  \"luts\": {\n    \"12@3\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"12\",\n      \"package_bytes\": 496,\n      \"package_sha256\": \"a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b\",\n      \"revision_id\": \"3\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "not a zip",
+  "package": "bm90IGEgemlw",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a3989126344744ef800dbc88bf7e744853f3f2eac75c9ab3301f4e845ef22078",
+   "package_bytes": 9
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package is not a valid ZIP archive",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "empty",
+  "package": "",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "package_bytes": 0
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package is not a valid ZIP archive",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "truncated",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkXw==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "6ff5b1359c9497a12bdc4bab5ad7024b064941e6c7301441532ffde729ae0d99",
+   "package_bytes": 466
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package is not a valid ZIP archive",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "package sha256",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package sha256 mismatch: expected 0000000000000000000000000000000000000000000000000000000000000000, got a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "package sha256 missing",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": null,
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "package_sha256 is required",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "package sha256 short",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "abc",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "package_sha256 must be a 64-character hex digest",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "package bytes",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 497
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package bytes mismatch: expected 497, got 496",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "package bytes missing",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": null
+  },
+  "error": "LutRegistryPackageError",
+  "message": "package_bytes is required",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "package too large",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 268435457
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package exceeds maximum size: 268435457 > 268435456",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "content hash missing",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "catalog entry content_hash is required",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "content hash invalid",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "not-a-sha256",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "catalog entry content_hash must be a 64-character hex sha256",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "content hash different",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file content_hash mismatch",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "local path unsafe",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "../x.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "local_path is unsafe",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "local path sync",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Cloud/_sync/x.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "local_path is unsafe",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "local path extension",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/x.npy",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a39e31053af286a6fea1386b2611e78dcf5d2b0f53f8d87b9d6c18be2a88f55b",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package file extension does not match its installation path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "no manifest",
+  "package": "UEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAEAAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAQABAEQAAACDAAAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "e773734d30ceb30bede834f92d25aade3e2a25ecf3f93b2fa50809318aa94bba",
+   "package_bytes": 221
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package entry is missing: lumina_lut_bundle.json",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "manifest not utf-8",
+  "package": "UEsDBBQAAAAIAAAAIQAAAAD/AwAAAAEAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbvsPAFBLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhAAAAAP8DAAAAAQAAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAE3AAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAAC6AAAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "3d22638fed61257b1de050475253f5d76d92b0b8c36e52c765e9ad06bb8c4261",
+   "package_bytes": 344
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package manifest is not valid JSON",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "manifest not json",
+  "package": "UEsDBBQAAAAIAAAAIQA5R9UVAwAAAAEAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbqsGAFBLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhADlH1RUDAAAAAQAAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAE3AAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAAC6AAAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "aa93751548f7fbf2fdf73d56a100088a1ee579d01f2183ded27aa9a81387669b",
+   "package_bytes": 344
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package manifest is not valid JSON",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "manifest list",
+  "package": "UEsDBBQAAAAIAAAAIQApu0wNBAAAAAIAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbouOBQBQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQApu0wNBAAAAAIAAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABOAAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAuwAAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "f6257f40c9697100e253e2871d2ad8a395dae8d229b605a93cebd901a3f37961",
+   "package_bytes": 345
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package manifest must be a JSON object",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "manifest too large",
+  "package": "UEsDBBQAAAAIAAAAIQBkFo1eAggAAAEAIAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbu3BMQEAAADCoCrrn9IYPkABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnA1QSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQBkFo1eAggAAAEAIAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABNggAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAuQgAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "313302831d56da863e6c6b9f83c86498c497c7eda72c44b43a0f92cc4b752cce",
+   "package_bytes": 2391
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package manifest exceeds maximum size: 2097153 > 2097152",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "manifest files",
+  "package": "UEsDBBQAAAAIAAAAIQAq/6YLJQAAACMAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbqtWKk7OSM1NjC9LLSrOzM9TslIy1DNQ0lFKy8xJLVayqq6tBQBQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQAq/6YLJQAAACMAAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABWQAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAA3AAAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "9befddbcfa921d9519d5035afb5f703605fe8fbddb876d55382d1d264eb83a30",
+   "package_bytes": 378
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package manifest files must be a list",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "no lut file",
+  "package": "UEsDBBQAAAAIAAAAIQBonW+mJQAAACMAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbqtWKk7OSM1NjC9LLSrOzM9TslIy1DNQ0lFKy8xJLVayio6tBQBQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQBonW+mJQAAACMAAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABWQAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAA3AAAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "d6f9b2049a6c5c949665802241eebf3ccbc3c253eb3693284d12e9ad23fbd6ed",
+   "package_bytes": 378
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package manifest must contain exactly one lut_file",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "two lut files",
+  "package": "UEsDBBQAAAAIAAAAIQBRjACEOAAAAEoAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbqtWKk7OSM1NjC9LLSrOzM9TslIy1DNQ0lFKy8xJLVayiq5WKsrPSQUK55SWxIMElWp1sIjF1gIAUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAUYwAhDgAAABKAAAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAWwAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAO8AAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "d8d1a698acb866d382181693e5bb1e67b242b86f92158b34017ca87d098f6afe",
+   "package_bytes": 397
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package manifest must contain exactly one lut_file",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "missing lut entry",
+  "package": "UEsDBBQAAAAIAAAAIQAKITAAmQAAAPwAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/pc3LJLqVUiSPG2JJjZi0IOLeG/fQ3xnOcA4oLuLbTF/cypwXGIHeCHQQ5oQFxscBW07YcPrU6YLNrabGRlazp2z8PdeI2+1V2rqDEg3rZbPMGqG4HThzQwjBy0A0t8H5IeggCZFDz5F7hoIqrYkiSluKmhHGuRBUt5bd6/WBUtmBy0vFpU7RlPiP+vk8f1BLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhAAohMACZAAAA/AAAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHNAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAABQAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "4a6b47a527ed1af2860978935691a5cd79e98839eea6f9ce41fce6764e793eca",
+   "package_bytes": 494
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unexpected payload entries: ['payload/cloud_lut.json']",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "missing lut entry only",
+  "package": "UEsDBBQAAAAIAAAAIQAWpFhqLQAAAC8AAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbqtWSsvMSS1WsoquVirKz0lVslLKKS2JBwkq6SgVJJZkAEUS9bKK8/OUamNrAVBLAQIUAxQAAAAIAAAAIQAWpFhqLQAAAC8AAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsFBgAAAAABAAEARAAAAGEAAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "c3afbf8cc9c729576f8da46807fbe45e1f9a614004c2565619a4757b92a9b0b1",
+   "package_bytes": 187
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unexpected payload entries: []",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "path traversal in manifest",
+  "package": "UEsDBBQAAAAIAAAAIQC6mjTslgAAAPgAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2NWwqDMBQF93K/xeZlHm6lFEnivcRiVUxaKOLeG/fQ3xnOnANyTPjywwf3PK0L9MBbBg3QNGOG/n7Avs5Y8fwuwwWr23xJlbTtDXP0G7bPXJcN5ORFp6sRwSsjg5MiOiIaNTErA8XRkSXNmHadRDkKVNxYywwzNnC0ggkpleK2tsK3XP+c6wbiuhRcypB8Tv+on4/zB1BLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhALqaNOyWAAAA+AAAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHKAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAABNAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "60312a59ae5bceffe8916efdc7788e6ecd9a4de69a8dfe355173123efe393eed",
+   "package_bytes": 491
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe lut_file path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "bad extension in manifest",
+  "package": "UEsDBBQAAAAIAAAAIQAWhnuXmgAAAP8AAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPIqRGTCwVce+Ne+jvzGE4JxQb/Vurj9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar6v39p0iZoMvA2I0UxQM1JixxCC4wFJaoJ1Y5CBI8THgXrqiGdYSIkEEtJgLwkilDKGZWuZo943MOYd2LxUv1QVdYn/qF+v6wdQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQAWhnuXmgAAAP8AAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABzgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAUQEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "58339aae58bbc1f18434c79462da2fe9f048e82d194278bfbfa50964d35db743",
+   "package_bytes": 495
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package lut_file extension is not supported",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name '../escape.json'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAA4AAAAuLi9lc2NhcGUuanNvbqsAAFBLAQIUAxQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABzwAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwECFAMUAAAACAAAACEAgxbcjAMAAAABAAAADgAAAAAAAAAAAAAAgAFSAQAALi4vZXNjYXBlLmpzb25QSwUGAAAAAAMAAwDEAAAAgQEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "58b4db0bdd17b3fd01d6d9a680b6ac7b343497693be7d0325df4d401695f737d",
+   "package_bytes": 603
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name '/absolute.json'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAA4AAAAvYWJzb2x1dGUuanNvbqsAAFBLAQIUAxQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABzwAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwECFAMUAAAACAAAACEAgxbcjAMAAAABAAAADgAAAAAAAAAAAAAAgAFSAQAAL2Fic29sdXRlLmpzb25QSwUGAAAAAAMAAwDEAAAAgQEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "fde7718461ad742e0fb2447f1451d7efdb27e2a3f77e0e6a9834ac661bf7e7c7",
+   "package_bytes": 603
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name 'a//b.json'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAkAAABhLy9iLmpzb26rAABQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsBAhQDFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAkAAAAAAAAAAAAAAIABUgEAAGEvL2IuanNvblBLBQYAAAAAAwADAL8AAAB8AQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "3d71ae9a45afee941f2ef6fe26fe73235e8c6a2e1a27c607d57c81865b12b826",
+   "package_bytes": 593
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name 'a/./b.json'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAoAAABhLy4vYi5qc29uqwAAUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHPAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLAQIUAxQAAAAIAAAAIQCDFtyMAwAAAAEAAAAKAAAAAAAAAAAAAACAAVIBAABhLy4vYi5qc29uUEsFBgAAAAADAAMAwAAAAH0BAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "51c2dc5051c9ef90b0a3e9707fcfd65759d40ac31efce548759497e3aa8e096b",
+   "package_bytes": 595
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name 'a\\\\b.json'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAgAAABhXGIuanNvbqsAAFBLAQIUAxQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABzwAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwECFAMUAAAACAAAACEAgxbcjAMAAAABAAAACAAAAAAAAAAAAAAAgAFSAQAAYVxiLmpzb25QSwUGAAAAAAMAAwC+AAAAewEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a609fe94fad0ab54e07707d4da117c50ae0d111b2bea8a20cd817b86072cafaa",
+   "package_bytes": 591
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name 'C:/a.json'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAkAAABDOi9hLmpzb26rAABQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsBAhQDFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAkAAAAAAAAAAAAAAIABUgEAAEM6L2EuanNvblBLBQYAAAAAAwADAL8AAAB8AQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "047f7defe0be3decb8b4e0c270a3f778ad791d5b478cc12cff4fbd1f47441b83",
+   "package_bytes": 593
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name 'a:b'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAMAAABhOmKrAABQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsBAhQDFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAMAAAAAAAAAAAAAAIABUgEAAGE6YlBLBQYAAAAAAwADALkAAAB2AQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "d00431f4632ed0da130e6d9cb56f7481718da0aec05d8d8e1caaa18474f2e18c",
+   "package_bytes": 581
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name '..'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAIAAAAuLqsAAFBLAQIUAxQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABzwAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwECFAMUAAAACAAAACEAgxbcjAMAAAABAAAAAgAAAAAAAAAAAAAAgAFSAQAALi5QSwUGAAAAAAMAAwC4AAAAdQEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "9e9df1d6dedcd94dcdd22f39abec3a9284c1bbcbc4ffd541ba9256e60ecf3686",
+   "package_bytes": 579
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name '/'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAEAAAAvqwAAUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHPAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLAQIUAxQAAAAIAAAAIQCDFtyMAwAAAAEAAAABAAAAAAAAAAAAAACAAVIBAAAvUEsFBgAAAAADAAMAtwAAAHQBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "b5b206a72f54d417ed01c9d19c3986025d712b45d4f4a8ebeb28e5e614acd37a",
+   "package_bytes": 577
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unsafe name 'a/../../b'",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAkAAABhLy4uLy4uL2KrAABQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsBAhQDFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAkAAAAAAAAAAAAAAIABUgEAAGEvLi4vLi4vYlBLBQYAAAAAAwADAL8AAAB8AQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "ae39e5cb4153fdd1a53f380012f6e724f14d017f0987dd8363a81d1d299f6f6f",
+   "package_bytes": 593
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unsafe path",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "special entry symlink",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAPwvb0YIAAAABgAAABEAAABwYXlsb2FkL2xpbmsuanNvbitJLEpPLQEAUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHPAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLAQIUAxQAAAAIAAAAIQD8L29GCAAAAAYAAAARAAAAAAAAAAAAAAD/oVIBAABwYXlsb2FkL2xpbmsuanNvblBLBQYAAAAAAwADAMcAAACJAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "89a8bcca41369e710f62ca24b715327e5253d01a0dabf9e7cff82689a880260d",
+   "package_bytes": 614
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains special entry",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "special entry character",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAPwvb0YIAAAABgAAABEAAABwYXlsb2FkL2xpbmsuanNvbitJLEpPLQEAUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHPAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLAQIUAxQAAAAIAAAAIQD8L29GCAAAAAYAAAARAAAAAAAAAAAAAAD/IVIBAABwYXlsb2FkL2xpbmsuanNvblBLBQYAAAAAAwADAMcAAACJAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "580887e9fe6afb6d0972aeb417bebb2bbc3841abe729759bfb4810a8a05b0531",
+   "package_bytes": 614
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains special entry",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "special entry block",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAPwvb0YIAAAABgAAABEAAABwYXlsb2FkL2xpbmsuanNvbitJLEpPLQEAUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHPAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLAQIUAxQAAAAIAAAAIQD8L29GCAAAAAYAAAARAAAAAAAAAAAAAAD/YVIBAABwYXlsb2FkL2xpbmsuanNvblBLBQYAAAAAAwADAMcAAACJAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "20e394d5e88c429ba5da38ff39c43b5e6a4956125b4005c90fd186db5cafa46c",
+   "package_bytes": 614
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains special entry",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "special entry fifo",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAPwvb0YIAAAABgAAABEAAABwYXlsb2FkL2xpbmsuanNvbitJLEpPLQEAUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHPAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLAQIUAxQAAAAIAAAAIQD8L29GCAAAAAYAAAARAAAAAAAAAAAAAAD/EVIBAABwYXlsb2FkL2xpbmsuanNvblBLBQYAAAAAAwADAMcAAACJAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "0f44ffab017ca25595b42a9a77c361ca7cab0206a44a6e2b329f9cacdb41564d",
+   "package_bytes": 614
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains special entry",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "special unsafe entry",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAAuLi94AwBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAAAAAAAAAAAAP+hUgEAAC4uL3hQSwUGAAAAAAMAAwC6AAAAdgEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "43df43d4a7dfbd2534b62708287f5173fdbd499a9ab92f970a4eecfa2c8ae2ec",
+   "package_bytes": 582
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains special entry",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unexpected file",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAUAAABiLnR4dKsAAFBLAwQUAAAACAAAACEAgxbcjAMAAAABAAAABQAAAGEudHh0qwAAUEsDBBQAAAgIAAAAIQAAAAAAAgAAAAAAAAAHAAAA5LitLnR4dAMAUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHPAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLAQIUAxQAAAAIAAAAIQCDFtyMAwAAAAEAAAAFAAAAAAAAAAAAAACAAVIBAABiLnR4dFBLAQIUAxQAAAAIAAAAIQCDFtyMAwAAAAEAAAAFAAAAAAAAAAAAAACAAXgBAABhLnR4dFBLAQIUAxQAAAgIAAAAIQAAAAAAAgAAAAAAAAAHAAAAAAAAAAAAAACAAZ4BAADkuK0udHh0UEsFBgAAAAAFAAUAIwEAAMUBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "d578f1d323af8014317f865aaf63852c10a25531defe58826d1cfdab1df83ca0",
+   "package_bytes": 766
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unexpected payload entries: ['a.txt', 'b.txt', '中.txt']",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "unexpected directory",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAA4AAABwYXlsb2FkL2V4dHJhLwMAUEsBAhQDFAAAAAgAAAAhACLHnn6bAAAAAAEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHPAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLAQIUAxQAAAAIAAAAIQAAAAAAAgAAAAAAAAAOAAAAAAAAAAAAAACAAVIBAABwYXlsb2FkL2V4dHJhL1BLBQYAAAAAAwADAMQAAACAAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "e76e99bf465d43746026c87433fd3769429af3e8d80bbd6b938d53425355da6d",
+   "package_bytes": 602
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains unexpected payload entries: ['payload/extra/']",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "duplicate lut",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABzwAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAFSAQAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAwADAMwAAADVAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "257a737b489e3eb513a7adf51201464b39de7c24615aa8181db5d02f77eb7f80",
+   "package_bytes": 695
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains duplicate entry",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "duplicate manifest",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwMEFAAAAAgAAAAhAEO/pqMEAAAAAgAAABYAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uq64FAFBLAQIUAxQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABzwAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwECFAMUAAAACAAAACEAQ7+mowQAAAACAAAAFgAAAAAAAAAAAAAAgAFSAQAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLBQYAAAAAAwADAMwAAACKAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "8ce9991463e6f26f26e73f809d3df6e39a8a1168bf0e8448580f6cc8fce38c51",
+   "package_bytes": 620
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package contains duplicate entry",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "lut sha256 wrong",
+  "package": "UEsDBBQAAAAIAAAAIQAcgp0qnQAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbqWOWwqDMBRE93K/xeZlEt1KKSFPYkmNmFgQce+Na+h8nhlm5oRio/9o9fVbmfMCE+AeQQdhTr7A9Dxhy8k3nPaqbti8VdfYyKqPlLV72JR3p5rfv0tr6KBETQbeEuFPtS5z1PsHxrwDm5fql6qiLvc+MZoJakZK7NjCjgckqQnWjUEGjhAfB+qpI55hISUSSEiDvSSIUMoYlnC9rh9QSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQAcgp0qnQAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIAB0QAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAVAEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "dffc4c050bcc674e6b1d2b70c4cb5282ecad999b1b6ead4a480881708d9e342c",
+   "package_bytes": 498
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file sha256 mismatch: expected ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, got 2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "lut sha256 missing",
+  "package": "UEsDBBQAAAAIAAAAIQB4mUzjkAAAALQAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbhWMSw6DIBQA7/LWxvIroFdpGsLnEW2oGMEmxnj34nYmMycUP+HXmh9uZc4LjEB7Ah3EOWGB8XXClhM2nPZqbtjcauvUyGqPlG14+JT3YJrvP6UdOnBHvVtKZQc+LxWXaiZb7oY5KxR3A2d+iDEGGYnmLvowRB0lIXJ4cuSBoaBKa6KI0o6iZoRxLgTVcL2vP1BLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhAHiZTOOQAAAAtAAAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHEAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAABHAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "1f25c518f73dcaec320a20ea17786718be7839ce4a874f7c03e87c5503e11de0",
+   "package_bytes": 485
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file sha256 is required",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "lut bytes wrong",
+  "package": "UEsDBBQAAAAIAAAAIQAMaPC/mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWw6DIBQF93K/jUVAHm6laQjPYEPFCDYxxr0X99DfmZPJOaHY6D9aff1W5rzABEOPoIMwJ19gep6w5eQbTntVN2xu1TU2suojZe0eNuXdqeb7d2mFDkrUeGRtgY2mnBhJsJUhBMcCEsQE62QQgSHE5Eg8cdjTgQuBOOLCDF5ghAmhdBCtZY56/5BSdmDzUv1SVdQl/qN+va4fUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEADGjwv5sAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "c48b8ac89e1b6f4224a6d3fca570f74999db09f6472a16e6b559ee941b104f1c",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file bytes mismatch: expected 999, got 116",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "lut bytes missing",
+  "package": "UEsDBBQAAAAIAAAAIQB9FGq7kgAAAPQAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2MWQqDMBQA7/K+xWYzi1cpJWQlltSIiYUi3r3pHfo7M8wJ1aXwMvod9rqUFWbAI4IB4pJDhfl+wl5y6DgfTf9gd5tpqZPNfHIx/uZyObzufnzWfhigJkMm3gtiDRPUKkqcijF6HpGkNjqvoowcIa4mGqgngWEhJRJISIuDJIhQyhiW/eXK2sLadDI1/eN4Pa4vUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAfRRqu5IAAAD0AAAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAcYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAEkBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "8c732da79d6fb21b6a79e7818db71c942259567a843a383ac927de638a3e8259",
+   "package_bytes": 487
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file bytes is required",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "lut size alias",
+  "package": "UEsDBBQAAAAIAAAAIQD43T1zmwAAAAEBAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2PWwqDMBQF93K/xeZlEt1KKSFPYkmNmFhoxb037qG/M4eBc0Cx0b+0evutzHmBCXCPoIMwJ19guh+w5eQbTntVF2xu1TU2supPytrdbMq7U833z9IKHZSoycDbghjNBDUjJXYMITgekKQmWDcGGThCfByop454hoWUSCAhDfaSIEIpY1i2ls1L9UtVUZf4n2KZv9cfjDmcj/MHUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEA+N09c5sAAAABAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "1dfe59f33b40d970e0ab94d13028f787c4399315daf4e277f309591e3ee59ba2",
+   "package_bytes": 496
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "1dfe59f33b40d970e0ab94d13028f787c4399315daf4e277f309591e3ee59ba2",
+   "package_bytes": 496,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 496,\n      \"package_sha256\": \"1dfe59f33b40d970e0ab94d13028f787c4399315daf4e277f309591e3ee59ba2\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ },
+ {
+  "name": "lut bytes too large",
+  "package": "UEsDBBQAAAAIAAAAIQCaw9UknwAAAAYBAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBRE93K/xeZlHm6lFMmTWFIjJhZE3HvjHvp7ZjgzJxQb/UdPX7+VOS8wAu4RdBDm5AuMzxO2nHzDaa/TDVu26hobWfWRsnYPm/Luppb379IMHZSoycBbgxjNBDWKEqtCCI4HJKkJ1qkgA0eIq4F66ohnWEiJBBLSYC8JIpQyhmVzmaPePwiXjA5sEB3YvFS/1CnqEv+xcb2uH1BLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhAJrD1SSfAAAABgEAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHTAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAABWAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "33d360078ab2235ca7f250be8994cc5ae5d6800d0f79824bdec795a3dfc89c9d",
+   "package_bytes": 500
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file exceeds maximum size: 268435457 > 268435456",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "recorded size too large",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAAEAABAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAAEAABAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "15014414450524e41856234960b8d6c06a81b7b8104c0726c1f9798ba9caf3e1",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file exceeds maximum size: 268435457 > 268435456",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "bomb: more data than recorded",
+  "package": "UEsDBBQAAAAIAAAAIQA8QeoEwgAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbhWOW4rDMBAE76Jvk4w0sh65SliMZqTBWbR2iJSFEHL3yL/VTXW/VeO1/KXlvzzabd/URekTqEnJrZamLte3euy1DFyffTngyO6pr4Pc06vuKZ+57s+8jPz024ZhUm1NZnajYShZjxTRcBSR7AQCknCOEsQBuDhjwWyK1T4E8OAD6RIMGERrdRguevXjh9ZuUrxvvWx9WVM79ufMTMTFOkeRYyGPHs0YIWb2KNroLFqEPDGAtyQ2isma0rBFQPX5+XwBUEsDBBQAAAAIAAAAIQAVOcKGKQEAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbu3KMQrCUBAE0KuErRRiI9qk1BvYiIQgGD8aUCPfdOLdjWAt2L8Hw7DsPKPtL33eX/tjiioWs/XnLCab3Wo7jTLSbchdekRVPyOntruPqzq2525I4/d3N2Xk02Hcz5fL8pvm1bwKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBvb1BLAQIUAxQAAAAIAAAAIQA8QeoEwgAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABU5woYpAQAAdAAAABYAAAAAAAAAAAAAAIAB9gAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAUwIAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "67c5f43e1050b66acad21b31770b91d20bbaa5c785209eaeabc92bfbdc9a6e68",
+   "package_bytes": 753
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package is not a valid ZIP archive",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "bomb: stored data longer than recorded",
+  "package": "UEsDBBQAAAAIAAAAIQBwi9ikQwAAAIYAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbqtWSsvMSS1WsoquVirKz0lVslLKKS2JBwkq6SgVJJZkAEUS9bKK8/OA/KTKEpBaQwMdpeKMRCNTM6CkAYVAqTa2FgBQSwMEFAAAAAAAAAAhABDg5nx0AAAACgAAAAYAAABhLmpzb257ImNvbG9yX21vZGUiOiI0LUNvbG9yIChSWUJXKSIsImVudHJpZXMiOlt7InJlY2lwZSI6WyJXaGl0ZSIsIldoaXRlIiwiV2hpdGUiLCJXaGl0ZSIsIldoaXRlIl0sInJnYiI6WzI1NSwyNTUsMjU1XX1dfVBLAQIUAxQAAAAIAAAAIQBwi9ikQwAAAIYAAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAAAAAAhABDg5nx0AAAACgAAAAYAAAAAAAAAAAAAAIABdwAAAGEuanNvblBLBQYAAAAAAgACAHgAAAAPAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "a8bc1bbcbd39fb454dfc9bb72524117da914025b8f50b8fc177bc8736b925ec5",
+   "package_bytes": 413
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package is not a valid ZIP archive",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "less data than recorded",
+  "package": "UEsDBBQAAAAIAAAAIQBrFgYgmwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvH5jgDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHkAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAaxYGIJsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHkAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "612cdf1c97b485af6167e74fcb6b840b9b59becdfdb362805a5f091c9d27a18f",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file bytes mismatch: expected 121, got 116",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "wrong crc",
+  "package": "UEsDBBQAAAAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAAAIAAAAIQABAgMETwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQABAgMETwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "de9f9f6f42a346e84f96d771ba5ec231a466793fa3703a99d4ebee930238504f",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package is not a valid ZIP archive",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "encrypted",
+  "package": "UEsDBBQAAQAIAAAAIQAix55+mwAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBQF93K/xeZlEt1KKSFPYkmNmFgQce+Ne+jvzGE4JxQb/Uerr9/KnBeYAPcIOghz8gWm5wlbTr7htFd1w+ZWXWMjqz5S1u5hU96dar5/l1booERNBt4WxGgmqBkpsWMIwfGAJDXBujHIwBHi40A9dcQzLKREAglpsJcEEUoZw7K1zFHvHxjzDmxeql+qirrEf9Sv1/UDUEsDBBQAAQAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAEACAAAACEAIseefpsAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAQAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAc8AAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "c5ecf92bc532ddfb6e0fd7b47f7c944e7818c064526631edc8d9cf3d7cdc0a15",
+   "package_bytes": 496
+  },
+  "error": "RuntimeError",
+  "message": "File 'lumina_lut_bundle.json' is encrypted, password required for extraction",
+  "files": {}
+ },
+ {
+  "name": "lut content hash invalid",
+  "package": "UEsDBBQAAAAIAAAAIQBpb14unwAAAMkAAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbhWO2wqDMBBE/2Wfpc3NGP2VUiSXXbSkRkwsiPjvja9nhjNzQvYTfu34wy3PaYEB+INBAzRHzDC8TthSxIrjXsYb1my1ZapktUdMNjx9THsYa/745GpoIE9WtLo2hLOqk66XwvdEFDQxIx350JMhzZjuW4kyCFS8M4Z1rDOOoxFMSKkUN9XljnL/4Fw34NNScCnjZPO9H2Yi3CqA6339AVBLAwQUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgeiNTUx0ojq2NrQUAUEsBAhQDFAAAAAgAAAAhAGlvXi6fAAAAyQAAABYAAAAAAAAAAAAAAIABAAAAAGx1bWluYV9sdXRfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAEODmfE8AAAB0AAAAFgAAAAAAAAAAAAAAgAHTAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvblBLBQYAAAAAAgACAIgAAABWAQAAAAA=",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "6fd108bb158f8ac1f528125cb31d08d4cb5573911d4a12855a6a1d0edff2c348",
+   "package_bytes": 500
+  },
+  "error": "LutRegistryPackageError",
+  "message": "manifest lut_file content_hash must be a 64-character hex sha256",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "lut content hash different",
+  "package": "UEsDBBQAAAAIAAAAIQDQB3+NngAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbqWOWwqDMBRE93K/xeahSXQrpUhel1hSIyYWRNx74xo6n2eGmTkh2+A/evr6Lc9pgRFoS6ABnKPPMD5P2FL0Fce9TDes3qpLqGTVR0zaPWxMu5uq375zbWggB816URPM6E5yM3BmB0R0AoniBq0bUKEgRAw999wx31GpFJFEKkO9YoRx3nVU1S5zlPsHpaIBm5bilzIFne99/FNwva4fUEsDBBQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6I1NTHSiOrY2tBQBQSwECFAMUAAAACAAAACEA0Ad/jZ4AAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAQ4OZ8TwAAAHQAAAAWAAAAAAAAAAAAAACAAdIAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFUBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "71101d489776d465f1177fe34bafde1108ac19e99678ec5473f561f88279b611",
+   "package_bytes": 499
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file content_hash mismatch",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "lut content hash absent",
+  "package": "UEsDBBQAAAAIAAAAIQAuzg5kjgAAAK4AAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbhWO2QqDMBQF/+U+i81mFn+lFMl20ZI2YmJBxH9vfJ05DOeE4uf4sdMvbmXJXxiB9gQ6wCXFAuPzhC2n2HDa63TD5lZb50ZWe6Rsw8OnvIep+f5dWqGDMls2yLZgzgrFneHMG0QMEonmDn0wqFESIs3AIw8sCqq0Jooo7WjUjDDOhaC6tdxR7x+Uyut1/QFQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQAuzg5kjgAAAK4AAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIABwgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAARQEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "c7f3234f09d1139b17fe01d592118aa64ae6762eb1961f32113d7c2b8fd75154",
+   "package_bytes": 483
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package content_hash is required",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "manifest content hash invalid",
+  "package": "UEsDBBQAAAAIAAAAIQCTz6j6oAAAABMBAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OyQqDMBRF/+WtxWbQDP5KKZKRWFIjJpaK+O+N6267PedyuAdkE9xLjW+35inNMABuETTgp+gyDPcD1hRdxXEr4wWrW1QJlSxqj0nZm4lps2P17TPXQgM5KNKzuiBadZxqSYmR3nvLPBJUe2OlF54hxGRPHbXEdZgLgTjiQmMnCCKUdh0WtaX3cv3AmDVg0lzcXMagcvhH/Xz8ND9wfgFQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQCTz6j6oAAAABMBAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIAB1AAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAVwEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "2b381a222741a839fb9a9af97f48b9c966c34f88f1e10e1335ac73ab17fe1ee0",
+   "package_bytes": 501
+  },
+  "error": "LutRegistryPackageError",
+  "message": "manifest content_hash must be a 64-character hex sha256",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "manifest content hash different",
+  "package": "UEsDBBQAAAAIAAAAIQBAHUSVowAAAFIBAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OywqDMBRE/+WuxeahMforpUgeN8SSGjGxIOK/N667bGd5ZjjMAcl4fKnxjWua4gwD0JpABW4KmGC4H7DGgAWHLY8XLN2isi9kUXuIyt5MiJsdS18/UzFUkLxirSgLplXTcd1zZnrnnBWOSK6dsb2TThAi+pYjtwwb2klJOtJJTVEywjhvGiqLS+/5+kGpqMDEOeOcR6+S/4f9fHw58cfA+QFQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQBAHUSVowAAAFIBAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIAB1wAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAWgEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "f44e9f52be399d634d3874330c6cad29c782031ba05e7f1fb8a3bd3f6932bf8b",
+   "package_bytes": 504
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT package content_hash mismatch",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "content hash of another file",
+  "package": "UEsDBBQAAAAIAAAAIQBDki1RwgAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbhWO24oDIRBE/8XnIWltL21+JSyDl5bJ4o4hmoUQ8u9x3opTRVW9RU8b/4X1nx/91nZxEfIEYhHlVrmLy/UtHq3yxPU51gNO7x7GNsk9vGoL+Zxqe+Z1+qffPhsW0begjJ2JGDElTSaylzYzmRSlCQqdkpktkCMGFXFKm4shIoOgtJPOYgGf0+yKr3H8kBIWkdo+eB/rFvqxr2LQDqNHlXwpJdsChLGk7AsVC2C9QcasWEtHBA4cRcmkQCFqLUl8fj5fUEsDBBQAAAAIAAAAIQAvW26yTgAAAG4AAAAWAAAAcGF5bG9hZC9jbG91ZF9sdXQuanNvbqtWSs7PyS+Kz81PSVWyUjLRdQZxFTSCIp3CNZV0lFLzSooyU4uVrKKrlYpSkzMLgKqilcIzMktSgbL46VgdpaL0JKB6Qx0jHePY2thaAFBLAQIUAxQAAAAIAAAAIQBDki1RwgAAAAABAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhAC9bbrJOAAAAbgAAABYAAAAAAAAAAAAAAIAB9gAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAeAEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "38175c3715bc43fb40f334256115117c8bdbc5f8c21364663b681c176d89d084",
+   "package_bytes": 534
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file content_hash mismatch",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "entry hash of another file",
+  "package": "UEsDBBQAAAAIAAAAIQBAxsnunAAAAAABAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWwqDMBRE93K/xeZhYnQrpYQ8rsSSGjGxIOLeG/fQv+HMcJgTsgv4MfqLW57TAiPQlkAD0xwxw/g8YUsRK4570Tes3WpKqGQ1R0zGP1xMu9e1b9+5GhrIwTAh68Ja7lynhMWBSo9KOEuFYbxn1KMkqldImOU1Sj8JpZTghHU97SWfyOBdddmj3D8oJQ24tBRcig4mh3/Yr9f1A1BLAwQUAAAACAAAACEAL1tusk4AAABuAAAAFgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb26rVkrOz8kvis/NT0lVslIy0XUGcRU0giKdwjWVdJRS80qKMlOLlayiq5WKUpMzC4CqopXCMzJLUoGy+OlYHaWi9CSgekMdIx3j2NrYWgBQSwECFAMUAAAACAAAACEAQMbJ7pwAAAAAAQAAFgAAAAAAAAAAAAAAgAEAAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQAvW26yTgAAAG4AAAAWAAAAAAAAAAAAAACAAdAAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uUEsFBgAAAAACAAIAiAAAAFIBAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "86323d69852c2a5ff175f41506bd44e1cf68c4c5160987ab956bad149b9c0400",
+   "package_bytes": 496
+  },
+  "error": "LutRegistryPackageError",
+  "message": "LUT file content_hash mismatch",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "object array",
+  "package": "UEsDBBQAAAAIAAAAIQAofkpdjwAAAO8AAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2NWwqDMBBF9zLfUvIwD91KKTIZRyLYKCYtiLj3xj308557OfeETJHfOHx5z/OaoAf5ENDANC+coX+esK8LV7x8ynDD2m1YYiX4SNtRY46ojK3AOSLRYrCo7IieDLY+CBGsbjskQqdRKzZ2cq6uRtZyVEKylGgUdl5VVzjKfau8aYDWVDiVIWKO/7Bfr+sHUEsDBBQAAAAIAAAAIQDNE/1jyAAAAB0BAAAFAAAAYS5ucHmb7BfqGxDJyFDGUK2eklqcXKRupaBe46+uo6Cell9UUpSYF59flJIKEnZLzClOBYoXZyQWpAL5GoY6CsaaOgq1CuQDrgaWqZMYIKBHLK80t6BSLz45vyhVL7c0pyQzsagosXJKD098UWpyfl5xSVFpcsmUyVN6WMEqp/Sw56VAlEye4s3QOsWZMWlK+5SgKRrejEDI3DYlg7mHNaWksiAVpInJ32JKZwdEnrmHsWaKn5+f138gABPe9iVTkjpjwXqZvJlTgTw9AFBLAQIUAxQAAAAIAAAAIQAofkpdjwAAAO8AAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhAM0T/WPIAAAAHQEAAAUAAAAAAAAAAAAAAIABwwAAAGEubnB5UEsFBgAAAAACAAIAdwAAAK4BAAAAAA==",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "a.npy",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "75347d2a349ea495a655c1662807820eeff3bb7c75545dc223a97a700ac6c906",
+   "package_bytes": 571
+  },
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: Object arrays cannot be loaded when allow_pickle=False",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "empty rows",
+  "package": "UEsDBBQAAAAIAAAAIQD0jZ0dmgAAAP8AAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OUQ6DIBAF77LfxoIgiFdpGrPgGmyoGMEmxnj34h36O/MyeSck5+mDw5e2NMcFeuA1gwqmOVCC/nnCFgMVHPY83LC4FbMvZMUjRBwfLsR9HIqv36kUKkgem1aVBZHRvFFmRGakGTvHLdOGTZPmDK1RJCxrSCsuOm6wlVIpZTortBNo0fHSske+f0hZgYtLpiUPHpP/R/x6XT9QSwMEFAAAAAgAAAAhAFwd+0QrAAAALAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsomNrAVBLAQIUAxQAAAAIAAAAIQD0jZ0dmgAAAP8AAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhAFwd+0QrAAAALAAAABYAAAAAAAAAAAAAAIABzgAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAALQEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "348b935f14fab4eebc869624eb65da617fadb3bd4dcf5554086696720d552cb6",
+   "package_bytes": 459
+  },
+  "error": "LutRegistryPackageError",
+  "message": "JSON LUT contains no RGB rows",
+  "status_code": 422,
+  "files": {}
+ },
+ {
+  "name": "string path with spaces",
+  "package": "UEsDBBQAAAAIAAAAIQCTI5HunQAAAAIBAAAWAAAAbHVtaW5hX2x1dF9idW5kbGUuanNvbq2OWQqDMAAFryL5FpvNLF6llJCVWFIjJhZEvHvjHfo7bxjeCYqN/qPV129lzguYABog6EGYky9gep5gy8k3nPaqbti2VdfYSLfqI2XtHjbl3akmDO+Sl64ZJWo8suZgoyknRhJsZQjBsQAFMcE6GURgEDI5Ek8c9hRxISCHXBjkBYaYEEqRaC1z1PsJQqwHNi/VL1VFXeI/6tfr+gFQSwMEFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAABwYXlsb2FkL2Nsb3VkX2x1dC5qc29uq1ZKzs/JL4rPzU9JVbJSMtF1BnEVNIIincI1lXSUUvNKijJTi5WsoquVilKTMwuAqqKVwjMyS1KBsvjpWB2lovQkoHojU1MdKI6tja0FAFBLAQIUAxQAAAAIAAAAIQCTI5HunQAAAAIBAAAWAAAAAAAAAAAAAACAAQAAAABsdW1pbmFfbHV0X2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhABDg5nxPAAAAdAAAABYAAAAAAAAAAAAAAIAB0QAAAHBheWxvYWQvY2xvdWRfbHV0Lmpzb25QSwUGAAAAAAIAAgCIAAAAVAEAAAAA",
+  "entry": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "channel": "official",
+   "visibility": "public",
+   "local_path": "Official/Test/test_lut.json",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   },
+   "package_url": "luts/packages/test.zip",
+   "package_sha256": "593c7454b79aae39419ae791338ebe275b4719de23dfbafd6cabab9529ad061c",
+   "package_bytes": 498
+  },
+  "value": {
+   "lut_id": "official/test-lut",
+   "revision_id": "rev-1",
+   "content_hash": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "local_path": "Official/Test/test_lut.json",
+   "installed_path": "Cloud/Official/Test/test_lut.json",
+   "package_sha256": "593c7454b79aae39419ae791338ebe275b4719de23dfbafd6cabab9529ad061c",
+   "package_bytes": 498,
+   "source_url": "test:source",
+   "installed_at": "2026-12-01T08:30:00.123000+00:00",
+   "channel": "official",
+   "visibility": "public",
+   "display": {
+    "name": "测试 LUT",
+    "note": 1.0,
+    "ratio": 1.5e-07
+   },
+   "compatibility": {
+    "color_modes": [
+     "4-Color (RYBW)"
+    ]
+   }
+  },
+  "files": {
+   "lut-preset/Cloud/Official/Test/test_lut.json": "2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418",
+   "lut-preset/_sync/luts/index.json": "{\n  \"current_revisions\": {\n    \"official/test-lut\": \"rev-1\"\n  },\n  \"luts\": {\n    \"official/test-lut@rev-1\": {\n      \"channel\": \"official\",\n      \"compatibility\": {\n        \"color_modes\": [\n          \"4-Color (RYBW)\"\n        ]\n      },\n      \"content_hash\": \"2ba473b932c9fffd6f083bfcd9f8f6006953e3d2e4178807078b1e8202334418\",\n      \"display\": {\n        \"name\": \"测试 LUT\",\n        \"note\": 1.0,\n        \"ratio\": 1.5e-07\n      },\n      \"installed_at\": \"2026-12-01T08:30:00.123000+00:00\",\n      \"installed_path\": \"Cloud/Official/Test/test_lut.json\",\n      \"local_path\": \"Official/Test/test_lut.json\",\n      \"lut_id\": \"official/test-lut\",\n      \"package_bytes\": 498,\n      \"package_sha256\": \"593c7454b79aae39419ae791338ebe275b4719de23dfbafd6cabab9529ad061c\",\n      \"revision_id\": \"rev-1\",\n      \"source_url\": \"test:source\",\n      \"visibility\": \"public\"\n    }\n  },\n  \"updated_at\": \"2026-12-01T08:30:00.123000+00:00\",\n  \"version\": 1\n}"
+  }
+ }
+]

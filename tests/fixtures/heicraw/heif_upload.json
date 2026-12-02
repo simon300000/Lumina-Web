@@ -1,0 +1,685 @@
+{
+ "generator": "tools/oracle/gen_heicraw_heif_upload.py",
+ "cases": {
+  "heif/av1_brand_mif1.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/av1_brand_msf1.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/bad_brand.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/bad_claims_100000x100000.heic": {
+   "error": "DecompressionBombError",
+   "message": "Image size (10000000000 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack.",
+   "left": [
+    ".heic"
+   ]
+  },
+  "heif/bad_claims_30000x30000.heic": {
+   "error": "DecompressionBombError",
+   "message": "Image size (900000000 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack.",
+   "left": [
+    ".heic"
+   ]
+  },
+  "heif/bad_coded_data.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "b4cd541c724ae4abf9913c2d3f22878e56bd362d23c7f794d8d114302ca0d88e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/bad_empty.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/bad_garbage.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/bad_header_only.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/bad_not_heic.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/bad_truncated_half.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/bad_truncated_pixels.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif/brand_mif1.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "a06a45313b57134074bb6cf72c62d52c8b787d38f3581146265dafc93c8d7407",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/gray.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "b99d213dfa29185f6e421560a4ee54f71ec0e6c7cd0dbce4b2367e30aafca383",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/gray_10bit.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "b6c4ec9efe43b10c742e8ea72edceacf9abddae813361f6ebf89239da3eb83a2",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/gray_alpha.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "3012cdbdf4705497e1d939354ad9c4e7802bec4922ba5d7de749e5ea496c6fc1",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/grid.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    300,
+    200
+   ],
+   "info": {},
+   "sha256": "ebef5e715bc6a8cc20d2f787473066306ccfa13d896ebf44017c9f3fd59dd9c3",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/icc.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {
+    "icc_profile": {
+     "bytes": 512,
+     "sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b"
+    }
+   },
+   "sha256": "a06a45313b57134074bb6cf72c62d52c8b787d38f3581146265dafc93c8d7407",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/multiple_primary_1.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    56,
+    48
+   ],
+   "info": {},
+   "sha256": "b80bfe4bcaae780ed9b1aa6e89b3f071ebc20c65d7f7eb240448493a1a7fc040",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/nclx_limited.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "caeda7ce4e2de10f66120f313880363805cc99cbee19d772dc18ad3d2646f230",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/orientation_1.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "a06a45313b57134074bb6cf72c62d52c8b787d38f3581146265dafc93c8d7407",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/orientation_2.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "1c80468d76c42a28b9504f3bc54d854872eab93eeb083b65ef130d5917540f04",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/orientation_3.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "a2e4ece702c528a9e021cb86ba8d378535fe565d8e19024eb17a0b9b8df7df39",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/orientation_5.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    64,
+    96
+   ],
+   "info": {},
+   "sha256": "a53b5c416a452822da45b7f4c381223ded12c709ac06f449a86b204eb0593130",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/orientation_6.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    64,
+    96
+   ],
+   "info": {},
+   "sha256": "f96103f607c295befa123ccbbca29cea61fb8f829855cbeeb524a19bee68ef45",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/orientation_8.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    64,
+    96
+   ],
+   "info": {},
+   "sha256": "163948bad70fdcc0b1d498fc06f24495173f24900b4f129d2b374b8fdd0ac1f6",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgb.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "a06a45313b57134074bb6cf72c62d52c8b787d38f3581146265dafc93c8d7407",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgb_10bit.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "edf06cf95f6912c9bca7df8921f7777ea960d7af142fe085bbfdb5a595c25157",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgb_12bit.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "cd79decf2fd5555063583e55f1b7ed81a5d55aa4cfba2dee71d7dedd3ea92624",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgb_422.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "474a35b746e4b35a8aa90a0f174dfbcb1f3534e6a2e4c3c5c6abe8426ada5045",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgb_large.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    640,
+    400
+   ],
+   "info": {},
+   "sha256": "bd9f7ae548f537a10a978db13dd699dc74ee6dcd00d7dbd41cd16804aa17ce93",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgb_lossless_444.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "0dab3752139fdec2fa6204e4952c2974101b94baced0e1334ea0312aa50a00ea",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgb_odd_size.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    97,
+    65
+   ],
+   "info": {},
+   "sha256": "110d1b5eb91cae11381aa5fa64301d5c3e26acd791590b8ffd4467d622a5c81d",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgba.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "a06a45313b57134074bb6cf72c62d52c8b787d38f3581146265dafc93c8d7407",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgba_10bit.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "edf06cf95f6912c9bca7df8921f7777ea960d7af142fe085bbfdb5a595c25157",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/rgba_premultiplied.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "4172f38e69a531318a2a88ff8f516c8e22a766741ccbe4ef8b1c62791343f402",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif/xmp.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    64,
+    96
+   ],
+   "info": {},
+   "sha256": "f96103f607c295befa123ccbbca29cea61fb8f829855cbeeb524a19bee68ef45",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/aux_other_type.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/bad_aux_item_type.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/bad_aux_no_decoder.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif_open/bad_aux_no_type.heic": {
+   "status": 422,
+   "detail": "HEIC/HEIF 文件解码失败: 请重新上传有效的 HEIC/HEIF 图片，或先转换为 PNG/JPEG 后再试。",
+   "left": []
+  },
+  "heif_open/bad_aux_reference.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/bad_depth_item_type.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/bad_depth_no_decoder.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/bad_thumbnail_item_type.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/bad_thumbnail_no_decoder.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/bad_thumbnail_reference.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/depth.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heif_open/thumbnail.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "080b20a3bef349b2ddc7aa2690b691b348113b64bb269b8cc80b3216a8c1c10e",
+   "left": [
+    ".png"
+   ]
+  }
+ },
+ "names": {
+  "UPPER.HEIC": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "a06a45313b57134074bb6cf72c62d52c8b787d38f3581146265dafc93c8d7407",
+   "left": [
+    ".png"
+   ]
+  },
+  "photo.heif": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    96,
+    64
+   ],
+   "info": {},
+   "sha256": "a06a45313b57134074bb6cf72c62d52c8b787d38f3581146265dafc93c8d7407",
+   "left": [
+    ".png"
+   ]
+  },
+  "photo.hif": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "no_extension": {
+   "status": 422,
+   "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。",
+   "left": []
+  },
+  "png_content.heic": {
+   "format": "PNG",
+   "mode": "RGB",
+   "size": [
+    7,
+    5
+   ],
+   "info": {},
+   "sha256": "930f4ecf8deef5604610a9ae0026b9ec6e8aa672a8fe9404d5e6a3275e898e6e",
+   "left": [
+    ".png"
+   ]
+  },
+  "heic_content.png": {
+   "unchanged": true,
+   "suffix": ".png"
+  }
+ },
+ "png_content": {
+  "bytes": [
+   137,
+   80,
+   78,
+   71,
+   13,
+   10,
+   26,
+   10,
+   0,
+   0,
+   0,
+   13,
+   73,
+   72,
+   68,
+   82,
+   0,
+   0,
+   0,
+   7,
+   0,
+   0,
+   0,
+   5,
+   8,
+   6,
+   0,
+   0,
+   0,
+   137,
+   154,
+   246,
+   216,
+   0,
+   0,
+   0,
+   22,
+   73,
+   68,
+   65,
+   84,
+   120,
+   156,
+   99,
+   100,
+   96,
+   100,
+   98,
+   102,
+   193,
+   5,
+   100,
+   100,
+   100,
+   100,
+   232,
+   44,
+   9,
+   0,
+   7,
+   187,
+   3,
+   184,
+   136,
+   160,
+   39,
+   55,
+   0,
+   0,
+   0,
+   0,
+   73,
+   69,
+   78,
+   68,
+   174,
+   66,
+   96,
+   130
+  ]
+ }
+}
