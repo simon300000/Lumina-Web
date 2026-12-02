@@ -92,7 +92,9 @@ export function outcome(call: () => unknown, isLong: boolean): Outcome {
     const size = value instanceof Set || value instanceof Map ? value.size : Object.keys(value).length;
     return { length: Array.isArray(value) ? value.length : size };
   }
-  if (isLong && typeof value === "string") return { length: [...value].length };
+  if (isLong && typeof value === "string") {
+    return { length: value.length - (value.match(/[\ud800-\udbff][\udc00-\udfff]/g)?.length ?? 0) };
+  }
   return { value: encode(value) };
 }
 
