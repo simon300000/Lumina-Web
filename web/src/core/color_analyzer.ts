@@ -4,7 +4,7 @@
 import { getLogger } from "../api/structured_logging";
 import { OSError, PyTypeError, ValueError } from "../engine/errors";
 import { formatFixed, pyIntNumber } from "../lib/py_builtins";
-import { openImage } from "../lib/pillow_open";
+import { openImageAsync } from "../lib/pillow_open";
 import { floatRepr } from "../lib/python_json";
 import type { ImageArray } from "../lib/types";
 import {
@@ -38,10 +38,13 @@ export class ColorAnalyzer {
   static readonly MAX_ANALYSIS_SIZE = 600;
   static readonly COMMON_COLOR_VALUES = [8, 16, 24, 32, 48, 64, 96, 128, 160, 192, 256];
 
-  /** `file` has the bytes of the image, or is null if it does not exist. Call `initImageCodec()` first. */
-  static analyze(
-    cv: OpenCV, file: Uint8Array | null, targetWidthMm = 60.0, verbose = true,
-  ): ColorAnalysisResult {
+  /**
+   * `file` has the bytes of the image, or is null if it does not exist. `extension` is that of the original path,
+   * with its dot; Pillow tries the plugin of this extension first. Call `initImageCodec()` first.
+   */
+  static async analyze(
+    cv: OpenCV, file: Uint8Array | null, targetWidthMm = 60.0, verbose = true, extension?: string,
+  ): Promise<ColorAnalysisResult> {
     const totalStart = performance.now();
     const defaultResult: ColorAnalysisResult = {
       recommended: 64, max_safe: 128, unique_colors: 0, complexity_score: 50,
@@ -50,7 +53,7 @@ export class ColorAnalyzer {
     if (file === null) return defaultResult;
 
     try {
-      const original = this.loadImage(cv, file, verbose);
+      const original = await this.loadImage(cv, file, verbose, extension);
       if (original === null) return defaultResult;
 
       const image = this.resizeForAnalysis(cv, original, targetWidthMm, verbose);
@@ -102,16 +105,18 @@ export class ColorAnalyzer {
   }
 
   /** Returns an RGB image, or null if neither OpenCV nor Pillow can read the file. */
-  static loadImage(cv: OpenCV, file: Uint8Array, verbose: boolean): ImageArray | null {
+  static async loadImage(
+    cv: OpenCV, file: Uint8Array, verbose: boolean, extension?: string,
+  ): Promise<ImageArray | null> {
     const start = performance.now();
     let image: ImageArray;
     const decoded = cv.imdecode(file, IMREAD_COLOR) as ImageArray | null;
     if (decoded !== null) {
       image = cv.cvtColor(decoded, COLOR_BGR2RGB);
     } else {
-      // For formats that OpenCV cannot read. HEIC needs a registered Pillow plugin.
+      // For formats that OpenCV cannot read. The async opener loads the HEIF module when it is needed.
       try {
-        image = openImage(file).convert("RGB").toArray() as ImageArray;
+        image = (await openImageAsync(file, extension === undefined ? {} : { extension })).convert("RGB").toArray() as ImageArray;
       } catch (error) {
         if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError) return null;
         throw error;
@@ -266,9 +271,10 @@ export class ColorAnalyzer {
 }
 
 /** The part of the result that the API uses. See `ColorAnalyzer.analyze`. */
-export function analyzeRecommendedColors(
-  cv: OpenCV, file: Uint8Array | null, targetWidthMm = 60.0,
-): RecommendedColors {
-  const { recommended, max_safe, unique_colors, complexity_score } = ColorAnalyzer.analyze(cv, file, targetWidthMm);
+export async function analyzeRecommendedColors(
+  cv: OpenCV, file: Uint8Array | null, targetWidthMm = 60.0, extension?: string,
+): Promise<RecommendedColors> {
+  const { recommended, max_safe, unique_colors, complexity_score } =
+    await ColorAnalyzer.analyze(cv, file, targetWidthMm, true, extension);
   return { recommended, max_safe, unique_colors, complexity_score };
 }

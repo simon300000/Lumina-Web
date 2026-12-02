@@ -97,14 +97,14 @@ async function digest({ data, height, width, channels }: ImageArray) {
 let logs: [string, string][] = [];
 
 async function outcome(
-  cv: OpenCV, file: Uint8Array | null, width: number, image?: ImageArray, verbose = true,
+  cv: OpenCV, file: Uint8Array | null, width: number, image?: ImageArray, verbose = true, extension?: string,
 ): Promise<Outcome> {
   const steps: Record<string, unknown> = {};
   let resized: ImageArray | undefined;
   // Records the result of each step, as the generator does.
   class Recorder extends ColorAnalyzer {
-    static override loadImage(...args: Parameters<typeof ColorAnalyzer.loadImage>) {
-      return image ?? super.loadImage(...args);
+    static override async loadImage(...args: Parameters<typeof ColorAnalyzer.loadImage>) {
+      return image ?? (await super.loadImage(...args));
     }
     static override resizeForAnalysis(...args: Parameters<typeof ColorAnalyzer.resizeForAnalysis>) {
       return (resized = super.resizeForAnalysis(...args));
@@ -126,7 +126,7 @@ async function outcome(
   const before = image && (await digest(image)).sha256;
   let result: Pick<Outcome, "value" | "error">;
   try {
-    result = { value: { ...Recorder.analyze(cv, file, width, verbose) } };
+    result = { value: { ...(await Recorder.analyze(cv, file, width, verbose, extension)) } };
   } catch (error) {
     result = { error: [serializeError(error).registered, (error as Error).message] };
   }
@@ -151,15 +151,16 @@ export async function run(fixture: AnalyzerFixture, common: Record<string, Uint8
   const files: unknown[] = [];
   for (const { name, data, width } of fixture.files) {
     const bytes = data === undefined ? common[name]! : Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
-    files.push({ name, ...(data === undefined ? {} : { data }), width, ...(await outcome(cv, bytes, width)) });
+    const extension = name.includes(".") ? name.slice(name.lastIndexOf(".")) : undefined;
+    files.push({ name, ...(data === undefined ? {} : { data }), width, ...(await outcome(cv, bytes, width, undefined, true, extension)) });
   }
-  const missing = { ...ColorAnalyzer.analyze(cv, null) };
+  const missing = { ...(await ColorAnalyzer.analyze(cv, null)) };
   const { ratios } = fixture.scores;
   const range = (n: number, call: (v: number) => unknown) => Array.from({ length: n }, (_, v) => call(v));
   return {
     formulas,
     files,
-    missing: { default: missing, missing_file: missing, dict: analyzeRecommendedColors(cv, null) },
+    missing: { default: missing, missing_file: missing, dict: await analyzeRecommendedColors(cv, null) },
     quiet: await outcome(cv, common["gray8.png"]!, 60, undefined, false),
     scores: {
       ratios,

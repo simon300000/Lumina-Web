@@ -4,6 +4,7 @@
 //
 // `_delta_hue()` and `_weighted_distance()` are not ported, because nothing calls them.
 import { getLogger } from "../api/structured_logging";
+import { atan2 } from "../lib/atan2";
 import { fma } from "../lib/fma";
 import { KDTree } from "../lib/kdtree";
 import { pyRound } from "../lib/py_builtins";
@@ -124,15 +125,16 @@ export class HueAwareColorMatcher {
   /**
    * Converts flat Lab values to lightness, chroma and hue in degrees (0 to 360).
    *
-   * Math.atan2() depends on the browser and can differ from NumPy in the last digit. With integer a and b, this
-   * can only change `hue difference < 45`, for differences of exactly 45 degrees.
+   * atan2() is correctly rounded, so it is the same in every browser. Upstream's atan2 (macOS libm) is not, so a
+   * last digit can still differ. With integer a and b, that can only change `hue difference < 45`, for
+   * differences of exactly 45 degrees.
    */
   static labToLch(lab: Float64Array): Float64Array {
     const lch = new Float64Array(lab.length);
     for (let i = 0; i < lab.length; i += 3) {
       const a = lab[i + 1]! - 128.0;
       const b = lab[i + 2]! - 128.0;
-      let hue = (Math.atan2(b, a) * (180.0 / Math.PI)) % 360;
+      let hue = (atan2(b, a) * (180.0 / Math.PI)) % 360;
       if (hue < 0) hue += 360;
       lch[i] = lab[i]!;
       lch[i + 1] = Math.sqrt(a * a + b * b);
