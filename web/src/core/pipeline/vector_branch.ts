@@ -52,6 +52,7 @@ import {
 } from "../vector_engine/processor.ts";
 import { buildPreviewCache } from "../vector_engine/preview_cache.ts";
 import { applyRecipeOverridesToAnalysis } from "../vector_engine/recipe_overrides.ts";
+import { applyMatchedRgbOverridesToAnalysis } from "../vector_engine/matched_rgb_overrides.ts";
 import { loadRecipeOverrideMasks } from "../recipe_override_masks.ts";
 import { type Bounds as Bounds3, Scene, Trimesh } from "../../lib/trimesh.ts";
 import { applyTransform } from "../../lib/trimesh_ops.ts";
@@ -69,7 +70,7 @@ import { type PipelineContext, type PipelineEnvironment, setVectorBranches } fro
 import { run as runP06 } from "./p06_bed_rendering.ts";
 import { extractColorPalette } from "./pipeline_utils.ts";
 import { toImage } from "./pipeline_context.ts";
-import type { NpyArray } from "../../lib/npy.ts";
+import { type NpyArray, loadNpy } from "../../lib/npy.ts";
 import type { ImageArray } from "../../lib/types.ts";
 
 const log = getLogger("core.pipeline.vector_branch");
@@ -782,7 +783,62 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       throw new CachedPreviewAnalysisError("Required vector preview analysis artifacts are incomplete");
     }
     if (truthy(ctx.matched_rgb_path) && truthy(ctx.mask_solid_path) && editProjectionMode !== "recipe_masks") {
-      throw new VectorNotPortedError("apply_matched_rgb_overrides_to_analysis (region edits) is not ported yet");
+      const matchedRgbOverrideStarted = performance.now();
+      // np.load(path, allow_pickle=False, mmap_mode="r"); the mask is coerced to bool by the projection itself.
+      const loadArray = async (path: unknown): Promise<NpyArray | null> =>
+        truthy(path) ? loadNpy(await readFileBytes(String(path))) : null;
+      try {
+        const cachedMatchedRgb = await loadArray(ctx.matched_rgb_path);
+        const cachedMaskSolid = await loadArray(ctx.mask_solid_path);
+        const cachedMaterialMatrix = await loadArray(ctx.material_matrix_path);
+        const cachedHeightIdentityRgb = await loadArray(ctx.height_identity_rgb_path);
+        const cachedOriginalMatchedRgb = await loadArray(ctx.original_matched_rgb_path);
+        const cachedOriginalMaterialMatrix = await loadArray(ctx.original_material_matrix_path);
+        if (editProjectionSourceShape !== null && (cachedOriginalMatchedRgb === null || cachedOriginalMaterialMatrix === null)) {
+          throw new CachedPreviewAnalysisError("Required vector pristine edit artifacts are incomplete");
+        }
+        const rewritten = applyMatchedRgbOverridesToAnalysis(cv, analysis, {
+          matchedRgb: cachedMatchedRgb, originalMatchedRgb: cachedOriginalMatchedRgb,
+          heightIdentityRgb: cachedHeightIdentityRgb, materialMatrix: cachedMaterialMatrix,
+          originalMaterialMatrix: cachedOriginalMaterialMatrix, maskSolid: cachedMaskSolid,
+          imgProcessor: processor.img_processor, pixelsPerMm: 10.0, sourceGridShape: editProjectionSourceShape,
+          strict: cachedAnalysisRequired,
+          preferCachedMaterialState: Boolean(ctx.material_dynamic_layer_count_enabled ?? false)
+            && String(ctx.material_source || "lut") === "material_archive",
+        });
+        const metrics = analysis.matched_rgb_override_metrics;
+        if (metrics !== null && typeof metrics === "object") {
+          ctx.matched_rgb_override_metrics = { ...metrics };
+          const metricTypes: [string, "int" | "float"][] = [
+            ["component_count", "int"], ["full_canvas_pixel_work", "int"], ["roi_pixel_work", "int"],
+            ["max_roi_pixels", "int"], ["effective_pixel_count", "int"], ["pixel_work_reduction_ratio", "float"],
+          ];
+          for (const [name, type] of metricTypes) {
+            const value = metrics[name];
+            if (value === null || value === undefined) continue;
+            vectorTiming[`matched_rgb_override_${name}`] = type === "int" ? Math.trunc(Number(value)) : Number(value);
+          }
+        }
+        if (rewritten) {
+          log.info("Vector matched RGB overrides applied", {
+            event: "vector_matched_rgb_overrides_applied", shapes_rewritten: rewritten,
+            matched_rgb_path: String(ctx.matched_rgb_path), height_identity_rgb_path: String(ctx.height_identity_rgb_path || ""),
+            mask_solid_path: String(ctx.mask_solid_path),
+          });
+        }
+      } catch (error) {
+        if (!isCoordinatorHandledError(error)) throw error;
+        if (cachedAnalysisRequired) {
+          throw new CachedPreviewAnalysisError("Required vector preview analysis could not be projected");
+        }
+        log.warning("Failed to apply vector matched RGB overrides", {
+          event: "vector_matched_rgb_overrides_failed", error_type: (error as Error).name,
+          error_message: (error as Error).message, matched_rgb_path: String(ctx.matched_rgb_path),
+          height_identity_rgb_path: String(ctx.height_identity_rgb_path || ""), mask_solid_path: String(ctx.mask_solid_path),
+        });
+      } finally {
+        vectorTiming.matched_rgb_override_s = (performance.now() - matchedRgbOverrideStarted) / 1000;
+      }
     }
     // 1a. Per-region recipe overrides (custom recipe dialog and appended layers) before meshing.
     if (truthy(recipeOverrides) && truthy(ctx.recipe_override_masks_path)) {
