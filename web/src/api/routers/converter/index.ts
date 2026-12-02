@@ -2,7 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) api/routers/converter/__init__.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// Sub-routers in the original order. Only the ported ones are included so far; puzzle, replace,
+// Sub-routers in the original order. Only the ported ones are included so far; replace,
 // similar_recipes and model_surface are added by their ports, in this order:
 // preview, generate, gradient_groups, puzzle, replace, similar_recipes, cleanup, color_card, model_surface,
 // export_materials.
@@ -12,6 +12,7 @@ import { router as colorCardRouter } from "./color_card";
 import { router as exportMaterialsRouter } from "./export_materials";
 import { router as generateRouter } from "./generate";
 import { router as gradientGroupsRouter } from "./gradient_groups";
+import { router as puzzleRouter } from "./puzzle";
 import { router as previewRouter } from "./preview";
 import { router as replaceRouter } from "./replace";
 
@@ -19,6 +20,7 @@ export const router = new APIRouter("/api/convert");
 router.include(previewRouter);
 router.include(generateRouter);
 router.include(gradientGroupsRouter);
+router.include(puzzleRouter);
 router.include(cleanupRouter);
 router.include(colorCardRouter);
 router.include(exportMaterialsRouter);
