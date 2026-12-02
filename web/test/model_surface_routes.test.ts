@@ -222,7 +222,8 @@ async function runFlow(): Promise<{ actual: Record<string, Json>; summary: Json 
   });
   const sessionId = ids.sessions.at(-1)!;
   await waitForGlbJobs();
-  const session = sessionStore.get(sessionId)!;
+  const session = sessionStore.get(sessionId);
+  if (session === null) throw new Error(`no session: ${JSON.stringify(actual.preview_ok).slice(0, 2000)}`);
   actual.session_surface = norm(Object.fromEntries([
     "surface_overlay_enabled", "surface_model_file_id", "surface_selection", "surface_footprint",
     "surface_placement", "surface_model_transform", "surface_target_width_mm", "surface_target_height_mm",
