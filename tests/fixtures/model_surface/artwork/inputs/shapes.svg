@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30mm" height="18mm" viewBox="0 0 30 18">
+  <rect x="0" y="0" width="30" height="18" fill="#f0e0c0"/>
+  <path fill-rule="evenodd" fill="#204080" d="M3 3H14V15H3Z M6 6H11V12H6Z"/>
+  <ellipse cx="21" cy="9" rx="6" ry="4.5" fill="#c03030"/>
+  <polygon points="16,2 28,3 24,16" fill="#30a050" fill-opacity="1"/>
+</svg>

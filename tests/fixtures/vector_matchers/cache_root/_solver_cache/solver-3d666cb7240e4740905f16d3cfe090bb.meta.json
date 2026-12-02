@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.0",
+  "color_precision": "continuous_lab",
+  "cache_id": "3d666cb7240e4740905f16d3cfe090bb",
+  "solver_version": "continuous-lab-v2",
+  "canonical_materials": [
+    {
+      "directory_name": "PLA Red",
+      "name": "PLA Red",
+      "E": [
+        0.8,
+        0.2,
+        0.1
+      ],
+      "k": [
+        2.0,
+        4.0,
+        6.0
+      ],
+      "C0_white": [
+        0.9,
+        0.85,
+        0.8
+      ]
+    },
+    {
+      "directory_name": "Brand/PLA Blue",
+      "name": "Brand/PLA Blue",
+      "E": [
+        0.05,
+        0.1,
+        0.7
+      ],
+      "k": [
+        2.0,
+        4.0,
+        6.0
+      ],
+      "C0_white": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "directory_name": "PLA White",
+      "name": "PLA 白",
+      "E": [
+        0.95,
+        0.94,
+        0.93
+      ],
+      "k": [
+        2.0,
+        4.0,
+        6.0
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    }
+  ],
+  "layer_count": 5,
+  "layer_height_mm": 0.08,
+  "substrate": "white",
+  "grid_resolution": 64,
+  "total_combinations": 243,
+  "valid_cell_count": 243,
+  "total_cell_count": 262144,
+  "mean_delta_e": 1.648908257484436,
+  "max_delta_e": 2.7796452045440674,
+  "build_time_seconds": 0.1390540599822998,
+  "built_at": "2026-12-02T05:21:46Z",
+  "uniform_recipe_count": 3
+}

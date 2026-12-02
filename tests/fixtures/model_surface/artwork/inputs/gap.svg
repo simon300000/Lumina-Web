@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <rect width="20" height="20" fill="#0080ff"/>
+  <path d="M2 6H18" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <path class="qq3d-gap-filler" fill="none" stroke="#ff0000"
+        stroke-width="2" vector-effect="non-scaling-stroke" d="M2 18H18"/>
+</svg>
