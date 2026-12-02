@@ -7,8 +7,13 @@
 // Differences from the server version: the generators run in a compute task (`calibration.generate`,
 // api/workers/calibration_workers.ts), which also encodes the preview PNGs. Generated files are engine storage
 // files registered under upstream's file names. The export owner id uses the engine's request id.
+import { paletteEntry } from "../../config/lut_metadata";
 import { CoreError, CoreValidationError } from "../../core/errors";
-import { NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
+import type { SingleStageKitResult } from "../../core/single_stage/kit";
+import { OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
+import { Image } from "../../lib/pillow_image";
+import { initImageCodec } from "../../lib/pillow_open";
+import { encodePng } from "../../lib/pillow_png";
 import { HTTPException } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import { removeFile } from "../../engine/storage";
@@ -207,7 +212,7 @@ router.post("/generate", { body: CalibrationGenerateRequest, response: Calibrati
 /** Generate a ChromaPrint3D-compatible single-stage kit. */
 router.post("/generate-single-stage-kit", {
   body: SingleStageKitGenerateRequest, response: SingleStageKitResponse,
-}, async ({ body: request }) => {
+}, async ({ body: request, request: httpRequest }) => {
   await validateExportDeviceSelection({
     printerId: request.printer_id,
     slicer: request.slicer,
@@ -216,13 +221,77 @@ router.post("/generate-single-stage-kit", {
     buildPlateId: request.build_plate_id,
     custom3mfTemplateId: request.custom_3mf_template_id,
   });
+  let result: SingleStageKitResult;
   try {
-    throw new NotImplementedError(
-      "POST /api/calibration/generate-single-stage-kit needs generateSingleStageKit of core/single_stage/kit.ts " +
-      "(calibration-kit), which is not merged yet",
-    );
+    const palette = request.palette.map((entry) => paletteEntry({
+      color: entry.color, material: entry.material, hex_color: entry.hex_color, color_name: entry.color_name,
+    }));
+    // generate_single_stage_kit runs in the compute task single_stage.kit (core/single_stage/kit.ts).
+    result = await workerPool.submit("single_stage.kit", {
+      palette,
+      substrate_id: request.substrate_id,
+      substrate_display_name: request.substrate_display_name,
+      material_default: request.material_default,
+      layer_height_mm: request.layer_height_mm,
+      printer_id: request.printer_id,
+      slicer: request.slicer,
+      nozzle_size: request.nozzle_size,
+      device_profile_id: request.device_profile_id,
+      build_plate_id: request.build_plate_id,
+    }, { signal: httpRequest.signal });
   } catch (e) {
-    if (e instanceof NotImplementedError) throw new HTTPException(501, e.message);
+    if (e instanceof CoreValidationError) throw toHttpException(e, "Single-stage kit generation");
+    if (isError(e, CORE_ERRORS)) {
+      handleCoreError(e, "Single-stage kit generation", SINGLE_STAGE_KIT_GENERATION_FAILED_DETAIL);
+    }
     throw e;
   }
+
+  const sid = newStatelessExportSid("single-stage-kit", httpRequest.headers.get("x-request-id"));
+  let kitId: string | null = null;
+  let manifestId: string | null = null;
+  try {
+    kitId = await fileRegistry.registerPath(sid, result.zip_path, result.zip_filename, {
+      ttlSeconds: STATELESS_EXPORT_TTL_SECONDS,
+    });
+    manifestId = await fileRegistry.registerPath(sid, result.manifest_path, result.manifest_filename, {
+      ttlSeconds: STATELESS_EXPORT_TTL_SECONDS,
+    });
+  } catch (e) {
+    if (!isError(e, REGISTRATION_ERRORS)) throw e;
+    await rollbackStatelessExportRegistration(fileRegistry, [kitId, manifestId], [result.zip_path, result.manifest_path]);
+    handleOutputPreparationError(e, "Single-stage kit output registration", SINGLE_STAGE_KIT_OUTPUT_PREPARATION_FAILED_DETAIL);
+  }
+
+  let previewId: string | null = null;
+  try {
+    await initImageCodec();
+    previewId = await fileRegistry.registerBytes(
+      sid, encodePng(Image.fromArray(result.preview_image)), "single_stage_preview.png",
+      { ttlSeconds: STATELESS_EXPORT_TTL_SECONDS },
+    );
+  } catch (e) {
+    if (!isError(e, REGISTRATION_ERRORS)) throw e;
+    await rollbackStatelessExportRegistration(fileRegistry, [previewId], []);
+    previewId = null;
+    logOptionalPreviewRegistrationFailure(e, "Single-stage kit preview registration", [kitId, manifestId]);
+  }
+  log.info("Single-stage calibration kit generated", {
+    event: "calibration_generate_single_stage_kit_done",
+    kit_id: kitId,
+    manifest_id: manifestId,
+    preview_id: previewId,
+    palette_size: request.palette.length,
+    substrate_id: request.substrate_id,
+    layer_height_mm: request.layer_height_mm,
+    jobs_count: result.jobs.length,
+  });
+  return SingleStageKitResponse.create({
+    status: "ok",
+    message: result.message,
+    kit_download_url: `/api/files/${kitId}`,
+    preview_url: previewId ? `/api/files/${previewId}` : null,
+    manifest_url: `/api/files/${manifestId}`,
+    jobs: result.jobs as never,
+  });
 });

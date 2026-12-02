@@ -10,8 +10,7 @@
 //   PNG files and members by decoded mode, size and pixel SHA-256;
 // - Stats.increment calls; the number of registered files after the request.
 // UUIDs inside the 3MF files are the fixed sequence of threemf_common (restarted per request); the clock is
-// 2026-01-02 03:04:05. The single-stage kit itself (core/single_stage/kit.ts) is not merged yet: its success case
-// is a todo, and the route answers 501 until then.
+// 2026-01-02 03:04:05. The kit itself (core/single_stage/kit.ts) is compared in single_stage_kit.test.ts.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -122,15 +121,6 @@ afterAll(() => {
 
 describe("calibration routes match upstream", () => {
   for (const item of reference.cases) {
-    if (item.name === "kit_two_colors") {
-      it.todo(`${item.name}: needs generateSingleStageKit (core/single_stage/kit.ts, calibration-kit)`);
-      it(`${item.name}: answers 501 until core/single_stage/kit.ts is merged`, async () => {
-        const answer = await send(item);
-        expect(answer.status).toBe(501);
-        expect(answer.body.detail).toContain("core/single_stage/kit.ts");
-      });
-      continue;
-    }
     it(item.name, async () => {
       statsCalls.length = 0;
       await fileRegistry.clearAll();

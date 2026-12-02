@@ -9,7 +9,7 @@
 //   files of a kit). UUIDs and the timestamp differ in content but not in length;
 // - the preview and layer files are PNGs with the reference mode and size;
 // - /api/system/stats counts the calibrations of the reference;
-// - the single-stage kit route checks its request (422) and answers 501 until core/single_stage/kit.ts is merged.
+// - the single-stage kit route checks its request (422) and gives the reference kit structure, manifest and preview.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_DIR } from "./fixtures";
@@ -79,7 +79,8 @@ function expectedEntries(description: any): unknown[] {
     name: withoutTime(entry.name),
     ...(entry.method === undefined ? {} : { method: entry.method }),
     ...(entry.size === undefined ? {} : { size: entry.size }),
-    ...(entry.package ? { inner: describe(entry.package.entries) } : {}),
+    // Only stored 3MF members can be read without inflating them in the page.
+    ...(entry.package && entry.method === 0 ? { inner: describe(entry.package.entries) } : {}),
   }));
   return describe(description.zip ?? description.package.entries);
 }
@@ -139,7 +140,26 @@ test("request checks of both calibration routes", async ({ page, site }) => {
     expect(answer.status, name).toBe(item.status);
     expect(JSON.parse(answer.text), name).toEqual(item.response);
   }
-  const kit = await api(page, "POST", "/api/calibration/generate-single-stage-kit", referenceCase("kit_two_colors").body);
-  expect(kit.status).toBe(501);
-  expect(JSON.parse(kit.text).detail).toContain("core/single_stage/kit.ts");
+});
+
+test("single-stage kit: generate and download the kit, manifest and preview", async ({ page, site }) => {
+  test.setTimeout(300_000);
+  const item = referenceCase("kit_two_colors");
+  await openApp(page, site);
+  const answer = await api(page, "POST", item.path, item.body);
+  expect(answer.status, answer.text).toBe(200);
+  const body = JSON.parse(answer.text);
+  expect(body.message).toBe(item.response.message);
+  expect(body.jobs).toEqual(item.response.jobs);
+  const kit = await fetchFile(page, body.kit_download_url);
+  expect(kit.status).toBe(200);
+  expect(withoutTime(kit.filename ?? "")).toBe(withoutTime(item.files.kit_download_url.filename));
+  const expected = expectedEntries(item.files.kit_download_url);
+  expect(actualEntries(kit.entries ?? [], expected)).toEqual(expected);
+  const manifest = await api(page, "GET", body.manifest_url);
+  expect(manifest.status).toBe(200);
+  expect(new TextEncoder().encode(manifest.text).length).toBe(item.files.manifest_url.size);
+  const preview = await fetchFile(page, body.preview_url);
+  expect(preview.filename).toBe(item.files.preview_url.filename);
+  expect(preview.png).toEqual(item.files.preview_url.png.slice(0, 3));
 });
