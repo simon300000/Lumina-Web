@@ -10,14 +10,29 @@
 // - The LUT data is input that upstream loaded (tools/oracle/gen_rasterpipe_lut_data.py), because loading
 //   LUT files is another port. That also means the processor gets data that was loaded with the same
 //   settings.
-// - Not tested here: hifi_max8_hue (hue matching) and hifi_model_package (predictive matching) need lutcore;
+// - hifi_max8_hue (hue matching) was moved to the compared cases once lutcore's hue matcher was in main.
+// - Not tested here: hifi_model_package (predictive matching) needs predictive_lut of lutcore;
 //   hifi_svg_shapes needs svg_rasterizer; hifi_large is not in Git. They must throw NotImplementedError
 //   until they are ported, and are not supported until then. The rest of S02 (reuse of the preview and the
 //   material archive) is not ported either.
 // Reference data must not be changed to make a test pass.
 import { readFileSync } from "node:fs";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { LuminaImageProcessor, type LutData } from "../../src/core/image_processing.ts";
+
+/** Every output of applyBilateralFilter, so that it can be compared byte for byte (not only after the median). */
+const bilateralOutputs = vi.hoisted(() => [] as { data: ArrayLike<number> }[]);
+vi.mock("../../src/core/pipeline/processing_ops/bilateral_filter.ts", async (importOriginal) => {
+  const original = await importOriginal<typeof import("../../src/core/pipeline/processing_ops/bilateral_filter.ts")>();
+  return {
+    ...original,
+    applyBilateralFilter: (...args: Parameters<typeof original.applyBilateralFilter>) => {
+      const result = original.applyBilateralFilter(...args);
+      bilateralOutputs.push(result);
+      return result;
+    },
+  };
+});
 import { NotImplementedError } from "../../src/engine/errors.ts";
 import { KDTree } from "../../src/lib/kdtree.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
@@ -33,11 +48,11 @@ await initImageCodec();
 
 const PORTED = [
   "hifi_bw_outline_loop", "hifi_cmyw4_alpha_single", "hifi_cmyw6_photo", "hifi_ext5_alpha",
-  "hifi_fully_transparent", "hifi_keyed_no_cleanup", "hifi_merged_constrained", "hifi_rybw4_photo",
-  "hifi_rybw6_dynamic_range", "pixel_bw_single", "pixel_cmyw4_remap", "pixel_ext5_one_pixel",
+  "hifi_fully_transparent", "hifi_keyed_no_cleanup", "hifi_max8_hue", "hifi_merged_constrained",
+  "hifi_rybw4_photo", "hifi_rybw6_dynamic_range", "pixel_bw_single", "pixel_cmyw4_remap", "pixel_ext5_one_pixel",
   "pixel_max8_coating", "pixel_rybw4", "pixel_rybw6_photo",
 ];
-const NOT_PORTED = ["hifi_max8_hue", "hifi_model_package", "hifi_svg_shapes"];
+const NOT_PORTED = ["hifi_model_package", "hifi_svg_shapes"];
 
 function processor(name: string): LuminaImageProcessor {
   const c = lutData[name];
@@ -95,6 +110,7 @@ describe("the saved steps of the raster cases", () => {
       expectedResize.blur_kernel, expectedResize.smooth_sigma,
     ]);
 
+    bilateralOutputs.length = 0;
     const result = await p.processImage(image, args.target_width_mm, args.modeling_mode, args.quantize_colors,
       args.blur_kernel, args.smooth_sigma);
     const s02 = saved(steps.find((s: any) => s.step === "S02").changed);
@@ -107,6 +123,10 @@ describe("the saved steps of the raster cases", () => {
     expect(result.lut_match_info).toEqual(s02.lut_match_info);
     expect(result.debug_data ?? null).toEqual(s02.debug_data);
     if (args.modeling_mode === "high-fidelity") {
+      const bilateral = saved(values("op:apply_bilateral_filter")).rgb;
+      expect(bilateral.dtype).toBe("uint8");
+      expect(bilateralOutputs).toHaveLength(1);
+      expect(Array.from(bilateralOutputs[0].data, Number)).toEqual(Array.from(bilateral.data, Number));
       expect(result.debug_data!.bilateral_filtered.data).toEqual(saved(values("op:apply_median_filter")).rgb.data);
       expect(result.quantized_image.data).toEqual(saved(values("op:kmeans_quantize")).rgb.data);
       expect(p.lastUniqueColors).toBe(saved(values("op:_unique_rgb_rows_fast")).unique_colors.shape[0]);

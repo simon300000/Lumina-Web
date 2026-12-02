@@ -40,6 +40,7 @@ const tasks = {
     const results = await context.map("e2e.add", payloads, (item) => [item.a.buffer as ArrayBuffer]);
     return { threads: context.threads, values: results.map((result) => result[0]) };
   },
+  "e2e.raster": async () => (await import("./e2e_raster")).runRaster,
   /** Reads a cached file and then keeps its Worker busy, so that the next task needs another Worker. */
   "e2e.fetch": async () => async (payload: { id: string; ms: number }) => {
     const response = await fetch(`${siteFileUrl("data/machine_registry/registry.json")}?id=${payload.id}`);
@@ -56,8 +57,15 @@ const tasks = {
     context.map("e2e.fetch", payload.ids.map((id) => ({ id, ms: payload.ms }))),
   /** Like Emscripten when a thread cannot start: it throws again in `onerror` and never finishes loading. */
   "e2e.threadFailure": async () => async (
-    payload: { kind: "missing" | "missing-late" | "throw" | "messageerror" | "repeated" | "silent" | "terminated" },
+    payload: {
+      kind: "missing" | "missing-late" | "throw" | "messageerror" | "repeated" | "silent" | "terminated";
+      /** Start more threads with the same problem at the same time, like a module with a thread pool. */
+      count?: number;
+    },
   ): Promise<string> => {
+    for (let index = 1; index < (payload.count ?? 1); index++) {
+      if (payload.kind === "missing") new Worker("/wasm/missing/missing.js", { type: "module" });
+    }
     const url = payload.kind.startsWith("missing") ? "/wasm/missing/missing.js"
       : URL.createObjectURL(new Blob(
         [payload.kind === "throw" ? 'throw new Error("thread failed")' : ""], { type: "text/javascript" },
@@ -150,6 +158,23 @@ const tasks = {
     const results = await context.map("e2e.workerId", indices, () => [], payload.maxWorkers);
     return { order: results.map(({ index }) => index), workers: results.map(({ worker }) => worker) };
   },
+  /**
+   * Like svg-core: load a module, then start `count` threads from the same script. Emscripten throws in
+   * `onerror`. The threads are stopped after `ms`.
+   */
+  "e2e.moduleThreads": async () => async (payload: { count: number; ms: number }): Promise<string> => {
+    await loadWasm("e2e_other");
+    const threads = Array.from({ length: payload.count }, () => {
+      const thread = new Worker(siteFileUrl("wasm/e2e_other/e2e_other.js"), { type: "module" });
+      thread.onerror = (event) => {
+        throw event;
+      };
+      return thread;
+    });
+    await new Promise((resolve) => setTimeout(resolve, payload.ms));
+    for (const thread of threads) thread.terminate();
+    return "done";
+  },
   "e2e.geos": async () => (await import("./e2e_geos")).runGeosCheck,
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {
@@ -157,6 +182,41 @@ const tasks = {
     writer.write(new Uint8Array(payload.bytes));
     await new Promise(() => undefined);
     return writer.path;
+  },
+  /** Counts several times at once. `abort` makes each transaction fail after its write. */
+  "e2e.stats": async () => {
+    const { Stats } = await import("../utils/stats");
+    return async (payload: { key: string; count: number; abort?: boolean }) => {
+      const prototype = IDBObjectStore.prototype;
+      const put = prototype.put;
+      if (payload.abort) {
+        prototype.put = function (this: IDBObjectStore, ...args: Parameters<typeof put>) {
+          const request = put.apply(this, args);
+          this.transaction.abort();
+          return request;
+        };
+      }
+      try {
+        const values = await Promise.all(Array.from({ length: payload.count }, () => Stats.increment(payload.key)));
+        // Each Worker has its own time origin. It tells the Workers apart.
+        return { values, script: globalThis.location?.href ?? "", started: performance.timeOrigin };
+      } finally {
+        prototype.put = put;
+      }
+    };
+  },
+  /** The same from helper Workers. */
+  "e2e.statsMap": async () => async (
+    payload: { key: string; count: number; parts: number },
+    context: TaskContext,
+  ): Promise<{ threads: number; values: number[]; scripts: string[] }> => {
+    const parts = Array.from({ length: payload.parts }, () => ({ key: payload.key, count: payload.count }));
+    const results = await context.map("e2e.stats", parts);
+    return {
+      threads: context.threads,
+      values: results.flatMap((result) => result.values),
+      scripts: results.map((result) => result.script),
+    };
   },
 };
 

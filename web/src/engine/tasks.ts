@@ -45,6 +45,9 @@ export interface TaskContext {
  *   "vectorizer.run": async () => (await import("../api/workers/vectorizer_worker")).workerVectorize,
  */
 export const TASKS = {
+  "feedback.archive": async () => (await import("../api/workers/feedback_worker")).writeArchive,
+  "feedback.hash": async () => (await import("../api/workers/feedback_worker")).hashFiles,
+  "feedback.proof_of_work": async () => (await import("../api/workers/feedback_worker")).solveProofOfWork,
   ...e2eTasks,
   "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
   "converter.preview": async () => (await import("../api/workers/converter_workers")).workerGeneratePreview,
@@ -52,6 +55,7 @@ export const TASKS = {
   "converter.preview_glb": async () => (await import("../api/workers/converter_workers")).workerBuildPreviewGlb,
   "converter.layer_images": async () => (await import("../api/workers/converter_workers")).workerLayerImages,
   "converter.visible_regions": async () => (await import("../api/visible_region_cache")).buildVisibleRegionsWorker,
+  "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
 };
 
 type Tasks = typeof TASKS;

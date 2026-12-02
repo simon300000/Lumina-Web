@@ -13,13 +13,20 @@ import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
 import * as t from "../engine/schema";
 import { cleanupAbandonedFiles } from "../engine/storage";
 import { tryLock } from "../engine/db";
-import { fileRegistry, sessionStore, workerPool } from "./dependencies";
+import { activeRequests, fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { resourceLoadException, toHttpException } from "./errors";
+import { startFeedbackCleanup } from "./feedback_assembler";
 import { serveFile } from "./file_response";
+import { router as contributionsRouter } from "./routers/contributions";
 import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
+import { router as feedbackRouter } from "./routers/feedback";
 import { router as healthRouter } from "./routers/health";
+import { router as resourceActivityRouter } from "./routers/resource_activity";
 import { router as sessionRouter } from "./routers/session";
+import { router as slicerRouter } from "./routers/slicer";
+import { router as systemRouter } from "./routers/system";
+import { startContributionWorker } from "./services/contribution_queue";
 import { router as vectorizerRouter } from "./routers/vectorizer";
 import { type LogExtra, getLogger } from "./structured_logging";
 
@@ -122,8 +129,13 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 /** Routers in upstream's order. Routes are matched from top to bottom. */
 const ROUTERS: APIRouter[] = [
   converterRouter,
+  feedbackRouter,
   healthRouter,
+  contributionsRouter,
+  resourceActivityRouter,
   sessionRouter,
+  slicerRouter,
+  systemRouter,
   vectorizerRouter,
   appRouter,
   ...(__LUMINA_E2E__ ? [createE2eRouter()] : []),
@@ -181,9 +193,15 @@ async function respond(request: EngineRequest, context: LogExtra): Promise<HttpR
 /** Handle one API request. Errors become responses, so this never rejects. */
 export async function handleRequest(request: EngineRequest): Promise<HttpResponse> {
   const requestId = request.headers.get("x-request-id") || crypto.randomUUID().replaceAll("-", "");
-  const response = await respond(request, {
-    request_id: requestId, path: request.path, method: request.method,
-  });
+  // Like `request.state.request_id`.
+  request.headers.set("x-request-id", requestId);
+  activeRequests.add(request);
+  let response: HttpResponse;
+  try {
+    response = await respond(request, { request_id: requestId, path: request.path, method: request.method });
+  } finally {
+    activeRequests.delete(request);
+  }
   response.headers.set("X-Request-ID", requestId);
   return response;
 }
@@ -211,7 +229,7 @@ export async function runCleanupPass(): Promise<void> {
  * Startup tasks of other modules, like the upstream `lifespan` function. They start after the database is
  * ready, must not delay startup, and must catch their own errors.
  */
-const STARTUP_TASKS: (() => void)[] = [];
+const STARTUP_TASKS: (() => void)[] = [startFeedbackCleanup, startContributionWorker];
 
 export function startApp(): void {
   workerPool.start();

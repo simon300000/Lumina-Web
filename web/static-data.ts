@@ -10,6 +10,11 @@ export interface StaticDataEntry {
   to: string;
   /** Only publish files with one of these extensions. */
   extensions?: string[];
+  /**
+   * Only download and cache the files when they are first used, not with the site. They still have a version in
+   * their URL and are checked against their hash.
+   */
+  onDemand?: boolean;
 }
 
 export const STATIC_DATA: StaticDataEntry[] = [
@@ -20,4 +25,7 @@ export const STATIC_DATA: StaticDataEntry[] = [
     extensions: [".png", ".jpg", ".jpeg", ".webp", ".svg"],
   },
   { from: "machine_registry/registry.json", to: "/data/machine_registry/registry.json" },
+  // LUTs: the selected 6-colour stacks (core/calibration.py) and the old preset names (utils/lut_manager.py).
+  { from: "assets/smart_6color_stacks.npy", to: "/data/assets/smart_6color_stacks.npy" },
+  { from: "assets/legacy-lut-migration.json", to: "/data/assets/legacy-lut-migration.json" },
 ];

@@ -1,0 +1,47 @@
+{
+ "generator": "gen_services_system.py",
+ "source": "Lumina-Layers ec3df716 api/routers/{system,slicer}.py run in the oracle sandbox",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "bed_model.json": {
+   "bytes": 1011,
+   "sha256": "2e02f225469b77220d344515acb15c09e57a54fc16899573581801e61ced22f0"
+  },
+  "clear_cache.json": {
+   "bytes": 2621,
+   "sha256": "24f3ef98aba44645afe55d8d57e7dd755a88a3067d57abd431a489d53281ea81"
+  },
+  "clear_cache_full.json": {
+   "bytes": 6773,
+   "sha256": "1f53c848eb898357ada8b37686ba532e625703e0c1ba74ee467c932cfb57db27"
+  },
+  "env.json": {
+   "bytes": 2404,
+   "sha256": "14326df138fe30a7fecd08debdb637b731fe3a0bd95a641fd0f9bbb9ece36132"
+  },
+  "printers.json": {
+   "bytes": 1800227,
+   "sha256": "f99bc9a8379d107a88f44742e90ca4b9c753db664d7ca51b52ca6b168fd537c8"
+  },
+  "settings.json": {
+   "bytes": 167415,
+   "sha256": "bca571584ddd4b99288761740308a99f1fef0671e1a6b66d497995f70a6c4808"
+  },
+  "slicer.json": {
+   "bytes": 11812,
+   "sha256": "92c4b3a57efcb9db0fba7cf3fe6d33ee4a5c42332be2ee51c8bb21dc6efb2894"
+  },
+  "slicers.json": {
+   "bytes": 734,
+   "sha256": "f51d0c6a02dc0e2bfe195a179f90137c3a89aec3e30da82e1be5199263fc4664"
+  },
+  "stats.json": {
+   "bytes": 4584,
+   "sha256": "1d2f696001b07763be9cb461dd33bdbdba2f9daaaa5c8117cd534444250e612a"
+  },
+  "stats_more.json": {
+   "bytes": 15234,
+   "sha256": "a31f5872139d9aa358c8ec31e0098101f7bc4de56c0a16d2a881fcad2616da63"
+  }
+ }
+}

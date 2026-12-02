@@ -1,0 +1,1654 @@
+{
+ "now": 1780243199123,
+ "attachments": [
+  "original.png",
+  "originals.png",
+  "final.3mf",
+  "lut.npy",
+  "lut_1.npy",
+  "materials.zip",
+  "screenshot.png",
+  "source_0000.svg",
+  "source_0001",
+  "session-data.zip",
+  "backend-logs.zip",
+  "other.zip",
+  "materials.zip2"
+ ],
+ "tickets": [
+  {
+   "id": "LUM-202604-00000000",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000000\",\n  \"age\": \"30d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"in_progress\",\n  \"submission\": {\n    \"status\": \"pending\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000001",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000001\",\n  \"age\": \"30d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 1\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000002",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000002\",\n  \"age\": \"30d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"pending\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000003",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000003\",\n  \"age\": \"30d\",\n  \"state\": 3,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"partial_failed\",\n  \"submission\": {\n    \"status\": \"submitted\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000004",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000004\",\n  \"age\": \"30d\",\n  \"state\": 4,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": \"x\"\n}"
+  },
+  {
+   "id": "LUM-202604-00000005",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000005\",\n  \"age\": \"30d_1ms\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"in_progress\",\n  \"submission\": {\n    \"status\": \"pending\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000006",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000006\",\n  \"age\": \"30d_1ms\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 1\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000007",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000007\",\n  \"age\": \"30d_1ms\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"pending\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000008",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000008\",\n  \"age\": \"30d_1ms\",\n  \"state\": 3,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"partial_failed\",\n  \"submission\": {\n    \"status\": \"submitted\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000009",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000009\",\n  \"age\": \"30d_1ms\",\n  \"state\": 4,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": \"x\"\n}"
+  },
+  {
+   "id": "LUM-202604-0000000a",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000000a\",\n  \"age\": \"29d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"in_progress\",\n  \"submission\": {\n    \"status\": \"pending\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000000b",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000000b\",\n  \"age\": \"29d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 1\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000000c",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000000c\",\n  \"age\": \"29d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"pending\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000000d",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000000d\",\n  \"age\": \"29d\",\n  \"state\": 3,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"partial_failed\",\n  \"submission\": {\n    \"status\": \"submitted\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000000e",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000000e\",\n  \"age\": \"29d\",\n  \"state\": 4,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": \"x\"\n}"
+  },
+  {
+   "id": "LUM-202604-0000000f",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000000f\",\n  \"age\": \"1d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"in_progress\",\n  \"submission\": {\n    \"status\": \"pending\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000010",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000010\",\n  \"age\": \"1d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 1\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000011",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000011\",\n  \"age\": \"1d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"pending\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000012",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000012\",\n  \"age\": \"1d\",\n  \"state\": 3,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"partial_failed\",\n  \"submission\": {\n    \"status\": \"submitted\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000013",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000013\",\n  \"age\": \"1d\",\n  \"state\": 4,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": \"x\"\n}"
+  },
+  {
+   "id": "LUM-202604-00000014",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000014\",\n  \"age\": \"10m\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-31T23:49:59.123000+08:00\",\n  \"assembly_status\": \"in_progress\",\n  \"submission\": {\n    \"status\": \"pending\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000015",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000015\",\n  \"age\": \"10m\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-31T23:49:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 1\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000016",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000016\",\n  \"age\": \"10m\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-31T23:49:59.123000+08:00\",\n  \"assembly_status\": \"pending\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000017",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000017\",\n  \"age\": \"10m\",\n  \"state\": 3,\n  \"received_at_cst\": \"2026-05-31T23:49:59.123000+08:00\",\n  \"assembly_status\": \"partial_failed\",\n  \"submission\": {\n    \"status\": \"submitted\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000018",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000018\",\n  \"age\": \"10m\",\n  \"state\": 4,\n  \"received_at_cst\": \"2026-05-31T23:49:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": \"x\"\n}"
+  },
+  {
+   "id": "LUM-202604-00000019",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000019\",\n  \"age\": \"10m_1ms\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"in_progress\",\n  \"submission\": {\n    \"status\": \"pending\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000001a",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000001a\",\n  \"age\": \"10m_1ms\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 1\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000001b",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000001b\",\n  \"age\": \"10m_1ms\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"pending\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000001c",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000001c\",\n  \"age\": \"10m_1ms\",\n  \"state\": 3,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"partial_failed\",\n  \"submission\": {\n    \"status\": \"submitted\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000001d",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000001d\",\n  \"age\": \"10m_1ms\",\n  \"state\": 4,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": \"x\"\n}"
+  },
+  {
+   "id": "LUM-202604-0000001e",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000001e\",\n  \"age\": \"new\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-31T23:59:59.123000+08:00\",\n  \"assembly_status\": \"in_progress\",\n  \"submission\": {\n    \"status\": \"pending\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-0000001f",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-0000001f\",\n  \"age\": \"new\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-31T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 1\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000020",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000020\",\n  \"age\": \"new\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-31T23:59:59.123000+08:00\",\n  \"assembly_status\": \"pending\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000021",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000021\",\n  \"age\": \"new\",\n  \"state\": 3,\n  \"received_at_cst\": \"2026-05-31T23:59:59.123000+08:00\",\n  \"assembly_status\": \"partial_failed\",\n  \"submission\": {\n    \"status\": \"submitted\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000022",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000022\",\n  \"age\": \"new\",\n  \"state\": 4,\n  \"received_at_cst\": \"2026-05-31T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": \"x\"\n}"
+  },
+  {
+   "id": "LUM-202604-00000023",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000023\",\n  \"age\": \"future\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-06-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"in_progress\",\n  \"submission\": {\n    \"status\": \"pending\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000024",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000024\",\n  \"age\": \"future\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-06-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"pending\",\n    \"attempts\": 1\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000025",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000025\",\n  \"age\": \"future\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-06-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"pending\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000026",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000026\",\n  \"age\": \"future\",\n  \"state\": 3,\n  \"received_at_cst\": \"2026-06-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"partial_failed\",\n  \"submission\": {\n    \"status\": \"submitted\"\n  }\n}"
+  },
+  {
+   "id": "LUM-202604-00000027",
+   "text": "{\n  \"ticket_id\": \"LUM-202604-00000027\",\n  \"age\": \"future\",\n  \"state\": 4,\n  \"received_at_cst\": \"2026-06-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": \"x\"\n}"
+  },
+  {
+   "id": "LUM-202603-00000000",
+   "text": "{broken"
+  },
+  {
+   "id": "LUM-202603-00000001",
+   "text": "[]"
+  },
+  {
+   "id": "LUM-202603-00000002",
+   "text": "{}"
+  },
+  {
+   "id": "LUM-202603-00000003",
+   "text": "{\n  \"received_at_cst\": 5\n}"
+  },
+  {
+   "id": "LUM-202603-00000004",
+   "text": "{\n  \"received_at_cst\": \"yesterday\"\n}"
+  },
+  {
+   "id": "LUM-202603-00000005",
+   "text": "{\n  \"received_at_cst\": \"2020-01-01T00:00:00\",\n  \"assembly_status\": \"pending\"\n}"
+  },
+  {
+   "id": "LUM-202603-00000006",
+   "text": "{\n  \"received_at_cst\": \"2020-01-01\"\n}"
+  },
+  {
+   "id": "LUM-202603-00000007",
+   "text": "{\n  \"received_at_cst\": \"2020-01-01T00:00:00Z\"\n}"
+  },
+  {
+   "id": "LUM-202603-00000008",
+   "text": "{\n  \"received_at_cst\": \"2020-01-01 00:00+08:00\",\n  \"assembly_status\": \"in_progress\"\n}"
+  },
+  {
+   "id": "LUM-202603-00000009",
+   "text": "{\n  \"received_at_cst\": \"2026-04-21T23:59:59.123000+08:00\",\n  \"keep\": [\n    1.0,\n    2,\n    \"é\"\n  ],\n  \"assembly_status\": \"in_progress\"\n}"
+  }
+ ],
+ "runs": [
+  {
+   "env": {},
+   "counters": {
+    "interrupted": 12,
+    "pruned": 8
+   },
+   "after": {
+    "LUM-202604-00000000": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000000\",\n  \"age\": \"30d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000001": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000001\",\n  \"age\": \"30d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000002": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000002\",\n  \"age\": \"30d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000003": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000004": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000005": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000005\",\n  \"age\": \"30d_1ms\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000006": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000006\",\n  \"age\": \"30d_1ms\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000007": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000007\",\n  \"age\": \"30d_1ms\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000008": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000009": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000a": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000a\",\n  \"age\": \"29d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000000b": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000b\",\n  \"age\": \"29d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000000c": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000c\",\n  \"age\": \"29d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000000d": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000000e": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000000f": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000f\",\n  \"age\": \"1d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000010": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000010\",\n  \"age\": \"1d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000011": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000011\",\n  \"age\": \"1d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000012": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000013": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000014": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000015": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000016": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000017": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000018": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000019": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000019\",\n  \"age\": \"10m_1ms\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000001a": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000001a\",\n  \"age\": \"10m_1ms\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000001b": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000001b\",\n  \"age\": \"10m_1ms\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000001c": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001d": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001e": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001f": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000020": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000021": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000022": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000023": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000024": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000025": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000026": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000027": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000000": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000001": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000002": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000003": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000004": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000005": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000006": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000007": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202603-00000008": {
+     "ticket": "{\n  \"received_at_cst\": \"2020-01-01 00:00+08:00\",\n  \"assembly_status\": \"interrupted\"\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202603-00000009": {
+     "ticket": "{\n  \"received_at_cst\": \"2026-04-21T23:59:59.123000+08:00\",\n  \"keep\": [\n    1.0,\n    2,\n    \"é\"\n  ],\n  \"assembly_status\": \"interrupted\"\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    }
+   }
+  },
+  {
+   "env": {
+    "LUMINA_FEEDBACK_TICKET_TTL_DAYS": "1"
+   },
+   "counters": {
+    "interrupted": 12,
+    "pruned": 18
+   },
+   "after": {
+    "LUM-202604-00000000": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000000\",\n  \"age\": \"30d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000001": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000001\",\n  \"age\": \"30d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000002": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000002\",\n  \"age\": \"30d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000003": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000004": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000005": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000005\",\n  \"age\": \"30d_1ms\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000006": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000006\",\n  \"age\": \"30d_1ms\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000007": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000007\",\n  \"age\": \"30d_1ms\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000008": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000009": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000a": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000a\",\n  \"age\": \"29d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000b": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000b\",\n  \"age\": \"29d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000c": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000c\",\n  \"age\": \"29d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000d": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000e": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000f": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000f\",\n  \"age\": \"1d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000010": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000010\",\n  \"age\": \"1d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000011": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000011\",\n  \"age\": \"1d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-00000012": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000013": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000014": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000015": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000016": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000017": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000018": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000019": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000019\",\n  \"age\": \"10m_1ms\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000001a": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000001a\",\n  \"age\": \"10m_1ms\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000001b": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000001b\",\n  \"age\": \"10m_1ms\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": []
+    },
+    "LUM-202604-0000001c": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001d": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001e": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001f": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000020": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000021": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000022": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000023": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000024": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000025": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000026": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000027": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000000": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000001": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000002": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000003": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000004": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000005": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000006": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000007": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202603-00000008": {
+     "ticket": "{\n  \"received_at_cst\": \"2020-01-01 00:00+08:00\",\n  \"assembly_status\": \"interrupted\"\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202603-00000009": {
+     "ticket": "{\n  \"received_at_cst\": \"2026-04-21T23:59:59.123000+08:00\",\n  \"keep\": [\n    1.0,\n    2,\n    \"é\"\n  ],\n  \"assembly_status\": \"interrupted\"\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    }
+   }
+  },
+  {
+   "env": {
+    "LUMINA_FEEDBACK_TICKET_TTL_DAYS": "0"
+   },
+   "counters": {
+    "interrupted": 12,
+    "pruned": 33
+   },
+   "after": {
+    "LUM-202604-00000000": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000000\",\n  \"age\": \"30d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000001": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000001\",\n  \"age\": \"30d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000002": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000002\",\n  \"age\": \"30d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-01T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000003": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000004": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000005": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000005\",\n  \"age\": \"30d_1ms\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000006": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000006\",\n  \"age\": \"30d_1ms\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000007": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000007\",\n  \"age\": \"30d_1ms\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-01T23:59:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000008": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000009": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000a": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000a\",\n  \"age\": \"29d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000b": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000b\",\n  \"age\": \"29d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000c": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000c\",\n  \"age\": \"29d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-02T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000d": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000e": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000000f": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000000f\",\n  \"age\": \"1d\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000010": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000010\",\n  \"age\": \"1d\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000011": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000011\",\n  \"age\": \"1d\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-30T23:59:59.123000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000012": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000013": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000014": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000015": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000016": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000017": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000018": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-00000019": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-00000019\",\n  \"age\": \"10m_1ms\",\n  \"state\": 0,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000001a": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000001a\",\n  \"age\": \"10m_1ms\",\n  \"state\": 1,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"done\",\n  \"submission\": {\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"error_type\": \"UploadInterrupted\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000001b": {
+     "ticket": "{\n  \"ticket_id\": \"LUM-202604-0000001b\",\n  \"age\": \"10m_1ms\",\n  \"state\": 2,\n  \"received_at_cst\": \"2026-05-31T23:49:59.122000+08:00\",\n  \"assembly_status\": \"interrupted\",\n  \"submission\": {\n    \"status\": \"failed\"\n  }\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000001c": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000001d": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202604-0000001e": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001f": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000020": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000021": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000022": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000023": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000024": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000025": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000026": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000027": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000000": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000001": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000002": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000003": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000004": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000005": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000006": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000007": {
+     "ticket": null,
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202603-00000008": {
+     "ticket": "{\n  \"received_at_cst\": \"2020-01-01 00:00+08:00\",\n  \"assembly_status\": \"interrupted\"\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    },
+    "LUM-202603-00000009": {
+     "ticket": "{\n  \"received_at_cst\": \"2026-04-21T23:59:59.123000+08:00\",\n  \"keep\": [\n    1.0,\n    2,\n    \"é\"\n  ],\n  \"assembly_status\": \"interrupted\"\n}",
+     "removed": [
+      "backend-logs.zip",
+      "final.3mf",
+      "lut.npy",
+      "materials.zip",
+      "original.png",
+      "screenshot.png",
+      "session-data.zip",
+      "source_0000.svg",
+      "source_0001"
+     ]
+    }
+   }
+  },
+  {
+   "env": {
+    "LUMINA_FEEDBACK_STARTUP_CLEANUP": "False"
+   },
+   "counters": {
+    "interrupted": 0,
+    "pruned": 0
+   },
+   "after": {
+    "LUM-202604-00000000": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000001": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000002": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000003": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000004": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000005": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000006": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000007": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000008": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000009": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000000a": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000000b": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000000c": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000000d": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000000e": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000000f": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000010": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000011": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000012": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000013": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000014": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000015": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000016": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000017": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000018": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000019": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001a": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001b": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001c": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001d": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001e": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-0000001f": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000020": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000021": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000022": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000023": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000024": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000025": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000026": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202604-00000027": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000000": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000001": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000002": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000003": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000004": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000005": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000006": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000007": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000008": {
+     "ticket": null,
+     "removed": []
+    },
+    "LUM-202603-00000009": {
+     "ticket": null,
+     "removed": []
+    }
+   }
+  }
+ ]
+}
