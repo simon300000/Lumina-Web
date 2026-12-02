@@ -22,13 +22,17 @@ import { router as contributionsRouter } from "./routers/contributions";
 import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
 import { router as feedbackRouter } from "./routers/feedback";
+import { router as fiveColorRouter } from "./routers/five_color";
 import { router as healthRouter } from "./routers/health";
 import { router as lutRouter } from "./routers/lut";
 import { router as lutRegistryRouter } from "./routers/lut_registry";
 import { router as materialSyncRouter } from "./routers/material_sync";
+import { router as projectsRouter } from "./routers/projects";
+import { cleanupProjectMaterials } from "./project_resources";
 import { router as resourceActivityRouter } from "./routers/resource_activity";
 import { router as resourcesRouter } from "./routers/resources";
 import { router as sessionRouter } from "./routers/session";
+import { router as singleStageRouter } from "./routers/single_stage";
 import { router as slicerRouter } from "./routers/slicer";
 import { router as systemRouter } from "./routers/system";
 import { startContributionWorker } from "./services/contribution_queue";
@@ -139,7 +143,9 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 /** Routers in upstream's order. Routes are matched from top to bottom. */
 const ROUTERS: APIRouter[] = [
   converterRouter,
+  projectsRouter,
   feedbackRouter,
+  fiveColorRouter,
   healthRouter,
   lutRouter,
   lutRegistryRouter,
@@ -149,6 +155,7 @@ const ROUTERS: APIRouter[] = [
   materialSyncRouter,
   sessionRouter,
   slicerRouter,
+  singleStageRouter,
   systemRouter,
   vectorizerRouter,
   appRouter,
@@ -246,6 +253,9 @@ export async function runCleanupPass(): Promise<void> {
 const STARTUP_TASKS: (() => void)[] = [
   startFeedbackCleanup,
   startContributionWorker,
+  // Project materials of sessions that ended (api/project_resources.ts).
+  () => void cleanupProjectMaterials().catch((error: unknown) =>
+    log.warning("Project material cleanup failed", { event: "project_material_cleanup_failed", error })),
   () => void startMaterialSyncAutoRefreshTasks().catch((error: unknown) =>
     log.error("Material sync auto refresh failed to start", { event: "material_sync_auto_refresh_start_failed", error })),
 ];

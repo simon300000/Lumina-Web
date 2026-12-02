@@ -1,0 +1,40 @@
+[
+ {
+  "input": "{\"b\": 1, \"a\": [1.0, 2.5, -0.0, 1e20, 1e-7], \"\\u00e9\": \"\\u2713\", \"A\": null, \"t\": true}",
+  "output": "eyJBIjpudWxsLCJhIjpbMS4wLDIuNSwtMC4wLDFlKzIwLDFlLTA3XSwiYiI6MSwidCI6dHJ1ZSwiw6kiOiLinJMifQ=="
+ },
+ {
+  "input": "{\"x\": NaN}",
+  "error": "ProjectFormatError",
+  "message": "project JSON is not canonicalizable",
+  "cause": "ValueError"
+ },
+ {
+  "input": "[Infinity]",
+  "error": "ProjectFormatError",
+  "message": "project JSON is not canonicalizable",
+  "cause": "ValueError"
+ },
+ {
+  "input": "{\"big\": 123456789012345678901234567890}",
+  "output": "eyJiaWciOjEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MH0="
+ },
+ {
+  "input": "\"\\ud800\"",
+  "error": "ProjectFormatError",
+  "message": "project JSON is not canonicalizable",
+  "cause": "UnicodeEncodeError"
+ },
+ {
+  "input": "{\"\\ud83d\\ude00\": 1, \"\\uffff\": 2, \"~\": 3}",
+  "output": "eyJ+IjozLCLvv78iOjIsIvCfmIAiOjF9"
+ },
+ {
+  "input": "{\"a\": 1, \"a\": 2}",
+  "output": "eyJhIjoyfQ=="
+ },
+ {
+  "input": "0.30000000000000004",
+  "output": "MC4zMDAwMDAwMDAwMDAwMDAwNA=="
+ }
+]

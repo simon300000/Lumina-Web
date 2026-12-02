@@ -4,7 +4,6 @@
  * "图像转换", choose the LUT, preview, and "生成并下载" a 3MF.
  *
  * Steps that do not work yet are avoided and listed here, so that this test checks the rest of the flow:
- * - "上传后裁剪" is switched off: /api/convert/crop is not ported (ImagePreprocessor).
  * - Error prompts of routes that are not ported yet are closed with "暂不". Only the routes in `NOT_PORTED` may
  *   show one; remove a route there when it works.
  */
@@ -14,8 +13,6 @@ import { REPO_DIR, expect, openApp, test, type Page } from "./fixtures";
 
 /** Routes whose error prompt is expected for now, and who ports them. */
 const NOT_PORTED = [
-  "/api/extractor/gradient-card-materials", // extractor, scheduled by main
-  "/api/convert/selection/", // imageformats
   "core/projects/dependencies is not connected", // POST /api/lut/project-source
 ];
 
@@ -42,11 +39,15 @@ test("an image goes from upload to a downloaded 3MF by clicking", async ({ page,
   await expect(page.getByText("LUT 已保存: Custom - rybw4")).toBeVisible();
 
   await page.getByRole("button", { name: "图像转换" }).click();
-  await page.getByText("上传后裁剪", { exact: true }).click();
-  await expect(page.getByRole("switch", { name: "上传后裁剪" })).not.toBeChecked();
+  // "上传后裁剪" is on by default, so the crop dialog opens after the upload.
+  await expect(page.getByRole("switch", { name: "上传后裁剪" })).toBeChecked();
   await page.getByText("经典 LUT", { exact: true }).click();
   await page.locator("input[type=file]").first()
     .setInputFiles(join(REPO_DIR, "tests/fixtures/common/images/pixel_art.png"));
+  const crop = page.getByRole("dialog", { name: "裁切与旋转" });
+  await expect(crop.getByText("原图: 16 × 16 像素")).toBeVisible();
+  await crop.getByRole("button", { name: "应用更改" }).click();
+  await expect(crop).toBeHidden();
   await expect(page.getByRole("img", { name: "预览图片" })).toBeVisible();
 
   await dismissErrors(page);

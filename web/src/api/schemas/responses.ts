@@ -58,6 +58,59 @@ export const SavedMaterialSummaryResponse = t.model("SavedMaterialSummaryRespons
   aggregation_selection: AggregationSelectionResponse.nullable().default(null),
 });
 
+/** Summary row for a single saved material verification run. */
+export const SavedMaterialVerificationHistoryItemResponse = t.model("SavedMaterialVerificationHistoryItemResponse", {
+  verification_index: t.int(),
+  captured_at: optionalStr(),
+  mean_delta_e: t.float().nullable().default(null),
+  rmse_linear: t.float().nullable().default(null),
+  estimated_rgb: t.list(t.int()).default(() => []),
+  estimated_k: t.list(t.float()).default(() => []),
+  e_values: t.list(t.float()).default(() => []),
+  k_values: t.list(t.float()).default(() => []),
+  white_c0_values: t.list(t.float()).default(() => []),
+  black_c0_values: t.list(t.float()).default(() => []),
+  white_detected_orientation: optionalStr(),
+  black_detected_orientation: optionalStr(),
+});
+
+/** Public library row for a saved Stage A material archive. */
+export const SavedMaterialLibraryItemResponse = t.model("SavedMaterialLibraryItemResponse", {
+  material_name: t.str(),
+  display: t.dict(t.any()).nullable().default(null),
+  directory_name: t.str(),
+  brand: optionalStr(),
+  material_type: optionalStr(),
+  material_type_source: t.literal("archive", "legacy_name").nullable().default(null),
+  material_product_id: optionalStr(),
+  material_profile_id: optionalStr(),
+  contributor_name: optionalStr(),
+  created_at: optionalStr(),
+  updated_at: optionalStr(),
+  material_file_url: optionalStr(),
+  stage_a_params_url: optionalStr(),
+  estimated_rgb: t.list(t.int()).default(() => []),
+  layer_height_mm: t.float().nullable().default(null),
+  mean_delta_e: t.float().nullable().default(null),
+  verification_count: t.int().default(1),
+  verification_history: t.list(SavedMaterialVerificationHistoryItemResponse).default(() => []),
+  usage_total: t.int().default(0),
+  usage_by_color_mode: t.dict(t.int()).default(() => ({})),
+  usage_last_used_at: optionalStr(),
+  usage_last_used_color_mode: optionalStr(),
+  sync_material_id: optionalStr(),
+  sync_revision_id: optionalStr(),
+  sync_channel: optionalStr(),
+  sync_official: t.bool().default(false),
+});
+
+/** Saved gradient-card material archive library response. */
+export const GradientCardMaterialLibraryResponse = t.model("GradientCardMaterialLibraryResponse", {
+  status: t.str(),
+  message: t.str(),
+  materials: t.list(SavedMaterialLibraryItemResponse).default(() => []),
+});
+
 export const MaterialSyncRevisionResponse = t.model("MaterialSyncRevisionResponse", {
   revision_id: t.str(),
   installed_at: optionalStr(),
