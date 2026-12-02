@@ -1,0 +1,15 @@
+{
+ "generator": "gen_converter_selection.py",
+ "source": "Synthetic inputs made by the generator; results from Lumina-Layers ec3df716",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 281173,
+   "sha256": "c973c6189fa128c5205223769d2aebf863b1e525d6db4598053bd02de9655fe1"
+  },
+  "cases.json": {
+   "bytes": 829222,
+   "sha256": "c07756f67ff1e8183b84daf95b794b960918513a6383d7234ebc747c57079f17"
+  }
+ }
+}

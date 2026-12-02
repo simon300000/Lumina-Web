@@ -19,6 +19,7 @@ import { resourceLoadException, toHttpException } from "./errors";
 import { startFeedbackCleanup } from "./feedback_assembler";
 import { serveFile } from "./file_response";
 import { router as contributionsRouter } from "./routers/contributions";
+import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
 import { router as feedbackRouter } from "./routers/feedback";
 import { router as healthRouter } from "./routers/health";
@@ -137,6 +138,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 
 /** Routers in upstream's order. Routes are matched from top to bottom. */
 const ROUTERS: APIRouter[] = [
+  converterRouter,
   feedbackRouter,
   healthRouter,
   lutRouter,
