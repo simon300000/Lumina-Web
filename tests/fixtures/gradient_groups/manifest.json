@@ -1,0 +1,15 @@
+{
+ "generator": "gen_gradient_groups.py",
+ "source": "Upstream ec3df716 outputs for inputs made by gen_gradient_groups.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 24149,
+   "sha256": "5225d41d832fb918bc2a863f6f1b3ea9ae5b4568f95c933a328c00c501eeb04d"
+  },
+  "cases.json": {
+   "bytes": 64344,
+   "sha256": "26ed83e3be6e409d4aeb11f26695c5d35101f42e5d3cae267137c8d35e0f33c6"
+  }
+ }
+}
