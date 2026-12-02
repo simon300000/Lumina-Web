@@ -13,6 +13,9 @@
 //   parsed JSON or SHA-256. A PATCH registers both material files when upstream does.
 // - Masked on both sides only (they hold the current time upstream too): file IDs ("/api/files/<id>"), the time in
 //   the export file name, and the "_YYYYMMDD_HHMMSS" suffix that an import adds to a taken directory name.
+// - The library snapshots leave out upstream's "_sync/refresh.lock": a lock file of its file-based material sync lock,
+//   which the Web version replaces by a Web Lock (as tools/oracle/gen_registry_material.py also leaves it out). Added
+//   after the first run, where it was the only difference of the import cases.
 // Environment as in the reference: _now_iso() is NOW (the reference's `now`), file times are 2026-01-01T00:00:00Z,
 // and the public catalog cannot be fetched.
 import { createHash } from "node:crypto";
@@ -95,6 +98,7 @@ function zipContents(bytes: Uint8Array): unknown[] {
 /** A library snapshot with masked keys and contents, keyed in sorted order. */
 function maskedLibrary(value: unknown): unknown {
   const masked = maskJson(value) as Record<string, unknown>;
+  delete masked["_sync/refresh.lock"];
   return Object.fromEntries(Object.entries(masked).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
