@@ -171,7 +171,7 @@ STATE_FIELDS = [
     "region_replacement_count", "replacement_regions", "recipe_overrides", "preview_url",
 ]
 RANDOM_KEYS = {"preview_cache_revision", "glb_job_token"}
-TIME_KEYS = {"glb_started_at", "glb_completed_at", "updated_at", "created_at"}
+TIME_KEYS = {"glb_started_at", "glb_completed_at", "updated_at", "created_at", "started_at"}
 
 
 def digest(array: np.ndarray) -> str:
