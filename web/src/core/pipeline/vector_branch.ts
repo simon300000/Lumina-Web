@@ -10,15 +10,37 @@
 
 import { getLogger } from "../../api/structured_logging.ts";
 import { BedManager } from "../../config/bed_manager.ts";
-import { MemoryError } from "../../engine/errors.ts";
-import { readFileBytes } from "../../engine/storage.ts";
+import {
+  AttributeError, ImportError, IndexError, KeyError, MemoryError, ModuleNotFoundError, OSError, PyTypeError,
+  RuntimeError, ValueError,
+} from "../../engine/errors.ts";
+import { fileExists, readFileBytes } from "../../engine/storage.ts";
+import { rint } from "../../lib/np_round.ts";
+import { encodePng } from "../../lib/pillow_png.ts";
+import { Image } from "../../lib/pillow_image.ts";
+import { formatGeneral } from "../../lib/py_builtins.ts";
+import { basenameWithoutExtension } from "../../lib/python_path.ts";
+import { exportSceneWithSlicerMetadata } from "../../utils/slicer_3mf_writer.ts";
+import { Stats } from "../../utils/stats.ts";
+import { initImageCodec } from "../../wasm/imagecodec.ts";
+import { Cv2Error } from "../../wasm/opencv.ts";
+import { normalizeNozzleSize } from "../../config/printers.ts";
+import { parseHexColor } from "../color_similarity.ts";
+import { CachedPreviewAnalysisError } from "../errors.ts";
+import { generateModelFilename } from "../naming.ts";
+import { previewAnalysisReuseIsRequired } from "../preview_analysis_cache.ts";
+import { buildMesh, concatenateMeshesFast } from "../vector_engine/mesh.ts";
+import { centerSceneOnPrinterBed } from "./s09_export_3mf.ts";
+import { coercePreviewRgba } from "./s08_auxiliary_meshes.ts";
+import { rasterizeSvg } from "./processing_ops/svg_rasterizer.ts";
 import { toWkb } from "../../wasm/geos.ts";
 import { initGeos } from "../../wasm/geos.ts";
+import { initEarcut } from "../../wasm/earcut.ts";
 import { type OpenCV, loadOpenCV } from "../../wasm/opencv.ts";
 import { LuminaImageProcessor } from "../image_processing.ts";
 import { type NativeSvgModule, loadNativeModule } from "../native_svg_adapter.ts";
-import { resolveLayerHeightMm } from "../print_layers.ts";
-import type { VectorAnalysis } from "../vector_engine/analysis.ts";
+import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
+import { VectorAnalysis } from "../vector_engine/analysis.ts";
 import { initLegacySvg } from "../vector_engine/legacy_entry.ts";
 import { parseClipCacheProvenance, serializeParseClipCache } from "../vector_engine/parse_clip_cache.ts";
 import {
@@ -26,7 +48,7 @@ import {
 } from "../vector_engine/processor.ts";
 import { buildPreviewCache } from "../vector_engine/preview_cache.ts";
 import { resolveStructurePlan } from "../vector_structure.ts";
-import { type PipelineContext, type PipelineEnvironment, NotPortedError, setVectorBranches } from "./coordinator.ts";
+import { type PipelineContext, type PipelineEnvironment, setVectorBranches } from "./coordinator.ts";
 import { run as runP06 } from "./p06_bed_rendering.ts";
 import { extractColorPalette } from "./pipeline_utils.ts";
 import { toImage } from "./pipeline_context.ts";
@@ -50,7 +72,7 @@ interface Engines {
 }
 
 async function loadEngines(env: PipelineEnvironment): Promise<Engines> {
-  const [cv] = await Promise.all([loadOpenCV(), initGeos(), initLegacySvg()]);
+  const [cv] = await Promise.all([loadOpenCV(), initGeos(), initEarcut(), initLegacySvg()]);
   const native = await loadNativeModule(env.context?.threads ?? 1);
   return { cv, native };
 }
@@ -117,9 +139,10 @@ function buildVectorParseCacheArtifacts(
   };
 }
 
-/** The errors that upstream's coordinator handles (`COORDINATOR_HANDLED_ERRORS`), for the optional parse cache. */
+/** `COORDINATOR_HANDLED_ERRORS` of upstream's coordinator (the same list as coordinator.ts). */
 const isCoordinatorHandledError = (error: unknown): boolean =>
-  error instanceof Error && !(error instanceof VectorNotPortedError) && error.name !== "Error";
+  [ValueError, PyTypeError, KeyError, IndexError, AttributeError, OSError, RuntimeError, ModuleNotFoundError, Cv2Error]
+    .some((type) => error instanceof type);
 
 /** `_run_vector_preview_branch(ctx)`: SVG preview cache for vector mode. */
 export async function runVectorPreviewBranch(ctx: PipelineContext, env: PipelineEnvironment = {}): Promise<PipelineContext> {
@@ -279,9 +302,350 @@ export async function runVectorPreviewBranch(ctx: PipelineContext, env: Pipeline
   }
 }
 
-/** `_run_vector_branch(ctx)`: not ported yet. */
-export function runVectorBranch(): PipelineContext {
-  throw new NotPortedError("The vector generate branch is not ported yet");
+/** `_update_bambu_base_layer_ctx_for_vector`: base-layer modifier values of the vector export. */
+export function updateBambuBaseLayerCtxForVector(
+  ctx: PipelineContext,
+  { colorMode, structureMode, numLayers, thicknessMm, layerHeightMm = null }: {
+    colorMode: string; structureMode: string; numLayers: number; thicknessMm: number; layerHeightMm?: number | null;
+  },
+): void {
+  const layerH = resolveLayerHeightMm(layerHeightMm === null ? ctx : { layer_height_mm: layerHeightMm });
+  const backingLayerCount = Math.max(1, rint(Number(thicknessMm) / layerH));
+  const baseHeightMm = backingLayerCount * layerH;
+  let colorHeightMm = Math.max(0, Math.trunc(numLayers)) * layerH;
+  if (truthy(ctx.enable_coating)) colorHeightMm += resolveCoatingHeightMm(ctx.coating_height_mm);
+  const structureText = String(structureMode ?? "");
+  const colorText = String(colorMode ?? "");
+  const isDouble = structureText.includes("双面") || structureText.includes("Double");
+  const isFiveColor = colorText.includes("5-Color Extended");
+  let faceOrientation: string;
+  if (isFiveColor) faceOrientation = "up";
+  else if (isDouble) faceOrientation = "double";
+  else if (truthy(ctx.enable_relief)) faceOrientation = "up";
+  else faceOrientation = "down";
+  ctx.bambu_base_height_mm = baseHeightMm;
+  ctx.bambu_color_height_mm = colorHeightMm;
+  ctx.bambu_face_orientation = faceOrientation;
+  ctx.enable_base_layer_height_modifier = Boolean(ctx.enable_base_layer_height_modifier ?? true)
+    && !truthy(ctx.enable_relief);
+}
+
+/** `_resolve_vector_line_width_mm` */
+export function resolveVectorLineWidthMm(nozzleSize: unknown): string {
+  const normalized = normalizeNozzleSize(nozzleSize) || "0.4";
+  let nozzleMm = Number(normalized);
+  if (!Number.isFinite(nozzleMm)) nozzleMm = 0.4;
+  return (nozzleMm <= 0.25 ? 0.22 : 0.42).toFixed(2);
+}
+
+/** `rgb_to_hex`: lowercase #rrggbb, each channel clipped to 0..255. */
+const rgbToHex = (rgb: readonly number[]): string =>
+  `#${rgb.slice(0, 3).map((v) => Math.max(0, Math.min(255, Math.trunc(v))).toString(16).padStart(2, "0")).join("")}`;
+
+/** `_prepare_vector_free_colors`: marked optical regions get their own mesh channel for this export. */
+export function prepareVectorFreeColors(analysis: VectorAnalysis, freeColors: unknown): VectorAnalysis {
+  const values = freeColors instanceof Set ? [...freeColors] : Array.isArray(freeColors) ? freeColors : null;
+  if (!values || values.length === 0) return analysis;
+  const marked = new Set(values.map((value) => parseHexColor(String(value)).join()));
+  const present = new Map<string, number[]>();
+  for (const item of analysis.matched_shapes) {
+    if (item.matched_rgb && marked.has(item.matched_rgb.join())) present.set(item.matched_rgb.join(), [...item.matched_rgb]);
+  }
+  if (!present.size) return analysis;
+  const slots = [...analysis.slot_names];
+  const colors = new Map(analysis.preview_colors);
+  const channels = new Map<string, number>();
+  const sorted = [...present.values()].sort((a, b) => a[0]! - b[0]! || a[1]! - b[1]! || a[2]! - b[2]!);
+  for (const rgb of sorted) {
+    const index = slots.length;
+    const name = `Free_${rgbToHex(rgb).slice(1)}`;
+    slots.push(name);
+    colors.set(index, [...rgb, 255]);
+    colors.set(name, [...rgb, 255]);
+    channels.set(rgb.join(), index);
+  }
+  const shapes = analysis.matched_shapes.map((item) => {
+    const key = item.matched_rgb ? item.matched_rgb.join() : null;
+    if (key === null || !channels.has(key)) return item;
+    return { ...item, recipe: item.recipe.map((channel) => (Math.trunc(channel) >= 0 ? channels.get(key)! : channel)) };
+  });
+  return new VectorAnalysis({ ...analysis, matched_shapes: shapes, slot_names: slots, num_channels: slots.length, preview_colors: colors });
+}
+
+const VECTOR_FAILURE_SUGGESTIONS = "\n\nSuggestions:\n"
+  + "- Ensure SVG has filled paths (not just strokes)\n"
+  + "- Try opening in Inkscape and re-saving as 'Plain SVG'\n"
+  + "- Convert text to paths (Path -> Object to Path)\n"
+  + "- Or switch to 'High-Fidelity' mode for rasterization";
+
+/** `_run_vector_branch(ctx)`: SVG -> 3MF on the native vector path. */
+export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnvironment = {}): Promise<PipelineContext> {
+  const imagePath = ctx.image_path as string;
+  const colorMode = ctx.color_mode as string;
+  const modelingMode = ctx.modeling_mode as string;
+  const targetWidthMm = ctx.target_width_mm as number;
+  const spacerThick = ctx.spacer_thick as number;
+  const structureMode = ctx.structure_mode as string;
+  const colorReplacements = ctx.color_replacements ?? null;
+  const replacementRegions = ctx.replacement_regions ?? null;
+  const enableFridgeMagnet = ctx.enable_fridge_magnet ?? false;
+  const fridgeMagnets = truthy(ctx.fridge_magnets) ? ctx.fridge_magnets : [];
+  const recipeOverrides = truthy(ctx.recipe_overrides) ? ctx.recipe_overrides : [];
+  const editProjection = ctx.edit_projection;
+  let editProjectionMode: string | null = null;
+  let editProjectionSourceShape: [number, number] | null = null;
+  if (editProjection !== null && typeof editProjection === "object" && !Array.isArray(editProjection)) {
+    editProjectionMode = String(editProjection.mode || "");
+    const sourceShape = editProjection.source_shape;
+    if (Array.isArray(sourceShape) && sourceShape.length === 2) {
+      editProjectionSourceShape = [Math.trunc(sourceShape[0]), Math.trunc(sourceShape[1])];
+    }
+  }
+  const intOr = (value: unknown, fallback: number): number => {
+    const n = Number(value || 0);
+    return Number.isFinite(n) ? Math.trunc(n) : fallback;
+  };
+  const backingColorId = intOr(ctx.backing_color_id ?? 0, 0);
+  let separateBacking = ctx.separate_backing ?? false;
+  const separateBackingColorId = intOr(ctx.separate_backing_color_id ?? backingColorId, 0);
+  const backingChannelIdx = Math.max(0, backingColorId);
+  const vectorTiming: Record<string, unknown> = { matched_rgb_override_s: 0.0, recipe_override_s: 0.0, build_mesh_s: 0.0 };
+  const totalStart = performance.now();
+
+  let vectorReplacements = replacementRegions;
+  if (!truthy(vectorReplacements)) vectorReplacements = colorReplacements;
+  const coatingHeightMm = truthy(ctx.enable_coating) ? resolveCoatingHeightMm(ctx.coating_height_mm) : 0.0;
+
+  try {
+    const { cv, native } = await loadEngines(env);
+    const processor = await buildVectorProcessor(cv, ctx, colorMode);
+    processor.enable_fridge_magnet = Boolean(enableFridgeMagnet);
+    processor.fridge_magnets = [...fridgeMagnets];
+    processor.enable_coating = coatingHeightMm > 0;
+    processor.coating_height_mm = coatingHeightMm;
+    processor.coating_material = ctx.resolved_coating_material ?? null;
+    const enableOutline = Boolean(ctx.enable_outline ?? false);
+    let outlineWidthMm = Number(ctx.outline_width ?? 2.0) || 2.0;
+    if (!Number.isFinite(outlineWidthMm)) outlineWidthMm = 2.0;
+    processor.enable_outline = enableOutline;
+    processor.outline_width_mm = outlineWidthMm;
+    processor.auto_dynamic_range = Boolean(ctx.auto_dynamic_range ?? false);
+    processor.backing_color_id = backingChannelIdx;
+    let parseClipCacheArtifact: Uint8Array | null = null;
+    if (truthy(ctx.vector_parse_clip_cache_path)) {
+      processor._parse_clip_cache_path = String(ctx.vector_parse_clip_cache_path);
+      try {
+        parseClipCacheArtifact = await readFileBytes(processor._parse_clip_cache_path);
+      } catch {
+        // An unreadable file is no cached entry, as upstream's read.
+        parseClipCacheArtifact = null;
+      }
+    }
+
+    // 1. Unified analysis: parse -> clip -> match
+    const meshStarted = performance.now();
+    const svg = await readFileBytes(imagePath);
+    let analysis = await processor.analyzeSvg(svg, targetWidthMm, vectorReplacements, { native, cv, parseClipCacheArtifact });
+    vectorTiming.analyze_svg_s = (performance.now() - meshStarted) / 1000;
+
+    // 1.1 Region edits of the colour workstation, projected back into the analysis.
+    const cachedAnalysisRequired = previewAnalysisReuseIsRequired(ctx.reuse_preview_analysis)
+      || (editProjectionMode === "delta" && editProjectionSourceShape !== null);
+    if (cachedAnalysisRequired && !(truthy(ctx.matched_rgb_path) && truthy(ctx.mask_solid_path) && truthy(ctx.material_matrix_path))) {
+      throw new CachedPreviewAnalysisError("Required vector preview analysis artifacts are incomplete");
+    }
+    if (truthy(ctx.matched_rgb_path) && truthy(ctx.mask_solid_path) && editProjectionMode !== "recipe_masks") {
+      throw new VectorNotPortedError("apply_matched_rgb_overrides_to_analysis (region edits) is not ported yet");
+    }
+    if (truthy(recipeOverrides) && truthy(ctx.recipe_override_masks_path)) {
+      throw new VectorNotPortedError("apply_recipe_overrides_to_analysis (recipe edits) is not ported yet");
+    }
+    analysis = prepareVectorFreeColors(analysis, ctx.free_color_set);
+    if (truthy(ctx.add_loop)) throw new VectorNotPortedError("the keychain loop of the vector branch is not ported yet");
+    if (enableOutline) throw new VectorNotPortedError("the outline of the vector branch is not ported yet");
+
+    processor._merge_backing_into_material = !truthy(separateBacking) && ctx.stop_after_step !== "S08";
+    const buildStarted = performance.now();
+    const scene = await buildMesh(processor, analysis, spacerThick, {
+      structureMode,
+      backingColorId: truthy(separateBacking) ? separateBackingColorId : backingChannelIdx,
+      enableRelief: ctx.enable_relief ?? null,
+      heightMode: ctx.height_mode ?? null,
+      colorHeightMap: ctx.color_height_map ?? null,
+      heightmapPath: ctx.heightmap_path ?? null,
+      heightmapMaxHeight: ctx.heightmap_max_height ?? null,
+      context: env.context,
+    });
+    vectorTiming.mesh_total_s = (performance.now() - meshStarted) / 1000;
+    Object.assign(vectorTiming, processor.last_stage_timings ?? {});
+    vectorTiming.build_mesh_s = (performance.now() - buildStarted) / 1000;
+    updateBambuBaseLayerCtxForVector(ctx, {
+      colorMode: processor.color_mode, structureMode, numLayers: analysis.num_layers, thicknessMm: spacerThick,
+      layerHeightMm: resolveVectorLayerHeightMm(ctx),
+    });
+    if (scene.geometry.size === 0) {
+      ctx.error = "[ERROR] Vector mesh generation failed: no valid geometry generated";
+      log.error("Vector branch failed", { event: "vector_branch_failed", error_type: "ValueError", error_message: ctx.error, stage: "build_mesh" });
+      return ctx;
+    }
+    const vecColorMode = processor.color_mode;
+    const previewColors: Map<number | string, number[]> = new Map(analysis.preview_colors);
+    const coatingMaterial = ctx.resolved_coating_material;
+    if (truthy(coatingMaterial)) previewColors.set(coatingMaterial.name, [...coatingMaterial.rgb, 255]);
+    const slotList = analysis.slot_names;
+    const parseWarnings = [...(processor.parse_warnings ?? [])];
+    for (const [id, rgba] of [...previewColors]) {
+      if (typeof id === "number" && id < slotList.length) previewColors.set(slotList[id]!, rgba);
+    }
+    if (ctx.stop_after_step === "S08") {
+      ctx.scene = scene;
+      ctx.valid_slot_names = slotList.map(String).filter((name) => scene.geometry.get(name) !== undefined);
+      ctx.preview_colors = previewColors;
+      ctx.vector_analysis = analysis;
+      ctx._pipeline_stopped_after = "S08";
+      ctx.vector_timing = { ...vectorTiming };
+      return ctx;
+    }
+
+    // The backing ("Board") is merged into its material, or kept as a separate backing.
+    separateBacking = ctx.separate_backing ?? false;
+    const board = scene.geometry.get("Board");
+    let backingSlotIndex = 0;
+    const effectiveBackingColorId = truthy(separateBacking) ? separateBackingColorId : backingColorId;
+    if (slotList.length) {
+      const candidate = Number.isFinite(Number(effectiveBackingColorId)) ? Math.trunc(Number(effectiveBackingColorId)) : 0;
+      if (candidate >= 0 && candidate < slotList.length) backingSlotIndex = candidate;
+    }
+    const targetSlot = slotList.length ? slotList[backingSlotIndex]! : null;
+    if (board !== undefined && !truthy(separateBacking)) {
+      const target = targetSlot !== null ? scene.geometry.get(targetSlot) : undefined;
+      if (target !== undefined) {
+        const merged = concatenateMeshesFast([target, board]);
+        let targetColor = previewColors.get(targetSlot!);
+        if (targetColor === undefined) {
+          const existing = target.visual.faceColors;
+          if (existing.length) targetColor = Array.from(existing.subarray(0, 4));
+        }
+        merged.visual.faceColors = coercePreviewRgba(targetColor) as unknown as Uint8Array;
+        merged.metadata.name = targetSlot;
+        scene.geometry.set(targetSlot!, merged);
+        scene.geometry.delete("Board");
+      }
+    } else if (board !== undefined && truthy(separateBacking)) {
+      board.metadata.lumina_print_role = "backing";
+      previewColors.set("Board", previewColors.get(separateBackingColorId) ?? [255, 255, 255, 255]);
+      if (targetSlot) board.metadata.bambu_material_name = targetSlot;
+    }
+
+    // need_2d_preview: the converter always sets it to false (the API makes its own GLB preview).
+    const need2dPreview = Boolean(ctx.need_2d_preview ?? true);
+
+    const baseName = basenameWithoutExtension(imagePath);
+    const outputName = generateModelFilename(baseName, modelingMode, colorMode);
+    const slotNames: string[] = [];
+    for (const [name, mesh] of scene.geometry) {
+      if (mesh.vertexCount === 0 || mesh.faceCount === 0) continue;
+      slotNames.push(name);
+    }
+    if (!slotNames.length) {
+      ctx.error = "[ERROR] Vector export aborted: all generated geometries are empty";
+      return ctx;
+    }
+    const lineWidth = resolveVectorLineWidthMm(ctx.nozzle_size ?? "0.4");
+    const layerHeightSetting = formatGeneral(resolveVectorLayerHeightMm(ctx));
+    const printSettings = {
+      layer_height: layerHeightSetting, initial_layer_height: layerHeightSetting,
+      line_width: lineWidth, initial_layer_line_width: lineWidth,
+    };
+
+    // The cover is the source SVG rasterised, not the material preview.
+    if (!truthy(ctx.svg_raster_preview_bytes)) {
+      try {
+        const cover = await rasterizeSvg(imagePath, targetWidthMm, 2.0, {
+          cropToContent: false, _minQualityPx: 1, _maxLongestPx: 512, _cacheResult: false,
+        });
+        await initImageCodec();
+        ctx.svg_raster_preview_bytes = encodePng(Image.fromArray(cover), { optimize: false });
+      } catch (error) {
+        if (!isCoordinatorHandledError(error) && !(error instanceof ImportError)) throw error;
+        log.warning("Vector cover thumbnail render failed; will fall back to cover_source_path or image_path", {
+          event: "vector_cover_render_failed",
+          error_type: (error as Error).name,
+          error_message: (error as Error).message,
+        });
+      }
+    }
+    if (truthy(ctx.add_loop)) throw new VectorNotPortedError("validate_keychain_export of the vector branch is not ported yet");
+
+    const exportStarted = performance.now();
+    const coverSource = truthy(ctx.svg_raster_preview_bytes) ? ctx.svg_raster_preview_bytes
+      : truthy(ctx.cover_source_path) ? ctx.cover_source_path : ctx.image_path;
+    const exportedPath = await exportSceneWithSlicerMetadata({
+      scene,
+      outputPath: outputName,
+      slotNames,
+      previewColors,
+      settings: printSettings,
+      colorMode: vecColorMode,
+      printerId: ctx.printer_id ?? "bambu-h2d",
+      slicer: ctx.slicer ?? "BambuStudio",
+      nozzleSize: ctx.nozzle_size ?? "0.4",
+      projectSlotNames: slotList,
+      materialTypes: ctx.material_types ?? null,
+      backingOutput: ctx.backing_output ?? "same_project",
+      externalSpoolMaterial: ctx.external_spool_material ?? null,
+      nativeFilamentProfiles: ctx.native_filament_profiles ?? null,
+      enableBaseLayerHeightModifier: Boolean(ctx.enable_base_layer_height_modifier ?? true) && !truthy(ctx.enable_relief),
+      enableWipeTowerAutoPlacement: Boolean(ctx.enable_wipe_tower_auto_placement ?? true),
+      enableRelief: truthy(ctx.enable_relief),
+      baseHeightMm: Number(ctx.bambu_base_height_mm ?? 0.0),
+      colorHeightMm: Number(ctx.bambu_color_height_mm ?? 0.0),
+      faceOrientation: String(ctx.bambu_face_orientation ?? "down"),
+      backingInfillDensityPercent: Math.trunc(Number(ctx.backing_infill_density_percent ?? 100)),
+      coverSource,
+      coatingHeightMm,
+      deviceProfileId: ctx.device_profile_id || null,
+      custom3mfTemplateId: ctx.custom_3mf_template_id || null,
+      buildPlateId: ctx.build_plate_id || null,
+      preserveTemplateFilamentSlots: String(ctx.material_source || "lut") === "material_archive" ? false : null,
+    });
+    const outPath = exportedPath;
+    vectorTiming.export_3mf_s = (performance.now() - exportStarted) / 1000;
+    if (Boolean(ctx.center_on_bed ?? true)) centerSceneOnPrinterBed(scene, ctx.printer_id ?? "bambu-h2d");
+
+    // 3. Reuse an already validated lightweight GLB when there is one.
+    let glbPath: string | null = null;
+    if (typeof ctx.preview_glb_path === "string" && (await fileExists(ctx.preview_glb_path))) glbPath = ctx.preview_glb_path;
+
+    let previewImage: unknown = null;
+    const skipHeavyPreview = typeof process !== "undefined" && process.env?.LUMINA_VECTOR_SKIP_2D_PREVIEW === "1";
+    if (need2dPreview && !skipHeavyPreview) {
+      throw new VectorNotPortedError("render_preview (the 2D preview of the vector branch) is not ported yet");
+    }
+    await Stats.increment("conversions");
+    vectorTiming.vector_branch_total_s = (performance.now() - totalStart) / 1000;
+    ctx.vector_timing = { ...vectorTiming };
+    if (truthy(ctx.retain_scene_for_profile)) ctx.scene = scene;
+    let message = "Vector conversion complete! Objects merged by material.";
+    if (parseWarnings.length) message += " ⚠ " + parseWarnings.join("; ");
+    ctx.result_tuple = [outPath, glbPath, previewImage, message, null];
+    return ctx;
+  } catch (error) {
+    if (error instanceof CachedPreviewAnalysisError) throw error;
+    if (error instanceof ModuleNotFoundError) {
+      ctx.error = `Vector processing failed: ${error.message}`;
+      return ctx;
+    }
+    if (isCoordinatorHandledError(error)) {
+      ctx.error = `Vector processing failed: ${(error as Error).message}${VECTOR_FAILURE_SUGGESTIONS}`;
+      log.error("Vector branch failed", {
+        event: "vector_branch_failed", error_type: (error as Error).name, error_message: (error as Error).message,
+        stage: "vector_processing",
+      });
+      return ctx;
+    }
+    throw error;
+  }
 }
 
 setVectorBranches({ runVectorBranch, runVectorPreviewBranch });
