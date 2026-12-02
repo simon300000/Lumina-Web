@@ -3,10 +3,9 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // All endpoints of preview.py. Differences:
-// - Steps that need modules not in main answer 501 with the missing module: LUTManager.resolve_source_selection
-//   (lutcore), BedManager and generate_empty_bed_glb, ImagePreprocessor (auto-detect-colors, crop),
-//   HeightmapLoader, editor_project_preview_params, the model-surface overlay, the keychain anchor worker,
-//   the material catalog worker, inspect_svg_large_format_support and project resources.
+// - Steps that need modules not in main answer 501 with the missing module: ImagePreprocessor
+//   (auto-detect-colors, crop), HeightmapLoader, editor_project_preview_params, the model-surface overlay, the
+//   keychain anchor worker, the material catalog worker and project resources.
 // - Publication is async (file writes); a request cancelled while it publishes waits for it and then rolls
 //   the session back, as the original does. Cancelling during the compute task deletes the inputs.
 // - Layer images are encoded in a compute task instead of a thread pool.
@@ -16,10 +15,13 @@ import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../..
 import { sanitize, stripTempPrefix } from "../../../core/naming";
 import type { NdArray } from "../../../core/ndarray";
 import { TaskCancelled } from "../../../core/task_cancellation";
+import { BedManager } from "../../../config/bed_manager";
 import { PrinterConfig } from "../../../config/printer_config";
+import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
+import { inspectSvgLargeFormatSupport } from "../../../core/vector_large_format";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
-  EOFError, KeyError, NotImplementedError, OSError, PyTypeError, ValueError,
+  EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, ValueError,
 } from "../../../engine/errors";
 import { HTTPException } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
@@ -28,7 +30,8 @@ import { fileExists, getEngineId, readFile, readFileBytes, removeFile } from "..
 import { LUTManager, type SourceSelection } from "../../../utils/lut_manager";
 import { loadNpy } from "../../../lib/npy";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
-import { pyStrip } from "../../../lib/py_builtins";
+import { type Element, initElementTree, parse as parseElementTree } from "../../../lib/element_tree";
+import { pyFloatFromString, pyRoundInt, pyStrip } from "../../../lib/py_builtins";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { dynamicMaterialResultFromCache } from "../../dynamic_material_response";
 import { toHttpException } from "../../errors";
@@ -42,8 +45,10 @@ import { meshInputDigest } from "../../preview_mesh_cache";
 import { buildPreviewResponsePalette } from "../../preview_response_payload";
 import { type ProjectResources, discardProjectResources, stageProjectResources } from "../../project_resources";
 import { clearReplacementHistory } from "../../replacement_history";
-import { ColorReplacementItem, KeychainAnchorRequest, KeychainAnchorResponse, VectorPreviewRendererRequest,
-  VectorPreviewRendererResponse } from "../../schemas/converter";
+import {
+  BedSizeListResponse, ColorReplacementItem, KeychainAnchorRequest, KeychainAnchorResponse,
+  VectorPreviewRendererRequest, VectorPreviewRendererResponse,
+} from "../../schemas/converter";
 import { LutSourceSelection } from "../../schemas/lut";
 import { AutoDetectColorsResponse, CropResponse, PreviewResponse } from "../../schemas/responses";
 import type { SessionStore } from "../../session_store";
@@ -52,7 +57,8 @@ import { scheduleVisibleRegionCachePrewarm, visibleRegionInput } from "../../vis
 import type { PreviewWorkerParams, PreviewWorkerResult } from "../../workers/converter_workers";
 import { getGlbStatus, scheduleGlbBuild } from "./async_glb";
 import {
-  LUT_SOURCE_SELECTION_INVALID_DETAIL, PREVIEW_CACHE_UNAVAILABLE_DETAIL, handleCoreError, imageToPngBytes,
+  EPHEMERAL_PREVIEW_TTL_SECONDS, LUT_SOURCE_SELECTION_INVALID_DETAIL, PREVIEW_CACHE_UNAVAILABLE_DETAIL,
+  handleCoreError, imageToPngBytes,
   isNonFatalGlbError, isRouterHandledError, publicPipelineValidationDetail, recomputeGradientGroupsIntoSession,
   requireSession, resolveMaterialBackingIndex, validateDynamicMaterialSettings, validateMaterialSource,
   validateSvgHoleCompensation, validateUniqueDynamicMaterialSelection,
@@ -202,12 +208,74 @@ function estimateMaterialMatrixItemsize(materialSource: string, selectedMaterial
   return SIGNED_ITEMSIZE.find(([, min, max]) => -1 >= min && maxIndex <= max)?.[0] ?? 8;
 }
 
+const VECTOR_PREVIEW_CACHE_MAX_WIDTH_PX = 1600;
+
+/** `_parse_svg_length`: the leading number of a length ("12mm" is 12); null for "%" or no number. */
+function parseSvgLength(raw: string | undefined): number | null {
+  if (raw === undefined) return null;
+  const value = pyStrip(raw);
+  if (!value || value.endsWith("%")) return null;
+  // str.isdigit() (decimal digits) or one of ".+-eE", up to the first other character.
+  const chars = /^[\p{Nd}.+\-eE]*/u.exec(value)![0];
+  if (!chars) return null;
+  try {
+    return pyFloatFromString(chars);
+  } catch (error) {
+    if (error instanceof ValueError) return null;
+    throw error;
+  }
+}
+
+/** `_parse_svg_aspect_ratio`: height/width from the root viewBox, else from width and height; null otherwise. */
+async function parseSvgAspectRatio(svgPath: string): Promise<number | null> {
+  let root: Element;
+  try {
+    await initElementTree();
+    root = parseElementTree(await readFileBytes(svgPath));
+  } catch (error) {
+    if (error instanceof ParseError || error instanceof OSError) return null;
+    throw error;
+  }
+  const viewBox = root.attrib.get("viewBox") || root.attrib.get("viewbox");
+  if (viewBox) {
+    // str.split(): runs of white space.
+    const parts = pyStrip(viewBox.replaceAll(",", " ")).split(/\s+/).filter(Boolean);
+    if (parts.length === 4) {
+      let width: number;
+      let height: number;
+      try {
+        width = pyFloatFromString(parts[2]!);
+        height = pyFloatFromString(parts[3]!);
+      } catch (error) {
+        if (error instanceof ValueError) return null;
+        throw error;
+      }
+      if (width > 0 && height > 0) return height / width;
+    }
+  }
+  const width = parseSvgLength(root.attrib.get("width"));
+  const height = parseSvgLength(root.attrib.get("height"));
+  if (width === null || height === null || width <= 0 || height <= 0) return null;
+  return height / width;
+}
+
 async function estimatePreviewTargetDimensions(
   imagePath: string,
-  { targetWidthMm, modelingMode }: { targetWidthMm: number; modelingMode: string; svgPixelsPerMm: number },
+  { targetWidthMm, modelingMode, svgPixelsPerMm }:
+    { targetWidthMm: number; modelingMode: string; svgPixelsPerMm: number },
 ): Promise<[number, number] | null> {
   if (imagePath.toLowerCase().endsWith(".svg")) {
-    throw new NotImplementedError("_parse_svg_aspect_ratio needs xml.etree.ElementTree, which is not ported yet");
+    const pixelsPerMm = modelingMode === "high-fidelity" ? svgPixelsPerMm : SVG_PIXELS_PER_MM_DEFAULT;
+    let width = Math.max(1, Math.trunc(targetWidthMm * pixelsPerMm));
+    const aspectRatio = await parseSvgAspectRatio(imagePath);
+    if (aspectRatio === null) return null;
+    let height = Math.max(1, Math.trunc(width * aspectRatio));
+    if (modelingMode === "vector" && width > VECTOR_PREVIEW_CACHE_MAX_WIDTH_PX) {
+      const ratio = VECTOR_PREVIEW_CACHE_MAX_WIDTH_PX / width;
+      width = VECTOR_PREVIEW_CACHE_MAX_WIDTH_PX;
+      height = Math.max(1, pyRoundInt(height * ratio));
+    }
+    return [width, height];
   }
   let sourceWidth: number;
   let sourceHeight: number;
@@ -408,12 +476,43 @@ function parsePreviewReplacementRegions(value: string | null): Record<string, un
   }
 }
 
-router.get("/bed-sizes", {}, () => {
-  throw notPorted("BedManager (config.py)");
+router.get("/bed-sizes", { response: BedSizeListResponse }, () => {
+  const beds = BedManager.getAllBedOptions().map(([label, w, h, printerId]) => ({
+    label, width_mm: w, height_mm: h, is_default: label === BedManager.DEFAULT_BED, printer_id: printerId,
+  }));
+  return { beds };
 });
 
-router.get("/bed-preview", { query: { bed_label: t.str().nullable().default(null) } }, () => {
-  throw notPorted("BedManager and generate_empty_bed_glb");
+router.get("/bed-preview", { query: { bed_label: t.str().default(BedManager.DEFAULT_BED) } }, async ({ query }) => {
+  const [bedW, bedH] = BedManager.getBedSize(query.bed_label);
+  let glbPath: string | null = null;
+  try {
+    glbPath = await generateEmptyBedGlb(bedW, bedH);
+  } catch (error) {
+    if (isRouterHandledError(error)) handleCoreError(error, "Bed preview generation");
+    throw error;
+  }
+  if (glbPath === null) throw new HTTPException(500, "Failed to generate bed preview");
+  let glbId: string;
+  try {
+    glbId = await fileRegistry.registerPath(crypto.randomUUID(), glbPath, undefined, {
+      ttlSeconds: EPHEMERAL_PREVIEW_TTL_SECONDS,
+    });
+  } catch (error) {
+    try {
+      await removeFile(glbPath);
+    } catch (cleanupError) {
+      if (!(cleanupError instanceof OSError)) throw cleanupError;
+      log.warning("Failed to clean unregistered bed preview GLB", {
+        event: "converter_bed_preview_cleanup_failed",
+        path: glbPath,
+        error_type: cleanupError.name,
+        error_message: cleanupError.message,
+      });
+    }
+    throw error;
+  }
+  return { preview_3d_url: `/api/files/${glbId}` };
 });
 
 router.post("/auto-detect-colors", {
@@ -524,7 +623,7 @@ router.post("/preview", {
   const surfaceConfig: Record<string, unknown> | null = null;
   let tempNativeBundlePath: string | null = null;
   let projectResources: ProjectResources | null = null;
-  const svgLargeFormatPolicy: Record<string, unknown> | null = null;
+  let svgLargeFormatPolicy: Record<string, unknown> | null = null;
   const materialSource = validateMaterialSource(form.material_source);
   const [
     materialDynamicLayerCountEnabled, materialMinLayerCount, materialMaxLayerCount, materialDeltaE00Tolerance,
@@ -665,7 +764,13 @@ router.post("/preview", {
       materialDynamicLayerCountEnabled, materialMaxLayerCount, materialSource,
       selectedMaterialCount: (selectedMats ?? []).length, maxBytes: previewCacheMaxBytes,
     });
-    if (modelingMode === "vector" && isSvgUpload) throw notPorted("inspect_svg_large_format_support");
+    if (modelingMode === "vector" && isSvgUpload) {
+      await initElementTree();
+      svgLargeFormatPolicy = {
+        ...inspectSvgLargeFormatSupport(await readFileBytes(tempPath)),
+        inspection_source: "preview-vector-svg",
+      };
+    }
 
     log.debug("Submitting preview worker task", {
       event: "converter_preview_submit",

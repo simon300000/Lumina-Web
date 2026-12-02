@@ -69,6 +69,9 @@ test("an uploaded LUT image goes from preview to a 3MF download", async ({ page,
   const { session_id: sessionId } = JSON.parse(preview.text) as { session_id: string };
   expect(sessionId).toBeTruthy();
 
+  const groups = await apiJson<{ status: string }>(page, "GET", `/api/convert/gradient-groups/${sessionId}`);
+  expect(groups.status).toBe("ok");
+
   // The segmented GLB preview is built in the background.
   let glb: { status: string; glb_url?: string | null } = { status: "pending" };
   for (const started = Date.now(); glb.status === "pending" && Date.now() - started < 120_000;) {
@@ -85,4 +88,49 @@ test("an uploaded LUT image goes from preview to a 3MF download", async ({ page,
   });
   const threemf = await download(page, generated.download_url);
   expect([threemf.status, threemf.head.slice(0, 2)]).toEqual([200, [0x50, 0x4b]]);
+});
+
+test("a ColorChecker photo and its artifact get bounded public previews", async ({ page, site }) => {
+  await openApp(page, site);
+  const result = await page.evaluate(async () => {
+    const canvas = new OffscreenCanvas(2400, 1200);
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#808080";
+    context.fillRect(0, 0, 2400, 1200);
+    const post = async (url: string, form: FormData) => {
+      const response = await fetch(url, { method: "POST", body: form });
+      return { status: response.status, body: await response.json() };
+    };
+    const upload = new FormData();
+    upload.append("file", await canvas.convertToBlob({ type: "image/png" }), "chart.png");
+    upload.append("context", "colorchecker");
+    const resource = await post("/api/system/preview-resources", upload);
+    const preview = await fetch(resource.body.preview_url);
+    const head = [...new Uint8Array(await preview.arrayBuffer()).subarray(0, 2)];
+    const again = new FormData();
+    again.append("resource_id", resource.body.resource_id);
+    again.append("context", "colorchecker");
+    const artifact = await post("/api/system/preview-artifacts", again);
+    const wrong = new FormData();
+    wrong.append("resource_id", resource.body.resource_id);
+    wrong.append("context", "other");
+    return { resource, head, previewStatus: preview.status, artifact, wrong: await post("/api/system/preview-artifacts", wrong) };
+  });
+  expect(result.resource.status, JSON.stringify(result.resource.body)).toBe(200);
+  expect(result.resource.body).toMatchObject({ full_width: 2400, full_height: 1200 });
+  expect(Math.max(result.resource.body.preview_width, result.resource.body.preview_height)).toBeLessThan(2400);
+  expect([result.previewStatus, result.head]).toEqual([200, [0xff, 0xd8]]);
+  expect(result.artifact.status, JSON.stringify(result.artifact.body)).toBe(200);
+  expect(result.wrong).toEqual({ status: 422, body: { detail: "Unsupported preview context: other" } });
+});
+
+test("bed sizes and the empty bed preview", async ({ page, site }) => {
+  await openApp(page, site);
+  const { beds } = await apiJson<{ beds: { label: string; is_default: boolean }[] }>(
+    page, "GET", "/api/convert/bed-sizes");
+  expect(beds.filter((bed) => bed.is_default).map((bed) => bed.label)).toEqual(["256×256 mm"]);
+  const { preview_3d_url: url } = await apiJson<{ preview_3d_url: string }>(
+    page, "GET", `/api/convert/bed-preview?bed_label=${encodeURIComponent("180×180 mm")}`);
+  const glb = await download(page, url);
+  expect([glb.status, String.fromCharCode(...glb.head)]).toEqual([200, "glTF"]);
 });

@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_glb_preview.py",
+ "source": "SVG and LUT files of tests/fixtures/common (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 47342,
+   "sha256": "63ccd38f788600a03224fdbe9222b44ab52baf93c1452fee3b00588a6046a917"
+  }
+ }
+}

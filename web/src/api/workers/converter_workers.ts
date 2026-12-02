@@ -7,8 +7,9 @@
 // is a compute task, see async_glb.ts). Large arrays go to .npy files through
 // externalizePreviewCacheToArtifacts; results only carry paths and the manifest.
 // Differences: no pickle of the cache metadata is written (`cache_data_path` is null; the manifest carries
-// the metadata). The preview_cache_write storage guard is not applied. Parts that need modules not in main
-// throw NotImplementedError: render_color_card_image (color-card mode) and the analytic Vector preview.
+// the metadata). The preview_cache_write storage guard is not applied. The analytic Vector preview
+// (core/pipeline/vector_glb_preview.ts) loads svg-core, OpenCV, GEOS and earcut in this Worker itself.
+import { renderColorCardImage } from "../../core/color_card";
 import { generateFinalModel, generatePreviewCached } from "../../core/converter";
 import { BrowserTemplateStore } from "../../core/custom_3mf_template_store";
 import { setTemplateStore } from "../../core/custom_3mf_templates";
@@ -20,8 +21,13 @@ import { type NdArray, isNdArray } from "../../core/ndarray";
 import { previewDimensions } from "../../core/preview_sizing";
 import { TaskCancelled, checkTaskCancelled } from "../../core/task_cancellation";
 import {
-  type SegmentedGlbCache, generateSegmentedGlb as s11GenerateSegmentedGlb, resolveKernelChoice,
+  type SegmentedGlbCache, extractColorContours, generateSegmentedGlb as s11GenerateSegmentedGlb, resolveKernelChoice,
 } from "../../core/pipeline/s11_glb_preview";
+import {
+  type QuickPreviewRenderInputs, buildVectorQuickPreviewParts, exportVectorQuickPreviewGlb, loadVectorQuickPreviewSource,
+  vectorBackingRgba,
+} from "../../core/pipeline/vector_glb_preview";
+import { type NativeSvgModule, loadNativeModule } from "../../core/native_svg_adapter";
 import { PrinterConfig } from "../../config/printer_config";
 import {
   EOFError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
@@ -34,7 +40,7 @@ import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
 import { encodePng } from "../../lib/pillow_png";
 import type { ImageArray } from "../../lib/types";
 import { initEarcut } from "../../wasm/earcut";
-import { initGeos } from "../../wasm/geos";
+import { type Geometry, initGeos, toWkb } from "../../wasm/geos";
 import { Cv2Error, INTER_NEAREST, loadOpenCV } from "../../wasm/opencv";
 import { computeGradientGroupPayload } from "../gradient_group_payload";
 import {
@@ -250,8 +256,9 @@ export async function workerGeneratePreview(
   }
 
   if (mode === "color-card" && cacheData !== null) {
-    const hexList = ((cacheData.color_palette || []) as Record<string, unknown>[]).filter((entry) => "hex" in entry);
-    if (hexList.length) throw new NotImplementedError("core/color_card.render_color_card_image is not ported yet");
+    const hexList = ((cacheData.color_palette || []) as Record<string, unknown>[])
+      .filter((entry) => "hex" in entry).map((entry) => entry.hex);
+    if (hexList.length) previewImg = renderColorCardImage(hexList);
   }
 
   if (previewImg === null || previewImg === undefined) {
@@ -589,8 +596,82 @@ async function renderWithRecent(
   return { path, reused: false };
 }
 
+/** `int(value or 0)` for glb_max_meshes; 0 where Python would raise (the route then fails in upstream). */
+const intOrZero = (value: unknown): number => {
+  const number = typeof value === "bigint" ? Number(value) : Number(value || 0);
+  return Number.isFinite(number) ? Math.trunc(number) : 0;
+};
+
+/** The arrays and geometry of the analytic key as digest inputs (geometries by their WKB). */
+const wkbOrNull = (geometry: Geometry | null): Uint8Array | null => (geometry === null ? null : toWkb(geometry));
+
+/**
+ * `_try_build_analytic_vector_glb`: the GLB of core/pipeline/vector_glb_preview.ts, written to the route's output
+ * path and remembered like the segmented one. A declined input raises AnalyticPreviewUnavailable with its reason.
+ */
+async function tryBuildAnalyticVectorGlb(
+  payload: GlbBuildPayload, cache: Record<string, any>, context?: TaskContext,
+): Promise<{ path: string | null; reused: boolean; key: string }> {
+  const decline = (reason: string): never => {
+    throw new AnalyticPreviewUnavailable(reason);
+  };
+  const artifactPath = cache.vector_parse_clip_cache_path;
+  const provenance = cache.vector_parse_clip_cache_provenance;
+  if (!payload.ownsVectorSource || typeof artifactPath !== "string" || !artifactPath) decline("source_unavailable");
+  if (typeof provenance !== "string") decline("source_unavailable");
+  // Every module the quick path uses must be initialised in this Worker first.
+  const [cv] = await Promise.all([loadOpenCV(), initGeos(), initEarcut()]);
+  let native: NativeSvgModule | null = null;
+  try {
+    native = await loadNativeModule(context?.threads ?? 1);
+  } catch (error) {
+    // Without svg-core the identity of a native cache file does not match: the source is declined below.
+    log.debug("svg-core unavailable for the analytic Vector GLB", {
+      event: "converter_vector_glb_native_unavailable", error_type: (error as Error).name,
+    });
+  }
+  let bytes: Uint8Array | null;
+  try {
+    bytes = await readFileBytes(artifactPath);
+  } catch (error) {
+    if (!(error instanceof OSError)) throw error;
+    bytes = null;
+  }
+  const source = loadVectorQuickPreviewSource(bytes, { expectedProvenance: provenance, native, onFallback: decline });
+  if (source === null) return { path: null, reused: false, key: "" };
+  const inputs: QuickPreviewRenderInputs = {
+    matched_rgb: toImageArray(cache.matched_rgb ?? null),
+    height_identity_rgb: toImageArray(cache.height_identity_rgb ?? null),
+    mask_solid: toImageArray(cache.mask_solid ?? null),
+    backing_rgba: vectorBackingRgba(cache),
+    backing_thickness_mm: cache.spacer_thick ?? 1.6,
+    max_color_groups: Math.max(128, intOrZero(cache.glb_max_meshes)),
+  };
+  const key = await meshInputDigest(
+    "vector_analytic",
+    source.clipped_shapes.map((item) => wkbOrNull((item.geometry as Geometry | undefined) ?? null)),
+    wkbOrNull(source.silhouette), wkbOrNull(source.image_vectorizer_bounds), [...source.bbox], source.scale_factor,
+    source.svg_coordinate_domain?.sourceUnitsPerUnit ?? 1.0,
+    [cache.matched_rgb ?? null, cache.height_identity_rgb ?? null, cache.mask_solid ?? null, [...inputs.backing_rgba],
+      inputs.backing_thickness_mm, inputs.max_color_groups],
+    cache.target_width_mm ?? null, PrinterConfig.NOZZLE_WIDTH, PrinterConfig.LAYER_HEIGHT,
+  );
+  const { path, reused } = await renderWithRecent(key, cache, payload.outputPath, payload.recent, async () => {
+    checkTaskCancelled();
+    const parts = buildVectorQuickPreviewParts(source, inputs, cv, decline);
+    if (!parts || parts.length === 0) return null;
+    checkTaskCancelled();
+    await writeFileAt(payload.outputPath, new Blob([exportVectorQuickPreviewGlb(parts) as BlobPart]));
+    cache.color_contours = extractColorContours(
+      cv, inputs.matched_rgb as ImageArray | null, inputs.mask_solid as ImageArray | null, cache.target_width_mm ?? null,
+    );
+    return payload.outputPath;
+  });
+  return { path, reused, key };
+}
+
 /** Task: `_hydrate_cache_for_glb_worker` and `_build_preview_glb`. */
-export async function workerBuildPreviewGlb(payload: GlbBuildPayload): Promise<GlbBuildResult> {
+export async function workerBuildPreviewGlb(payload: GlbBuildPayload, context?: TaskContext): Promise<GlbBuildResult> {
   let cache: Record<string, any>;
   try {
     cache = isPreviewCacheArtifactRef(payload.cache)
@@ -612,12 +693,20 @@ export async function workerBuildPreviewGlb(payload: GlbBuildPayload): Promise<G
   let key: string | null = null;
   if (requestedRenderer(cache) === "vector_analytic") {
     try {
-      if (!payload.ownsVectorSource || typeof cache.vector_parse_clip_cache_provenance !== "string") {
-        throw new AnalyticPreviewUnavailable("source_unavailable");
+      const analytic = await tryBuildAnalyticVectorGlb(payload, cache, context);
+      if (analytic.path) {
+        return transferResult({
+          path: analytic.path,
+          renderer: "vector_analytic",
+          fallback_reason: null,
+          has_color_contours: "color_contours" in cache,
+          color_contours: cache.color_contours,
+          segmented_glb_timings: cache._segmented_glb_timings ?? null,
+          reused: analytic.reused,
+          key: analytic.key,
+        });
       }
-      throw new NotImplementedError(
-        "load_vector_quick_preview_source (core/pipeline/vector_glb_preview.py) is not ported yet",
-      );
+      fallbackReason = "empty_geometry";
     } catch (error) {
       if (error instanceof AnalyticPreviewUnavailable) fallbackReason = error.message;
       else if (isGlbBuildError(error)) {
