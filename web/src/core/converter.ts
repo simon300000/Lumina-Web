@@ -8,12 +8,17 @@
 // Not ported yet: the backing material of a material archive (it needs material_lut_synthesis), and the
 // preview update helpers after generate_preview_cached.
 
+import { getLogger } from "../api/structured_logging";
+import { ColorSystem } from "../config/color_system";
 import { readFileBytes } from "../engine/storage";
 import { loadNpy } from "../lib/npy";
+import { pyBool } from "../lib/py_builtins";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "./material_dynamic_errors";
 import {
   NotPortedError, type PipelineContext, type PipelineEnvironment, runPreviewPipeline, runRasterPipeline,
 } from "./pipeline/coordinator";
+
+const log = getLogger("core.converter");
 
 /** Re-raises a typed dynamic-layer failure that a step kept in the context. */
 function raiseDynamicMaterialPipelineError(ctx: PipelineContext): void {
@@ -195,6 +200,61 @@ export async function convertImageTo3d(params: ConvertParams, env: PipelineEnvir
   raiseDynamicMaterialPipelineError(result);
   if (result.error) return [null, null, null, result.error, null];
   return result.result_tuple ?? [null, null, null, "[ERROR] No result", null];
+}
+
+/**
+ * generate_final_model's parameters and defaults: convert_image_to_3d's, without blur_kernel, smooth_sigma
+ * (always 0 and 10), backing_color_id and batch_preview, with backing_color_name, and with 64 colours.
+ */
+const { blur_kernel: _blur, smooth_sigma: _sigma, backing_color_id: _backing, batch_preview: _batch, ...FINAL_BASE } =
+  CONVERT_DEFAULTS;
+export const FINAL_MODEL_DEFAULTS = { ...FINAL_BASE, quantize_colors: 64, backing_color_name: "White" as string };
+export type FinalModelParams = Partial<typeof FINAL_MODEL_DEFAULTS> & { progress?: PipelineContext["progress"] };
+
+/**
+ * generate_final_model: the wrapper that the generate worker calls. Resolves the backing colour (-2 for a
+ * separate backing), then calls convert_image_to_3d with blur_kernel=0 and smooth_sigma=10. S09 writes
+ * x_mirrored and mirror_span_mm into `params.export_transform_metadata` (the same object).
+ */
+export async function generateFinalModel(params: FinalModelParams, env: PipelineEnvironment = {}): Promise<ConvertResult> {
+  for (const name of REQUIRED) {
+    if (!(name in params)) throw new TypeError(`generateFinalModel() is missing the parameter ${name}`);
+  }
+  const unknown = Object.keys(params).filter((key) => !(key in FINAL_MODEL_DEFAULTS) && key !== "progress");
+  if (unknown.length) throw new TypeError(`generateFinalModel() got unknown parameters: ${unknown.join(", ")}`);
+  const { backing_color_name: backingColorName, ...args } = { ...FINAL_MODEL_DEFAULTS, ...params };
+
+  const separateBacking = args.separate_backing === null || args.separate_backing === undefined
+    ? false : pyBool(args.separate_backing);
+  let resolvedBackingColorId: number;
+  if (args.material_source === "material_archive") {
+    throw new NotPortedError("The backing of a material archive needs material_lut_synthesis, which is not ported yet");
+  } else {
+    const map = ColorSystem.get(args.color_mode).map;
+    resolvedBackingColorId = Object.hasOwn(map, backingColorName) ? map[backingColorName] : 0;
+  }
+  const separateBackingColorId = args.separate_backing_color_id ?? resolvedBackingColorId;
+  let backingColorId: number;
+  if (separateBacking) {
+    backingColorId = -2;
+    log.info("Backing will be separated as individual object", {
+      event: "core_converter_backing_separated", separate_backing_color_id: separateBackingColorId || 0,
+    });
+  } else {
+    backingColorId = resolvedBackingColorId;
+    log.info("Resolved backing color", {
+      event: "core_converter_backing_color_resolved", backing_color_name: backingColorName, backing_color_id: backingColorId,
+    });
+  }
+  return convertImageTo3d({
+    ...args,
+    color_height_map: args.color_height_map ?? {},
+    blur_kernel: 0,
+    smooth_sigma: 10,
+    backing_color_id: backingColorId,
+    separate_backing_color_id: separateBackingColorId,
+    separate_backing: separateBacking,
+  }, env);
 }
 
 /** generate_preview_cached's parameters and defaults, in the order of its context. */
