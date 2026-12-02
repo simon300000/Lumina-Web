@@ -1,0 +1,467 @@
+{
+ "pack": [
+  {
+   "name": "extractor_full",
+   "kind": "extractor",
+   "session": {
+    "lut_path": "lut.json",
+    "color_mode": "5-Color Extended",
+    "page": "Page 2",
+    "lut_metadata": "<metadata>",
+    "eight_color_full_export": false,
+    "project_extractor_merged": false,
+    "unrelated": 5,
+    "project_extractor_pages_dir": "<pages>",
+    "session_path": "/x"
+   },
+   "members": [
+    {
+     "name": "lut_path.json",
+     "compress_type": 8,
+     "data": "ewogICAgInBhbGV0dGUiOiB7CiAgICAgICAgIldoaXRlIjogewogICAgICAgICAgICAibWF0ZXJpYWwiOiAiUEVURyIKICAgICAgICB9LAogICAgICAgICJCbHVlIjogewogICAgICAgICAgICAibWF0ZXJpYWwiOiAiUEVURyIKICAgICAgICB9CiAgICB9LAogICAgIm1hbnVmYWN0dXJlciI6ICIiLAogICAgInR5cGUiOiAiIiwKICAgICJtYXhfY29sb3JfbGF5ZXJzIjogNSwKICAgICJsYXllcl9oZWlnaHRfbW0iOiAwLjA4LAogICAgImxpbmVfd2lkdGhfbW0iOiAwLjQyLAogICAgImJhc2VfbGF5ZXJzIjogMTAsCiAgICAiYmFzZV9jaGFubmVsX2lkeCI6IDAsCiAgICAibGF5ZXJfb3JkZXIiOiAiVG9wMkJvdHRvbSIsCiAgICAiY29sb3JfbW9kZSI6ICI1LUNvbG9yIEV4dGVuZGVkIiwKICAgICJuYW1lIjogImx1dCIsCiAgICAiZW50cmllcyI6IFsKICAgICAgICB7CiAgICAgICAgICAgICJyZ2IiOiBbCiAgICAgICAgICAgICAgICAxLAogICAgICAgICAgICAgICAgMiwKICAgICAgICAgICAgICAgIDMKICAgICAgICAgICAgXSwKICAgICAgICAgICAgImhleCI6ICIjMDEwMjAzIiwKICAgICAgICAgICAgImxhYiI6IFsKICAgICAgICAgICAgICAgIDAuMzkyMTU3LAogICAgICAgICAgICAgICAgMC4wLAogICAgICAgICAgICAgICAgLTEuMAogICAgICAgICAgICBdLAogICAgICAgICAgICAicmVjaXBlIjogWwogICAgICAgICAgICAgICAgIldoaXRlIiwKICAgICAgICAgICAgICAgICJCbHVlIiwKICAgICAgICAgICAgICAgICJXaGl0ZSIsCiAgICAgICAgICAgICAgICAiQmx1ZSIsCiAgICAgICAgICAgICAgICAiV2hpdGUiCiAgICAgICAgICAgIF0KICAgICAgICB9CiAgICBdCn0="
+    },
+    {
+     "name": "pages/temp_5c_ext_page_1.json",
+     "compress_type": 8,
+     "data": "ewogICAgInBhbGV0dGUiOiB7CiAgICAgICAgIldoaXRlIjogewogICAgICAgICAgICAibWF0ZXJpYWwiOiAiUEVURyIKICAgICAgICB9LAogICAgICAgICJCbHVlIjogewogICAgICAgICAgICAibWF0ZXJpYWwiOiAiUEVURyIKICAgICAgICB9CiAgICB9LAogICAgIm1hbnVmYWN0dXJlciI6ICIiLAogICAgInR5cGUiOiAiIiwKICAgICJtYXhfY29sb3JfbGF5ZXJzIjogNSwKICAgICJsYXllcl9oZWlnaHRfbW0iOiAwLjA4LAogICAgImxpbmVfd2lkdGhfbW0iOiAwLjQyLAogICAgImJhc2VfbGF5ZXJzIjogMTAsCiAgICAiYmFzZV9jaGFubmVsX2lkeCI6IDAsCiAgICAibGF5ZXJfb3JkZXIiOiAiVG9wMkJvdHRvbSIsCiAgICAiY29sb3JfbW9kZSI6ICI1LUNvbG9yIEV4dGVuZGVkIiwKICAgICJuYW1lIjogInRlbXBfNWNfZXh0X3BhZ2VfMSIsCiAgICAiZW50cmllcyI6IFsKICAgICAgICB7CiAgICAgICAgICAgICJyZ2IiOiBbCiAgICAgICAgICAgICAgICAxMCwKICAgICAgICAgICAgICAgIDIwLAogICAgICAgICAgICAgICAgMzAKICAgICAgICAgICAgXSwKICAgICAgICAgICAgImhleCI6ICIjMEExNDFFIiwKICAgICAgICAgICAgImxhYiI6IFsKICAgICAgICAgICAgICAgIDUuODgyMzUzLAogICAgICAgICAgICAgICAgMC4wLAogICAgICAgICAgICAgICAgLTguMAogICAgICAgICAgICBdLAogICAgICAgICAgICAicmVjaXBlIjogWwogICAgICAgICAgICAgICAgIldoaXRlIiwKICAgICAgICAgICAgICAgICJCbHVlIiwKICAgICAgICAgICAgICAgICJXaGl0ZSIsCiAgICAgICAgICAgICAgICAiQmx1ZSIsCiAgICAgICAgICAgICAgICAiV2hpdGUiCiAgICAgICAgICAgIF0KICAgICAgICB9CiAgICBdCn0="
+    },
+    {
+     "name": "pages/temp_5c_ext_page_2.json",
+     "compress_type": 8,
+     "data": "ewogICAgInBhbGV0dGUiOiB7CiAgICAgICAgIldoaXRlIjogewogICAgICAgICAgICAibWF0ZXJpYWwiOiAiUEVURyIKICAgICAgICB9LAogICAgICAgICJCbHVlIjogewogICAgICAgICAgICAibWF0ZXJpYWwiOiAiUEVURyIKICAgICAgICB9CiAgICB9LAogICAgIm1hbnVmYWN0dXJlciI6ICIiLAogICAgInR5cGUiOiAiIiwKICAgICJtYXhfY29sb3JfbGF5ZXJzIjogNSwKICAgICJsYXllcl9oZWlnaHRfbW0iOiAwLjA4LAogICAgImxpbmVfd2lkdGhfbW0iOiAwLjQyLAogICAgImJhc2VfbGF5ZXJzIjogMTAsCiAgICAiYmFzZV9jaGFubmVsX2lkeCI6IDAsCiAgICAibGF5ZXJfb3JkZXIiOiAiVG9wMkJvdHRvbSIsCiAgICAiY29sb3JfbW9kZSI6ICI1LUNvbG9yIEV4dGVuZGVkIiwKICAgICJuYW1lIjogInRlbXBfNWNfZXh0X3BhZ2VfMiIsCiAgICAiZW50cmllcyI6IFsKICAgICAgICB7CiAgICAgICAgICAgICJyZ2IiOiBbCiAgICAgICAgICAgICAgICA5MCwKICAgICAgICAgICAgICAgIDgwLAogICAgICAgICAgICAgICAgNzAKICAgICAgICAgICAgXSwKICAgICAgICAgICAgImhleCI6ICIjNUE1MDQ2IiwKICAgICAgICAgICAgImxhYiI6IFsKICAgICAgICAgICAgICAgIDM0LjkwMTk2MSwKICAgICAgICAgICAgICAgIDIuMCwKICAgICAgICAgICAgICAgIDcuMAogICAgICAgICAgICBdLAogICAgICAgICAgICAicmVjaXBlIjogWwogICAgICAgICAgICAgICAgIldoaXRlIiwKICAgICAgICAgICAgICAgICJCbHVlIiwKICAgICAgICAgICAgICAgICJXaGl0ZSIsCiAgICAgICAgICAgICAgICAiQmx1ZSIsCiAgICAgICAgICAgICAgICAiV2hpdGUiCiAgICAgICAgICAgIF0KICAgICAgICB9CiAgICBdCn0="
+    },
+    {
+     "name": "checkpoint.json",
+     "compress_type": 8,
+     "data": "eyJ2ZXJzaW9uIjogMSwgImtpbmQiOiAiZXh0cmFjdG9yIiwgImZpZWxkcyI6IHsibHV0X21ldGFkYXRhIjogeyJrZXB0IjogMSwgInBhbGV0dGUiOiB7IldoaXRlIjogeyJtYXRlcmlhbCI6ICJQRVRHIn19LCAibWFudWZhY3R1cmVyIjogIiIsICJ0eXBlIjogIiIsICJtYXhfY29sb3JfbGF5ZXJzIjogNSwgImxheWVyX2hlaWdodF9tbSI6IDAuMDgsICJsaW5lX3dpZHRoX21tIjogMC40MiwgImJhc2VfbGF5ZXJzIjogMTAsICJiYXNlX2NoYW5uZWxfaWR4IjogMCwgImxheWVyX29yZGVyIjogIlRvcDJCb3R0b20iLCAiY29sb3JfbW9kZSI6ICI1LUNvbG9yIEV4dGVuZGVkIn0sICJlaWdodF9jb2xvcl9mdWxsX2V4cG9ydCI6IGZhbHNlLCAicHJvamVjdF9leHRyYWN0b3JfbWVyZ2VkIjogZmFsc2UsICJwYWdlIjogIlBhZ2UgMiIsICJjb2xvcl9tb2RlIjogIjUtQ29sb3IgRXh0ZW5kZWQifSwgImZpbGVzIjogeyJsdXRfcGF0aCI6ICJsdXRfcGF0aC5qc29uIn19"
+    }
+   ],
+   "file": "workflow/packed_extractor_full.zip"
+  },
+  {
+   "name": "extractor_metadata_dict",
+   "kind": "extractor",
+   "session": {
+    "lut_metadata": {
+     "a": 1,
+     "b_path": "/x",
+     "c": {
+      "source_references": 1
+     }
+    }
+   },
+   "members": [
+    {
+     "name": "checkpoint.json",
+     "compress_type": 8,
+     "data": "eyJ2ZXJzaW9uIjogMSwgImtpbmQiOiAiZXh0cmFjdG9yIiwgImZpZWxkcyI6IHsibHV0X21ldGFkYXRhIjogeyJhIjogMSwgImMiOiB7fX19LCAiZmlsZXMiOiB7fX0="
+    }
+   ],
+   "file": "workflow/packed_extractor_metadata_dict.zip"
+  },
+  {
+   "name": "extractor_metadata_bad",
+   "kind": "extractor",
+   "session": {
+    "lut_metadata": [
+     1
+    ]
+   },
+   "error": "ValueError",
+   "message": "Invalid extraction LUT metadata",
+   "cause": null
+  },
+  {
+   "name": "single_stage",
+   "kind": "single-stage",
+   "session": {
+    "single_stage_stage_json_path": "stage.json",
+    "stage_a_params_path": "params.json",
+    "single_stage_dataset_summary": {
+     "n": 3,
+     "data_path": "/q",
+     "items": [
+      {
+       "x_paths": [],
+       "y": 1.5
+      }
+     ]
+    },
+    "gradient_card_fit_summary": null,
+    "lut_path": "lut.json"
+   },
+   "members": [
+    {
+     "name": "single_stage_stage_json_path.json",
+     "compress_type": 8,
+     "data": "eyJzdGFnZSI6IDEsICJmaWxlX3BhdGgiOiAiL3giLCAidiI6IDEuMH0="
+    },
+    {
+     "name": "stage_a_params_path.json",
+     "compress_type": 8,
+     "data": "eyJwIjogWzEsIDJdLCAicGF0aF9oaW50IjogInkifQ=="
+    },
+    {
+     "name": "checkpoint.json",
+     "compress_type": 8,
+     "data": "eyJ2ZXJzaW9uIjogMSwgImtpbmQiOiAic2luZ2xlLXN0YWdlIiwgImZpZWxkcyI6IHsiZ3JhZGllbnRfY2FyZF9maXRfc3VtbWFyeSI6IG51bGwsICJzaW5nbGVfc3RhZ2VfZGF0YXNldF9zdW1tYXJ5IjogeyJuIjogMywgIml0ZW1zIjogW3sieSI6IDEuNX1dfX0sICJmaWxlcyI6IHsic2luZ2xlX3N0YWdlX3N0YWdlX2pzb25fcGF0aCI6ICJzaW5nbGVfc3RhZ2Vfc3RhZ2VfanNvbl9wYXRoLmpzb24iLCAic3RhZ2VfYV9wYXJhbXNfcGF0aCI6ICJzdGFnZV9hX3BhcmFtc19wYXRoLmpzb24ifX0="
+    }
+   ],
+   "file": "workflow/packed_single_stage.zip"
+  },
+  {
+   "name": "single_stage_empty",
+   "kind": "single-stage",
+   "session": {},
+   "members": [
+    {
+     "name": "checkpoint.json",
+     "compress_type": 8,
+     "data": "eyJ2ZXJzaW9uIjogMSwgImtpbmQiOiAic2luZ2xlLXN0YWdlIiwgImZpZWxkcyI6IHt9LCAiZmlsZXMiOiB7fX0="
+    }
+   ],
+   "file": "workflow/packed_single_stage_empty.zip"
+  },
+  {
+   "name": "unknown_kind",
+   "kind": "calibration",
+   "session": {},
+   "error": "ValueError",
+   "message": "Unsupported checkpoint workflow",
+   "cause": null
+  },
+  {
+   "name": "missing_file",
+   "kind": "single-stage",
+   "session": {
+    "stage_a_params_path": "absent.json"
+   },
+   "error": "FileNotFoundError",
+   "message": "[Errno 2] No such file or directory: '<work>/workflow-src/absent.json'",
+   "cause": null
+  }
+ ],
+ "unpack": [
+  {
+   "name": "extractor_pages",
+   "kind": "extractor",
+   "file": "workflow/unpack_extractor_pages.zip",
+   "state": {
+    "lut_metadata": {
+     "lut_metadata": {
+      "kept": 1,
+      "palette": {
+       "White": {
+        "material": "PETG"
+       }
+      },
+      "manufacturer": "",
+      "type": "",
+      "max_color_layers": 5,
+      "layer_height_mm": 0.08,
+      "line_width_mm": 0.42,
+      "base_layers": 10,
+      "base_channel_idx": 0,
+      "layer_order": "Top2Bottom",
+      "color_mode": "5-Color Extended"
+     }
+    },
+    "eight_color_full_export": false,
+    "project_extractor_merged": false,
+    "page": "Page 2",
+    "color_mode": "5-Color Extended",
+    "lut_path": "<root>/pages/temp_5c_ext_page_2.json",
+    "project_extractor_pages_dir": "<root>/pages"
+   },
+   "files": [
+    "lut_path.json",
+    "pages/temp_5c_ext_page_1.json",
+    "pages/temp_5c_ext_page_2.json"
+   ],
+   "dirs": [
+    "pages"
+   ]
+  },
+  {
+   "name": "single_stage",
+   "kind": "single-stage",
+   "file": "workflow/unpack_single_stage.zip",
+   "state": {
+    "gradient_card_fit_summary": null,
+    "single_stage_dataset_summary": {
+     "n": 3,
+     "items": [
+      {
+       "y": 1.5
+      }
+     ]
+    },
+    "single_stage_stage_json_path": "<root>/single_stage_stage_json_path.json",
+    "stage_a_params_path": "<root>/stage_a_params_path.json"
+   },
+   "files": [
+    "single_stage_stage_json_path.json",
+    "stage_a_params_path.json"
+   ],
+   "dirs": []
+  },
+  {
+   "name": "kind_mismatch",
+   "kind": "single-stage",
+   "file": "workflow/unpack_kind_mismatch.zip",
+   "error": "ValueError",
+   "message": "Unsupported workflow checkpoint",
+   "cause": null
+  },
+  {
+   "name": "unknown_kind",
+   "kind": "calibration",
+   "file": "workflow/unpack_unknown_kind.zip",
+   "error": "ValueError",
+   "message": "Invalid workflow checkpoint",
+   "cause": null
+  },
+  {
+   "name": "version_2",
+   "kind": "extractor",
+   "file": "workflow/unpack_version_2.zip",
+   "error": "ValueError",
+   "message": "Unsupported workflow checkpoint",
+   "cause": null
+  },
+  {
+   "name": "version_float",
+   "kind": "extractor",
+   "file": "workflow/unpack_version_float.zip",
+   "state": {
+    "project_extractor_pages_dir": "<root>/pages"
+   },
+   "files": [],
+   "dirs": [
+    "pages"
+   ]
+  },
+  {
+   "name": "no_header",
+   "kind": "extractor",
+   "file": "workflow/unpack_no_header.zip",
+   "error": "ValueError",
+   "message": "Invalid workflow checkpoint header",
+   "cause": null
+  },
+  {
+   "name": "header_list",
+   "kind": "extractor",
+   "file": "workflow/unpack_header_list.zip",
+   "error": "AttributeError",
+   "message": "'list' object has no attribute 'get'",
+   "cause": null
+  },
+  {
+   "name": "unknown_field",
+   "kind": "extractor",
+   "file": "workflow/unpack_unknown_field.zip",
+   "error": "ValueError",
+   "message": "Invalid workflow checkpoint fields",
+   "cause": null
+  },
+  {
+   "name": "unknown_file",
+   "kind": "extractor",
+   "file": "workflow/unpack_unknown_file.zip",
+   "error": "ValueError",
+   "message": "Invalid workflow checkpoint fields",
+   "cause": null
+  },
+  {
+   "name": "bad_filename",
+   "kind": "extractor",
+   "file": "workflow/unpack_bad_filename.zip",
+   "error": "ValueError",
+   "message": "Invalid workflow checkpoint filename",
+   "cause": null
+  },
+  {
+   "name": "file_missing",
+   "kind": "extractor",
+   "file": "workflow/unpack_file_missing.zip",
+   "error": "KeyError",
+   "message": "\"There is no item named 'lut_path.json' in the archive\"",
+   "cause": null
+  },
+  {
+   "name": "unexpected_member",
+   "kind": "extractor",
+   "file": "workflow/unpack_unexpected_member.zip",
+   "error": "ValueError",
+   "message": "Unexpected workflow checkpoint member",
+   "cause": null
+  },
+  {
+   "name": "unexpected_page_name",
+   "kind": "extractor",
+   "file": "workflow/unpack_unexpected_page_name.zip",
+   "error": "ValueError",
+   "message": "Unexpected workflow checkpoint member",
+   "cause": null
+  },
+  {
+   "name": "page_8c_full",
+   "kind": "extractor",
+   "file": "workflow/unpack_page_8c_full.zip",
+   "state": {
+    "color_mode": "8-Color Max",
+    "page": "Page 3",
+    "eight_color_full_export": true,
+    "project_extractor_pages_dir": "<root>/pages",
+    "lut_path": "<root>/pages/temp_8c_full_page_3.json"
+   },
+   "files": [
+    "pages/temp_8c_full_page_3.json",
+    "pages/temp_8c_page_3.json"
+   ],
+   "dirs": [
+    "pages"
+   ]
+  },
+  {
+   "name": "page_merged",
+   "kind": "extractor",
+   "file": "workflow/unpack_page_merged.zip",
+   "state": {
+    "color_mode": "5-Color Extended",
+    "page": "2",
+    "project_extractor_merged": true,
+    "lut_path": "<root>/lut_path.json",
+    "project_extractor_pages_dir": "<root>/pages"
+   },
+   "files": [
+    "lut_path.json",
+    "pages/temp_5c_ext_page_2.json"
+   ],
+   "dirs": [
+    "pages"
+   ]
+  },
+  {
+   "name": "page_no_digits",
+   "kind": "extractor",
+   "file": "workflow/unpack_page_no_digits.zip",
+   "state": {
+    "color_mode": "5-Color Extended",
+    "page": "first",
+    "project_extractor_pages_dir": "<root>/pages",
+    "lut_path": "<root>/pages/temp_5c_ext_page_1.json"
+   },
+   "files": [
+    "pages/temp_5c_ext_page_1.json"
+   ],
+   "dirs": [
+    "pages"
+   ]
+  },
+  {
+   "name": "metadata_list",
+   "kind": "extractor",
+   "file": "workflow/unpack_metadata_list.zip",
+   "error": "ValueError",
+   "message": "Invalid extraction LUT metadata",
+   "cause": null
+  },
+  {
+   "name": "metadata_bad_int",
+   "kind": "extractor",
+   "file": "workflow/unpack_metadata_bad_int.zip",
+   "error": "ValueError",
+   "message": "Invalid extraction LUT metadata",
+   "cause": "ValueError"
+  },
+  {
+   "name": "metadata_ok",
+   "kind": "extractor",
+   "file": "workflow/unpack_metadata_ok.zip",
+   "state": {
+    "lut_metadata": {
+     "lut_metadata": {
+      "palette": {},
+      "manufacturer": "",
+      "type": "",
+      "max_color_layers": 5,
+      "layer_height_mm": 0.08,
+      "line_width_mm": 0.42,
+      "base_layers": 10,
+      "base_channel_idx": 0,
+      "layer_order": "Top2Bottom",
+      "color_mode": "BW"
+     }
+    },
+    "project_extractor_pages_dir": "<root>/pages"
+   },
+   "files": [],
+   "dirs": [
+    "pages"
+   ]
+  },
+  {
+   "name": "json_file_invalid",
+   "kind": "single-stage",
+   "file": "workflow/unpack_json_file_invalid.zip",
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "cause": null
+  },
+  {
+   "name": "npz_file_object",
+   "kind": "single-stage",
+   "file": "workflow/unpack_npz_file_object.zip",
+   "error": "ValueError",
+   "message": "Invalid project array dimensions or dtype",
+   "cause": null
+  },
+  {
+   "name": "lut_bad",
+   "kind": "extractor",
+   "file": "workflow/unpack_lut_bad.zip",
+   "state": {
+    "lut_path": "<root>/lut_path.npy",
+    "project_extractor_pages_dir": "<root>/pages"
+   },
+   "files": [
+    "lut_path.npy"
+   ],
+   "dirs": [
+    "pages"
+   ]
+  },
+  {
+   "name": "fields_path_scrubbed",
+   "kind": "single-stage",
+   "file": "workflow/unpack_fields_path_scrubbed.zip",
+   "state": {
+    "single_stage_dataset_summary": {
+     "b": {
+      "c": 3
+     }
+    }
+   },
+   "files": [],
+   "dirs": []
+  },
+  {
+   "name": "duplicate_member",
+   "kind": "extractor",
+   "file": "workflow/unpack_duplicate_member.zip",
+   "error": "ValueError",
+   "message": "Workflow checkpoint exceeds its limits",
+   "cause": null
+  },
+  {
+   "name": "not_zip",
+   "kind": "extractor",
+   "file": "workflow/unpack_not_zip.zip",
+   "error": "BadZipFile",
+   "message": "File is not a zip file",
+   "cause": null
+  }
+ ]
+}

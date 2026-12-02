@@ -11,6 +11,14 @@
 // - Layer images are encoded in a compute task instead of a thread pool.
 // - The preview cache memory profile log, bind_session_id and the pickle cache path are not used.
 import { MaterialArchiveUnavailableError } from "../../../core/errors";
+// Imports of /keychain-anchor and /upload-heightmap (legacysvg), kept apart to ease merges.
+import { KeychainPlacementError } from "../../../core/errors";
+import * as heightmapLoader from "../../../core/heightmap_loader";
+import { FileNotFoundError } from "../../../engine/errors";
+import { mean } from "../../../lib/np_reduce";
+import { pyFloatValue, pyInt, pyRound } from "../../../lib/py_builtins";
+import { loadOpenCV } from "../../../wasm/opencv";
+import { HeightmapUploadResponse } from "../../schemas/responses";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { sanitize, stripTempPrefix } from "../../../core/naming";
 import type { NdArray } from "../../../core/ndarray";
@@ -1360,7 +1368,7 @@ router.get("/glb-status/{session_id}", {}, ({ path }) => {
   };
 });
 
-router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: KeychainAnchorResponse }, ({ body }) => {
+router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: KeychainAnchorResponse }, async ({ body }) => {
   const session = requireSession(sessionStore, body.session_id);
   const cache = session.preview_cache ?? null;
   if (cache === null || typeof cache !== "object" || Array.isArray(cache)) {
@@ -1369,8 +1377,34 @@ router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: Keychai
   const metadata = getPreviewCacheMetadata(cache);
   const isVector = metadata.modeling_mode === "vector";
   const field = isVector ? "keychain_vector_body" : "mask_solid";
-  if (getPreviewCacheFieldPath(cache, field) === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
-  throw notPorted("worker_keychain_anchor (api/workers/keychain.py)");
+  const path = getPreviewCacheFieldPath(cache, field);
+  if (path === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  let pixelScale = metadata.pixel_scale;
+  if (!pixelScale) {
+    if (!("target_width_mm" in metadata)) throw new KeyError("target_width_mm");
+    if (!("target_w" in metadata)) throw new KeyError("target_w");
+    pixelScale = pyFloatValue(metadata.target_width_mm) / Number(pyInt(metadata.target_w));
+  }
+  let vectorMmPerUnit: number | null = null;
+  if (isVector) {
+    if (!("keychain_vector_mm_per_unit" in metadata)) throw new KeyError("keychain_vector_mm_per_unit");
+    vectorMmPerUnit = pyFloatValue(metadata.keychain_vector_mm_per_unit);
+  }
+  try {
+    const [x, y] = await workerPool.submit("converter.keychain_anchor", {
+      path,
+      backingPath: getPreviewCacheFieldPath(cache, "backing_mask"),
+      pixelScale: pyFloatValue(pixelScale),
+      vectorMmPerUnit,
+      profile: { width: body.width, length: body.length, hole: body.hole, angle: body.angle },
+      preset: body.preset,
+    });
+    return { x, y };
+  } catch (error) {
+    if (error instanceof FileNotFoundError) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+    if (error instanceof KeychainPlacementError) throw toHttpException(error, "Keychain attachment");
+    throw error;
+  }
 });
 
 router.post("/vector-preview-renderer", {
@@ -1408,11 +1442,77 @@ router.post("/vector-preview-renderer", {
 
 router.post("/upload-heightmap", {
   form: { heightmap: t.file(), session_id: t.str(), max_relief_height: t.float().default(2.0) },
+  response: HeightmapUploadResponse,
 }, async ({ form }) => {
-  const sessionData = requireSession(sessionStore, form.session_id);
-  await requirePreviewCacheForHeightmap(sessionData);
+  const sessionId = form.session_id;
+  const maxReliefHeight = form.max_relief_height;
+  const sessionData = requireSession(sessionStore, sessionId);
+  const cache = await requirePreviewCacheForHeightmap(sessionData);
   const tempPath = await ensurePngTempfile(form.heightmap);
-  sessionStore.registerTempFile(form.session_id, tempPath);
-  throw notPorted("HeightmapLoader (core/heightmap_loader.py)");
+  sessionStore.registerTempFile(sessionId, tempPath);
+
+  // 4. Load and validate the heightmap.
+  const result = await heightmapLoader.loadAndValidate(tempPath);
+  if (!result.success) throw new HTTPException(422, result.error || "Invalid heightmap file");
+  const grayscale = result.grayscale!;
+  const originalSize = result.original_size!;
+  const thumbnail = result.thumbnail;
+  const warnings = [...result.warnings];
+
+  // 5. Aspect ratio against the matched image.
+  if (!("matched_rgb" in cache)) throw new KeyError("matched_rgb");
+  const matchedRgb = cache.matched_rgb as NdArray;
+  const [targetH, targetW] = matchedRgb.shape as [number, number];
+  const [hmW, hmH] = originalSize;
+  const arWarning = heightmapLoader.checkAspectRatio(hmW, hmH, targetW, targetH);
+  if (arWarning) warnings.push(arWarning);
+
+  // 6. Resize to the target size, 7. average height per palette colour.
+  const grayscaleResized = heightmapLoader.resizeToTarget(await loadOpenCV(), grayscale, targetW, targetH);
+  const baseThickness = PrinterConfig.LAYER_HEIGHT;
+  const maskSolid = (cache.mask_solid ?? null) as NdArray | null;
+  const heightMatrix = heightmapLoader.mapGrayscaleToHeight(grayscaleResized.data, maxReliefHeight, baseThickness);
+  const colorHeightMap: Record<string, number> = {};
+  const paletteData = ("color_palette" in cache ? cache.color_palette : []) as Record<string, any>[];
+  const rgb = matchedRgb.data as ArrayLike<number>;
+  const pixels = targetH * targetW;
+  for (const entry of paletteData) {
+    const [r, g, b] = Uint8Array.from(entry.color as number[]);
+    const hexKey = (entry.hex as string).replace(/^#+/, "").toLowerCase();
+    const selected: number[] = [];
+    for (let i = 0; i < pixels; i++) {
+      if (rgb[3 * i] !== r || rgb[3 * i + 1] !== g || rgb[3 * i + 2] !== b) continue;
+      if (maskSolid !== null && !maskSolid.data[i]) continue;
+      selected.push(heightMatrix[i]!);
+    }
+    if (selected.length === 0) {
+      colorHeightMap[hexKey] = baseThickness;
+      continue;
+    }
+    const height = mean(Float32Array.from(selected)) as number;
+    colorHeightMap[hexKey] = pyRound(height, 4);
+  }
+
+  // 8. Store the heightmap in the session.
+  sessionStore.put(sessionId, "heightmap_grayscale", grayscaleResized);
+  sessionStore.put(sessionId, "heightmap_original_size", originalSize);
+  sessionStore.put(sessionId, "heightmap_max_relief_height", maxReliefHeight);
+  sessionStore.put(sessionId, "heightmap_color_height_map", colorHeightMap);
+
+  // 9. Register the thumbnail.
+  let thumbnailUrl = "";
+  if (thumbnail !== null) {
+    const thumbBytes = await imageToPngBytes(thumbnail);
+    const thumbId = await fileRegistry.registerBytes(sessionId, thumbBytes, "heightmap_thumb.png");
+    thumbnailUrl = `/api/files/${thumbId}`;
+  }
+  return {
+    status: "ok",
+    message: "Heightmap uploaded and processed",
+    thumbnail_url: thumbnailUrl,
+    original_size: originalSize,
+    color_height_map: colorHeightMap,
+    warnings,
+  };
 });
 
