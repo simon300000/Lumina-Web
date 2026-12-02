@@ -1,0 +1,16 @@
+{
+ "generator": "gen_numerics_npy_header.py",
+ "source": "Synthetic files made by this script from a few bytes",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 6132,
+   "sha256": "0dbd6921519d3e2258147422a918044a4dc9346adb98d93f267b6105c17626f1"
+  },
+  "files.npz": {
+   "bytes": 8237,
+   "sha256": "7f8a8a826ab4f490fe778c18e413cf2ba6541a31919d342228634be29dd83292"
+  }
+ }
+}
