@@ -1,0 +1,15 @@
+{
+ "generator": "gen_vector_recipe_overrides.py",
+ "source": "SVG and LUT files of tests/fixtures/common (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 150619,
+   "sha256": "0084566d838dfb4b8869437d9663b5710d5c73b5caef64d8f797e91112c7638f"
+  },
+  "masks.npz": {
+   "bytes": 16993,
+   "sha256": "f90afe052dd21a18425c449861921ce9089ea8e97707b032b01f5984bfd6e010"
+  }
+ }
+}
