@@ -3,9 +3,8 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // All endpoints of preview.py. Differences:
-// - Steps that need modules not in main answer 501 with the missing module: HeightmapLoader,
-//   editor_project_preview_params, the model-surface overlay, the keychain anchor worker, the material catalog
-//   worker and project resources.
+// - Steps that need modules not in main answer 501 with the missing module: the model-surface overlay and the
+//   material catalog worker.
 // - Publication is async (file writes); a request cancelled while it publishes waits for it and then rolls
 //   the session back, as the original does. Cancelling during the compute task deletes the inputs.
 // - Layer images are encoded in a compute task instead of a thread pool.
@@ -27,6 +26,7 @@ import { BedManager } from "../../../config/bed_manager";
 import { PrinterConfig } from "../../../config/printer_config";
 import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
 import { inspectSvgLargeFormatSupport } from "../../../core/vector_large_format";
+import { EDITOR_PROJECT_MAX_BYTES, editorProjectPreviewParams } from "../../editor_project";
 import { ImagePreprocessor } from "../../../core/image_preprocessor";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
@@ -825,7 +825,18 @@ router.post("/preview", {
       }
       throw notPorted("The model-surface preview (resolve_surface_preview_config)");
     }
-    if (form.project_editor !== null) throw notPorted("editor_project_preview_params (api/editor_project.py)");
+    if (form.project_editor !== null) {
+      let editorParams: Record<string, number>;
+      try {
+        const editorPayload = new Uint8Array(await form.project_editor.slice(0, EDITOR_PROJECT_MAX_BYTES + 1).arrayBuffer());
+        editorParams = await editorProjectPreviewParams(editorPayload, { imagePath: tempPath, modelingMode });
+      } catch (error) {
+        if (error instanceof ValueError) throw new HTTPException(422, error.message);
+        throw error;
+      }
+      targetWidthMm = editorParams.target_width_mm!;
+      svgPixelsPerMm = editorParams.svg_pixels_per_mm ?? svgPixelsPerMm;
+    }
     uploadMs = performance.now() - uploadStarted;
     const isSvgUpload = tempPath.toLowerCase().endsWith(".svg");
     validateSvgHoleCompensation({ enabled: form.svg_hole_compensation_enabled, imagePath: tempPath, modelingMode });
