@@ -9,11 +9,11 @@ import { SessionStore } from "../src/api/session_store";
 import {
   closeDatabase, DB_NAME, DB_VERSION, getValue, setValue, transaction, upgradeSchema,
 } from "../src/engine/db";
-import { OSError } from "../src/engine/errors";
+import { OSError, deserializeError, serializeError } from "../src/engine/errors";
 import { deleteLargeFile, publishLargeFile, readLargeFile } from "../src/engine/large_files";
 import { sessionLocks } from "../src/engine/session_lock";
 import {
-  cleanupAbandonedFiles, fileExists, getEngineId, holdFile, newTempPath, openFileWriter, readFileBytes, removeFile,
+  ShortWriteError, cleanupAbandonedFiles, fileExists, getEngineId, holdFile, newTempPath, openFileWriter, readFileBytes, removeFile,
   setEngineId, writeFile,
 } from "../src/engine/storage";
 import { changeUserFiles, getUserFile, listUserFiles, readUserFileText } from "../src/engine/user_files";
@@ -71,6 +71,21 @@ describe("SessionStore", () => {
     expect(snapshot.data.array).toBe(array);
     expect(snapshot.data.first).toBe(snapshot.data.second);
     expect(snapshot.data.first.list).not.toBe(shared.list);
+  });
+
+  it("copies an own __proto__ key as a key and keeps the prototype", () => {
+    const store = new SessionStore();
+    const data = JSON.parse('{"__proto__": {"polluted": true}, "list": [{"__proto__": {"x": 1}}]}') as Record<string, unknown>;
+    store.put("s", "project", data);
+    const snapshot = store.getSnapshot("s")!.project as Record<string, unknown>;
+    expect(Object.getPrototypeOf(snapshot)).toBe(Object.prototype);
+    expect(Object.keys(snapshot)).toEqual(["__proto__", "list"]);
+    expect(Object.getOwnPropertyDescriptor(snapshot, "__proto__")!.value).toEqual({ polluted: true });
+    expect((snapshot as { polluted?: unknown }).polluted).toBeUndefined();
+    const item = (snapshot.list as Record<string, unknown>[])[0];
+    expect(Object.getPrototypeOf(item)).toBe(Object.prototype);
+    expect(Object.getOwnPropertyDescriptor(item, "__proto__")!.value).toEqual({ x: 1 });
+    expect(Object.getOwnPropertyDescriptor(snapshot, "__proto__")!.value).not.toBe(Object.getOwnPropertyDescriptor(data, "__proto__")!.value);
   });
 
   it("keeps a closing session until its busy temporary file can be deleted", async () => {
@@ -337,5 +352,14 @@ describe("app", () => {
     const id = await fileRegistry.registerBytes("never-created", "x", "a.png");
     expect(await fileRegistry.getEntry(id)).toMatchObject(entry);
     expect((await call("GET", `/api/files/${id}`)).status).toBe(404);
+  });
+});
+
+describe("ShortWriteError", () => {
+  it("is an OSError without errno, with the text of NumPy and its counts, also after a Worker", () => {
+    const error = deserializeError(structuredClone(serializeError(new ShortWriteError(16, 3))));
+    expect(error).toBeInstanceOf(ShortWriteError);
+    expect(error).toBeInstanceOf(OSError);
+    expect(error).toMatchObject({ message: "16 requested and 3 written", errno: null, requested: 16, written: 3 });
   });
 });
