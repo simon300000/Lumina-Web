@@ -15,11 +15,16 @@ import {
 import { loadOpenCV } from "../../src/wasm/opencv.ts";
 import { readFileSync } from "node:fs";
 import { loadNpz } from "../../src/lib/npy.ts";
+import { type JsonValue, pyJsonLoads } from "../../src/lib/python_json.ts";
 
 type Json = any;
 
 const root = new URL("../../../tests/fixtures/gradient_groups/", import.meta.url);
-const index: Json = JSON.parse(readFileSync(new URL("cases.json", root), "utf8"));
+const text = readFileSync(new URL("cases.json", root), "utf8");
+const index: Json = JSON.parse(text);
+// JSON.parse puts keys made of digits first, so the remap plans are read again with their order.
+const remaps = (pyJsonLoads(text, { objectPairsHook: (pairs) => new Map(pairs) as unknown as JsonValue }) as Json)
+  .get("cases").map((entry: Map<string, Json>) => [...(entry.get("remap") ?? new Map()).entries()]);
 const arrays = loadNpz(new Uint8Array(readFileSync(new URL("arrays.npz", root))));
 const cv = await loadOpenCV();
 
@@ -46,7 +51,7 @@ describe("gradient groups", () => {
     const params = new GradientGroupAnalysisParams(entry.params);
     const analysis = await analyzeGradientGroupsWithRegionIdMap({ ...image(entry.image), params, cv });
     expect(JSON.parse(JSON.stringify(gradientGroupsToJson(analysis.groups)))).toEqual(entry.groups);
-    expect([...buildBandingRemapPlan(analysis.groups)]).toEqual(Object.entries(entry.remap));
+    expect([...buildBandingRemapPlan(analysis.groups)]).toEqual(remaps[index.cases.indexOf(entry)]);
     const expected = arrays.get(entry.region_id_map) as Json;
     expect(analysis.regionIdMap).toBeInstanceOf(Uint32Array);
     expect(Array.from(analysis.regionIdMap)).toEqual(Array.from(expected.data as ArrayLike<number>));
