@@ -18,10 +18,22 @@ import { run as runP04 } from "./p04_cache_building";
 import { run as runP05 } from "./p05_palette_extraction";
 import { run as runS06, type VoxelContext } from "./s06_voxel_building";
 import { type MeshContext, run as runS07 } from "./s07_mesh_generation";
+import { type AuxiliaryContext, run as runS08 } from "./s08_auxiliary_meshes";
 import { run as runS12 } from "./s12_result_assembly";
+import { run as runS05 } from "./s05_preview_generation";
+import { run as runS10 } from "./s10_color_recipe";
+import { run as runP06 } from "./p06_bed_rendering";
+import { initGeos } from "../../wasm/geos";
+
+/** The loop of S05 uses GEOS, which has to be loaded first. */
+const s05: Step = async (ctx) => {
+  if (ctx.add_loop) await initGeos();
+  return runS05(ctx);
+};
 
 const s06: Step = (ctx, env) => runS06(ctx as VoxelContext, { reserve: env.context?.reserve });
 const s07: Step = (ctx, env) => runS07(ctx as MeshContext, { context: env.context });
+const s08: Step = (ctx, env) => runS08(ctx as AuxiliaryContext, { reserve: env.context?.reserve });
 
 const log = getLogger("core.pipeline.coordinator");
 
@@ -77,12 +89,12 @@ export const RASTER_STEPS: StepDefinition[] = [
   step("S02", notPorted("S02", "load_lut (lutcore) and the preview analysis cache (converterapi)"), 0.05, 0.2),
   step("S03", notPorted("S03", "edit_projection and color_replay_scope (converterapi)"), 0.2, 0.25),
   step("S04", notPorted("S04", "its own port"), 0.25, 0.28, true),
-  step("S05", notPorted("S05", "preview_color_utils, which needs ColorSystem (lutcore)"), 0.28, 0.35),
+  step("S05", s05, 0.28, 0.35),
   step("S06", s06, 0.35, 0.45),
   step("S07", s07, 0.45, 0.6),
-  step("S08", notPorted("S08", "rastermesh and trimesh"), 0.6, 0.68),
+  step("S08", s08, 0.6, 0.68),
   step("S09", notPorted("S09", "threemf"), 0.68, 0.75),
-  step("S10", notPorted("S10", "ColorRecipeLogger"), 0.75, 0.8, true),
+  step("S10", runS10, 0.75, 0.8, true),
   step("S11", notPorted("S11", "trimesh"), 0.8, 0.9),
   step("S12", runS12, 0.9, 1.0),
 ];
@@ -93,7 +105,7 @@ export const PREVIEW_STEPS: StepDefinition[] = [
   step("P03", notPorted("P03", "load_lut (lutcore) and the edit modules (converterapi)"), 0.2, 0.55),
   step("P04", runP04, 0.55, 0.7),
   step("P05", runP05, 0.7, 0.8),
-  step("P06", notPorted("P06", "BedManager and preview_color_utils"), 0.8, 1.0),
+  step("P06", runP06, 0.8, 1.0),
 ];
 
 function reportProgress(ctx: PipelineContext, value: number, desc = ""): void {
