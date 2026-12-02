@@ -1,0 +1,607 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) api/workers/converter_workers.py @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+
+// Only worker_generate_preview, worker_generate_model and their helpers, plus the body of the preview GLB
+// build of api/routers/converter/async_glb.py (the original runs it on a thread of the API process; here it
+// is a compute task, see async_glb.ts). Large arrays go to .npy files through
+// externalizePreviewCacheToArtifacts; results only carry paths and the manifest.
+// Differences: no pickle of the cache metadata is written (`cache_data_path` is null; the manifest carries
+// the metadata). The preview_cache_write storage guard is not applied. Parts that need modules not in main
+// throw NotImplementedError: generate_final_model, render_color_card_image (color-card mode),
+// generate_segmented_glb and the analytic Vector preview.
+import { generatePreviewCached } from "../../core/converter";
+import { type NdArray, isNdArray } from "../../core/ndarray";
+import { previewDimensions } from "../../core/preview_sizing";
+import { TaskCancelled, checkTaskCancelled } from "../../core/task_cancellation";
+import { resolveKernelChoice } from "../../core/pipeline/s11_glb_preview";
+import { PrinterConfig } from "../../config/printer_config";
+import {
+  EOFError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
+} from "../../engine/errors";
+import { openFileWriter, readFile, readFileBytes, removeFile, writeFile } from "../../engine/storage";
+import { transferResult } from "../../engine/tasks";
+import { saveNpy } from "../../lib/npy";
+import { Image } from "../../lib/pillow_image";
+import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
+import { encodePng } from "../../lib/pillow_png";
+import type { ImageArray } from "../../lib/types";
+import { Cv2Error, INTER_NEAREST, loadOpenCV } from "../../wasm/opencv";
+import { computeGradientGroupPayload } from "../gradient_group_payload";
+import {
+  type PreviewCacheRef, externalizePreviewCacheToArtifacts, hydratePreviewCache, hydratePreviewCacheForWorker,
+  isPreviewCacheArtifactRef,
+} from "../preview_cache_artifacts";
+import {
+  GLB_CACHE_UNAVAILABLE_MESSAGE, GlbPreviewCacheUnavailableError, type PreviewGlbRenderer, type RecentMeshSnapshot,
+  isGlbBuildError, meshInputDigest, requestedRenderer,
+} from "../preview_mesh_cache";
+import { buildPreviewResponsePalette } from "../preview_response_payload";
+import { getLogger } from "../structured_logging";
+
+const log = getLogger("api.workers.converter_workers");
+
+const HIGH_FIDELITY_PIXELS_PER_MM = 10.0;
+const MODELING_MODES = new Set(["high-fidelity", "pixel", "vector", "color-card"]);
+/** Fields that hold NumPy bool masks. */
+const BOOL_FIELDS = new Set(["mask_solid", "backing_mask", "keychain_vector_body"]);
+
+/** worker_generate_preview's parameters, in the order of the Python signature. */
+export const PREVIEW_WORKER_ARGS = [
+  "image_path", "lut_path", "target_width_mm", "color_mode", "modeling_mode", "color_layers", "layer_height_mm",
+  "quantize_colors", "enable_cleanup", "enable_outline", "outline_width", "is_dark", "model_enable", "model_only",
+  "model_threshold", "model_margin", "hue_weight", "chroma_gate", "use_lut_constrained", "material_source",
+  "selected_materials", "material_layer_count", "material_layer_height_mm", "material_grid_resolution",
+  "auto_dynamic_range", "high_precision_3d_preview", "svg_pixels_per_mm", "replacement_regions",
+  "material_backing_material_index", "material_dynamic_layer_count_enabled", "material_min_layer_count",
+  "material_max_layer_count", "material_delta_e00_tolerance", "svg_hole_compensation_enabled",
+  "svg_hole_max_area_mm2", "svg_hole_max_width_mm", "materials_dir",
+] as const;
+
+export interface PreviewWorkerParams {
+  image_path: string;
+  lut_path: string;
+  target_width_mm: number;
+  color_mode: string;
+  modeling_mode: string;
+  color_layers: number | null;
+  layer_height_mm: number | null;
+  quantize_colors: number;
+  enable_cleanup: boolean;
+  enable_outline: boolean;
+  outline_width: number;
+  is_dark: boolean;
+  model_enable: boolean;
+  model_only: boolean;
+  model_threshold: number | null;
+  model_margin: number | null;
+  hue_weight: number;
+  chroma_gate: number;
+  use_lut_constrained: boolean;
+  material_source: string;
+  selected_materials: string[] | null;
+  material_layer_count: number | null;
+  material_layer_height_mm: number | null;
+  material_grid_resolution: number | null;
+  auto_dynamic_range: boolean;
+  high_precision_3d_preview: boolean;
+  svg_pixels_per_mm: number;
+  replacement_regions: Record<string, unknown>[] | null;
+  material_backing_material_index: number | null;
+  material_dynamic_layer_count_enabled: boolean;
+  material_min_layer_count: number;
+  material_max_layer_count: number;
+  material_delta_e00_tolerance: number;
+  svg_hole_compensation_enabled: boolean;
+  svg_hole_max_area_mm2: number;
+  svg_hole_max_width_mm: number;
+  materials_dir: string | null;
+}
+
+export interface PreviewWorkerResult {
+  status_msg: string;
+  preview_png_path: string | null;
+  raw_preview_png_path: string | null;
+  cache_data_path: string | null;
+  cache_artifact_ref: PreviewCacheRef | null;
+  vector_parse_clip_cache_path: string | null;
+  response_palette: Record<string, unknown>[] | null;
+  gradient_groups: Record<string, unknown>[] | null;
+  gradient_region_id_map_path: string | null;
+}
+
+function isImageArray(value: unknown): value is ImageArray<any> {
+  return value !== null && typeof value === "object" && !isNdArray(value) &&
+    ArrayBuffer.isView((value as ImageArray).data) && typeof (value as ImageArray).height === "number" &&
+    typeof (value as ImageArray).width === "number" && typeof (value as ImageArray).channels === "number";
+}
+
+const DTYPES: [new (...args: any[]) => ArrayBufferView, string][] = [
+  [Uint8Array, "uint8"], [Int8Array, "int8"], [Uint16Array, "uint16"], [Int16Array, "int16"],
+  [Uint32Array, "uint32"], [Int32Array, "int32"], [Float32Array, "float32"], [Float64Array, "float64"],
+  [BigInt64Array, "int64"], [BigUint64Array, "uint64"],
+];
+
+/**
+ * The pipeline keeps 2-D images as ImageArray (data, height, width, channels); the cache files need NumPy
+ * arrays. A one-channel image is (H, W); bool masks keep their 0/1 bytes with dtype bool.
+ */
+export function toNdArray(name: string, value: ImageArray<any>): NdArray {
+  const { data, height, width, channels } = value;
+  const dtype = BOOL_FIELDS.has(name) && data instanceof Uint8Array
+    ? "bool"
+    : DTYPES.find(([type]) => data instanceof type)?.[1];
+  if (dtype === undefined) throw new PyTypeError(`unsupported array type for ${name}`);
+  return { dtype, shape: channels === 1 ? [height, width] : [height, width, channels], data } as NdArray;
+}
+
+function normalizeCacheArrays(cache: Record<string, any>): Record<string, any> {
+  const out: Record<string, any> = {};
+  for (const [key, value] of Object.entries(cache)) out[key] = isImageArray(value) ? toNdArray(key, value) : value;
+  return out;
+}
+
+/** An (H, W[, C]) uint8 array or Pillow image as a Pillow image. */
+function toPillowImage(value: unknown): Image {
+  if (value instanceof Image) return value;
+  if (isNdArray(value)) {
+    if (value.dtype !== "uint8") throw new PyTypeError(`Cannot handle this data type: (1, 1), ${value.dtype}`);
+    const [height, width, channels = 1] = value.shape;
+    return Image.fromArray({ data: value.data as Uint8Array, height, width, channels });
+  }
+  if (isImageArray(value)) return Image.fromArray(value as ImageArray);
+  throw new PyTypeError(`Unsupported image type: ${typeof value}`);
+}
+
+async function cleanupWorkerTempPaths(paths: Iterable<string | null>): Promise<void> {
+  for (const path of new Set(paths)) {
+    if (!path) continue;
+    await removeFile(path).catch(() => false);
+  }
+}
+
+/** Execute preview generation in a compute Worker. Returns file paths and the cache manifest. */
+export async function workerGeneratePreview(params: PreviewWorkerParams): Promise<PreviewWorkerResult> {
+  const started = performance.now();
+  if (!MODELING_MODES.has(params.modeling_mode)) {
+    throw new ValueError(`'${params.modeling_mode}' is not a valid ModelingMode`);
+  }
+  const mode = params.modeling_mode;
+  log.debug("Worker preview started", {
+    event: "worker_preview_started",
+    hue_weight: params.hue_weight,
+    chroma_gate: params.chroma_gate,
+    lut_path: params.lut_path,
+    image_name: params.image_path.split("/").at(-1),
+    target_width_mm: params.target_width_mm,
+    color_mode: params.color_mode,
+    modeling_mode: params.modeling_mode,
+    material_source: params.material_source,
+    selected_material_count: (params.selected_materials ?? []).length,
+    replacement_count: (params.replacement_regions ?? []).length,
+  });
+  let previewImg: unknown;
+  let cacheData: Record<string, any> | null;
+  let statusMsg: string;
+  try {
+    [previewImg, cacheData, statusMsg] = (await generatePreviewCached({
+      image_path: params.image_path,
+      lut_path: params.lut_path,
+      target_width_mm: params.target_width_mm,
+      color_mode: params.color_mode,
+      modeling_mode: mode,
+      color_layers: params.color_layers,
+      layer_height_mm: params.layer_height_mm,
+      model_enable: params.model_enable,
+      model_only: params.model_only,
+      model_threshold: params.model_threshold,
+      model_margin: params.model_margin,
+      quantize_colors: params.quantize_colors,
+      enable_cleanup: params.enable_cleanup,
+      enable_outline: params.enable_outline,
+      outline_width: params.outline_width,
+      svg_pixels_per_mm: params.svg_pixels_per_mm,
+      svg_hole_compensation_enabled: params.svg_hole_compensation_enabled,
+      svg_hole_max_area_mm2: params.svg_hole_max_area_mm2,
+      svg_hole_max_width_mm: params.svg_hole_max_width_mm,
+      is_dark: params.is_dark,
+      hue_weight: params.hue_weight,
+      chroma_gate: params.chroma_gate,
+      use_lut_constrained: params.use_lut_constrained,
+      auto_dynamic_range: params.auto_dynamic_range,
+      high_precision_3d_preview: params.high_precision_3d_preview,
+      material_source: params.material_source,
+      materials_dir: params.materials_dir,
+      selected_materials: params.selected_materials,
+      material_layer_count: params.material_layer_count,
+      material_layer_height_mm: params.material_layer_height_mm,
+      material_grid_resolution: params.material_grid_resolution,
+      material_backing_material_index: params.material_backing_material_index,
+      material_dynamic_layer_count_enabled: params.material_dynamic_layer_count_enabled,
+      material_min_layer_count: params.material_min_layer_count,
+      material_max_layer_count: params.material_max_layer_count,
+      material_delta_e00_tolerance: params.material_delta_e00_tolerance,
+      replacement_regions: params.replacement_regions,
+    })) as [unknown, Record<string, any> | null, string];
+  } catch (error) {
+    if (
+      error instanceof ValueError || error instanceof PyTypeError || error instanceof KeyError ||
+      error instanceof OSError || error instanceof RuntimeError
+    ) {
+      log.error("Worker preview failed", {
+        event: "worker_preview_failed", error_type: error.name, error_message: error.message, error,
+      });
+    }
+    throw error;
+  }
+
+  if (mode === "color-card" && cacheData !== null) {
+    const hexList = ((cacheData.color_palette || []) as Record<string, unknown>[]).filter((entry) => "hex" in entry);
+    if (hexList.length) throw new NotImplementedError("core/color_card.render_color_card_image is not ported yet");
+  }
+
+  if (previewImg === null || previewImg === undefined) {
+    const errorMessage = (statusMsg ? String(statusMsg).trim() : "") || "Preview generation returned no image.";
+    log.warning("Worker preview returned no image", {
+      event: "worker_preview_no_image",
+      error_type: "PreviewImageMissing",
+      error_message: errorMessage,
+      status_msg: statusMsg,
+    });
+    throw new RuntimeError(statusMsg || "Preview generation failed");
+  }
+
+  const result: PreviewWorkerResult = {
+    status_msg: statusMsg,
+    preview_png_path: null,
+    raw_preview_png_path: null,
+    cache_data_path: null,
+    cache_artifact_ref: null,
+    vector_parse_clip_cache_path: null,
+    response_palette: null,
+    gradient_groups: null,
+    gradient_region_id_map_path: null,
+  };
+  const written: string[] = [];
+  try {
+    await initImageCodec();
+    // The bounded screen image, resized with nearest neighbour.
+    let image = toPillowImage(isNdArray(previewImg) || isImageArray(previewImg) || previewImg instanceof Image
+      ? previewImg : null);
+    const [displayWidth, displayHeight] = previewDimensions(image.width, image.height);
+    if (displayWidth !== image.width || displayHeight !== image.height) {
+      if (previewImg instanceof Image) {
+        image = image.resize(displayWidth, displayHeight, "NEAREST");
+      } else {
+        const array = image.load();
+        const resized = (await loadOpenCV()).resize(
+          { data: array.data as Uint8Array, height: image.height, width: image.width, channels: image.getBands().length },
+          [displayWidth, displayHeight], INTER_NEAREST,
+        );
+        image = Image.fromArray(resized);
+      }
+    }
+    const pngPath = await writeFile(encodePng(image), ".png");
+    written.push(pngPath);
+    result.preview_png_path = pngPath;
+
+    if (cacheData !== null) {
+      const cache = normalizeCacheArrays(cacheData);
+      const blob = cache.vector_parse_clip_cache_blob;
+      delete cache.vector_parse_clip_cache_blob;
+      if (blob instanceof Uint8Array || blob instanceof ArrayBuffer) {
+        const vectorCachePath = await writeFile(blob, ".pkl");
+        written.push(vectorCachePath);
+        result.vector_parse_clip_cache_path = vectorCachePath;
+      }
+      if (mode !== "color-card") {
+        const rawPreview = cache.preview_rgba;
+        if (isNdArray(rawPreview)) {
+          const rawPath = await writeFile(encodePng(toPillowImage(rawPreview)), ".png");
+          written.push(rawPath);
+          result.raw_preview_png_path = rawPath;
+        }
+        try {
+          result.response_palette = buildPreviewResponsePalette(cache) as unknown as Record<string, unknown>[];
+        } catch (error) {
+          if (!(error instanceof ValueError || error instanceof PyTypeError || error instanceof KeyError)) throw error;
+          log.warning("Worker preview response palette precompute failed", {
+            event: "worker_preview_response_palette_failed", error_type: error.name, error_message: error.message,
+          });
+        }
+        let computed: Awaited<ReturnType<typeof computeGradientGroupPayload>> = null;
+        try {
+          computed = await computeGradientGroupPayload(cache);
+        } catch (error) {
+          if (!(error instanceof ValueError || error instanceof RuntimeError)) throw error;
+          log.warning("Worker gradient-group precompute failed", {
+            event: "worker_gradient_groups_failed", error_type: error.name, error_message: error.message,
+          });
+        }
+        if (computed !== null) {
+          const [groups, regionIdMap] = computed;
+          const regionMapPath = await writeFile(saveNpy(regionIdMap), ".npy");
+          written.push(regionMapPath);
+          result.gradient_groups = groups;
+          result.gradient_region_id_map_path = regionMapPath;
+        }
+        const [ref, artifactPaths] = await externalizePreviewCacheToArtifacts(cache);
+        written.push(...artifactPaths);
+        result.cache_artifact_ref = ref;
+      }
+    }
+  } catch (error) {
+    await cleanupWorkerTempPaths(written);
+    throw error;
+  }
+  log.debug("Worker preview serialization complete", {
+    event: "worker_preview_serialization_done",
+    worker_total_ms: Math.round((performance.now() - started) * 1000) / 1000,
+    response_palette_count: result.response_palette?.length ?? null,
+    gradient_group_count: result.gradient_groups?.length ?? null,
+  });
+  return result;
+}
+
+/** Stabilize puzzle-piece width against float truncation artifacts. */
+async function normalizePuzzlePieceTargetWidth(
+  imagePath: string,
+  params: Record<string, unknown>,
+): Promise<Record<string, unknown>> {
+  const pieceBoundaryGeometryPath = params.piece_boundary_geometry_path;
+  const targetWidthMm = params.target_width_mm;
+  if (!pieceBoundaryGeometryPath || targetWidthMm === null || targetWidthMm === undefined ||
+    params.modeling_mode !== "high-fidelity") {
+    return params;
+  }
+  let sourceWidthPx: number;
+  try {
+    await initImageCodec();
+    sourceWidthPx = (await openImageAsync(await readFileBytes(imagePath))).width;
+  } catch (error) {
+    if (error instanceof OSError || error instanceof ValueError) return params;
+    throw error;
+  }
+  const value = Number(targetWidthMm);
+  const truncated = Math.max(1, Math.trunc(value * HIGH_FIDELITY_PIXELS_PER_MM));
+  const rounded = Math.max(1, Math.trunc(Math.round(value * HIGH_FIDELITY_PIXELS_PER_MM)));
+  if (truncated === rounded || sourceWidthPx !== rounded) return params;
+  return { ...params, target_width_mm: (sourceWidthPx + 1e-6) / HIGH_FIDELITY_PIXELS_PER_MM };
+}
+
+export interface ModelWorkerResult {
+  threemf_path: string | null;
+  glb_path: string | null;
+  status_msg: string;
+  x_mirrored?: boolean;
+  mirror_span_mm?: number;
+}
+
+/**
+ * Execute 3MF model generation in a compute Worker. core.converter.generate_final_model is not in main
+ * (core/converter.ts only has convert_image_to_3d), so this raises NotImplementedError after the original
+ * parameter normalisation.
+ */
+export async function workerGenerateModel(
+  { image_path: imagePath, params }: { image_path: string; lut_path: string; params: Record<string, unknown> },
+): Promise<ModelWorkerResult> {
+  const normalized = await normalizePuzzlePieceTargetWidth(imagePath, params);
+  log.debug("Worker model generation started", {
+    event: "worker_model_started",
+    image_name: imagePath.split("/").at(-1),
+    target_width_mm: normalized.target_width_mm,
+    modeling_mode: normalized.modeling_mode,
+  });
+  throw new NotImplementedError("core.converter.generate_final_model is not ported yet (rasterpipe)");
+}
+
+// ---------------------------------------------------------------- preview GLB (async_glb.py)
+
+/** A bounded, public reason the analytic renderer declined this input. */
+class AnalyticPreviewUnavailable extends Error {}
+
+export interface GlbBuildPayload {
+  sessionId: string;
+  cache: Record<string, any>;
+  outputPath: string;
+  /** `_session_owns_temp_path` of the vector parse/clip cache, checked by the engine. */
+  ownsVectorSource: boolean;
+  recent: RecentMeshSnapshot | null;
+}
+
+export interface GlbBuildResult {
+  path: string | null;
+  renderer: PreviewGlbRenderer;
+  fallback_reason: string | null;
+  color_contours?: unknown;
+  has_color_contours: boolean;
+  segmented_glb_timings: unknown;
+  reused: boolean;
+  key: string | null;
+}
+
+/** core.converter.generate_segmented_glb (rasterpipe), not in main yet. */
+function generateSegmentedGlb(_cache: Record<string, any>, _options: { outputPath: string }): string | null {
+  throw new NotImplementedError("generate_segmented_glb (core/pipeline/s11_glb_preview.py) is not ported yet");
+}
+
+/** `_RECENT_MESH.render` without the in-flight sharing (see preview_mesh_cache.ts). */
+async function renderWithRecent(
+  key: string,
+  cache: Record<string, any>,
+  outputPath: string,
+  recent: RecentMeshSnapshot | null,
+  build: () => Promise<string | null> | string | null,
+): Promise<{ path: string | null; reused: boolean }> {
+  checkTaskCancelled();
+  if (recent !== null && recent.key === key) {
+    const file = await readFile(recent.path);
+    if (file !== null) {
+      const writer = await openFileWriter(outputPath);
+      try {
+        const reader = file.stream().getReader();
+        for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) await writer.write(chunk.value);
+        await writer.close();
+        cache.color_contours = structuredClone(recent.colorContours);
+        cache._glb_reused = true;
+        return { path: outputPath, reused: true };
+      } catch (error) {
+        await writer.abort().catch(() => undefined);
+        if (!(error instanceof OSError)) throw error;
+      }
+    }
+  }
+  const path = await build();
+  try {
+    checkTaskCancelled();
+  } catch (error) {
+    if (error instanceof TaskCancelled && path) await removeFile(path).catch(() => false);
+    throw error;
+  }
+  return { path, reused: false };
+}
+
+/** Task: `_hydrate_cache_for_glb_worker` and `_build_preview_glb`. */
+export async function workerBuildPreviewGlb(payload: GlbBuildPayload): Promise<GlbBuildResult> {
+  let cache: Record<string, any>;
+  try {
+    cache = isPreviewCacheArtifactRef(payload.cache)
+      ? await hydratePreviewCacheForWorker(payload.cache)
+      : payload.cache;
+  } catch (error) {
+    if (
+      error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError ||
+      error instanceof KeyError || error instanceof EOFError
+    ) {
+      throw new GlbPreviewCacheUnavailableError(GLB_CACHE_UNAVAILABLE_MESSAGE, { cause: error });
+    }
+    throw error;
+  }
+  checkTaskCancelled();
+  delete cache._segmented_glb_timings;
+  cache._glb_reused = false;
+  let fallbackReason: string | null = null;
+  let key: string | null = null;
+  if (requestedRenderer(cache) === "vector_analytic") {
+    try {
+      if (!payload.ownsVectorSource || typeof cache.vector_parse_clip_cache_provenance !== "string") {
+        throw new AnalyticPreviewUnavailable("source_unavailable");
+      }
+      throw new NotImplementedError(
+        "load_vector_quick_preview_source (core/pipeline/vector_glb_preview.py) is not ported yet",
+      );
+    } catch (error) {
+      if (error instanceof AnalyticPreviewUnavailable) fallbackReason = error.message;
+      else if (isGlbBuildError(error)) {
+        log.debug("Analytic Vector GLB unavailable; using segmented fallback", {
+          event: "converter_vector_glb_analytic_fallback",
+          session_id: payload.sessionId,
+          error_type: error.name,
+          error_message: error.message,
+        });
+        fallbackReason = "analytic_build_failed";
+      } else throw error;
+    }
+  }
+  checkTaskCancelled();
+  const heightIdentity = cache.height_identity_rgb ?? cache.original_matched_rgb ?? null;
+  let materialInputs: unknown = null;
+  if (cache.material_source === "material_archive") {
+    const colorConf = cache.color_conf !== null && typeof cache.color_conf === "object" ? cache.color_conf : {};
+    const get = (value: any, name: string) => (value instanceof Map ? value.get(name) : value?.[name]) ?? null;
+    materialInputs = [
+      cache.material_matrix ?? null, cache.layer_height_mm ?? null, cache.preview_colors ?? null,
+      cache.slot_names ?? null, get(colorConf, "slots"), get(colorConf, "preview"),
+    ];
+  }
+  key = await meshInputDigest(
+    "segmented", cache.matched_rgb ?? null, heightIdentity, cache.mask_solid ?? null, cache.backing_mask ?? null,
+    cache.target_width_mm ?? null, cache.glb_max_meshes ?? null, materialInputs,
+    PrinterConfig.NOZZLE_WIDTH, PrinterConfig.LAYER_HEIGHT, resolveKernelChoice(),
+  );
+  const { path, reused } = await renderWithRecent(
+    key, cache, payload.outputPath, payload.recent,
+    () => generateSegmentedGlb(cache, { outputPath: payload.outputPath }),
+  );
+  return transferResult({
+    path,
+    renderer: "segmented",
+    fallback_reason: fallbackReason,
+    has_color_contours: "color_contours" in cache,
+    color_contours: cache.color_contours,
+    segmented_glb_timings: cache._segmented_glb_timings ?? null,
+    reused,
+    key,
+  });
+}
+
+
+// ---------------------------------------------------------------- layer images (preview.py get_layer_images)
+
+export interface LayerImagesPayload {
+  /** The manifest, or null for an in-memory cache whose arrays are passed below. */
+  cacheRef: PreviewCacheRef | null;
+  materialMatrix: NdArray | null;
+  maskSolid: NdArray | null;
+  /** material id → RGBA, from preview_colors/slot_names or color_conf. */
+  colors: [number, number[]][];
+}
+
+/**
+ * Build one RGBA PNG per layer (material colour on solid pixels, transparent light grey elsewhere) and
+ * write them to files. `missing` means the cache has no material matrix or mask (400 in the route).
+ */
+export async function workerLayerImages(payload: LayerImagesPayload): Promise<{ paths: string[]; missing: boolean }> {
+  let materialMatrix = payload.materialMatrix;
+  let maskSolid = payload.maskSolid;
+  if (payload.cacheRef !== null) {
+    const hydrated = await hydratePreviewCache(payload.cacheRef, { fields: ["material_matrix", "mask_solid"], mmapMode: "r" });
+    materialMatrix = (hydrated.material_matrix ?? null) as NdArray | null;
+    maskSolid = (hydrated.mask_solid ?? null) as NdArray | null;
+  }
+  if (materialMatrix === null || maskSolid === null) return { paths: [], missing: true };
+  const [h, w, nLayers] = materialMatrix.shape;
+  const values = materialMatrix.data as ArrayLike<number | bigint>;
+  const solid = maskSolid.data as ArrayLike<number>;
+  let maxMatId = 0;
+  for (let i = 0; i < values.length; i++) {
+    const value = Number(values[i]);
+    if (value > maxMatId) maxMatId = value;
+  }
+  const palette = new Uint8Array((maxMatId + 1) * 3).fill(220);
+  for (const [matId, rgba] of payload.colors) {
+    if (matId >= 0 && matId <= maxMatId) {
+      // np.asarray(rgba[:3], dtype=np.uint8)
+      for (let c = 0; c < 3; c++) palette[matId * 3 + c] = Number(rgba[c]) & 0xff;
+    }
+  }
+  await initImageCodec();
+  const paths: string[] = [];
+  try {
+    for (let layer = 0; layer < nLayers; layer++) {
+      checkTaskCancelled();
+      const rgba = new Uint8Array(h * w * 4);
+      for (let i = 0; i < h * w; i++) {
+        const o = i * 4;
+        if (!solid[i]) {
+          rgba[o] = 240;
+          rgba[o + 1] = 240;
+          rgba[o + 2] = 240;
+          rgba[o + 3] = 0;
+          continue;
+        }
+        const id = Math.min(Math.max(Number(values[i * nLayers + layer]), 0), maxMatId);
+        rgba[o] = palette[id * 3];
+        rgba[o + 1] = palette[id * 3 + 1];
+        rgba[o + 2] = palette[id * 3 + 2];
+        rgba[o + 3] = 255;
+      }
+      const png = encodePng(Image.fromArray({ data: rgba, height: h, width: w, channels: 4 }), { compressLevel: 1 });
+      paths.push(await writeFile(png, ".png"));
+    }
+  } catch (error) {
+    await cleanupWorkerTempPaths(paths);
+    throw error;
+  }
+  return { paths, missing: false };
+}

@@ -1,0 +1,18 @@
+{
+ "generator": "gen_converter_schemas.py",
+ "source": "Pydantic classes and functions of Lumina-Layers api/schemas, run through tools/oracle",
+ "license": "AGPL-3.0-only",
+ "cases": 5219,
+ "pending_lut_cases": 75,
+ "function_cases": {
+  "normalize_svg_pixels_per_mm": 39,
+  "normalize_dynamic_material_settings": 205,
+  "dynamic_material_result_from_cache": 61
+ },
+ "files": {
+  "cases.json": {
+   "bytes": 2644684,
+   "sha256": "696682a115f57f1475e6a5b74f5b1daf4292c3251126b3ca1a9bccb45846a0ee"
+  }
+ }
+}

@@ -1,0 +1,5685 @@
+{
+ "inputs": {
+  "arrays": {
+   "matched_rgb": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "data": [
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0
+    ]
+   },
+   "quantized_image": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "data": [
+     250,
+     250,
+     250,
+     240,
+     10,
+     10,
+     230,
+     20,
+     20,
+     10,
+     10,
+     240,
+     250,
+     250,
+     250,
+     240,
+     10,
+     10,
+     10,
+     10,
+     240,
+     10,
+     10,
+     240,
+     251,
+     251,
+     251,
+     250,
+     250,
+     250,
+     10,
+     10,
+     240,
+     230,
+     20,
+     20
+    ]
+   },
+   "mask_solid": {
+    "dtype": "bool",
+    "shape": [
+     3,
+     4
+    ],
+    "data": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "material_matrix": {
+    "dtype": "int16",
+    "shape": [
+     3,
+     4,
+     5
+    ],
+    "data": [
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "original_matched_rgb": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "data": [
+     250,
+     250,
+     250,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0
+    ]
+   },
+   "original_material_matrix": {
+    "dtype": "int16",
+    "shape": [
+     3,
+     4,
+     5
+    ],
+    "data": [
+     3,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "region_mask": {
+   "dtype": "bool",
+   "shape": [
+    3,
+    4
+   ],
+   "data": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "metadata": {
+   "target_w": 4,
+   "target_h": 3,
+   "target_width_mm": 60.0,
+   "layer_height_mm": 0.08,
+   "color_layers": 5,
+   "modeling_mode": "high-fidelity",
+   "material_source": "lut",
+   "color_mode": "4-Color (RYBW)",
+   "quantize_colors": 48,
+   "enable_cleanup": true,
+   "hue_weight": 0.0,
+   "chroma_gate": 15.0,
+   "use_lut_constrained": false,
+   "auto_dynamic_range": false,
+   "model_enable": false,
+   "model_only": false,
+   "model_threshold": null,
+   "model_margin": null,
+   "svg_pixels_per_mm": 10.0,
+   "svg_hole_compensation_enabled": false,
+   "high_precision_3d_preview": false,
+   "pixel_scale": 0.15,
+   "lut_metadata": null,
+   "slot_names": [
+    "White",
+    "Red",
+    "Yellow",
+    "Blue"
+   ],
+   "color_palette": [
+    {
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "hex": "#ffffff",
+     "count": 4,
+     "percentage": 36.36
+    },
+    {
+     "color": [
+      255,
+      0,
+      0
+     ],
+     "hex": "#ff0000",
+     "count": 4,
+     "percentage": 36.36
+    },
+    {
+     "color": [
+      0,
+      0,
+      255
+     ],
+     "hex": "#0000ff",
+     "count": 3,
+     "percentage": 27.27
+    }
+   ]
+  },
+  "session": {
+   "material_source": "lut",
+   "color_layers": null,
+   "layer_height_mm": null,
+   "source_basename": "My Photo",
+   "replacement_regions": [],
+   "free_color_set": []
+  },
+  "threemf_bytes": "PK fake 3mf",
+  "lut_bytes": [
+   1,
+   2,
+   3
+  ]
+ },
+ "base_params": {
+  "lut_name": "Test LUT"
+ },
+ "generate": [
+  {
+   "name": "missing_session_id",
+   "body": {
+    "params": {}
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "session_id"
+      ],
+      "msg": "Field required"
+     },
+     {
+      "type": "value_error",
+      "loc": [
+       "body",
+       "params"
+      ],
+      "msg": "Value error, legacy_single requires lut_name"
+     }
+    ]
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "params_invalid",
+   "body": {
+    "session_id": "x",
+    "params": {
+     "target_width_mm": 1
+    }
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "value_error",
+      "loc": [
+       "body",
+       "params"
+      ],
+      "msg": "Value error, legacy_single requires lut_name"
+     }
+    ]
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "preserve_not_strict_bool",
+   "body": {
+    "session_id": "x",
+    "params": {
+     "lut_name": "Test LUT"
+    },
+    "preserve_upload_filename_for_3mf": "yes"
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "bool_type",
+      "loc": [
+       "body",
+       "preserve_upload_filename_for_3mf"
+      ],
+      "msg": "Input should be a valid boolean"
+     }
+    ]
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "revision_file_unknown",
+   "params": {
+    "project_revision_file_id": "nope"
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": "The requested project revision is unavailable"
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "session_missing",
+   "session": null,
+   "worker": null,
+   "status": 404,
+   "response": {
+    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "content_revision_mismatch",
+   "params": {
+    "editor_content_revision": 5
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Visible content changed before generation started (editor content revision mismatch); refresh the editor state and try again."
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "selection_revision_mismatch",
+   "params": {
+    "selection_revision": 3
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Editor selection changed before generation started; refresh the selection and try again."
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "no_preview_cache",
+   "session": {
+    "cache": null
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Preview data is unavailable. Re-run preview and try again."
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "preview_cache_not_dict",
+   "session": {
+    "cache": [
+     1,
+     2
+    ]
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Preview data is unavailable. Re-run preview before trying again."
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "native_vector_relief",
+   "params": {
+    "modeling_mode": "vector",
+    "enable_relief": true
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": "Native SVG relief supports only single-sided, non-5-Color Extended models."
+   },
+   "worker_calls": [],
+   "selection_calls": [],
+   "download": null
+  },
+  {
+   "name": "source_missing",
+   "session": {
+    "extra": {
+     "image_path": "/nonexistent/a.png"
+    }
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Source image is unavailable. Re-upload the image, run preview, and try again."
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "svg_hole_on_png",
+   "params": {
+    "svg_hole_compensation_enabled": true
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": "SVG hole compensation requires an SVG in vector mode / SVG 孔洞补偿需要矢量模式的 SVG 输入"
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": true,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "lut_missing",
+   "session": {
+    "extra": {
+     "lut_path": "/nonexistent/lut.npy"
+    }
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Color lookup data is unavailable. Re-select the LUT or materials, run preview, and try again."
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "dynamic_mismatch",
+   "params": {
+    "material_max_layer_count": 12
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": {
+     "code": "dynamic_material_preview_mismatch",
+     "message": "Dynamic material settings differ from the preview. Re-run preview before generating.",
+     "fields": [
+      "material_max_layer_count"
+     ]
+    }
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 12,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "heightmap_missing",
+   "params": {
+    "enable_relief": true,
+    "height_mode": "heightmap"
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Heightmap missing. Upload heightmap before generating relief models."
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": true,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "heightmap",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "cached_analysis_invalid",
+   "params": {
+    "use_cached_matched_rgb": true
+   },
+   "session": {
+    "cache_fields": [
+     "matched_rgb",
+     "mask_solid"
+    ]
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Cached preview data is unavailable or invalid. Re-run preview and try again."
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": true,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "projection_without_originals",
+   "params": {
+    "use_cached_matched_rgb": true,
+    "target_width_mm": 80.0
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Cached preview data is unavailable or invalid. Re-run preview and try again."
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 80.0,
+      "use_cached_matched_rgb": true,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "override_reduces_layers",
+   "params": {
+    "color_layers": 4,
+    "recipe_overrides": [
+     {
+      "region_id": "r1",
+      "recipe": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "session": {
+    "extra": {
+     "applied_masks": [
+      "r1"
+     ]
+    }
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": "Recipe overrides cannot reduce the current optical layer count"
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": 4,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": [
+       {
+        "actual_layer_count": null,
+        "actual_recipe_top_to_bottom": null,
+        "color_layers": null,
+        "layer_order": "Top2Bottom",
+        "padding_layer_count": null,
+        "print_recipe_top_to_bottom": null,
+        "recipe": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "region_id": "r1",
+        "virtual_materials": null
+       }
+      ],
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": [
+       {
+        "layer_order": "Top2Bottom",
+        "recipe": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "region_id": "r1"
+       }
+      ],
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "override_too_long",
+   "params": {
+    "color_layers": 6,
+    "recipe_overrides": [
+     {
+      "region_id": "r1",
+      "recipe": [
+       0,
+       1,
+       2,
+       3,
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "session": {
+    "extra": {
+     "applied_masks": [
+      "r1"
+     ]
+    }
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": "Recipe override has 7 layers but target mode is 6"
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": 6,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": [
+       {
+        "actual_layer_count": null,
+        "actual_recipe_top_to_bottom": null,
+        "color_layers": null,
+        "layer_order": "Top2Bottom",
+        "padding_layer_count": null,
+        "print_recipe_top_to_bottom": null,
+        "recipe": [
+         0,
+         1,
+         2,
+         3,
+         0,
+         1,
+         2
+        ],
+        "region_id": "r1",
+        "virtual_materials": null
+       }
+      ],
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": [
+       {
+        "layer_order": "Top2Bottom",
+        "recipe": [
+         0,
+         1,
+         2,
+         3,
+         0,
+         1,
+         2
+        ],
+        "region_id": "r1"
+       }
+      ],
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "override_snapshot_missing",
+   "params": {
+    "recipe_overrides": [
+     {
+      "region_id": "r2",
+      "recipe": [
+       0,
+       1,
+       2,
+       3,
+       0
+      ]
+     }
+    ]
+   },
+   "session": {
+    "extra": {
+     "applied_masks": [
+      "r1"
+     ]
+    }
+   },
+   "worker": null,
+   "status": 422,
+   "response": {
+    "detail": "Recipe override mask is missing or invalid for region r2. Re-apply the color replacement, then generate again."
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": [
+       {
+        "actual_layer_count": null,
+        "actual_recipe_top_to_bottom": null,
+        "color_layers": null,
+        "layer_order": "Top2Bottom",
+        "padding_layer_count": null,
+        "print_recipe_top_to_bottom": null,
+        "recipe": [
+         0,
+         1,
+         2,
+         3,
+         0
+        ],
+        "region_id": "r2",
+        "virtual_materials": null
+       }
+      ],
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": [
+       {
+        "layer_order": "Top2Bottom",
+        "recipe": [
+         0,
+         1,
+         2,
+         3,
+         0
+        ],
+        "region_id": "r2"
+       }
+      ],
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "color_card_mode_palette_missing",
+   "params": {
+    "modeling_mode": "color-card"
+   },
+   "session": {
+    "cache_extra": {
+     "color_palette": []
+    }
+   },
+   "worker": null,
+   "status": 409,
+   "response": {
+    "detail": "Preview color palette is unavailable. Re-run preview and try again."
+   },
+   "worker_calls": [],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "color-card",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "reuse_ok",
+   "params": {},
+   "worker": "ok",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "fake done",
+    "download_url": "<file>",
+    "preview_3d_url": null,
+    "threemf_disk_path": null,
+    "warnings": [],
+    "performance_timing": {
+     "$keys": [
+      "endpoint_post_worker_ms",
+      "endpoint_to_enqueue_ms",
+      "overhead_ms",
+      "palette_ms",
+      "pickle_load_ms",
+      "queue_wait_ms",
+      "result_delivery_ms",
+      "segmented_glb_ms",
+      "total_ms",
+      "upload_ms",
+      "worker_execution_ms",
+      "worker_ms"
+     ]
+    },
+    "editor_content_revision": 0,
+    "selection_revision": 0
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "cached_raster_pixel_scale": 0.15,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 5,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": "<path2>",
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": 0.08,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": "<path3>",
+       "matched_rgb_path": "<path2>",
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path4>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": true,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "height_identity_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "mask_solid_path": {
+       "dtype": "bool",
+       "sha256": "573dcf77c369f92b0ca597651081ab338a31b4d46d2b69352b8be7b4b14b82e2",
+       "shape": [
+        3,
+        4
+       ]
+      },
+      "matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "236e867288194a25b0056c7d5f01ef60d98d6b8c4f50ac0ed1f7d86368348941",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": {
+    "filename": "tmpvrbel58k.3mf",
+    "ttl_seconds": 3600,
+    "lifecycle": "ephemeral",
+    "is_public": true,
+    "purpose": null,
+    "same_session": false,
+    "content": "PK fake 3mf"
+   }
+  },
+  {
+   "name": "reuse_ok_preserve_name",
+   "params": {},
+   "preserve": true,
+   "worker": "ok",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "fake done",
+    "download_url": "<file>",
+    "preview_3d_url": null,
+    "threemf_disk_path": null,
+    "warnings": [],
+    "performance_timing": {
+     "$keys": [
+      "endpoint_post_worker_ms",
+      "endpoint_to_enqueue_ms",
+      "overhead_ms",
+      "palette_ms",
+      "pickle_load_ms",
+      "queue_wait_ms",
+      "result_delivery_ms",
+      "segmented_glb_ms",
+      "total_ms",
+      "upload_ms",
+      "worker_execution_ms",
+      "worker_ms"
+     ]
+    },
+    "editor_content_revision": 0,
+    "selection_revision": 0
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "cached_raster_pixel_scale": 0.15,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 5,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": "<path2>",
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": 0.08,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": "<path3>",
+       "matched_rgb_path": "<path2>",
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path4>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": true,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "height_identity_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "mask_solid_path": {
+       "dtype": "bool",
+       "sha256": "573dcf77c369f92b0ca597651081ab338a31b4d46d2b69352b8be7b4b14b82e2",
+       "shape": [
+        3,
+        4
+       ]
+      },
+      "matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "236e867288194a25b0056c7d5f01ef60d98d6b8c4f50ac0ed1f7d86368348941",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": {
+    "filename": "My Photo.3mf",
+    "ttl_seconds": 3600,
+    "lifecycle": "ephemeral",
+    "is_public": true,
+    "purpose": null,
+    "same_session": false,
+    "content": "PK fake 3mf"
+   }
+  },
+  {
+   "name": "cached_projection_ok",
+   "params": {
+    "use_cached_matched_rgb": true,
+    "target_width_mm": 80.0
+   },
+   "session": {
+    "cache_fields": [
+     "matched_rgb",
+     "quantized_image",
+     "mask_solid",
+     "material_matrix",
+     "original_matched_rgb",
+     "original_material_matrix"
+    ]
+   },
+   "worker": "ok",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "fake done",
+    "download_url": "<file>",
+    "preview_3d_url": null,
+    "threemf_disk_path": null,
+    "warnings": [],
+    "performance_timing": {
+     "$keys": [
+      "endpoint_post_worker_ms",
+      "endpoint_to_enqueue_ms",
+      "overhead_ms",
+      "palette_ms",
+      "pickle_load_ms",
+      "queue_wait_ms",
+      "result_delivery_ms",
+      "segmented_glb_ms",
+      "total_ms",
+      "upload_ms",
+      "worker_execution_ms",
+      "worker_ms"
+     ]
+    },
+    "editor_content_revision": 0,
+    "selection_revision": 0
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 5,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": {
+        "mode": "delta",
+        "source_shape": [
+         3,
+         4
+        ]
+       },
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": "<path2>",
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": 0.08,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": "<path3>",
+       "matched_rgb_path": "<path4>",
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path5>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": "<path2>",
+       "original_material_matrix_path": "<path6>",
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": false,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 80.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "height_identity_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "5f24cabf5e2913e777957c5638de83afca11ddd1280cd944ce655829e2842b88",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "mask_solid_path": {
+       "dtype": "bool",
+       "sha256": "573dcf77c369f92b0ca597651081ab338a31b4d46d2b69352b8be7b4b14b82e2",
+       "shape": [
+        3,
+        4
+       ]
+      },
+      "matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "236e867288194a25b0056c7d5f01ef60d98d6b8c4f50ac0ed1f7d86368348941",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      },
+      "original_matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "5f24cabf5e2913e777957c5638de83afca11ddd1280cd944ce655829e2842b88",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "original_material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "5c24e99e128eef4a333452d55581dac041472c9b06ab3a932d3ec7c75dd58cb6",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 80.0,
+      "use_cached_matched_rgb": true,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": {
+    "filename": "tmplh7ltc2c.3mf",
+    "ttl_seconds": 3600,
+    "lifecycle": "ephemeral",
+    "is_public": true,
+    "purpose": null,
+    "same_session": false,
+    "content": "PK fake 3mf"
+   }
+  },
+  {
+   "name": "cached_same_size_ok",
+   "params": {
+    "use_cached_matched_rgb": true,
+    "color_layers": 5
+   },
+   "session": {
+    "cache_fields": [
+     "matched_rgb",
+     "quantized_image",
+     "mask_solid",
+     "material_matrix",
+     "original_matched_rgb",
+     "original_material_matrix"
+    ]
+   },
+   "worker": "ok",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "fake done",
+    "download_url": "<file>",
+    "preview_3d_url": null,
+    "threemf_disk_path": null,
+    "warnings": [],
+    "performance_timing": {
+     "$keys": [
+      "endpoint_post_worker_ms",
+      "endpoint_to_enqueue_ms",
+      "overhead_ms",
+      "palette_ms",
+      "pickle_load_ms",
+      "queue_wait_ms",
+      "result_delivery_ms",
+      "segmented_glb_ms",
+      "total_ms",
+      "upload_ms",
+      "worker_execution_ms",
+      "worker_ms"
+     ]
+    },
+    "editor_content_revision": 0,
+    "selection_revision": 0
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "cached_raster_pixel_scale": 0.15,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 5,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": "<path2>",
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": 0.08,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": "<path3>",
+       "matched_rgb_path": "<path4>",
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path5>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": "required",
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "height_identity_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "5f24cabf5e2913e777957c5638de83afca11ddd1280cd944ce655829e2842b88",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "mask_solid_path": {
+       "dtype": "bool",
+       "sha256": "573dcf77c369f92b0ca597651081ab338a31b4d46d2b69352b8be7b4b14b82e2",
+       "shape": [
+        3,
+        4
+       ]
+      },
+      "matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "236e867288194a25b0056c7d5f01ef60d98d6b8c4f50ac0ed1f7d86368348941",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": 5,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": true,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": {
+    "filename": "tmpjvh60y1k.3mf",
+    "ttl_seconds": 3600,
+    "lifecycle": "ephemeral",
+    "is_public": true,
+    "purpose": null,
+    "same_session": false,
+    "content": "PK fake 3mf"
+   }
+  },
+  {
+   "name": "recipe_override_ok",
+   "params": {
+    "color_layers": 6,
+    "recipe_overrides": [
+     {
+      "region_id": "r1",
+      "recipe": [
+       3,
+       2,
+       1,
+       0,
+       1
+      ]
+     }
+    ],
+    "replacement_regions": [
+     {
+      "quantized_hex": "#fafafa",
+      "matched_hex": "#ffffff",
+      "replacement_hex": "#ff0000"
+     }
+    ]
+   },
+   "session": {
+    "extra": {
+     "applied_masks": [
+      "r1"
+     ]
+    }
+   },
+   "worker": "ok",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "fake done",
+    "download_url": "<file>",
+    "preview_3d_url": null,
+    "threemf_disk_path": null,
+    "warnings": [],
+    "performance_timing": {
+     "$keys": [
+      "endpoint_post_worker_ms",
+      "endpoint_to_enqueue_ms",
+      "overhead_ms",
+      "palette_ms",
+      "pickle_load_ms",
+      "queue_wait_ms",
+      "result_delivery_ms",
+      "segmented_glb_ms",
+      "total_ms",
+      "upload_ms",
+      "worker_execution_ms",
+      "worker_ms"
+     ]
+    },
+    "editor_content_revision": 0,
+    "selection_revision": 0
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 6,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": null,
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": null,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": null,
+       "matched_rgb_path": null,
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path2>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": "<path3>",
+       "recipe_overrides": [
+        {
+         "layer_order": "Top2Bottom",
+         "recipe": [
+          3,
+          2,
+          1,
+          0,
+          1
+         ],
+         "region_id": "r1"
+        }
+       ],
+       "replacement_regions": [
+        {
+         "matched_hex": "#ffffff",
+         "quantized_hex": "#fafafa",
+         "replacement_hex": "#ff0000"
+        }
+       ],
+       "reuse_preview_analysis": false,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "53d1f3be836f5508986e24ab88cdb40fb79100620ad9ba27e8b2e60266d04b01",
+       "shape": [
+        3,
+        4,
+        6
+       ]
+      },
+      "recipe_override_masks_path": {
+       "r1": {
+        "sha256": "6284ccf1e64acd816055d510a31c70f689446422e1b6bb6d35adc7ee30c237d0",
+        "shape": [
+         3,
+         4
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": 6,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": [
+       {
+        "actual_layer_count": null,
+        "actual_recipe_top_to_bottom": null,
+        "color_layers": null,
+        "layer_order": "Top2Bottom",
+        "padding_layer_count": null,
+        "print_recipe_top_to_bottom": null,
+        "recipe": [
+         3,
+         2,
+         1,
+         0,
+         1
+        ],
+        "region_id": "r1",
+        "virtual_materials": null
+       }
+      ],
+      "replacement_regions": [
+       {
+        "matched_hex": "#ffffff",
+        "quantized_hex": "#fafafa",
+        "replacement_hex": "#ff0000",
+        "source_scope": null
+       }
+      ],
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": [
+       {
+        "layer_order": "Top2Bottom",
+        "recipe": [
+         3,
+         2,
+         1,
+         0,
+         1
+        ],
+        "region_id": "r1"
+       }
+      ],
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": {
+    "filename": "tmprr94k5r6.3mf",
+    "ttl_seconds": 3600,
+    "lifecycle": "ephemeral",
+    "is_public": true,
+    "purpose": null,
+    "same_session": false,
+    "content": "PK fake 3mf"
+   }
+  },
+  {
+   "name": "recipe_override_from_session",
+   "params": {
+    "free_color_set": [
+     "#FF0000"
+    ],
+    "enable_outline": true
+   },
+   "session": {
+    "extra": {
+     "applied_masks": [
+      "r1"
+     ],
+     "recipe_overrides": [
+      {
+       "region_id": "r1",
+       "recipe": [
+        1,
+        1,
+        2,
+        2,
+        0
+       ],
+       "layer_order": "Bottom2Top"
+      }
+     ]
+    }
+   },
+   "worker": "ok",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "fake done",
+    "download_url": "<file>",
+    "preview_3d_url": null,
+    "threemf_disk_path": null,
+    "warnings": [],
+    "performance_timing": {
+     "$keys": [
+      "endpoint_post_worker_ms",
+      "endpoint_to_enqueue_ms",
+      "overhead_ms",
+      "palette_ms",
+      "pickle_load_ms",
+      "queue_wait_ms",
+      "result_delivery_ms",
+      "segmented_glb_ms",
+      "total_ms",
+      "upload_ms",
+      "worker_execution_ms",
+      "worker_ms"
+     ]
+    },
+    "editor_content_revision": 0,
+    "selection_revision": 0
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": null,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": true,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": {
+        "$set": [
+         "#FF0000"
+        ]
+       },
+       "fridge_magnets": [],
+       "height_identity_rgb_path": null,
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": null,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": null,
+       "matched_rgb_path": null,
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path2>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": "<path3>",
+       "recipe_overrides": [
+        {
+         "layer_order": "Bottom2Top",
+         "recipe": [
+          1,
+          1,
+          2,
+          2,
+          0
+         ],
+         "region_id": "r1"
+        }
+       ],
+       "replacement_regions": null,
+       "reuse_preview_analysis": false,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "42f1beee4d17664a40d8823ad7fe523990a9deb3c9c3d3e4abbf3f85ac30346c",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      },
+      "recipe_override_masks_path": {
+       "r1": {
+        "sha256": "6284ccf1e64acd816055d510a31c70f689446422e1b6bb6d35adc7ee30c237d0",
+        "shape": [
+         3,
+         4
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": true,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": [
+       "#FF0000"
+      ],
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": [
+       {
+        "layer_order": "Bottom2Top",
+        "recipe": [
+         1,
+         1,
+         2,
+         2,
+         0
+        ],
+        "region_id": "r1"
+       }
+      ],
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": {
+    "filename": "tmp43q3orz4.3mf",
+    "ttl_seconds": 3600,
+    "lifecycle": "ephemeral",
+    "is_public": true,
+    "purpose": null,
+    "same_session": false,
+    "content": "PK fake 3mf"
+   }
+  },
+  {
+   "name": "worker_no_3mf",
+   "worker": [
+    "none",
+    "boom"
+   ],
+   "status": 500,
+   "response": {
+    "detail": "3MF generation failed. Re-run preview and try generating the model again."
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "cached_raster_pixel_scale": 0.15,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 5,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": "<path2>",
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": 0.08,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": "<path3>",
+       "matched_rgb_path": "<path2>",
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path4>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": true,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "height_identity_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "mask_solid_path": {
+       "dtype": "bool",
+       "sha256": "573dcf77c369f92b0ca597651081ab338a31b4d46d2b69352b8be7b4b14b82e2",
+       "shape": [
+        3,
+        4
+       ]
+      },
+      "matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "236e867288194a25b0056c7d5f01ef60d98d6b8c4f50ac0ed1f7d86368348941",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "worker_no_3mf_vector_svg",
+   "params": {
+    "modeling_mode": "vector"
+   },
+   "session": {
+    "image_suffix": ".svg"
+   },
+   "worker": [
+    "none",
+    "[VECTOR_PREVIEW] No valid shapes found in SVG"
+   ],
+   "status": 422,
+   "response": {
+    "detail": {
+     "error": "source_svg_no_renderable_geometry",
+     "message": "The SVG has no visible filled geometry supported by Vector mode. Make the artwork visible, convert strokes and text to filled paths, or switch to High-Fidelity mode."
+    }
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": null,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": null,
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": null,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": null,
+       "matched_rgb_path": null,
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": null,
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "vector",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": false,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {}
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "vector",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "worker_value_error",
+   "worker": {
+    "raise": "ValueError",
+    "message": "bad"
+   },
+   "status": 500,
+   "response": {
+    "detail": "3MF generation failed. Re-run preview and try generating the model again."
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "cached_raster_pixel_scale": 0.15,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 5,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": "<path2>",
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": 0.08,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": "<path3>",
+       "matched_rgb_path": "<path2>",
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path4>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": true,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "height_identity_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "mask_solid_path": {
+       "dtype": "bool",
+       "sha256": "573dcf77c369f92b0ca597651081ab338a31b4d46d2b69352b8be7b4b14b82e2",
+       "shape": [
+        3,
+        4
+       ]
+      },
+      "matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "236e867288194a25b0056c7d5f01ef60d98d6b8c4f50ac0ed1f7d86368348941",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "worker_cached_analysis",
+   "worker": {
+    "raise": "CachedPreviewAnalysisError",
+    "message": "stale"
+   },
+   "status": 409,
+   "response": {
+    "detail": "Cached preview data is unavailable or invalid. Re-run preview and try again."
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "cached_raster_pixel_scale": 0.15,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 5,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": "<path2>",
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": 0.08,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": "<path3>",
+       "matched_rgb_path": "<path2>",
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path4>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": true,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "height_identity_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "mask_solid_path": {
+       "dtype": "bool",
+       "sha256": "573dcf77c369f92b0ca597651081ab338a31b4d46d2b69352b8be7b4b14b82e2",
+       "shape": [
+        3,
+        4
+       ]
+      },
+      "matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "236e867288194a25b0056c7d5f01ef60d98d6b8c4f50ac0ed1f7d86368348941",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "worker_broken_pool",
+   "worker": {
+    "raise": "BrokenProcessPool",
+    "message": "gone"
+   },
+   "status": 503,
+   "response": {
+    "detail": "3MF generation failed. Re-run preview and try generating the model again."
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "cached_raster_pixel_scale": 0.15,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": 5,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": "<path2>",
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": 0.08,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": "<path3>",
+       "matched_rgb_path": "<path2>",
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": "<path4>",
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "high-fidelity",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": true,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {
+      "height_identity_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "mask_solid_path": {
+       "dtype": "bool",
+       "sha256": "573dcf77c369f92b0ca597651081ab338a31b4d46d2b69352b8be7b4b14b82e2",
+       "shape": [
+        3,
+        4
+       ]
+      },
+      "matched_rgb_path": {
+       "dtype": "uint8",
+       "sha256": "46ad88654a0cd99922e9df35d274e56c7c443eacf4cd676df30aa3faa8950b4a",
+       "shape": [
+        3,
+        4,
+        3
+       ]
+      },
+      "material_matrix_path": {
+       "dtype": "int8",
+       "sha256": "236e867288194a25b0056c7d5f01ef60d98d6b8c4f50ac0ed1f7d86368348941",
+       "shape": [
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": null
+  },
+  {
+   "name": "generate_color_card_mode",
+   "params": {
+    "modeling_mode": "color-card"
+   },
+   "worker": "ok",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "fake done",
+    "download_url": "<file>",
+    "preview_3d_url": null,
+    "threemf_disk_path": null,
+    "warnings": [],
+    "performance_timing": {
+     "$keys": [
+      "endpoint_post_worker_ms",
+      "endpoint_to_enqueue_ms",
+      "overhead_ms",
+      "palette_ms",
+      "pickle_load_ms",
+      "queue_wait_ms",
+      "result_delivery_ms",
+      "segmented_glb_ms",
+      "total_ms",
+      "upload_ms",
+      "worker_execution_ms",
+      "worker_ms"
+     ]
+    },
+    "editor_content_revision": 0,
+    "selection_revision": 0
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "backing_infill_density_percent": 100,
+       "backing_output": "same_project",
+       "build_plate_id": null,
+       "chroma_gate": 15.0,
+       "coating_height_mm": 0.08,
+       "coating_material": null,
+       "color_height_map": null,
+       "color_layers": null,
+       "color_mode": "4-Color (RYBW)",
+       "custom_3mf_template_id": null,
+       "device_profile_id": null,
+       "edit_projection": null,
+       "enable_base_layer_height_modifier": true,
+       "enable_cleanup": true,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "external_spool_material": null,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_identity_rgb_path": null,
+       "height_mode": "color",
+       "heightmap_max_height": 5.0,
+       "heightmap_path": null,
+       "high_precision_3d_preview": false,
+       "hue_weight": 0.0,
+       "layer_height_mm": null,
+       "loop_angle": 0.0,
+       "loop_hole": 2.5,
+       "loop_length": 8.0,
+       "loop_offset_x": 0.0,
+       "loop_offset_y": 0.0,
+       "loop_pos": null,
+       "loop_position_preset": "top-center",
+       "loop_width": 4.0,
+       "mask_solid_path": null,
+       "matched_rgb_path": null,
+       "material_delta_e00_tolerance": 0.5,
+       "material_dynamic_layer_count_enabled": false,
+       "material_matrix_path": null,
+       "material_max_layer_count": 10,
+       "material_min_layer_count": 5,
+       "material_source": "lut",
+       "materials_dir": null,
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "vector",
+       "native_filament_profiles": {},
+       "nozzle_size": "0.4",
+       "original_matched_rgb_path": null,
+       "original_material_matrix_path": null,
+       "outline_width": 2.0,
+       "preview_glb_path": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 48,
+       "quantized_image_path": null,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "reuse_preview_analysis": false,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 1.2,
+       "structure_mode": "Double-sided",
+       "svg_hole_compensation_enabled": false,
+       "svg_hole_max_area_mm2": 0.5,
+       "svg_hole_max_width_mm": 0.1,
+       "svg_pixels_per_mm": 10.0,
+       "target_width_mm": 60.0,
+       "use_lut_constrained": false,
+       "vector_parse_clip_cache_path": null,
+       "wire_height_mm": 0.4,
+       "wire_width_mm": 0.4
+      }
+     ],
+     "files": {}
+    }
+   ],
+   "selection_calls": [
+    {
+     "fn": "require",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "color-card",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": null,
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ],
+   "download": {
+    "filename": "tmpewxi2edy.3mf",
+    "ttl_seconds": 3600,
+    "lifecycle": "ephemeral",
+    "is_public": true,
+    "purpose": null,
+    "same_session": false,
+    "content": "PK fake 3mf"
+   }
+  }
+ ],
+ "color_card": [
+  {
+   "name": "missing_session",
+   "session": null,
+   "status": 404,
+   "response": {
+    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+   },
+   "worker_calls": []
+  },
+  {
+   "name": "no_cache",
+   "session": {
+    "cache": null
+   },
+   "status": 409,
+   "response": {
+    "detail": "Preview data is unavailable. Re-run preview and try again."
+   },
+   "worker_calls": []
+  },
+  {
+   "name": "no_palette",
+   "session": {
+    "cache_extra": {
+     "color_palette": []
+    }
+   },
+   "status": 409,
+   "response": {
+    "detail": "Preview color palette is unavailable. Re-run preview and try again."
+   },
+   "worker_calls": []
+  },
+  {
+   "name": "palette_without_hex",
+   "session": {
+    "cache_extra": {
+     "color_palette": [
+      {
+       "color": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   },
+   "status": 409,
+   "response": {
+    "detail": "color_palette contains no hex entries."
+   },
+   "worker_calls": []
+  },
+  {
+   "name": "custom_template_unsupported",
+   "body": {
+    "custom_3mf_template_id": "t1"
+   },
+   "status": 400,
+   "response": {
+    "detail": "Custom 3MF templates are not supported for this export."
+   },
+   "worker_calls": []
+  },
+  {
+   "name": "ok",
+   "body": {
+    "target_width_mm": 80.0
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "fake done",
+    "download_url": "<file>",
+    "preview_3d_url": null,
+    "threemf_disk_path": null,
+    "warnings": [],
+    "performance_timing": null,
+    "editor_content_revision": null,
+    "selection_revision": null
+   },
+   "worker_calls": [
+    {
+     "args": [
+      "<path0>",
+      "<path1>",
+      {
+       "add_loop": false,
+       "auto_dynamic_range": false,
+       "build_plate_id": null,
+       "chroma_gate": 0,
+       "coating_height_mm": 0.08,
+       "color_height_map": null,
+       "color_layers": null,
+       "color_mode": "4-Color (RYBW)",
+       "device_profile_id": null,
+       "enable_base_layer_height_modifier": false,
+       "enable_cleanup": false,
+       "enable_cloisonne": false,
+       "enable_coating": false,
+       "enable_fridge_magnet": false,
+       "enable_outline": false,
+       "enable_relief": false,
+       "enable_wipe_tower_auto_placement": true,
+       "free_color_set": null,
+       "fridge_magnets": [],
+       "height_mode": "color",
+       "heightmap_max_height": null,
+       "heightmap_path": null,
+       "hue_weight": 0.0,
+       "layer_height_mm": null,
+       "loop_angle": 0,
+       "loop_hole": 0,
+       "loop_length": 0,
+       "loop_offset_x": 0,
+       "loop_offset_y": 0,
+       "loop_pos": null,
+       "loop_position_preset": null,
+       "loop_width": 0,
+       "mask_solid_path": null,
+       "matched_rgb_path": null,
+       "material_matrix_path": null,
+       "material_source": "lut",
+       "model_enable": false,
+       "model_margin": null,
+       "model_only": false,
+       "model_threshold": null,
+       "modeling_mode": "vector",
+       "nozzle_size": "0.4",
+       "outline_width": null,
+       "printer_id": "bambu-h2d",
+       "quantize_colors": 3,
+       "recipe_override_masks_path": null,
+       "recipe_overrides": null,
+       "replacement_regions": null,
+       "separate_backing": false,
+       "slicer": "BambuStudio",
+       "spacer_thick": 0.48,
+       "structure_mode": "Single-sided",
+       "target_width_mm": 80.0,
+       "use_lut_constrained": false,
+       "wire_height_mm": null,
+       "wire_width_mm": null
+      }
+     ],
+     "files": {}
+    }
+   ]
+  }
+ ],
+ "export_materials": [
+  {
+   "name": "with_session",
+   "with_session": true,
+   "params": {
+    "lut_name": "Test LUT",
+    "recipe_overrides": [
+     {
+      "region_id": "r1",
+      "recipe": [
+       0,
+       1,
+       4
+      ]
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "ready": true,
+    "fake": 1
+   },
+   "selection_calls": [
+    {
+     "fn": "resolve",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": [
+       {
+        "actual_layer_count": null,
+        "actual_recipe_top_to_bottom": null,
+        "color_layers": null,
+        "layer_order": "Top2Bottom",
+        "padding_layer_count": null,
+        "print_recipe_top_to_bottom": null,
+        "recipe": [
+         0,
+         1,
+         4
+        ],
+        "region_id": "r1",
+        "virtual_materials": null
+       }
+      ],
+      "replacement_regions": null,
+      "selected_materials": [],
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": {
+      "color_conf": null,
+      "lut_metadata": null,
+      "lut_path": "<path0>",
+      "material_source": "lut",
+      "materials_dir": null,
+      "preview_colors": null,
+      "recipe_overrides": [
+       {
+        "layer_order": "Top2Bottom",
+        "recipe": [
+         0,
+         1,
+         4
+        ],
+        "region_id": "r1"
+       }
+      ],
+      "selected_materials": [],
+      "slot_names": [
+       "White",
+       "Red",
+       "Yellow",
+       "Blue"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "without_session",
+   "with_session": false,
+   "params": {
+    "lut_name": "Test LUT",
+    "material_source": "material_archive",
+    "selected_materials": [
+     "a"
+    ]
+   },
+   "status": 200,
+   "response": {
+    "ready": true,
+    "fake": 1
+   },
+   "selection_calls": [
+    {
+     "fn": "resolve",
+     "params": {
+      "add_loop": false,
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "backing_output": "same_project",
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "custom_3mf_template_id": null,
+      "db_names": [],
+      "device_profile_id": null,
+      "editor_content_revision": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_cloisonne": false,
+      "enable_coating": false,
+      "enable_fridge_magnet": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "free_color_set": null,
+      "fridge_magnets": [],
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "layer_height_mm": null,
+      "loop_angle": 0.0,
+      "loop_hole": 2.5,
+      "loop_length": 8.0,
+      "loop_offset_x": 0.0,
+      "loop_offset_y": 0.0,
+      "loop_pos": null,
+      "loop_position_preset": "top-center",
+      "loop_width": 4.0,
+      "lut_name": "Test LUT",
+      "lut_names": [],
+      "material_backing_material_index": null,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "material_archive",
+      "material_type": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "project_revision_file_id": null,
+      "quantize_colors": 48,
+      "recipe_overrides": null,
+      "replacement_regions": null,
+      "selected_materials": [
+       "a"
+      ],
+      "selection_revision": null,
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "source_kind": "legacy_single",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 60.0,
+      "use_cached_matched_rgb": false,
+      "use_lut_constrained": false,
+      "vendor": null,
+      "wire_height_mm": 0.4,
+      "wire_width_mm": 0.4
+     },
+     "source_context": null
+    }
+   ]
+  },
+  {
+   "name": "invalid_params",
+   "with_session": false,
+   "params": {
+    "lut_name": null
+   },
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "value_error",
+      "loc": [
+       "body",
+       "params"
+      ],
+      "msg": "Value error, legacy_single requires lut_name"
+     }
+    ]
+   },
+   "selection_calls": []
+  },
+  {
+   "name": "session_missing",
+   "status": 404,
+   "response": {
+    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+   },
+   "selection_calls": []
+  }
+ ],
+ "project_export_materials": {
+  "status": 200,
+  "response": {
+   "ready": true,
+   "fake": 1
+  },
+  "selection_calls": [
+   {
+    "fn": "resolve",
+    "params": {
+     "add_loop": false,
+     "auto_dynamic_range": false,
+     "backing_infill_density_percent": 100,
+     "backing_output": "same_project",
+     "build_plate_id": null,
+     "chroma_gate": 15.0,
+     "coating_height_mm": 0.08,
+     "coating_material": null,
+     "color_height_map": null,
+     "color_layers": null,
+     "color_mode": "4-Color (RYBW)",
+     "custom_3mf_template_id": null,
+     "db_names": [],
+     "device_profile_id": null,
+     "editor_content_revision": null,
+     "enable_base_layer_height_modifier": true,
+     "enable_cleanup": true,
+     "enable_cloisonne": false,
+     "enable_coating": false,
+     "enable_fridge_magnet": false,
+     "enable_outline": false,
+     "enable_relief": false,
+     "enable_wipe_tower_auto_placement": true,
+     "external_spool_material": null,
+     "free_color_set": null,
+     "fridge_magnets": [],
+     "height_mode": "color",
+     "heightmap_max_height": 5.0,
+     "high_precision_3d_preview": false,
+     "hue_weight": 0.0,
+     "layer_height_mm": null,
+     "loop_angle": 0.0,
+     "loop_hole": 2.5,
+     "loop_length": 8.0,
+     "loop_offset_x": 0.0,
+     "loop_offset_y": 0.0,
+     "loop_pos": null,
+     "loop_position_preset": "top-center",
+     "loop_width": 4.0,
+     "lut_name": "Test LUT",
+     "lut_names": [],
+     "material_backing_material_index": null,
+     "material_delta_e00_tolerance": 0.5,
+     "material_dynamic_layer_count_enabled": false,
+     "material_max_layer_count": 10,
+     "material_min_layer_count": 5,
+     "material_source": "lut",
+     "material_type": null,
+     "model_enable": false,
+     "model_margin": null,
+     "model_only": false,
+     "model_threshold": null,
+     "modeling_mode": "high-fidelity",
+     "native_filament_profiles": {},
+     "nozzle_size": "0.4",
+     "outline_width": 2.0,
+     "printer_id": "bambu-h2d",
+     "project_revision_file_id": null,
+     "quantize_colors": 48,
+     "recipe_overrides": null,
+     "replacement_regions": null,
+     "selected_materials": [],
+     "selection_revision": null,
+     "separate_backing": false,
+     "slicer": "BambuStudio",
+     "source_kind": "legacy_single",
+     "spacer_thick": 1.2,
+     "structure_mode": "Double-sided",
+     "svg_hole_compensation_enabled": false,
+     "svg_hole_max_area_mm2": 0.5,
+     "svg_hole_max_width_mm": 0.1,
+     "svg_pixels_per_mm": 10.0,
+     "target_width_mm": 60.0,
+     "use_cached_matched_rgb": false,
+     "use_lut_constrained": false,
+     "vendor": null,
+     "wire_height_mm": 0.4,
+     "wire_width_mm": 0.4
+    },
+    "source_context": null
+   }
+  ]
+ }
+}
