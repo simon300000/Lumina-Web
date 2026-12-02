@@ -15,9 +15,8 @@
 // - kdtree: a KDTree over OpenCV's 8-bit Lab of the source fills (row i = source fill i), null while empty.
 // Rows are the source fills sorted by (r, g, b); a later solve that adds fills can renumber every row.
 //
-// Not ported: the dynamic layer count (_solve_dynamic_for_coverage needs
-// core/pipeline/material_dynamic_layers.solve_dynamic_material_targets): it throws VectorNotPortedError, after the
-// coverage map (_coverage_by_fill) has been updated as upstream does.
+// The dynamic layer count (_solve_dynamic_for_coverage) uses pipeline/material_dynamic_layers'
+// solveDynamicMaterialTargets; a TaskContext given to fromMaterials lets its search use helper Workers.
 // Differences: solve_for_fills and solve_for_clipped_shapes are async (the solver lookups are). The parallelism plan
 // (resolve_task_parallelism_plan) is not ported: lookups get parallelism 1, which only changes the speed (the
 // refinement gives the same result), and effective_parallelism_workers stays 1 (diagnostics). The per-colour DEBUG
@@ -37,7 +36,7 @@ import { type MaterialParams, ensureNotWorseThanSmallerN, type NotWorseStats } f
 import { shouldRunCrossNFallback } from "./material_layer_fallback_policy.ts";
 import { loadSolverRuntime } from "./material_lut_provider.ts";
 import { rgbToLab } from "./pipeline/processing_ops/lut_color_matcher.ts";
-import { VectorNotPortedError } from "./vector_engine/processor.ts";
+import { solveDynamicMaterialTargets } from "./pipeline/material_dynamic_layers.ts";
 
 const log = getLogger("core.vector_matchers");
 
@@ -147,6 +146,8 @@ export class MaterialVectorMatcher {
   #dynamicLayerInfo: Record<string, unknown> | null = null;
   #materialSolverInfo: Record<string, unknown> | null = null;
   #dynamicMetadataByFill = new Map<string, Record<string, unknown>>();
+  /** Helper Workers for the dynamic search (Web only; upstream plans its own threads). */
+  #context: TaskContext | undefined;
 
   /** Use `fromMaterials` for normal construction. */
   constructor(
@@ -200,7 +201,9 @@ export class MaterialVectorMatcher {
       );
       if (cache === null) throw new RuntimeError("No material solver runtime could be built");
     }
-    return new MaterialVectorMatcher(cv, { ...options, solverCache: cache, actualGridResolution: actualGrid ?? 0 });
+    const matcher = new MaterialVectorMatcher(cv, { ...options, solverCache: cache, actualGridResolution: actualGrid ?? 0 });
+    matcher.#context = options.context;
+    return matcher;
   }
 
   /** `_rgb_to_lab` (static upstream). */
@@ -326,7 +329,7 @@ export class MaterialVectorMatcher {
   /**
    * `solve_for_clipped_shapes()`: with a fixed layer count, solve_for_fills of each record's match_color (else its
    * color). With the dynamic layer count, the coverage of each fill (geometry area × scale², in mm² × 10⁶) goes to
-   * the dynamic solver, which is not ported.
+   * the dynamic solver.
    */
   async solve_for_clipped_shapes(clippedShapes: Iterable<unknown> | null | undefined, { scaleFactor }: { scaleFactor: unknown }): Promise<void> {
     const items = [...(clippedShapes ?? [])];
@@ -394,11 +397,52 @@ export class MaterialVectorMatcher {
     return values as RgbKey;
   }
 
-  /** `_solve_dynamic_for_coverage()`: not ported. */
-  private async solveDynamicForCoverage(): Promise<never> {
-    throw new VectorNotPortedError(
-      "MaterialVectorMatcher with a dynamic layer count (_solve_dynamic_for_coverage) is not ported yet: it needs "
-      + "core/pipeline/material_dynamic_layers.solve_dynamic_material_targets");
+  /** `_solve_dynamic_for_coverage()`: refresh the exact dynamic rows from the current coverage map. */
+  private async solveDynamicForCoverage(): Promise<void> {
+    const orderedKeys = [...this._coverage_by_fill.keys()].map(parseKey).sort(compareKeys);
+    const count = orderedKeys.length;
+    const uniqueColors = { data: Uint8Array.from(orderedKeys.flat()), shape: [count, 3] };
+    const pixelCounts = Float64Array.from(orderedKeys, (key) => this._coverage_by_fill.get(keyText(key))!);
+    const [matched, recipes, deltaE, dynamicInfoRaw, solverMeta] = await solveDynamicMaterialTargets(this.cv, {
+      uniqueColors, pixelCounts, materials: this.materials, backingMaterialIndex: this.backing_material_index,
+      layerHeightMm: this.layer_height_mm, substrate: this.substrate, minLayerCount: this.dynamic_min_layer_count,
+      maxLayerCount: this.dynamic_max_layer_count, deltaE00Tolerance: this.dynamic_delta_e00_tolerance,
+    }, this.#context);
+    const width = recipes.shape[1]!;
+    this.#cached = new Map(orderedKeys.map((key, index) => [keyText(key), {
+      key, matched: matched.data.slice(index * 3, index * 3 + 3), recipe: recipes.data.slice(index * width, (index + 1) * width),
+    }]));
+    const dynamicInfo = structuredClone(dynamicInfoRaw);
+    dynamicInfo.coverage_source = "native_svg_geometry";
+    dynamicInfo.coverage_unit = "square_millimeter_x_1000000";
+    dynamicInfo.benefit_curve_scope = "visible_svg_geometry";
+    this.#dynamicLayerInfo = dynamicInfo;
+    // np.mean / np.max of the selected ΔE00 (0.0 when there is none).
+    let sum = 0.0;
+    let max = -Infinity;
+    for (const value of deltaE.data) {
+      sum += value;
+      if (value > max || Number.isNaN(value)) max = value;
+    }
+    this.#materialSolverInfo = {
+      path: "dynamic_exact_vector_geometry",
+      layer_count: Math.trunc(this.layer_count),
+      layer_height_mm: this.layer_height_mm,
+      substrate: String(this.substrate),
+      unique_color_count: count,
+      mean_delta_e: deltaE.data.length ? sum / deltaE.data.length : 0.0,
+      max_delta_e: deltaE.data.length ? max : 0.0,
+      ...structuredClone(solverMeta),
+    };
+    this.#dynamicMetadataByFill = new Map();
+    const colors = (dynamicInfo as { colors?: unknown }).colors;
+    for (const entry of Array.isArray(colors) ? colors : []) {
+      if (!isDict(entry)) continue;
+      const target = entry.target_srgb;
+      if (!Array.isArray(target) || target.length !== 3) continue;
+      this.#dynamicMetadataByFill.set(keyText(target.map((value) => Math.trunc(Number(value))) as RgbKey), structuredClone(entry));
+    }
+    this.rebuildTables();
   }
 
   /**

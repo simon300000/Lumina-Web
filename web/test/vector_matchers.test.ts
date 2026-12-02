@@ -9,14 +9,14 @@
 //      query indices, _rgb_to_lab_static, _normalise_recipes, the runtime mode/actual grid and the dynamic coverage
 //      maps.
 //   N: KDTree query distances: |web - ref| <= 1e-12 * max(1, ref).
-// The dynamic solve itself is not ported: the Web throws VectorNotPortedError where upstream calls it.
+// The dynamic solve itself is replaced on the instance by a stub that records the coverage map, as the generator
+// does (vector_material_dynamic.test.ts covers the real solve).
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { MaterialParams } from "../src/core/material_color_solver";
 import { nativeOpenCV } from "../src/core/native_reference";
-import { VectorNotPortedError } from "../src/core/vector_engine/processor";
 import { MaterialVectorMatcher, rgbToLabStatic } from "../src/core/vector_matchers";
 import { publishLargeFile } from "../src/engine/large_files";
 import { writeFile } from "../src/engine/storage";
@@ -162,7 +162,7 @@ it("fixed layer count, runtime built on the fly with the cross-N fallback (6 lay
   expectTree(m, ref.tree);
 }, 120_000);
 
-it("dynamic layer count: properties and coverage maps, then VectorNotPortedError", async () => {
+it("dynamic layer count: properties and coverage maps (dynamic solve stubbed)", async () => {
   const ref = expected.dynamic;
   const m = await matcher(5, {
     dynamicLayerCountEnabled: true, dynamicMinLayerCount: 6, dynamicMaxLayerCount: 7, dynamicDeltaE00Tolerance: 0.75,
@@ -171,18 +171,24 @@ it("dynamic layer count: properties and coverage maps, then VectorNotPortedError
   expect(m._solver_cache).toBeNull();
   expectSnapshot(m, ref.initial);
   const coverage = () => [...m._coverage_by_fill].map(([key, value]) => [key.split(",").map(Number), value]);
+  // gen_vector_matchers.py's stub_dynamic: record the coverage map each time the dynamic solver would run.
+  const calls: Json[] = [];
+  (m as unknown as { solveDynamicForCoverage: () => Promise<void> }).solveDynamicForCoverage = async () => {
+    calls.push(coverage());
+  };
   const shapes = ref.shapes.map((s: Json) => (typeof s === "object" && s !== null && "geometry" in s
     ? { ...s, geometry: s.geometry === null ? null : { area: s.geometry } } : s));
 
-  await expect(m.solve_for_clipped_shapes(shapes, { scaleFactor: 0.5 })).rejects.toBeInstanceOf(VectorNotPortedError);
+  await m.solve_for_clipped_shapes(shapes, { scaleFactor: 0.5 });
   expect(coverage()).toEqual(ref.coverage_calls[0]);
-  await expect(m.solve_for_fills([[50, 60, 70], [10, 20, 30]])).rejects.toBeInstanceOf(VectorNotPortedError);
+  await m.solve_for_fills([[50, 60, 70], [10, 20, 30]]);
   expect(coverage()).toEqual(ref.coverage_calls[1]);
-  await expect(m.solve_for_clipped_shapes([{ color: [9, 9, 9], geometry: { area: 0.0 } }, { color: [8, 8, 8] }],
-    { scaleFactor: "bad" })).rejects.toBeInstanceOf(VectorNotPortedError);
+  await m.solve_for_clipped_shapes([{ color: [9, 9, 9], geometry: { area: 0.0 } }, { color: [8, 8, 8] }],
+    { scaleFactor: "bad" });
   expect(coverage()).toEqual(ref.coverage_calls[2]);
   // No fill at all: upstream does not call the dynamic solver.
   await m.solve_for_clipped_shapes([{ color: null, geometry: { area: 1.0 } }], { scaleFactor: 1.0 });
   expect(ref.coverage_calls).toHaveLength(3);
+  expect(calls).toEqual(ref.coverage_calls);
   expectSnapshot(m, ref.initial);
 });
