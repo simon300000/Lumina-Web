@@ -12,7 +12,7 @@
 // - `pool.submit_timed` does not exist: queue_wait_ms, worker_execution_ms and result_delivery_ms are 0.
 // - Embedding a project revision writes a new file; the old one is deleted.
 // - A missing module answers 501 with its name (NotImplementedError): core.color_card.generate_color_card_svg,
-//   core.single_stage.record_material_usage, infer_material_archive_base_channel_idx, and the worker's
+//   infer_material_archive_base_channel_idx, and the worker's
 //   core.converter.generate_final_model.
 import { PrinterConfig } from "../../../config/printer_config";
 import {
@@ -45,6 +45,7 @@ import { readWipeTowerPlacementWarnings } from "../../../utils/bambu_3mf_writer"
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { getEditorContentRevision } from "../../editor_commit";
 import { toHttpException } from "../../errors";
+import { recordMaterialUsage } from "../../../core/single_stage/material_files";
 import { validateExportDeviceSelection } from "../../export_device_validation";
 import type { FileRegistry } from "../../file_registry";
 import {
@@ -87,10 +88,6 @@ type Held = { history?: LockToken; selection?: LockToken };
 
 export { generateColorCardSvg };
 
-/** core.single_stage.record_material_usage (it counts usage in the material library). */
-export function recordMaterialUsage(_options: { directoryNames: string[]; colorMode: unknown }): void {
-  throw new NotImplementedError("core.single_stage.record_material_usage is not ported to Lumina-Web yet");
-}
 
 // ---------------------------------------------------------------- small Python helpers
 
@@ -360,16 +357,16 @@ export async function removeTempPath(path: string | null | undefined): Promise<v
 }
 
 /** Best-effort: record per-material usage for a successful build. */
-export function recordMaterialArchiveUsageSafe(
+export async function recordMaterialArchiveUsageSafe(
   { selectedMaterials, colorMode, requestId = null }: { selectedMaterials: unknown; colorMode: unknown; requestId?: string | null },
-): void {
+): Promise<void> {
   if (!pyBool(selectedMaterials)) return;
   if (!Array.isArray(selectedMaterials)) return;
   const directoryNames = selectedMaterials
     .filter((name) => typeof name === "string" && pyStrip(name)).map((name) => pyStr(name));
   if (!directoryNames.length) return;
   try {
-    recordMaterialUsage({ directoryNames, colorMode });
+    await recordMaterialUsage(directoryNames, colorMode);
   } catch (error) {
     if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError) {
       log.warning("Failed to record material usage stats", {
@@ -1876,7 +1873,7 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
   });
 
   if (sessionMaterialSource === "material_archive") {
-    recordMaterialArchiveUsageSafe({ selectedMaterials: sessionData.selected_materials, colorMode: request.color_mode });
+    await recordMaterialArchiveUsageSafe({ selectedMaterials: sessionData.selected_materials, colorMode: request.color_mode });
   }
 
   return GenerateResponse.create({
