@@ -120,7 +120,7 @@ const strict = (expected.sources as string[]).filter((name) => !KNOWN_DIFFERENCE
 
 async function resolvedOutcomes(name: string): Promise<Outcome[]> {
   const metadata = sources.get(name)!;
-  const outcomes = [
+  const outcomes: Outcome[] = [
     await attempt(() => Object.fromEntries([...loadPredictiveModes(metadata)].map(([k, v]) => [k, runtime(v)]))),
     await attempt(() => listPredictiveSupportedModes(metadata)),
   ];
