@@ -25,8 +25,8 @@ import { initImageCodec } from "../wasm/imagecodec";
 
 const log = getLogger("core.recipe_swatch");
 
-const GRID_MATERIAL_NAME = "White";
-const GRID_MATERIAL_HEX = "#FFFFFF";
+export const GRID_MATERIAL_NAME = "White";
+export const GRID_MATERIAL_HEX = "#FFFFFF";
 
 /** Single recipe to render as a swatch block. */
 export interface RecipeSwatchItem {
@@ -42,7 +42,7 @@ export interface RecipeSwatchItem {
   material_types?: (string | null)[] | null;
 }
 
-type RGB = [number, number, number];
+export type RGB = [number, number, number];
 
 /** Python `list[index]`, also with negative indices. */
 function pyAt<T>(list: readonly T[], index: number): T {
@@ -52,7 +52,7 @@ function pyAt<T>(list: readonly T[], index: number): T {
 }
 
 /** Convert '#RRGGBB' to (R, G, B). */
-function hexToRgb(hexColor: string): RGB {
+export function hexToRgb(hexColor: string): RGB {
   const h = [...hexColor.replace(/^#+/, "")];
   const part = (start: number) => Number(pyInt(h.slice(start, start + 2).join(""), 16));
   return [part(0), part(2), part(4)];
@@ -61,7 +61,7 @@ function hexToRgb(hexColor: string): RGB {
 const BOX_FACES = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 2, 3, 7, 2, 7, 6, 0, 4, 7, 0, 7, 3, 1, 2, 6, 1, 6, 5];
 
 /** Create an axis-aligned box trimesh. */
-function buildBoxMesh(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): Trimesh {
+export function buildBoxMesh(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): Trimesh {
   const vertices = Float64Array.of(
     x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0,
     x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1,
@@ -125,10 +125,10 @@ function generateLegendImage(recipes: readonly RecipeSwatchItem[], cols: number,
 // 3MF Generation
 // ---------------------------------------------------------------------------
 
-type MaterialMeshes = Map<string, Trimesh[]>;
+export type MaterialMeshes = Map<string, Trimesh[]>;
 
 /** Add white grid frame: base plate + grid walls between cells. */
-function addWhiteGrid(
+export function addWhiteGrid(
   meshes: MaterialMeshes, rows: number, cols: number, blockSizeMm: number, gapMm: number, boardW: number,
   boardH: number, zBase: number, zTop: number, backingZ0: number, backingZ1: number,
 ): void {
@@ -145,7 +145,7 @@ function addWhiteGrid(
 }
 
 /** Fill unused grid cells with white blocks so nothing floats. */
-function fillEmptyCellsWhite(
+export function fillEmptyCellsWhite(
   meshes: MaterialMeshes, nRecipes: number, totalCells: number, cols: number, blockSizeMm: number, gapMm: number,
   z0: number, z1: number,
 ): void {
@@ -194,14 +194,14 @@ export interface RecipeSwatchOptions {
 }
 
 /** `time.strftime("%Y%m%d_%H%M%S")` in local time. */
-function timestamp(now = new Date()): string {
+export function timestamp(now = new Date()): string {
   const two = (value: number) => String(value).padStart(2, "0");
   return `${now.getFullYear()}${two(now.getMonth() + 1)}${two(now.getDate())}_`
     + `${two(now.getHours())}${two(now.getMinutes())}${two(now.getSeconds())}`;
 }
 
 /** Python `f"{value:.1f}"` for the log text. */
-const oneDecimal = (value: number) => value.toFixed(1);
+export const oneDecimal = (value: number) => value.toFixed(1);
 
 /**
  * Generate a 3MF file with colored swatch blocks for recipe verification.
