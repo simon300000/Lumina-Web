@@ -77,9 +77,8 @@
 //   upstream's S07 input, so S07 is tested again. Errors that S08 logs and skips must be skipped the same way.
 //   Parts that need modules that are not in main fail explicitly and are reported as unfinished.
 //
-// Not covered until other modules are in main, and to be reported as unfinished: Trimesh/Scene and
-// export parts (threemf), source_kind (config.ts), HEIC/HEIF height maps (a Pillow plugin), and the
-// error for boundary files that are not UTF-8 (the shared decoder is not exported). hifi_large has references, but its arrays are not in Git.
+// Not covered until other modules are in main, and to be reported as unfinished: source_kind (config.ts)
+// and HEIC/HEIF height maps (a Pillow plugin). hifi_large has references, but its arrays are not in Git.
 import { describe, expect, it, vi } from "vitest";
 import { ReservedArrays } from "../../src/lib/reserve.ts";
 import {
