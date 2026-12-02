@@ -39,6 +39,7 @@ import { KDTree } from "../../src/lib/kdtree.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import { type NativeSvgModule, loadNativeModule } from "../../src/core/native_svg_adapter.ts";
 import { VectorAnalysis } from "../../src/core/vector_engine/analysis.ts";
+import { initLegacySvg } from "../../src/core/vector_engine/legacy_entry.ts";
 import {
   VectorNotPortedError, VectorProcessor, clearParseClipCache, lutMatcher,
 } from "../../src/core/vector_engine/processor.ts";
@@ -143,6 +144,7 @@ beforeAll(async () => {
   await initGeos();
   cv = await loadOpenCV();
   native = await loadNativeModule(1);
+  if (EXPAT_AVAILABLE) await initLegacySvg();
 });
 afterAll(() => disposeSvgCore());
 
