@@ -17,6 +17,9 @@ import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "./mat
 import {
   NotPortedError, type PipelineContext, type PipelineEnvironment, runPreviewPipeline, runRasterPipeline,
 } from "./pipeline/coordinator";
+// Registers the SVG vector branches with the coordinator (setVectorBranches), as upstream's coordinator imports
+// core.pipeline.vector_branch.
+import "./pipeline/vector_branch.ts";
 
 const log = getLogger("core.converter");
 
