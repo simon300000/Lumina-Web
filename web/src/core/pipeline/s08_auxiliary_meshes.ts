@@ -7,6 +7,7 @@
 import { getLogger } from "../../api/structured_logging.ts";
 import {
   AttributeError, IndexError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
+  ZeroDivisionError,
 } from "../../engine/errors.ts";
 import { interp } from "../../lib/np_math.ts";
 import { roundDecimals } from "../../lib/np_round.ts";
@@ -15,6 +16,7 @@ import { pyInt, pyIntNumber, pyLower, pyRoundInt, pyStr } from "../../lib/py_bui
 import { compareCodePoints } from "../../lib/python_json.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
 import { Trimesh } from "../../lib/trimesh.ts";
+import { concatenate } from "../../lib/trimesh_ops.ts";
 import type { ImageArray } from "../../lib/types.ts";
 import { Cv2Error } from "../../wasm/opencv.ts";
 import { initEarcut } from "../../wasm/earcut.ts";
@@ -26,7 +28,9 @@ import { copyMeshExportPartRanges, setConcatenatedMeshExportPartRanges } from ".
 import { type BaseMesher, VoxelMesher, rasterizeBoundaryGeometry } from "../mesh_generators.ts";
 import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
 import type { BackingMetadata, Mask } from "./s06_voxel_building.ts";
-import { type MeshContext, applyDiagonalTransform, toTrimesh } from "./s07_mesh_generation.ts";
+import {
+  type MeshContext, diagonalMatrix, meshBytes, toTrimesh, transformMesh,
+} from "./s07_mesh_generation.ts";
 
 const log = getLogger("core.pipeline.s08_auxiliary_meshes");
 
@@ -89,6 +93,19 @@ export function parseOutlineSlot(slot: unknown, materialCount: number): number {
   }
 }
 
+/** Python's `a / b` for floats. */
+function pyDivide(a: number, b: number): number {
+  if (b === 0) throw new ZeroDivisionError("float division by zero");
+  return a / b;
+}
+
+/** The Trimesh of a mesh from the builder. Its array of ranges is released. */
+function fromBuilder(surface: SurfaceMesh, reserve?: ReserveMemory): Trimesh {
+  const mesh = toTrimesh(surface);
+  if (surface.exportPartRanges.byteLength > 0) reserve?.(-surface.exportPartRanges.byteLength);
+  return mesh;
+}
+
 /** `int(round(value))` for a Python float. */
 function roundToInt(value: number): number {
   if (Number.isNaN(value)) throw new ValueError("cannot convert float NaN to integer");
@@ -145,10 +162,10 @@ function repeatPlane(plane: Uint8Array, layers: number): Uint8Array {
 export function generateOutlineMesh(
   mask: Mask, pixelScale: number, outlineWidthMm: number, outlineThicknessMm: number, layerHeightMm: number,
   reserve?: ReserveMemory,
-): SurfaceMesh | null {
+): Trimesh | null {
   const [height, width] = mask.shape;
-  const outlineWidthPx = Math.max(1, roundToInt(outlineWidthMm / pixelScale));
-  const outlineLayers = Math.max(1, roundToInt(outlineThicknessMm / layerHeightMm));
+  const outlineWidthPx = Math.max(1, roundToInt(pyDivide(outlineWidthMm, pixelScale)));
+  const outlineLayers = Math.max(1, roundToInt(pyDivide(outlineThicknessMm, layerHeightMm)));
   log.debug(`Width: ${outlineWidthMm}mm = ${outlineWidthPx}px, Thickness: ${outlineThicknessMm}mm = ${outlineLayers} layers`);
   const dilated = dilateMaskWithOutlinePadding(mask.data, height, width, outlineWidthPx);
   const original = padMask(mask.data, height, width, dilated.pad);
@@ -157,21 +174,22 @@ export function generateOutlineMesh(
     log.debug("Ring mask is empty, skipping");
     return null;
   }
-  const mesh = buildLabeledSurfaceMesh(
+  const surface = buildLabeledSurfaceMesh(
     { data: repeatPlane(ring, outlineLayers), shape: [outlineLayers, dilated.height, dilated.width], dtype: "bool" },
     { materialId: true, heightPx: dilated.height, reserve },
   );
-  if (mesh === null) return null;
+  if (surface === null) return null;
   const offset = -dilated.pad * pixelScale;
-  applyDiagonalTransform(mesh.vertices, [pixelScale, pixelScale, layerHeightMm], [offset, offset, 0]);
-  return mesh;
+  return transformMesh(
+    fromBuilder(surface, reserve), diagonalMatrix([pixelScale, pixelScale, layerHeightMm], [offset, offset, 0]), reserve,
+  );
 }
 
 /** An exact fill mesh from a polygonal boundary. */
 export function generateBoundaryFillMesh(
   mesher: BaseMesher, boundaryGeometry: Geometry | null, targetH: number, targetW: number, layers: number,
   padPixels = 0, reserve?: ReserveMemory,
-): SurfaceMesh | null {
+): Trimesh | null {
   if (boundaryGeometry === null || layers <= 0) return null;
   const pad = Math.max(0, Math.trunc(padPixels));
   const height = targetH + 2 * pad;
@@ -181,11 +199,12 @@ export function generateBoundaryFillMesh(
     throw new PyTypeError("VoxelMesher.generate_mesh() got an unexpected keyword argument 'boundary_geometry'");
   }
   const fill = { data: new Int8Array(layers * height * width), shape: [layers, height, width], dtype: "int64" };
-  const mesh = mesher.generateMesh(fill, 0, height, {
+  const surface = mesher.generateMesh(fill, 0, height, {
     boundaryGeometry: shifted, disableMaterialDilation: true, reserve,
   });
-  if (mesh !== null && pad > 0) applyDiagonalTransform(mesh.vertices, [1, 1, 1], [-pad, -pad, 0]);
-  return mesh;
+  if (surface === null) return null;
+  const mesh = fromBuilder(surface, reserve);
+  return pad > 0 ? transformMesh(mesh, diagonalMatrix([1, 1, 1], [-pad, -pad, 0]), reserve) : mesh;
 }
 
 /** Cover the highest occupied layer of each column with one coating thickness. */
@@ -195,7 +214,7 @@ export function generateFaceUpCoatingMesh(
     layerHeightMm: number; coatingHeightMm: number; outlineWidthPx: number;
     boundaryGeometry: Geometry | null; boundaryOutlineGeometry: Geometry | null; reserve?: ReserveMemory;
   },
-): SurfaceMesh | null {
+): Trimesh | null {
   const [layers, rows, columns] = volume.shape;
   let [height, width] = [rows, columns];
   let roof = new Int32Array(height * width);
@@ -255,18 +274,21 @@ export function generateFaceUpCoatingMesh(
       coating[plane * roof.length + cell] = roofMm[cell] <= bottom && bottom < coatEndMm[cell] ? 1 : 0;
     }
   }
-  const mesh = buildLabeledSurfaceMesh(
+  const surface = buildLabeledSurfaceMesh(
     { data: coating, shape: [planes, height, width], dtype: "bool" },
     { materialId: true, heightPx: height, reserve: options.reserve },
   );
-  if (mesh === null) return null;
+  if (surface === null) return null;
   // The walls are in interval-index space, with integer or half-integer vertices.
-  const z = new Float64Array(mesh.vertices.length / 3);
-  for (let vertex = 0; vertex < z.length; vertex++) z[vertex] = mesh.vertices[vertex * 3 + 2];
+  const z = new Float64Array(surface.vertices.length / 3);
+  for (let vertex = 0; vertex < z.length; vertex++) z[vertex] = surface.vertices[vertex * 3 + 2];
   const mapped = interp(z, Float64Array.from({ length: transitions.length }, (_, index) => index), transitions);
-  for (let vertex = 0; vertex < z.length; vertex++) mesh.vertices[vertex * 3 + 2] = mapped[vertex];
-  applyDiagonalTransform(mesh.vertices, [pixelScale, pixelScale, 1], [-pad * pixelScale, -pad * pixelScale, 0]);
-  return mesh;
+  for (let vertex = 0; vertex < z.length; vertex++) surface.vertices[vertex * 3 + 2] = mapped[vertex];
+  const offset = -pad * pixelScale;
+  return transformMesh(
+    fromBuilder(surface, options.reserve), diagonalMatrix([pixelScale, pixelScale, 1], [offset, offset, 0]),
+    options.reserve,
+  );
 }
 
 /** `_coerce_preview_rgba`: RGB or RGBA as integers, or white. */
@@ -362,7 +384,7 @@ export function resolveMaterialArchiveBaseAuxStyle(
 /** `copy.deepcopy()` of mesh metadata, which only holds plain values. */
 const copyMetadata = (metadata: Record<string, unknown>): Record<string, unknown> => structuredClone(metadata);
 
-/** `mesh.copy()`, with its face colours but without export parts. */
+/** `mesh.copy()`, with its face colours but without export parts. To do: use a shared copy once there is one. */
 function copyMesh(mesh: Trimesh): Trimesh {
   const copy = new Trimesh(
     Float64Array.from(mesh.vertices), Uint32Array.from(mesh.faces), copyMetadata(mesh.metadata),
@@ -371,26 +393,6 @@ function copyMesh(mesh: Trimesh): Trimesh {
   return copy;
 }
 
-/** `trimesh.util.concatenate()` of meshes with float64 vertices. The face colours are replaced later. */
-function concatenateMeshes(meshes: readonly Trimesh[]): Trimesh {
-  const vertices = new Float64Array(meshes.reduce((total, mesh) => total + mesh.vertices.length, 0));
-  const faces = new Uint32Array(meshes.reduce((total, mesh) => total + mesh.faces.length, 0));
-  const metadata: Record<string, unknown> = {};
-  let vertexAt = 0;
-  let faceAt = 0;
-  for (const mesh of meshes) {
-    vertices.set(mesh.vertices, vertexAt);
-    const offset = vertexAt / 3;
-    for (let index = 0; index < mesh.faces.length; index++) faces[faceAt + index] = mesh.faces[index] + offset;
-    Object.assign(metadata, copyMetadata(mesh.metadata));
-    vertexAt += mesh.vertices.length;
-    faceAt += mesh.faces.length;
-  }
-  return new Trimesh(vertices, faces, metadata);
-}
-
-/** The reserved bytes of a mesh in the scene: its vertices and faces. */
-const meshBytes = (mesh: Trimesh): number => mesh.vertices.byteLength + mesh.faces.byteLength;
 
 // ---------------------------------------------------------------- stage
 
@@ -435,26 +437,22 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
     boundaryPadPixels = boundaryOutlineWidthPx + 1;
   }
 
-  const [scales, offsets] = diagonalOf(transform);
+  const matrix = Array.from(transform);
   const meshOptions = { zEdges, reserve };
+  /** A mesh of S07's voxels, moved like the meshes of S07. */
+  const voxelMesh = (surface: SurfaceMesh | null): Trimesh | null =>
+    surface && transformMesh(fromBuilder(surface, reserve), matrix, reserve);
   const added: Trimesh[] = [];
   /** Run one part. Only meshes that are added to the scene stay registered. */
-  const part = (name: string, build: () => SurfaceMesh | null, add: (mesh: Trimesh) => void): void => {
-    let surface: SurfaceMesh | null = null;
+  const part = (name: string, build: () => Trimesh | null, add: (mesh: Trimesh) => void): void => {
     let mesh: Trimesh | null = null;
     try {
-      surface = build();
-      if (surface !== null && surface.vertices.length > 0) {
-        mesh = toTrimesh(surface);
-        reserve?.(-surface.exportPartRanges.byteLength); // the contract of the mesh keeps the ranges
-        surface = null;
-        add(mesh);
-      }
+      mesh = build();
+      if (mesh !== null && mesh.vertices.length > 0) add(mesh);
     } catch (error) {
       if (!isHandled(error)) throw error;
       log.error(`${name} generation failed: ${error.message}`, { error });
     } finally {
-      if (surface !== null) reserve?.(-(surface.vertices.byteLength + surface.faces.byteLength + surface.exportPartRanges.byteLength));
       if (mesh !== null && !added.includes(mesh)) reserve?.(-meshBytes(mesh));
     }
   };
@@ -479,8 +477,7 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
     }
 
     if (separateBacking) {
-      part("Backing", () => mesher.generateMesh(volume, -2, targetH, meshOptions), (mesh) => {
-        applyDiagonalTransform(mesh.vertices, scales, offsets);
+      part("Backing", () => voxelMesh(mesher.generateMesh(volume, -2, targetH, meshOptions)), (mesh) => {
         mesh.metadata.lumina_print_role = "backing";
         if (baseMaterialName) mesh.metadata.bambu_material_name = baseMaterialName;
         setColor(colors, "Backing", baseColor);
@@ -489,8 +486,7 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
     }
 
     if (ctx.enable_cloisonne && ctx.backing_metadata.is_cloisonne) {
-      part("Wire", () => mesher.generateMesh(volume, -3, targetH, meshOptions), (mesh) => {
-        applyDiagonalTransform(mesh.vertices, scales, offsets);
+      part("Wire", () => voxelMesh(mesher.generateMesh(volume, -3, targetH, meshOptions)), (mesh) => {
         addToScene(mesh, "Wire", [218, 165, 32, 255]);
       });
     }
@@ -518,9 +514,8 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
           for (let at = 0; at < data.length; at++) {
             data[at] = colorMask[at % layerSize] !== 0 && Number(volume.data[at]) >= 0 ? 0 : -1;
           }
-          return mesher.generateMesh({ data, shape: volume.shape, dtype: "int64" }, 0, targetH, meshOptions);
+          return voxelMesh(mesher.generateMesh({ data, shape: volume.shape, dtype: "int64" }, 0, targetH, meshOptions));
         }, (mesh) => {
-          applyDiagonalTransform(mesh.vertices, scales, offsets);
           addToScene(mesh, `Free_${Array.from(hex).slice(1).join("")}`, color);
         });
       }
@@ -575,10 +570,10 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
         const orientation = ctx.bambu_face_orientation || (isDoubleSided ? "double" : "down");
         const isFaceUp = orientation === "up";
         let coatingPad = 0;
-        let mesh: SurfaceMesh | null;
+        let mesh: Trimesh | null;
         if (isFaceUp) {
           let outlineWidthPx = boundaryOutlineWidthPx;
-          if (boundary === null && enableOutline) outlineWidthPx = Math.max(1, roundToInt(outlineWidth / pixelScale));
+          if (boundary === null && enableOutline) outlineWidthPx = Math.max(1, roundToInt(pyDivide(outlineWidth, pixelScale)));
           mesh = generateFaceUpCoatingMesh(volume, zEdges, mask, totalLayers, pixelScale, {
             layerHeightMm, coatingHeightMm, outlineWidthPx, boundaryGeometry: boundary, boundaryOutlineGeometry, reserve,
           });
@@ -587,16 +582,20 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
         } else {
           let [coating, height, width] = [mask.data, mask.shape[0], mask.shape[1]];
           if (enableOutline) {
-            const dilated = dilateMaskWithOutlinePadding(mask.data, height, width, Math.max(1, roundToInt(outlineWidth / pixelScale)));
+            const widthPx = Math.max(1, roundToInt(pyDivide(outlineWidth, pixelScale)));
+            const dilated = dilateMaskWithOutlinePadding(mask.data, height, width, widthPx);
             [coating, height, width, coatingPad] = [dilated.mask, dilated.height, dilated.width, dilated.pad];
           }
           const data = Int8Array.from(coating, (value) => (value !== 0 ? 0 : -1));
-          mesh = mesher.generateMesh({ data, shape: [1, height, width], dtype: "int64" }, 0, height, { reserve });
+          const surface = mesher.generateMesh({ data, shape: [1, height, width], dtype: "int64" }, 0, height, { reserve });
+          mesh = surface && fromBuilder(surface, reserve);
         }
         if (mesh === null || mesh.vertices.length === 0) return mesh;
         if (!isFaceUp) {
           const offset = -coatingPad * pixelScale;
-          applyDiagonalTransform(mesh.vertices, [pixelScale, pixelScale, coatingHeightMm], [offset, offset, -coatingHeightMm]);
+          mesh = transformMesh(
+            mesh, diagonalMatrix([pixelScale, pixelScale, coatingHeightMm], [offset, offset, -coatingHeightMm]), reserve,
+          );
         }
         coatingOrientation = orientation;
         coatingHeight = coatingHeightMm;
@@ -607,10 +606,11 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
         if (material === undefined) throw new KeyError("resolved_coating_material");
         let coating = mesh;
         if (coatingOrientation === "double") {
-          const top = copyMesh(mesh);
-          copyMeshExportPartRanges(mesh, top);
-          applyDiagonalTransform(top.vertices as Float64Array, [1, 1, 1], [0, 0, totalLayers * layerHeightMm + coatingHeight]);
-          coating = concatenateMeshes([mesh, top]);
+          const copy = copyMesh(mesh);
+          copyMeshExportPartRanges(mesh, copy);
+          // Not registered: it only lives until the concatenation.
+          const top = transformMesh(copy, diagonalMatrix([1, 1, 1], [0, 0, totalLayers * layerHeightMm + coatingHeight]));
+          coating = concatenate([mesh, top]);
           setConcatenatedMeshExportPartRanges(coating, [mesh, top]);
           reserve?.(meshBytes(coating)); // the first mesh is released when the part ends
         }
@@ -628,8 +628,7 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
         const mesh = generateBoundaryFillMesh(
           mesher, boundaryOutlineGeometry, targetH, targetW, totalLayers, boundaryPadPixels, reserve,
         );
-        if (mesh !== null) applyDiagonalTransform(mesh.vertices, [pixelScale, pixelScale, layerHeightMm], [0, 0, 0]);
-        return mesh;
+        return mesh && transformMesh(mesh, diagonalMatrix([pixelScale, pixelScale, layerHeightMm]), reserve);
       }, (mesh) => {
         if (baseMaterialName) mesh.metadata.bambu_material_name = baseMaterialName;
         setColor(colors, "Outline", baseColor);
@@ -652,11 +651,4 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
   return ctx;
 }
 
-/** The diagonal and translation of S07's transform, which has no other terms. */
-function diagonalOf(matrix: Float64Array): [[number, number, number], [number, number, number]] {
-  for (const at of [1, 2, 4, 6, 8, 9, 12, 13, 14]) {
-    if (matrix[at] !== 0) throw new Error("S08 only supports S07's scaling transform");
-  }
-  return [[matrix[0], matrix[5], matrix[10]], [matrix[3], matrix[7], matrix[11]]];
-}
 

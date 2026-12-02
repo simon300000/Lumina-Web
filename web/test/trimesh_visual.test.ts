@@ -2,7 +2,7 @@
 // Face colours and scene names against trimesh 5.2.2. The expected values were printed once by
 // `tools/oracle/run.sh python tools/oracle/gen_trimesh_visual.py`.
 import { describe, expect, it } from "vitest";
-import { type ColorInput, Scene, Trimesh } from "../src/lib/trimesh.ts";
+import { type ColorInput, PBRMaterial, Scene, TextureVisuals, Trimesh } from "../src/lib/trimesh.ts";
 import { PyFloat } from "../src/lib/python_json.ts";
 
 const mesh = (metadata: Record<string, unknown> = {}): Trimesh =>
@@ -47,5 +47,19 @@ describe("trimesh scene names", () => {
     ];
     expect([...scene.geometry.keys()]).toEqual(["a", "a_1", "a_2", "b_7", "b_8", "named", "geometry_6", "world", "y"]);
     expect(nodes).toEqual(["a", "a_1", "a_2", "b_7", "b_8", "named", "geometry_6", "world_1", "x"]);
+  });
+});
+
+describe("trimesh material visuals", () => {
+  it("have no colours, and copies keep the material", () => {
+    const item = mesh();
+    const material = new PBRMaterial({ name: "m", baseColorFactor: [1, 2, 3, 4] });
+    item.visual = new TextureVisuals(material);
+    expect(item.visual.kind).toBe("texture");
+    expect(() => item.visual.faceColors).toThrow("'TextureVisuals' object has no attribute 'face_colors'");
+    const copy = new Trimesh(item.vertices, item.faces);
+    copy.visual = item.visual.copy(copy);
+    expect((copy.visual as TextureVisuals).material).toBe(material);
+    expect(() => copy.visual.copyFrom(item.visual)).toThrow();
   });
 });

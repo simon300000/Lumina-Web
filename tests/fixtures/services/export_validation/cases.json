@@ -1,0 +1,1529 @@
+{
+ "registries": {
+  "slicers_empty_dict": "{\"schema_version\": 1, \"generated_at\": \"test\", \"slicers\": [{}]}",
+  "slicers_null": "{\"schema_version\": 1, \"generated_at\": \"test\", \"slicers\": null}",
+  "invalid_json": "{\"schema_version\": 1,",
+  "root_list": "[]",
+  "no_schema_version": "{\"generated_at\": \"test\", \"slicers\": []}",
+  "unsupported_device": "{\"schema_version\": 1, \"generated_at\": \"test\", \"slicers\": [{\"slicer_id\": \"BambuStudio\", \"display_name\": \"Bambu Studio\", \"source_version\": \"1\", \"build_plates\": [{\"id\": \"plate-a\", \"display_name\": \"Plate A\", \"image\": \"a.png\", \"source_path\": \"p\", \"source_version\": \"1\", \"revision\": \"r\"}], \"machines\": [{\"machine_profile_id\": \"bambu-lab-h2d\", \"display_name\": \"Bambu Lab H2D\", \"brand\": \"Bambu Lab\", \"vendor_key\": \"bbl\", \"bed_width\": 350, \"bed_depth\": 320, \"bed_height\": 325, \"supported_build_plate_ids\": [\"plate-a\"], \"default_build_plate_id\": \"plate-a\", \"nozzles\": [{\"device_profile_id\": \"X:h2d:0.4\", \"nozzle_size\": \"0.4\", \"source_profile_name\": \"src\", \"revision\": \"r\", \"supported\": false}, {\"device_profile_id\": \"X:h2d:0.2\", \"nozzle_size\": \"0.2\", \"source_profile_name\": \"src\", \"revision\": \"r\"}]}]}]}",
+  "duplicate_device": "{\"schema_version\": 1, \"generated_at\": \"test\", \"slicers\": [{\"slicer_id\": \"BambuStudio\", \"display_name\": \"Bambu Studio\", \"source_version\": \"1\", \"build_plates\": [{\"id\": \"plate-a\", \"display_name\": \"Plate A\", \"image\": \"a.png\", \"source_path\": \"p\", \"source_version\": \"1\", \"revision\": \"r\"}], \"machines\": [{\"machine_profile_id\": \"bambu-lab-h2d\", \"display_name\": \"Bambu Lab H2D\", \"brand\": \"Bambu Lab\", \"vendor_key\": \"bbl\", \"bed_width\": 350, \"bed_depth\": 320, \"bed_height\": 325, \"supported_build_plate_ids\": [\"plate-a\"], \"default_build_plate_id\": \"plate-a\", \"nozzles\": [{\"device_profile_id\": \"X:h2d:0.4\", \"nozzle_size\": \"0.4\", \"source_profile_name\": \"src\", \"revision\": \"r\"}, {\"device_profile_id\": \"X:h2d:0.4\", \"nozzle_size\": \"0.4\", \"source_profile_name\": \"src\", \"revision\": \"r\"}]}]}]}",
+  "unknown_plate_ref": "{\"schema_version\": 1, \"generated_at\": \"test\", \"slicers\": [{\"slicer_id\": \"BambuStudio\", \"display_name\": \"Bambu Studio\", \"source_version\": \"1\", \"build_plates\": [{\"id\": \"plate-a\", \"display_name\": \"Plate A\", \"image\": \"a.png\", \"source_path\": \"p\", \"source_version\": \"1\", \"revision\": \"r\"}], \"machines\": [{\"machine_profile_id\": \"bambu-lab-h2d\", \"display_name\": \"Bambu Lab H2D\", \"brand\": \"Bambu Lab\", \"vendor_key\": \"bbl\", \"bed_width\": 350, \"bed_depth\": 320, \"bed_height\": 325, \"supported_build_plate_ids\": [\"plate-b\"], \"default_build_plate_id\": \"\", \"nozzles\": [{\"device_profile_id\": \"X:h2d:0.4\", \"nozzle_size\": \"0.4\", \"source_profile_name\": \"src\", \"revision\": \"r\"}]}]}]}",
+  "no_default_plate": "{\"schema_version\": 1, \"generated_at\": \"test\", \"slicers\": [{\"slicer_id\": \"BambuStudio\", \"display_name\": \"Bambu Studio\", \"source_version\": \"1\", \"build_plates\": [{\"id\": \"plate-a\", \"display_name\": \"Plate A\", \"image\": \"a.png\", \"source_path\": \"p\", \"source_version\": \"1\", \"revision\": \"r\"}], \"machines\": [{\"machine_profile_id\": \"bambu-lab-h2d\", \"display_name\": \"Bambu Lab H2D\", \"brand\": \"Bambu Lab\", \"vendor_key\": \"bbl\", \"bed_width\": 350, \"bed_depth\": 320, \"bed_height\": 325, \"supported_build_plate_ids\": [\"plate-a\"], \"default_build_plate_id\": \"\", \"nozzles\": [{\"device_profile_id\": \"X:h2d:0.4\", \"nozzle_size\": \"0.4\", \"source_profile_name\": \"src\", \"revision\": \"r\"}]}]}]}"
+ },
+ "cases": [
+  {
+   "name": "legacy device=None plate=None",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": null,
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device=None plate=''",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": null,
+    "build_plate_id": ""
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device=None plate='  '",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": null,
+    "build_plate_id": "  "
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='' plate=None",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='' plate=''",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "",
+    "build_plate_id": ""
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='' plate='  '",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "",
+    "build_plate_id": "  "
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='   ' plate=None",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "   ",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='   ' plate=''",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "   ",
+    "build_plate_id": ""
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='   ' plate='  '",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "   ",
+    "build_plate_id": "  "
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='\\t\\n' plate=None",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "\t\n",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='\\t\\n' plate=''",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "\t\n",
+    "build_plate_id": ""
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "legacy device='\\t\\n' plate='  '",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "\t\n",
+    "build_plate_id": "  "
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "plate without device 'textured-pei-plate'",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": null,
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "build_plate_id requires device_profile_id."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "plate with blank device 'textured-pei-plate'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "  ",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "build_plate_id requires device_profile_id."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "plate without device ' x '",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": null,
+    "build_plate_id": " x "
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "build_plate_id requires device_profile_id."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "plate with blank device ' x '",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "  ",
+    "build_plate_id": " x "
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "build_plate_id requires device_profile_id."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "plate without device 'missing-plate'",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": null,
+    "build_plate_id": "missing-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "build_plate_id requires device_profile_id."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "plate with blank device 'missing-plate'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "  ",
+    "build_plate_id": "missing-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "build_plate_id requires device_profile_id."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "h2d with plate",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "h2d default plate",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "h2d blank plate",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "   "
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "h2d padded device and plate",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "  BambuStudio:bbl:bambu-lab-h2d:0.4\n",
+    "build_plate_id": " textured-pei-plate "
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "unknown device",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "missing-device",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Unknown machine registry device profile: missing-device"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "printer mismatch",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-p1s",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Machine registry device profile does not match requested printer: BambuStudio:bbl:bambu-lab-h2d:0.4 != bambu-p1s"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "printer uppercase alias",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "BAMBU_H2D",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "printer empty",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "printer registry slug",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-lab-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "printer machine profile id",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "BAMBU-LAB-H2D",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "slicer mismatch",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "OrcaSlicer",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Machine registry device profile does not match requested slicer/nozzle: BambuStudio:bbl:bambu-lab-h2d:0.4 != OrcaSlicer/0.4"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "slicer alias",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "bambu studio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "slicer empty",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "nozzle mismatch",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.2",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Machine registry device profile does not match requested slicer/nozzle: BambuStudio:bbl:bambu-lab-h2d:0.4 != BambuStudio/0.2"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "nozzle 0.40",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.40",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "nozzle 0.4mm",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": " 0.4mm ",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "nozzle garbage",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "abc",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Machine registry device profile does not match requested slicer/nozzle: BambuStudio:bbl:bambu-lab-h2d:0.4 != BambuStudio/abc"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "nozzle empty",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Machine registry device profile does not match requested slicer/nozzle: BambuStudio:bbl:bambu-lab-h2d:0.4 != BambuStudio/"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "unsupported plate",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "cool-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "\"Unsupported build plate 'cool-plate' for BambuStudio:bbl:bambu-lab-h2d:0.4\""
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "unsupported plate quoted",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "it's"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Unsupported build plate \"it\\'s\" for BambuStudio:bbl:bambu-lab-h2d:0.4"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "h2d 0.2 device",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.2",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.2",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "prusa device",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "prusa-core-one-one",
+    "slicer": "PrusaSlicer",
+    "nozzle_size": "0.4",
+    "device_profile_id": "PrusaSlicer:prusa-coreone:0.4",
+    "build_plate_id": "prusa-sheet:satin"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "prusa device default plate",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "prusa-core-one-one",
+    "slicer": "PrusaSlicer",
+    "nozzle_size": "0.4",
+    "device_profile_id": "PrusaSlicer:prusa-coreone:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "prusa device wrong plate",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "prusa-core-one-one",
+    "slicer": "PrusaSlicer",
+    "nozzle_size": "0.4",
+    "device_profile_id": "PrusaSlicer:prusa-coreone:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "\"Unsupported build plate 'textured-pei-plate' for PrusaSlicer:prusa-coreone:0.4\""
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "missing registry",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     503,
+     "Machine registry is unavailable."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry slicers_empty_dict",
+   "registry": "slicers_empty_dict",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     503,
+     "Machine registry is unavailable."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry slicers_null",
+   "registry": "slicers_null",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     503,
+     "Machine registry is unavailable."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry invalid_json",
+   "registry": "invalid_json",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     503,
+     "Machine registry is unavailable."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry root_list",
+   "registry": "root_list",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     503,
+     "Machine registry is unavailable."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry no_schema_version",
+   "registry": "no_schema_version",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     503,
+     "Machine registry is unavailable."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry unsupported_device",
+   "registry": "unsupported_device",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Machine registry device profile is not supported: X:h2d:0.4"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry duplicate_device",
+   "registry": "duplicate_device",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     503,
+     "Machine registry is unavailable."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry unknown_plate_ref",
+   "registry": "unknown_plate_ref",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     503,
+     "Machine registry is unavailable."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "registry no_default_plate",
+   "registry": "no_default_plate",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "unsupported device plate",
+   "registry": "unsupported_device",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": "plate-a"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     422,
+     "Machine registry device profile is not supported: X:h2d:0.4"
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "supported synthetic 0.2",
+   "registry": "unsupported_device",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.2",
+    "device_profile_id": "X:h2d:0.2",
+    "build_plate_id": "plate-a"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "no default plate, none requested",
+   "registry": "no_default_plate",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "no default plate, plate requested",
+   "registry": "no_default_plate",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "X:h2d:0.4",
+    "build_plate_id": "plate-a"
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "template unsupported",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1"
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     400,
+     "Custom 3MF templates are not supported for this export."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "template unsupported, explicit false",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": false
+   },
+   "template_stub": null,
+   "result": {
+    "http": [
+     400,
+     "Custom 3MF templates are not supported for this export."
+    ]
+   },
+   "template_calls": []
+  },
+  {
+   "name": "template empty id ignored",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "",
+    "supports_custom_template": false
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "template none id ignored",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": null
+   },
+   "template_stub": null,
+   "result": {
+    "ok": true
+   },
+   "template_calls": []
+  },
+  {
+   "name": "template ok",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "return": true
+   },
+   "result": {
+    "ok": true
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template ok then unknown device",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "missing-device",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "return": true
+   },
+   "result": {
+    "http": [
+     422,
+     "Unknown machine registry device profile: missing-device"
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "missing-device",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template ok, legacy",
+   "registry": "missing",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": null,
+    "build_plate_id": null,
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "return": true
+   },
+   "result": {
+    "ok": true
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     null,
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template ok, padded device passed raw",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": " BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "return": true
+   },
+   "result": {
+    "ok": true
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     " BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises CoreValidationError 'template is invalid'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "CoreValidationError",
+     "template is invalid"
+    ]
+   },
+   "result": {
+    "http": [
+     422,
+     "template is invalid"
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises MaterialRegistryPackageError None",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "MaterialRegistryPackageError",
+     null
+    ]
+   },
+   "result": {
+    "http": [
+     422,
+     {
+      "code": "material_registry_package_invalid",
+      "message": "耗材包完整性校验失败，请重新下载。 / Material package validation failed; download it again."
+     }
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises TemplateLayoutError {'field': 'filament_colour', 'reason': 'x', 'ignored': 1}",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "TemplateLayoutError",
+     {
+      "field": "filament_colour",
+      "reason": "x",
+      "ignored": 1
+     }
+    ]
+   },
+   "result": {
+    "http": [
+     422,
+     {
+      "code": "template_layout_error",
+      "message": "自定义 3MF 模板的 filament_colour 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_colour cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+      "field": "filament_colour",
+      "reason": "x"
+     }
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises FileNotFoundError 'gone'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "FileNotFoundError",
+     "gone"
+    ]
+   },
+   "result": {
+    "http": [
+     404,
+     "Custom 3MF template was not found. Select or import a template again."
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises ValueError 'Fat Cat source has no hardware facts for template validation'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "ValueError",
+     "Fat Cat source has no hardware facts for template validation"
+    ]
+   },
+   "result": {
+    "http": [
+     400,
+     "Fat Cat source has no hardware facts for template validation"
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises ValueError ''",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "ValueError",
+     ""
+    ]
+   },
+   "result": {
+    "http": [
+     400,
+     ""
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises MachineRegistrySelectionError 'Unknown machine registry device profile: x'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "MachineRegistrySelectionError",
+     "Unknown machine registry device profile: x"
+    ]
+   },
+   "result": {
+    "http": [
+     400,
+     "Unknown machine registry device profile: x"
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises KeyError '_lumina_template_slicer'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "KeyError",
+     "_lumina_template_slicer"
+    ]
+   },
+   "result": {
+    "error": [
+     "KeyError",
+     "'_lumina_template_slicer'"
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises CoreError 'core failure'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "CoreError",
+     "core failure"
+    ]
+   },
+   "result": {
+    "error": [
+     "CoreError",
+     "core failure"
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  },
+  {
+   "name": "template raises RuntimeError 'boom'",
+   "registry": "bundled",
+   "args": {
+    "printer_id": "bambu-h2d",
+    "slicer": "BambuStudio",
+    "nozzle_size": "0.4",
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "textured-pei-plate",
+    "custom_3mf_template_id": "tpl-1",
+    "supports_custom_template": true
+   },
+   "template_stub": {
+    "raise": [
+     "RuntimeError",
+     "boom"
+    ]
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "boom"
+    ]
+   },
+   "template_calls": [
+    [
+     "bambu-h2d",
+     "BambuStudio",
+     "0.4",
+     "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "tpl-1"
+    ]
+   ]
+  }
+ ]
+}

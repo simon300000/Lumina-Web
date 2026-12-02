@@ -67,7 +67,17 @@ target_compile_definitions(vectorizer PRIVATE
 target_compile_options(vectorizer PRIVATE -Wall -Wno-unknown-pragmas -Wno-unused-function
   # Clipper2 2.0.1 uses std::back_inserter without including <iterator>.
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include iterator>")
+if(EMSCRIPTEN)
+  # Outside its own build, OpenCV only uses WebAssembly SIMD with this definition.
+  set_source_files_properties(${NV}/segment/slic.cpp PROPERTIES
+    COMPILE_FLAGS "-DCV_WASM_SIMD=1 -include wasm_simd128.h")
+endif()
 target_link_libraries(vectorizer PRIVATE opencv_imgproc opencv_core ${JPEG_DIR}/lib/libjpeg.a)
+
+if(NV_PROFILE)
+  target_compile_definitions(vectorizer PRIVATE NV_STAGE_LOG=1)
+  target_link_options(vectorizer PRIVATE --profiling-funcs)
+endif()
 
 if(EMSCRIPTEN)
   set_target_properties(vectorizer PROPERTIES SUFFIX ".js")
@@ -77,4 +87,12 @@ if(EMSCRIPTEN)
     -sMEMORY_GROWTH_GEOMETRIC_STEP=0 -sABORTING_MALLOC=0
     -sEXPORTED_FUNCTIONS=_malloc,_free -sEXPORTED_RUNTIME_METHODS=HEAPU8,HEAPF64,UTF8ToString
     --no-entry)
+
+  # For web/test/vectorizer/magnitude.test.ts: the same OpenCV library, but not part of the site
+  add_executable(magnitude_check tests/magnitude_check.cpp)
+  set_target_properties(magnitude_check PROPERTIES SUFFIX ".js")
+  target_link_libraries(magnitude_check PRIVATE opencv_core)
+  target_link_options(magnitude_check PRIVATE
+    -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=node -sALLOW_MEMORY_GROWTH=1
+    -sEXPORTED_FUNCTIONS=_malloc -sEXPORTED_RUNTIME_METHODS=HEAPU8 --no-entry)
 endif()

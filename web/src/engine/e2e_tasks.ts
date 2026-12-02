@@ -176,6 +176,7 @@ const tasks = {
     return "done";
   },
   "e2e.geos": async () => (await import("./e2e_geos")).runGeosCheck,
+  "e2e.threemf": async () => async () => (await import("./e2e_threemf")).runThreemfCheck(),
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {
     const writer = await openFileWriter();

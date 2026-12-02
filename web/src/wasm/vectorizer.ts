@@ -5,7 +5,7 @@
  * Built by native/wasm/vectorizer/build.sh. Single-threaded; the result only depends on the input.
  */
 
-import { OSError, RuntimeError, ValueError } from "../engine/errors";
+import { MemoryError, OSError, RuntimeError, ValueError } from "../engine/errors";
 import { type EmscriptenModule, loadWasm } from "./loader";
 
 /** Same names and order as `VectorizeParams` in upstream/api/schemas/vectorizer.py. */
@@ -41,17 +41,17 @@ export interface VectorizerResult {
 }
 
 /** Status codes of the C ABI and the Python exceptions they stand for. */
-const ERRORS = [RuntimeError, ValueError, OSError, RuntimeError] as const;
+const ERRORS = [RuntimeError, ValueError, OSError, RuntimeError, MemoryError] as const;
 
 export interface VectorizerModule extends EmscriptenModule {
   HEAPF64: Float64Array<ArrayBuffer>;
   UTF8ToString(pointer: number): string;
   _nv_error(): number;
-  _nv_create(width: number, height: number, channels: number, depth: number): number;
+  _nv_create(width: number, height: number, channels: number, depth: number, job: number): number;
   _nv_destroy(job: number): void;
   _nv_put_rows(job: number, data: number, firstRow: number, rows: number): number;
   _nv_jpeg_icc_action(data: number, size: number): number;
-  _nv_create_from_cmyk_jpeg(data: number, size: number): number;
+  _nv_create_from_cmyk_jpeg(data: number, size: number, job: number): number;
   _nv_apply_rgb_profile(job: number, data: number, size: number, applied: number): number;
   _nv_width(job: number): number;
   _nv_height(job: number): number;
@@ -178,8 +178,7 @@ export class VectorizerJob {
     const rowBytes = width * channels * data.BYTES_PER_ELEMENT;
     const blockRows = Math.max(1, Math.min(height, Math.floor(ROW_BLOCK_BYTES / rowBytes)));
 
-    const pointer = module._nv_create(width, height, channels, depth);
-    if (pointer === 0) throw new RuntimeError(module.UTF8ToString(module._nv_error()));
+    const pointer = withPointer(module, (job) => module._nv_create(width, height, channels, depth, job));
     const job = new VectorizerJob(module, pointer, width, height);
     try {
       withBuffer(module, blockRows * rowBytes, (buffer) => {
@@ -198,7 +197,8 @@ export class VectorizerJob {
 
   /** Decode a CMYK JPEG and convert it with its profile. Null if that is not possible. */
   static createFromCmykJpeg(module: VectorizerModule, file: Uint8Array): VectorizerJob | null {
-    const pointer = withBytes(module, file, (data) => module._nv_create_from_cmyk_jpeg(data, file.length));
+    const pointer = withBytes(module, file, (data) =>
+      withPointer(module, (job) => module._nv_create_from_cmyk_jpeg(data, file.length, job)));
     if (pointer === 0) return null;
     return new VectorizerJob(module, pointer, module._nv_width(pointer), module._nv_height(pointer));
   }
@@ -260,6 +260,14 @@ function withBuffer<T>(module: VectorizerModule, size: number, use: (buffer: num
   } finally {
     module._free(buffer);
   }
+}
+
+/** Calls a function that returns a status and stores a pointer. */
+function withPointer(module: VectorizerModule, call: (out: number) => number): number {
+  return withBuffer(module, 4, (out) => {
+    check(module, call(out));
+    return new DataView(module.HEAPU8.buffer).getUint32(out, true);
+  });
 }
 
 function withBytes<T>(module: VectorizerModule, bytes: Uint8Array, use: (buffer: number) => T): T {
