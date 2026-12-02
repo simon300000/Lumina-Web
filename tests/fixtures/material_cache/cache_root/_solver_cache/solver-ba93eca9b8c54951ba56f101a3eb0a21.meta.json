@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "color_precision": "continuous_lab",
+  "mode": "exact",
+  "cache_id": "ba93eca9b8c54951ba56f101a3eb0a21",
+  "solver_version": "continuous-lab-v2",
+  "canonical_materials": [
+    {
+      "directory_name": "Brand/PLA White",
+      "name": "PLA White",
+      "E": [
+        0.92,
+        0.91,
+        0.9
+      ],
+      "k": [
+        9.0,
+        9.2,
+        9.4
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "directory_name": "Brand/PLA White Twin",
+      "name": "PLA White Twin",
+      "E": [
+        0.92,
+        0.91,
+        0.9
+      ],
+      "k": [
+        9.0,
+        9.2,
+        9.4
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "directory_name": "Brand/PLA Red",
+      "name": "PLA Red",
+      "E": [
+        0.7,
+        0.04,
+        0.03
+      ],
+      "k": [
+        6.0,
+        14.0,
+        15.0
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "directory_name": "Brand/PLA Black",
+      "name": "PLA Black",
+      "E": [
+        0.01,
+        0.01,
+        0.012
+      ],
+      "k": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    }
+  ],
+  "layer_count": 5,
+  "layer_height_mm": 0.1,
+  "substrate": "white",
+  "grid_resolution": 0,
+  "total_combinations": 1024,
+  "valid_cell_count": 1024,
+  "total_cell_count": 1024,
+  "mean_delta_e": 0.0,
+  "max_delta_e": 0.0,
+  "build_time_seconds": 0.00022912025451660156,
+  "built_at": "2026-12-02T03:46:27Z",
+  "uniform_recipe_count": 4
+}
