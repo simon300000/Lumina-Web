@@ -11,10 +11,9 @@
 //   LUT files is another port. That also means the processor gets data that was loaded with the same
 //   settings.
 // - hifi_max8_hue (hue matching) was moved to the compared cases once lutcore's hue matcher was in main.
-// - Not tested here: hifi_model_package (predictive matching) needs predictive_lut of lutcore;
-//   hifi_svg_shapes needs svg_rasterizer; hifi_large is not in Git. They must throw NotImplementedError
-//   until they are ported, and are not supported until then. The rest of S02 (reuse of the preview and the
-//   material archive) is not ported either.
+// - Not tested here: hifi_model_package needs the real predictive runtime, which the saved LUT data does not
+//   hold; s02_run.test.ts and p03_run.test.ts compare it with the LUT file. hifi_svg_shapes needs
+//   svg_rasterizer and must throw NotImplementedError until it is ported; hifi_large is not in Git.
 // Reference data must not be changed to make a test pass.
 import { readFileSync } from "node:fs";
 import { describe, expect, test, vi } from "vitest";
@@ -52,7 +51,7 @@ const PORTED = [
   "hifi_rybw4_photo", "hifi_rybw6_dynamic_range", "pixel_bw_single", "pixel_cmyw4_remap", "pixel_ext5_one_pixel",
   "pixel_max8_coating", "pixel_rybw4", "pixel_rybw6_photo",
 ];
-const NOT_PORTED = ["hifi_model_package", "hifi_svg_shapes"];
+const NOT_PORTED = ["hifi_svg_shapes"];
 
 function processor(name: string): LuminaImageProcessor {
   const c = lutData[name];

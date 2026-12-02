@@ -23,6 +23,23 @@ import { applyAutoDynamicRange, computeTargetLRange } from "./pipeline/processin
 import { quantizeColors } from "./pipeline/processing_ops/kmeans_quantizer";
 import { type LutColors, mapPixelsToLut, matchColorsToDb } from "./pipeline/processing_ops/lut_color_matcher";
 import { applyMedianFilter } from "./pipeline/processing_ops/median_filter";
+import { type LoadLutOptions, loadLut } from "./pipeline/processing_ops/lut_loader";
+import { SOURCE_KIND_PACKAGE, SOURCE_KIND_STAGE_MODEL } from "./native_reference";
+import {
+  matchUniqueColorsWithRuntime, type PredictiveModeRuntime, rgbToRuntimeOpencvLab,
+} from "./predictive_lut";
+
+/** The dict result of match_colors_to_lut: one matched colour and int32 recipe per unique colour. */
+interface PredictiveMatch {
+  match_mode: "predictive";
+  runtime_mode_key: string;
+  matched_rgb: Uint8Array;
+  recipes: Int32Array;
+  distances: Float32Array;
+  threshold: number;
+  margin: number;
+  db_baseline_available?: boolean;
+}
 import type { MaterialMatrix } from "./recipe_order";
 
 const log = getLogger("core.image_processing");
@@ -140,6 +157,19 @@ export class LuminaImageProcessor {
   }
   last_match_info: Record<string, unknown>;
 
+  /** `LuminaImageProcessor(lut_path, color_mode, ...)`: loads the LUT with load_lut first. */
+  static async create(cv: OpenCV, settings: ProcessorSettings & LoadLutOptions): Promise<LuminaImageProcessor> {
+    const lutData = await loadLut(cv, settings.lut_path as string, settings.color_mode as string, {
+      color_layers: settings.color_layers ?? null,
+      layer_height_mm: settings.layer_height_mm ?? null,
+      model_enable: Boolean(settings.model_enable),
+      model_only: Boolean(settings.model_only),
+      model_threshold: settings.model_threshold ?? null,
+      model_margin: settings.model_margin ?? null,
+    });
+    return new LuminaImageProcessor(cv, settings, lutData);
+  }
+
   constructor(cv: OpenCV, settings: ProcessorSettings, lutData: LutData) {
     this.cv = cv;
     this.hue_weight = settings.hue_weight ?? 0.0;
@@ -224,15 +254,100 @@ export class LuminaImageProcessor {
     };
   }
 
-  private match(uniqueColors: Uint8Array): Int32Array {
-    if (this.lut.predictive_runtime != null) {
-      throw new NotImplementedError("Predictive matching needs lutcore, which is not ported yet");
+  /** `_match_colors_to_db`, in the runtime's Lab space when there is a runtime. */
+  private matchDb(uniqueColors: Uint8Array, runtime: PredictiveModeRuntime | null) {
+    const { lut_lab: lutLab, kdtree: tree, lut_rgb: lutRgb } = this.lut;
+    let runtimeLab = null;
+    if (runtime !== null && uniqueColors.length > 0) {
+      if (lutRgb.data.length === 0) throw new ValueError("lut_rgb is required for native DB matching in runtime Lab space");
+      const rgb = lutRgb.data instanceof Uint8Array ? lutRgb.data : Uint8Array.from(lutRgb.data as ArrayLike<number | bigint>, Number);
+      runtimeLab = {
+        unique: rgbToRuntimeOpencvLab(this.cv, uniqueColors, runtime.pred_lab.data),
+        lut: rgbToRuntimeOpencvLab(this.cv, rgb, runtime.pred_lab.data),
+      };
     }
-    const { indices } = matchColorsToDb(this.cv, uniqueColors, {
-      lutLab: this.lut.lut_lab, tree: this.lut.kdtree, lutRgb: this.lut.lut_rgb, hueMatcher: this.hue_matcher,
-    });
-    this.last_match_info = this.initialMatchInfo();
-    return indices;
+    return matchColorsToDb(this.cv, uniqueColors, { lutLab, tree, lutRgb, runtimeLab, hueMatcher: this.hue_matcher });
+  }
+
+  /** `match_colors_to_lut` (with `_native_model_assisted_match`): LUT rows, or a predictive result. */
+  private matchColorsToLut(uniqueColors: Uint8Array): Int32Array | PredictiveMatch {
+    const lut = this.lut;
+    const runtime = (lut.predictive_runtime ?? null) as PredictiveModeRuntime | null;
+    const nativePredictive = Boolean(lut.native_reference_source)
+      && (lut.source_kind === SOURCE_KIND_PACKAGE || lut.source_kind === SOURCE_KIND_STAGE_MODEL);
+    if (!nativePredictive) {
+      if (runtime !== null) return matchUniqueColorsWithRuntime(this.cv, uniqueColors, runtime);
+      return this.matchDb(uniqueColors, null).indices;
+    }
+    if (runtime === null) return this.matchDb(uniqueColors, null).indices;
+    const model = matchUniqueColorsWithRuntime(this.cv, uniqueColors, runtime);
+    if (this.model_only) return model;
+    const refStacks = lut.ref_stacks;
+    const hasDbBaseline = lut.lut_rgb.data.length > 0 && refStacks.shape.length === 2
+      && refStacks.shape[0] === lut.lut_rgb.data.length / 3;
+    if (!hasDbBaseline) return { ...model, db_baseline_available: false };
+    const db = this.matchDb(uniqueColors, runtime);
+    if (!this.model_enable) return db.indices;
+    const threshold = Number(model.threshold);
+    const margin = Number(model.margin);
+    const count = db.indices.length;
+    const useModel = Array.from({ length: count }, (_, i) =>
+      db.distances[i] > threshold && Math.fround(model.distances[i] + margin) < db.distances[i]);
+    if (!useModel.some(Boolean)) return db.indices;
+    const layers = refStacks.shape[1];
+    const matchedRgb = new Uint8Array(count * 3);
+    const recipes = new Int32Array(count * layers);
+    for (let i = 0; i < count; i++) {
+      const row = db.indices[i];
+      for (let c = 0; c < 3; c++) {
+        matchedRgb[i * 3 + c] = useModel[i] ? model.matched_rgb[i * 3 + c] : Number(lut.lut_rgb.data[row * 3 + c]) & 255;
+      }
+      for (let l = 0; l < layers; l++) {
+        recipes[i * layers + l] = useModel[i]
+          ? model.recipes[i * layers + l] : Number(BigInt.asIntN(32, BigInt(refStacks.data[row * layers + l])));
+      }
+    }
+    return {
+      match_mode: "predictive",
+      runtime_mode_key: model.runtime_mode_key,
+      matched_rgb: matchedRgb,
+      recipes,
+      distances: Float32Array.from(useModel, (use, i) => (use ? model.distances[i] : db.distances[i])),
+      threshold,
+      margin,
+      db_baseline_available: true,
+    };
+  }
+
+  /** `_match_high_fidelity_unique_colors` and `_match_pixel_unique_colors`, with their match info. */
+  private match(uniqueColors: Uint8Array, highFidelity: boolean): Int32Array | PredictiveMatch {
+    const result = this.matchColorsToLut(uniqueColors);
+    const lut = this.lut;
+    const common = {
+      source_kind: lut.source_kind ?? "legacy_lookup",
+      native_reference_source: lut.native_reference_source ?? false,
+      predictive_modes: [...(lut.predictive_modes ?? [])],
+      supported_modes: [...(lut.supported_modes ?? [])],
+      requested_color_layers: lut.requested_color_layers ?? lut.layer_count,
+      requested_layer_height_mm: lut.requested_layer_height_mm ?? null,
+      warnings: [...(lut.predictive_warnings ?? [])],
+    };
+    if (!(result instanceof Int32Array)) {
+      this.last_match_info = {
+        match_mode: "predictive", runtime_mode_key: result.runtime_mode_key, ...common,
+        predictive_threshold: result.threshold, predictive_margin: result.margin,
+        model_enable: this.model_enable, model_only: this.model_only,
+      };
+    } else if (highFidelity) {
+      this.last_match_info = {
+        match_mode: "legacy", ...common,
+        predictive_threshold: lut.predictive_threshold ?? null, predictive_margin: lut.predictive_margin ?? null,
+        model_enable: this.model_enable, model_only: this.model_only,
+      };
+    } else {
+      this.last_match_info = this.initialMatchInfo();
+    }
+    return result;
   }
 
   /** process_image: the matched colors, recipes and solid mask of an image. */
@@ -294,8 +409,13 @@ export class LuminaImageProcessor {
     this.lastUniqueColors = uniqueCodes.length;
     if (debug) debug.num_colors = uniqueCodes.length;
 
-    const indices = this.match(uniqueColors);
-    let { matchedRgb, materialMatrix } = mapPixelsToLut(source, uniqueColors, indices, this.lut.lut_rgb, this.lut.ref_stacks);
+    const match = this.match(uniqueColors, modelingMode === "high-fidelity");
+    let { matchedRgb, materialMatrix } = match instanceof Int32Array
+      ? mapPixelsToLut(source, uniqueColors, match, this.lut.lut_rgb, this.lut.ref_stacks)
+      : mapPixelsToLut(source, uniqueColors, Int32Array.from({ length: uniqueCodes.length }, (_, i) => i),
+        { dtype: "uint8", shape: [uniqueCodes.length, 3], data: match.matched_rgb },
+        { dtype: "int32", shape: [uniqueCodes.length, match.recipes.length / Math.max(1, uniqueCodes.length)],
+          data: match.recipes });
 
     if (modelingMode === "high-fidelity" && this.enable_cleanup) {
       const layers = materialMatrix.shape[2];

@@ -9,9 +9,10 @@
  * Connected here: every `SystemPorts` member except the three of `api/preview_resources` (its module is not in main
  * yet, so they still throw `NotImplementedError`): printers and slicers (threemf `config/printers`), the machine
  * registry (`api/machine_registry_source.ts` + threemf `core/machine_registry`), the 3MF templates (threemf
- * `core/custom_3mf_templates` with the IndexedDB store of `api/template_store.ts`), the heightmap and preview
+ * `core/custom_3mf_templates` with the store of `core/custom_3mf_template_store.ts`), the heightmap and preview
  * compute tasks; the print photo decoder (`lib/pillow_open.ts`); the feedback LUT path and template loader; and the
- * LUT functions of `setResourceContributionDeps` (lutcore `utils/lut_manager`). The material and registry functions
+ * LUT functions of `setResourceContributionDeps` (lutcore `utils/lut_manager`, and the parser and display functions
+ * through `core/resource_contribution_wiring.ts`). The material and registry functions
  * of `setResourceContributionDeps` are not in main yet.
  */
 import { DEFAULT_SLICER_ID, SUPPORTED_SLICERS, listPrinterProfiles } from "../config/printers";
@@ -27,7 +28,7 @@ import { setFeedbackLutPathResolver, setFeedbackTemplateLoader } from "./feedbac
 import { ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
 import { type PrintPhoto, type PrintPhotoCodec, setPrintPhotoCodec } from "./print_photo_codec";
 import { type SystemPorts, setSystemPorts } from "./system_ports";
-import { indexedDbTemplateStore } from "./template_store";
+import { BrowserTemplateStore } from "../core/custom_3mf_template_store";
 
 type PillowOpen = typeof import("../lib/pillow_open");
 type PillowCore = typeof import("../lib/pillow_core");
@@ -63,6 +64,7 @@ export const pillowPrintPhotoCodec: PrintPhotoCodec = {
 };
 
 const lutManager = async () => (await import("../utils/lut_manager")).LUTManager;
+const lutWiring = async () => (await import("../core/resource_contribution_wiring")).lutContributionDeps;
 
 /** `_try_load_machine_registry`: null without `registry.json`; otherwise `load_machine_registry`. */
 async function siteMachineRegistry(): ReturnType<SystemPorts["loadMachineRegistry"]> {
@@ -84,7 +86,7 @@ export async function lutPath(displayName: string): Promise<string | null> {
 }
 
 export function wirePorts(): void {
-  setTemplateStore(indexedDbTemplateStore);
+  setTemplateStore(new BrowserTemplateStore());
   setSystemPorts({
     listPrinterProfiles,
     supportedSlicers: SUPPORTED_SLICERS,
@@ -113,5 +115,9 @@ export function wirePorts(): void {
     getLutPath: lutPath,
     // `get_all_lut_files()` is a dict: its items in the same order.
     getAllLutFiles: async () => [...(await (await lutManager()).getAllLutFiles())],
+    parseLut: async (name, path) => (await lutWiring()).parseLut(name, path),
+    filamentDisplay: async (rawMetadata) => (await lutWiring()).filamentDisplay(rawMetadata),
+    lutBoardPreview: async (rgb, colorMode, rawMetadata) =>
+      (await lutWiring()).lutBoardPreview(rgb, colorMode, rawMetadata),
   });
 }
