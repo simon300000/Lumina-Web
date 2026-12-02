@@ -19,6 +19,15 @@
 //   content; any other file the same SHA-256; loading each gives the same RGB and recipe digests and metadata.
 // - Ports (lut_ports.ts) are connected to the results recorded in the reference; their calls must have the same
 //   arguments (paths) and count. The two registry functions return the fixed mappings of the reference.
+//
+// Added after the first run (not loosened; these values are not deterministic upstream either):
+// - `revision` of the details catalog is `time.monotonic_ns()` upstream; it is masked on both sides like the
+//   merge timestamp; so are the digit runs of the merge timestamp in the search tokens of merged LUTs.
+// - The .npz written by a merge is a zip whose members carry the time of writing (`np.savez`), so its SHA-256
+//   changes on every run upstream too. For merge cases the .npz is compared by its load digests and metadata only.
+//
+// Known differences (see KNOWN_DIFFERENCES): those cases are reported as skipped, not passed. A separate test checks
+// that exactly these cases differ, and that each differs only in the described way.
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -98,6 +107,39 @@ function digest(array: NpyArray): string {
 const mask = (text: string) => text
   .replace(/lut-ref\/[0-9a-f]{32}/g, "lut-ref/<opaque>")
   .replace(/(Merged_[^"/]*?)_\d{8}_\d{6}/g, "$1_<timestamp>");
+
+/**
+ * Masks, in parsed JSON, the details catalog `revision` (digits) and the digit runs of the merge timestamp in the
+ * search tokens of a merged LUT (an item whose name has the masked timestamp). Every other value stays (also -0).
+ */
+function maskRevision(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(maskRevision);
+  if (value === null || typeof value !== "object") return value;
+  const merged = typeof (value as { name?: unknown }).name === "string" && (value as { name: string }).name.includes("<timestamp>");
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => {
+    if (key === "revision" && typeof item === "string" && /^\d+$/.test(item)) return [key, "<revision>"];
+    if (merged && key === "search_tokens" && Array.isArray(item)) {
+      return [key, item.map((token) => (typeof token === "string" ? token.replace(/\d{6,}/g, "<digits>") : token))];
+    }
+    return [key, maskRevision(item)];
+  }));
+}
+
+/**
+ * Known differences: id → how the case differs. Each listed case must differ from the reference in exactly this
+ * way (`relaxed` is the check that must still pass), and no other case may differ.
+ */
+const NEGATIVE_ZERO = "JSON.stringify writes -0 as 0 (FastAPI writes -0.0) in a details scatter coordinate";
+const KNOWN_DIFFERENCES: Record<string, string> = {
+  "details Custom - flat8色": NEGATIVE_ZERO,
+  "details Custom - uint16": NEGATIVE_ZERO,
+  "details RYBW top": NEGATIVE_ZERO,
+  "colors Custom - string":
+    "the reference did not record the extract_lut_available_colors call, because it raised AttributeError upstream",
+  "upload 29 ''":
+    "httpx leaves out an empty filename, so upstream saw a text field (422 from the form); the Web test sends a File " +
+    "named \"\", which upstream receives from a browser as UploadFile with filename \"\" (\"unknown\", unsupported type)",
+};
 const isLibraryPath = (path: string) => path.startsWith("lut-preset/");
 
 function uploadBytes(source: string): Uint8Array<ArrayBuffer> {
@@ -213,36 +255,116 @@ it("has every reference case", () => {
   expect(expected.cases.length).toBe(507);
 });
 
-it.each(expected.cases.map((c) => [c.id, c] as const))("%s", async (_id, c) => {
+interface CaseResult {
+  /** Failed checks: label and the assertion error. */
+  differences: { label: string; error: Error }[];
+  body: unknown;
+  extractPaths: string[];
+}
+
+/** Runs one case through the app and returns every check that does not match the reference. */
+async function runCase(c: Case): Promise<CaseResult> {
   calls = { extract_lut_available_colors: [], is_preview_cache_artifact_ref: [], infer_material_archive_base_channel_idx: [], pack_lut_source: [] };
   recorded = c.calls ?? {};
   const before = await customFiles();
   const tempBefore = (await listFilePaths()).length;
+  const differences: CaseResult["differences"] = [];
+  const check = async (label: string, assertion: () => unknown) => {
+    try {
+      await assertion();
+    } catch (error) {
+      differences.push({ label, error: error as Error });
+    }
+  };
 
   const response = await handleRequest(buildRequest(c));
+  let body: unknown = null;
 
-  expect(response.status).toBe(c.status);
+  await check("status", () => expect(response.status).toBe(c.status));
   const mediaType = (response.headers.get("content-type") ?? "").split(";")[0];
-  expect(mediaType).toBe(c.media_type);
+  await check("media type", () => expect(mediaType).toBe(c.media_type));
   if (c.media_type === "application/json") {
-    expect(JSON.parse(mask(String(response.body)))).toEqual(c.body);
+    body = maskRevision(JSON.parse(mask(String(response.body))));
+    await check("body", () => expect(body).toEqual(maskRevision(c.body)));
   } else {
-    const body = response.body instanceof Uint8Array ? response.body : new Uint8Array(response.body as ArrayBuffer);
-    expect(body).toEqual(PACKED);
+    const bytes = response.body instanceof Uint8Array ? response.body : new Uint8Array(response.body as ArrayBuffer);
+    await check("body", () => expect(bytes).toEqual(PACKED));
   }
-  for (const [name, value] of Object.entries(c.response_headers ?? {})) expect(response.headers.get(name)).toBe(value);
+  await check("headers", () => {
+    for (const [name, value] of Object.entries(c.response_headers ?? {})) expect(response.headers.get(name)).toBe(value);
+  });
 
-  expect(calls.extract_lut_available_colors.map((call) => call.path))
-    .toEqual((recorded.extract_lut_available_colors ?? []).map((call) => call.path));
-  expect(calls.pack_lut_source.map((call) => call.path)).toEqual((recorded.pack_lut_source ?? []).map((call) => call.path));
-  expect(calls.is_preview_cache_artifact_ref.length).toBe(recorded.is_preview_cache_artifact_ref?.length ?? 0);
-  expect(calls.infer_material_archive_base_channel_idx.length)
-    .toBe(recorded.infer_material_archive_base_channel_idx?.length ?? 0);
+  const extractPaths = calls.extract_lut_available_colors.map((call) => call.path);
+  await check("extract_lut_available_colors calls", () =>
+    expect(extractPaths).toEqual((recorded.extract_lut_available_colors ?? []).map((call) => call.path)));
+  await check("pack_lut_source calls", () =>
+    expect(calls.pack_lut_source.map((call) => call.path)).toEqual((recorded.pack_lut_source ?? []).map((call) => call.path)));
+  await check("is_preview_cache_artifact_ref calls", () =>
+    expect(calls.is_preview_cache_artifact_ref.length).toBe(recorded.is_preview_cache_artifact_ref?.length ?? 0));
+  await check("infer_material_archive_base_channel_idx calls", () =>
+    expect(calls.infer_material_archive_base_channel_idx.length)
+      .toBe(recorded.infer_material_archive_base_channel_idx?.length ?? 0));
 
   if (c.created !== undefined) {
     const created = [...(await customFiles())].filter((path) => !before.has(path)).sort();
-    expect(created.map(mask)).toEqual(Object.keys(c.created).sort());
-    for (const path of created) expect(await fileState(path)).toEqual(c.created[mask(path)]);
+    await check("created files", () => expect(created.map(mask)).toEqual(Object.keys(c.created!).sort()));
+    for (const path of created) {
+      const state = await fileState(path);
+      const reference = c.created[mask(path)];
+      if (c.id.startsWith("merge") && path.endsWith(".npz") && reference) {
+        // Zip member times make the SHA-256 differ on every run (see the criteria at the top).
+        await check(`created ${mask(path)}`, () => expect({ ...state, sha256: null }).toEqual({ ...reference, sha256: null }));
+      } else {
+        await check(`created ${mask(path)}`, () => expect(state).toEqual(reference));
+      }
+    }
   }
-  if (c.temp_file_delta !== undefined) expect((await listFilePaths()).length - tempBefore).toBe(c.temp_file_delta);
+  if (c.temp_file_delta !== undefined) {
+    const delta = (await listFilePaths()).length - tempBefore;
+    await check("temporary files", () => expect(delta).toBe(c.temp_file_delta));
+  }
+  return { differences, body, extractPaths };
+}
+
+const results = new Map<string, CaseResult>();
+const caseName = (c: Case) => (Object.hasOwn(KNOWN_DIFFERENCES, c.id) ? `known differences: ${c.id}` : c.id);
+
+it.for(expected.cases.map((c) => [caseName(c), c] as const))("%s", async ([, c], context) => {
+  const result = await runCase(c);
+  results.set(c.id, result);
+  if (Object.hasOwn(KNOWN_DIFFERENCES, c.id)) {
+    context.skip();
+    return;
+  }
+  if (result.differences.length > 0) {
+    const first = result.differences[0]!;
+    first.error.message = `[${result.differences.map((d) => d.label).join(", ")}] ${first.error.message}`;
+    throw first.error;
+  }
+});
+
+it("differs from the reference only in the known differences, each only as described", () => {
+  expect(results.size).toBe(expected.cases.length);
+  const differing = [...results].filter(([, result]) => result.differences.length > 0).map(([id]) => id).sort();
+  expect(differing).toEqual(Object.keys(KNOWN_DIFFERENCES).sort());
+
+  const byId = new Map(expected.cases.map((c) => [c.id, c]));
+  const negativeZero = (value: unknown) => JSON.parse(JSON.stringify(value)) as unknown;
+  for (const id of Object.keys(KNOWN_DIFFERENCES)) {
+    const result = results.get(id)!;
+    const reference = byId.get(id)!;
+    const labels = result.differences.map((d) => d.label);
+    if (KNOWN_DIFFERENCES[id] === NEGATIVE_ZERO) {
+      expect(labels).toEqual(["body"]);
+      expect(negativeZero(result.body)).toEqual(negativeZero(maskRevision(reference.body)));
+    } else if (id === "colors Custom - string") {
+      expect(labels).toEqual(["extract_lut_available_colors calls"]);
+      expect(result.extractPaths).toEqual(["lut-preset/Custom/string.json"]);
+    } else if (id === "upload 29 ''") {
+      expect(labels).toEqual(["body"]);
+      expect(result.body).toEqual({ detail: "不支持的文件类型: ，仅支持 .npy/.json/.npz/.msgpack" });
+    } else {
+      throw new Error(`no check for ${id}`);
+    }
+  }
 });
