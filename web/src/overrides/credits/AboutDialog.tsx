@@ -29,6 +29,7 @@ const TEXT = {
     source: "当前版本源码",
     sourceMissing: "尚未提供",
     license: "许可证",
+    licensePage: "许可证与来源页面",
     modified: "修改说明",
     modifiedText: "本版本是 Lumina-Layers 的修改版：把原来需要 Python 后端的功能移植为在浏览器中本地运行的代码，界面和功能来自原项目。具体修改记录见源码。",
   },
@@ -37,6 +38,7 @@ const TEXT = {
     source: "Source of this version",
     sourceMissing: "Not yet provided",
     license: "License",
+    licensePage: "Licenses and sources page",
     modified: "Modifications",
     modifiedText: "This version is a modified version of Lumina-Layers: the features that needed a Python backend were ported to code that runs locally in the browser. The interface and features come from the original project. See the source for the detailed changes.",
   },
@@ -143,7 +145,7 @@ export default function AboutDialog({ page, onNavigate, onClose }: {
                   ? <a className="underline" href={SOURCE_URL} target="_blank" rel="noreferrer">{SOURCE_URL}</a>
                   : <span data-testid="about-source-missing">{extra.sourceMissing}</span>}
               </p>
-              <p>{extra.license}: AGPL-3.0-only</p>
+              <p>{extra.license}: AGPL-3.0-only (<a className="underline" href="licenses/index.html" target="_blank" rel="noreferrer">{extra.licensePage}</a>)</p>
               <p>{extra.modified}: {extra.modifiedText}</p>
             </div>
           </div>

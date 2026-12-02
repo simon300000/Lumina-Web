@@ -11,7 +11,7 @@
  */
 import { AttributeError, OverflowError, PyTypeError } from "../engine/errors";
 import { pyFloatValue, pyInt, pyTypeName } from "../lib/py_builtins";
-import { unpackb } from "../lib/msgpack";
+import { packb, unpackb } from "../lib/msgpack";
 import { type JsonValue, PyFloat, pyFloat, pyJsonLoads } from "../lib/python_json";
 
 export type LutDict = Map<string, unknown>;
@@ -29,6 +29,11 @@ const FLOATS = {
 /** `msgpack.unpackb(data, raw=False)`. Dicts are Maps, bin values are Uint8Array, and a float 1.0 stays a float. */
 export function lutMsgpackLoads(data: Uint8Array): unknown {
   return unpackb(data, { floats: FLOATS });
+}
+
+/** `msgpack.packb(value, use_bin_type=True)` of a value from `lutMsgpackLoads`: floats are written as float64. */
+export function lutMsgpackDumps(value: unknown): Uint8Array<ArrayBuffer> {
+  return packb(value, { floats: FLOATS }) as Uint8Array<ArrayBuffer>;
 }
 
 /** `isinstance(value, dict)`. */

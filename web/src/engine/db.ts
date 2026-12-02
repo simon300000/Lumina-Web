@@ -23,6 +23,8 @@ const STORES = {
   kv: { keyPath: "key" },
   /** Files of the user's library, such as materials, LUTs and templates. See `user_files.ts`. */
   user_files: { keyPath: "path" },
+  /** `{ path, time }`: when the entries of a material directory last changed. See `user_files.ts`. */
+  material_dir_times: { keyPath: "path" },
   /** Generated files that can be downloaded from `/api/files/<id>`. See `api/file_registry.ts`. */
   files: { keyPath: "file_id", indexes: { session_id: "session_id", path: "path" } },
   /** Large rebuildable files in OPFS, by key. See `large_files.ts`. */

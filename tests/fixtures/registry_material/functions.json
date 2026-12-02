@@ -1,0 +1,1570 @@
+{
+ "sanitize": [
+  [
+   "",
+   {
+    "result": "material"
+   }
+  ],
+  [
+   " ",
+   {
+    "result": "material"
+   }
+  ],
+  [
+   ".",
+   {
+    "result": "material"
+   }
+  ],
+  [
+   "..",
+   {
+    "result": "material"
+   }
+  ],
+  [
+   "a",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": "a_b"
+   }
+  ],
+  [
+   "a\\b",
+   {
+    "result": "a_b"
+   }
+  ],
+  [
+   "/a",
+   {
+    "result": "_a"
+   }
+  ],
+  [
+   "a//b/",
+   {
+    "result": "a__b_"
+   }
+  ],
+  [
+   "a/./b",
+   {
+    "result": "a_._b"
+   }
+  ],
+  [
+   "a/../b",
+   {
+    "result": "a_.._b"
+   }
+  ],
+  [
+   "  a  ",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   ". a .",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "<>:\"/\\|?*\u0001",
+   {
+    "result": "__________"
+   }
+  ],
+  [
+   "名/字",
+   {
+    "result": "名_字"
+   }
+  ],
+  [
+   "　全角　",
+   {
+    "result": "全角"
+   }
+  ],
+  [
+   "\u001ca\u001f",
+   {
+    "result": "_a_"
+   }
+  ],
+  [
+   "﻿a",
+   {
+    "result": "﻿a"
+   }
+  ],
+  [
+   "_SYNC/x",
+   {
+    "result": "_SYNC_x"
+   }
+  ],
+  [
+   "x/_Solver_Cache",
+   {
+    "result": "x__Solver_Cache"
+   }
+  ],
+  [
+   "_ſync",
+   {
+    "result": "_ſync"
+   }
+  ],
+  [
+   "C:/x",
+   {
+    "result": "C__x"
+   }
+  ],
+  [
+   "a\u0000b",
+   {
+    "result": "a_b"
+   }
+  ]
+ ],
+ "normalize": [
+  [
+   "",
+   {
+    "error": "ValueError",
+    "message": "directory_name must reference a saved material directory"
+   }
+  ],
+  [
+   " ",
+   {
+    "error": "ValueError",
+    "message": "directory_name must reference a saved material directory"
+   }
+  ],
+  [
+   ".",
+   {
+    "error": "ValueError",
+    "message": "directory_name must reference a saved material directory"
+   }
+  ],
+  [
+   "..",
+   {
+    "error": "ValueError",
+    "message": "directory_name must reference a saved material directory"
+   }
+  ],
+  [
+   "a",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "a\\b",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "/a",
+   {
+    "error": "ValueError",
+    "message": "directory_name must be a relative path"
+   }
+  ],
+  [
+   "a//b/",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "a/./b",
+   {
+    "error": "ValueError",
+    "message": "directory_name must not contain '.' or '..' segments"
+   }
+  ],
+  [
+   "a/../b",
+   {
+    "error": "ValueError",
+    "message": "directory_name must not contain '.' or '..' segments"
+   }
+  ],
+  [
+   "  a  ",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   ". a .",
+   {
+    "result": ". a ."
+   }
+  ],
+  [
+   "<>:\"/\\|?*\u0001",
+   {
+    "result": "<>:\"/|?*\u0001"
+   }
+  ],
+  [
+   "名/字",
+   {
+    "result": "名/字"
+   }
+  ],
+  [
+   "　全角　",
+   {
+    "result": "全角"
+   }
+  ],
+  [
+   "\u001ca\u001f",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "﻿a",
+   {
+    "result": "﻿a"
+   }
+  ],
+  [
+   "_SYNC/x",
+   {
+    "result": "_SYNC/x"
+   }
+  ],
+  [
+   "x/_Solver_Cache",
+   {
+    "result": "x/_Solver_Cache"
+   }
+  ],
+  [
+   "_ſync",
+   {
+    "result": "_ſync"
+   }
+  ],
+  [
+   "C:/x",
+   {
+    "result": "C:/x"
+   }
+  ],
+  [
+   "a\u0000b",
+   {
+    "result": "a\u0000b"
+   }
+  ]
+ ],
+ "internal": [
+  [
+   "",
+   {
+    "result": false
+   }
+  ],
+  [
+   " ",
+   {
+    "result": false
+   }
+  ],
+  [
+   ".",
+   {
+    "result": false
+   }
+  ],
+  [
+   "..",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a\\b",
+   {
+    "result": false
+   }
+  ],
+  [
+   "/a",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a//b/",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a/./b",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a/../b",
+   {
+    "result": false
+   }
+  ],
+  [
+   "  a  ",
+   {
+    "result": false
+   }
+  ],
+  [
+   ". a .",
+   {
+    "result": false
+   }
+  ],
+  [
+   "<>:\"/\\|?*\u0001",
+   {
+    "result": false
+   }
+  ],
+  [
+   "名/字",
+   {
+    "result": false
+   }
+  ],
+  [
+   "　全角　",
+   {
+    "result": false
+   }
+  ],
+  [
+   "\u001ca\u001f",
+   {
+    "result": false
+   }
+  ],
+  [
+   "﻿a",
+   {
+    "result": false
+   }
+  ],
+  [
+   "_SYNC/x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "x/_Solver_Cache",
+   {
+    "result": true
+   }
+  ],
+  [
+   "_ſync",
+   {
+    "result": true
+   }
+  ],
+  [
+   "C:/x",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a\u0000b",
+   {
+    "result": false
+   }
+  ]
+ ],
+ "manifest_path": [
+  [
+   "",
+   {
+    "error": "ValueError",
+    "message": "Material bundle file path must be a non-empty string"
+   }
+  ],
+  [
+   " ",
+   {
+    "error": "ValueError",
+    "message": "Material bundle file path must be a non-empty string"
+   }
+  ],
+  [
+   ".",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: ."
+   }
+  ],
+  [
+   "..",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: .."
+   }
+  ],
+  [
+   "a",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "a\\b",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "/a",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: /a"
+   }
+  ],
+  [
+   "a//b/",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "a/./b",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: a/./b"
+   }
+  ],
+  [
+   "a/../b",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: a/../b"
+   }
+  ],
+  [
+   "  a  ",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   ". a .",
+   {
+    "result": ". a ."
+   }
+  ],
+  [
+   "<>:\"/\\|?*\u0001",
+   {
+    "result": "<>:\"/|?*\u0001"
+   }
+  ],
+  [
+   "名/字",
+   {
+    "result": "名/字"
+   }
+  ],
+  [
+   "　全角　",
+   {
+    "result": "全角"
+   }
+  ],
+  [
+   "\u001ca\u001f",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "﻿a",
+   {
+    "result": "﻿a"
+   }
+  ],
+  [
+   "_SYNC/x",
+   {
+    "result": "_SYNC/x"
+   }
+  ],
+  [
+   "x/_Solver_Cache",
+   {
+    "result": "x/_Solver_Cache"
+   }
+  ],
+  [
+   "_ſync",
+   {
+    "result": "_ſync"
+   }
+  ],
+  [
+   "C:/x",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: C:/x"
+   }
+  ],
+  [
+   "a\u0000b",
+   {
+    "result": "a\u0000b"
+   }
+  ],
+  [
+   null,
+   {
+    "error": "ValueError",
+    "message": "Material bundle file path must be a non-empty string"
+   }
+  ],
+  [
+   5,
+   {
+    "error": "ValueError",
+    "message": "Material bundle file path must be a non-empty string"
+   }
+  ],
+  [
+   "c:",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: c:"
+   }
+  ],
+  [
+   "é:x",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: é:x"
+   }
+  ],
+  [
+   "\\\\?\\x",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: \\\\?\\x"
+   }
+  ],
+  [
+   "a:b/c",
+   {
+    "error": "ValueError",
+    "message": "Unsafe material bundle file path: a:b/c"
+   }
+  ],
+  [
+   "ab:c",
+   {
+    "result": "ab:c"
+   }
+  ]
+ ],
+ "stage_a_path": [
+  [
+   "",
+   {
+    "result": "stage_A_parameters.json"
+   }
+  ],
+  [
+   " ",
+   {
+    "error": "ValueError",
+    "message": "stage_a_params_file must reference a file inside the material directory"
+   }
+  ],
+  [
+   ".",
+   {
+    "error": "ValueError",
+    "message": "stage_a_params_file must reference a file inside the material directory"
+   }
+  ],
+  [
+   "..",
+   {
+    "error": "ValueError",
+    "message": "stage_a_params_file must reference a file inside the material directory"
+   }
+  ],
+  [
+   "a",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "a\\b",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "/a",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "a//b/",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "a/./b",
+   {
+    "error": "ValueError",
+    "message": "stage_a_params_file must reference a file inside the material directory"
+   }
+  ],
+  [
+   "a/../b",
+   {
+    "error": "ValueError",
+    "message": "stage_a_params_file must reference a file inside the material directory"
+   }
+  ],
+  [
+   "  a  ",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   ". a .",
+   {
+    "result": ". a ."
+   }
+  ],
+  [
+   "<>:\"/\\|?*\u0001",
+   {
+    "result": "<>:\"/|?*\u0001"
+   }
+  ],
+  [
+   "名/字",
+   {
+    "result": "名/字"
+   }
+  ],
+  [
+   "　全角　",
+   {
+    "result": "全角"
+   }
+  ],
+  [
+   "\u001ca\u001f",
+   {
+    "result": "a"
+   }
+  ],
+  [
+   "﻿a",
+   {
+    "result": "﻿a"
+   }
+  ],
+  [
+   "_SYNC/x",
+   {
+    "result": "_SYNC/x"
+   }
+  ],
+  [
+   "x/_Solver_Cache",
+   {
+    "result": "x/_Solver_Cache"
+   }
+  ],
+  [
+   "_ſync",
+   {
+    "result": "_ſync"
+   }
+  ],
+  [
+   "C:/x",
+   {
+    "result": "C:/x"
+   }
+  ],
+  [
+   "a\u0000b",
+   {
+    "error": "ValueError",
+    "message": "lstat: embedded null character in path"
+   }
+  ],
+  [
+   null,
+   {
+    "result": "stage_A_parameters.json"
+   }
+  ],
+  [
+   0,
+   {
+    "result": "stage_A_parameters.json"
+   }
+  ],
+  [
+   5,
+   {
+    "result": "5"
+   }
+  ],
+  [
+   1.0,
+   {
+    "result": "1.0"
+   }
+  ],
+  [
+   true,
+   {
+    "result": "True"
+   }
+  ],
+  [
+   [],
+   {
+    "result": "stage_A_parameters.json"
+   }
+  ]
+ ],
+ "material_type": [
+  [
+   "PLA",
+   {
+    "result": [
+     "PLA",
+     "legacy_name"
+    ]
+   }
+  ],
+  [
+   "pla",
+   {
+    "result": [
+     "PLA",
+     "legacy_name"
+    ]
+   }
+  ],
+  [
+   "XPLA",
+   {
+    "result": [
+     null,
+     null
+    ]
+   }
+  ],
+  [
+   "PLA2",
+   {
+    "result": [
+     null,
+     null
+    ]
+   }
+  ],
+  [
+   "中PLA中",
+   {
+    "result": [
+     "PLA",
+     "legacy_name"
+    ]
+   }
+  ],
+  [
+   "PETG PLA",
+   {
+    "result": [
+     "PETG",
+     "legacy_name"
+    ]
+   }
+  ],
+  [
+   "PLA-CF",
+   {
+    "result": [
+     "PLA",
+     "legacy_name"
+    ]
+   }
+  ],
+  [
+   "ſPLA",
+   {
+    "result": [
+     null,
+     null
+    ]
+   }
+  ],
+  [
+   "PLAı",
+   {
+    "result": [
+     null,
+     null
+    ]
+   }
+  ],
+  [
+   "KPETG",
+   {
+    "result": [
+     null,
+     null
+    ]
+   }
+  ],
+  [
+   "éPLA",
+   {
+    "result": [
+     "PLA",
+     "legacy_name"
+    ]
+   }
+  ],
+  [
+   "PLA_x",
+   {
+    "result": [
+     "PLA",
+     "legacy_name"
+    ]
+   }
+  ],
+  [
+   "apetg",
+   {
+    "result": [
+     null,
+     null
+    ]
+   }
+  ]
+ ],
+ "rgb": [
+  [
+   null,
+   {
+    "result": []
+   }
+  ],
+  [
+   [],
+   {
+    "result": []
+   }
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   {
+    "result": [
+     1,
+     2
+    ]
+   }
+  ],
+  [
+   [
+    1.9,
+    "2",
+    true,
+    "x"
+   ],
+   {
+    "result": [
+     1,
+     2,
+     1
+    ]
+   }
+  ],
+  [
+   [
+    "x"
+   ],
+   {
+    "result": []
+   }
+  ],
+  [
+   [
+    null
+   ],
+   {
+    "result": []
+   }
+  ],
+  [
+   [
+    "１",
+    "1_0",
+    " 3 "
+   ],
+   {
+    "result": [
+     1,
+     10,
+     3
+    ]
+   }
+  ],
+  [
+   [
+    [],
+    1
+   ],
+   {
+    "result": []
+   }
+  ],
+  [
+   {},
+   {
+    "result": []
+   }
+  ]
+ ],
+ "catalog_source": [
+  [
+   {
+    "source": null,
+    "channel": null
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": null,
+    "channel": ""
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": null,
+    "channel": "manual"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": null,
+    "channel": "local"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": null,
+    "channel": "official"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": null,
+    "channel": "Team"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": null,
+    "channel": "a_b-1"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": null,
+    "channel": "a\n"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": null,
+    "channel": 5
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": null
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": ""
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": "manual"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": "local"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": "official"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": "Team"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": "a_b-1"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": "a\n"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "catalog",
+    "channel": 5
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": null
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": ""
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": "manual"
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": "local"
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": "official"
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": "Team"
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": "a_b-1"
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": "a\n"
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "registry_adopted",
+    "channel": 5
+   },
+   {
+    "result": "registry_adopted"
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": null
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": ""
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": "manual"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": "local"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": "official"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": "Team"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": "a_b-1"
+   },
+   {
+    "result": "catalog"
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": "a\n"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "package",
+    "channel": 5
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": null
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": ""
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": "manual"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": "local"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": "official"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": "Team"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": "a_b-1"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": "a\n"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": "local",
+    "channel": 5
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": null
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": ""
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": "manual"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": "local"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": "official"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": "Team"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": "a_b-1"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": "a\n"
+   },
+   {
+    "result": null
+   }
+  ],
+  [
+   {
+    "source": 5,
+    "channel": 5
+   },
+   {
+    "result": null
+   }
+  ]
+ ],
+ "channels": [
+  [
+   null,
+   {
+    "result": [
+     "official",
+     "community"
+    ]
+   }
+  ],
+  [
+   [],
+   {
+    "result": [
+     "official"
+    ]
+   }
+  ],
+  [
+   [
+    "a",
+    " a ",
+    "b"
+   ],
+   {
+    "result": [
+     "a",
+     "b"
+    ]
+   }
+  ],
+  [
+   [
+    "A"
+   ],
+   {
+    "error": "ValueError",
+    "message": "Material registry channel is invalid: A"
+   }
+  ],
+  [
+   [
+    ""
+   ],
+   {
+    "result": [
+     "official"
+    ]
+   }
+  ],
+  [
+   [
+    "a\n"
+   ],
+   {
+    "result": [
+     "a"
+    ]
+   }
+  ],
+  [
+   [
+    "a b"
+   ],
+   {
+    "error": "ValueError",
+    "message": "Material registry channel is invalid: a b"
+   }
+  ]
+ ]
+}

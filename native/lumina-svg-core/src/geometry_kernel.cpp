@@ -3439,16 +3439,31 @@ void appendRing(GeometryCollection& collection, const Path64& ring,
 // oriented, normalized paths need exact ring ownership, not another union that
 // can erase positive area.
 void appendCanonicalNode(GeometryCollection& collection,
-                         const lumina::canonical::CanonicalNode<int64_t>& node,
+                         const lumina::canonical::CanonicalNode<int64_t>& root,
                          ComplexityBudget& complexityBudget)
 {
-    for(const auto& child : node.children) {
-        if(child->is_hole || child->path.size() < 3)
+    // Depth first without recursion. A node is either a filled ring to append, or a parent
+    // whose filled children follow.
+    struct Step {
+        const lumina::canonical::CanonicalNode<int64_t>* node;
+        bool append;
+    };
+
+    std::vector<Step> steps{{&root, false}};
+    while(!steps.empty()) {
+        const auto [node, append] = steps.back();
+        steps.pop_back();
+        if(!append) {
+            for(auto child = node->children.rbegin(); child != node->children.rend(); ++child) {
+                if(!(*child)->is_hole && (*child)->path.size() >= 3)
+                    steps.push_back({child->get(), true});
+            }
             continue;
+        }
         const auto outerRingIndex = static_cast<int64_t>(
             collection.ring_offsets.size() - 1);
-        appendRing(collection, child->path, -1, complexityBudget);
-        for(const auto& hole : child->children) {
+        appendRing(collection, node->path, -1, complexityBudget);
+        for(const auto& hole : node->children) {
             if(hole->is_hole && hole->path.size() >= 3) {
                 appendRing(
                     collection, hole->path, outerRingIndex, complexityBudget);
@@ -3458,9 +3473,9 @@ void appendCanonicalNode(GeometryCollection& collection,
                 == collection.polygon_offsets.max_size())
             throw ComplexityLimitError();
         collection.polygon_offsets.push_back(collection.ring_offsets.size() - 1);
-        for(const auto& hole : child->children) {
-            if(hole->is_hole)
-                appendCanonicalNode(collection, *hole, complexityBudget);
+        for(auto hole = node->children.rbegin(); hole != node->children.rend(); ++hole) {
+            if((*hole)->is_hole)
+                steps.push_back({hole->get(), false});
         }
     }
 }
@@ -4295,57 +4310,63 @@ void applyGroupOpacity(Surface& surface, double opacity)
     }
 }
 
-Surface renderProgramNode(
-    size_t nodeIndex,
-    const std::vector<PaintReplay::ProgramNode>& programNodes,
-    std::vector<PaintGeometry>& paints,
-    ComplexityBudget& complexityBudget);
-
-Surface renderProgramChildren(
-    const std::vector<size_t>& children, size_t begin, size_t end,
-    const std::vector<PaintReplay::ProgramNode>& programNodes,
-    std::vector<PaintGeometry>& paints,
-    ComplexityBudget& complexityBudget)
-{
-    if(begin == end)
-        return {};
-    if(end - begin == 1) {
-        return renderProgramNode(
-            children[begin], programNodes, paints, complexityBudget);
-    }
-    const size_t middle = begin + (end - begin) / 2;
-    auto destination = renderProgramChildren(
-        children, begin, middle,
-        programNodes, paints, complexityBudget);
-    auto source = renderProgramChildren(
-        children, middle, end,
-        programNodes, paints, complexityBudget);
-    compositeSurfaceOntoSurface(
-        destination, std::move(source), complexityBudget);
-    return destination;
-}
-
+// Evaluates the paint program depth first with a heap stack, because browsers have small call
+// stacks. Children are still combined as a balanced tree, left before right, so the order of the
+// Boolean operations does not depend on how the program is walked.
 Surface renderProgramNode(
     size_t nodeIndex,
     const std::vector<PaintReplay::ProgramNode>& programNodes,
     std::vector<PaintGeometry>& paints,
     ComplexityBudget& complexityBudget)
 {
-    if(nodeIndex >= programNodes.size())
-        throw std::runtime_error("invalid_paint_program");
-    const auto& node = programNodes[nodeIndex];
-    if(node.kind == PaintReplay::ProgramNode::Kind::Paint) {
-        if(node.paint_index >= paints.size())
+    struct Step {
+        enum class Kind { Node, Children, Composite, Opacity };
+        Kind kind;
+        size_t node{0};
+        size_t begin{0};
+        size_t end{0};
+    };
+
+    std::vector<Step> steps;
+    std::vector<Surface> surfaces;
+    steps.push_back({Step::Kind::Node, nodeIndex});
+    while(!steps.empty()) {
+        const auto step = steps.back();
+        steps.pop_back();
+        if(step.kind == Step::Kind::Composite) {
+            auto source = std::move(surfaces.back());
+            surfaces.pop_back();
+            compositeSurfaceOntoSurface(
+                surfaces.back(), std::move(source), complexityBudget);
+            continue;
+        }
+        if(step.node >= programNodes.size())
             throw std::runtime_error("invalid_paint_program");
-        return surfaceForPaint(
-            paints[node.paint_index], complexityBudget);
+        const auto& node = programNodes[step.node];
+        if(step.kind == Step::Kind::Opacity) {
+            applyGroupOpacity(surfaces.back(), node.opacity);
+        } else if(step.kind == Step::Kind::Children) {
+            if(step.begin == step.end) {
+                surfaces.emplace_back();
+            } else if(step.end - step.begin == 1) {
+                steps.push_back({Step::Kind::Node, node.children[step.begin]});
+            } else {
+                const size_t middle = step.begin + (step.end - step.begin) / 2;
+                steps.push_back({Step::Kind::Composite});
+                steps.push_back({Step::Kind::Children, step.node, middle, step.end});
+                steps.push_back({Step::Kind::Children, step.node, step.begin, middle});
+            }
+        } else if(node.kind == PaintReplay::ProgramNode::Kind::Paint) {
+            if(node.paint_index >= paints.size())
+                throw std::runtime_error("invalid_paint_program");
+            surfaces.push_back(surfaceForPaint(
+                paints[node.paint_index], complexityBudget));
+        } else {
+            steps.push_back({Step::Kind::Opacity, step.node});
+            steps.push_back({Step::Kind::Children, step.node, 0, node.children.size()});
+        }
     }
-
-    auto surface = renderProgramChildren(
-        node.children, 0, node.children.size(),
-        programNodes, paints, complexityBudget);
-    applyGroupOpacity(surface, node.opacity);
-    return surface;
+    return std::move(surfaces.back());
 }
 
 struct AlphaComposite {

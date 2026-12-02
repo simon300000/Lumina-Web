@@ -8,6 +8,7 @@ import { fileRegistry, sessionStore, workerPool } from "../src/api/dependencies"
 import { resubmitTicket, runStartupCleanup } from "../src/api/feedback_assembler";
 import { submitTicketDirectory } from "../src/api/feedback_hosted";
 import { setFeedbackTemplateLoader } from "../src/api/feedback_ports";
+import { loadSavedTemplate } from "../src/api/ports_wiring";
 import type { PyDict } from "../src/api/feedback_python";
 import { Sha256 } from "../src/api/feedback_sha256";
 import { withActiveTicket } from "../src/api/feedback_ticket_store";
@@ -84,7 +85,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await server.stop();
   resetEnv();
-  setFeedbackTemplateLoader(null);
+  setFeedbackTemplateLoader(loadSavedTemplate);
   expect(server.errors).toEqual([]);
 });
 
@@ -408,7 +409,8 @@ describe("collected data", () => {
       const saved = JSON.parse(await ticketDirOf(ticketId).readText("ticket.json")) as { context: PyDict };
       return saved.context.custom_3mf_template_snapshot;
     };
-    expect(await submitTemplate()).toEqual({ status: "unavailable", error_type: "NotImplementedError" });
+    // The real loader: "tpl" is not a template ID (the real templates are compared in services_ports2.test.ts).
+    expect(await submitTemplate()).toEqual({ status: "unavailable", error_type: "ValueError" });
     setFeedbackTemplateLoader((id) => Promise.resolve({ id }));
     expect(await submitTemplate()).toEqual({ status: "captured", settings: { id: "tpl" } });
     setFeedbackTemplateLoader(() => Promise.reject(new ValueError("bad")));

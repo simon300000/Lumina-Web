@@ -16,6 +16,7 @@ import { HTTPException } from "../engine/http.ts";
 import { pyStrip } from "../lib/py_builtins.ts";
 import { loadFatcat } from "../wasm/fatcat.ts";
 import { toHttpException } from "./errors.ts";
+import { ensureMachineRegistrySource } from "./machine_registry_source.ts";
 
 /**
  * `_machine_registry_path()`. The web registry is injected text rather than a file, so this is the
@@ -37,6 +38,8 @@ export interface ExportDeviceSelection {
 
 /** Python `load_machine_registry(_machine_registry_path())`, including FatCat's Prusa devices. */
 async function loadRegistry(): Promise<MachineRegistry> {
+  // The same source as the system router: the published registry files (`api/machine_registry_source.ts`).
+  await ensureMachineRegistrySource();
   const source = machineRegistryPath();
   if (source === null) throw new FileNotFoundError("Machine registry not found: registry.json");
   // Python's FatCat is a native module that is always loaded; here it is fetched on first use.

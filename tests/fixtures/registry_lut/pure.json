@@ -1,0 +1,2534 @@
+{
+ "is_safe_zip_path": [
+  {
+   "input": "a.json",
+   "value": true
+  },
+  {
+   "input": "a/b.npy",
+   "value": true
+  },
+  {
+   "input": "",
+   "value": false
+  },
+  {
+   "input": "/",
+   "value": false
+  },
+  {
+   "input": "//",
+   "value": false
+  },
+  {
+   "input": "a//b.json",
+   "value": false
+  },
+  {
+   "input": "/a.json",
+   "value": false
+  },
+  {
+   "input": "a/",
+   "value": true
+  },
+  {
+   "input": "a/b/",
+   "value": true
+  },
+  {
+   "input": "a//",
+   "value": false
+  },
+  {
+   "input": "../a.json",
+   "value": false
+  },
+  {
+   "input": "a/../b.json",
+   "value": false
+  },
+  {
+   "input": "./a.json",
+   "value": false
+  },
+  {
+   "input": "a/./b.json",
+   "value": false
+  },
+  {
+   "input": "a\\b.json",
+   "value": false
+  },
+  {
+   "input": "C:/a.json",
+   "value": false
+  },
+  {
+   "input": "a:b.json",
+   "value": false
+  },
+  {
+   "input": "a/b.JSON",
+   "value": true
+  },
+  {
+   "input": " a.json",
+   "value": true
+  },
+  {
+   "input": "a.json ",
+   "value": true
+  },
+  {
+   "input": "\ta.json\n",
+   "value": true
+  },
+  {
+   "input": "a.txt",
+   "value": true
+  },
+  {
+   "input": "a",
+   "value": true
+  },
+  {
+   "input": ".json",
+   "value": true
+  },
+  {
+   "input": "a.",
+   "value": true
+  },
+  {
+   "input": "a/.npz",
+   "value": true
+  },
+  {
+   "input": "a.b.msgpack",
+   "value": true
+  },
+  {
+   "input": "Cloud/a.json",
+   "value": true
+  },
+  {
+   "input": "cloud/Official/a.json",
+   "value": true
+  },
+  {
+   "input": "Cloud",
+   "value": true
+  },
+  {
+   "input": "Cloud/",
+   "value": true
+  },
+  {
+   "input": "Cloud/_sync/a.json",
+   "value": true
+  },
+  {
+   "input": "_sync/a.json",
+   "value": true
+  },
+  {
+   "input": "_sync.json",
+   "value": true
+  },
+  {
+   "input": "Custom/a.json",
+   "value": true
+  },
+  {
+   "input": "a/_sync/b.json",
+   "value": true
+  },
+  {
+   "input": "中文/文件.json",
+   "value": true
+  },
+  {
+   "input": "a.json/b.json",
+   "value": true
+  },
+  {
+   "input": "Cloud/cloud/a.json",
+   "value": true
+  },
+  {
+   "input": "a.json/",
+   "value": true
+  },
+  {
+   "input": "...",
+   "value": true
+  },
+  {
+   "input": "a/.../b.json",
+   "value": true
+  },
+  {
+   "input": "　a.json",
+   "value": true
+  }
+ ],
+ "required_parent_dirs": [
+  {
+   "input": "a.json",
+   "value": []
+  },
+  {
+   "input": "a/b.json",
+   "value": [
+    "a/"
+   ]
+  },
+  {
+   "input": "a/b/c/d.npy",
+   "value": [
+    "a/",
+    "a/b/",
+    "a/b/c/"
+   ]
+  }
+ ],
+ "canonical_cloud_local_path": [
+  {
+   "input": "a.json",
+   "value": "a.json"
+  },
+  {
+   "input": "a/b.npy",
+   "value": "a/b.npy"
+  },
+  {
+   "input": "",
+   "value": null
+  },
+  {
+   "input": "/",
+   "value": null
+  },
+  {
+   "input": "//",
+   "value": null
+  },
+  {
+   "input": "a//b.json",
+   "value": null
+  },
+  {
+   "input": "/a.json",
+   "value": null
+  },
+  {
+   "input": "a/",
+   "value": null
+  },
+  {
+   "input": "a/b/",
+   "value": null
+  },
+  {
+   "input": "a//",
+   "value": null
+  },
+  {
+   "input": "../a.json",
+   "value": null
+  },
+  {
+   "input": "a/../b.json",
+   "value": null
+  },
+  {
+   "input": "./a.json",
+   "value": null
+  },
+  {
+   "input": "a/./b.json",
+   "value": null
+  },
+  {
+   "input": "a\\b.json",
+   "value": null
+  },
+  {
+   "input": "C:/a.json",
+   "value": null
+  },
+  {
+   "input": "a:b.json",
+   "value": null
+  },
+  {
+   "input": "a/b.JSON",
+   "value": "a/b.JSON"
+  },
+  {
+   "input": " a.json",
+   "value": "a.json"
+  },
+  {
+   "input": "a.json ",
+   "value": "a.json"
+  },
+  {
+   "input": "\ta.json\n",
+   "value": "a.json"
+  },
+  {
+   "input": "a.txt",
+   "value": null
+  },
+  {
+   "input": "a",
+   "value": null
+  },
+  {
+   "input": ".json",
+   "value": null
+  },
+  {
+   "input": "a.",
+   "value": null
+  },
+  {
+   "input": "a/.npz",
+   "value": null
+  },
+  {
+   "input": "a.b.msgpack",
+   "value": "a.b.msgpack"
+  },
+  {
+   "input": "Cloud/a.json",
+   "value": "a.json"
+  },
+  {
+   "input": "cloud/Official/a.json",
+   "value": "Official/a.json"
+  },
+  {
+   "input": "Cloud",
+   "value": null
+  },
+  {
+   "input": "Cloud/",
+   "value": null
+  },
+  {
+   "input": "Cloud/_sync/a.json",
+   "value": null
+  },
+  {
+   "input": "_sync/a.json",
+   "value": null
+  },
+  {
+   "input": "_sync.json",
+   "value": "_sync.json"
+  },
+  {
+   "input": "Custom/a.json",
+   "value": "Custom/a.json"
+  },
+  {
+   "input": "a/_sync/b.json",
+   "value": "a/_sync/b.json"
+  },
+  {
+   "input": "中文/文件.json",
+   "value": "中文/文件.json"
+  },
+  {
+   "input": "a.json/b.json",
+   "value": "a.json/b.json"
+  },
+  {
+   "input": "Cloud/cloud/a.json",
+   "value": "cloud/a.json"
+  },
+  {
+   "input": "a.json/",
+   "value": "a.json"
+  },
+  {
+   "input": "...",
+   "value": null
+  },
+  {
+   "input": "a/.../b.json",
+   "value": "a/.../b.json"
+  },
+  {
+   "input": "　a.json",
+   "value": "a.json"
+  },
+  {
+   "input": null,
+   "value": null
+  },
+  {
+   "input": 5,
+   "value": null
+  },
+  {
+   "input": true,
+   "value": null
+  },
+  {
+   "input": [
+    "a.json"
+   ],
+   "value": null
+  },
+  {
+   "input": {
+    "a": 1
+   },
+   "value": null
+  }
+ ],
+ "safe_lut_path": [
+  {
+   "input": "a.json",
+   "value": "a.json"
+  },
+  {
+   "input": "a/b.npy",
+   "value": "a/b.npy"
+  },
+  {
+   "input": "",
+   "value": null
+  },
+  {
+   "input": "/",
+   "value": null
+  },
+  {
+   "input": "//",
+   "value": null
+  },
+  {
+   "input": "a//b.json",
+   "value": null
+  },
+  {
+   "input": "/a.json",
+   "value": null
+  },
+  {
+   "input": "a/",
+   "value": null
+  },
+  {
+   "input": "a/b/",
+   "value": null
+  },
+  {
+   "input": "a//",
+   "value": null
+  },
+  {
+   "input": "../a.json",
+   "value": null
+  },
+  {
+   "input": "a/../b.json",
+   "value": null
+  },
+  {
+   "input": "./a.json",
+   "value": null
+  },
+  {
+   "input": "a/./b.json",
+   "value": null
+  },
+  {
+   "input": "a\\b.json",
+   "value": null
+  },
+  {
+   "input": "C:/a.json",
+   "value": null
+  },
+  {
+   "input": "a:b.json",
+   "value": null
+  },
+  {
+   "input": "a/b.JSON",
+   "value": "a/b.JSON"
+  },
+  {
+   "input": " a.json",
+   "value": "a.json"
+  },
+  {
+   "input": "a.json ",
+   "value": "a.json"
+  },
+  {
+   "input": "\ta.json\n",
+   "value": "a.json"
+  },
+  {
+   "input": "a.txt",
+   "value": null
+  },
+  {
+   "input": "a",
+   "value": null
+  },
+  {
+   "input": ".json",
+   "value": null
+  },
+  {
+   "input": "a.",
+   "value": null
+  },
+  {
+   "input": "a/.npz",
+   "value": null
+  },
+  {
+   "input": "a.b.msgpack",
+   "value": "a.b.msgpack"
+  },
+  {
+   "input": "Cloud/a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "cloud/Official/a.json",
+   "value": "Cloud/Official/a.json"
+  },
+  {
+   "input": "Cloud",
+   "value": null
+  },
+  {
+   "input": "Cloud/",
+   "value": null
+  },
+  {
+   "input": "Cloud/_sync/a.json",
+   "value": "Cloud/_sync/a.json"
+  },
+  {
+   "input": "_sync/a.json",
+   "value": null
+  },
+  {
+   "input": "_sync.json",
+   "value": "_sync.json"
+  },
+  {
+   "input": "Custom/a.json",
+   "value": "Custom/a.json"
+  },
+  {
+   "input": "a/_sync/b.json",
+   "value": "a/_sync/b.json"
+  },
+  {
+   "input": "中文/文件.json",
+   "value": "中文/文件.json"
+  },
+  {
+   "input": "a.json/b.json",
+   "value": "a.json/b.json"
+  },
+  {
+   "input": "Cloud/cloud/a.json",
+   "value": "Cloud/cloud/a.json"
+  },
+  {
+   "input": "a.json/",
+   "value": "a.json"
+  },
+  {
+   "input": "...",
+   "value": null
+  },
+  {
+   "input": "a/.../b.json",
+   "value": "a/.../b.json"
+  },
+  {
+   "input": "　a.json",
+   "value": "a.json"
+  },
+  {
+   "input": null,
+   "value": null
+  },
+  {
+   "input": 5,
+   "value": null
+  },
+  {
+   "input": true,
+   "value": null
+  },
+  {
+   "input": [
+    "a.json"
+   ],
+   "value": null
+  },
+  {
+   "input": {
+    "a": 1
+   },
+   "value": null
+  }
+ ],
+ "safe_lut_path_cloud": [
+  {
+   "input": "a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "a/b.npy",
+   "value": "Cloud/a/b.npy"
+  },
+  {
+   "input": "",
+   "value": null
+  },
+  {
+   "input": "/",
+   "value": null
+  },
+  {
+   "input": "//",
+   "value": null
+  },
+  {
+   "input": "a//b.json",
+   "value": null
+  },
+  {
+   "input": "/a.json",
+   "value": null
+  },
+  {
+   "input": "a/",
+   "value": null
+  },
+  {
+   "input": "a/b/",
+   "value": null
+  },
+  {
+   "input": "a//",
+   "value": null
+  },
+  {
+   "input": "../a.json",
+   "value": null
+  },
+  {
+   "input": "a/../b.json",
+   "value": null
+  },
+  {
+   "input": "./a.json",
+   "value": null
+  },
+  {
+   "input": "a/./b.json",
+   "value": null
+  },
+  {
+   "input": "a\\b.json",
+   "value": null
+  },
+  {
+   "input": "C:/a.json",
+   "value": null
+  },
+  {
+   "input": "a:b.json",
+   "value": null
+  },
+  {
+   "input": "a/b.JSON",
+   "value": "Cloud/a/b.JSON"
+  },
+  {
+   "input": " a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "a.json ",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "\ta.json\n",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "a.txt",
+   "value": null
+  },
+  {
+   "input": "a",
+   "value": null
+  },
+  {
+   "input": ".json",
+   "value": null
+  },
+  {
+   "input": "a.",
+   "value": null
+  },
+  {
+   "input": "a/.npz",
+   "value": null
+  },
+  {
+   "input": "a.b.msgpack",
+   "value": "Cloud/a.b.msgpack"
+  },
+  {
+   "input": "Cloud/a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "cloud/Official/a.json",
+   "value": "Cloud/Official/a.json"
+  },
+  {
+   "input": "Cloud",
+   "value": null
+  },
+  {
+   "input": "Cloud/",
+   "value": null
+  },
+  {
+   "input": "Cloud/_sync/a.json",
+   "value": null
+  },
+  {
+   "input": "_sync/a.json",
+   "value": null
+  },
+  {
+   "input": "_sync.json",
+   "value": "Cloud/_sync.json"
+  },
+  {
+   "input": "Custom/a.json",
+   "value": "Cloud/Custom/a.json"
+  },
+  {
+   "input": "a/_sync/b.json",
+   "value": "Cloud/a/_sync/b.json"
+  },
+  {
+   "input": "中文/文件.json",
+   "value": "Cloud/中文/文件.json"
+  },
+  {
+   "input": "a.json/b.json",
+   "value": "Cloud/a.json/b.json"
+  },
+  {
+   "input": "Cloud/cloud/a.json",
+   "value": "Cloud/cloud/a.json"
+  },
+  {
+   "input": "a.json/",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "...",
+   "value": null
+  },
+  {
+   "input": "a/.../b.json",
+   "value": "Cloud/a/.../b.json"
+  },
+  {
+   "input": "　a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": null,
+   "value": null
+  },
+  {
+   "input": 5,
+   "value": null
+  },
+  {
+   "input": true,
+   "value": null
+  },
+  {
+   "input": [
+    "a.json"
+   ],
+   "value": null
+  },
+  {
+   "input": {
+    "a": 1
+   },
+   "value": null
+  }
+ ],
+ "safe_cloud_target": [
+  {
+   "input": "a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "a/b.npy",
+   "value": "Cloud/a/b.npy"
+  },
+  {
+   "input": "",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is required",
+   "status_code": 422
+  },
+  {
+   "input": "/",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "//",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "a//b.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "/a.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "a/",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "a/b/",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "a//",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "../a.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "a/../b.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "./a.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "a/./b.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "a\\b.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "C:/a.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "a:b.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "a/b.JSON",
+   "value": "Cloud/a/b.JSON"
+  },
+  {
+   "input": " a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "a.json ",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "\ta.json\n",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "a.txt",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "a",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": ".json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "a.",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "a/.npz",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "a.b.msgpack",
+   "value": "Cloud/a.b.msgpack"
+  },
+  {
+   "input": "Cloud/a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "cloud/Official/a.json",
+   "value": "Cloud/Official/a.json"
+  },
+  {
+   "input": "Cloud",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "Cloud/",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "Cloud/_sync/a.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "_sync/a.json",
+   "error": "LutRegistryPackageError",
+   "message": "local_path is unsafe",
+   "status_code": 422
+  },
+  {
+   "input": "_sync.json",
+   "value": "Cloud/_sync.json"
+  },
+  {
+   "input": "Custom/a.json",
+   "value": "Cloud/Custom/a.json"
+  },
+  {
+   "input": "a/_sync/b.json",
+   "value": "Cloud/a/_sync/b.json"
+  },
+  {
+   "input": "中文/文件.json",
+   "value": "Cloud/中文/文件.json"
+  },
+  {
+   "input": "a.json/b.json",
+   "value": "Cloud/a.json/b.json"
+  },
+  {
+   "input": "Cloud/cloud/a.json",
+   "value": "Cloud/cloud/a.json"
+  },
+  {
+   "input": "a.json/",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": "...",
+   "error": "LutRegistryPackageError",
+   "message": "local_path extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": "a/.../b.json",
+   "value": "Cloud/a/.../b.json"
+  },
+  {
+   "input": "　a.json",
+   "value": "Cloud/a.json"
+  },
+  {
+   "input": null,
+   "error": "LutRegistryPackageError",
+   "message": "local_path is required",
+   "status_code": 422
+  },
+  {
+   "input": 5,
+   "error": "LutRegistryPackageError",
+   "message": "local_path is required",
+   "status_code": 422
+  },
+  {
+   "input": true,
+   "error": "LutRegistryPackageError",
+   "message": "local_path is required",
+   "status_code": 422
+  },
+  {
+   "input": [
+    "a.json"
+   ],
+   "error": "LutRegistryPackageError",
+   "message": "local_path is required",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "a": 1
+   },
+   "error": "LutRegistryPackageError",
+   "message": "local_path is required",
+   "status_code": 422
+  }
+ ],
+ "hex_digest": [
+  {
+   "input": null,
+   "value": ""
+  },
+  {
+   "input": "",
+   "value": ""
+  },
+  {
+   "input": 0,
+   "value": ""
+  },
+  {
+   "input": " SHA256:AB ",
+   "value": "ab"
+  },
+  {
+   "input": "sha256:x:y",
+   "value": "x:y"
+  },
+  {
+   "input": "sha256:sha256:a",
+   "value": "sha256:a"
+  },
+  {
+   "input": "Abc",
+   "value": "abc"
+  },
+  {
+   "input": 12,
+   "value": "12"
+  },
+  {
+   "input": 1.0,
+   "value": "1.0"
+  },
+  {
+   "input": true,
+   "value": "true"
+  },
+  {
+   "input": [
+    "A"
+   ],
+   "value": "['a']"
+  }
+ ],
+ "required_content_hash": [
+  {
+   "input": null,
+   "error": "LutRegistryPackageError",
+   "message": "catalog entry content_hash is required",
+   "status_code": 422
+  },
+  {
+   "input": "",
+   "error": "LutRegistryPackageError",
+   "message": "catalog entry content_hash is required",
+   "status_code": 422
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "input": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "input": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "error": "LutRegistryPackageError",
+   "message": "catalog entry content_hash must be a 64-character hex sha256",
+   "status_code": 422
+  },
+  {
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "LutRegistryPackageError",
+   "message": "catalog entry content_hash must be a 64-character hex sha256",
+   "status_code": 422
+  },
+  {
+   "input": 5,
+   "error": "LutRegistryPackageError",
+   "message": "catalog entry content_hash must be a 64-character hex sha256",
+   "status_code": 422
+  }
+ ],
+ "required_package_bytes": [
+  {
+   "input": null,
+   "error": "LutRegistryPackageError",
+   "message": "package_bytes is required",
+   "status_code": 422
+  },
+  {
+   "input": 0,
+   "value": 0
+  },
+  {
+   "input": 5,
+   "value": 5
+  },
+  {
+   "input": -1,
+   "error": "LutRegistryPackageError",
+   "message": "package_bytes must be non-negative",
+   "status_code": 422
+  },
+  {
+   "input": 5.9,
+   "value": 5
+  },
+  {
+   "input": "12",
+   "value": 12
+  },
+  {
+   "input": " 1_000 ",
+   "value": 1000
+  },
+  {
+   "input": "x",
+   "error": "LutRegistryPackageError",
+   "message": "package_bytes must be an integer",
+   "status_code": 422
+  },
+  {
+   "input": "",
+   "error": "LutRegistryPackageError",
+   "message": "package_bytes must be an integer",
+   "status_code": 422
+  },
+  {
+   "input": [],
+   "error": "LutRegistryPackageError",
+   "message": "package_bytes must be an integer",
+   "status_code": 422
+  },
+  {
+   "input": {},
+   "error": "LutRegistryPackageError",
+   "message": "package_bytes must be an integer",
+   "status_code": 422
+  },
+  {
+   "input": true,
+   "value": 1
+  },
+  {
+   "input": false,
+   "value": 0
+  },
+  {
+   "input": 268435456,
+   "value": 268435456
+  },
+  {
+   "input": 268435457,
+   "error": "LutRegistryPackageError",
+   "message": "LUT package exceeds maximum size: 268435457 > 268435456",
+   "status_code": 422
+  },
+  {
+   "input": 1000000000000000000000000000000,
+   "error": "LutRegistryPackageError",
+   "message": "LUT package exceeds maximum size: 1000000000000000000000000000000 > 268435456",
+   "status_code": 422
+  },
+  {
+   "input": "1.5",
+   "error": "LutRegistryPackageError",
+   "message": "package_bytes must be an integer",
+   "status_code": 422
+  },
+  {
+   "input": -0.5,
+   "value": 0
+  }
+ ],
+ "required_package_sha256": [
+  {
+   "input": null,
+   "error": "LutRegistryPackageError",
+   "message": "package_sha256 is required",
+   "status_code": 422
+  },
+  {
+   "input": "",
+   "error": "LutRegistryPackageError",
+   "message": "package_sha256 is required",
+   "status_code": 422
+  },
+  {
+   "input": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  {
+   "input": "sha256:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+   "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  {
+   "input": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "error": "LutRegistryPackageError",
+   "message": "package_sha256 must be a 64-character hex digest",
+   "status_code": 422
+  },
+  {
+   "input": "b",
+   "error": "LutRegistryPackageError",
+   "message": "package_sha256 must be a 64-character hex digest",
+   "status_code": 422
+  }
+ ],
+ "required_lut_file_sha256": [
+  {
+   "input": null,
+   "error": "LutRegistryPackageError",
+   "message": "LUT file sha256 is required",
+   "status_code": 422
+  },
+  {
+   "input": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  {
+   "input": "c",
+   "error": "LutRegistryPackageError",
+   "message": "LUT file sha256 must be a 64-character hex digest",
+   "status_code": 422
+  }
+ ],
+ "required_lut_file_bytes": [
+  {
+   "input": {},
+   "error": "LutRegistryPackageError",
+   "message": "LUT file bytes is required",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "bytes": 5
+   },
+   "value": 5
+  },
+  {
+   "input": {
+    "size": 6
+   },
+   "value": 6
+  },
+  {
+   "input": {
+    "bytes": null,
+    "size": "7"
+   },
+   "value": 7
+  },
+  {
+   "input": {
+    "bytes": 0,
+    "size": 7
+   },
+   "value": 0
+  },
+  {
+   "input": {
+    "bytes": "x"
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT file bytes must be an integer",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "bytes": [
+     1
+    ]
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT file bytes must be an integer",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "bytes": -1
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT file bytes must be non-negative",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "bytes": 268435457
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT file exceeds maximum size: 268435457 > 268435456",
+   "status_code": 422
+  }
+ ],
+ "manifest_lut_file": [
+  {
+   "input": {},
+   "error": "LutRegistryPackageError",
+   "message": "LUT package manifest files must be a list",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "files": {}
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package manifest files must be a list",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "files": []
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package manifest must contain exactly one lut_file",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "files": [
+     1,
+     {
+      "role": "x"
+     }
+    ]
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package manifest must contain exactly one lut_file",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "files": [
+     {
+      "role": "lut_file",
+      "a": 1
+     }
+    ]
+   },
+   "value": {
+    "role": "lut_file",
+    "a": 1
+   }
+  },
+  {
+   "input": {
+    "files": [
+     {
+      "role": "lut_file"
+     },
+     {
+      "role": "lut_file"
+     }
+    ]
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package manifest must contain exactly one lut_file",
+   "status_code": 422
+  }
+ ],
+ "file_entry_path": [
+  {
+   "input": {},
+   "error": "LutRegistryPackageError",
+   "message": "LUT package lut_file path is required",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "path": ""
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package lut_file path is required",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "path": "",
+    "name": "a.json"
+   },
+   "value": "a.json"
+  },
+  {
+   "input": {
+    "path": null,
+    "filename": " b.npy "
+   },
+   "value": "b.npy"
+  },
+  {
+   "input": {
+    "path": 5
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package lut_file path is required",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "path": "  "
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package lut_file path is required",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "path": "../a.json"
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package contains unsafe lut_file path",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "path": "a.txt"
+   },
+   "error": "LutRegistryPackageError",
+   "message": "LUT package lut_file extension is not supported",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "path": 0,
+    "name": [],
+    "filename": "c.NPZ"
+   },
+   "value": "c.NPZ"
+  }
+ ],
+ "display_name": [
+  {
+   "input": {},
+   "value": null
+  },
+  {
+   "input": {
+    "display": {
+     "name": " A "
+    }
+   },
+   "value": "A"
+  },
+  {
+   "input": {
+    "display": {
+     "name": " ",
+     "title": "T"
+    },
+    "name": "N"
+   },
+   "value": "T"
+  },
+  {
+   "input": {
+    "name": 5,
+    "lut_name": "L"
+   },
+   "value": "L"
+  },
+  {
+   "input": {
+    "local_path": "a\\b\\My LUT.json"
+   },
+   "value": "My LUT"
+  },
+  {
+   "input": {
+    "local_path": "x/.json"
+   },
+   "value": ".json"
+  },
+  {
+   "input": {
+    "local_path": "a/"
+   },
+   "value": "a"
+  },
+  {
+   "input": {
+    "local_path": "/"
+   },
+   "value": ""
+  },
+  {
+   "input": {
+    "lut_id": "id"
+   },
+   "value": "id"
+  },
+  {
+   "input": {
+    "lut_id": 5
+   },
+   "value": null
+  },
+  {
+   "input": {
+    "display": [
+     1
+    ],
+    "display_name": "D",
+    "lut_id": "x"
+   },
+   "value": "D"
+  },
+  {
+   "input": {
+    "local_path": "a.b.c"
+   },
+   "value": "a.b"
+  }
+ ],
+ "record_key": [
+  {
+   "input": {},
+   "error": "LutRegistryPackageError",
+   "message": "lut_id and revision_id are required",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "lut_id": " a ",
+    "revision_id": 5
+   },
+   "value": "a@5"
+  },
+  {
+   "input": {
+    "lut_id": "a",
+    "revision_id": 0
+   },
+   "error": "LutRegistryPackageError",
+   "message": "lut_id and revision_id are required",
+   "status_code": 422
+  },
+  {
+   "input": {
+    "lut_id": 1.0,
+    "revision_id": true
+   },
+   "value": "1.0@True"
+  }
+ ],
+ "record_key_from_item": [
+  {
+   "input": {},
+   "value": null
+  },
+  {
+   "input": {
+    "lut_id": "a",
+    "revision_id": "b"
+   },
+   "value": "a@b"
+  },
+  {
+   "input": {
+    "lut_id": [
+     "x"
+    ],
+    "revision_id": {
+     "k": null
+    }
+   },
+   "value": "['x']@{'k': None}"
+  }
+ ],
+ "rgb_triplet": [
+  {
+   "input": [
+    1,
+    2,
+    3
+   ],
+   "value": true
+  },
+  {
+   "input": [
+    1,
+    2
+   ],
+   "value": false
+  },
+  {
+   "input": "123",
+   "value": false
+  },
+  {
+   "input": null,
+   "value": false
+  },
+  {
+   "input": [
+    "1",
+    "2.5",
+    " 3 "
+   ],
+   "value": true
+  },
+  {
+   "input": [
+    0,
+    0,
+    256
+   ],
+   "value": false
+  },
+  {
+   "input": [
+    0,
+    0,
+    -1
+   ],
+   "value": false
+  },
+  {
+   "input": [
+    true,
+    false,
+    1
+   ],
+   "value": true
+  },
+  {
+   "input": [
+    null,
+    1,
+    2
+   ],
+   "value": false
+  },
+  {
+   "input": [
+    "x",
+    1,
+    2
+   ],
+   "value": false
+  },
+  {
+   "input": [
+    0,
+    0,
+    255.0
+   ],
+   "value": true
+  },
+  {
+   "input": {
+    "0": 1,
+    "1": 2,
+    "2": 3
+   },
+   "value": false
+  }
+ ],
+ "numeric_triplet": [
+  {
+   "input": [
+    1,
+    2,
+    3
+   ],
+   "value": true
+  },
+  {
+   "input": [
+    1,
+    -2e+300,
+    3
+   ],
+   "value": true
+  },
+  {
+   "input": [
+    "nan",
+    1,
+    2
+   ],
+   "value": false
+  },
+  {
+   "input": [
+    "inf",
+    1,
+    2
+   ],
+   "value": false
+  },
+  {
+   "input": [
+    1,
+    2,
+    [
+     3
+    ]
+   ],
+   "value": false
+  }
+ ],
+ "expected_bytes": [
+  {
+   "input": null,
+   "value": null
+  },
+  {
+   "input": 3,
+   "value": null
+  },
+  {
+   "input": "3",
+   "value": null
+  },
+  {
+   "input": 3.7,
+   "value": null
+  },
+  {
+   "input": 4,
+   "error": "LutRegistryPackageError",
+   "message": "LUT file bytes mismatch: expected 4, got 3",
+   "status_code": 422
+  },
+  {
+   "input": "x",
+   "error": "LutRegistryPackageError",
+   "message": "LUT file bytes must be an integer",
+   "status_code": 422
+  },
+  {
+   "input": [],
+   "error": "LutRegistryPackageError",
+   "message": "LUT file bytes must be an integer",
+   "status_code": 422
+  }
+ ],
+ "expected_sha256": [
+  {
+   "input": null,
+   "value": null
+  },
+  {
+   "input": "",
+   "value": null
+  },
+  {
+   "input": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+   "value": null
+  },
+  {
+   "input": "SHA256:BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD",
+   "value": null
+  },
+  {
+   "input": "0000000000000000000000000000000000000000000000000000000000000000",
+   "error": "LutRegistryPackageError",
+   "message": "LUT file sha256 mismatch: expected 0000000000000000000000000000000000000000000000000000000000000000, got ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+   "status_code": 422
+  }
+ ],
+ "package_url": [
+  {
+   "url": null,
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url is required",
+   "status_code": 422
+  },
+  {
+   "url": "",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url is required",
+   "status_code": 422
+  },
+  {
+   "url": "  ",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url is required",
+   "status_code": 422
+  },
+  {
+   "url": 5,
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url is required",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": " luts/packages/a.zip ",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "./luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "../v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "luts/packages/../packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "luts/packages/../../materials/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "luts//packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "https://mirror.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "https://mirror.test/public/v1/luts/packages//a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "HTTPS://mirror.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "https://MIRROR.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url origin does not match registry",
+   "status_code": 422
+  },
+  {
+   "url": "http://mirror.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url origin does not match registry",
+   "status_code": 422
+  },
+  {
+   "url": "https://mirror.test:443/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url origin does not match registry",
+   "status_code": 422
+  },
+  {
+   "url": "https://evil.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url origin does not match registry",
+   "status_code": 422
+  },
+  {
+   "url": "//evil.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url origin does not match registry",
+   "status_code": 422
+  },
+  {
+   "url": "//mirror.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "https://user:pass@mirror.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain userinfo credentials",
+   "status_code": 422
+  },
+  {
+   "url": "https://@mirror.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url origin does not match registry",
+   "status_code": 422
+  },
+  {
+   "url": "ftp://mirror.test/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must be HTTP(S)",
+   "status_code": 422
+  },
+  {
+   "url": "data:text/plain,a",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must be HTTP(S)",
+   "status_code": 422
+  },
+  {
+   "url": "javascript:alert(1)",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must be HTTP(S)",
+   "status_code": 422
+  },
+  {
+   "url": "/admin/debug",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/%2e%2e/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path contains unsafe segment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/%2E./a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path contains unsafe segment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a%2fb.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path contains unsafe segment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a%5cb.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path contains unsafe segment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a%3Ab.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path contains unsafe segment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a:b.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path contains unsafe segment",
+   "status_code": 422
+  },
+  {
+   "url": "a:luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must be HTTP(S)",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a%20b.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a b.zip"
+  },
+  {
+   "url": "luts/packages/a%zzb.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a%zzb.zip"
+  },
+  {
+   "url": "luts/packages/a%25b.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a%b.zip"
+  },
+  {
+   "url": "luts/packages/%E4%B8%AD.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/中.zip"
+  },
+  {
+   "url": "luts/packages/中.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/中.zip"
+  },
+  {
+   "url": "luts/packages/%FF.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/�.zip"
+  },
+  {
+   "url": "luts/packages/%E4%B8.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/�.zip"
+  },
+  {
+   "url": "luts/packages/a.zip?x=1",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a.zip#x",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a.zip?",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "luts/packages/a.zip#",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "luts/packages/a;b.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a"
+  },
+  {
+   "url": "luts/packages;x/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "luts\\packages\\a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a\tb.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/ab.zip"
+  },
+  {
+   "url": "luts/pack\nages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "\u0001luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "luts/packages/a.zip/",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a/../b.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/b.zip"
+  },
+  {
+   "url": "luts/packages/a/./b.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a/b.zip"
+  },
+  {
+   "url": "luts/packages/a/..",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "https://[::1/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "ValueError",
+   "message": "Invalid IPv6 URL"
+  },
+  {
+   "url": "https://[::1]/luts/packages/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url origin does not match registry",
+   "status_code": 422
+  },
+  {
+   "url": "https://[1.2.3.4]/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "ValueError",
+   "message": "An IPv4 address cannot be in brackets"
+  },
+  {
+   "url": "https://[x]/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "ValueError",
+   "message": "'x' does not appear to be an IPv4 or IPv6 address"
+  },
+  {
+   "url": "https://a℀b/a.zip",
+   "base": "https://mirror.test/public/v1",
+   "error": "ValueError",
+   "message": "netloc 'a℀b' contains invalid characters under NFKC normalization"
+  },
+  {
+   "url": "?x=1",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "#x",
+   "base": "https://mirror.test/public/v1",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/%00.zip",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/\u0000.zip"
+  },
+  {
+   "url": "luts/packages/a.zip;",
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1/luts/packages/a.zip"
+  },
+  {
+   "url": "luts/packages/a.zip",
+   "base": "https://mirror.test",
+   "value": "https://mirror.test/luts/packages/a.zip"
+  },
+  {
+   "url": "/luts/packages/a.zip",
+   "base": "https://mirror.test",
+   "value": "https://mirror.test/luts/packages/a.zip"
+  },
+  {
+   "url": "/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": " luts/packages/a.zip ",
+   "base": "https://mirror.test",
+   "value": "https://mirror.test/luts/packages/a.zip"
+  },
+  {
+   "url": "https://[x]/a.zip",
+   "base": "https://mirror.test",
+   "error": "ValueError",
+   "message": "'x' does not appear to be an IPv4 or IPv6 address"
+  },
+  {
+   "url": "https://a℀b/a.zip",
+   "base": "https://mirror.test",
+   "error": "ValueError",
+   "message": "netloc 'a℀b' contains invalid characters under NFKC normalization"
+  },
+  {
+   "url": "?x=1",
+   "base": "https://mirror.test",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "#x",
+   "base": "https://mirror.test",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/%00.zip",
+   "base": "https://mirror.test",
+   "value": "https://mirror.test/luts/packages/\u0000.zip"
+  },
+  {
+   "url": "luts/packages/a.zip;",
+   "base": "https://mirror.test",
+   "value": "https://mirror.test/luts/packages/a.zip"
+  },
+  {
+   "url": "luts/packages/a.zip",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "value": "http://127.0.0.1:8080/a b/luts/packages/a.zip"
+  },
+  {
+   "url": "/luts/packages/a.zip",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "/public/v1/luts/packages/a.zip",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": " luts/packages/a.zip ",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "value": "http://127.0.0.1:8080/a b/luts/packages/a.zip"
+  },
+  {
+   "url": "https://[x]/a.zip",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "error": "ValueError",
+   "message": "'x' does not appear to be an IPv4 or IPv6 address"
+  },
+  {
+   "url": "https://a℀b/a.zip",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "error": "ValueError",
+   "message": "netloc 'a℀b' contains invalid characters under NFKC normalization"
+  },
+  {
+   "url": "?x=1",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "#x",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/%00.zip",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "value": "http://127.0.0.1:8080/a b/luts/packages/\u0000.zip"
+  },
+  {
+   "url": "luts/packages/a.zip;",
+   "base": "http://127.0.0.1:8080/a%20b",
+   "value": "http://127.0.0.1:8080/a b/luts/packages/a.zip"
+  },
+  {
+   "url": "luts/packages/a.zip",
+   "base": "https://mirror.test/a//b",
+   "error": "LutRegistryPackageError",
+   "message": "registry base URL path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "/luts/packages/a.zip",
+   "base": "https://mirror.test/a//b",
+   "error": "LutRegistryPackageError",
+   "message": "registry base URL path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/a//b",
+   "error": "LutRegistryPackageError",
+   "message": "registry base URL path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": " luts/packages/a.zip ",
+   "base": "https://mirror.test/a//b",
+   "error": "LutRegistryPackageError",
+   "message": "registry base URL path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "https://[x]/a.zip",
+   "base": "https://mirror.test/a//b",
+   "error": "ValueError",
+   "message": "'x' does not appear to be an IPv4 or IPv6 address"
+  },
+  {
+   "url": "https://a℀b/a.zip",
+   "base": "https://mirror.test/a//b",
+   "error": "ValueError",
+   "message": "netloc 'a℀b' contains invalid characters under NFKC normalization"
+  },
+  {
+   "url": "?x=1",
+   "base": "https://mirror.test/a//b",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "#x",
+   "base": "https://mirror.test/a//b",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/%00.zip",
+   "base": "https://mirror.test/a//b",
+   "error": "LutRegistryPackageError",
+   "message": "registry base URL path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a.zip;",
+   "base": "https://mirror.test/a//b",
+   "error": "LutRegistryPackageError",
+   "message": "registry base URL path is unsafe",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a.zip",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "/luts/packages/a.zip",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "/public/v1/luts/packages/a.zip",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": " luts/packages/a.zip ",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "https://[x]/a.zip",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "ValueError",
+   "message": "'x' does not appear to be an IPv4 or IPv6 address"
+  },
+  {
+   "url": "https://a℀b/a.zip",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "ValueError",
+   "message": "netloc 'a℀b' contains invalid characters under NFKC normalization"
+  },
+  {
+   "url": "?x=1",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "#x",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must not contain query or fragment",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/%00.zip",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  },
+  {
+   "url": "luts/packages/a.zip;",
+   "base": "https://mirror.test/a;b/c;d",
+   "error": "LutRegistryPackageError",
+   "message": "package_url must stay under registry luts/packages path",
+   "status_code": 422
+  }
+ ],
+ "require_base_url": [
+  {
+   "base": null,
+   "error": "LutRegistryConfigError",
+   "message": "LUT registry base URL is not configured",
+   "status_code": 503
+  },
+  {
+   "base": "",
+   "error": "LutRegistryConfigError",
+   "message": "LUT registry base URL is not configured",
+   "status_code": 503
+  },
+  {
+   "base": "https://mirror.test/public/v1",
+   "value": "https://mirror.test/public/v1"
+  },
+  {
+   "base": "ftp://x/y",
+   "error": "LutRegistryConfigError",
+   "message": "LUT registry base URL must be an HTTP(S) URL",
+   "status_code": 503
+  },
+  {
+   "base": "https:///x",
+   "error": "LutRegistryConfigError",
+   "message": "LUT registry base URL must be an HTTP(S) URL",
+   "status_code": 503
+  },
+  {
+   "base": "x",
+   "error": "LutRegistryConfigError",
+   "message": "LUT registry base URL must be an HTTP(S) URL",
+   "status_code": 503
+  },
+  {
+   "base": "https://u@x/y",
+   "error": "LutRegistryConfigError",
+   "message": "LUT registry base URL must not contain userinfo credentials",
+   "status_code": 503
+  },
+  {
+   "base": "https://:p@x/y",
+   "error": "LutRegistryConfigError",
+   "message": "LUT registry base URL must not contain userinfo credentials",
+   "status_code": 503
+  },
+  {
+   "base": "HTTP://x",
+   "value": "HTTP://x"
+  }
+ ]
+}

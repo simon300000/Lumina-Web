@@ -98,6 +98,12 @@
     "OSError"
    ]
   },
+  "IsADirectoryError": {
+   "name": "IsADirectoryError",
+   "bases": [
+    "OSError"
+   ]
+  },
   "PermissionError": {
    "name": "PermissionError",
    "bases": [
