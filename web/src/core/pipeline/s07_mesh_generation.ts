@@ -292,17 +292,23 @@ export function uniqueName(start: string, contains: ReadonlySet<string>): string
 }
 
 /**
- * `Trimesh.apply_transform()` for a matrix that only scales, in place. The other terms of upstream's
- * matrix product are zero, so it has the same rounding. An almost unchanged scale is ignored.
+ * `Trimesh.apply_transform()` for a matrix with this diagonal and translation, in place. The other terms of
+ * upstream's matrix product are zero, so it has the same rounding. An almost unchanged matrix is ignored.
+ * To do: use the shared applyTransform (geos) once it is in main. It also reverses faces for a negative
+ * determinant, which this does not.
  */
-function applyScale(vertices: Float64Array, scales: readonly [number, number, number]): void {
-  const changes = scales.map((scale) => scale - 1);
-  const range = Math.max(0, ...changes) - Math.min(0, ...changes);
+export function applyDiagonalTransform(
+  vertices: Float64Array, scales: readonly [number, number, number], offsets: readonly [number, number, number],
+): void {
+  // Every other element of the matrix minus the identity is 0.
+  const changes = [0, ...scales.map((scale) => scale - 1), ...offsets];
+  const range = Math.max(...changes) - Math.min(...changes);
   if (range < 1e-8 || Math.max(...changes.map(Math.abs)) < 1e-8) return;
   for (let index = 0; index < vertices.length; index += 3) {
-    vertices[index] *= scales[0];
-    vertices[index + 1] *= scales[1];
-    vertices[index + 2] *= scales[2];
+    const [x, y, z] = [vertices[index], vertices[index + 1], vertices[index + 2]];
+    vertices[index] = scales[0] * x + 0 * y + 0 * z + offsets[0];
+    vertices[index + 1] = 0 * x + scales[1] * y + 0 * z + offsets[1];
+    vertices[index + 2] = 0 * x + 0 * y + scales[2] * z + offsets[2];
   }
 }
 
@@ -402,7 +408,7 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
       if (mesh === null) return;
       const applyStart = performance.now();
       const slotName = slotNames[materialId];
-      applyScale(mesh.vertices, [pixelScale, pixelScale, layerHeightMm]);
+      applyDiagonalTransform(mesh.vertices, [pixelScale, pixelScale, layerHeightMm], [0, 0, 0]);
       mesh.metadata.name = slotName;
       const name = uniqueName(slotName, names);
       names.add(name);
