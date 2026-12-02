@@ -74,7 +74,8 @@ complete license is distributed as `THIRD_PARTY_LICENSES/pybind11.txt`.
 - License: Apache License 2.0
 - Copyright: 2025 neroued
 
-`src/hole_compensation.cpp` prominently marks the adaptations. The optional
+`src/hole_compensation.cpp`, `src/hole_compensation.h` and
+`src/hole_compensation_bindings.cpp` prominently mark the adaptations. The optional
 `_lumina_svg_compensation` extension unions all painted SVG regions once,
 independently of color, into a Clipper2 PolyTree. It selects complete enclosed
 voids with positive area at or below a positive area threshold, or a width

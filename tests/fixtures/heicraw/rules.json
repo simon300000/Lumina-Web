@@ -1,0 +1,27 @@
+{
+ "about": "How the HEIF, RAW and resvg modules are compared with pillow-heif 1.9.0, rawpy 0.28.0 and resvg-py 0.5.0 in the arm64 oracle. Written and committed before any of these WASM modules was built. Values come from tests/fixtures/tolerances.json and may only become stricter.",
+ "heif": {
+  "E": ["size", "mode", "EXIF orientation and its effect", "alpha channel", "bit depth", "metadata kept in info", "primary image of a file with several images", "error class and message", "API status and detail"],
+  "lossy_rgb": {"max_channel_diff": 1, "max_changed_channel_ratio": 0.005},
+  "lossless_rgb": {"max_channel_diff": 0},
+  "open_errors": "Added on 2026-12-02 after the first HEIF comparison, but before the code for these calls, together with heif_open.json: whether a file opens is E, also when it depends on thumbnails, depth images or auxiliary images that Lumina does not use. The error class and message of HeifFile(), the number of images and the primary image are E. The pixels follow the rules above."
+ },
+ "raw": {
+  "E": ["size", "8-bit preview pixels (rawpy postprocess)", "16-bit strict pixels and dtype", "every field of the strict metadata", "black and white levels", "error class and message", "API status and detail"],
+  "strict_16_bit": "Every value must be equal. If one is not, look at build options and at float and thread differences first, then report what is left. No tolerance.",
+  "strict_float": "linear_rgb after normalisation is float32 and computed from equal integers with division and clip only: every value must be equal. preview_bgr uses pow: opencv/NumPy float32 rules, at most 1 per channel in at most 0.005 of the channels.",
+  "samples": "Only files whose source and licence are recorded. A renamed file never counts as a sample of another extension."
+ },
+ "resvg": {
+  "size": "E",
+  "errors": "E: class and message",
+  "pixels": "svg_raster: no pixel may differ in alpha == 0 vs alpha > 0, max_channel_diff 8, at least 0.999 of the pixels within 1",
+  "text": "SVG files with <text> are compared separately, with the same font files on both sides. They never count as passed because a different font was used."
+ },
+ "timing": {
+  "what": "One step: encoded bytes in memory to decoded pixels in a typed array, including copies in and out of WASM memory. Loading the module is recorded separately.",
+  "how": "At least 3 runs in a fresh module instance, fastest one reported, with the load average next to it. Upstream is measured the same way, in a fresh process. Limit: 3 x upstream single-thread, floor 0.5 s.",
+  "memory": "Highest WASM memory size after the step, plus the result array. Upstream: peak RSS minus RSS before the step. Limit: 1.5 x upstream, floor 512 MiB.",
+  "note": "Results measured while other builds run are preliminary."
+ }
+}

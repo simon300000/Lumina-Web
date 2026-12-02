@@ -40,6 +40,44 @@ const tasks = {
     const results = await context.map("e2e.add", payloads, (item) => [item.a.buffer as ArrayBuffer]);
     return { threads: context.threads, values: results.map((result) => result[0]) };
   },
+  "e2e.decode": async () => (await import("./e2e_decoders")).decodeForTest,
+  /** Analyzes an SVG with svg-core in this Worker and returns a hash of the complete result. */
+  "e2e.svgCore": async () => async (
+    payload: { svg: string; width?: number; replayThreads?: string },
+    context: TaskContext,
+  ) => {
+    const core = await import("../wasm/svg_core");
+    await core.initSvgCore({ threads: context.threads });
+    core.setSvgCoreEnv("LUMINA_SVG_REPLAY_THREADS", payload.replayThreads ?? null);
+    const started = performance.now();
+    const result = core.analyzeSvg(new TextEncoder().encode(payload.svg), payload.width ?? 100, 0.02);
+    const milliseconds = performance.now() - started;
+    const parts: Uint8Array[] = [];
+    for (const collection of [result.raw, result.visible, result.silhouette, result.unprintableFragments]) {
+      for (const value of Object.values(collection)) {
+        if (ArrayBuffer.isView(value)) parts.push(new Uint8Array(value.buffer, value.byteOffset, value.byteLength));
+      }
+    }
+    const digest = await crypto.subtle.digest("SHA-256", await new Blob(parts as BlobPart[]).arrayBuffer());
+    return {
+      status: result.status,
+      reason: result.reasonCode,
+      workers: result.replayWorkerCount,
+      threads: context.threads,
+      isolated: crossOriginIsolated,
+      milliseconds,
+      memoryBytes: core.svgCoreMemoryBytes(),
+      hash: Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join(""),
+    };
+  },
+  /** Uses the adapter, which decides between svg-core and the legacy parser. */
+  "e2e.nativeSvg": async () => async (payload: { svg: string }, context: TaskContext): Promise<string> => {
+    const adapter = await import("../core/native_svg_adapter");
+    await (await import("../wasm/geos")).initGeos();
+    const native = await adapter.loadNativeModule(context.threads);
+    const outcome = adapter.analyzeNativeSvg(new TextEncoder().encode(payload.svg), 100, 0.02, { native });
+    return outcome instanceof adapter.NativeSvgFallback ? `fallback: ${outcome.reasonCode}` : "native";
+  },
   "e2e.raster": async () => (await import("./e2e_raster")).runRaster,
   /** Reads a cached file and then keeps its Worker busy, so that the next task needs another Worker. */
   "e2e.fetch": async () => async (payload: { id: string; ms: number }) => {

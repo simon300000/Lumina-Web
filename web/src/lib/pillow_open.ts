@@ -8,6 +8,7 @@ import { initImageCodec } from '../wasm/imagecodec.ts';
 import { decompressionBombCheck, withBombWarningAsError } from './pillow_core.ts';
 import type { ImagePlugin } from './pillow_file.ts';
 import { bmpPlugin, gifPlugin, webpPlugin } from './pillow_formats.ts';
+import { heifPlugin } from './pillow_heif.ts';
 import type { Image } from './pillow_image.ts';
 import { jpegPlugin } from './pillow_jpeg.ts';
 import { pngPlugin } from './pillow_png.ts';
@@ -66,7 +67,12 @@ export function registerImagePlugin(plugin: ImagePlugin): void {
   plugins.sort((a, b) => position(a) - position(b));
 }
 
-for (const plugin of [bmpPlugin, gifPlugin, jpegPlugin, pngPlugin, tiffPlugin, webpPlugin]) registerImagePlugin(plugin);
+// Upstream registers HEIF in most of its processes (register_heif_opener() in api/file_bridge.py and in several
+// core modules). Callers that open files in a process without it pass `heif: false`. This does not load
+// libheif: the plugin loads it in prepare(), only for a file that it accepts.
+for (const plugin of [heifPlugin, bmpPlugin, gifPlugin, jpegPlugin, pngPlugin, tiffPlugin, webpPlugin]) {
+  registerImagePlugin(plugin);
+}
 
 /** The errors after which Image.open() tries the next plugin. initImageFile() makes some others SyntaxError. */
 function isNotThisFormat(error: unknown): boolean {

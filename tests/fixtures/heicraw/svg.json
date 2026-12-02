@@ -1,0 +1,1903 @@
+{
+ "generator": "tools/oracle/gen_heicraw_svg.py",
+ "license": "AGPL-3.0-only; svg/ is generated, except svg/aileron.ttf (Aileron by dotcolon, https://dotcolon.net/fonts/aileron: CC0-1.0; subset embedded in Pillow 13.0.0)",
+ "resvg_py": "0.5.0",
+ "resvg": "0.48.1",
+ "not_rendered_because_of_text": [],
+ "cases": {
+  "common/svg/bad_not_svg.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "unknown token at 1:1"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "unknown token at 1:1"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "unknown token at 1:1"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "unknown token at 1:1"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "unknown token at 1:1"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "common/svg/bad_truncated.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "the root node was opened but never closed"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "the root node was opened but never closed"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "the root node was opened but never closed"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "the root node was opened but never closed"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "the root node was opened but never closed"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "common/svg/bad_zero_bytes.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "common/svg/basic_shapes.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "84a671d586b4a6f5c73a9e2165322c3b772a6ac5b3c9a3e1cea06021274faa46",
+    "array": "basic_shapes.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "83cc04402a9aba0aa891e77f63474c8605f3d59a085f6dc9f2faa2abaf85746b",
+    "array": "basic_shapes.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "04e64087071fa9f622fed7b639e0d52332e9241a774e3e0f0364746bd0694961",
+    "array": "basic_shapes.svg@400"
+   },
+   "default": {
+    "shape": [
+     69,
+     113,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "96777ff4d4004d24452081b211953a3d0d82ff4ba3b7b76d0ea6825e94be9172"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "aa12b22540623c62fc487a069f7e3bb2f8a6cb05183f92bf371278d81fd765d0"
+   },
+   "longest": {
+    "shape": [
+     89,
+     144,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "b5a1f0116a707c9e4b8240a8451d008a03d56d9dc4256050dea291c6ab53f607"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "common/svg/clip_path.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3da7a30201fec6c94b6d0eb6178557669c0350db686fcf7b48e7e4f42600e566",
+    "array": "clip_path.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     97,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "b0620f5bd355731b67dfc60a47ca48198304d3bfc54035a995697983480315aa",
+    "array": "clip_path.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     400,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "e08ba0581139322bf4f7d6f3bb528a71323d6453097472aa70de1d5d8829aff1",
+    "array": "clip_path.svg@400"
+   },
+   "default": {
+    "shape": [
+     91,
+     85,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "d9fafc45f8c86870c22d0321da21c94228e9593132b110fec1e2029d9a25f38c"
+   },
+   "full_canvas": {
+    "shape": [
+     240,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ab201af74f39388c477e4f51e77c05c0f1f601a339f574f7c76da3055990d00c"
+   },
+   "longest": {
+    "shape": [
+     117,
+     109,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "d2ffa30511ffadce097fbc367296443cb2410359571eccc482b3014d25ed6676"
+   },
+   "pixels": {
+    "shape": [
+     141,
+     141,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "896c71bda4ee3b74b6172fe1a6ef8fea66992e075b17fc61fe359499dbd3c876"
+   }
+  },
+  "common/svg/css.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "d15b975119e526fe8a6f381e5b0151b043625cdd3cd1388efefdd3382c0e3cba",
+    "array": "css.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     49,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "59ff33f84256cacc41ffc91f28d7ee574f53237ecd1e6f55ca88b68763a3af8c",
+    "array": "css.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     200,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "81caa032502db732f8b79f2d7591b7b942bcc217112666d26bcf50c7a2aec102",
+    "array": "css.svg@400"
+   },
+   "default": {
+    "shape": [
+     55,
+     115,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "5c7de2c42c89d7b8d6f8c96aaf7015f4b7b51a6da193a578bd1d8d6dbb48ab74"
+   },
+   "full_canvas": {
+    "shape": [
+     120,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "a59b12aa82de2acf8e59b3c7cf7d72fa82cff4129e49428ff9eea7ec8c608993"
+   },
+   "longest": {
+    "shape": [
+     73,
+     148,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "b94058bc014c31c50dd7cc4957aefa78366c72b3ec9f3dcc0f1166dbcbbae96b"
+   },
+   "pixels": {
+    "shape": [
+     100,
+     200,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "1722a46b885d9c4b85ae9d050db6da7f5655bf063c654bc8a0cf4d2689f3aa03"
+   }
+  },
+  "common/svg/empty.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "5c9a7a0ef39c79a8e8d8171a49b5e766e29dd8a9c4be48151a7587294d526656",
+    "array": "empty.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     97,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "db44859c89eb1e28bde41bae543699787d9ce5e57d054662aec67768244b3c22",
+    "array": "empty.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     400,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "4c6f00c01e486f64e208aa983586483bdbf0f2da6fd4fd124eb14f6f1755bd2f",
+    "array": "empty.svg@400"
+   },
+   "default": {
+    "shape": [
+     120,
+     120,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "42b272ee6e37392829ec4cdbd5340832a0b77eaf6bf0119d1902ef4f373589a5"
+   },
+   "full_canvas": {
+    "shape": [
+     240,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "23005cc7213b5a14e42d2b82ba347063082a4fa9a5fa90c97aac82af0c3d4df0"
+   },
+   "longest": {
+    "shape": [
+     150,
+     150,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "1d9206acd9ad5b17de954a256fec50db9ecb7d2f60b08042d69705d6810c171a"
+   },
+   "pixels": {
+    "shape": [
+     141,
+     141,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "9751e2f8215a1f2f34bbcae6e2cf9f88f6191c7b95daf630a5c954975ccb8c0b"
+   }
+  },
+  "common/svg/gradient.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "cb03a895b025fa6770ae41e124c34cac16575451277a680f8920c97e3fa62943",
+    "array": "gradient.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     97,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "7319fd438f37ca33d6e4c443680c017f5a5067b48fcc5d0d55922262cbdb2c8e",
+    "array": "gradient.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     400,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "46cb1b3dbaa7cda793c793b0827e8b19a98f6a20f202dbc0270e0b00872d52bf",
+    "array": "gradient.svg@400"
+   },
+   "default": {
+    "shape": [
+     109,
+     109,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "63639c0e5a4193e4d8f5d9461eacd43e2b7899fac678371f8d142d592c9e314a"
+   },
+   "full_canvas": {
+    "shape": [
+     240,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "0b2d6d93e2077ebc9c30f53bd205933c1478e70be972ff6cb3ed3fb7aa484990"
+   },
+   "longest": {
+    "shape": [
+     140,
+     140,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "88a77faea7447592d971c39d0b6e2761c153ea6ca4f3470657906eb7db2f039d"
+   },
+   "pixels": {
+    "shape": [
+     141,
+     141,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "557db279fb25758965c55c0a2f6042e1ad66e146e974d4711d6a9d162df916e0"
+   }
+  },
+  "common/svg/holes.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "4a33745e7ccbbf7b1402d9d97287aff8bc52708494cae09323a2b6540db4632c",
+    "array": "holes.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     49,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "2452d86203b7f91e04f3a33f49983cb56c68e92046894e54eb9a700f430462c9",
+    "array": "holes.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     200,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ee829c38fefce5c20cb46a1669225faa7280603700d709a25e2bc91f2297f8e7",
+    "array": "holes.svg@400"
+   },
+   "default": {
+    "shape": [
+     53,
+     113,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "24094bfc9a4b1beede6f9a554a7a3d0cb664f431e3db907632e7ec1a83af2e28"
+   },
+   "full_canvas": {
+    "shape": [
+     120,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ae4258107f51506d629a01d40a5e5bf2d05b0cec1f9fcb45c95081ed8935d6a0"
+   },
+   "longest": {
+    "shape": [
+     69,
+     144,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "a72cb1c91668e82b3f0b990f598c38e3fa0859b8389a9a84b29c74c267f7d335"
+   },
+   "pixels": {
+    "shape": [
+     100,
+     200,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "d369b9e74ab6ea2d027363439a694b101dc111d5523657aa1e1c5b14769e681c"
+   }
+  },
+  "common/svg/mask_pattern.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "375135798d103b75d21983b4d2d357b31394809c25f6b2d872e91f78a428b14f",
+    "array": "mask_pattern.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     49,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "66ccb91d53570b236d81ec4ffc51235344cc6a8674ad36119e1b758b858e6c40",
+    "array": "mask_pattern.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     200,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "966a214a6707f7a8f16ce049a01d63daa66ba0760059c9bda2d0745df51eef01",
+    "array": "mask_pattern.svg@400"
+   },
+   "default": {
+    "shape": [
+     60,
+     114,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "db5c94a52b290dc8728fbea14bb187c2b5fbda2360fa0fa9d054c03a778bc4d3"
+   },
+   "full_canvas": {
+    "shape": [
+     120,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "2ee69a6ee7fa19bbccfd58c4cdf087f547e2651d606a9920439219f638a9040c"
+   },
+   "longest": {
+    "shape": [
+     75,
+     145,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "e9487e74e07b87facbc3ff191810b584a8292736908a87b9fc1c18ba7755ce6b"
+   },
+   "pixels": {
+    "shape": [
+     100,
+     200,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "bb568eae373621be16d7f777dec591162b513d0c4f5873b8e9a0b3cbf7069fda"
+   }
+  },
+  "common/svg/nested_viewbox.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "4a33745e7ccbbf7b1402d9d97287aff8bc52708494cae09323a2b6540db4632c",
+    "array": "nested_viewbox.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     49,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "f5145a66aca34dfb712a654946d4c9388f0b2e1427a62cb95b959339f773bb4a",
+    "array": "nested_viewbox.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     200,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ab7f010dcb16aaffa52d72fc091a46655f3a95b220317d485c76b42c5e2de188",
+    "array": "nested_viewbox.svg@400"
+   },
+   "default": {
+    "shape": [
+     49,
+     109,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3e523dd7bcef869a3aac358fea73d4b0639fb08f44ce6c21c5ad1208ad91b0b0"
+   },
+   "full_canvas": {
+    "shape": [
+     120,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "e681672b42d269c1137102723b664c5ab237890e0a22c719a993940d8f2323a1"
+   },
+   "longest": {
+    "shape": [
+     65,
+     140,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "855f3ff77605b4d82708556e346652195c67c41f71c388acfbc1b121fcec2ad3"
+   },
+   "pixels": {
+    "shape": [
+     100,
+     200,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3e2a75643ebeaa2c478d4559ba69cf3ebfdbbf639c1e5bfcd20758b90adb8f81"
+   }
+  },
+  "common/svg/no_fill.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "5c9a7a0ef39c79a8e8d8171a49b5e766e29dd8a9c4be48151a7587294d526656",
+    "array": "no_fill.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     97,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "db44859c89eb1e28bde41bae543699787d9ce5e57d054662aec67768244b3c22",
+    "array": "no_fill.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     400,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "4c6f00c01e486f64e208aa983586483bdbf0f2da6fd4fd124eb14f6f1755bd2f",
+    "array": "no_fill.svg@400"
+   },
+   "default": {
+    "shape": [
+     120,
+     120,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "42b272ee6e37392829ec4cdbd5340832a0b77eaf6bf0119d1902ef4f373589a5"
+   },
+   "full_canvas": {
+    "shape": [
+     240,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "23005cc7213b5a14e42d2b82ba347063082a4fa9a5fa90c97aac82af0c3d4df0"
+   },
+   "longest": {
+    "shape": [
+     150,
+     150,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "1d9206acd9ad5b17de954a256fec50db9ecb7d2f60b08042d69705d6810c171a"
+   },
+   "pixels": {
+    "shape": [
+     141,
+     141,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "9751e2f8215a1f2f34bbcae6e2cf9f88f6191c7b95daf630a5c954975ccb8c0b"
+   }
+  },
+  "common/svg/occlusion.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "605fbe3b31fd8dbf93c3e63a526105fc087d547edfc8e999f356459303525ceb",
+    "array": "occlusion.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     97,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ee265e5c5ca5c9c0a370e42337dea506fc019c4134b27992f2d59df6b24d45e0",
+    "array": "occlusion.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     400,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "327349f296198786e5a5c6f86a31afc10d0b6499a7ab5825192dd330fce2d2da",
+    "array": "occlusion.svg@400"
+   },
+   "default": {
+    "shape": [
+     109,
+     109,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "cdf4fe22dad65303f5aaa0a02ca1c52331bc1c8367271ed4193249174b145f1e"
+   },
+   "full_canvas": {
+    "shape": [
+     240,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ad757c05c2928b118cbe1eb149256cc5514e70011c0ab95e2e41d73600e98993"
+   },
+   "longest": {
+    "shape": [
+     140,
+     140,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "016a0cda07d11436642e93e0ccbd5fea57ca4d1ebe5f8f99d7d004620af77fff"
+   },
+   "pixels": {
+    "shape": [
+     141,
+     141,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "1a26daaeccde36c411f32deba60ee02eba2af3e612ca74ef9103aecce37fb8e5"
+   }
+  },
+  "common/svg/paint_order.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "4a33745e7ccbbf7b1402d9d97287aff8bc52708494cae09323a2b6540db4632c",
+    "array": "paint_order.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     73,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "d659d27bca41fd73b348e1f6be27dae69ada6eb0978cb578d245f11b41da97b0",
+    "array": "paint_order.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     300,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "0c44389e90bc3ad5228b87bae51b829494985f44bc1a260d8c4aeb21d17f7799",
+    "array": "paint_order.svg@400"
+   },
+   "default": {
+    "shape": [
+     68,
+     98,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "78ea94ddc04b402f215a75e9b8dde0bad18eaa23c6a74299b9cabf1c9bae2d0a"
+   },
+   "full_canvas": {
+    "shape": [
+     180,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "65728f7341c911ba4bb06f885962a3dc99ab0694cea8a01c2990d1650623cff2"
+   },
+   "longest": {
+    "shape": [
+     89,
+     126,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "0b4c64f0e0e5e6701dbd807db3d06bc40fc5c25ff6e58817443125e1bf278e75"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "common/svg/short_arcs.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "43b418af8963c7b2eb404048cb652c3626da5760ab43d705e3a89bf30a08432e",
+    "array": "short_arcs.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     97,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "59c7edfa3cecefc4dfd7ce4abee9930056e79e2e1061ce3446bf61d12a8f81f0",
+    "array": "short_arcs.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     400,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "e20a5ea34c6a6141612dd500bc65c957736a8e6d67ff7a4aa45b7a6647123a37",
+    "array": "short_arcs.svg@400"
+   },
+   "default": {
+    "shape": [
+     79,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "c89b06bbf28980c72c5cb0a3ab554518dfb365c0cce4a78c85c12da8936d1bd9"
+   },
+   "full_canvas": {
+    "shape": [
+     240,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "7164cf33f4c5cc045ba2dd0acff6390556875ee8be87ae877ea774c444dceb57"
+   },
+   "longest": {
+    "shape": [
+     102,
+     124,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "9a841bdd00fc301d59d8b3be4e763568f4eee62985bbccba6bbc249ce094b803"
+   },
+   "pixels": {
+    "shape": [
+     141,
+     141,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "8110d6b8ad88f46b59f5275f78e4970cde63f36758ec83cba2c2487b32c3b967"
+   }
+  },
+  "common/svg/strokes.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "5c9a7a0ef39c79a8e8d8171a49b5e766e29dd8a9c4be48151a7587294d526656",
+    "array": "strokes.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     73,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "e94452769ce75f7ac5c152f4d2facea6685047ec15b26915af5c2f3c19551f12",
+    "array": "strokes.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     300,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "2f8aa341b8ebb48976559f3173b1cb32eedf128001e27ce407f2e0e9f3988634",
+    "array": "strokes.svg@400"
+   },
+   "default": {
+    "shape": [
+     70,
+     103,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "85eb6cc35e8985eb5f85e0aba4104d0b8dfa8777e6ad2db3bcee099d4b1f4a34"
+   },
+   "full_canvas": {
+    "shape": [
+     180,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "8251f98115978f6461e7b34822cd247954c52d0a36875d16e6a97462ef1be5e6"
+   },
+   "longest": {
+    "shape": [
+     91,
+     132,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "e36dfd3e62f9d814a553854a0a652e0602dfc367fa6ca140633d7ea243b7b902"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "common/svg/touching.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "2ef0fa32a1fcd259c3694d74829955a7c9ad815986153b787436babac480e834",
+    "array": "touching.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     97,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "bbec471b6a2e159f222dbd1c76f6638e18bc10bba2262fd3ffc1f8f678319ada",
+    "array": "touching.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     400,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "978e2fa6262c372c6f1982df2985508ccd4185f3fcad8436b8914477254b3ebd",
+    "array": "touching.svg@400"
+   },
+   "default": {
+    "shape": [
+     105,
+     105,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "169ce55c7cb7dfb6493d7b8df1ff6da549b5e55ef291ea9d9b81c67decd04432"
+   },
+   "full_canvas": {
+    "shape": [
+     240,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "1dc3f3d43859de223edf17fc83e596fe371cd9b0d4e3c935e7b192d71ea59ff0"
+   },
+   "longest": {
+    "shape": [
+     134,
+     134,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3e3a539171a4c17684c4c47043b292c7a8b75f29a4bfbf60c806bf332bc5503b"
+   },
+   "pixels": {
+    "shape": [
+     141,
+     141,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "f7848c7606b8dd350032d34bf1886925569925d728c2702f7d26a6fde81badd5"
+   }
+  },
+  "common/svg/use_transform.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "bfded8f3c01dab21b491ec526a915164d0dc57fd56a705e28c0da41d873ab6d1",
+    "array": "use_transform.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "859bb912d22af17e80f1d5e687fe7230562e8e493133c616a10bcbacd884146f",
+    "array": "use_transform.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "41267d903bc030848a2a3421ada57836463afceb0e9741e2166257f284e4f6d3",
+    "array": "use_transform.svg@400"
+   },
+   "default": {
+    "shape": [
+     52,
+     90,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "c4c288c2da84e4f5d340573cb608f0e939b66b1d652c4a7ab08e0e199e79006c"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "8b1408ba7f20d2bad1439793f76c11432337735ae870fb0486eda464da55ca74"
+   },
+   "longest": {
+    "shape": [
+     68,
+     115,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ca03c5427ca769d2f0ab4c82280028753b77ddee0a3b9722d7e923f1dd32e4bf"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "heicraw/svg/bad_empty.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "heicraw/svg/bad_gzip.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "Failed to decompress 'PATH': provided data has a malformed GZip content"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "Failed to decompress 'PATH': provided data has a malformed GZip content"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "Failed to decompress 'PATH': provided data has a malformed GZip content"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "Failed to decompress 'PATH': provided data has a malformed GZip content"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "Failed to decompress 'PATH': provided data has a malformed GZip content"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "heicraw/svg/bad_not_svg_root.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "SVG data parsing failed cause the document does not have a root node"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "SVG data parsing failed cause the document does not have a root node"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "SVG data parsing failed cause the document does not have a root node"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "SVG data parsing failed cause the document does not have a root node"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "SVG data parsing failed cause the document does not have a root node"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "heicraw/svg/bad_spaces.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "the document does not have a root node"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "the document does not have a root node"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "the document does not have a root node"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "the document does not have a root node"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "the document does not have a root node"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "heicraw/svg/bad_utf8.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "'PATH' is not valid UTF-8: invalid utf-8 sequence of 1 bytes from index 5"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "'PATH' is not valid UTF-8: invalid utf-8 sequence of 1 bytes from index 5"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "'PATH' is not valid UTF-8: invalid utf-8 sequence of 1 bytes from index 5"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "'PATH' is not valid UTF-8: invalid utf-8 sequence of 1 bytes from index 5"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "'PATH' is not valid UTF-8: invalid utf-8 sequence of 1 bytes from index 5"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "heicraw/svg/bad_zero_size.svg": {
+   "width_1": {
+    "error": "ValueError",
+    "message": "SVG has an invalid size"
+   },
+   "width_97": {
+    "error": "ValueError",
+    "message": "SVG has an invalid size"
+   },
+   "width_400": {
+    "error": "ValueError",
+    "message": "SVG has an invalid size"
+   },
+   "default": {
+    "error": "ValueError",
+    "message": "SVG has an invalid size"
+   },
+   "full_canvas": {
+    "error": "ValueError",
+    "message": "SVG has an invalid size"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "heicraw/svg/blend_layers.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ad36a98cf36ce8686b58fc15cc0840add1e1cd837c0b36b1bee715b6865d4b38",
+    "array": "blend_layers.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "b94a01fb0dbf163c50492b92730fc22e708bb3a3d25858431850e142de22aed7",
+    "array": "blend_layers.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "9f17831ff9d113aafb1723a52eff5737015f7280c294108dbc37f8ef0eccd7c0",
+    "array": "blend_layers.svg@400"
+   },
+   "default": {
+    "shape": [
+     80,
+     120,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "cbd93652468f86c19267d351dc7df298b22b66dbdd633192c55fd115d3a66757"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "eab3ddd3eaf39a435a6456564e79687b1d8aeff409d47662d005580504fcfeff"
+   },
+   "longest": {
+    "shape": [
+     100,
+     150,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "abf8b875b1f7fff03d1e8ee8391822a9a1795f9d57261b5450b221f6aceded28"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "heicraw/svg/compressed.svgz": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "74b71a47de1665d342b891b5e27c364496f6c2f8ef917ebb81b7b8c81672c728",
+    "array": "compressed.svgz@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "c2e7ca7bef10e31ac3c0bfacb384b33eddf3dc2c8087a46c6b852d845498d57c",
+    "array": "compressed.svgz@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3db7c9e33bddc78b804a1371b33a88181d7957352f9d080025502a4bd543c04a",
+    "array": "compressed.svgz@400"
+   },
+   "default": {
+    "shape": [
+     70,
+     109,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "8ea74121c63e1e207e333b44158b87e1d0d35d7d022ad79f18d19adfe67e9dd4"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "69b5dfbb6a87e14860d9e2e192205466dac875153663afbf741625bfe54ef020"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "heicraw/svg/embedded_png.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "c162d3f1553637203aea23155d2d489968a5d0e09b8212f82dbe6634f3e21c0d",
+    "array": "embedded_png.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "0605b6d3868c8309961431add25fb342993573160d8c426ef167eaef91fa4a6b",
+    "array": "embedded_png.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "20615470b939b9b458a1e2a6e5defb257c845bb51505e001fab964a142b24ab7",
+    "array": "embedded_png.svg@400"
+   },
+   "default": {
+    "shape": [
+     67,
+     96,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "1eb29e2cca1a3eb5cb5431edaabd756a3cb0e21bae937b373092659747f6def7"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "7fe54332ea472cbaca6a1265dcfb6b1fa017aaa0444349ae48cc98cc60ef9ff3"
+   },
+   "longest": {
+    "shape": [
+     87,
+     123,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "67a217dc9264d0a757a409c3a4c6a25d49da7a1d21fdc88c75f916e7003c6963"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "heicraw/svg/filters.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3207f174552ab07e37d4ba08969145745a9f2945548fa408b546953d9a618a56",
+    "array": "filters.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "66b3e3ecc5421c5396be327a899aed86d5a19c236c4da71fe4bc3b5643e22e33",
+    "array": "filters.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "a2fb6c913fee7941f946419c00932167aaf093f14d0a525dde63fa4f9ab09902",
+    "array": "filters.svg@400"
+   },
+   "default": {
+    "shape": [
+     80,
+     118,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "143aa42de5fb23d13908cd401c580c26d314698e6f9113a9f22d712128fdc49f"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "048680b212a7ecb3ce9482cd8eb647c25971c2591c63a98af880b31184e48704"
+   },
+   "longest": {
+    "shape": [
+     100,
+     149,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "bd1f5f6b5af854f4a9d691cc8b508889dc7ab4c75a533ae7415c3df49be7e4fc"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "heicraw/svg/missing_file_image.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "74b71a47de1665d342b891b5e27c364496f6c2f8ef917ebb81b7b8c81672c728",
+    "array": "missing_file_image.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "c2e7ca7bef10e31ac3c0bfacb384b33eddf3dc2c8087a46c6b852d845498d57c",
+    "array": "missing_file_image.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3db7c9e33bddc78b804a1371b33a88181d7957352f9d080025502a4bd543c04a",
+    "array": "missing_file_image.svg@400"
+   },
+   "default": {
+    "shape": [
+     70,
+     109,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "8ea74121c63e1e207e333b44158b87e1d0d35d7d022ad79f18d19adfe67e9dd4"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "69b5dfbb6a87e14860d9e2e192205466dac875153663afbf741625bfe54ef020"
+   },
+   "longest": {
+    "shape": [
+     92,
+     140,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "75a545c2916f83b5c301adb63f923fb24b7bd507b6867cb7a3bc3152d3131c78"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "heicraw/svg/no_size.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "252b7db4ade6f9fea5e01105caa111b2715210e925e68effa8af013455afec2b",
+    "array": "no_size.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     63,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "330eba1bd273a583c92dd68bedb6e2ea8f7d90715b08726bb3e37d69f78878cd",
+    "array": "no_size.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     260,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "2a3538c76a5ab444de3388a682e1ce42d9bc6bd870e745f77d6ed3dbb3088fc1",
+    "array": "no_size.svg@400"
+   },
+   "default": {
+    "shape": [
+     73,
+     114,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "82f23f7eb35847ea4ccb8d21bc4db6f64e9237ab946b3e1fc2ebd8d1a8863a1e"
+   },
+   "full_canvas": {
+    "shape": [
+     156,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "870dc2253e8f13a2715820c4117f1c9e0dfe1351cc97898152ea18b1c9ef8389"
+   },
+   "longest": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG canvas ratio is required for bounded raster rendering"
+   }
+  },
+  "heicraw/svg/percent_size.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "74b71a47de1665d342b891b5e27c364496f6c2f8ef917ebb81b7b8c81672c728",
+    "array": "percent_size.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "c2e7ca7bef10e31ac3c0bfacb384b33eddf3dc2c8087a46c6b852d845498d57c",
+    "array": "percent_size.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3db7c9e33bddc78b804a1371b33a88181d7957352f9d080025502a4bd543c04a",
+    "array": "percent_size.svg@400"
+   },
+   "default": {
+    "shape": [
+     70,
+     109,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "8ea74121c63e1e207e333b44158b87e1d0d35d7d022ad79f18d19adfe67e9dd4"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "69b5dfbb6a87e14860d9e2e192205466dac875153663afbf741625bfe54ef020"
+   },
+   "longest": {
+    "shape": [
+     92,
+     140,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "75a545c2916f83b5c301adb63f923fb24b7bd507b6867cb7a3bc3152d3131c78"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  },
+  "heicraw/svg/physical_units.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "981fe706f76f6931d663a91e54091e4d9e381b0289677909f5296dc3dc105287",
+    "array": "physical_units.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     61,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "ed2aa050c080e2116a64147e8b442feb0a2ea593583ba82c0111dd7781db424c",
+    "array": "physical_units.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     251,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "afb73a31769b49259074f0ae9cdd263b35244a2376785e5aa9e180f98b58982c",
+    "array": "physical_units.svg@400"
+   },
+   "default": {
+    "shape": [
+     66,
+     102,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "e1b4a462a30497880154096f22f498c81908395ea60ed1df6f6a8fa249b454db"
+   },
+   "full_canvas": {
+    "shape": [
+     151,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "0815a713fe976160702abbd22afbc5d6c6e10efe1ce28a0577b0a4bb731eaecf"
+   },
+   "longest": {
+    "shape": [
+     86,
+     131,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "d48706ef568630abf3907ea4681e36f09021ab0049d1fa71919defbd2c9c732b"
+   },
+   "pixels": {
+    "shape": [
+     112,
+     178,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "f7c4ef02a73e97c4eb5e0df343c8fdfc750e2696a4856d7d50ab602183436f98"
+   }
+  },
+  "heicraw/svg/spaces_around.svg": {
+   "width_1": {
+    "shape": [
+     1,
+     1,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "74b71a47de1665d342b891b5e27c364496f6c2f8ef917ebb81b7b8c81672c728",
+    "array": "spaces_around.svg@1"
+   },
+   "width_97": {
+    "shape": [
+     65,
+     97,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "c2e7ca7bef10e31ac3c0bfacb384b33eddf3dc2c8087a46c6b852d845498d57c",
+    "array": "spaces_around.svg@97"
+   },
+   "width_400": {
+    "shape": [
+     267,
+     400,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "3db7c9e33bddc78b804a1371b33a88181d7957352f9d080025502a4bd543c04a",
+    "array": "spaces_around.svg@400"
+   },
+   "default": {
+    "shape": [
+     70,
+     109,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "8ea74121c63e1e207e333b44158b87e1d0d35d7d022ad79f18d19adfe67e9dd4"
+   },
+   "full_canvas": {
+    "shape": [
+     160,
+     240,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "69b5dfbb6a87e14860d9e2e192205466dac875153663afbf741625bfe54ef020"
+   },
+   "longest": {
+    "shape": [
+     92,
+     140,
+     4
+    ],
+    "dtype": "uint8",
+    "sha256": "75a545c2916f83b5c301adb63f923fb24b7bd507b6867cb7a3bc3152d3131c78"
+   },
+   "pixels": {
+    "error": "ValueError",
+    "message": "SVG renderer exceeded the declared pixel budget"
+   }
+  }
+ },
+ "text_cases": {
+  "text_named.svg@with_font": {
+   "shape": [
+    120,
+    360,
+    4
+   ],
+   "dtype": "uint8",
+   "sha256": "bca014955e2d8a5f3485b6ac76c2a3f61b14a70151d64f6ea1050f4bb695a094",
+   "array": "text_named.svg@with_font"
+  },
+  "text_named.svg@without_font": {
+   "shape": [
+    120,
+    360,
+    4
+   ],
+   "dtype": "uint8",
+   "sha256": "40f27a49ae57c350a8d12b6209befce62e1ee98e00eb687934ed2d6277437cde",
+   "array": "text_named.svg@without_font"
+  },
+  "text_fallback.svg@with_font": {
+   "shape": [
+    120,
+    360,
+    4
+   ],
+   "dtype": "uint8",
+   "sha256": "40f27a49ae57c350a8d12b6209befce62e1ee98e00eb687934ed2d6277437cde",
+   "array": "text_fallback.svg@with_font"
+  },
+  "text_fallback.svg@without_font": {
+   "shape": [
+    120,
+    360,
+    4
+   ],
+   "dtype": "uint8",
+   "sha256": "40f27a49ae57c350a8d12b6209befce62e1ee98e00eb687934ed2d6277437cde",
+   "array": "text_fallback.svg@without_font"
+  },
+  "text_missing_glyph.svg@with_font": {
+   "shape": [
+    120,
+    360,
+    4
+   ],
+   "dtype": "uint8",
+   "sha256": "4eb212ba3abf1b9ec79a6d0a646c694864c8a91cbd9220615a5bbece0501fcf4",
+   "array": "text_missing_glyph.svg@with_font"
+  },
+  "text_missing_glyph.svg@without_font": {
+   "shape": [
+    120,
+    360,
+    4
+   ],
+   "dtype": "uint8",
+   "sha256": "40f27a49ae57c350a8d12b6209befce62e1ee98e00eb687934ed2d6277437cde",
+   "array": "text_missing_glyph.svg@without_font"
+  }
+ }
+}

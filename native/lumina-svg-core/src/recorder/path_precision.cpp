@@ -5,6 +5,7 @@
 #include "lumina_svg_core/recorder/transform.h"
 #include "text.h"
 
+#include "../reference_real.h"
 #include <algorithm>
 #include <array>
 #include <cctype>
@@ -172,7 +173,7 @@ static double computeArcLoweringPrecisionError(std::string_view value)
 
 struct ParsedPathNumber {
     float actual{0};
-    long double exact{0};
+    ReferenceReal exact{0};
 };
 
 static bool parsePathNumber(const char*& cursor, const char* end,
@@ -182,9 +183,9 @@ static bool parsePathNumber(const char*& cursor, const char* end,
     float actualInteger = 0;
     float actualFraction = 0;
     float actualExponent = 0;
-    long double exactInteger = 0;
-    long double exactFraction = 0;
-    long double exactDivisor = 1;
+    ReferenceReal exactInteger = 0;
+    ReferenceReal exactFraction = 0;
+    ReferenceReal exactDivisor = 1;
     int sign = 1;
     int exponentSign = 1;
     if(position < end && *position == '+') {
@@ -201,7 +202,7 @@ static bool parsePathNumber(const char*& cursor, const char* end,
         do {
             const int digit = *position++ - '0';
             actualInteger = 10.f * actualInteger + digit;
-            exactInteger = 10.0L * exactInteger + digit;
+            exactInteger = ReferenceReal{10} * exactInteger + digit;
         } while(position < end
                 && std::isdigit(static_cast<unsigned char>(*position)));
     }
@@ -215,8 +216,8 @@ static bool parsePathNumber(const char*& cursor, const char* end,
             const int digit = *position++ - '0';
             actualFraction = 10.f * actualFraction + digit;
             actualDivisor *= 10.f;
-            exactFraction = 10.0L * exactFraction + digit;
-            exactDivisor *= 10.0L;
+            exactFraction = ReferenceReal{10} * exactFraction + digit;
+            exactDivisor *= ReferenceReal{10};
         } while(position < end
                 && std::isdigit(static_cast<unsigned char>(*position)));
         actualFraction /= actualDivisor;
@@ -240,14 +241,14 @@ static bool parsePathNumber(const char*& cursor, const char* end,
     }
     number.actual = static_cast<float>(sign)
         * (actualInteger + actualFraction);
-    number.exact = static_cast<long double>(sign)
+    number.exact = static_cast<ReferenceReal>(sign)
         * (exactInteger + exactFraction);
     if(actualExponent != 0) {
         number.actual *= std::pow(
             10.f, static_cast<float>(exponentSign) * actualExponent);
         number.exact *= std::pow(
-            10.0L,
-            static_cast<long double>(exponentSign) * actualExponent);
+            ReferenceReal{10},
+            static_cast<ReferenceReal>(exponentSign) * actualExponent);
     }
     if(!std::isfinite(number.actual) || !std::isfinite(number.exact))
         return false;
@@ -303,8 +304,8 @@ static size_t expandedArcSegmentCount(float currentX, float currentY,
     if(denominator == 0.0)
         return 1;
     double centerScale = std::sqrt(numerator / denominator);
-    const bool largeArc = values[3].exact == 1.0L;
-    const bool sweep = values[4].exact == 1.0L;
+    const bool largeArc = values[3].exact == ReferenceReal{1};
+    const bool sweep = values[4].exact == ReferenceReal{1};
     if(largeArc == sweep)
         centerScale = -centerScale;
     const double centerX = centerScale * radiusX * transformedY / radiusY;
@@ -392,9 +393,9 @@ PathParseWork computePathParseWork(std::string_view value)
             skipPathSeparators(cursor, end);
         }
         if(normalized == 'a'
-                && ((values[3].exact != 0.0L && values[3].exact != 1.0L)
-                    || (values[4].exact != 0.0L
-                        && values[4].exact != 1.0L))) {
+                && ((values[3].exact != ReferenceReal{0} && values[3].exact != ReferenceReal{1})
+                    || (values[4].exact != ReferenceReal{0}
+                        && values[4].exact != ReferenceReal{1}))) {
             work.valid = false;
             return work;
         }
@@ -488,16 +489,16 @@ double computePathInputPrecisionError(
     float actualStartY = 0;
     float actualControlX = 0;
     float actualControlY = 0;
-    long double exactX = 0;
-    long double exactY = 0;
-    long double exactStartX = 0;
-    long double exactStartY = 0;
-    long double exactControlX = 0;
-    long double exactControlY = 0;
-    long double maximumError = 0;
-    long double maximumIsotropicError = 0;
-    long double maximumCoordinateErrorX = 0;
-    long double maximumCoordinateErrorY = 0;
+    ReferenceReal exactX = 0;
+    ReferenceReal exactY = 0;
+    ReferenceReal exactStartX = 0;
+    ReferenceReal exactStartY = 0;
+    ReferenceReal exactControlX = 0;
+    ReferenceReal exactControlY = 0;
+    ReferenceReal maximumError = 0;
+    ReferenceReal maximumIsotropicError = 0;
+    ReferenceReal maximumCoordinateErrorX = 0;
+    ReferenceReal maximumCoordinateErrorY = 0;
     size_t subpathNonzeroSegmentCount = 0;
     bool subpathHasAmbiguousLine = false;
     const auto finishSubpath = [&]() {
@@ -511,14 +512,14 @@ double computePathInputPrecisionError(
         subpathHasAmbiguousLine = false;
     };
     const auto includePoint = [&](float actualPointX, float actualPointY,
-                                  long double exactPointX,
-                                  long double exactPointY) {
+                                  ReferenceReal exactPointX,
+                                  ReferenceReal exactPointY) {
         maximumCoordinateErrorX = std::max(
             maximumCoordinateErrorX,
-            std::abs(static_cast<long double>(actualPointX) - exactPointX));
+            std::abs(static_cast<ReferenceReal>(actualPointX) - exactPointX));
         maximumCoordinateErrorY = std::max(
             maximumCoordinateErrorY,
-            std::abs(static_cast<long double>(actualPointY) - exactPointY));
+            std::abs(static_cast<ReferenceReal>(actualPointY) - exactPointY));
         maximumError = std::max({
             maximumError,
             maximumCoordinateErrorX,
@@ -528,25 +529,25 @@ double computePathInputPrecisionError(
     const auto includeStrokeDirection = [
         &strokeDirectionAmbiguous](
         float actualFromX, float actualFromY,
-        long double exactFromX, long double exactFromY,
+        ReferenceReal exactFromX, ReferenceReal exactFromY,
         float actualToX, float actualToY,
-        long double exactToX, long double exactToY,
+        ReferenceReal exactToX, ReferenceReal exactToY,
         float fallbackX, float fallbackY) {
-        const long double exactVectorX = exactToX - exactFromX;
-        const long double exactVectorY = exactToY - exactFromY;
-        const long double exactLength = std::hypot(
+        const ReferenceReal exactVectorX = exactToX - exactFromX;
+        const ReferenceReal exactVectorY = exactToY - exactFromY;
+        const ReferenceReal exactLength = std::hypot(
             exactVectorX, exactVectorY);
-        if(exactLength == 0.0L
+        if(exactLength == ReferenceReal{0}
                 || (fallbackX == actualFromX
                     && fallbackY == actualFromY))
             return;
-        const long double actualVectorX =
-            static_cast<long double>(actualToX) - actualFromX;
-        const long double actualVectorY =
-            static_cast<long double>(actualToY) - actualFromY;
-        const long double actualLength = std::hypot(
+        const ReferenceReal actualVectorX =
+            static_cast<ReferenceReal>(actualToX) - actualFromX;
+        const ReferenceReal actualVectorY =
+            static_cast<ReferenceReal>(actualToY) - actualFromY;
+        const ReferenceReal actualLength = std::hypot(
             actualVectorX, actualVectorY);
-        const long double vectorError = std::hypot(
+        const ReferenceReal vectorError = std::hypot(
             actualVectorX - exactVectorX,
             actualVectorY - exactVectorY);
         if(actualLength <= vectorError)
@@ -555,21 +556,21 @@ double computePathInputPrecisionError(
     const auto includeLineDirection = [
         &subpathNonzeroSegmentCount, &subpathHasAmbiguousLine](
         float actualFromX, float actualFromY,
-        long double exactFromX, long double exactFromY,
+        ReferenceReal exactFromX, ReferenceReal exactFromY,
         float actualToX, float actualToY,
-        long double exactToX, long double exactToY) {
-        const long double exactVectorX = exactToX - exactFromX;
-        const long double exactVectorY = exactToY - exactFromY;
-        if(exactVectorX == 0.0L && exactVectorY == 0.0L)
+        ReferenceReal exactToX, ReferenceReal exactToY) {
+        const ReferenceReal exactVectorX = exactToX - exactFromX;
+        const ReferenceReal exactVectorY = exactToY - exactFromY;
+        if(exactVectorX == ReferenceReal{0} && exactVectorY == ReferenceReal{0})
             return;
         ++subpathNonzeroSegmentCount;
-        const long double actualVectorX =
-            static_cast<long double>(actualToX) - actualFromX;
-        const long double actualVectorY =
-            static_cast<long double>(actualToY) - actualFromY;
-        const long double actualLength = std::hypot(
+        const ReferenceReal actualVectorX =
+            static_cast<ReferenceReal>(actualToX) - actualFromX;
+        const ReferenceReal actualVectorY =
+            static_cast<ReferenceReal>(actualToY) - actualFromY;
+        const ReferenceReal actualLength = std::hypot(
             actualVectorX, actualVectorY);
-        const long double vectorError = std::hypot(
+        const ReferenceReal vectorError = std::hypot(
             actualVectorX - exactVectorX,
             actualVectorY - exactVectorY);
         if(actualLength <= vectorError)
@@ -577,8 +578,8 @@ double computePathInputPrecisionError(
     };
     const auto includeNonlinearSegment = [
         &subpathNonzeroSegmentCount](
-        long double startX, long double startY,
-        std::initializer_list<std::pair<long double, long double>> points) {
+        ReferenceReal startX, ReferenceReal startY,
+        std::initializer_list<std::pair<ReferenceReal, ReferenceReal>> points) {
         for(const auto& point : points) {
             if(point.first != startX || point.second != startY) {
                 ++subpathNonzeroSegmentCount;
@@ -627,7 +628,7 @@ double computePathInputPrecisionError(
                 : values[index].actual;
         };
         const auto exactCoordinate = [&](size_t index,
-                                         long double current) {
+                                         ReferenceReal current) {
             return relative ? values[index].exact + current
                 : values[index].exact;
         };
@@ -646,8 +647,8 @@ double computePathInputPrecisionError(
         } else if(normalized == 'l') {
             const float previousActualX = actualX;
             const float previousActualY = actualY;
-            const long double previousExactX = exactX;
-            const long double previousExactY = exactY;
+            const ReferenceReal previousExactX = exactX;
+            const ReferenceReal previousExactY = exactY;
             actualX = actualCoordinate(0, actualX);
             actualY = actualCoordinate(1, actualY);
             exactX = exactCoordinate(0, exactX);
@@ -659,7 +660,7 @@ double computePathInputPrecisionError(
             includePoint(actualX, actualY, exactX, exactY);
         } else if(normalized == 'h') {
             const float previousActualX = actualX;
-            const long double previousExactX = exactX;
+            const ReferenceReal previousExactX = exactX;
             actualX = actualCoordinate(0, actualX);
             exactX = exactCoordinate(0, exactX);
             includeLineDirection(
@@ -668,7 +669,7 @@ double computePathInputPrecisionError(
             includePoint(actualX, actualY, exactX, exactY);
         } else if(normalized == 'v') {
             const float previousActualY = actualY;
-            const long double previousExactY = exactY;
+            const ReferenceReal previousExactY = exactY;
             actualY = actualCoordinate(0, actualY);
             exactY = exactCoordinate(0, exactY);
             includeLineDirection(
@@ -678,20 +679,20 @@ double computePathInputPrecisionError(
         } else if(normalized == 'c') {
             const float actualStartX = actualX;
             const float actualStartY = actualY;
-            const long double exactStartX = exactX;
-            const long double exactStartY = exactY;
+            const ReferenceReal exactStartX = exactX;
+            const ReferenceReal exactStartY = exactY;
             const float actualControl1X = actualCoordinate(0, actualX);
             const float actualControl1Y = actualCoordinate(1, actualY);
             const float actualControl2X = actualCoordinate(2, actualX);
             const float actualControl2Y = actualCoordinate(3, actualY);
-            const long double exactControl1X = exactCoordinate(0, exactX);
-            const long double exactControl1Y = exactCoordinate(1, exactY);
-            const long double exactControl2X = exactCoordinate(2, exactX);
-            const long double exactControl2Y = exactCoordinate(3, exactY);
+            const ReferenceReal exactControl1X = exactCoordinate(0, exactX);
+            const ReferenceReal exactControl1Y = exactCoordinate(1, exactY);
+            const ReferenceReal exactControl2X = exactCoordinate(2, exactX);
+            const ReferenceReal exactControl2Y = exactCoordinate(3, exactY);
             const float actualEndX = actualCoordinate(4, actualX);
             const float actualEndY = actualCoordinate(5, actualY);
-            const long double exactEndX = exactCoordinate(4, exactX);
-            const long double exactEndY = exactCoordinate(5, exactY);
+            const ReferenceReal exactEndX = exactCoordinate(4, exactX);
+            const ReferenceReal exactEndY = exactCoordinate(5, exactY);
             includeNonlinearSegment(
                 exactStartX, exactStartY,
                 {{exactControl1X, exactControl1Y},
@@ -733,8 +734,8 @@ double computePathInputPrecisionError(
         } else if(normalized == 's') {
             const float actualStartX = actualX;
             const float actualStartY = actualY;
-            const long double exactStartX = exactX;
-            const long double exactStartY = exactY;
+            const ReferenceReal exactStartX = exactX;
+            const ReferenceReal exactStartY = exactY;
             const bool reflect = previousCommand == 'C'
                 || previousCommand == 'c' || previousCommand == 'S'
                 || previousCommand == 's';
@@ -742,18 +743,18 @@ double computePathInputPrecisionError(
                 ? 2.f * actualX - actualControlX : actualX;
             const float actualControl1Y = reflect
                 ? 2.f * actualY - actualControlY : actualY;
-            const long double exactControl1X = reflect
-                ? 2.0L * exactX - exactControlX : exactX;
-            const long double exactControl1Y = reflect
-                ? 2.0L * exactY - exactControlY : exactY;
+            const ReferenceReal exactControl1X = reflect
+                ? ReferenceReal{2} * exactX - exactControlX : exactX;
+            const ReferenceReal exactControl1Y = reflect
+                ? ReferenceReal{2} * exactY - exactControlY : exactY;
             const float actualControl2X = actualCoordinate(0, actualX);
             const float actualControl2Y = actualCoordinate(1, actualY);
-            const long double exactControl2X = exactCoordinate(0, exactX);
-            const long double exactControl2Y = exactCoordinate(1, exactY);
+            const ReferenceReal exactControl2X = exactCoordinate(0, exactX);
+            const ReferenceReal exactControl2Y = exactCoordinate(1, exactY);
             const float actualEndX = actualCoordinate(2, actualX);
             const float actualEndY = actualCoordinate(3, actualY);
-            const long double exactEndX = exactCoordinate(2, exactX);
-            const long double exactEndY = exactCoordinate(3, exactY);
+            const ReferenceReal exactEndX = exactCoordinate(2, exactX);
+            const ReferenceReal exactEndY = exactCoordinate(3, exactY);
             includeNonlinearSegment(
                 exactStartX, exactStartY,
                 {{exactControl1X, exactControl1Y},
@@ -795,8 +796,8 @@ double computePathInputPrecisionError(
         } else if(normalized == 'q' || normalized == 't') {
             const float actualStartX = actualX;
             const float actualStartY = actualY;
-            const long double exactStartX = exactX;
-            const long double exactStartY = exactY;
+            const ReferenceReal exactStartX = exactX;
+            const ReferenceReal exactStartY = exactY;
             const bool smooth = normalized == 't';
             const bool reflect = previousCommand == 'Q'
                 || previousCommand == 'q' || previousCommand == 'T'
@@ -807,17 +808,17 @@ double computePathInputPrecisionError(
             const float actualQuadraticY = smooth
                 ? (reflect ? 2.f * actualY - actualControlY : actualY)
                 : actualCoordinate(1, actualY);
-            const long double exactQuadraticX = smooth
-                ? (reflect ? 2.0L * exactX - exactControlX : exactX)
+            const ReferenceReal exactQuadraticX = smooth
+                ? (reflect ? ReferenceReal{2} * exactX - exactControlX : exactX)
                 : exactCoordinate(0, exactX);
-            const long double exactQuadraticY = smooth
-                ? (reflect ? 2.0L * exactY - exactControlY : exactY)
+            const ReferenceReal exactQuadraticY = smooth
+                ? (reflect ? ReferenceReal{2} * exactY - exactControlY : exactY)
                 : exactCoordinate(1, exactY);
             const size_t endOffset = smooth ? 0 : 2;
             const float actualEndX = actualCoordinate(endOffset, actualX);
             const float actualEndY = actualCoordinate(endOffset + 1, actualY);
-            const long double exactEndX = exactCoordinate(endOffset, exactX);
-            const long double exactEndY = exactCoordinate(
+            const ReferenceReal exactEndX = exactCoordinate(endOffset, exactX);
+            const ReferenceReal exactEndY = exactCoordinate(
                 endOffset + 1, exactY);
             includeNonlinearSegment(
                 exactStartX, exactStartY,
@@ -841,14 +842,14 @@ double computePathInputPrecisionError(
                 + 1.f / 3.f * actualEndX;
             const float actualCubic2Y = 2.f / 3.f * actualQuadraticY
                 + 1.f / 3.f * actualEndY;
-            const long double exactCubic1X = 2.0L / 3.0L * exactQuadraticX
-                + 1.0L / 3.0L * exactX;
-            const long double exactCubic1Y = 2.0L / 3.0L * exactQuadraticY
-                + 1.0L / 3.0L * exactY;
-            const long double exactCubic2X = 2.0L / 3.0L * exactQuadraticX
-                + 1.0L / 3.0L * exactEndX;
-            const long double exactCubic2Y = 2.0L / 3.0L * exactQuadraticY
-                + 1.0L / 3.0L * exactEndY;
+            const ReferenceReal exactCubic1X = ReferenceReal{2} / ReferenceReal{3} * exactQuadraticX
+                + ReferenceReal{1} / ReferenceReal{3} * exactX;
+            const ReferenceReal exactCubic1Y = ReferenceReal{2} / ReferenceReal{3} * exactQuadraticY
+                + ReferenceReal{1} / ReferenceReal{3} * exactY;
+            const ReferenceReal exactCubic2X = ReferenceReal{2} / ReferenceReal{3} * exactQuadraticX
+                + ReferenceReal{1} / ReferenceReal{3} * exactEndX;
+            const ReferenceReal exactCubic2Y = ReferenceReal{2} / ReferenceReal{3} * exactQuadraticY
+                + ReferenceReal{1} / ReferenceReal{3} * exactEndY;
             includePoint(actualCubic1X, actualCubic1Y,
                          exactCubic1X, exactCubic1Y);
             includePoint(actualCubic2X, actualCubic2Y,
@@ -863,43 +864,43 @@ double computePathInputPrecisionError(
             exactX = exactEndX;
             exactY = exactEndY;
         } else if(normalized == 'a') {
-            if(values[3].exact != 0.0L && values[3].exact != 1.0L)
+            if(values[3].exact != ReferenceReal{0} && values[3].exact != ReferenceReal{1})
                 return std::numeric_limits<double>::infinity();
-            if(values[4].exact != 0.0L && values[4].exact != 1.0L)
+            if(values[4].exact != ReferenceReal{0} && values[4].exact != ReferenceReal{1})
                 return std::numeric_limits<double>::infinity();
             const float actualEndX = actualCoordinate(5, actualX);
             const float actualEndY = actualCoordinate(6, actualY);
-            const long double exactEndX = exactCoordinate(5, exactX);
-            const long double exactEndY = exactCoordinate(6, exactY);
+            const ReferenceReal exactEndX = exactCoordinate(5, exactX);
+            const ReferenceReal exactEndY = exactCoordinate(6, exactY);
             if(exactEndX != exactX || exactEndY != exactY)
                 ++subpathNonzeroSegmentCount;
-            const long double exactChord = std::hypot(
+            const ReferenceReal exactChord = std::hypot(
                 exactEndX - exactX, exactEndY - exactY);
             const double actualChord = std::hypot(
                 static_cast<double>(actualEndX - actualX),
                 static_cast<double>(actualEndY - actualY));
-            const long double endpointError = std::hypot(
-                    static_cast<long double>(actualX) - exactX,
-                    static_cast<long double>(actualY) - exactY)
+            const ReferenceReal endpointError = std::hypot(
+                    static_cast<ReferenceReal>(actualX) - exactX,
+                    static_cast<ReferenceReal>(actualY) - exactY)
                 + std::hypot(
-                    static_cast<long double>(actualEndX) - exactEndX,
-                    static_cast<long double>(actualEndY) - exactEndY);
-            const long double majorRadius = std::max(
+                    static_cast<ReferenceReal>(actualEndX) - exactEndX,
+                    static_cast<ReferenceReal>(actualEndY) - exactEndY);
+            const ReferenceReal majorRadius = std::max(
                 std::abs(values[0].exact), std::abs(values[1].exact));
-            const long double minorRadius = std::min(
+            const ReferenceReal minorRadius = std::min(
                 std::abs(values[0].exact), std::abs(values[1].exact));
-            if(exactChord > 0.0L && majorRadius > 0.0L) {
+            if(exactChord > ReferenceReal{0} && majorRadius > ReferenceReal{0}) {
                 if(actualChord == 0.0) {
                     return std::numeric_limits<double>::infinity();
                 }
-                const long double chordConditioningError =
+                const ReferenceReal chordConditioningError =
                     majorRadius * endpointError / exactChord;
                 maximumIsotropicError = std::max(
                     maximumIsotropicError, chordConditioningError);
                 maximumError = std::max(
                     maximumError, chordConditioningError);
-                if(minorRadius > 0.0L) {
-                    const long double eccentricityConditioningError =
+                if(minorRadius > ReferenceReal{0}) {
+                    const ReferenceReal eccentricityConditioningError =
                         endpointError * majorRadius / minorRadius;
                     maximumIsotropicError = std::max(
                         maximumIsotropicError,
@@ -920,7 +921,7 @@ double computePathInputPrecisionError(
         previousCommand = command;
     }
     finishSubpath();
-    const long double arcError = computeArcLoweringPrecisionError(value);
+    const ReferenceReal arcError = computeArcLoweringPrecisionError(value);
     maximumIsotropicError = std::max(maximumIsotropicError, arcError);
     maximumCoordinateErrorX = std::max(
         maximumCoordinateErrorX, maximumIsotropicError);

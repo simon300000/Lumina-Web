@@ -41,5 +41,6 @@ if ! grep -q "\"$EMSCRIPTEN\"" "$T/emsdk/upstream/emscripten/emscripten-version.
   "$T/py/bin/python" "$T/emsdk/emsdk.py" install "$EMSCRIPTEN"
   "$T/py/bin/python" "$T/emsdk/emsdk.py" activate "$EMSCRIPTEN"
 fi
+tools/setup-rust.sh
 . tools/env.sh
 node -v; pnpm -v; uv --version; cmake --version | head -1; ninja --version; emcc --version | head -1

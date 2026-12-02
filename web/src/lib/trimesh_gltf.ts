@@ -8,9 +8,9 @@
 //
 // Only what those meshes use is ported: triangle meshes with face colours (written as averaged
 // vertex colours, COLOR_0) or a PBRMaterial with a name and base colour, identity node transforms,
-// and mesh metadata as `extras`. Not ported: vertex normals (trimesh writes them only when a mesh has
-// cached normals, which these meshes do not have), UV coordinates and textures, units, cameras,
-// scene metadata, paths, point clouds, Draco and WebP.
+// and mesh and scene metadata as `extras`. Not ported: vertex normals (trimesh writes them only when a
+// mesh has cached normals, which these meshes do not have), UV coordinates and textures, units,
+// cameras, paths, point clouds, Draco and WebP.
 
 import { ValueError } from "../engine/errors.ts";
 import { PyFloat, pyJsonDumps, pyJsonLoads } from "./python_json.ts";
@@ -149,6 +149,10 @@ function jsonify(metadata: Record<string, unknown>): Record<string, unknown> {
   return pyJsonLoads(pyJsonDumps(convert(visible))) as Record<string, unknown>;
 }
 
+/** `isinstance(value, dict)` for a value from `jsonify`. */
+const isDict = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof PyFloat);
+
 interface GltfPrimitive {
   attributes: Record<string, number>;
   indices: number;
@@ -200,10 +204,7 @@ function appendMesh(
     current.extras = jsonify(mesh.metadata);
     const extensions = current.extras.gltf_extensions;
     delete current.extras.gltf_extensions;
-    if (extensions !== null && typeof extensions === "object" && !Array.isArray(extensions) &&
-      !(extensions instanceof PyFloat)) {
-      current.extensions = extensions as Record<string, unknown>;
-    }
+    if (isDict(extensions)) current.extensions = extensions;
   } catch {
     // trimesh drops metadata that is not JSON.
   }
@@ -233,6 +234,17 @@ function createGltfStructure(scene: Scene, options: ExportGlbOptions): [GltfTree
     textures: [],
     materials,
   };
+  if (Object.keys(scene.metadata).length > 0) {
+    try {
+      const extras = jsonify(scene.metadata);
+      (tree.scenes as Record<string, unknown>[])[0]!.extras = extras;
+      const extensions = extras.gltf_extensions;
+      delete extras.gltf_extensions;
+      if (isDict(extensions)) tree.extensions = extensions;
+    } catch {
+      // trimesh leaves out scene metadata that is not JSON.
+    }
+  }
   const materialHashes = new Map<string, number>();
   const meshIndex = new Map<string, number>();
   for (const [name, geometry] of scene.geometry) {
@@ -253,7 +265,7 @@ function createGltfStructure(scene: Scene, options: ExportGlbOptions): [GltfTree
   (tree.scenes as Record<string, unknown>[])[0]!.nodes = nodes.map((_node, index) => index);
   tree.nodes = nodes;
 
-  const used = new Set<string>();
+  const used = new Set<string>(Object.keys((tree.extensions as Record<string, unknown> | undefined) ?? {}));
   for (const mesh of meshes) {
     for (const key of Object.keys(mesh.extensions ?? {})) used.add(key);
     for (const primitive of mesh.primitives) for (const key of Object.keys(primitive.extensions ?? {})) used.add(key);
