@@ -1,0 +1,15 @@
+{
+ "generator": "gen_extractor.py",
+ "source": "tools/oracle/gen_extractor.py (made here, upstream ec3df716)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "board.png": {
+   "bytes": 156920,
+   "sha256": "fda9e9de21fb34008fcd77fe80db60104a3173f0b0680de9ae2572825fd97d7b"
+  },
+  "cases.json": {
+   "bytes": 58596,
+   "sha256": "ddb51a59999ef0b51f2f63c87fa92e18d8bb260adc84da9c714a7a41717e2c11"
+  }
+ }
+}
