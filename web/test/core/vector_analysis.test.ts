@@ -46,7 +46,9 @@
 // material archives) are not covered here; until they are ported they must raise, not be skipped.
 import { existsSync, readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { changeUserFiles } from "../../src/engine/user_files.ts";
 import { KDTree } from "../../src/lib/kdtree.ts";
+import { LUTManager } from "../../src/utils/lut_manager.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import { type NativeSvgModule, loadNativeModule } from "../../src/core/native_svg_adapter.ts";
 import { VectorAnalysis } from "../../src/core/vector_engine/analysis.ts";
@@ -81,14 +83,19 @@ const EXPAT_AVAILABLE = existsSync(new URL("build/wasm/expat/expat.js", root));
 
 /** The LUT that the original loads from rybw4.npy with "4-Color (RYBW)" (rasterpipe's reference of load_lut). */
 function rybw4Lut(cv: OpenCV) {
+  return lutFromRasterpipe(cv, "hifi_rybw4_photo", "rybw4.npy");
+}
+
+/** A LUT as the original loads it, from rasterpipe's lut_data reference (the case that used this file). */
+function lutFromRasterpipe(cv: OpenCV, rasterCase: string, lutPath: string) {
   const cases = JSON.parse(readFileSync(new URL("tests/fixtures/rasterpipe/lut_data/cases.json", root), "utf8"));
   const arrays = loadNpz(new Uint8Array(readFileSync(new URL("tests/fixtures/rasterpipe/lut_data/arrays.npz", root))));
-  const c = cases.hifi_rybw4_photo;
+  const c = cases[rasterCase];
   const array = (ref: { array: string }) => arrays.get(ref.array) as any;
   const lutLab = array(c.lut_lab).data as Float64Array;
   return lutMatcher({
     cv, lut_rgb: array(c.lut_rgb), ref_stacks: array(c.ref_stacks), lut: { lut_lab: lutLab, kdtree: new KDTree(lutLab) },
-    lut_path: "rybw4.npy", hue_matcher: null,
+    lut_path: lutPath, hue_matcher: null,
   });
 }
 
@@ -168,9 +175,9 @@ describe("VectorProcessor.analyzeSvg", () => {
       target_width_mm: 60, layer_height_mm: 0.08 });
   });
 
-  it("the comparison notices a changed recipe, colour, geometry or preview key", () => {
+  it("the comparison notices a changed recipe, colour, geometry or preview key", async () => {
     const wanted = reference.cases[0];
-    const fresh = () => {
+    const fresh = async () => {
       clearParseClipCache();
       const processor = VectorProcessor.fromImgProcessor(rybw4Lut(cv), reference.inputs.color_mode);
       const svg = new Uint8Array(readFileSync(new URL(SVG_FILES[wanted.name]!, root)));
@@ -183,7 +190,7 @@ describe("VectorProcessor.analyzeSvg", () => {
       }
       return out.length;
     };
-    expect(count(fresh())).toBe(0);
+    expect(count(await fresh())).toBe(0);
     const changes: ((a: VectorAnalysis) => void)[] = [
       (a) => { a.matched_shapes[0]!.recipe = a.matched_shapes[0]!.recipe.map((v, i) => (i === 0 ? v + 1 : v)); },
       (a) => { a.matched_shapes[1]!.matched_rgb = [0, 0, 1]; },
@@ -191,25 +198,25 @@ describe("VectorProcessor.analyzeSvg", () => {
       (a) => { a.preview_colors = new Map([...a.preview_colors].map(([k, v]) => [String(k), v])); },
     ];
     for (const change of changes) {
-      const analysis = fresh();
+      const analysis = await fresh();
       change(analysis);
       expect(count(analysis)).toBeGreaterThan(0);
     }
   });
 
-  it("reuses the session's parse/clip cache file", () => {
+  it("reuses the session's parse/clip cache file", async () => {
     const wanted = reference.cases.find((c: { name: string }) => c.name === "common/occlusion");
     const svg = new Uint8Array(readFileSync(new URL(SVG_FILES[wanted.name]!, root)));
     const processorOf = () => VectorProcessor.fromImgProcessor(rybw4Lut(cv), reference.inputs.color_mode);
     clearParseClipCache();
     const first = processorOf();
-    const fresh = first.analyzeSvg(svg, 60, null, { native, cv });
+    const fresh = await first.analyzeSvg(svg, 60, null, { native, cv });
     const key = vectorParseClipCacheKey(first, svg, 60, native);
     const file = serializeParseClipCache(key, peekParseClipCacheEntry(key)!);
     clearParseClipCache();
     const second = processorOf();
     second._parse_clip_cache_path = "session/vector_parse_clip_cache";
-    const cached = second.analyzeSvg(svg, 60, null, { native, cv, parseClipCacheArtifact: file });
+    const cached = await second.analyzeSvg(svg, 60, null, { native, cv, parseClipCacheArtifact: file });
     expect(cached.stage_timings.native_cache_hit).toBe(true);
     const out: string[] = [];
     differences(cached.matched_shapes, wanted.analysis.matched_shapes, num(wanted.analysis.scale_factor), "matched_shapes", out);
@@ -221,29 +228,30 @@ describe("VectorProcessor.analyzeSvg", () => {
     const third = processorOf();
     third._parse_clip_cache_path = "session/vector_parse_clip_cache";
     const other = new Uint8Array(readFileSync(new URL(SVG_FILES["common/holes"]!, root)));
-    expect(third.analyzeSvg(other, 60, null, { native, cv, parseClipCacheArtifact: file }).stage_timings.native_cache_hit).toBe(false);
+    expect((await third.analyzeSvg(other, 60, null, { native, cv, parseClipCacheArtifact: file })).stage_timings.native_cache_hit).toBe(false);
   });
 
   const caseTest = (
     wanted: any, svgFile: string, configure: (processor: VectorProcessor) => void, prefix = "", keepCache = false,
+    lut = () => rybw4Lut(cv), colorMode: string = reference.inputs.color_mode,
   ) => {
     const legacy = wanted.analysis?.stage_timings?.dict?.some(([k, v]: [string, string]) => k === "geometry_backend" && v === "legacy");
     const title = `${prefix}${legacy ? "legacy parser: " : ""}${wanted.name}`;
-    it.skipIf(legacy && !EXPAT_AVAILABLE)(legacy && !EXPAT_AVAILABLE ? `missing WASM (expat): ${title}` : title, () => {
+    it.skipIf(legacy && !EXPAT_AVAILABLE)(legacy && !EXPAT_AVAILABLE ? `missing WASM (expat): ${title}` : title, async () => {
       if (!keepCache) clearParseClipCache();
-      const processor = VectorProcessor.fromImgProcessor(rybw4Lut(cv), reference.inputs.color_mode);
+      const processor = VectorProcessor.fromImgProcessor(lut(), colorMode);
       processor.layer_height_mm = reference.inputs.layer_height_mm;
       configure(processor);
       const svg = new Uint8Array(readFileSync(new URL(svgFile, root)));
       const run = () => processor.analyzeSvg(svg, reference.inputs.target_width_mm, null, { native, cv });
       if (wanted.error) {
-        expect(() => run()).toThrow(wanted.error[1]);
-        try { run(); } catch (error) { expect((error as Error).constructor.name).toBe(wanted.error[0]); }
+        await expect(run()).rejects.toThrow(wanted.error[1]);
+        await run().then(() => undefined, (error: Error) => expect(error.constructor.name).toBe(wanted.error[0]));
         return;
       }
       let analysis: VectorAnalysis;
       try {
-        analysis = run();
+        analysis = await run();
       } catch (error) {
         if (error instanceof VectorNotPortedError) throw new Error(`not ported: ${error.message}`);
         throw error;
@@ -274,5 +282,27 @@ describe("VectorProcessor.analyzeSvg", () => {
       processor.svg_hole_max_area_mm2 = wanted.max_hole_area_mm2;
       processor.svg_hole_max_width_mm = wanted.max_hole_width_mm;
     }, "hole compensation: ", true);
+  }
+
+  // LUT palettes: the files are read from user storage, like a LUT of the user's library.
+  const palettes = JSON.parse(readFileSync(new URL("tests/fixtures/vector_analysis_palette/cases.json", root), "utf8"));
+  const RASTER_CASE: Record<string, string> = {
+    "rybw4_keyed.json": "hifi_keyed_no_cleanup", "merged.npz": "hifi_merged_constrained",
+  };
+  it("stores the palette LUTs", async () => {
+    expect(palettes.inputs).toEqual({ target_width_mm: 60, layer_height_mm: 0.08 });
+    await changeUserFiles(async (changes) => {
+      for (const name of Object.keys(RASTER_CASE)) {
+        await changes.write(`lut-preset/Custom/${name}`, new Uint8Array(readFileSync(new URL(`tests/fixtures/common/luts/${name}`, root))));
+      }
+    });
+    LUTManager.invalidatePresetCache();
+    // As for the hole cases: one process, so a later case of the same SVG hits the parse cache (the LUT is not
+    // part of its key).
+    clearParseClipCache();
+  });
+  for (const wanted of palettes.cases) {
+    caseTest(wanted, `tests/fixtures/common/svg/${wanted.svg}`, () => undefined, "palette: ", true,
+      () => lutFromRasterpipe(cv, RASTER_CASE[wanted.lut]!, `lut-preset/Custom/${wanted.lut}`), wanted.color_mode);
   }
 });

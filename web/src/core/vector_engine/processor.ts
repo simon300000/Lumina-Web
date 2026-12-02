@@ -10,13 +10,15 @@
 // mesh owner before changing one of them.
 //
 // Not ported yet, and raising VectorNotPortedError instead: colour replacements, the
-// material-archive matcher hooks, the hue-aware matcher (hue_weight > 0), the palette of .json/.msgpack/.npz LUTs,
-// and the hole filter of the legacy path (core/vector_structure.py, owned by
+// material-archive matcher hooks, the hue-aware matcher (hue_weight > 0), and the hole filter of the legacy path (core/vector_structure.py, owned by
 // legacysvg). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
 import { ColorSystem } from "../../config/color_system.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
+import { getLogger } from "../../api/structured_logging.ts";
 import { ImportError, ValueError } from "../../engine/errors.ts";
+import { LUTManager } from "../../utils/lut_manager.ts";
+import { buildPalettePreviewColors } from "../pipeline/preview_color_utils.ts";
 import * as svgCore from "../../wasm/svg_core.ts";
 import { CoreDependencyError } from "../errors.ts";
 import {
@@ -106,6 +108,7 @@ export interface AnalyzeSvgOptions {
 
 /** `VectorConfig.VECTOR_NEAR_FILL_QUERY_DELTA_E` */
 const VECTOR_NEAR_FILL_QUERY_DELTA_E = 2.0;
+const log = getLogger("core.vector_engine");
 /** `getattr(VectorConfig, "MIN_COLOR_HOLE_AREA_MM2", 1.0)`: config.py has no such value. */
 const MIN_COLOR_HOLE_AREA_MM2 = 1.0;
 
@@ -251,9 +254,9 @@ export class VectorProcessor implements LegacyProcessor {
    * `analyze_svg(svg_path, target_width_mm, color_replacements)`: parse, clip and colour-match an SVG. `svg` is
    * the file contents. Requires `initGeos()`, and `initLegacySvg()` for documents that svg-core does not support.
    */
-  analyzeSvg(
+  async analyzeSvg(
     svg: Uint8Array, targetWidthMm: number, colorReplacements: unknown = null, options: AnalyzeSvgOptions,
-  ): VectorAnalysis {
+  ): Promise<VectorAnalysis> {
     const stageTimings: Record<string, unknown> = {};
     let svgCoordinateDomain: SvgCoordinateDomain | null = null;
     const expandStrokeToFill = Boolean(this.expand_stroke_to_fill);
@@ -417,9 +420,32 @@ export class VectorProcessor implements LegacyProcessor {
       numChannels = slotNames.length;
       numLayers = (colorConf.layer_count as number | undefined) ?? PrinterConfig.COLOR_LAYERS;
     }
+    // A LUT with palette metadata replaces the slots and preview colours of the colour system (as S01 does).
     const lutPath = matcher.lut_path ?? "";
     if ([".json", ".msgpack", ".npz"].some((suffix) => lutPath.endsWith(suffix))) {
-      throw new VectorNotPortedError("the palette of a .json, .msgpack or .npz LUT is not applied yet");
+      try {
+        const { metadata } = await LUTManager.loadLutWithMetadata(lutPath);
+        const palette = metadata.palette as readonly unknown[] | null | undefined;
+        if (palette && palette.length) {
+          const [paletteSlots, palettePreview] = buildPalettePreviewColors(
+            palette as Parameters<typeof buildPalettePreviewColors>[0], colorConf);
+          slotNames = paletteSlots;
+          previewColors = new Map(palettePreview);
+          numChannels = slotNames.length;
+          colorConf = { ...colorConf, slots: slotNames, preview: previewColors as unknown as Record<number, number[]> };
+        }
+      } catch (error) {
+        // Upstream catches every Exception here and only logs a warning. A step that is not ported is not hidden.
+        if (error instanceof VectorNotPortedError || (error instanceof Error && /NotPorted/.test(error.constructor.name))) {
+          throw error;
+        }
+        log.warning("Failed to extract vector LUT palette", {
+          event: "vector_lut_palette_extract_failed",
+          error_type: error instanceof Error ? error.name : typeof error,
+          error_message: error instanceof Error ? error.message : String(error),
+          path: lutPath,
+        });
+      }
     }
 
     for (const hook of ["solve_for_clipped_shapes", "solve_for_fills"] as const) {
