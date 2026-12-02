@@ -1,0 +1,1024 @@
+{
+ "hifi_rybw4_photo": {
+  "lut_rgb": {
+   "array": "93998165b5669578",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "47d68f8d41d2dc4b",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "85381b4093bca5f1",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/photo.png",
+   "target_width_mm": 12.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_cmyw4_alpha_single": {
+  "lut_rgb": {
+   "array": "bb853d9ea36bf84e",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "fecabd959ce54d61",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "85381b4093bca5f1",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/alpha.png",
+   "target_width_mm": 9.6,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_cmyw6_photo": {
+  "lut_rgb": {
+   "array": "dd69c1a768d8a710",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "1b9b8cfc2d38510b",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "0a2a42311b209a6b",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/photo.png",
+   "target_width_mm": 8.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_rybw6_dynamic_range": {
+  "lut_rgb": {
+   "array": "c19a201550e9f020",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "5f05b94b31c68e54",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "0a2a42311b209a6b",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": true,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/photo.png",
+   "target_width_mm": 8.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_ext5_alpha": {
+  "lut_rgb": {
+   "array": "ac03fec0695a4031",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "ec8f20c8f4e6b92c",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "e1fe1fed0f968fce",
+   "dtype": "int64"
+  },
+  "layer_count": 6,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 6,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 6,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/alpha.png",
+   "target_width_mm": 6.4,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_max8_hue": {
+  "lut_rgb": {
+   "array": "f5549b2958a8fc38",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "7adac0d95c03a1de",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "1a6bcca720a1f172",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": true,
+  "hue_weight": 0.4,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/photo.png",
+   "target_width_mm": 8.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_merged_constrained": {
+  "lut_rgb": {
+   "array": "231abdd75f48ad45",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "a499523013b28f21",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "c0011acdbf3a4abf",
+   "dtype": "int32"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": true,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/photo.png",
+   "target_width_mm": 8.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_keyed_no_cleanup": {
+  "lut_rgb": {
+   "array": "cf5082b6d6e68a1a",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "096faa0d07b5fff2",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "a1481bd0a9f36dd2",
+   "dtype": "int32"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/photo.png",
+   "target_width_mm": 6.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": false
+  }
+ },
+ "hifi_model_package": {
+  "lut_rgb": {
+   "array": "afe77d51bd620315",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "89cb7ca6e30f90cc",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "5b8eb58e976aec09",
+   "dtype": "int32"
+  },
+  "layer_count": 5,
+  "kdtree": false,
+  "predictive_runtime": true,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "predictive_package",
+  "native_reference_source": true,
+  "predictive_modes": [
+   "0.08x5",
+   "0.04x10"
+  ],
+  "supported_modes": [
+   {
+    "mode_key": "0.08x5",
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "layer_order": "Top2Bottom"
+   },
+   {
+    "mode_key": "0.04x10",
+    "color_layers": 10,
+    "layer_height_mm": 0.04,
+    "layer_order": "Top2Bottom"
+   }
+  ],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": 5.0,
+  "predictive_margin": 0.7,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "predictive_package",
+   "native_reference_source": true,
+   "predictive_modes": [
+    "0.08x5",
+    "0.04x10"
+   ],
+   "supported_modes": [
+    {
+     "mode_key": "0.08x5",
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "layer_order": "Top2Bottom"
+    },
+    {
+     "mode_key": "0.04x10",
+     "color_layers": 10,
+     "layer_height_mm": 0.04,
+     "layer_order": "Top2Bottom"
+    }
+   ],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": 5.0,
+   "predictive_margin": 0.7,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/photo.png",
+   "target_width_mm": 6.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_svg_shapes": {
+  "lut_rgb": {
+   "array": "93998165b5669578",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "47d68f8d41d2dc4b",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "85381b4093bca5f1",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/svg/basic_shapes.svg",
+   "target_width_mm": 12.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_bw_outline_loop": {
+  "lut_rgb": {
+   "array": "7669469e4bc26a35",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "a0096bc549b23227",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "00841a7f7264544f",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/alpha.png",
+   "target_width_mm": 6.4,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "hifi_fully_transparent": {
+  "lut_rgb": {
+   "array": "93998165b5669578",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "47d68f8d41d2dc4b",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "85381b4093bca5f1",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/fully_transparent.png",
+   "target_width_mm": 2.0,
+   "modeling_mode": "high-fidelity",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "pixel_rybw4": {
+  "lut_rgb": {
+   "array": "93998165b5669578",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "47d68f8d41d2dc4b",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "85381b4093bca5f1",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/pixel_art.png",
+   "target_width_mm": 13.6,
+   "modeling_mode": "pixel",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "pixel_cmyw4_remap": {
+  "lut_rgb": {
+   "array": "28d4d74ab53f0920",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "d4aa9d68c4165ff8",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "afb54ca7ed929035",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/pixel_art.png",
+   "target_width_mm": 6.8,
+   "modeling_mode": "pixel",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "pixel_bw_single": {
+  "lut_rgb": {
+   "array": "7669469e4bc26a35",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "a0096bc549b23227",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "00841a7f7264544f",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/alpha.png",
+   "target_width_mm": 20.4,
+   "modeling_mode": "pixel",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "pixel_max8_coating": {
+  "lut_rgb": {
+   "array": "f5549b2958a8fc38",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "7adac0d95c03a1de",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "1a6bcca720a1f172",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/pixel_art_palette.png",
+   "target_width_mm": 13.6,
+   "modeling_mode": "pixel",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "pixel_ext5_one_pixel": {
+  "lut_rgb": {
+   "array": "ac03fec0695a4031",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "ec8f20c8f4e6b92c",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "e1fe1fed0f968fce",
+   "dtype": "int64"
+  },
+  "layer_count": 6,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 6,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 6,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/one_pixel.png",
+   "target_width_mm": 2.0,
+   "modeling_mode": "pixel",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ },
+ "pixel_rybw6_photo": {
+  "lut_rgb": {
+   "array": "c19a201550e9f020",
+   "dtype": "uint8"
+  },
+  "lut_lab": {
+   "array": "5f05b94b31c68e54",
+   "dtype": "float64"
+  },
+  "ref_stacks": {
+   "array": "0a2a42311b209a6b",
+   "dtype": "int64"
+  },
+  "layer_count": 5,
+  "kdtree": "KDTree",
+  "predictive_runtime": false,
+  "hue_matcher": false,
+  "hue_weight": 0.0,
+  "chroma_gate": 15.0,
+  "source_kind": "legacy_lookup",
+  "native_reference_source": false,
+  "predictive_modes": [],
+  "supported_modes": [],
+  "requested_color_layers": 5,
+  "requested_layer_height_mm": 0.08,
+  "predictive_warnings": [],
+  "predictive_threshold": null,
+  "predictive_margin": null,
+  "use_lut_constrained": false,
+  "auto_dynamic_range": false,
+  "svg_pixels_per_mm": 10.0,
+  "last_match_info": {
+   "match_mode": "legacy",
+   "source_kind": "legacy_lookup",
+   "native_reference_source": false,
+   "predictive_modes": [],
+   "supported_modes": [],
+   "requested_color_layers": 5,
+   "requested_layer_height_mm": 0.08,
+   "warnings": [],
+   "predictive_threshold": null,
+   "predictive_margin": null,
+   "model_enable": false,
+   "model_only": false
+  },
+  "process_image": {
+   "image_path": "common/images/photo.png",
+   "target_width_mm": 16.8,
+   "modeling_mode": "pixel",
+   "quantize_colors": 48,
+   "blur_kernel": 0,
+   "smooth_sigma": 10,
+   "enable_cleanup": true
+  }
+ }
+}

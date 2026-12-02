@@ -1,0 +1,1869 @@
+{
+ "files": [
+  {
+   "file": "big_endian16.tiff",
+   "opencv": [
+    "uint16",
+    [
+     30,
+     50
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "83f86a82fc54fe7b0f43ea0a7b0381a60d0c929b92f68038195fa8132a1ac29d"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "83f86a82fc54fe7b0f43ea0a7b0381a60d0c929b92f68038195fa8132a1ac29d"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "9779bfeffe7c4a3a03cddd8cc9fa148537bd885ca5c4a38dc90d1d8b740c74d7",
+      "array": "9779bfeffe7c4a3a"
+     },
+     "stats": {
+      "min_mm": 1.2447059154510498,
+      "max_mm": 4.880784034729004,
+      "avg_mm": 3.0633351802825928
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "bit.bmp",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "cd2430aacbd941e178116cff8fa39cf751d59758c5b197da2b30c3d1110dbff0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "cd2430aacbd941e178116cff8fa39cf751d59758c5b197da2b30c3d1110dbff0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "ccce7157737d153089bcf2ed5199fa54841a88c38bbd7ef258b8265993d1cd0c",
+      "array": "ccce7157737d1530"
+     },
+     "stats": {
+      "min_mm": 1.2000000476837158,
+      "max_mm": 5.0,
+      "avg_mm": 3.027352809906006
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "bit.png",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "cd2430aacbd941e178116cff8fa39cf751d59758c5b197da2b30c3d1110dbff0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "cd2430aacbd941e178116cff8fa39cf751d59758c5b197da2b30c3d1110dbff0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "ccce7157737d153089bcf2ed5199fa54841a88c38bbd7ef258b8265993d1cd0c",
+      "array": "ccce7157737d1530"
+     },
+     "stats": {
+      "min_mm": 1.2000000476837158,
+      "max_mm": 5.0,
+      "avg_mm": 3.027352809906006
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "bit.tiff",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "cd2430aacbd941e178116cff8fa39cf751d59758c5b197da2b30c3d1110dbff0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "cd2430aacbd941e178116cff8fa39cf751d59758c5b197da2b30c3d1110dbff0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "ccce7157737d153089bcf2ed5199fa54841a88c38bbd7ef258b8265993d1cd0c",
+      "array": "ccce7157737d1530"
+     },
+     "stats": {
+      "min_mm": 1.2000000476837158,
+      "max_mm": 5.0,
+      "avg_mm": 3.027352809906006
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "cmyk.jpg",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c3a99b4f77ee98c3f2a52c37463a78b308f9c91d930b22821401b9746ff0f240"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c3a99b4f77ee98c3f2a52c37463a78b308f9c91d930b22821401b9746ff0f240"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "738c7c380b079dc53afa59a1116df24d70353d104297a4dfb530743ed960786e",
+      "array": "738c7c380b079dc5"
+     },
+     "stats": {
+      "min_mm": 1.6768628358840942,
+      "max_mm": 4.478431701660156,
+      "avg_mm": 3.083514928817749
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "cmyk.tiff",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     4
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "f08eab07cca7629e34b2dd7b3fd6acde4dc4c35f96d2159d4bbebfc696ccd725"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "f08eab07cca7629e34b2dd7b3fd6acde4dc4c35f96d2159d4bbebfc696ccd725"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "efe07e3348f0e4e22e6122b7cb5f834332c55a5dfbe30a0b298babacb870f18b",
+      "array": "efe07e3348f0e4e2"
+     },
+     "stats": {
+      "min_mm": 2.1239216327667236,
+      "max_mm": 4.344313621520996,
+      "avg_mm": 3.2315099239349365
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "cut_palette.bmp",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_palette.bmp"
+    }
+   },
+   "process": {
+    "result": {
+     "success": false,
+     "height_matrix": null,
+     "stats": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_palette.bmp"
+    }
+   }
+  },
+  {
+   "file": "cut_palette.gif",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_palette.gif"
+    }
+   },
+   "process": {
+    "result": {
+     "success": false,
+     "height_matrix": null,
+     "stats": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_palette.gif"
+    }
+   }
+  },
+  {
+   "file": "cut_palette.png",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_palette.png"
+    }
+   },
+   "process": {
+    "result": {
+     "success": false,
+     "height_matrix": null,
+     "stats": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_palette.png"
+    }
+   }
+  },
+  {
+   "file": "cut_rgb.jpg",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_rgb.jpg"
+    }
+   },
+   "process": {
+    "result": {
+     "success": false,
+     "height_matrix": null,
+     "stats": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_rgb.jpg"
+    }
+   }
+  },
+  {
+   "file": "cut_rgb.tiff",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_rgb.tiff"
+    }
+   },
+   "process": {
+    "result": {
+     "success": false,
+     "height_matrix": null,
+     "stats": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_rgb.tiff"
+    }
+   }
+  },
+  {
+   "file": "cut_rgb.webp",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_rgb.webp"
+    }
+   },
+   "process": {
+    "result": {
+     "success": false,
+     "height_matrix": null,
+     "stats": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/cut_rgb.webp"
+    }
+   }
+  },
+  {
+   "file": "float32.tiff",
+   "opencv": [
+    "float32",
+    [
+     30,
+     50
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "9a877d98bb6c4206f50ee77d141cac169dd6cae4815432c093040392a969da87"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "9a877d98bb6c4206f50ee77d141cac169dd6cae4815432c093040392a969da87"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "496d9cd67ffe0c9d84f078dc94c8c7bfa862c93bd7a7e104c278c55ca83d2c87",
+      "array": "496d9cd67ffe0c9d"
+     },
+     "stats": {
+      "min_mm": 1.2596079111099243,
+      "max_mm": 4.985097885131836,
+      "avg_mm": 2.8218302726745605
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "gray.jpg",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "6bdf691def536bbaa878b2219604e230b597ff13cdf486513f272d4b8107afe3"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "6bdf691def536bbaa878b2219604e230b597ff13cdf486513f272d4b8107afe3"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "cb8b3948d6136ac1c67161950c9cd3a9244c6c030ca4de2827b9a1cf33f77dbd",
+      "array": "cb8b3948d6136ac1"
+     },
+     "stats": {
+      "min_mm": 1.2447059154510498,
+      "max_mm": 4.8062744140625,
+      "avg_mm": 3.0254902839660645
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "gray_alpha.png",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     4
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "86d31cf5784f283dc077bb8cc570f979e43beb64be38f1e4c75330cd1bb38c6c"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "86d31cf5784f283dc077bb8cc570f979e43beb64be38f1e4c75330cd1bb38c6c"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "76247ae861feb48ba3d3199c6211ea3c0d8170734dbd4ab789c7c0162f552f54",
+      "array": "76247ae861feb48b"
+     },
+     "stats": {
+      "min_mm": 1.6619608402252197,
+      "max_mm": 4.478431701660156,
+      "avg_mm": 3.068861484527588
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "gray_alpha.tiff",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "86d31cf5784f283dc077bb8cc570f979e43beb64be38f1e4c75330cd1bb38c6c"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "86d31cf5784f283dc077bb8cc570f979e43beb64be38f1e4c75330cd1bb38c6c"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "76247ae861feb48ba3d3199c6211ea3c0d8170734dbd4ab789c7c0162f552f54",
+      "array": "76247ae861feb48b"
+     },
+     "stats": {
+      "min_mm": 1.6619608402252197,
+      "max_mm": 4.478431701660156,
+      "avg_mm": 3.068861484527588
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "int32.tiff",
+   "opencv": [
+    "int32",
+    [
+     30,
+     50
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ede2dd61bbdf985b4edd9c230d2140ed2c034c98ba4eff1611fa572e633b869c"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ede2dd61bbdf985b4edd9c230d2140ed2c034c98ba4eff1611fa572e633b869c"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "f94754d3df8334d9c89d03d331d99838ea06e4fc516186221ac846cb26f817e5",
+      "array": "f94754d3df8334d9"
+     },
+     "stats": {
+      "min_mm": 1.2596079111099243,
+      "max_mm": 4.955294132232666,
+      "avg_mm": 2.8019607067108154
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "lab.tiff",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "d2d99df52a091990fda2fe3f68468ef5947e1d9e6dbd7d4d90c0e542dda63611"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "d2d99df52a091990fda2fe3f68468ef5947e1d9e6dbd7d4d90c0e542dda63611"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "872f6f362841cd73174a1943c88588283e04cc6e691bb8c75523f8596b3607de",
+      "array": "872f6f362841cd73"
+     },
+     "stats": {
+      "min_mm": 1.2000000476837158,
+      "max_mm": 4.493333339691162,
+      "avg_mm": 2.7635574340820312
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "no_end.gif",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "3c5c5dbcc7675cfe56b653a3c9cd8aea824e3d7d43852caf18df0ea93c618070",
+      "array": "3c5c5dbcc7675cfe"
+     },
+     "stats": {
+      "min_mm": 1.9003922939300537,
+      "max_mm": 4.120784282684326,
+      "avg_mm": 3.0649805068969727
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "no_end.png",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "cd2430aacbd941e178116cff8fa39cf751d59758c5b197da2b30c3d1110dbff0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "cd2430aacbd941e178116cff8fa39cf751d59758c5b197da2b30c3d1110dbff0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "ccce7157737d153089bcf2ed5199fa54841a88c38bbd7ef258b8265993d1cd0c",
+      "array": "ccce7157737d1530"
+     },
+     "stats": {
+      "min_mm": 1.2000000476837158,
+      "max_mm": 5.0,
+      "avg_mm": 3.027352809906006
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "palette.bmp",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "3c5c5dbcc7675cfe56b653a3c9cd8aea824e3d7d43852caf18df0ea93c618070",
+      "array": "3c5c5dbcc7675cfe"
+     },
+     "stats": {
+      "min_mm": 1.9003922939300537,
+      "max_mm": 4.120784282684326,
+      "avg_mm": 3.0649805068969727
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "palette.gif",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "3c5c5dbcc7675cfe56b653a3c9cd8aea824e3d7d43852caf18df0ea93c618070",
+      "array": "3c5c5dbcc7675cfe"
+     },
+     "stats": {
+      "min_mm": 1.9003922939300537,
+      "max_mm": 4.120784282684326,
+      "avg_mm": 3.0649805068969727
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "palette.png",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "3c5c5dbcc7675cfe56b653a3c9cd8aea824e3d7d43852caf18df0ea93c618070",
+      "array": "3c5c5dbcc7675cfe"
+     },
+     "stats": {
+      "min_mm": 1.9003922939300537,
+      "max_mm": 4.120784282684326,
+      "avg_mm": 3.0649805068969727
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "palette.tiff",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "c651efda3679fd211287049fd3cdddf84d39518574b9d8477ccb9970b341ddb0"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "3c5c5dbcc7675cfe56b653a3c9cd8aea824e3d7d43852caf18df0ea93c618070",
+      "array": "3c5c5dbcc7675cfe"
+     },
+     "stats": {
+      "min_mm": 1.9003922939300537,
+      "max_mm": 4.120784282684326,
+      "avg_mm": 3.0649805068969727
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "rgb.jpg",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "8631a80e81b54d2682da27b82a51041d2347f1f114d38adfb16a74c0dcabdcec"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "8631a80e81b54d2682da27b82a51041d2347f1f114d38adfb16a74c0dcabdcec"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "771786151ad719be7f90ed8c43194320037812ed6807f67e00d28613c21a3c90",
+      "array": "771786151ad719be"
+     },
+     "stats": {
+      "min_mm": 1.6619608402252197,
+      "max_mm": 4.463529586791992,
+      "avg_mm": 3.0684266090393066
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "rgb.tiff",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ac7749271eecce06df7d8e661570184adf97a826b6e38a5a71e3ae7560026a77"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ac7749271eecce06df7d8e661570184adf97a826b6e38a5a71e3ae7560026a77"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "b305f0e4eea363511ba8adc013dad592e947669337f317cf94dfec91bc4b81ad",
+      "array": "b305f0e4eea36351"
+     },
+     "stats": {
+      "min_mm": 1.6619608402252197,
+      "max_mm": 4.478431701660156,
+      "avg_mm": 3.068892478942871
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "rgb.webp",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ac7749271eecce06df7d8e661570184adf97a826b6e38a5a71e3ae7560026a77"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ac7749271eecce06df7d8e661570184adf97a826b6e38a5a71e3ae7560026a77"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "b305f0e4eea363511ba8adc013dad592e947669337f317cf94dfec91bc4b81ad",
+      "array": "b305f0e4eea36351"
+     },
+     "stats": {
+      "min_mm": 1.6619608402252197,
+      "max_mm": 4.478431701660156,
+      "avg_mm": 3.068892478942871
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "rgb16.png",
+   "opencv": [
+    "uint16",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "b55033e7dac0316298dc0ebd5880ce8790a289df2ff8f97d37f22ac534dd4dfa"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "b55033e7dac0316298dc0ebd5880ce8790a289df2ff8f97d37f22ac534dd4dfa"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "c746d4bf584362abe63ca622edf9de71da8d6f872287762fe0e4092ae009c88f",
+      "array": "c746d4bf584362ab"
+     },
+     "stats": {
+      "min_mm": 2.0196080207824707,
+      "max_mm": 4.389019966125488,
+      "avg_mm": 3.202637195587158
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "rgb16.tiff",
+   "opencv": [
+    "uint16",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "b55033e7dac0316298dc0ebd5880ce8790a289df2ff8f97d37f22ac534dd4dfa"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "b55033e7dac0316298dc0ebd5880ce8790a289df2ff8f97d37f22ac534dd4dfa"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "c746d4bf584362abe63ca622edf9de71da8d6f872287762fe0e4092ae009c88f",
+      "array": "c746d4bf584362ab"
+     },
+     "stats": {
+      "min_mm": 2.0196080207824707,
+      "max_mm": 4.389019966125488,
+      "avg_mm": 3.202637195587158
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "rgba.tiff",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     4
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "29c51e5e03b961097ed59869997834c9f3081afaac2b897faff33dc4486d2a42"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "29c51e5e03b961097ed59869997834c9f3081afaac2b897faff33dc4486d2a42"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "7f98fc70642bf4d4fa54b5db9f466e8ee29c4c4edee268a355933215152582c1",
+      "array": "7f98fc70642bf4d4"
+     },
+     "stats": {
+      "min_mm": 1.2149020433425903,
+      "max_mm": 4.031372547149658,
+      "avg_mm": 2.290078639984131
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "rgba.webp",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     4
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "63291b466984ae2f148cc18d7040a6cddf0a4ea1073d47832002f27c1014e759"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "63291b466984ae2f148cc18d7040a6cddf0a4ea1073d47832002f27c1014e759"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "4d988384962e9906003c7d5b52059154b04955534ae4f57899f19e30cb10c0e4",
+      "array": "4d988384962e9906"
+     },
+     "stats": {
+      "min_mm": 1.4384313821792603,
+      "max_mm": 4.344313621520996,
+      "avg_mm": 3.1935720443725586
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "rgba16.png",
+   "opencv": [
+    "uint16",
+    [
+     30,
+     50,
+     4
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "08d421d5889ac11c4ef9f4bbb0621aa4641cfba3df8215eac258e189509a13c7"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "08d421d5889ac11c4ef9f4bbb0621aa4641cfba3df8215eac258e189509a13c7"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "350712b0b5a572256e988f9a6968c62b595c04207100240da97985b119801f2c",
+      "array": "350712b0b5a57225"
+     },
+     "stats": {
+      "min_mm": 1.6619608402252197,
+      "max_mm": 4.493333339691162,
+      "avg_mm": 3.080751895904541
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "text.png",
+   "opencv": null,
+   "validate": {
+    "result": {
+     "success": false,
+     "grayscale": null,
+     "original_size": null,
+     "thumbnail": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/text.png"
+    }
+   },
+   "process": {
+    "result": {
+     "success": false,
+     "height_matrix": null,
+     "stats": null,
+     "warnings": [],
+     "error": "无法读取高度图文件: <heightmaps>/text.png"
+    }
+   }
+  },
+  {
+   "file": "transparent.png",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     4
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "45719c749bea5e543739f77e912f7ad003737fe310302d99892e088e9d4c39d6"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "45719c749bea5e543739f77e912f7ad003737fe310302d99892e088e9d4c39d6"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "2623fef8004b193bac255b8d8361f1c7d032826fe70b820741b0609ff973c72a",
+      "array": "2623fef8004b193b"
+     },
+     "stats": {
+      "min_mm": 2.3027453422546387,
+      "max_mm": 4.16549015045166,
+      "avg_mm": 3.227163553237915
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  },
+  {
+   "file": "ycbcr.tiff",
+   "opencv": [
+    "uint8",
+    [
+     30,
+     50,
+     3
+    ]
+   ],
+   "validate": {
+    "result": {
+     "success": true,
+     "grayscale": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ed906f3c9742f334f54da3f689fc901f4579054f31e249b182cf568c14d29722"
+     },
+     "original_size": [
+      50,
+      30
+     ],
+     "thumbnail": {
+      "dtype": "uint8",
+      "shape": [
+       30,
+       50
+      ],
+      "sha256": "ed906f3c9742f334f54da3f689fc901f4579054f31e249b182cf568c14d29722"
+     },
+     "warnings": [],
+     "error": null
+    }
+   },
+   "process": {
+    "result": {
+     "success": true,
+     "height_matrix": {
+      "dtype": "float32",
+      "shape": [
+       20,
+       24
+      ],
+      "sha256": "526a36c597bebcc752222a06817e14f2b2500b153753bb257b8106038e89a572",
+      "array": "526a36c597bebcc7"
+     },
+     "stats": {
+      "min_mm": 1.6619608402252197,
+      "max_mm": 4.463529586791992,
+      "avg_mm": 3.0614724159240723
+     },
+     "warnings": [
+      "⚠️ Aspect ratio deviation is 39%; this may distort relief details (heightmap: 50x30, target: 24x20)."
+     ],
+     "error": null
+    }
+   }
+  }
+ ],
+ "zero_target": [
+  {
+   "target": [
+    0,
+    20
+   ],
+   "error": "ZeroDivisionError",
+   "message": "float division by zero"
+  },
+  {
+   "target": [
+    24,
+    0
+   ],
+   "error": "error",
+   "message": "OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgproc/src/resize.cpp:3590: error: (-215:Assertion failed) inv_scale_x > 0 in function 'resize'\n"
+  }
+ ]
+}

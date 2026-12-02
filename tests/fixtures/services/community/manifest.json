@@ -1,0 +1,27 @@
+{
+ "generator": "gen_services_community.py",
+ "source": "Made by this script with the original Lumina Studio code @ ec3df716",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "functions.json": {
+   "bytes": 281409,
+   "sha256": "aaf040a7ad17a3e9a71f9d01f0d6168cbbedb249dd7fdeaa7f759eca8d6a98aa"
+  },
+  "photos.json": {
+   "bytes": 531092,
+   "sha256": "82d523fe7af53981f83a17f33998bab5a482a095da02f4a213769cdb26f66487"
+  },
+  "queue.json": {
+   "bytes": 251303,
+   "sha256": "e28bf2de3070003cb78d01d4f12909eaf13afdd12a91b3b4d47f0c91235a1b88"
+  },
+  "revisions.json": {
+   "bytes": 138896,
+   "sha256": "b862707ac9cdc0035fe9aa6543213f3a4383b98d35aca00d84cf995708161c53"
+  },
+  "scenarios.json": {
+   "bytes": 580038,
+   "sha256": "c6f281f6eeb6b8bdbf62a7efb1c9ea8caa0088db9412ff371695bea7ea28abeb"
+  }
+ }
+}

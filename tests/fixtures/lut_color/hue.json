@@ -1,0 +1,1617 @@
+{
+ "directions": {
+  "equal": true,
+  "hues": 39920,
+  "nearest": {
+   "20.0": {
+    "below_1e-12": 0,
+    "smallest_other": 1.0658096698534791e-06
+   },
+   "25.0": {
+    "below_1e-12": 0,
+    "smallest_other": 1.0658096698534791e-06
+   },
+   "30.0": {
+    "below_1e-12": 0,
+    "smallest_other": 4.879637458543584e-07
+   },
+   "45.0": {
+    "below_1e-12": 26616,
+    "smallest_other": 0.001931947920922994
+   },
+   "50.0": {
+    "below_1e-12": 0,
+    "smallest_other": 2.1295157637268858e-07
+   },
+   "55.0": {
+    "below_1e-12": 0,
+    "smallest_other": 4.863661501985916e-06
+   },
+   "80.0": {
+    "below_1e-12": 0,
+    "smallest_other": 4.049016638418834e-06
+   }
+  }
+ },
+ "pairs": {
+  "count": 26616,
+  "below": 3995
+ },
+ "searches": {
+  "count": 16654,
+  "below": 2079
+ },
+ "inputs": 7169,
+ "matches": [
+  {
+   "lut": "bw",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_0",
+   "dark": 27
+  },
+  {
+   "lut": "bw",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_1",
+   "dark": 27
+  },
+  {
+   "lut": "bw",
+   "k": 32,
+   "gate": 0.0,
+   "key": "match_2",
+   "dark": 27
+  },
+  {
+   "lut": "bw",
+   "k": 1,
+   "gate": 15.0,
+   "key": "match_3",
+   "dark": 27
+  },
+  {
+   "lut": "bw",
+   "k": 32,
+   "gate": 5.0,
+   "key": "match_4",
+   "dark": 27
+  },
+  {
+   "lut": "bw",
+   "k": 5,
+   "gate": 200.0,
+   "key": "match_5",
+   "dark": 27
+  },
+  {
+   "lut": "rybw4",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_6",
+   "dark": 5
+  },
+  {
+   "lut": "rybw4",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_7",
+   "dark": 5
+  },
+  {
+   "lut": "rybw4",
+   "k": 32,
+   "gate": 0.0,
+   "key": "match_8",
+   "dark": 5
+  },
+  {
+   "lut": "rybw4",
+   "k": 1,
+   "gate": 15.0,
+   "key": "match_9",
+   "dark": 5
+  },
+  {
+   "lut": "rybw4",
+   "k": 32,
+   "gate": 5.0,
+   "key": "match_10",
+   "dark": 5
+  },
+  {
+   "lut": "rybw4",
+   "k": 5,
+   "gate": 200.0,
+   "key": "match_11",
+   "dark": 5
+  },
+  {
+   "lut": "cmyw6",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_12",
+   "dark": 10
+  },
+  {
+   "lut": "cmyw6",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_13",
+   "dark": 10
+  },
+  {
+   "lut": "max8",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_14",
+   "dark": 21
+  },
+  {
+   "lut": "max8",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_15",
+   "dark": 21
+  },
+  {
+   "lut": "one",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_16",
+   "dark": 0
+  },
+  {
+   "lut": "one",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_17",
+   "dark": 0
+  },
+  {
+   "lut": "two",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_18",
+   "dark": 1
+  },
+  {
+   "lut": "two",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_19",
+   "dark": 1
+  },
+  {
+   "lut": "one_dark",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_20",
+   "dark": 1
+  },
+  {
+   "lut": "one_dark",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_21",
+   "dark": 1
+  },
+  {
+   "lut": "no_dark",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_22",
+   "dark": 0
+  },
+  {
+   "lut": "no_dark",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_23",
+   "dark": 0
+  },
+  {
+   "lut": "repeated",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_24",
+   "dark": 4
+  },
+  {
+   "lut": "repeated",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_25",
+   "dark": 4
+  },
+  {
+   "lut": "repeated",
+   "k": 32,
+   "gate": 0.0,
+   "key": "match_26",
+   "dark": 4
+  },
+  {
+   "lut": "repeated",
+   "k": 1,
+   "gate": 15.0,
+   "key": "match_27",
+   "dark": 4
+  },
+  {
+   "lut": "repeated",
+   "k": 32,
+   "gate": 5.0,
+   "key": "match_28",
+   "dark": 4
+  },
+  {
+   "lut": "repeated",
+   "k": 5,
+   "gate": 200.0,
+   "key": "match_29",
+   "dark": 4
+  },
+  {
+   "lut": "grays",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_30",
+   "dark": 29
+  },
+  {
+   "lut": "grays",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_31",
+   "dark": 29
+  },
+  {
+   "lut": "random",
+   "k": 32,
+   "gate": 15.0,
+   "key": "match_32",
+   "dark": 2
+  },
+  {
+   "lut": "random",
+   "k": 16,
+   "gate": 15.0,
+   "key": "match_33",
+   "dark": 2
+  },
+  {
+   "lut": "random",
+   "k": 32,
+   "gate": 0.0,
+   "key": "match_34",
+   "dark": 2
+  },
+  {
+   "lut": "random",
+   "k": 1,
+   "gate": 15.0,
+   "key": "match_35",
+   "dark": 2
+  },
+  {
+   "lut": "random",
+   "k": 32,
+   "gate": 5.0,
+   "key": "match_36",
+   "dark": 2
+  },
+  {
+   "lut": "random",
+   "k": 5,
+   "gate": 200.0,
+   "key": "match_37",
+   "dark": 2
+  }
+ ],
+ "cubes": [
+  {
+   "lut": "rybw4",
+   "blocks": "79f6e41a e6bfe489 8fdc94f3 491223e5 25b7ec6b b9c2ad2e bafad402 7106e7e7 b87b4bf8 a9da60f9 fc165463 5497037c 9a71932b 5d8e8221 d84ecaf9 6d43a04c 0ead9615 1a40e733 b7c1d5c6 545b8f31 883b41b4 5be8aaaa a73ff0fc 3dd69643 c8bc3ed6 9b9f5f7a e0840526 debb57ee 6e577b8a 0e618a3a 936cf0c0 b414aa1b b04bb8f6 417ab9d6 1d04d069 196a39e5 f0f5d781 19e8ae05 ea5910fb 45f5795f 6a564b24 9d469884 85e4269b 6315424e 4a1ba71b 54d101ca a717e0af a3c57999 9a0baacf b27e90d5 f58659d8 447137f4 329ede0f 6be46bca 13d1ba46 6051d634 9c4ec86f aa83d51d ccbf1817 55a6e22b 31248109 8aeebb32 e8a93217 c21b0d29"
+  },
+  {
+   "lut": "cmyw6",
+   "blocks": "3f30968a 2007da8b 490e8995 039dc0c4 165c4b40 cec8225b e25d340d 6b486438 afc498a5 c757c221 e6a25c61 3e8901e8 e09fcdb1 bbd6b551 f759d0c5 86eee989 faf87251 c799911e 088cf8db 27ec5a73 df48fa06 e3b3c647 77ed639f f0ca2699 0f62e036 20926d2c 81432556 75700ca2 be1a4c33 f4672ef5 1499a7eb d36665fd 5094d7fc 4d078fa0 ab093b75 dbfb4c7d 82eb47c4 861ccff0 9fa847dd fb7eb9b8 3e7165b0 8b7e7575 48511832 91236cfa a6b5ac0f 16eff0e7 03239b0f c6b10b16 9573e112 e2521e33 57cad15e 3258694e bff55947 881e5ba9 6a7e1141 5489c11b 4c802e85 64f0377b 7cb2cbc2 e879642f 6c9d5bd4 979bd999 531398ab 6ed030a7"
+  },
+  {
+   "lut": "max8",
+   "blocks": "6c8f9c58 8467826a 83805451 0d6b19f6 8b3d6f5d 6ccb4cb1 6017e125 d54c9e11 aaec4f2f 9c39ceef 189cfc13 6dd4b6cd 9791afdd ab25bc1d 1efcd1b9 953a3c20 c80a19a5 83ed47e4 ea072c6c 5fa4682a 3a9e5cd1 dd5513fd 66418970 e4126aa4 0716bda3 c79d967e d3b2fc5f 9d92e5a1 1b2865d3 b39b82fc e79f8d20 0cb44c3e c162ce2c e20c4790 ce373451 3b9086e1 4d8e7652 f4ba98e2 4bbfe43c 64456659 178d2b8d cce8b03a 345fc33c d9c6975a ac50f622 0f4d7308 1a21c919 47eecbd0 da2294bd cee88124 f460da08 b6ff4fbb f7747b4b 1c626283 fd817b56 c1fd89c0 f6b4d3b6 34441b36 4be59c36 e0425b05 bc30dd4d c58f6677 3fbcf08a 4392af6f"
+  }
+ ],
+ "floats": [
+  {
+   "lab": "float_0_lab",
+   "k": 32,
+   "gate": 15.0,
+   "key": "float_0_0"
+  },
+  {
+   "lab": "float_0_lab",
+   "k": 16,
+   "gate": 15.0,
+   "key": "float_0_1"
+  },
+  {
+   "lab": "float_0_lab",
+   "k": 32,
+   "gate": 0.0,
+   "key": "float_0_2"
+  },
+  {
+   "lab": "float_1_lab",
+   "k": 32,
+   "gate": 15.0,
+   "key": "float_1_3"
+  },
+  {
+   "lab": "float_1_lab",
+   "k": 16,
+   "gate": 15.0,
+   "key": "float_1_4"
+  },
+  {
+   "lab": "float_1_lab",
+   "k": 32,
+   "gate": 0.0,
+   "key": "float_1_5"
+  },
+  {
+   "lab": "float_2_lab",
+   "k": 32,
+   "gate": 15.0,
+   "key": "float_2_6"
+  },
+  {
+   "lab": "float_2_lab",
+   "k": 16,
+   "gate": 15.0,
+   "key": "float_2_7"
+  },
+  {
+   "lab": "float_2_lab",
+   "k": 32,
+   "gate": 0.0,
+   "key": "float_2_8"
+  }
+ ],
+ "weights": [
+  {
+   "options": {},
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 0.0
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 0.025
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.93783046875
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.05
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.8787687499999999
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.075
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.82273515625
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.1
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.7696500000000001
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.125
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.71943359375
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.15
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.6720062499999999
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.175
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.6272882812499999
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.2
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.5852
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.225
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.54566171875
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.25
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.50859375
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.275
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.47391640625
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.3
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.4415499999999999
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.325
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.41141484375000004
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.35
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.38343125
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.375
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.35751953125
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.4
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.33359999999999995
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.425
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.31159296875
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.45
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.29141875000000006
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.475
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.27299765625
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.5
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.25625
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.525
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.24109609374999996
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.55
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.22745624999999997
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.575
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.21525078125000002
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.6
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.2044
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.625
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.19482421875
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.65
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.18644375
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.675
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.17917890625
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.7
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.17295
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.725
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.16767734374999999
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.75
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.16328125
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.775
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15968203125
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.8
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.1568
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.825
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15455546875
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.85
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15286875
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.875
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15166015624999998
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.9
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15084999999999998
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.925
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15035859375
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.95
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15010625
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 0.975
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15001328125
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 1.0
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": -1.0
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 1.5
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": -0.0
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": "nan"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    "nan"
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": "inf"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": "-inf"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 1e-09
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999999974500001
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "preset": "classic"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "preset": "mild"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.44
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "preset": "balanced"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.26
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "preset": "strong"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "preset": ""
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "preset": "other"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "preset": "strong",
+    "hue_weight": 0.0
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.15
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "preset": "classic",
+    "hue_weight": 1.0
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "preset": "other",
+    "hue_weight": 0.5
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.25625
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "w_L": 2.0,
+    "w_C": 3.0,
+    "w_H": 0.5,
+    "preset": "classic"
+   },
+   "weights": [
+    2.0,
+    3.0,
+    0.5
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "w_L": 2.0,
+    "w_C": 3.0,
+    "preset": "mild"
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.44
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "w_L": 1.0,
+    "w_C": 1.0,
+    "w_H": 1.0,
+    "hue_weight": 1.0
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "w_L": 1.0,
+    "w_C": 1.0,
+    "w_H": 1.000002
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.000002
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "w_H": 0.2
+   },
+   "weights": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "w_L": 0.0,
+    "w_C": 1.0,
+    "w_H": 1.0
+   },
+   "weights": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "match": 1
+  }
+ ],
+ "switch": [
+  {
+   "options": {
+    "hue_weight": 3.9215701441719375e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000054
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701452821605e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000052
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701463923835e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000049
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701475026066e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000046
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701486128296e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000043
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701497230526e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.999999000000004
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701508332756e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000037
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701519434987e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000034
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701530537217e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000032
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701541639447e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000029
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570155274168e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000026
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570156384391e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000023
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570157494614e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000021
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570158604837e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000017
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.92157015971506e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000015
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570160825283e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000012
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570161935506e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000009
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570163045729e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000006
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570164155952e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000003
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570165266175e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999990000000001
+   ],
+   "match": 0
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570166376398e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999997
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570167486621e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999995
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570168596844e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999992
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570169707067e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.999998999999999
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.92157017081729e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999986
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570171927513e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999983
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570173037736e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999981
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570174147959e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999978
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570175258182e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999975
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570176368405e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999972
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570177478628e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.999998999999997
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.921570178588851e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999966
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701796990743e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999964
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701808092973e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999961
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701819195203e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999959
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701830297434e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999955
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701841399664e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999952
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701852501894e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.999998999999995
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701863604124e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999946
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701874706355e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999944
+   ],
+   "match": 1
+  },
+  {
+   "options": {
+    "hue_weight": 3.9215701885808585e-07
+   },
+   "weights": [
+    1.0,
+    1.0,
+    0.9999989999999941
+   ],
+   "match": 1
+  }
+ ],
+ "errors": {
+  "nan": {
+   "error": [
+    "ValueError",
+    "data must be finite, check for nan or inf values"
+   ]
+  },
+  "infinite": {
+   "error": [
+    "ValueError",
+    "data must be finite, check for nan or inf values"
+   ]
+  },
+  "k_0": {
+   "error": [
+    "ValueError",
+    "zero-size array to reduction operation maximum which has no identity"
+   ]
+  },
+  "empty_lut": {
+   "error": [
+    "ValueError",
+    "zero-size array to reduction operation maximum which has no identity"
+   ]
+  },
+  "empty_lut_plain": {
+   "value": [
+    0,
+    0,
+    0
+   ]
+  },
+  "empty_input": {
+   "error": [
+    "error",
+    "OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgproc/src/color.cpp:199: error: (-215:Assertion failed) !_src.empty() in function 'cvtColor'\n"
+   ]
+  },
+  "empty_input_plain": {
+   "error": [
+    "error",
+    "OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgproc/src/color.cpp:199: error: (-215:Assertion failed) !_src.empty() in function 'cvtColor'\n"
+   ]
+  }
+ },
+ "error_lut": [
+  [
+   212,
+   162,
+   72
+  ],
+  [
+   159,
+   27,
+   216
+  ],
+  [
+   178,
+   234,
+   99
+  ]
+ ]
+}

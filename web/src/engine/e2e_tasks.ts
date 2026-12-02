@@ -2,6 +2,9 @@
 
 /** Tasks for the browser tests. They are only included with `LUMINA_E2E=1`. */
 import { CoreValidationError } from "../core/errors";
+import { type EmscriptenModule, loadWasm } from "../wasm/loader";
+import { BuiltinError } from "./errors";
+import { siteFileUrl } from "./site_files";
 import { checkTaskCancelled } from "../core/task_cancellation";
 import { openFileWriter } from "./storage";
 import type { TaskContext } from "./tasks";
@@ -37,6 +40,117 @@ const tasks = {
     const results = await context.map("e2e.add", payloads, (item) => [item.a.buffer as ArrayBuffer]);
     return { threads: context.threads, values: results.map((result) => result[0]) };
   },
+  "e2e.raster": async () => (await import("./e2e_raster")).runRaster,
+  /** Reads a cached file and then keeps its Worker busy, so that the next task needs another Worker. */
+  "e2e.fetch": async () => async (payload: { id: string; ms: number }) => {
+    const response = await fetch(`${siteFileUrl("data/machine_registry/registry.json")}?id=${payload.id}`);
+    await response.arrayBuffer();
+    await new Promise((resolve) => setTimeout(resolve, payload.ms));
+    // Only the service worker adds this header. Without it, the request did not go through the service worker.
+    const controlled = response.headers.get("cross-origin-resource-policy") === "same-origin";
+    return { ok: response.ok, isolated: crossOriginIsolated, controlled };
+  },
+  "e2e.fetchMap": async () => async (
+    payload: { ids: string[]; ms: number },
+    context: TaskContext,
+  ): Promise<{ ok: boolean; isolated: boolean; controlled: boolean }[]> =>
+    context.map("e2e.fetch", payload.ids.map((id) => ({ id, ms: payload.ms }))),
+  /** Like Emscripten when a thread cannot start: it throws again in `onerror` and never finishes loading. */
+  "e2e.threadFailure": async () => async (
+    payload: { kind: "missing" | "missing-late" | "throw" | "messageerror" | "repeated" | "silent" | "terminated" },
+  ): Promise<string> => {
+    const url = payload.kind.startsWith("missing") ? "/wasm/missing/missing.js"
+      : URL.createObjectURL(new Blob(
+        [payload.kind === "throw" ? 'throw new Error("thread failed")' : ""], { type: "text/javascript" },
+      ));
+    const worker = new Worker(url, { type: "module" });
+    // Emscripten creates its threads first and only sets `onerror` when the WASM module is ready.
+    if (payload.kind === "missing-late") await new Promise((resolve) => setTimeout(resolve, 1500));
+    worker.onerror = (event) => {
+      throw event;
+    };
+    if (payload.kind === "messageerror") {
+      setTimeout(() => worker.dispatchEvent(new MessageEvent("messageerror")), 100);
+    }
+    if (payload.kind === "repeated") {
+      for (const delay of [100, 100, 150, 400]) {
+        setTimeout(() => worker.dispatchEvent(new MessageEvent("messageerror")), delay);
+      }
+    }
+    if (payload.kind === "terminated") {
+      // The module stopped this thread itself, so a late event must not affect this or a later task.
+      worker.onerror = null;
+      worker.terminate();
+      for (const delay of [50, 600]) {
+        setTimeout(() => worker.dispatchEvent(new MessageEvent("messageerror")), delay);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return "done";
+    }
+    return new Promise(() => undefined);
+  },
+  /**
+   * Loads a small WASM module and returns the versions of its JavaScript and WASM. Like upstream code, it treats
+   * the usual Python errors as a problem with the user's file. A resource that cannot be loaded is not one.
+   */
+  "e2e.lazy": async () => async (payload: { name: string; ms?: number }): Promise<number[] | string> => {
+    try {
+      const module = await loadWasm<EmscriptenModule & { versions: number[] }>(payload.name);
+      await new Promise((resolve) => setTimeout(resolve, payload.ms ?? 0));
+      return module.versions;
+    } catch (error) {
+      if (error instanceof BuiltinError) return "the image is damaged";
+      throw error;
+    }
+  },
+  /** Registers memory, and then ends in one way. Returns the estimates from before and after that. */
+  "e2e.register": async () => async (
+    payload: {
+      bytes: number;
+      end: "finish" | "fail" | "spin" | "block" | "crash" | "thread" | "helpers" | "helper-crash" | "helper-thread";
+    },
+    context: TaskContext,
+  ): Promise<(number | null)[]> => {
+    const { bytes, end } = payload;
+    const estimates = [context.availableBytes ?? null];
+    context.reserve!(bytes);
+    estimates.push(context.availableBytes ?? null);
+    if (end === "fail") throw new CoreValidationError("e2e validation error");
+    if (end === "spin") for (;;) checkTaskCancelled();
+    if (end === "block") {
+      const stop = performance.now() + 20_000;
+      while (performance.now() < stop);
+    }
+    if (end === "crash") {
+      self.close();
+      return new Promise(() => undefined);
+    }
+    if (end === "thread") {
+      new Worker("/wasm/missing/missing.js", { type: "module" });
+      return new Promise(() => undefined);
+    }
+    if (end.startsWith("helper")) {
+      const helperEnd = end === "helper-crash" ? "crash" : end === "helper-thread" ? "thread" : "finish";
+      const payloads = [0, 1, 2, 3].map((index) => (
+        { bytes, end: index === 3 ? helperEnd : "finish" } as const
+      ));
+      await context.map("e2e.register", payloads);
+      estimates.push(context.availableBytes ?? null);
+    }
+    return estimates;
+  },
+  "e2e.workerId": async () => async (index: number): Promise<{ index: number; worker: string }> => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return { index, worker: self.location.href };
+  },
+  "e2e.helperCount": async () => async (
+    payload: { count: number; maxWorkers: number },
+    context: TaskContext,
+  ): Promise<{ order: number[]; workers: string[] }> => {
+    const indices = Array.from({ length: payload.count }, (_, index) => index);
+    const results = await context.map("e2e.workerId", indices, () => [], payload.maxWorkers);
+    return { order: results.map(({ index }) => index), workers: results.map(({ worker }) => worker) };
+  },
   "e2e.geos": async () => (await import("./e2e_geos")).runGeosCheck,
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {
@@ -44,6 +158,41 @@ const tasks = {
     writer.write(new Uint8Array(payload.bytes));
     await new Promise(() => undefined);
     return writer.path;
+  },
+  /** Counts several times at once. `abort` makes each transaction fail after its write. */
+  "e2e.stats": async () => {
+    const { Stats } = await import("../utils/stats");
+    return async (payload: { key: string; count: number; abort?: boolean }) => {
+      const prototype = IDBObjectStore.prototype;
+      const put = prototype.put;
+      if (payload.abort) {
+        prototype.put = function (this: IDBObjectStore, ...args: Parameters<typeof put>) {
+          const request = put.apply(this, args);
+          this.transaction.abort();
+          return request;
+        };
+      }
+      try {
+        const values = await Promise.all(Array.from({ length: payload.count }, () => Stats.increment(payload.key)));
+        // Each Worker has its own time origin. It tells the Workers apart.
+        return { values, script: globalThis.location?.href ?? "", started: performance.timeOrigin };
+      } finally {
+        prototype.put = put;
+      }
+    };
+  },
+  /** The same from helper Workers. */
+  "e2e.statsMap": async () => async (
+    payload: { key: string; count: number; parts: number },
+    context: TaskContext,
+  ): Promise<{ threads: number; values: number[]; scripts: string[] }> => {
+    const parts = Array.from({ length: payload.parts }, () => ({ key: payload.key, count: payload.count }));
+    const results = await context.map("e2e.stats", parts);
+    return {
+      threads: context.threads,
+      values: results.flatMap((result) => result.values),
+      scripts: results.map((result) => result.script),
+    };
   },
 };
 
