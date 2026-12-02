@@ -1,0 +1,3991 @@
+{
+ "assembly": [
+  {
+   "name": "cube_top",
+   "model": "cube_binary.stl",
+   "result": {
+    "value": {
+     "footprint": {
+      "frame": {
+       "origin": [
+        9.399999856948853,
+        9.700000405311584,
+        8.449999809265137
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      "outer": [
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -12.499999761581421,
+       -7.500000357627869
+      ],
+      "bounds_max": [
+       12.499999761581421,
+       7.500000357627869
+      ],
+      "bounds_width_mm": 24.999999523162842,
+      "bounds_height_mm": 15.000000715255737,
+      "area_mm2": 375.0000107288357,
+      "hole_count": 0,
+      "face_indices": [
+       4,
+       5
+      ]
+     },
+     "embedded": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2748.7500115871385,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.0999999046325684,
+         2.200000047683716,
+         0.699999988079071,
+         21.899999618530273,
+         17.200000762939453,
+         8.029999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.200001235961906,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.0999999046325684,
+         2.200000047683716,
+         8.049999809265136,
+         11.899999809265138,
+         14.200000619888305,
+         8.289999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613774,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         11.899999809265138,
+         2.200000047683716,
+         8.049999809265136,
+         21.899999618530273,
+         17.200000762939453,
+         8.449999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "rotated": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2748.7500115871385,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.919276454576552,
+         -5.376303616450191,
+         -5.399329409939334,
+         23.747055817247485,
+         21.857741885737667,
+         13.452575034618231
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.20000123596186,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -4.132921070214727,
+         -5.4798269833340525,
+         1.2720697060052295,
+         14.936219363841335,
+         11.474863904597012,
+         9.538737667909606
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613745,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         5.778961591090235,
+         2.2362328645139495,
+         6.402371758037513,
+         22.77218275012728,
+         18.931216008487826,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_down": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2748.7500115871385,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.919276454576554,
+         -5.376303616450191,
+         -5.018106594039379,
+         23.747055817247485,
+         21.857741885737667,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.20000123596194,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         2.891559998829596,
+         -5.4798269833340525,
+         -1.1042692273307537,
+         21.96070043288566,
+         11.474863904597012,
+         7.162398734573625
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613745,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -4.944403387456347,
+         2.2362328645139495,
+         -5.399329409939336,
+         12.048817771580698,
+         18.931216008487826,
+         2.032096682541339
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_up_same": true,
+     "identity_same": true
+    }
+   }
+  },
+  {
+   "name": "cube_side",
+   "model": "cube_binary.stl",
+   "result": {
+    "value": {
+     "footprint": {
+      "frame": {
+       "origin": [
+        9.399999856948853,
+        17.200000762939453,
+        4.574999898672104
+       ],
+       "normal": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        0.0,
+        -1.0
+       ]
+      },
+      "outer": [
+       [
+        -12.499999761581421,
+        3.874999910593033
+       ],
+       [
+        12.499999761581421,
+        3.874999910593033
+       ],
+       [
+        12.499999761581421,
+        -3.874999910593033
+       ],
+       [
+        -12.499999761581421,
+        -3.874999910593033
+       ],
+       [
+        -12.499999761581421,
+        3.874999910593033
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -12.499999761581421,
+       -3.874999910593033
+      ],
+      "bounds_max": [
+       12.499999761581421,
+       3.874999910593033
+      ],
+      "bounds_width_mm": 24.999999523162842,
+      "bounds_height_mm": 7.749999821186066,
+      "area_mm2": 193.74999183416375,
+      "hole_count": 0,
+      "face_indices": [
+       0,
+       3
+      ]
+     },
+     "embedded": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2824.8750195229004,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.0999999046325684,
+         2.200000047683716,
+         0.699999988079071,
+         21.899999618530273,
+         16.78000076293945,
+         8.449999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 22.319999059295522,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.0999999046325684,
+         16.800000762939455,
+         2.2499999523162844,
+         11.899999809265138,
+         17.040000762939453,
+         8.449999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 30.999998693466086,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         11.899999809265138,
+         16.800000762939455,
+         0.699999988079071,
+         21.899999618530273,
+         17.200000762939453,
+         8.449999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "rotated": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2824.8750195229004,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.720065803757402,
+         -5.543533670647198,
+         -5.399329409939334,
+         23.747055817247485,
+         21.53996414962748,
+         13.731649504861474
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 22.31999905929554,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.877871989450579,
+         5.503026268640971,
+         -0.4415644797928635,
+         6.844082246301628,
+         15.933014158005527,
+         10.374682827008394
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 30.999998693466107,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         5.778961591090235,
+         13.282792803802119,
+         3.2818438793552778,
+         14.88563110958535,
+         21.857741885737667,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_down": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2824.875019522901,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.877871989450579,
+         -5.543533670647198,
+         -5.297181064282622,
+         23.58924963155431,
+         21.53996414962748,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 22.319999059295412,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         11.025101581495278,
+         5.503026268640971,
+         -1.94021438642954,
+         23.747055817247485,
+         15.933014158005527,
+         8.876032920371719
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 30.999998693466097,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         2.9835527182115555,
+         13.282792803802119,
+         -5.399329409939336,
+         12.090222236706673,
+         21.857741885737667,
+         5.1526245612235755
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_up_same": true,
+     "identity_same": true
+    }
+   }
+  },
+  {
+   "name": "frame_hole_top",
+   "model": "frame_hole.stl",
+   "result": {
+    "value": {
+     "footprint": {
+      "frame": {
+       "origin": [
+        18.79999988277753,
+        13.57916689912478,
+        5.550000190734863
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      "outer": [
+       [
+        22.499999354283016,
+        -15.879166851441065
+       ],
+       [
+        -17.699999739726383,
+        -15.879166851441065
+       ],
+       [
+        -17.699999739726383,
+        14.620833863814672
+       ],
+       [
+        22.499999354283016,
+        14.620833863814672
+       ],
+       [
+        22.499999354283016,
+        -15.879166851441065
+       ]
+      ],
+      "holes": [
+       [
+        [
+         7.200000117222469,
+         -6.079166899124781
+        ],
+        [
+         7.200000117222469,
+         3.9208331008752193
+        ],
+        [
+         -7.799999882777531,
+         3.9208331008752193
+        ],
+        [
+         -7.799999882777531,
+         -6.079166899124781
+        ],
+        [
+         7.200000117222469,
+         -6.079166899124781
+        ]
+       ]
+      ],
+      "bounds_min": [
+       -17.699999739726383,
+       -15.879166851441065
+      ],
+      "bounds_max": [
+       22.499999354283016,
+       14.620833863814672
+      ],
+      "bounds_width_mm": 40.1999990940094,
+      "bounds_height_mm": 30.500000715255737,
+      "area_mm2": 1076.1000011205667,
+      "hole_count": 1,
+      "face_indices": [
+       0,
+       2,
+       7,
+       10,
+       17,
+       22,
+       27,
+       30
+      ]
+     },
+     "embedded": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 5197.563197933833,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         1.1000001430511475,
+         -2.299999952316284,
+         0.30000001192092896,
+         41.29999923706055,
+         28.200000762939453,
+         5.550000190734863
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 1,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "frame_hole.stl"
+        }
+       },
+       "Red": {
+        "volume": 141.24672012908937,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         1.1000001430511475,
+         -2.299999952316284,
+         5.150000190734863,
+         25.219999599456784,
+         22.100000619888306,
+         5.390000190734863
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 196.1760001792909,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         25.219999599456784,
+         -2.299999952316284,
+         5.150000190734863,
+         41.29999923706055,
+         28.200000762939453,
+         5.550000190734863
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "rotated": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 5197.563197933836,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -4.446857528641935,
+         -11.103621010372553,
+         -10.283562589696126,
+         46.20622599677198,
+         34.91324607233537,
+         15.648847974592066
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 1,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "frame_hole.stl"
+        }
+       },
+       "Red": {
+        "volume": 141.24672012909036,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -0.7789668533230075,
+         -11.039914323059408,
+         -5.881346577118192,
+         32.96271328739114,
+         20.026883926745022,
+         8.520353304189815
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 196.17600017929104,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         14.397779059854525,
+         1.4062435348374844,
+         2.3681790939767158,
+         45.56294236889688,
+         32.982137041957884,
+         15.648847974592066
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_down": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 5197.563197933837,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -4.446857528641935,
+         -11.103621010372553,
+         -10.283562589696128,
+         46.20622599677198,
+         34.91324607233537,
+         15.648847974592066
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 1,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "frame_hole.stl"
+        }
+       },
+       "Red": {
+        "volume": 141.24672012908886,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         8.796655180738902,
+         -11.039914323059408,
+         -3.1550679192938746,
+         42.53833532145305,
+         20.026883926745022,
+         11.246631962014131
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 196.17600017929144,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.8035739007668354,
+         1.4062435348374844,
+         -10.283562589696128,
+         27.36158940827552,
+         32.982137041957884,
+         2.997106290919222
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_up_same": true,
+     "identity_same": true
+    }
+   }
+  },
+  {
+   "name": "cavity_top",
+   "model": "cavity.stl",
+   "result": {
+    "value": {
+     "footprint": {
+      "frame": {
+       "origin": [
+        5.0,
+        5.0,
+        10.0
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      "outer": [
+       [
+        5.0,
+        -5.0
+       ],
+       [
+        -5.0,
+        -5.0
+       ],
+       [
+        -5.0,
+        5.0
+       ],
+       [
+        5.0,
+        5.0
+       ],
+       [
+        5.0,
+        -5.0
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -5.0,
+       -5.0
+      ],
+      "bounds_max": [
+       5.0,
+       5.0
+      ],
+      "bounds_width_mm": 10.0,
+      "bounds_height_mm": 10.0,
+      "area_mm2": 100.0,
+      "hole_count": 0,
+      "face_indices": [
+       2,
+       3
+      ]
+     },
+     "embedded": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 894.0,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         0.0,
+         0.0,
+         0.0,
+         10.0,
+         10.0,
+         9.58
+        ],
+        "components": 2,
+        "cavities": 1,
+        "genus": -1,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cavity.stl"
+        }
+       },
+       "Red": {
+        "volume": 11.52000000000001,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         0.0,
+         0.0,
+         9.6,
+         6.0,
+         8.0,
+         9.84
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 16.000000000000018,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         6.0,
+         0.0,
+         9.6,
+         10.0,
+         10.0,
+         10.0
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "rotated": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 894.0,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.223367021081267,
+         -5.190761751083376,
+         -2.9261524506368133,
+         11.952716108125934,
+         11.376323848208804,
+         11.621663346640545
+        ],
+        "components": 2,
+        "cavities": 1,
+        "genus": -1,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cavity.stl"
+        }
+       },
+       "Red": {
+        "volume": 11.52000000000001,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -2.0439585915945644,
+         -5.294285117967237,
+         5.787511912790727,
+         7.545027064979134,
+         3.966090845663444,
+         10.00315715624398
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 16.000000000000004,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         1.4225040666036537,
+         -2.2460851318610144,
+         7.839632772744739,
+         10.67941247927717,
+         7.553922609420089,
+         12.002886162540502
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_down": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 894.0000000000001,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.223367021081266,
+         -5.190761751083376,
+         -2.5449296347368566,
+         11.952716108125935,
+         11.376323848208804,
+         12.002886162540502
+        ],
+        "components": 2,
+        "cavities": 1,
+        "genus": -1,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cavity.stl"
+        }
+       },
+       "Red": {
+        "volume": 11.52000000000001,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         1.1843220220655342,
+         -5.294285117967237,
+         -0.9264234443402906,
+         10.773307678639233,
+         3.966090845663444,
+         3.289221799112962
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 16.000000000000004,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -1.9500633922325008,
+         -2.2460851318610144,
+         -2.9261524506368133,
+         7.306845020441015,
+         7.553922609420089,
+         1.2371009391589487
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_up_same": true,
+     "identity_same": true
+    }
+   }
+  },
+  {
+   "name": "cube_uncut",
+   "model": "cube_binary.stl",
+   "result": {
+    "value": {
+     "footprint": {
+      "frame": {
+       "origin": [
+        9.399999856948853,
+        9.700000405311584,
+        8.449999809265137
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      "outer": [
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -12.499999761581421,
+       -7.500000357627869
+      ],
+      "bounds_max": [
+       12.499999761581421,
+       7.500000357627869
+      ],
+      "bounds_width_mm": 24.999999523162842,
+      "bounds_height_mm": 15.000000715255737,
+      "area_mm2": 375.0000107288357,
+      "hole_count": 0,
+      "face_indices": [
+       4,
+       5
+      ]
+     },
+     "embedded": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2906.25001609325,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.0999999046325684,
+         2.200000047683716,
+         0.699999988079071,
+         21.899999618530273,
+         17.200000762939453,
+         8.449999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.200001235961906,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.0999999046325684,
+         2.200000047683716,
+         8.049999809265136,
+         11.899999809265138,
+         14.200000619888305,
+         8.289999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613774,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         11.899999809265138,
+         2.200000047683716,
+         8.049999809265136,
+         21.899999618530273,
+         17.200000762939453,
+         8.449999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "rotated": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2906.2500160932505,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.974983488338687,
+         -5.543533670647198,
+         -5.399329409939334,
+         23.747055817247485,
+         21.857741885737667,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.20000123596186,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -4.132921070214727,
+         -5.4798269833340525,
+         1.2720697060052295,
+         14.936219363841335,
+         11.474863904597012,
+         9.538737667909606
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613745,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         5.778961591090235,
+         2.2362328645139495,
+         6.402371758037513,
+         22.77218275012728,
+         18.931216008487826,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_down": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {
+       "model_surface_display_layer_heights_mm": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+       ],
+       "model_surface_display_z_bounds_mm": [
+        0.0,
+        0.4
+       ]
+      },
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2906.250016093249,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.974983488338687,
+         -5.543533670647198,
+         -5.399329409939336,
+         23.747055817247485,
+         21.857741885737667,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.200001235961956,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         2.8358529650674633,
+         -5.4798269833340525,
+         -1.1042692273307537,
+         21.904993399123526,
+         11.474863904597012,
+         7.162398734573625
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613774,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.00011042121848,
+         2.2362328645139495,
+         -5.399329409939336,
+         11.993110737818565,
+         18.931216008487826,
+         2.032096682541339
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_up_same": true,
+     "identity_same": true
+    }
+   }
+  },
+  {
+   "name": "cube_plain_scene",
+   "model": "cube_binary.stl",
+   "result": {
+    "value": {
+     "footprint": {
+      "frame": {
+       "origin": [
+        9.399999856948853,
+        9.700000405311584,
+        8.449999809265137
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      "outer": [
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -12.499999761581421,
+       -7.500000357627869
+      ],
+      "bounds_max": [
+       12.499999761581421,
+       7.500000357627869
+      ],
+      "bounds_width_mm": 24.999999523162842,
+      "bounds_height_mm": 15.000000715255737,
+      "area_mm2": 375.0000107288357,
+      "hole_count": 0,
+      "face_indices": [
+       4,
+       5
+      ]
+     },
+     "embedded": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {},
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2748.7500115871385,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.0999999046325684,
+         2.200000047683716,
+         0.699999988079071,
+         21.899999618530273,
+         17.200000762939453,
+         8.029999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.200001235961906,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -3.0999999046325684,
+         2.200000047683716,
+         8.049999809265136,
+         11.899999809265138,
+         14.200000619888305,
+         8.289999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613774,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         11.899999809265138,
+         2.200000047683716,
+         8.049999809265136,
+         21.899999618530273,
+         17.200000762939453,
+         8.449999809265137
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "rotated": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {},
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2748.7500115871385,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.919276454576552,
+         -5.376303616450191,
+         -5.399329409939334,
+         23.747055817247485,
+         21.857741885737667,
+         13.452575034618231
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.20000123596186,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -4.132921070214727,
+         -5.4798269833340525,
+         1.2720697060052295,
+         14.936219363841335,
+         11.474863904597012,
+         9.538737667909606
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613745,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         5.778961591090235,
+         2.2362328645139495,
+         6.402371758037513,
+         22.77218275012728,
+         18.931216008487826,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_down": {
+      "slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "preview_colors": [
+       [
+        "surface_base",
+        [
+         245,
+         245,
+         245
+        ]
+       ],
+       [
+        "Red",
+        [
+         200,
+         30,
+         40
+        ]
+       ],
+       [
+        "Blue",
+        [
+         20,
+         40,
+         210
+        ]
+       ]
+      ],
+      "project_slot_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "geometry_names": [
+       "surface_base",
+       "Red",
+       "Blue"
+      ],
+      "metadata": {},
+      "material_types": {},
+      "parts": {
+       "surface_base": {
+        "volume": 2748.7500115871385,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -5.919276454576554,
+         -5.376303616450191,
+         -5.018106594039379,
+         23.747055817247485,
+         21.857741885737667,
+         13.833797850518188
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          245,
+          245,
+          245,
+          255
+         ]
+        ],
+        "metadata": {
+         "header": "lumina web test",
+         "processed": true,
+         "name": "surface_base",
+         "node": "cube_binary.stl"
+        }
+       },
+       "Red": {
+        "volume": 43.20000123596194,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         2.891559998829596,
+         -5.4798269833340525,
+         -1.1042692273307537,
+         21.96070043288566,
+         11.474863904597012,
+         7.162398734573625
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          200,
+          30,
+          40,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Red"
+        }
+       },
+       "Blue": {
+        "volume": 60.000001716613745,
+        "is_watertight": true,
+        "is_volume": true,
+        "bounds": [
+         -4.944403387456347,
+         2.2362328645139495,
+         -5.399329409939336,
+         12.048817771580698,
+         18.931216008487826,
+         2.032096682541339
+        ],
+        "components": 1,
+        "cavities": 0,
+        "genus": 0,
+        "manifold_status": "NoError",
+        "face_colors": [
+         [
+          20,
+          40,
+          210,
+          255
+         ]
+        ],
+        "metadata": {
+         "shape": "box",
+         "name": "Blue"
+        }
+       }
+      }
+     },
+     "oriented_up_same": true,
+     "identity_same": true
+    }
+   }
+  },
+  {
+   "name": "cube_zero_depth",
+   "model": "cube_binary.stl",
+   "result": {
+    "error": [
+     "ModelSurfaceError",
+     "Pocket depth must be positive."
+    ]
+   }
+  },
+  {
+   "name": "transform_errors",
+   "result": {
+    "value": {
+     "not_object": {
+      "error": [
+       "ModelSurfaceError",
+       "surface_model_transform.rotation_deg must be an object."
+      ]
+     },
+     "not_number": {
+      "error": [
+       "ModelSurfaceError",
+       "surface_model_transform rotation values must be numbers."
+      ]
+     },
+     "none_value": {
+      "error": [
+       "ModelSurfaceError",
+       "surface_model_transform rotation values must be numbers."
+      ]
+     },
+     "bad_face": {
+      "error": [
+       "ModelSurfaceError",
+       "Model-surface overlay requires a single display face."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "thin_plate",
+   "result": {
+    "error": [
+     "ModelSurfaceError",
+     "model_surface_insufficient_thickness: pattern=0.400000, available=0.250000"
+    ]
+   }
+  },
+  {
+   "name": "cut_surface_pocket",
+   "result": {
+    "value": {
+     "volume": 4982.343197757255,
+     "is_watertight": true,
+     "is_volume": true,
+     "bounds": [
+      1.1000001430511475,
+      -2.299999952316284,
+      0.30000001192092896,
+      41.29999923706055,
+      28.200000762939453,
+      5.550000190734863
+     ],
+     "components": 1,
+     "cavities": 0,
+     "genus": 1,
+     "manifold_status": "NoError",
+     "face_colors": [
+      [
+       102,
+       102,
+       102,
+       255
+      ]
+     ],
+     "metadata": {
+      "header": "lumina web test",
+      "processed": true,
+      "name": "frame_hole.stl",
+      "node": "frame_hole.stl"
+     }
+    }
+   }
+  }
+ ],
+ "pipeline": [
+  {
+   "name": "pixel_cube_top",
+   "model": "model_surface/core/models/cube_binary.stl",
+   "image": "common/images/pixel_art.png",
+   "lut": "common/luts/rybw4.npy",
+   "converter_params": {
+    "spacer_thick": 1.2,
+    "structure_mode": "双面",
+    "add_loop": false,
+    "loop_width": 4.0,
+    "loop_length": 8.0,
+    "loop_hole": 2.5,
+    "loop_pos": null,
+    "quantize_colors": 48,
+    "target_width_mm": 13.6,
+    "color_mode": "4-Color (RYBW)",
+    "modeling_mode": "pixel"
+   },
+   "model_transform": null,
+   "result": {
+    "value": {
+     "slot_names": [
+      "surface_base",
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ],
+     "preview_colors": [
+      [
+       "surface_base",
+       [
+        245,
+        245,
+        245
+       ]
+      ],
+      [
+       "White",
+       [
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       "Red",
+       [
+        193,
+        46,
+        31
+       ]
+      ],
+      [
+       "Yellow",
+       [
+        244,
+        238,
+        42
+       ]
+      ],
+      [
+       "Blue",
+       [
+        10,
+        41,
+        137
+       ]
+      ]
+     ],
+     "project_slot_names": [
+      "surface_base",
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ],
+     "geometry_names": [
+      "surface_base",
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ],
+     "metadata": {
+      "model_surface_display_layer_heights_mm": [
+       0.08,
+       0.08,
+       0.08,
+       0.08,
+       0.08
+      ],
+      "model_surface_display_z_bounds_mm": [
+       0.0,
+       0.4000000059604645
+      ]
+     },
+     "material_types": {
+      "White": "PLA Basic",
+      "Red": "PLA Basic",
+      "Yellow": "PLA Basic",
+      "Blue": "PLA Basic",
+      "surface_base": "PLA Basic"
+     },
+     "parts": {
+      "surface_base": {
+       "volume": 2813.96485374318,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        -3.0999999046325684,
+        2.200000047683716,
+        0.699999988079071,
+        21.899999618530273,
+        17.200000762939453,
+        8.449999809265137
+       ],
+       "components": 1,
+       "cavities": 0,
+       "genus": 0,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         245,
+         245,
+         245,
+         255
+        ]
+       ],
+       "metadata": {
+        "header": "lumina web test",
+        "processed": true,
+        "name": "surface_base",
+        "node": "cube_binary.stl"
+       }
+      },
+      "White": {
+       "volume": 15.000000429153443,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        1.5875000059604645,
+        4.075000137090683,
+        0.6999999940395334,
+        17.21249970793724,
+        14.387500628829002,
+        1.0999999940395355
+       ],
+       "components": 4,
+       "cavities": 0,
+       "genus": -2,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         255,
+         255,
+         255,
+         255
+        ]
+       ],
+       "metadata": {
+        "integer_topology_scale": 2,
+        "name": "White",
+        "model_surface_physical_z_schedule": true
+       }
+      },
+      "Red": {
+       "volume": 37.73437607958914,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        -1.5374999344348907,
+        3.1375000923871994,
+        0.6999999940395334,
+        20.337499648332596,
+        16.26250071823597,
+        1.0999999940395355
+       ],
+       "components": 8,
+       "cavities": 0,
+       "genus": -1,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         193,
+         46,
+         31,
+         255
+        ]
+       ],
+       "metadata": {
+        "integer_topology_scale": 2,
+        "name": "Red",
+        "model_surface_physical_z_schedule": true
+       }
+      },
+      "Yellow": {
+       "volume": 15.000000429153445,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        -1.5374999344348907,
+        2.200000047683716,
+        0.6999999940395334,
+        18.774999678134918,
+        15.325000673532486,
+        1.0999999940395337
+       ],
+       "components": 3,
+       "cavities": 0,
+       "genus": 2,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         244,
+         238,
+         42,
+         255
+        ]
+       ],
+       "metadata": {
+        "integer_topology_scale": 2,
+        "name": "Yellow",
+        "model_surface_physical_z_schedule": true
+       }
+      },
+      "Blue": {
+       "volume": 20.15625057667494,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        -1.5374999344348907,
+        2.200000047683716,
+        0.6999999940395334,
+        20.337499648332596,
+        16.26250071823597,
+        1.0199999940395355
+       ],
+       "components": 16,
+       "cavities": 0,
+       "genus": -15,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         10,
+         41,
+         137,
+         255
+        ]
+       ],
+       "metadata": {
+        "integer_topology_scale": 2,
+        "name": "Blue",
+        "model_surface_physical_z_schedule": true
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "hifi_frame_rotated",
+   "model": "model_surface/core/models/frame_hole.stl",
+   "image": "common/images/alpha.png",
+   "lut": "common/luts/cmyw4.npy",
+   "converter_params": {
+    "spacer_thick": 1.2,
+    "structure_mode": "双面",
+    "add_loop": false,
+    "loop_width": 4.0,
+    "loop_length": 8.0,
+    "loop_hole": 2.5,
+    "loop_pos": null,
+    "quantize_colors": 48,
+    "target_width_mm": 9.6,
+    "color_mode": "4-Color (CMYW)",
+    "modeling_mode": "high-fidelity"
+   },
+   "model_transform": {
+    "rotation_deg": {
+     "x": 10.0,
+     "y": 0.0,
+     "z": 45.0
+    }
+   },
+   "result": {
+    "value": {
+     "slot_names": [
+      "surface_base",
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow"
+     ],
+     "preview_colors": [
+      [
+       "surface_base",
+       [
+        245,
+        245,
+        245
+       ]
+      ],
+      [
+       "White",
+       [
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       "Cyan",
+       [
+        0,
+        134,
+        214
+       ]
+      ],
+      [
+       "Magenta",
+       [
+        236,
+        0,
+        140
+       ]
+      ],
+      [
+       "Yellow",
+       [
+        244,
+        238,
+        42
+       ]
+      ]
+     ],
+     "project_slot_names": [
+      "surface_base",
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow"
+     ],
+     "geometry_names": [
+      "surface_base",
+      "White",
+      "Cyan",
+      "Magenta",
+      "Yellow"
+     ],
+     "metadata": {
+      "model_surface_display_layer_heights_mm": [
+       0.08,
+       0.08,
+       0.08,
+       0.08,
+       0.08
+      ],
+      "model_surface_display_z_bounds_mm": [
+       0.0,
+       0.4000000059604645
+      ]
+     },
+     "material_types": {
+      "White": "PLA Basic",
+      "Cyan": "PLA Basic",
+      "Magenta": "PLA Basic",
+      "Yellow": "PLA Basic",
+      "surface_base": "PLA Basic"
+     },
+     "parts": {
+      "surface_base": {
+       "volume": 5346.643102555589,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        -3.63240122795105,
+        -12.527036666870117,
+        -2.348134756088257,
+        46.67703628540039,
+        37.78240203857422,
+        8.118375778198242
+       ],
+       "components": 1,
+       "cavities": 0,
+       "genus": 1,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         245,
+         245,
+         245,
+         255
+        ]
+       ],
+       "metadata": {
+        "header": "lumina web test",
+        "processed": true,
+        "name": "surface_base",
+        "node": "frame_hole.stl"
+       }
+      },
+      "White": {
+       "volume": 21.70154256598339,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        4.576689393601221,
+        -4.317947013471789,
+        0.6151386039821647,
+        28.860110076454017,
+        21.452461460391802,
+        3.1213800016599476
+       ],
+       "components": 6,
+       "cavities": 0,
+       "genus": -5,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         255,
+         255,
+         255,
+         255
+        ]
+       ],
+       "metadata": {
+        "integer_topology_scale": 2,
+        "name": "White",
+        "model_surface_physical_z_schedule": true
+       }
+      },
+      "Cyan": {
+       "volume": 126.57991453518382,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        4.586512417918733,
+        -4.327770037789307,
+        -2.2693499230354615,
+        37.87242539513092,
+        35.4004497553758,
+        3.121380001659948
+       ],
+       "components": 14,
+       "cavities": 0,
+       "genus": -13,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         0,
+         134,
+         214,
+         255
+        ]
+       ],
+       "metadata": {
+        "integer_topology_scale": 2,
+        "name": "Cyan",
+        "model_surface_physical_z_schedule": true
+       }
+      },
+      "Magenta": {
+       "volume": 107.90104881507553,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        4.596335442236253,
+        -3.7778162041942744,
+        -2.3481345432764407,
+        37.88224841944844,
+        35.38080370674077,
+        2.8455326405875825
+       ],
+       "components": 11,
+       "cavities": 0,
+       "genus": -9,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         236,
+         0,
+         140,
+         255
+        ]
+       ],
+       "metadata": {
+        "integer_topology_scale": 2,
+        "name": "Magenta",
+        "model_surface_physical_z_schedule": true
+       }
+      },
+      "Yellow": {
+       "volume": 92.2767896258339,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        4.5668663692837015,
+        -4.3081239891542715,
+        -2.1905653027944876,
+        36.268723054433266,
+        35.41027277969332,
+        3.121380001659948
+       ],
+       "components": 12,
+       "cavities": 0,
+       "genus": -11,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         244,
+         238,
+         42,
+         255
+        ]
+       ],
+       "metadata": {
+        "integer_topology_scale": 2,
+        "name": "Yellow",
+        "model_surface_physical_z_schedule": true
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "vector_stepped",
+   "model": "model_surface/core/models/stepped.stl",
+   "image": "common/svg/basic_shapes.svg",
+   "lut": "common/luts/rybw4.npy",
+   "converter_params": {
+    "spacer_thick": 1.2,
+    "structure_mode": "双面",
+    "add_loop": false,
+    "loop_width": 4.0,
+    "loop_length": 8.0,
+    "loop_hole": 2.5,
+    "loop_pos": null,
+    "quantize_colors": 48,
+    "target_width_mm": 12.0,
+    "color_mode": "4-Color (RYBW)",
+    "modeling_mode": "vector"
+   },
+   "model_transform": null,
+   "result": {
+    "value": {
+     "slot_names": [
+      "surface_base",
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ],
+     "preview_colors": [
+      [
+       "surface_base",
+       [
+        245,
+        245,
+        245
+       ]
+      ],
+      [
+       "White",
+       [
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       "Red",
+       [
+        220,
+        20,
+        60
+       ]
+      ],
+      [
+       "Yellow",
+       [
+        255,
+        230,
+        0
+       ]
+      ],
+      [
+       "Blue",
+       [
+        0,
+        100,
+        240
+       ]
+      ]
+     ],
+     "project_slot_names": [
+      "surface_base",
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ],
+     "geometry_names": [
+      "surface_base",
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ],
+     "metadata": {
+      "model_surface_display_layer_heights_mm": [
+       0.08,
+       0.08,
+       0.08,
+       0.08,
+       0.08
+      ],
+      "model_surface_display_z_bounds_mm": [
+       0.0,
+       0.4000000059604645
+      ]
+     },
+     "material_types": {
+      "White": "PLA Basic",
+      "Red": "PLA Basic",
+      "Yellow": "PLA Basic",
+      "Blue": "PLA Basic",
+      "surface_base": "PLA Basic"
+     },
+     "parts": {
+      "surface_base": {
+       "volume": 3669.122083288418,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        0.0,
+        0.0,
+        0.0,
+        30.0,
+        20.0,
+        9.5
+       ],
+       "components": 1,
+       "cavities": 0,
+       "genus": 0,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         245,
+         245,
+         245,
+         255
+        ]
+       ],
+       "metadata": {
+        "header": "lumina web test",
+        "processed": true,
+        "name": "surface_base",
+        "node": "stepped.stl"
+       }
+      },
+      "White": {
+       "volume": 3.0037889868021033,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        0.60003662109375,
+        3.50006103515625,
+        5.6600000059604625,
+        5.39996337890625,
+        8.50006103515625,
+        5.820000005960463
+       ],
+       "components": 1,
+       "cavities": 0,
+       "genus": 0,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         255,
+         255,
+         255,
+         255
+        ]
+       ],
+       "metadata": {
+        "name": "White"
+       }
+      },
+      "Red": {
+       "volume": 22.490317015349863,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        0.60003662109375,
+        2.0001220703125,
+        5.500000005960463,
+        17.39996337890625,
+        18.99993896484375,
+        5.9000000059604645
+       ],
+       "components": 8,
+       "cavities": 0,
+       "genus": -7,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         220,
+         20,
+         60,
+         255
+        ]
+       ],
+       "metadata": {
+        "name": "Red"
+       }
+      },
+      "Yellow": {
+       "volume": 8.188820801675318,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        0.60003662109375,
+        2.0001220703125,
+        5.500000005960462,
+        17.39996337890625,
+        18.99993896484375,
+        5.820000005960464
+       ],
+       "components": 3,
+       "cavities": 0,
+       "genus": -2,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         255,
+         230,
+         0,
+         255
+        ]
+       ],
+       "metadata": {
+        "name": "Yellow"
+       }
+      },
+      "Blue": {
+       "volume": 14.77222316712141,
+       "is_watertight": true,
+       "is_volume": true,
+       "bounds": [
+        5.10003662109375,
+        2.0001220703125,
+        5.500000005960463,
+        16.7999267578125,
+        18.50006103515625,
+        5.9000000059604645
+       ],
+       "components": 5,
+       "cavities": 0,
+       "genus": -4,
+       "manifold_status": "NoError",
+       "face_colors": [
+        [
+         0,
+         100,
+         240,
+         255
+        ]
+       ],
+       "metadata": {
+        "name": "Blue"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "pixel_thin_plate",
+   "model": "model_surface/assembly/models/thin_plate.stl",
+   "image": "common/images/pixel_art.png",
+   "lut": "common/luts/rybw4.npy",
+   "converter_params": {
+    "spacer_thick": 1.2,
+    "structure_mode": "双面",
+    "add_loop": false,
+    "loop_width": 4.0,
+    "loop_length": 8.0,
+    "loop_hole": 2.5,
+    "loop_pos": null,
+    "quantize_colors": 48,
+    "target_width_mm": 13.6,
+    "color_mode": "4-Color (RYBW)",
+    "modeling_mode": "pixel"
+   },
+   "model_transform": null,
+   "result": {
+    "error": [
+     "ModelSurfaceError",
+     "model_surface_insufficient_thickness: pattern=0.400000, available=0.250000"
+    ]
+   }
+  }
+ ]
+}
