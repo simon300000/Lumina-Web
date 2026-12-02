@@ -89,4 +89,3 @@ export function fromTyped(t: Typed): unknown {
   }
   throw new Error(`bad typed value ${JSON.stringify(t)}`);
 }
-
