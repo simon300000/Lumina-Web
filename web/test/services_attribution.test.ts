@@ -98,7 +98,7 @@ describe("normalize_attribution", () => {
         { ...good, source: { ...source, [field]: before + String.fromCharCode(point) } }), ValueError).error === undefined),
       field).toEqual(accepted);
     }
-  });
+  }, 60_000); // Every character from U+0000 to U+FFFF is checked, which is slow when the machine is busy.
 });
 
 describe("python_dict", () => {

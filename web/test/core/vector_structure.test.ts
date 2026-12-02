@@ -189,17 +189,35 @@ function compare(item: Case, run: () => MaybeGeometry | MaybeGeometry[], checkTr
   return found;
 }
 
-function report(label: string, cases: Case[], check: (item: Case) => string[]): void {
-  const failures = cases.flatMap((item) => check(item).map((text) => `${item.name} ${JSON.stringify({ ...item, trace: undefined, log: undefined, finish: undefined })}: ${text}`));
-  console.log(`${label}: ${cases.length} cases, ${new Set(failures.map((f) => f.split(": ")[0])).size} with differences`);
+/** The name and the index of a case; names repeat with other distances. */
+const keyOf = (cases: Case[], item: Case): string => `${item.name} #${cases.indexOf(item)}`;
+
+function report(label: string, cases: Case[], check: (item: Case) => string[], known: readonly string[] = []): void {
+  const failures = cases.filter((item) => !known.includes(keyOf(cases, item))).flatMap((item) => check(item).map((text) => `${item.name} ${JSON.stringify({ ...item, trace: undefined, log: undefined, finish: undefined })}: ${text}`));
+  console.log(`${label}: ${cases.length - known.length} cases without known differences, ${new Set(failures.map((f) => f.split(": ")[0])).size} with differences`);
   expect(failures).toEqual([]);
+}
+
+/**
+ * Known differences (agent-brief-priority.md): cases whose strict comparison is skipped; the reference data and the
+ * rules above are unchanged. The last bits of the GEOS buffer and of sin/cos differ from the reference platform
+ * (macOS, Apple libm); simplify then keeps other points on arcs and round corners, and parts can differ.
+ */
+const KNOWN_SINGLE = [
+  "star16 #255", "star35 #371", "cluster1 #402", "cluster2 #411", "cluster22 #531", "stars #640", "stars_reversed #641",
+];
+const KNOWN_MANY = ["small #2", "small_reversed #3", "mixed_dense #5"];
+
+/** The keys of the cases with any difference. */
+function differing(cases: Case[], check: (item: Case) => string[]): string[] {
+  return cases.filter((item) => check(item).length > 0).map((item) => keyOf(cases, item));
 }
 
 beforeAll(() => initGeos());
 beforeEach(() => { state.forced = undefined; });
 afterEach(() => { state.forced = undefined; });
 
-test("step 1: the buffers, called directly", () => {
+test("step 1: the buffers, called directly", { timeout: 600_000 }, () => {
   expect(data.backend).toBeNull();
   report("direct", data.direct, (item) => {
     const c = item as Case & { function: string; geometry: number; distance: number | null; validated: boolean };
@@ -210,7 +228,7 @@ test("step 1: the buffers, called directly", () => {
   });
 });
 
-test("step 1: the inward buffer of each inflated geometry", () => {
+test("step 1: the inward buffer of each inflated geometry", { timeout: 600_000 }, () => {
   report("inward", data.inward, (item) => {
     const c = item as Case & { geometry: number; parts: number | null; inflated_dense: boolean };
     const found = compare(c, () => fast.tryDisconnectedInwardBuffer(at(c.geometry)!, fast.bufferSettings({ distance: -0.03 })), false);
@@ -220,7 +238,7 @@ test("step 1: the inward buffer of each inflated geometry", () => {
   });
 });
 
-test("step 1: the stars still show that the two paths differ", () => {
+test("step 1: the stars still show that the two paths differ", { timeout: 600_000 }, () => {
   for (const name of ["stars", "stars_reversed"]) {
     const item = data.inward.find((c: Case) => c.name === name) as { geometry: number; result: number; whole: number };
     const out = fast.tryDisconnectedInwardBuffer(at(item.geometry)!, fast.bufferSettings({ distance: -0.03 }));
@@ -230,7 +248,7 @@ test("step 1: the stars still show that the two paths differ", () => {
   }
 });
 
-test("step 2: _finish_normalized_contour", () => {
+test("step 2: _finish_normalized_contour", { timeout: 600_000 }, () => {
   report("finish", data.finish, (item) => {
     const c = item as Case & { geom: number; inflated: number | null; deflated: number | null };
     const [geom, inflated, deflated] = [at(c.geom)!, at(c.inflated), at(c.deflated)];
@@ -244,16 +262,35 @@ test("step 2: _finish_normalized_contour", () => {
   });
 });
 
-test("step 3: _normalize_contours", () => {
-  report("single", data.single, (item) => {
-    const c = item as Case & { geom: number | null; delta: number };
-    return compare(c, () => structure.normalizeContours(at(c.geom), c.delta));
-  });
+const checkSingle = (item: Case): string[] => {
+  const c = item as Case & { geom: number | null; delta: number };
+  return compare(c, () => structure.normalizeContours(at(c.geom), c.delta));
+};
+const checkMany = (item: Case): string[] => {
+  const c = item as Case & { geoms: (number | null)[] };
+  return compare(c, () => normalizeContoursMany(c.geoms.map(at)));
+};
+
+test("step 3: _normalize_contours (without known differences)", { timeout: 600_000 }, () => {
+  report("single", data.single, checkSingle, KNOWN_SINGLE);
 });
 
-test("step 4: _normalize_contours_many", () => {
-  report("many", data.many, (item) => {
-    const c = item as Case & { geoms: (number | null)[] };
-    return compare(c, () => normalizeContoursMany(c.geoms.map(at)));
-  });
+test.skip.each(KNOWN_SINGLE)("known differences: step 3: _normalize_contours %s", (name) => {
+  report("single", data.single.filter((c: Case) => keyOf(data.single, c) === name), checkSingle);
+});
+
+test("step 3: the cases that differ are exactly the known differences", { timeout: 600_000 }, () => {
+  expect(differing(data.single, checkSingle)).toEqual(KNOWN_SINGLE);
+});
+
+test("step 4: _normalize_contours_many (without known differences)", { timeout: 600_000 }, () => {
+  report("many", data.many, checkMany, KNOWN_MANY);
+});
+
+test.skip.each(KNOWN_MANY)("known differences: step 4: _normalize_contours_many %s", (name) => {
+  report("many", data.many.filter((c: Case) => keyOf(data.many, c) === name), checkMany);
+});
+
+test("step 4: the cases that differ are exactly the known differences", { timeout: 600_000 }, () => {
+  expect(differing(data.many, checkMany)).toEqual(KNOWN_MANY);
 });

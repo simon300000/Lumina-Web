@@ -6,6 +6,9 @@ export default {
   base: "./",
   logLevel: "warn",
   publicDir: false,
+  // Constants of the site build (web/vite.config.ts). Some library code imports site modules, for example
+  // utils/color_recipe_logger.ts → api/file_bridge.ts → api/dependencies.ts → … → engine/e2e_tasks.ts.
+  define: { __LUMINA_E2E__: "false", __STATIC_PATHS__: "null" },
   build: { target: "es2022" },
   worker: { format: "es" },
   // Do not look for a PostCSS configuration in the parent directories.

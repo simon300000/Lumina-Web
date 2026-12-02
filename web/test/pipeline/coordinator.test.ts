@@ -6,7 +6,7 @@
 import { describe, expect, test } from "vitest";
 import {
   NotPortedError, type PipelineContext, type PipelineEnvironment, RASTER_STEPS, type Step, type StepDefinition,
-  runPreviewPipeline, runRasterPipeline,
+  runPreviewPipeline, runRasterPipeline, setVectorBranches,
 } from "../../src/core/pipeline/coordinator.ts";
 import { CachedPreviewAnalysisError } from "../../src/core/errors.ts";
 import { KeyError, NotImplementedError, RuntimeError, ValueError } from "../../src/engine/errors.ts";
@@ -127,13 +127,14 @@ describe("raster", () => {
       .toBe("[S03] x");
     const optional = await runRasterPipeline({}, s01, steps({ S04: () => { throw new NotPortedError("x"); } }).list);
     expect(optional.error).toBeUndefined();
-    expect((await runRasterPipeline({})).error).toMatch(/^\[S01\] S01 is not ported yet/);
+    // The default S01 is ported: a missing key is upstream's KeyError.
+    expect((await runRasterPipeline({})).error).toBe("[S01] 'image_path'");
   });
 });
 
 describe("preview", () => {
-  test("an unported step is a pipeline error", async () => {
-    expect((await runPreviewPipeline({})).error).toMatch(/^\[P01\] P01 is not ported yet/);
+  test("the default P01 is ported: a missing key is upstream's KeyError", async () => {
+    expect((await runPreviewPipeline({})).error).toBe("[P01] 'image_path'");
   });
 
   test("errors and the vector branch", async () => {
@@ -146,5 +147,39 @@ describe("preview", () => {
       .rejects.toThrow(NotPortedError);
     const done = await runPreviewPipeline({}, s01, [list[0]]);
     expect(Object.keys(done._preview_step_timings)).toEqual(["P01", "P02"]);
+  });
+});
+
+describe("registered vector branches", () => {
+  test("replace S02-S12 and P02-P06, without error handling of their own", async () => {
+    const calls: string[] = [];
+    const env = { context: undefined };
+    setVectorBranches({
+      runVectorBranch: (ctx, e) => { calls.push("generate"); expect(e).toBe(env); return { ...ctx, done: true }; },
+      runVectorPreviewBranch: (ctx) => {
+        calls.push("preview");
+        if (ctx.fail) throw new ValueError("bad svg");
+        return { ...ctx, error: ctx.stop ? "[ERROR] stopped" : undefined };
+      },
+    });
+    try {
+      const { list, ran } = steps();
+      expect((await runRasterPipeline({ is_svg_vector: true }, s01, list, env)).done).toBe(true);
+      expect(ran).toEqual([]);
+      const progress: number[] = [];
+      const preview = await runPreviewPipeline(
+        { modeling_mode: "vector", image_path: "a.svg", progress: (v: number) => progress.push(v) }, s01, []);
+      expect(progress).toEqual([0, 0.1]);
+      expect(Object.keys(preview._preview_step_timings)).toEqual(["P01", "P_VECTOR"]);
+      expect(typeof preview._preview_total_s).toBe("number");
+      const stopped = await runPreviewPipeline({ modeling_mode: "vector", image_path: "a.svg", stop: true }, s01, []);
+      expect([stopped.error, stopped._preview_total_s]).toEqual(["[ERROR] stopped", undefined]);
+      await expect(runPreviewPipeline({ modeling_mode: "vector", image_path: "a.svg", fail: true }, s01, []))
+        .rejects.toThrow(ValueError);
+      expect(calls).toEqual(["generate", "preview", "preview", "preview"]);
+    } finally {
+      setVectorBranches(null);
+    }
+    await expect(runRasterPipeline({ is_svg_vector: true }, s01, [])).rejects.toThrow(NotPortedError);
   });
 });

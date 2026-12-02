@@ -83,10 +83,11 @@ export interface SystemPorts {
   readonly defaultSlicerId: string;
   /**
    * `core.machine_registry.resolve_machine_registry_root()` + `registry.json` + `load_machine_registry()`:
-   * null when there is no `registry.json`; throws what `load_machine_registry` throws when it cannot be loaded
-   * (threemf `loadMachineRegistry(resolveMachineRegistryRoot())`).
+   * null when there is no `registry.json`; rejects with what `load_machine_registry` throws when it cannot be
+   * loaded (threemf `loadMachineRegistry(resolveMachineRegistryRoot())`, the source from
+   * `api/machine_registry_source.ts`). Asynchronous, because the site data and FatCat are loaded on first use.
    */
-  loadMachineRegistry(): MachineRegistryView | null;
+  loadMachineRegistry(): Promise<MachineRegistryView | null>;
   /**
    * `(registry_root / path).is_file()` for a path inside the registry root. The files are the static assets
    * that the service worker serves at `/api/system/machine-registry/assets/<path>` (`web/static-data.ts`).

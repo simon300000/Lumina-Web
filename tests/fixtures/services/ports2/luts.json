@@ -1,0 +1,504 @@
+{
+ "library": [
+  "a.npy",
+  "a.json",
+  "Bambu/b.npz",
+  "Custom/mine.npy",
+  "Custom/Sub/deep.json",
+  "My Custom LUTs/c.msgpack",
+  "Sub/CaSe.JSON",
+  "Cloud/cloud.npy",
+  "notes.txt",
+  "Custom x.npy",
+  "_sync/luts/s.npy",
+  ".hidden/h.npy",
+  "Sub/.dot.npy",
+  "z.npz",
+  "z.msgpack"
+ ],
+ "all_lut_files": {
+  "Bambu - b": "Bambu/b.npz",
+  "Cloud - cloud": "Cloud/cloud.npy",
+  "Custom - Sub - deep": "Custom/Sub/deep.json",
+  "Custom - mine": "Custom/mine.npy",
+  "Custom x": "Custom x.npy",
+  "My Custom LUTs - c": "My Custom LUTs/c.msgpack",
+  "a": "a.json",
+  "z": "z.msgpack"
+ },
+ "luts": [
+  {
+   "context": {
+    "lut_name": "a"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "a",
+    "preset_relative_path": "lut-preset/a.json",
+    "filename": "lut.json",
+    "size_bytes": 6,
+    "metadata": {}
+   },
+   "files": {
+    "lut.json": "a.json"
+   }
+  },
+  {
+   "context": {
+    "lut_name": " Bambu - b "
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "Bambu - b",
+    "preset_relative_path": "lut-preset/Bambu/b.npz",
+    "filename": "lut.npz",
+    "size_bytes": 11,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npz": "Bambu/b.npz"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "Bambu - b"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "Bambu - b",
+    "preset_relative_path": "lut-preset/Bambu/b.npz",
+    "filename": "lut.npz",
+    "size_bytes": 11,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npz": "Bambu/b.npz"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "Custom - mine"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "custom",
+    "name": "Custom - mine",
+    "preset_relative_path": null,
+    "filename": "lut.npy",
+    "size_bytes": 15,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": "Custom/mine.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "Custom - Sub - deep"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "custom",
+    "name": "Custom - Sub - deep",
+    "preset_relative_path": null,
+    "filename": "lut.json",
+    "size_bytes": 20,
+    "metadata": {}
+   },
+   "files": {
+    "lut.json": "Custom/Sub/deep.json"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "My Custom LUTs - c"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "custom",
+    "name": "My Custom LUTs - c",
+    "preset_relative_path": null,
+    "filename": "lut.msgpack",
+    "size_bytes": 24,
+    "metadata": {}
+   },
+   "files": {
+    "lut.msgpack": "My Custom LUTs/c.msgpack"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "Sub - CaSe"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "Sub - CaSe",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "Cloud - cloud"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "Cloud - cloud",
+    "preset_relative_path": "lut-preset/Cloud/cloud.npy",
+    "filename": "lut.npy",
+    "size_bytes": 15,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": "Cloud/cloud.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "notes"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "notes",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "Custom x"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "custom",
+    "name": "Custom x",
+    "preset_relative_path": null,
+    "filename": "lut.npy",
+    "size_bytes": 12,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": "Custom x.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "z"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "z",
+    "preset_relative_path": "lut-preset/z.msgpack",
+    "filename": "lut.msgpack",
+    "size_bytes": 9,
+    "metadata": {}
+   },
+   "files": {
+    "lut.msgpack": "z.msgpack"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "_sync - luts - s"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "_sync - luts - s",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "luts - s"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "luts - s",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "h"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "h",
+    "preset_relative_path": "lut-preset/.hidden/h.npy",
+    "filename": "lut.npy",
+    "size_bytes": 13,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": ".hidden/h.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_name": ".hidden - h"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": ".hidden - h",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "Sub - .dot"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "Sub - .dot",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "missing"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "missing",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "Aliz - PETG - 5色 - Aliz&PETG&5color&红-黄-蓝-白-黑-20260304"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "Aliz - PETG - 5色 - Aliz&PETG&5color&红-黄-蓝-白-黑-20260304",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "../a"
+   },
+   "result": {
+    "status": "failed",
+    "kind": null,
+    "name": "../a",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "error_type": "InvalidLutName",
+    "error_message": "LUT could not be saved."
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "a",
+    "lut_names": [
+     "a",
+     "Custom - mine",
+     "missing",
+     "z"
+    ]
+   },
+   "result": {
+    "status": "partial",
+    "kind": "multiple",
+    "name": "a",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "names": [
+     "a",
+     "Custom - mine",
+     "missing",
+     "z"
+    ],
+    "items": [
+     {
+      "status": "attached",
+      "kind": "preset",
+      "name": "a",
+      "preset_relative_path": "lut-preset/a.json",
+      "filename": "lut_1.json",
+      "size_bytes": 6,
+      "metadata": {}
+     },
+     {
+      "status": "attached",
+      "kind": "custom",
+      "name": "Custom - mine",
+      "preset_relative_path": null,
+      "filename": "lut_2.npy",
+      "size_bytes": 15,
+      "metadata": {}
+     },
+     {
+      "status": "unavailable",
+      "kind": null,
+      "name": "missing",
+      "preset_relative_path": null,
+      "filename": null,
+      "size_bytes": null,
+      "metadata": {}
+     },
+     {
+      "status": "attached",
+      "kind": "preset",
+      "name": "z",
+      "preset_relative_path": "lut-preset/z.msgpack",
+      "filename": "lut_4.msgpack",
+      "size_bytes": 9,
+      "metadata": {}
+     }
+    ],
+    "error_type": "PartialLutCollection",
+    "error_message": "One or more LUTs could not be saved."
+   },
+   "files": {
+    "lut_1.json": "a.json",
+    "lut_2.npy": "Custom/mine.npy",
+    "lut_4.msgpack": "z.msgpack"
+   }
+  },
+  {
+   "context": {
+    "lut_names": [
+     "Bambu - b",
+     "Cloud - cloud"
+    ],
+    "source_lut_names": [
+     "a",
+     "My Custom LUTs - c"
+    ]
+   },
+   "result": {
+    "status": "attached",
+    "kind": "multiple",
+    "name": "Bambu - b",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "names": [
+     "Bambu - b",
+     "Cloud - cloud",
+     "a",
+     "My Custom LUTs - c"
+    ],
+    "items": [
+     {
+      "status": "attached",
+      "kind": "preset",
+      "name": "Bambu - b",
+      "preset_relative_path": "lut-preset/Bambu/b.npz",
+      "filename": "lut_1.npz",
+      "size_bytes": 11,
+      "metadata": {}
+     },
+     {
+      "status": "attached",
+      "kind": "preset",
+      "name": "Cloud - cloud",
+      "preset_relative_path": "lut-preset/Cloud/cloud.npy",
+      "filename": "lut_2.npy",
+      "size_bytes": 15,
+      "metadata": {}
+     },
+     {
+      "status": "attached",
+      "kind": "preset",
+      "name": "a",
+      "preset_relative_path": "lut-preset/a.json",
+      "filename": "lut_3.json",
+      "size_bytes": 6,
+      "metadata": {}
+     },
+     {
+      "status": "attached",
+      "kind": "custom",
+      "name": "My Custom LUTs - c",
+      "preset_relative_path": null,
+      "filename": "lut_4.msgpack",
+      "size_bytes": 24,
+      "metadata": {}
+     }
+    ]
+   },
+   "files": {
+    "lut_1.npz": "Bambu/b.npz",
+    "lut_2.npy": "Cloud/cloud.npy",
+    "lut_3.json": "a.json",
+    "lut_4.msgpack": "My Custom LUTs/c.msgpack"
+   }
+  },
+  {
+   "context": {
+    "source_version": "material",
+    "lut_name": "a",
+    "lut_names": [
+     "z"
+    ],
+    "source_lut_names": [
+     "Custom x"
+    ]
+   },
+   "result": {
+    "status": "attached",
+    "kind": "custom",
+    "name": "Custom x",
+    "preset_relative_path": null,
+    "filename": "lut.npy",
+    "size_bytes": 12,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": "Custom x.npy"
+   }
+  }
+ ]
+}

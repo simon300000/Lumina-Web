@@ -1,0 +1,779 @@
+{
+ "filter": [
+  {
+   "name": "polygon/default",
+   "input": 0,
+   "min_hole_area": null,
+   "result": 1,
+   "same": false
+  },
+  {
+   "name": "polygon/0.3",
+   "input": 2,
+   "min_hole_area": 0.3,
+   "result": 3,
+   "same": false
+  },
+  {
+   "name": "polygon/no_holes",
+   "input": 4,
+   "min_hole_area": null,
+   "result": 5,
+   "same": false
+  },
+  {
+   "name": "multipolygon",
+   "input": 6,
+   "min_hole_area": null,
+   "result": 7,
+   "same": false
+  },
+  {
+   "name": "none",
+   "input": null,
+   "min_hole_area": null,
+   "result": null,
+   "same": true
+  },
+  {
+   "name": "empty",
+   "input": 8,
+   "min_hole_area": null,
+   "result": 9,
+   "same": true
+  },
+  {
+   "name": "line",
+   "input": 10,
+   "min_hole_area": null,
+   "result": 11,
+   "same": true
+  },
+  {
+   "name": "collection",
+   "input": 12,
+   "min_hole_area": null,
+   "result": 13,
+   "same": true
+  }
+ ],
+ "prepare": [
+  {
+   "name": "legacy/scale2",
+   "source": 14,
+   "scale": 2.0,
+   "units": 1.0,
+   "working": false,
+   "result": 15
+  },
+  {
+   "name": "working/grid",
+   "source": 16,
+   "scale": 0.3584,
+   "units": 1.024,
+   "working": true,
+   "result": 17
+  },
+  {
+   "name": "working/floating",
+   "source": 18,
+   "scale": 0.3584,
+   "units": 1.024,
+   "working": true,
+   "result": 19
+  }
+ ],
+ "resolve": [
+  {
+   "name": "silhouette/outline0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 23
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 20,
+    "envelope": 21,
+    "outline": 22,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "silhouette/outline0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 27
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 24,
+    "envelope": 25,
+    "outline": 26,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.8
+  },
+  {
+   "name": "silhouette/scale0.25/outline2.5",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 31
+    },
+    "scale_factor": 0.25
+   },
+   "result": {
+    "reused": false,
+    "body": 28,
+    "envelope": 29,
+    "outline": 30,
+    "outline_width_mm": 2.5,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 2.5
+  },
+  {
+   "name": "multipolygon/scale1.5/default_outline",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 35
+    },
+    "scale_factor": 1.5
+   },
+   "result": {
+    "reused": false,
+    "body": 32,
+    "envelope": 33,
+    "outline": 34,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   }
+  },
+  {
+   "name": "multipolygon/scale1.5/outline1",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 39
+    },
+    "scale_factor": 1.5
+   },
+   "result": {
+    "reused": false,
+    "body": 36,
+    "envelope": 37,
+    "outline": 38,
+    "outline_width_mm": 1,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 1
+  },
+  {
+   "name": "clipped/empty_silhouette",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 43
+    },
+    "clipped_shapes": [
+     {
+      "geometry": {
+       "$geometry": 44
+      },
+      "color": "#f00"
+     },
+     "not a record",
+     {
+      "geometry": "not a geometry"
+     },
+     {
+      "geometry": {
+       "$geometry": 45
+      }
+     },
+     {
+      "color": "#0f0"
+     }
+    ],
+    "matched_shapes": [
+     {
+      "geometry": {
+       "$geometry": 46
+      }
+     }
+    ],
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 40,
+    "envelope": 41,
+    "outline": 42,
+    "outline_width_mm": 0.6,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.6
+  },
+  {
+   "name": "clipped/silhouette_none",
+   "analysis": {
+    "silhouette": null,
+    "clipped_shapes": [
+     {
+      "geometry": {
+       "$geometry": 50
+      },
+      "color": "#f00"
+     },
+     "not a record",
+     {
+      "geometry": "not a geometry"
+     },
+     {
+      "geometry": {
+       "$geometry": 51
+      }
+     },
+     {
+      "color": "#0f0"
+     }
+    ],
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 47,
+    "envelope": 48,
+    "outline": 49,
+    "outline_width_mm": 0.6,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.6
+  },
+  {
+   "name": "matched/empty_clipped",
+   "analysis": {
+    "clipped_shapes": [],
+    "matched_shapes": [
+     {
+      "geometry": {
+       "$geometry": 55
+      }
+     },
+     {
+      "geometry": {
+       "$geometry": 56
+      }
+     }
+    ],
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 52,
+    "envelope": 53,
+    "outline": 54,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "matched/clipped_none",
+   "analysis": {
+    "clipped_shapes": null,
+    "matched_shapes": [
+     {
+      "geometry": {
+       "$geometry": 60
+      }
+     }
+    ],
+    "scale_factor": 2.0
+   },
+   "result": {
+    "reused": false,
+    "body": 57,
+    "envelope": 58,
+    "outline": 59,
+    "outline_width_mm": 0.5,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.5
+  },
+  {
+   "name": "nothing/outline0",
+   "analysis": {
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 61,
+    "envelope": 62,
+    "outline": 63,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "nothing/outline1",
+   "analysis": {
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 64,
+    "envelope": 65,
+    "outline": 66,
+    "outline_width_mm": 1.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 1.0
+  },
+  {
+   "name": "default_scale",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 70
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 67,
+    "envelope": 68,
+    "outline": 69,
+    "outline_width_mm": 0.3,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.3
+  },
+  {
+   "name": "outline/negative",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 71
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Vector outline width must be non-negative and finite."
+   },
+   "outline": -1.0
+  },
+  {
+   "name": "outline/nan",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 72
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Vector outline width must be non-negative and finite."
+   },
+   "outline": {
+    "$float": "nan"
+   }
+  },
+  {
+   "name": "scale/zero",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 73
+    },
+    "scale_factor": 0.0
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Vector structural scale must be positive and finite."
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "scale/negative",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 74
+    },
+    "scale_factor": -2.0
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Vector structural scale must be positive and finite."
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "scale/nan",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 75
+    },
+    "scale_factor": {
+     "$float": "nan"
+    }
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Vector structural scale must be positive and finite."
+   },
+   "outline": 0.5
+  },
+  {
+   "name": "scale_checked_before_outline",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 76
+    },
+    "scale_factor": {
+     "$float": "inf"
+    }
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Vector structural scale must be positive and finite."
+   },
+   "outline": {
+    "$float": "nan"
+   }
+  },
+  {
+   "name": "domain/outline0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 80
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 77,
+    "envelope": 78,
+    "outline": 79,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "domain/outline0.5",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 84
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 81,
+    "envelope": 82,
+    "outline": 83,
+    "outline_width_mm": 0.5,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625
+   },
+   "outline": 0.5
+  },
+  {
+   "name": "domain/floating_silhouette",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 88
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 85,
+    "envelope": 86,
+    "outline": 87,
+    "outline_width_mm": 0.5,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625
+   },
+   "outline": 0.5
+  },
+  {
+   "name": "domain/not_a_domain",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 92
+    },
+    "scale_factor": 1.0,
+    "svg_coordinate_domain": {
+     "grid_size": 0.5
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 89,
+    "envelope": 90,
+    "outline": 91,
+    "outline_width_mm": 0.5,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.5
+  },
+  {
+   "name": "existing/same_width",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 96,
+      "envelope": 97,
+      "outline": 98,
+      "outline_width_mm": 0.8,
+      "mm_per_unit": 1.0,
+      "precision_grid": 0.0
+     }
+    },
+    "silhouette": {
+     "$geometry": 99
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": true,
+    "body": 93,
+    "envelope": 94,
+    "outline": 95,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.8
+  },
+  {
+   "name": "existing/width0",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 103,
+      "envelope": 104,
+      "outline": 105,
+      "outline_width_mm": 0.8,
+      "mm_per_unit": 1.0,
+      "precision_grid": 0.0
+     }
+    },
+    "scale_factor": -1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 100,
+    "envelope": 101,
+    "outline": 102,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "existing/domain_width0",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 109,
+      "envelope": 110,
+      "outline": 111,
+      "outline_width_mm": 0.5,
+      "mm_per_unit": 0.3584,
+      "precision_grid": 0.0009765625
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 106,
+    "envelope": 107,
+    "outline": 108,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "existing/other_width",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 112,
+      "envelope": 113,
+      "outline": 114,
+      "outline_width_mm": 0.8,
+      "mm_per_unit": 1.0,
+      "precision_grid": 0.0
+     }
+    },
+    "silhouette": {
+     "$geometry": 115
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Rebuild the global vector structure before changing a tiled outline width."
+   },
+   "outline": 0.5
+  },
+  {
+   "name": "existing/nan",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 116,
+      "envelope": 117,
+      "outline": 118,
+      "outline_width_mm": 0.8,
+      "mm_per_unit": 1.0,
+      "precision_grid": 0.0
+     }
+    }
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Rebuild the global vector structure before changing a tiled outline width."
+   },
+   "outline": {
+    "$float": "nan"
+   }
+  },
+  {
+   "name": "existing/not_a_plan",
+   "analysis": {
+    "structure_plan": {
+     "outline_width_mm": 0.0
+    },
+    "silhouette": {
+     "$geometry": 122
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 119,
+    "envelope": 120,
+    "outline": 121,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0
+   },
+   "outline": 0.0
+  }
+ ],
+ "in_units": [
+  {
+   "name": "legacy/same",
+   "plan": "silhouette/outline0.8",
+   "field": "outline",
+   "mm_per_unit": 1.0,
+   "result": 123,
+   "same": true
+  },
+  {
+   "name": "legacy/to_half_mm",
+   "plan": "silhouette/outline0.8",
+   "field": "envelope",
+   "mm_per_unit": 0.5,
+   "result": 124,
+   "same": false
+  },
+  {
+   "name": "domain/same",
+   "plan": "domain/outline0.5",
+   "field": "body",
+   "mm_per_unit": 0.3584,
+   "result": 125,
+   "same": true
+  },
+  {
+   "name": "domain/to_mm",
+   "plan": "domain/outline0.5",
+   "field": "outline",
+   "mm_per_unit": 1.0,
+   "result": 126,
+   "same": false
+  }
+ ],
+ "empty": 127
+}

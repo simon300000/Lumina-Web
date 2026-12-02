@@ -1,0 +1,1142 @@
+{
+ "lut": "common/luts/rybw4.npy",
+ "color_mode": "4-Color (RYBW)",
+ "matched": {
+  "array": "da639c9b8ddfbdb2",
+  "dtype": "uint8"
+ },
+ "solid": {
+  "array": "dc484fe07a58c9f8",
+  "dtype": "bool"
+ },
+ "quantized": {
+  "array": "a6efe64da1f58043",
+  "dtype": "uint8"
+ },
+ "cases": [
+  {
+   "name": "no edits",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "color_replacements dict",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "color_replacements": {
+     "#dfebfc": "#e1c8dc",
+     " #E1C8DC ": "#FF0000",
+     "zz": "#123456",
+     "#010203": "#ffffff",
+     "": "#000000"
+    }
+   },
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "cc863633f2df398a",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "62ca482fd4418a15",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "62ca482fd4418a15",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "color_replacements list",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "color_replacements": [
+     {
+      "matched": "#dfebfc",
+      "replacement": "#808080"
+     },
+     {
+      "quantized_hex": "#e1c8dc",
+      "replacement_color": "#00ff00"
+     },
+     {
+      "selected_color": "#000000"
+     },
+     "not a dict"
+    ]
+   },
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "46066151d4f687a0",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "f503943cdb377332",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "f503943cdb377332",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "color_replacements without a processor",
+   "with_processor": false,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "color_replacements": {
+     "#dfebfc": "#ff0000"
+    }
+   },
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "replacement_regions",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "replacement_regions": [
+     {
+      "matched": "#dfebfc",
+      "quantized": "#0a141e",
+      "replacement": "#ff00ff"
+     },
+     {
+      "matched": "#fefefe",
+      "quantized_hex": "#00ff00",
+      "replacement": "#00ffff"
+     },
+     {
+      "matched": "#fefefe",
+      "replacement": "#123456"
+     },
+     {
+      "mask": {
+       "array": "9f092424f9eb0b12",
+       "dtype": "bool"
+      },
+      "replacement": "#204060"
+     }
+    ]
+   },
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "a6a1e3e1705b62e4",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "1ce7160426426203",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "d6ff1f2e35976393",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "replacement_regions with masks only",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "replacement_regions": [
+     {
+      "mask": {
+       "array": "e43eb4da62142179",
+       "dtype": "bool"
+      },
+      "replacement": "#ff8000"
+     },
+     {
+      "mask": {
+       "array": "64731a0941bc3d4b",
+       "dtype": "bool"
+      },
+      "replacement": "#e1c8dc"
+     },
+     {
+      "mask": null,
+      "replacement": "#000000"
+     },
+     {
+      "mask": {
+       "array": "e43eb4da62142179",
+       "dtype": "bool"
+      },
+      "replacement": ""
+     }
+    ]
+   },
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "2ac800a171371199",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "a342bf4e49b69206",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "replacement_regions dict",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "replacement_regions": {
+     "#dfebfc": "#00ff00"
+    }
+   },
+   "files": {},
+   "error": {
+    "type": "AttributeError",
+    "message": "'str' object has no attribute 'get'"
+   }
+  },
+  {
+   "name": "replacement_regions without a processor",
+   "with_processor": false,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "replacement_regions": [
+     {
+      "mask": {
+       "array": "e43eb4da62142179",
+       "dtype": "bool"
+      },
+      "replacement": "#ff8000"
+     }
+    ]
+   },
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "both kinds of replacement",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "color_replacements": {
+     "#e1c8dc": "#ff0000"
+    },
+    "replacement_regions": [
+     {
+      "matched": "#dfebfc",
+      "replacement": "#0000ff"
+     },
+     {
+      "mask": {
+       "array": "64731a0941bc3d4b",
+       "dtype": "bool"
+      },
+      "replacement": "#00ff00"
+     }
+    ]
+   },
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "45b0f7f24425f735",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "1fb29f1db6728d0b",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "17a2ba001bafa42d",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "matched_rgb_path",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "matched_rgb_path": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "90a3496900eca959",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "90a3496900eca959",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "matched_rgb_path without a processor",
+   "with_processor": false,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "matched_rgb_path": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "matched_rgb_path of another size",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "matched_rgb_path": {
+     "array": "20d391e1b28fe293",
+     "dtype": "uint8"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "matched_rgb_path of int16",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "matched_rgb_path": {
+     "array": "12f3e67b34047d04",
+     "dtype": "int16"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "90a3496900eca959",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "90a3496900eca959",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "matched_rgb_path missing",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "matched_rgb_path": "missing"
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "matched_rgb_path and color_replacements",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "color_replacements": {
+     "#ff0000": "#00ff00"
+    }
+   },
+   "files": {
+    "matched_rgb_path": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "9129504c4544d88a",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "b6b171a349a3288a",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "b6b171a349a3288a",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "height_identity_rgb_path",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "height_identity_rgb_path": {
+     "array": "5e648f6f50f815ec",
+     "dtype": "uint8"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "5e648f6f50f815ec",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "height_identity_rgb_path of another size",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "height_identity_rgb_path": {
+     "array": "7a4254d2953e8e6c",
+     "dtype": "uint8"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "height_identity_rgb_path and matched_rgb_path",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "color_replacements": {
+     "#dfebfc": "#00ff00"
+    }
+   },
+   "files": {
+    "matched_rgb_path": {
+     "array": "d9ed27b7375b2c34",
+     "dtype": "uint8"
+    },
+    "height_identity_rgb_path": {
+     "array": "e61106db9e0ffb70",
+     "dtype": "int32"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "f1e1983817227314",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "1b19d0669d6c66cc",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "5e648f6f50f815ec",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "1b19d0669d6c66cc",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "material_matrix_path",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "material_matrix_path": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "material_matrix_path of another shape",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "material_matrix_path": {
+     "array": "30dd0652ec0a6413",
+     "dtype": "int32"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "material_matrix_path missing",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {},
+   "files": {
+    "material_matrix_path": "missing"
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": true,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "material_matrix_path and color_replacements",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "color_replacements": {
+     "#dfebfc": "#ff0000"
+    }
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "10e173c327a516a7",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "7f4018c437368f07",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "authoritative",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true,
+    "color_replacements": {
+     "#dfebfc": "#ff0000"
+    }
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "10e173c327a516a7",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "authoritative with a mask",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true,
+    "color_replacements": {
+     "#dfebfc": "#ff0000"
+    }
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "5642cdde0f15c75c",
+     "dtype": "int32"
+    },
+    "final_material_matrix_authority_mask_path": {
+     "array": "9ebbfad84ce16ed4",
+     "dtype": "bool"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "10e173c327a516a7",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "bd2d0653be55413b",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "authoritative with a mask of the same size",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "final_material_matrix_authority_mask_path": {
+     "array": "7f504070330c9b64",
+     "dtype": "bool"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    }
+   }
+  },
+  {
+   "name": "authoritative of another shape",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "9a9b1e087ccf24d2",
+     "dtype": "int32"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid authoritative material matrix artifact: Complete authoritative material matrix shape does not match processed material matrix"
+   }
+  },
+  {
+   "name": "authoritative of floats",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "030c81773c994565",
+     "dtype": "float32"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid authoritative material matrix artifact: Authoritative material matrix must use an integer dtype"
+   }
+  },
+  {
+   "name": "authoritative with other layers",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "49719682781c707b",
+     "dtype": "int32"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid authoritative material matrix artifact: Authoritative material matrix layer count does not match processed material matrix"
+   }
+  },
+  {
+   "name": "authoritative with a 3D mask",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "final_material_matrix_authority_mask_path": {
+     "array": "b520a576ed0a42fb",
+     "dtype": "bool"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid authoritative material matrix artifact: Final material matrix authority mask must be 2-dimensional"
+   }
+  },
+  {
+   "name": "authoritative with a mask of another size",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "final_material_matrix_authority_mask_path": {
+     "array": "d3654c1f465b4325",
+     "dtype": "bool"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid authoritative material matrix artifact: Final material matrix authority mask shape does not match authoritative material matrix"
+   }
+  },
+  {
+   "name": "authoritative 2D",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "aefa08e7b9c6f0dd",
+     "dtype": "int32"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid authoritative material matrix artifact: Authoritative material matrix must be 3-dimensional"
+   }
+  },
+  {
+   "name": "material of 4 layers",
+   "with_processor": true,
+   "material": {
+    "array": "2117085215004a31",
+    "dtype": "int64"
+   },
+   "edits": {
+    "color_replacements": {
+     "#dfebfc": "#ff0000"
+    }
+   },
+   "files": {},
+   "error": {
+    "type": "ValueError",
+    "message": "shape mismatch: value array of shape (5,) could not be broadcast to indexing result of shape (45,4)"
+   }
+  },
+  {
+   "name": "material of int32",
+   "with_processor": true,
+   "material": {
+    "array": "6c6e6498fea428e2",
+    "dtype": "int32"
+   },
+   "edits": {
+    "color_replacements": {
+     "#dfebfc": "#ff0000"
+    },
+    "replacement_regions": [
+     {
+      "mask": {
+       "array": "64731a0941bc3d4b",
+       "dtype": "bool"
+      },
+      "replacement": "#00ff00"
+     }
+    ]
+   },
+   "files": {},
+   "result": {
+    "matched_rgb": {
+     "array": "c81ff83ac9ef860a",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "21015c3d7fbf6357",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "d1c515f49f6d45dd",
+     "dtype": "int32"
+    }
+   }
+  }
+ ]
+}

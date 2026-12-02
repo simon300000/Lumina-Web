@@ -1,0 +1,43 @@
+{
+ "generator": "gen_rasterpipe_lut_colors.py",
+ "source": "Upstream ec3df716 results; inputs/ are synthetic (fixed seed)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 1754187,
+   "sha256": "1fc035918c4453aca03fa12e9621d5d04098eb13d71003346879af5f50ef7274"
+  },
+  "inputs/dup_uint8.npy": {
+   "bytes": 305,
+   "sha256": "f5cf330db65e0c3df4c364242ca92b94eb3e84f55b77e345333e555314cf6d89"
+  },
+  "inputs/equal_sums.npy": {
+   "bytes": 146,
+   "sha256": "62004a9d5cd748ebb2c9bf88196c16207c1df7c82e150e1c3aecdc40ca3634af"
+  },
+  "inputs/float64.npy": {
+   "bytes": 1184,
+   "sha256": "440a895835abb770eee64e09236e9b60a7c689dbab3bb3295d0b6d4646fb098a"
+  },
+  "inputs/grid_uint8.npy": {
+   "bytes": 368,
+   "sha256": "5dc0f04c704e053ce036c0868803fea2588823b6c95a57aea4bfe09779934816"
+  },
+  "inputs/int64.npy": {
+   "bytes": 1256,
+   "sha256": "26e3f935c4257ab24aba8a22ab80c0958f21565a82261d1aa333859f1be4fbf7"
+  },
+  "inputs/nan.npy": {
+   "bytes": 176,
+   "sha256": "3f0dd25c0d215beede3c9fa00d66e1c9631745fc259b8ac3c43a13375a01d226"
+  },
+  "inputs/neg_int16.npy": {
+   "bytes": 152,
+   "sha256": "11f34fac3ab131ed9c7f1365c80257ba0c18676d8fb62e7815c287927d65a6d4"
+  },
+  "inputs/uint16_wide.npy": {
+   "bytes": 308,
+   "sha256": "613a440f12393c642125a1f4214aa515bfafd7978a5ae0c29d7a5f78dbbe7533"
+  }
+ }
+}

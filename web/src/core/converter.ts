@@ -108,7 +108,7 @@ export const CONVERT_DEFAULTS = {
   device_profile_id: null as string | null,
   build_plate_id: null as string | null,
   external_spool_material: null as string | null,
-  native_filament_profiles: null as Record<string, string> | null,
+  native_filament_profiles: null as Record<string, string> | ReadonlyMap<string, string> | null,
   custom_3mf_template_id: null as string | null,
   enable_base_layer_height_modifier: true,
   center_on_bed: true,
@@ -194,7 +194,9 @@ export async function convertImageTo3d(params: ConvertParams, env: PipelineEnvir
   }
   ctx.backing_color_id = backingColorId;
   ctx.separate_backing_color_id = separateBackingColorId;
-  ctx.native_filament_profiles = { ...(args.native_filament_profiles ?? {}) };
+  // dict(native_filament_profiles or {}); S09 takes a Map.
+  const profiles = args.native_filament_profiles;
+  ctx.native_filament_profiles = new Map(profiles instanceof Map ? profiles : Object.entries(profiles ?? {}));
 
   const result = await buildImageModelContext({ ...ctx, progress: params.progress ?? null }, null, env);
   raiseDynamicMaterialPipelineError(result);
