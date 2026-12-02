@@ -14,8 +14,14 @@
 // Shapes and layouts without a case here are not verified, and neither are other processors or macOS
 // versions. Whether products that are all -0 occur in upstream is not confirmed, and that does not
 // mean that they cannot. The matrices of only -0 and the underflow cases are edge cases.
+// Known differences (decided by main after this was written): for the 62 cases in KNOWN, matmul()
+// gives the other sign of zero, because it starts with the first product, so that a sum of only -0
+// stays -0. That only changes "-0" or "0" in written text or bytes, and the values are equal; following
+// the upstream source, it does not change any geometry. These sign checks are skipped and listed as
+// known differences, so they do not count as passed. A normal test checks that exactly these cases
+// differ, and only in the sign of zero, and all values are still checked with the limits above.
 // Reference data: tools/oracle/gen_numerics_matmul_zeros.py. It must not be changed to make a test pass.
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { matmul } from "../../src/lib/np_reduce.ts";
 import { fixtureJson } from "./fixtures.ts";
 
@@ -42,20 +48,31 @@ function pattern(name: string, inner: number, dtype: string): [row: number[], co
   return [[first, ...fill(rest).slice(1)], fill(0).map((_, k) => k + 1)];
 }
 
-/** Describes the results that differ. */
-function differences(result: ArrayLike<number>, wanted: string[], limit: number): string[] {
+/** Indices of the cases whose zeros have the other sign. Written out by hand, not computed. */
+const KNOWN = {
+  products: [
+    6, 11, 12, 17, 18, 23, 24, 29, 30, 35, 36, 41, 42, 47, 48, 53, 54, 59, 60, 65, 66, 71, 72, 77, 78, 83, 84, 89,
+    90, 95, 96, 101, 102, 107, 108, 113, 114, 119, 120, 125, 126, 131, 132, 137, 138, 143, 144, 149, 150, 155, 156,
+    161, 162, 167, 174,
+  ],
+  transform: [2, 3, 5, 6, 7, 17, 19],
+};
+
+/** Describes the results that differ. Without `signs`, -0 equals 0. */
+function differences(result: ArrayLike<number>, wanted: string[], limit: number, signs: boolean): string[] {
   if (result.length !== wanted.length) return [`${result.length} instead of ${wanted.length} results`];
   return wanted.flatMap((text, i) => {
     const x = result[i];
     const value = text === "+" ? 0 : text === "-" ? -0 : Number(text);
     const same = value === 0 && x === 0
-      ? Object.is(value, x)
+      ? !signs || Object.is(value, x)
       : Math.abs(x - value) <= limit * Math.max(1, Math.abs(value));
     return same ? [] : [`${i}: ${Object.is(x, -0) ? "-0" : x} instead of ${text}`];
   });
 }
 
-test.each(cases.products)("%s %s %s (%i, %i, %i), %s", (_, dtype, _layouts, rows, inner, cols, name, results) => {
+/** The result and the expected values of one case, and the limit for values other than 0. */
+function product([, dtype, , rows, inner, cols, name, results]: Product): [ArrayLike<number>, string[], number] {
   const [row, column] = pattern(name, inner, dtype);
   const a = Array.from({ length: rows * inner }, (_, i) => row[i % inner]);
   const b = Array.from({ length: inner * cols }, (_, i) => column[Math.floor(i / cols)]);
@@ -63,10 +80,10 @@ test.each(cases.products)("%s %s %s (%i, %i, %i), %s", (_, dtype, _layouts, rows
     ? matmul(Float32Array.from(a), Float32Array.from(b), inner)
     : matmul(Float64Array.from(a), Float64Array.from(b), inner);
   const wanted = Array.isArray(results) ? results : new Array<string>(rows * cols).fill(results);
-  expect(differences(result, wanted, dtype === "float32" ? 1e-6 : 1e-12)).toEqual([]);
-});
+  return [result, wanted, dtype === "float32" ? 1e-6 : 1e-12];
+}
 
-test.each(cases.transform)("transform_points: %s, points %j, translate=%s", (_, matrix, points, translate, wanted) => {
+function transformPoints([, matrix, points, translate, wanted]: Transform): [ArrayLike<number>, string[], number] {
   const numbers = (values: (number | "-0")[]) => values.map(Number);
   const flat = numbers(points);
   const count = flat.length / 3;
@@ -78,8 +95,44 @@ test.each(cases.transform)("transform_points: %s, points %j, translate=%s", (_, 
     return k === 3 ? 1 : flat[3 * (i % count) + k];
   });
   const out = matmul(a, b, size);
-  const result = Array.from({ length: 3 * count }, (_, i) => out[(i % 3) * count + Math.floor(i / 3)]);
-  expect(differences(result, wanted, 1e-12)).toEqual([]);
+  return [Array.from({ length: 3 * count }, (_, i) => out[(i % 3) * count + Math.floor(i / 3)]), wanted, 1e-12];
+}
+
+const all = [
+  ...cases.products.map((item, index) => ({
+    group: "products" as const, index, run: () => product(item),
+    title: `product ${index}: ${item.slice(0, 3).join(" ")} (${item.slice(3, 6).join(", ")}), ${item[6]}`,
+  })),
+  ...cases.transform.map((item, index) => ({
+    group: "transform" as const, index, run: () => transformPoints(item),
+    title: `transform_points ${index}: ${item[0]}, ${item[2].length / 3} points, translate=${item[3]}`,
+  })),
+];
+const isKnown = ({ group, index }: (typeof all)[number]) => KNOWN[group].includes(index);
+
+test.each(all.filter((item) => !isKnown(item)).map((item) => [item.title, item] as const))("%s", (_, item) => {
+  const [result, wanted, limit] = item.run();
+  expect(differences(result, wanted, limit, true)).toEqual([]);
+});
+
+describe("known differences: sign of zero only", () => {
+  test.skip.each(all.filter(isKnown).map((item) => [item.title, item] as const))("%s", (_, item) => {
+    const [result, wanted, limit] = item.run();
+    expect(differences(result, wanted, limit, true)).toEqual([]);
+  });
+});
+
+test("the known differences are exactly the listed cases, and only the sign of zero differs", () => {
+  const signOnly: string[] = [];
+  const values: string[] = [];
+  for (const item of all) {
+    const [result, wanted, limit] = item.run();
+    if (differences(result, wanted, limit, false).length) values.push(item.title);
+    else if (differences(result, wanted, limit, true).length) signOnly.push(item.title);
+  }
+  expect(values).toEqual([]);
+  expect(signOnly).toEqual(all.filter(isKnown).map((item) => item.title));
+  expect(KNOWN.products.length + KNOWN.transform.length).toBe(62);
 });
 
 test("every case is covered", () => {
