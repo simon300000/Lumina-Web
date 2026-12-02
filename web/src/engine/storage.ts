@@ -11,9 +11,20 @@
  * `writeFile` and `openFileWriter` need a dedicated Worker: the engine or a compute Worker.
  */
 import { transaction, toStorageError } from "./db";
-import { FileNotFoundError, OSError } from "./errors";
+import { FileNotFoundError, OSError, registerError } from "./errors";
 
 const ROOT = "lumina";
+
+/**
+ * Storage accepted fewer bytes than were written, without another error. Like NumPy's `tofile`, which reports
+ * `OSError("<requested> requested and <written> written")` without an errno. Counts are bytes.
+ */
+export class ShortWriteError extends OSError {
+  constructor(readonly requested: number, readonly written: number) {
+    super(`${requested} requested and ${written} written`);
+  }
+}
+registerError("ShortWriteError", ShortWriteError);
 
 export type FileData = string | BufferSource | Blob;
 
@@ -64,6 +75,7 @@ class OpfsWriter implements FileWriter {
 
   write(data: BufferSource): void {
     let bytes = toBytes(data);
+    const requested = bytes.byteLength;
     while (bytes.byteLength > 0) {
       let written: number;
       try {
@@ -71,7 +83,7 @@ class OpfsWriter implements FileWriter {
       } catch (error) {
         throw toStorageError(error);
       }
-      if (written <= 0) throw new OSError("Failed to write file bytes");
+      if (written <= 0) throw new ShortWriteError(requested, requested - bytes.byteLength);
       this.size += written;
       bytes = bytes.subarray(written);
     }
