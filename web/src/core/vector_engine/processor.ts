@@ -1,19 +1,42 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (VectorProcessor: __init__,
-// _init_runtime_defaults, from_img_processor) @ ec3df716
+// _init_runtime_defaults, from_img_processor, analyze_svg, _with_near_fill_match_queries,
+// _match_lut_index_for_rgb, _match_colors; _normalise_cached_stack_for_vector_recipe) @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Fields keep Python's names, so that the same object is also a `LegacyProcessor` of the legacy parser
 // (legacy_parse.ts reads sampling_precision, gradient_color_bands, _parse_* and parse_warnings and writes
 // parse_warnings and _last_image_vectorizer_bounds). The mesh (block B) reads the fields marked "mesh". Tell the
 // mesh owner before changing one of them.
+//
+// Not ported yet, and raising VectorNotPortedError instead: colour replacements, hole compensation, the
+// material-archive matcher hooks, the hue-aware matcher (hue_weight > 0), the palette of .json/.msgpack/.npz LUTs,
+// the session's parse/clip cache file, and the hole filter of the legacy path (core/vector_structure.py, owned by
+// legacysvg). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
+import { ColorSystem } from "../../config/color_system.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
+import { ValueError } from "../../engine/errors.ts";
+import type { KDTreeResult } from "../../lib/kdtree.ts";
+import type { OpenCV } from "../../wasm/opencv.ts";
+import type { Geometry, Polygon } from "../../wasm/geos.ts";
+import {
+  type NativeSvgModule, NativeSvgGeometry, analyzeNativeSvg, nativeBuildIdentity, nativeRuntimeIdentity,
+} from "../native_svg_adapter.ts";
+import { type LutColors, rgbToLab } from "../pipeline/processing_ops/lut_color_matcher.ts";
 import type { MaterialMatrix } from "../recipe_order.ts";
-import type { LutColors } from "../pipeline/processing_ops/lut_color_matcher.ts";
-import type { Polygon } from "../../wasm/geos.ts";
-import type { LegacyProcessor } from "./legacy_parse.ts";
-import type { VectorAnalysis } from "./analysis.ts";
+import type { SvgCoordinateDomain } from "../svg_coordinate_domain.ts";
+import {
+  type ClippedRecord, type ColorConf, type MatchedShape, type PreviewColors, type Rgb, type ShapeRecord, type VectorBox,
+  VectorAnalysis,
+} from "./analysis.ts";
+import {
+  type ParseClipCacheEntry, copyParseClipCacheEntry, getParseClipCacheEntry, parseClipCacheKey,
+  storeParseClipCacheEntry,
+} from "./legacy_cache.ts";
+import { splitDisconnectedShapes } from "./legacy_geometry.ts";
+import { clipOcclusion, postprocessClippedShapes } from "./legacy_occlusion.ts";
+import { type LegacyProcessor, parseSvg } from "./legacy_parse.ts";
 
 /**
  * The colour matcher that analyze_svg and _match_colors use: the slice of LuminaImageProcessor (LUT) or of
@@ -23,8 +46,12 @@ export interface VectorColorMatcher {
   lut_rgb: LutColors;
   lut_lab: Float64Array;
   ref_stacks: MaterialMatrix;
-  kdtree: unknown;
+  kdtree: { query(x: ArrayLike<number>, k?: number): KDTreeResult } | null;
   lut_path?: string;
+  /** `LuminaImageProcessor._rgb_to_lab`: OpenCV's 8-bit Lab of (N, 3) uint8 RGB, as float64. */
+  _rgb_to_lab(rgb: Uint8Array): Float64Array;
+  /** Only with hue_weight > 0. */
+  hue_matcher?: unknown;
   /** Only a material archive has these. */
   color_conf?: Record<string, unknown>;
   slot_names?: string[];
@@ -32,10 +59,102 @@ export interface VectorColorMatcher {
   layer_count?: number;
   dynamic_layer_info?: Record<string, unknown> | null;
   material_solver_info?: Record<string, unknown> | null;
+  exact_lut_index_for_rgb?: unknown;
+  dynamic_metadata_for_fill?: unknown;
+  solve_for_fills?: unknown;
+  solve_for_clipped_shapes?: unknown;
+}
+
+/** The matcher of a LUT-backed LuminaImageProcessor (web/src/core/image_processing.ts). */
+export function lutMatcher(processor: {
+  cv: OpenCV; lut_rgb: LutColors; ref_stacks: MaterialMatrix; lut: { lut_lab: Float64Array; kdtree: VectorColorMatcher["kdtree"] };
+  lut_path: string | undefined; hue_matcher: unknown;
+}): VectorColorMatcher {
+  return {
+    lut_rgb: processor.lut_rgb,
+    lut_lab: processor.lut.lut_lab,
+    ref_stacks: processor.ref_stacks,
+    kdtree: processor.lut.kdtree,
+    lut_path: processor.lut_path,
+    hue_matcher: processor.hue_matcher ?? undefined,
+    _rgb_to_lab: (rgb) => rgbToLab(processor.cv, rgb),
+  };
 }
 
 /** A not-yet-ported step. A plain Error on purpose: no Python-style handler may catch it and go on. */
 export class VectorNotPortedError extends Error {}
+
+export interface AnalyzeSvgOptions {
+  /** `loadNativeModule(threads)`; null when svg-core is unavailable (then the legacy parser is used). */
+  native: NativeSvgModule | null;
+  /** OpenCV, for gradients of the legacy parser. */
+  cv?: OpenCV | null;
+  /** Python's call depth where upstream calls `_parse_svg` (legacy parser's recursion limit). Default 1. */
+  callerDepth?: number;
+}
+
+/** `VectorConfig.VECTOR_NEAR_FILL_QUERY_DELTA_E` */
+const VECTOR_NEAR_FILL_QUERY_DELTA_E = 2.0;
+/** `getattr(VectorConfig, "MIN_COLOR_HOLE_AREA_MM2", 1.0)`: config.py has no such value. */
+const MIN_COLOR_HOLE_AREA_MM2 = 1.0;
+
+/** `_VECTOR_PARSE_CLIP_CACHE`, process-wide like upstream's (one per Worker here). */
+const PARSE_CLIP_CACHE = new Map<string, ParseClipCacheEntry>();
+
+/** For tests: empties the in-memory parse/clip cache. */
+export function clearParseClipCache(): void {
+  PARSE_CLIP_CACHE.clear();
+}
+
+const toNumber = (value: number | bigint): number => (typeof value === "bigint" ? Number(value) : value);
+const rgbKey = (rgb: readonly number[]): string => `${rgb[0]},${rgb[1]},${rgb[2]}`;
+
+/** `(int(c[0]), int(c[1]), int(c[2]))`, or null where Python raises TypeError, IndexError or ValueError. */
+function intRgb(color: unknown): Rgb | null {
+  if (color === null || color === undefined || typeof color !== "object" || !("length" in color)) return null;
+  const values = color as ArrayLike<unknown>;
+  if (values.length < 3) return null;
+  const result: number[] = [];
+  for (let i = 0; i < 3; i += 1) {
+    const value = values[i];
+    if (typeof value === "bigint") result.push(Number(value));
+    else if (typeof value === "number" && Number.isFinite(value)) result.push(Math.trunc(value));
+    else return null;
+  }
+  return result as Rgb;
+}
+
+/** `vector_structure._filter_backing_holes`. Owned by legacysvg and not ported yet. */
+function structureFilterBackingHoles(_geometry: Geometry, _minHoleAreaMm2: number): Geometry {
+  throw new VectorNotPortedError(
+    "core/vector_structure.py _filter_backing_holes is not ported yet (legacysvg); it is needed after a fallback");
+}
+
+/** `_normalise_cached_stack_for_vector_recipe` */
+export function normaliseCachedStackForVectorRecipe(
+  stack: ArrayLike<number | bigint>, targetLayers: number, numChannels: number,
+): number[] {
+  if (targetLayers <= 0 || numChannels <= 0) return [];
+  // np.asarray(stack, dtype=np.int32): integers wrap to 32 bits.
+  const flat = Array.from(stack, (value) => (typeof value === "bigint" ? Number(BigInt.asIntN(32, value)) : value | 0));
+  const head = flat.slice(0, targetLayers);
+  const clamped = head.filter((value) => value >= 0).map((value) => Math.min(value, numChannels - 1));
+  const filler = clamped.length ? clamped[clamped.length - 1]! : 0;
+  const fillAirPadding = new Set(clamped).size === 1;
+  const recipe = head.map((value) => (value < 0 ? (fillAirPadding ? filler : value) : Math.min(value, numChannels - 1)));
+  while (recipe.length < targetLayers) recipe.push(filler);
+  return recipe;
+}
+
+/** `math.isclose` */
+const isClose = (a: number, b: number, relTol: number, absTol: number): boolean =>
+  a === b || Math.abs(a - b) <= Math.max(relTol * Math.max(Math.abs(a), Math.abs(b)), absTol);
+
+/** Python's ordering of int tuples. */
+function compareTuples(a: readonly number[], b: readonly number[]): number {
+  for (let i = 0; i < Math.min(a.length, b.length); i += 1) if (a[i] !== b[i]) return a[i]! < b[i]! ? -1 : 1;
+  return a.length - b.length;
+}
 
 export class VectorProcessor implements LegacyProcessor {
   color_mode: string;
@@ -86,7 +205,7 @@ export class VectorProcessor implements LegacyProcessor {
 
   /**
    * `VectorProcessor(lut_path, color_mode, hue_weight=…, chroma_gate=…)` builds a LuminaImageProcessor from a
-   * LUT file. In the Web, the caller loads the LUT and passes the processor: use `fromImgProcessor`.
+   * LUT file. In the Web, the caller loads the LUT and passes its matcher (`lutMatcher`): use `fromImgProcessor`.
    */
   private constructor(colorMode: string, imgProcessor: VectorColorMatcher) {
     this.color_mode = colorMode;
@@ -98,8 +217,389 @@ export class VectorProcessor implements LegacyProcessor {
     return new VectorProcessor(colorMode, imgProcessor);
   }
 
-  /** `analyze_svg`. */
-  analyzeSvg(_svg: Uint8Array, _targetWidthMm: number): Promise<VectorAnalysis> {
-    throw new VectorNotPortedError("VectorProcessor.analyze_svg is not ported yet");
+  /**
+   * `analyze_svg(svg_path, target_width_mm, color_replacements)`: parse, clip and colour-match an SVG. `svg` is
+   * the file contents. Requires `initGeos()`, and `initLegacySvg()` for documents that svg-core does not support.
+   */
+  analyzeSvg(
+    svg: Uint8Array, targetWidthMm: number, colorReplacements: unknown = null, options: AnalyzeSvgOptions,
+  ): VectorAnalysis {
+    const stageTimings: Record<string, unknown> = {};
+    let svgCoordinateDomain: SvgCoordinateDomain | null = null;
+    const expandStrokeToFill = Boolean(this.expand_stroke_to_fill);
+    const { native } = options;
+
+    // === Stage 1+2: parse and occlusion clip, with the cache ===
+    // The key cannot fail here: upstream only fails when the file cannot be read.
+    const cacheKey = parseClipCacheKey(svg, {
+      targetWidthMm,
+      samplingPrecision: this.sampling_precision,
+      expandStrokeToFill,
+      gradientColorBands: this.gradient_color_bands,
+      nativeBuildIdentity: nativeBuildIdentity(native),
+      nativeRuntimeIdentity: nativeRuntimeIdentity(native),
+    });
+    let cachedEntry = getParseClipCacheEntry(PARSE_CLIP_CACHE, cacheKey);
+    if (cachedEntry === null && this._parse_clip_cache_path) {
+      throw new VectorNotPortedError("the parse/clip cache file of a session is not ported yet");
+    }
+
+    let shapeData: ShapeRecord[];
+    let clippedShapes: ClippedRecord[];
+    let silhouette: Geometry | null;
+    let imageVectorizerBounds: Polygon | null;
+    let scaleFactor: number;
+    let bbox: VectorBox;
+    const now = () => performance.now() / 1000;
+
+    if (cachedEntry !== null) {
+      const working = copyParseClipCacheEntry(cachedEntry);
+      shapeData = working.shape_data as ShapeRecord[];
+      clippedShapes = working.clipped_shapes as ClippedRecord[];
+      silhouette = cachedEntry.silhouette;
+      imageVectorizerBounds = cachedEntry.image_vectorizer_bounds as Polygon | null;
+      scaleFactor = cachedEntry.scale_factor;
+      bbox = cachedEntry.bbox as unknown as VectorBox;
+      svgCoordinateDomain = working.svg_coordinate_domain;
+      this.parse_warnings = [...(working.parse_warnings ?? [])];
+      Object.assign(stageTimings, working.geometry_stage_timings ?? {});
+      for (const key of [
+        "parse_s", "occlusion_s", "contour_normalize_s", "native_svg_s", "native_result_conversion_s",
+        "native_recorder_s", "native_kernel_s", "native_bounds_s", "native_replay_s", "native_topology_s",
+        "native_normalize_raw_s", "native_composite_s", "native_normalize_visible_s", "native_export_s",
+        "native_binding_conversion_s", "native_adapter_s",
+      ]) stageTimings[key] = 0.0;
+      stageTimings.native_cache_hit = stageTimings.geometry_backend === "native";
+      if (!("geometry_backend" in stageTimings)) stageTimings.geometry_backend = "legacy";
+      if (!("native_fallback_reason" in stageTimings)) stageTimings.native_fallback_reason = "";
+    } else {
+      const nativeStarted = now();
+      const outcome = analyzeNativeSvg(svg, targetWidthMm, this.sampling_precision, { native, expandStrokeToFill });
+      const nativeSeconds = now() - nativeStarted;
+      if (outcome instanceof NativeSvgGeometry) {
+        shapeData = outcome.shapeData as unknown as ShapeRecord[];
+        clippedShapes = outcome.clippedShapes as unknown as ClippedRecord[];
+        silhouette = outcome.silhouette;
+        imageVectorizerBounds = outcome.imageVectorizerBounds;
+        scaleFactor = outcome.scaleFactor;
+        bbox = outcome.bbox as unknown as VectorBox;
+        svgCoordinateDomain = outcome.svgCoordinateDomain;
+        this.parse_warnings = [];
+        Object.assign(stageTimings, outcome.stageTimings);
+        stageTimings.native_svg_s = nativeSeconds;
+        stageTimings.parse_s = stageTimings.native_recorder_s ?? 0.0;
+        stageTimings.occlusion_s = stageTimings.native_kernel_s ?? 0.0;
+        stageTimings.contour_normalize_s = 0.0;
+        stageTimings.native_cache_hit = false;
+      } else {
+        Object.assign(stageTimings, {
+          geometry_backend: "legacy",
+          native_svg_s: nativeSeconds,
+          native_result_conversion_s: 0.0,
+          native_fallback_reason: outcome.reasonCode,
+          native_version: outcome.nativeVersion,
+          native_cache_hit: false,
+        });
+        let started = now();
+        const hadPolicy = "_parse_expand_stroke_to_fill" in this;
+        const previousPolicy = this._parse_expand_stroke_to_fill;
+        this._parse_expand_stroke_to_fill = expandStrokeToFill;
+        let parsed;
+        try {
+          parsed = parseSvg(this as LegacyProcessor, svg, targetWidthMm, {
+            cv: options.cv ?? null, callerDepth: options.callerDepth ?? 1,
+          });
+          imageVectorizerBounds = this._last_image_vectorizer_bounds ?? null;
+        } finally {
+          if (hadPolicy) this._parse_expand_stroke_to_fill = previousPolicy;
+          else delete this._parse_expand_stroke_to_fill;
+        }
+        shapeData = parsed[0] as unknown as ShapeRecord[];
+        scaleFactor = parsed[1];
+        bbox = parsed[2];
+        if (!shapeData.length) throw new ValueError("No valid filled shapes found in SVG.");
+        stageTimings.parse_s = now() - started;
+
+        started = now();
+        const occlusion = clipOcclusion(shapeData, true);
+        silhouette = occlusion.silhouette;
+        const normalizeStarted = now();
+        const postClip = postprocessClippedShapes(occlusion.clipped);
+        stageTimings.contour_normalize_s = now() - normalizeStarted;
+        const split = splitDisconnectedShapes(postClip.map((item) => ({ poly: item.geometry, color: item.color })));
+        clippedShapes = split.map((item, index) => ({
+          geometry: item.poly as Geometry, color: item.color as Rgb, draw_order: index,
+        }));
+        stageTimings.occlusion_s = now() - started;
+      }
+
+      storeParseClipCacheEntry(PARSE_CLIP_CACHE, cacheKey, copyParseClipCacheEntry({
+        shape_data: shapeData,
+        clipped_shapes: clippedShapes,
+        silhouette,
+        image_vectorizer_bounds: imageVectorizerBounds,
+        scale_factor: scaleFactor,
+        bbox,
+        svg_coordinate_domain: svgCoordinateDomain,
+        parse_warnings: [...(this.parse_warnings ?? [])],
+        geometry_stage_timings: { ...stageTimings },
+      }));
+    }
+
+    // Hole compensation is applied after the cache, before colour matching.
+    if (this.svg_hole_compensation_enabled) {
+      throw new VectorNotPortedError("SVG hole compensation of analyze_svg is not ported yet");
+    }
+
+    // === Stage 3: colour system ===
+    const matcher = this.img_processor;
+    let colorConf: ColorConf;
+    let slotNames: string[];
+    let previewColors: PreviewColors;
+    let numChannels: number;
+    let numLayers: number;
+    if (matcher.color_conf !== undefined && matcher.color_conf !== null) {
+      throw new VectorNotPortedError("the material-archive matcher of analyze_svg is not ported yet");
+    } else {
+      const lutRows = matcher.lut_rgb.shape[0] ?? 0;
+      if (lutRows === 1296) {
+        colorConf = ColorSystem.SIX_COLOR as unknown as ColorConf;
+        this.color_mode = "6-Color";
+      } else {
+        colorConf = ColorSystem.get(this.color_mode) as unknown as ColorConf;
+      }
+      slotNames = colorConf.slots as string[];
+      previewColors = new Map(
+        Object.entries(colorConf.preview as Record<number, number[]>).map(([key, value]) => [Number(key), value]));
+      numChannels = slotNames.length;
+      numLayers = (colorConf.layer_count as number | undefined) ?? PrinterConfig.COLOR_LAYERS;
+    }
+    const lutPath = matcher.lut_path ?? "";
+    if ([".json", ".msgpack", ".npz"].some((suffix) => lutPath.endsWith(suffix))) {
+      throw new VectorNotPortedError("the palette of a .json, .msgpack or .npz LUT is not applied yet");
+    }
+
+    for (const hook of ["solve_for_clipped_shapes", "solve_for_fills"] as const) {
+      if (matcher[hook] !== undefined) throw new VectorNotPortedError(`${hook} (material archive) is not ported yet`);
+    }
+    stageTimings.fill_dedup_s = 0.0;
+    stageTimings.material_solve_s = 0.0;
+    const matchStarted = now();
+    if (!isEmptyReplacement(colorReplacements)) {
+      throw new VectorNotPortedError("colour replacements of analyze_svg are not ported yet");
+    }
+    const matchInput = this.withNearFillMatchQueries(clippedShapes);
+    const matchedShapes = this.matchColors(matchInput, numChannels, numLayers);
+
+    if (stageTimings.geometry_backend !== "native" && !this.svg_hole_compensation_enabled) {
+      clippedShapes.forEach((item, index) => {
+        const filtered = structureFilterBackingHoles(item.geometry, MIN_COLOR_HOLE_AREA_MM2);
+        item.geometry = filtered;
+        if (index < matchedShapes.length) matchedShapes[index]!.geometry = filtered;
+      });
+    }
+    stageTimings.color_match_s = Math.max(
+      0.0, now() - matchStarted - (stageTimings.fill_dedup_s as number) - (stageTimings.material_solve_s as number));
+
+    return new VectorAnalysis({
+      shape_data: shapeData,
+      clipped_shapes: clippedShapes,
+      matched_shapes: matchedShapes,
+      silhouette,
+      scale_factor: scaleFactor,
+      bbox,
+      color_conf: colorConf,
+      slot_names: slotNames,
+      num_channels: numChannels,
+      num_layers: numLayers,
+      preview_colors: previewColors,
+      stage_timings: stageTimings,
+      image_vectorizer_bounds: imageVectorizerBounds,
+      svg_coordinate_domain: svgCoordinateDomain,
+      material_dynamic_layer_info: matcher.dynamic_layer_info ?? null,
+      material_solver_info: matcher.material_solver_info ?? null,
+    });
   }
+
+  /** `_with_near_fill_match_queries`: near-identical fills share one query colour (shallow copies). */
+  withNearFillMatchQueries(clippedShapes: ClippedRecord[]): ClippedRecord[] {
+    if (this.img_processor.solve_for_fills !== undefined) return clippedShapes;
+    const threshold = VECTOR_NEAR_FILL_QUERY_DELTA_E;
+    if (!clippedShapes.length || threshold <= 0.0) return clippedShapes;
+
+    const stats = new Map<string, { rgb: Rgb; area: number; first_index: number }>();
+    clippedShapes.forEach((item, index) => {
+      if (item.match_color !== undefined && item.match_color !== null) return;
+      const rgb = intRgb(item.color);
+      if (rgb === null) return;
+      const geometry = item.geometry;
+      const area = geometry !== null && geometry !== undefined ? Math.max(0.0, geometry.area) : 0.0;
+      let entry = stats.get(rgbKey(rgb));
+      if (!entry) stats.set(rgbKey(rgb), (entry = { rgb, area: 0.0, first_index: index }));
+      entry.area += area;
+    });
+    if (stats.size < 2) return clippedShapes;
+
+    const colors = [...stats.values()];
+    let lab: Float64Array;
+    try {
+      lab = this.img_processor._rgb_to_lab(Uint8Array.from(colors.flatMap((entry) => entry.rgb)));
+    } catch (error) {
+      if (error instanceof Error && !(error instanceof VectorNotPortedError)) return clippedShapes;
+      throw error;
+    }
+    const labOf = new Map(colors.map((entry, index) => [rgbKey(entry.rgb), lab.subarray(3 * index, 3 * index + 3)]));
+    const ordered = colors.slice().sort((a, b) =>
+      -a.area - -b.area || a.first_index - b.first_index || compareTuples(a.rgb, b.rgb));
+
+    const representatives: Rgb[] = [];
+    const members: Rgb[][] = [];
+    const groupsByBucket = new Map<string, number[]>();
+    const bucketOf = (value: Float64Array): number[] | null =>
+      value.every(Number.isFinite) ? Array.from(value, (v) => Math.floor(v / threshold)) : null;
+    // np.linalg.norm of a 3-vector: sqrt of the sum of squares, in order.
+    const distance = (a: Float64Array, b: Float64Array) => {
+      const [x, y, z] = [a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!];
+      return Math.sqrt(x * x + y * y + z * z);
+    };
+
+    for (const entry of ordered) {
+      const ownLab = labOf.get(rgbKey(entry.rgb))!;
+      const bucket = bucketOf(ownLab);
+      let candidates: number[];
+      if (bucket === null) {
+        candidates = representatives.map((_, index) => index);
+      } else {
+        const nearby = new Set<number>();
+        for (let r = -2; r <= 2; r += 1) for (let g = -2; g <= 2; g += 1) for (let b = -2; b <= 2; b += 1) {
+          for (const index of groupsByBucket.get(`${bucket[0]! + r},${bucket[1]! + g},${bucket[2]! + b}`) ?? []) {
+            nearby.add(index);
+          }
+        }
+        candidates = [...nearby].sort((a, b) => a - b);
+      }
+      let chosen = false;
+      for (const index of candidates) {
+        if (members[index]!.every((member) => distance(ownLab, labOf.get(rgbKey(member))!) <= threshold)) {
+          members[index]!.push(entry.rgb);
+          chosen = true;
+          break;
+        }
+      }
+      if (!chosen) {
+        representatives.push(entry.rgb);
+        members.push([entry.rgb]);
+        if (bucket !== null) {
+          const key = bucket.join();
+          const list = groupsByBucket.get(key) ?? [];
+          list.push(representatives.length - 1);
+          groupsByBucket.set(key, list);
+        }
+      }
+    }
+
+    // Native grid noise must not choose a later fill as the canonical query of a group.
+    const representativeOf = new Map<string, Rgb>();
+    for (const group of members) {
+      const maxArea = Math.max(...group.map((member) => stats.get(rgbKey(member))!.area));
+      const dominant = group.filter((member) => isClose(stats.get(rgbKey(member))!.area, maxArea, 1e-9, 1e-12));
+      const canonical = dominant.reduce((best, member) => {
+        const a = stats.get(rgbKey(member))!.first_index;
+        const b = stats.get(rgbKey(best))!.first_index;
+        return a < b || (a === b && compareTuples(member, best) < 0) ? member : best;
+      });
+      for (const member of group) representativeOf.set(rgbKey(member), canonical);
+    }
+    if ([...representativeOf].every(([key, rgb]) => rgbKey(rgb) === key)) return clippedShapes;
+
+    let changed = false;
+    const updated = clippedShapes.map((item) => {
+      const rgb = intRgb(item.color);
+      if (rgb === null) return item;
+      const representative = representativeOf.get(rgbKey(rgb)) ?? rgb;
+      if (rgbKey(representative) !== rgbKey(rgb) && (item.match_color === undefined || item.match_color === null)) {
+        changed = true;
+        return { ...item, match_color: representative };
+      }
+      return item;
+    });
+    return changed ? updated : clippedShapes;
+  }
+
+  /** `_match_lut_index_for_rgb`: the LUT index and the Lab distance of one RGB query. */
+  matchLutIndexForRgb(queryRgb: Rgb): [index: number, labDistance: number] {
+    const matcher = this.img_processor;
+    if (matcher.exact_lut_index_for_rgb !== undefined) {
+      throw new VectorNotPortedError("exact_lut_index_for_rgb (material archive) is not ported yet");
+    }
+    const queryLab = matcher._rgb_to_lab(Uint8Array.from(queryRgb));
+    if (matcher.hue_matcher !== undefined && matcher.hue_matcher !== null) {
+      throw new VectorNotPortedError("the hue-aware matcher of analyze_svg (hue_weight > 0) is not ported yet");
+    }
+    if (matcher.kdtree === null) throw new VectorNotPortedError("a LUT without a KDTree is not supported here");
+    const { distances, indices } = matcher.kdtree.query(queryLab);
+    return [indices[0]!, distances[0]!];
+  }
+
+  /** `_match_colors(clipped_shapes, None, num_channels, num_layers)`: one LUT recipe per shape. */
+  matchColors(clippedShapes: ClippedRecord[], numChannels: number, numLayers: number | null = null): MatchedShape[] {
+    const layers = numLayers ?? PrinterConfig.COLOR_LAYERS;
+    const matcher = this.img_processor;
+    if (matcher.dynamic_metadata_for_fill !== undefined) {
+      throw new VectorNotPortedError("dynamic_metadata_for_fill (material archive) is not ported yet");
+    }
+    const lutRgb = matcher.lut_rgb.data as ArrayLike<number | bigint>;
+    const stacks = matcher.ref_stacks;
+    const stackWidth = stacks.shape[1] ?? 0;
+    const stackOf = (index: number) =>
+      (stacks.data as ArrayLike<number | bigint> & { subarray(a: number, b: number): ArrayLike<number | bigint> })
+        .subarray(index * stackWidth, (index + 1) * stackWidth);
+    const lutColor = (index: number): Rgb =>
+      [toNumber(lutRgb[3 * index]!), toNumber(lutRgb[3 * index + 1]!), toNumber(lutRgb[3 * index + 2]!)];
+
+    interface Cached { recipe: number[]; matched_rgb: Rgb; lut_idx: number; height_identity_rgb: Rgb; original_recipe: number[] }
+    const cache = new Map<string, Cached>();
+    const matched: MatchedShape[] = [];
+    for (const item of clippedShapes) {
+      const rgb = item.color;
+      const queryRgb = intRgb(item.match_color ?? rgb) ?? rgb;
+      let cached = cache.get(rgbKey(queryRgb));
+      if (cached === undefined) {
+        const [identityIndex] = this.matchLutIndexForRgb(queryRgb);
+        const heightIdentityRgb = lutColor(identityIndex);
+        const originalStack = stackOf(identityIndex);
+        const originalRecipe = normaliseCachedStackForVectorRecipe(
+          originalStack, Math.min(Math.trunc(layers), originalStack.length), numChannels);
+        // Without a replacement manager the match is the identity match.
+        const stack = stackOf(identityIndex);
+        const recipe = normaliseCachedStackForVectorRecipe(stack, Math.min(Math.trunc(layers), stack.length), numChannels);
+        cached = {
+          recipe, matched_rgb: heightIdentityRgb, lut_idx: identityIndex,
+          height_identity_rgb: heightIdentityRgb, original_recipe: originalRecipe,
+        };
+        cache.set(rgbKey(queryRgb), cached);
+      }
+      matched.push({
+        ...item,
+        geometry: item.geometry,
+        recipe: cached.recipe,
+        color: rgb,
+        match_color: queryRgb,
+        matched_rgb: cached.matched_rgb,
+        lut_idx: cached.lut_idx,
+        height_identity_rgb: cached.height_identity_rgb,
+        original_recipe: [...cached.original_recipe],
+      });
+    }
+    return matched;
+  }
+}
+
+/** None, or an empty list or dict: `_rematch_static_vector_replacement_records` and the split give nothing. */
+function isEmptyReplacement(value: unknown): boolean {
+  if (value === null || value === undefined) return true;
+  if (Array.isArray(value)) return value.length === 0;
+  if (value instanceof Map) return value.size === 0;
+  if (typeof value === "object") return Object.keys(value).length === 0;
+  return false;
 }

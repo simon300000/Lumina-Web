@@ -33,8 +33,184 @@
 // first generation stopped on the local path, before any Web result existed. svg_coordinate_domain is compared field by field under the same
 // rules. Features that are not on the default path (hue_weight > 0, hole compensation, colour replacements,
 // material archives) are not covered here; until they are ported they must raise, not be skipped.
-import { describe, it } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { KDTree } from "../../src/lib/kdtree.ts";
+import { loadNpz } from "../../src/lib/npy.ts";
+import { type NativeSvgModule, loadNativeModule } from "../../src/core/native_svg_adapter.ts";
+import { VectorAnalysis } from "../../src/core/vector_engine/analysis.ts";
+import {
+  VectorNotPortedError, VectorProcessor, clearParseClipCache, lutMatcher,
+} from "../../src/core/vector_engine/processor.ts";
+import { type MaybeGeometry, fromWkb, initGeos } from "../../src/wasm/geos.ts";
+import { type OpenCV, loadOpenCV } from "../../src/wasm/opencv.ts";
+import { disposeSvgCore } from "../../src/wasm/svg_core.ts";
+import { closeNumber, geometryDifference, num } from "./legacy_svg_compare.ts";
+
+const root = new URL("../../../", import.meta.url);
+const reference = JSON.parse(readFileSync(new URL("tests/fixtures/vector_analysis/cases.json", root), "utf8"));
+const SVG_FILES: Record<string, string> = {
+  "common/basic_shapes": "tests/fixtures/common/svg/basic_shapes.svg",
+  "common/holes": "tests/fixtures/common/svg/holes.svg",
+  "common/occlusion": "tests/fixtures/common/svg/occlusion.svg",
+  "common/touching": "tests/fixtures/common/svg/touching.svg",
+  "upstream/simple_rect": "upstream/tests/fixtures/svg_vector/simple_rect.svg",
+  "common/gradient": "tests/fixtures/common/svg/gradient.svg",
+  "common/mask_pattern": "tests/fixtures/common/svg/mask_pattern.svg",
+  "common/strokes": "tests/fixtures/common/svg/strokes.svg",
+};
+/** stage_timings: times, and values of the runtime (see the rules above). */
+const NOT_COMPARED = /_(s|ms|seconds|bytes)$/;
+const RUNTIME_KEYS = new Set(["native_extension_path", "native_build_identity", "native_replay_worker_count"]);
+/** The legacy parser needs the expat WASM, which is not available here yet (main decides its source). */
+const EXPAT_AVAILABLE = existsSync(new URL("build/wasm/expat/expat.js", root));
+
+/** The LUT that the original loads from rybw4.npy with "4-Color (RYBW)" (rasterpipe's reference of load_lut). */
+function rybw4Lut(cv: OpenCV) {
+  const cases = JSON.parse(readFileSync(new URL("tests/fixtures/rasterpipe/lut_data/cases.json", root), "utf8"));
+  const arrays = loadNpz(new Uint8Array(readFileSync(new URL("tests/fixtures/rasterpipe/lut_data/arrays.npz", root))));
+  const c = cases.hifi_rybw4_photo;
+  const array = (ref: { array: string }) => arrays.get(ref.array) as any;
+  const lutLab = array(c.lut_lab).data as Float64Array;
+  return lutMatcher({
+    cv, lut_rgb: array(c.lut_rgb), ref_stacks: array(c.ref_stacks), lut: { lut_lab: lutLab, kdtree: new KDTree(lutLab) },
+    lut_path: "rybw4.npy", hue_matcher: null,
+  });
+}
+
+/** Differences between a Web value and an encoded reference value (see gen_vector_analysis.py's enc()). */
+function differences(actual: unknown, wanted: any, mm: number, path: string, out: string[]): void {
+  if (out.length > 20) return;
+  if (wanted === null) {
+    if (actual !== null && actual !== undefined) out.push(`${path}: ${String(actual)}, expected None`);
+    return;
+  }
+  if (typeof wanted === "boolean" || (typeof wanted === "string" && !["nan", "inf", "-inf"].includes(wanted))) {
+    if (actual !== wanted) out.push(`${path}: ${JSON.stringify(actual)}, expected ${JSON.stringify(wanted)}`);
+    return;
+  }
+  if (typeof wanted === "number" || typeof wanted === "string") {
+    const value = typeof actual === "bigint" ? Number(actual) : actual;
+    if (typeof value !== "number" || !closeNumber(value, num(wanted))) {
+      out.push(`${path}: ${String(actual)}, expected ${wanted}`);
+    }
+    return;
+  }
+  if (Array.isArray(wanted) || "tuple" in wanted) {
+    const items: unknown[] = Array.isArray(wanted) ? wanted : wanted.tuple;
+    const values = actual !== null && typeof actual === "object" && "length" in actual
+      ? Array.from(actual as ArrayLike<unknown>) : null;
+    if (values === null || values.length !== items.length) {
+      out.push(`${path}: length ${values?.length ?? typeof actual}, expected ${items.length}`);
+      return;
+    }
+    items.forEach((item, i) => differences(values[i], item, mm, `${path}[${i}]`, out));
+    return;
+  }
+  if ("wkb" in wanted) {
+    const found = geometryDifference((actual ?? null) as MaybeGeometry, fromWkb(wanted.wkb), mm, path);
+    if (found !== null) out.push(found);
+    return;
+  }
+  if ("dict" in wanted) {
+    const pairs = wanted.dict as [unknown, unknown][];
+    const entries: [unknown, unknown][] = actual instanceof Map ? [...actual]
+      : actual !== null && typeof actual === "object" ? Object.entries(actual) : [];
+    const keyOf = (key: unknown) => (actual instanceof Map ? key : String(key));
+    const kept = pairs.filter(([key]) => !(path.endsWith("stage_timings") && (NOT_COMPARED.test(String(key)) || RUNTIME_KEYS.has(String(key)))));
+    const actualKept = entries.filter(([key]) => !(path.endsWith("stage_timings") && (NOT_COMPARED.test(String(key)) || RUNTIME_KEYS.has(String(key)))));
+    const [left, right] = [actualKept.map(([key]) => key), kept.map(([key]) => keyOf(key))];
+    if (JSON.stringify(left) !== JSON.stringify(right)) out.push(`${path}: keys ${JSON.stringify(left)}, expected ${JSON.stringify(right)}`);
+    const byKey = new Map(actualKept);
+    for (const [key, value] of kept) differences(byKey.get(keyOf(key)), value, mm, `${path}.${String(key)}`, out);
+    return;
+  }
+  if ("dataclass" in wanted) {
+    // Python's field names; SvgCoordinateDomain has them in camelCase, the native records keep them.
+    const object = (actual ?? {}) as Record<string, unknown>;
+    for (const [name, value] of wanted.fields as [string, unknown][]) {
+      const camel = name.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
+      differences(name in object ? object[name] : object[camel], value, mm, `${path}.${name}`, out);
+    }
+    return;
+  }
+  out.push(`${path}: unknown reference value ${JSON.stringify(wanted).slice(0, 80)}`);
+}
+
+let cv: OpenCV;
+let native: NativeSvgModule;
+beforeAll(async () => {
+  await initGeos();
+  cv = await loadOpenCV();
+  native = await loadNativeModule(1);
+});
+afterAll(() => disposeSvgCore());
 
 describe("VectorProcessor.analyzeSvg", () => {
-  it.todo("matches the reference of every case");
+  it("has the reference of every case", () => {
+    expect(reference.cases.map((c: { name: string }) => c.name)).toEqual(Object.keys(SVG_FILES));
+    expect(reference.inputs).toEqual({ lut: "tests/fixtures/common/luts/rybw4.npy", color_mode: "4-Color (RYBW)",
+      target_width_mm: 60, layer_height_mm: 0.08 });
+  });
+
+  it("the comparison notices a changed recipe, colour, geometry or preview key", () => {
+    const wanted = reference.cases[0];
+    const fresh = () => {
+      clearParseClipCache();
+      const processor = VectorProcessor.fromImgProcessor(rybw4Lut(cv), reference.inputs.color_mode);
+      const svg = new Uint8Array(readFileSync(new URL(SVG_FILES[wanted.name]!, root)));
+      return processor.analyzeSvg(svg, reference.inputs.target_width_mm, null, { native, cv });
+    };
+    const count = (analysis: VectorAnalysis) => {
+      const out: string[] = [];
+      for (const [field, value] of Object.entries(wanted.analysis)) {
+        differences((analysis as unknown as Record<string, unknown>)[field], value, num(wanted.analysis.scale_factor), field, out);
+      }
+      return out.length;
+    };
+    expect(count(fresh())).toBe(0);
+    const changes: ((a: VectorAnalysis) => void)[] = [
+      (a) => { a.matched_shapes[0]!.recipe = a.matched_shapes[0]!.recipe.map((v, i) => (i === 0 ? v + 1 : v)); },
+      (a) => { a.matched_shapes[1]!.matched_rgb = [0, 0, 1]; },
+      (a) => { a.clipped_shapes[0]!.geometry = a.clipped_shapes[1]!.geometry; },
+      (a) => { a.preview_colors = new Map([...a.preview_colors].map(([k, v]) => [String(k), v])); },
+    ];
+    for (const change of changes) {
+      const analysis = fresh();
+      change(analysis);
+      expect(count(analysis)).toBeGreaterThan(0);
+    }
+  });
+
+  for (const wanted of reference.cases) {
+    const legacy = wanted.analysis?.stage_timings?.dict?.some(([k, v]: [string, string]) => k === "geometry_backend" && v === "legacy");
+    const title = `${legacy ? "legacy parser: " : ""}${wanted.name}`;
+    it.skipIf(legacy && !EXPAT_AVAILABLE)(legacy && !EXPAT_AVAILABLE ? `missing WASM (expat): ${title}` : title, () => {
+      clearParseClipCache();
+      const processor = VectorProcessor.fromImgProcessor(rybw4Lut(cv), reference.inputs.color_mode);
+      processor.layer_height_mm = reference.inputs.layer_height_mm;
+      const svg = new Uint8Array(readFileSync(new URL(SVG_FILES[wanted.name]!, root)));
+      const run = () => processor.analyzeSvg(svg, reference.inputs.target_width_mm, null, { native, cv });
+      if (wanted.error) {
+        expect(() => run()).toThrow(wanted.error[1]);
+        try { run(); } catch (error) { expect((error as Error).constructor.name).toBe(wanted.error[0]); }
+        return;
+      }
+      let analysis: VectorAnalysis;
+      try {
+        analysis = run();
+      } catch (error) {
+        if (error instanceof VectorNotPortedError) throw new Error(`not ported: ${error.message}`);
+        throw error;
+      }
+      const mm = num(wanted.analysis.scale_factor);
+      const out: string[] = [];
+      for (const [field, value] of Object.entries(wanted.analysis)) {
+        differences((analysis as unknown as Record<string, unknown>)[field], value, mm, field, out);
+      }
+      differences(processor.parse_warnings, wanted.parse_warnings, mm, "parse_warnings", out);
+      differences(processor.color_mode, wanted.color_mode_after, mm, "color_mode", out);
+      expect(out).toEqual([]);
+    });
+  }
 });
