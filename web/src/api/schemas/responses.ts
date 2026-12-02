@@ -670,3 +670,38 @@ export const GradientCardStageAExtractResponse = t.model("GradientCardStageAExtr
   orientation_ranking: OrientationRankingResponse.nullable().default(null),
   warnings: strList(),
 });
+// --- Calibration route responses (api/routers/calibration.py) ---
+
+/** Calibration board generation response. */
+export const CalibrationResponse = t.model("CalibrationResponse", {
+  status: t.str(),
+  message: t.str(),
+  download_url: t.str(),
+  preview_url: optionalStr(),
+  layer_urls: t.list(t.str()).nullable().default(null),
+  threemf_disk_path: threemfDiskPath(),
+  warnings: strList(),
+});
+export type CalibrationResponse = t.Infer<typeof CalibrationResponse>;
+
+/** Single-stage job summary. */
+export const SingleStageJobResponse = t.model("SingleStageJobResponse", {
+  color: t.str(),
+  color_name: t.str(),
+  material: t.str(),
+  substrate_id: t.str(),
+  substrate_display_name: t.str(),
+  filename: t.str(),
+});
+export type SingleStageJobResponse = t.Infer<typeof SingleStageJobResponse>;
+
+/** Single-stage kit generation response. */
+export const SingleStageKitResponse = t.model("SingleStageKitResponse", {
+  status: t.str(),
+  message: t.str(),
+  kit_download_url: t.str(),
+  preview_url: optionalStr(),
+  manifest_url: t.str(),
+  jobs: t.list(SingleStageJobResponse).default(() => []),
+});
+export type SingleStageKitResponse = t.Infer<typeof SingleStageKitResponse>;

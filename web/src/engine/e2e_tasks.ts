@@ -218,6 +218,7 @@ const tasks = {
   "e2e.legacysvg": async () => (await import("./e2e_legacysvg")).runLegacySvgCheck,
   "e2e.svgelements": async () => (await import("./e2e_svgelements")).runSvgelementsCheck,
   "e2e.threemf": async () => async () => (await import("./e2e_threemf")).runThreemfCheck(),
+  "e2e.singleStageKit": async () => async () => (await import("./e2e_kit")).runKitCheck(),
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {
     const writer = await openFileWriter();
