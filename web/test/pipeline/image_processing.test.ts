@@ -68,7 +68,7 @@ function processor(name: string): LuminaImageProcessor {
 }
 
 describe("the saved steps of the raster cases", () => {
-  test.each(PORTED)("%s", { timeout: 120_000 }, (name) => {
+  test.each(PORTED)("%s", { timeout: 120_000 }, async (name) => {
     const { steps } = json(`raster/${name}.json`).generate;
     const npz = loadNpz(new Uint8Array(readFileSync(new URL(`raster/${name}.npz`, fixtures))));
     const values = (step: string) => steps.find((s: any) => s.step === step)?.values;
@@ -86,7 +86,7 @@ describe("the saved steps of the raster cases", () => {
     const args = lutData[name].process_image;
     const image = { bytes: new Uint8Array(readFileSync(new URL(args.image_path, fixtures))), filename: args.image_path };
 
-    const resized = p.loadAndResizeImage(image, args.target_width_mm, args.modeling_mode, args.blur_kernel, args.smooth_sigma);
+    const resized = await p.loadAndResizeImage(image, args.target_width_mm, args.modeling_mode, args.blur_kernel, args.smooth_sigma);
     const expectedResize = saved(values("op:_load_and_resize_image"));
     expect(resized.image.toUint8Array().data).toEqual(expectedResize.rgba.data);
     expect([resized.image.height, resized.image.width]).toEqual(expectedResize.rgba.shape.slice(0, 2));
@@ -95,7 +95,7 @@ describe("the saved steps of the raster cases", () => {
       expectedResize.blur_kernel, expectedResize.smooth_sigma,
     ]);
 
-    const result = p.processImage(image, args.target_width_mm, args.modeling_mode, args.quantize_colors,
+    const result = await p.processImage(image, args.target_width_mm, args.modeling_mode, args.quantize_colors,
       args.blur_kernel, args.smooth_sigma);
     const s02 = saved(steps.find((s: any) => s.step === "S02").changed);
     expect(result.matched_rgb).toEqual(s02.matched_rgb);
@@ -113,11 +113,11 @@ describe("the saved steps of the raster cases", () => {
     }
   });
 
-  test.each(NOT_PORTED)("%s is not ported yet", (name) => {
+  test.each(NOT_PORTED)("%s is not ported yet", async (name) => {
     const args = lutData[name].process_image;
     const image = { bytes: new Uint8Array(readFileSync(new URL(args.image_path, fixtures))), filename: args.image_path };
-    const call = () => processor(name).processImage(image, args.target_width_mm, args.modeling_mode,
+    const call = async () => processor(name).processImage(image, args.target_width_mm, args.modeling_mode,
       args.quantize_colors, args.blur_kernel, args.smooth_sigma);
-    expect(call).toThrow(NotImplementedError);
+    await expect(call()).rejects.toThrow(NotImplementedError);
   });
 });

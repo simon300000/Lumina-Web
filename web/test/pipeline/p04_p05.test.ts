@@ -70,9 +70,17 @@ function check(c: Case): void {
 
 for (const fn of Object.keys(RUN)) {
   describe(fn, () => {
-    const mine = cases.filter((c) => c.fn === fn && !FLOAT_ONLY.has(c.name));
+    const all = cases.filter((c) => c.fn === fn);
+    const mine = all.filter((c) => !FLOAT_ONLY.has(c.name));
     test("has cases", () => expect(mine.length).toBeGreaterThan(0));
     test.each(mine.map((c, i) => [`${i} ${c.name}`, c] as const))("%s", (_, c) => check(c));
+    // Known differences (see the handoff): skipped, so they do not count as passed.
+    const known = all.filter((c) => FLOAT_ONLY.has(c.name));
+    if (known.length) test.skip.each(known.map((c) => [c.name, c] as const))("known differences: %s", (_, c) => check(c));
+    test("only the known cases differ", () => {
+      const differing = all.filter((c) => { try { check(c); return false; } catch { return true; } }).map((c) => c.name);
+      expect(differing).toEqual(known.map((c) => c.name));
+    });
   });
 }
 
