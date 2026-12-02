@@ -111,7 +111,8 @@ const decoderRequests = (site: Site) => site.requests
 
 test("only downloads a decoder when a file needs it", async ({ page, site }) => {
   await page.waitForTimeout(3000);
-  expect(site.requests.some((request) => /\/wasm\/[^/]+\/imagecodec\./.test(request))).toBe(true);
+  // The usual modules come with the site (imagecodec is bundled into the assets; geos is a module file).
+  expect(site.requests.some((request) => /\/wasm\/[^/]+\/geos\.wasm$/.test(request))).toBe(true);
   expect(decoderRequests(site)).toEqual([]);
   expect((await upload(page, join(FIXTURES, "heif/rgb.heic"))).status).toBe(200);
   expect([...new Set(decoderRequests(site))]).toEqual(["heif"]);
