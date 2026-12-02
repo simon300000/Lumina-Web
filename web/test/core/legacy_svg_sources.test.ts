@@ -116,7 +116,13 @@ test.runIf(process.env.LEGACYSVG_SOURCES === "1")("sources of the differences", 
 
   const { documents, upstream } = load(new URL("documents.json.gz", fixtures));
   const all: DocumentReference[] = [...documents, ...upstream, ...load(new URL("random.json.gz", fixtures))];
-  const cv = null as GradientCv | null;
+  // Gradients need the real OpenCV module; without it their cases are left out, as in legacy_svg.test.ts.
+  let cv: GradientCv | null = null;
+  try {
+    cv = await (await import("../../src/wasm/opencv.ts")).loadOpenCV();
+  } catch {
+    console.log("OpenCV is not built: cases with gradients are left out");
+  }
   const result: Record<string, string[]> = { math: [], math_and_buffers: [], other: [] };
   const details: string[] = [];
   for (const name of saved.names as string[]) {
