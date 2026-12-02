@@ -9,7 +9,7 @@
 //   replacements, the three path overrides and an authoritative material matrix. The processor is
 //   LuminaImageProcessor.create with common/luts/rybw4.npy, stored as luts/rybw4.npy. The .npy files of the
 //   paths are written to storage; "missing" is a path that does not exist.
-// Not covered (NotPortedError): edit_projection, recipe_overrides with masks, the material archive, and
+// Not covered (NotPortedError): edit_projection, the material archive, and
 // replacement records with a source_scope.
 // Reference data must not be changed to make a test pass.
 import { readFileSync } from "node:fs";
@@ -129,7 +129,6 @@ describe("S03 with edits", async () => {
 
   test.each([
     ["edit_projection", { edit_projection: { mode: "delta", source_shape: [12, 16] } }],
-    ["recipe_overrides", { recipe_overrides: [{ region_id: "a", recipe: [0] }], recipe_override_masks_path: "luts/masks.pkl" }],
     ["a material archive", { material_source: "material_archive", _material_params: [{}], color_replacements: { [hex]: "#ffffff" } }],
     ["a source_scope", { replacement_regions: [{ matched: hex, replacement: "#ffffff", source_scope: {} }] }],
   ])("%s is not ported", async (_, extra) => {
