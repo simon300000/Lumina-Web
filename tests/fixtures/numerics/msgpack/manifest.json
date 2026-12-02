@@ -1,0 +1,12 @@
+{
+ "generator": "gen_numerics_msgpack.py",
+ "source": "Synthetic samples made by this script with formulas and seeded random numbers",
+ "license": "AGPL-3.0-only",
+ "msgpack": "1.2.4",
+ "files": {
+  "cases.json": {
+   "bytes": 1323704,
+   "sha256": "a768c9b384ecd1805827435906e205e1d3c27093d26fac5ec3d75db12f61e16d"
+  }
+ }
+}
