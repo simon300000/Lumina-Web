@@ -1,0 +1,15 @@
+{
+ "generator": "gen_color_card.py",
+ "source": "Upstream ec3df716 outputs for inputs made by gen_color_card.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 5385,
+   "sha256": "dcbd85c4f58a859f99eace3789362e64195ffb8bea577582a4b31e30bda5fe2e"
+  },
+  "cases.json": {
+   "bytes": 109631,
+   "sha256": "1c99db4b9e425f15051c3c66fef203eb6e928a55fad1a3bb2c0e4630439bd034"
+  }
+ }
+}
