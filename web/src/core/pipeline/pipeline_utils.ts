@@ -22,7 +22,7 @@ import {
 } from "../../lib/py_builtins";
 import { PyFloat } from "../../lib/python_json";
 import type { ImageArray } from "../../lib/types";
-import { copyValue, indexMismatch, isDict, iterate, setItem } from "./pipeline_context";
+import { asUint8Image, copyValue, indexMismatch, isDict, iterate, setItem } from "./pipeline_context";
 import { countVisibleRgb } from "./processing_ops/color_histogram";
 
 const log = getLogger("core.pipeline.pipeline_utils");
@@ -128,9 +128,11 @@ function coveredBy(rgb: ImageArray, mask: ImageArray): ImageArray {
 /** The colours of the solid pixels of `matched_rgb`, most frequent first (equal counts in colour order). */
 export function extractColorPalette(previewCache: unknown): PaletteEntry[] {
   if (previewCache === null || previewCache === undefined) return [];
-  const matchedRgb = pyGet(previewCache, "matched_rgb") as ImageArray | null;
+  const rawRgb = pyGet(previewCache, "matched_rgb");
   const maskSolid = pyGet(previewCache, "mask_solid") as ImageArray | null;
-  if (matchedRgb === null || matchedRgb === undefined || maskSolid === null || maskSolid === undefined) return [];
+  if (rawRgb === null || rawRgb === undefined || maskSolid === null || maskSolid === undefined) return [];
+  // np.asarray(matched_rgb[..., :3], dtype=np.uint8): an ImageArray, or { dtype, shape, data }.
+  const matchedRgb = asUint8Image(rawRgb);
   if (matchedRgb.channels < 3) throw new NotImplementedError("matched_rgb must have at least 3 channels");
 
   checkMaskTiles(matchedRgb, maskSolid);

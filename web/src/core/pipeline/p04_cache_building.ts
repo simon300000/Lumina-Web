@@ -7,7 +7,7 @@ import { NotImplementedError, PyTypeError, ValueError } from "../../engine/error
 import { pyBool, pyGet, pyGetItem, pyInt, pyStr, pyTypeName } from "../../lib/py_builtins";
 import { PyFloat } from "../../lib/python_json";
 import type { ImageArray } from "../../lib/types";
-import { copyValue, indexMismatch, setDefault, setItem } from "./pipeline_context";
+import { asUint8Image, copyValue, indexMismatch, setDefault, setItem, toImage } from "./pipeline_context";
 import { ensureQuantizedImageInCache } from "./pipeline_utils";
 
 const log = getLogger("core.pipeline.p04_cache_building");
@@ -33,17 +33,6 @@ function dimension(value: unknown): number {
   throw new PyTypeError(`'${pyTypeName(value)}' object cannot be interpreted as an integer`);
 }
 
-/** `np.asarray(value, dtype=np.uint8)` of an array that is uint8 already: the same array. */
-function asUint8(value: unknown): ImageArray {
-  if (value === null || value === undefined) {
-    throw new PyTypeError("int() argument must be a string, a bytes-like object or a real number, not 'NoneType'");
-  }
-  if (!((value as ImageArray).data instanceof Uint8Array)) {
-    throw new NotImplementedError("an image that is not a uint8 array has to be converted, which is not supported");
-  }
-  return value as ImageArray;
-}
-
 /** `np.asarray(value)`: the same array. */
 function asArray(value: unknown): unknown {
   if (value === null || value === undefined) {
@@ -57,7 +46,8 @@ function asArray(value: unknown): unknown {
  * NumPy's errors are the ones for a mask or an image of another size, and for an image with 3 or more
  * other channels.
  */
-function buildPreview(matched: ImageArray, mask: ImageArray, targetH: unknown, targetW: unknown): ImageArray {
+function buildPreview(matchedImage: ImageArray<any>, mask: ImageArray, targetH: unknown, targetW: unknown): ImageArray {
+  const matched = matchedImage;
   const height = dimension(targetH);
   const width = dimension(targetW);
   if (height < 0 || width < 0) throw new ValueError("negative dimensions are not allowed");
@@ -78,11 +68,13 @@ function buildPreview(matched: ImageArray, mask: ImageArray, targetH: unknown, t
         `indexing result of shape (${solid},3)`,
     );
   }
+  // The assignment converts the values like np.asarray(..., dtype=uint8) does (see casts.test.ts).
+  const source = asUint8Image(matched).data;
   for (let i = 0; i < mask.data.length; i++) {
     if (mask.data[i] === 0) continue;
-    data[i * 4] = matched.data[i * 3]!;
-    data[i * 4 + 1] = matched.data[i * 3 + 1]!;
-    data[i * 4 + 2] = matched.data[i * 3 + 2]!;
+    data[i * 4] = source[i * 3]!;
+    data[i * 4 + 1] = source[i * 3 + 1]!;
+    data[i * 4 + 2] = source[i * 3 + 2]!;
     data[i * 4 + 3] = 255;
   }
   return { data, height, width, channels: 4 };
@@ -94,7 +86,8 @@ function buildPreview(matched: ImageArray, mask: ImageArray, targetH: unknown, t
  */
 export function run<T extends Record<string, any>>(ctx: T): T {
   const t0 = performance.now();
-  const matchedRgb = pyGetItem(ctx, "matched_rgb") as ImageArray;
+  /** An ImageArray, or { dtype, shape, data } for an image that is not uint8. */
+  const matchedRgb = pyGetItem(ctx, "matched_rgb");
   const materialMatrix = pyGetItem(ctx, "material_matrix");
   const maskSolid = pyGetItem(ctx, "mask_solid") as ImageArray;
   const targetW = pyGetItem(ctx, "target_w");
@@ -124,11 +117,11 @@ export function run<T extends Record<string, any>>(ctx: T): T {
   const debugData = pyGet(ctx, "debug_data");
   const quantizedImage = pyGet(ctx, "quantized_image");
   const originalQuantizedImage = pyGet(ctx, "original_quantized_image");
-  const originalMatchedRgb = asUint8(pyGet(ctx, "original_matched_rgb", matchedRgb));
-  const heightIdentityRgb = asUint8(pyGet(ctx, "height_identity_rgb", originalMatchedRgb));
+  const originalMatchedRgb = asUint8Image(pyGet(ctx, "original_matched_rgb", matchedRgb));
+  const heightIdentityRgb = asUint8Image(pyGet(ctx, "height_identity_rgb", originalMatchedRgb));
   const originalMaterialMatrix = asArray(pyGet(ctx, "original_material_matrix", materialMatrix));
 
-  const previewRgba = buildPreview(matchedRgb, maskSolid, targetH, targetW);
+  const previewRgba = buildPreview(toImage(matchedRgb), maskSolid, targetH, targetW);
 
   const cache: Record<string, any> = {
     target_w: targetW,

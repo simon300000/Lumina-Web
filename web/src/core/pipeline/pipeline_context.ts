@@ -6,7 +6,8 @@
 // (lib/py_builtins.ts has pyGet, pyGetItem and pyIterate, but no item assignment, no setdefault and no
 // iteration over NumPy arrays.)
 
-import { AttributeError, IndexError, PyTypeError } from "../../engine/errors";
+import { AttributeError, IndexError, NotImplementedError, PyTypeError } from "../../engine/errors";
+import type { ImageArray } from "../../lib/types";
 import { pyIterate, pyTypeName } from "../../lib/py_builtins";
 import { PyFloat } from "../../lib/python_json";
 
@@ -62,4 +63,56 @@ export function indexMismatch(axis: number, size: number, maskSize: number): Ind
     `boolean index did not match indexed array along axis ${axis}; size of axis is ${size} ` +
       `but size of corresponding boolean axis is ${maskSize}`,
   );
+}
+
+/** An image that is not uint8 (or a uint8 one): a NumPy array as { dtype, shape, data }. */
+export interface NpyImage {
+  dtype: string;
+  shape: number[];
+  data: ArrayLike<number | bigint> & ArrayBufferView;
+}
+
+/** The image of an ImageArray or of a { dtype, shape, data }, without a conversion. */
+export function toImage(value: any): ImageArray<any> {
+  if (typeof value?.dtype === "string") {
+    const [height, width, channels = 1, ...rest] = value.shape as number[];
+    if (rest.length > 0 || height === undefined || width === undefined) {
+      throw new NotImplementedError("an image must have 2 or 3 dimensions");
+    }
+    return { data: value.data, height, width, channels };
+  }
+  return value;
+}
+
+/** NumPy's cast of one value to uint8 (C), as it is on macOS arm64: see casts.test.ts. */
+function castFloat(x: number): number {
+  if (x !== x) return 0;
+  const t = Math.trunc(x);
+  return (t > 2147483647 ? 2147483647 : t < -2147483648 ? -2147483648 : t) & 255;
+}
+
+/**
+ * `np.asarray(x, dtype=np.uint8)`: a uint8 image is returned as it is (the same data); another type gives
+ * a new array. Integers keep their low 8 bits. A float is truncated to an int32 (NaN is 0, a value out of
+ * range is the nearest limit) and then keeps its low 8 bits. Only the reference on macOS arm64 says that
+ * this is what NumPy does for NaN, infinity and values out of range.
+ */
+export function asUint8Image(value: unknown): ImageArray {
+  if (value === null || value === undefined) {
+    throw new PyTypeError("int() argument must be a string, a bytes-like object or a real number, not 'NoneType'");
+  }
+  const image = toImage(value);
+  const { data } = image;
+  if (data instanceof Uint8Array) return image as ImageArray;
+  let out: Uint8Array;
+  if (data instanceof Float32Array || data instanceof Float64Array) {
+    out = new Uint8Array(data.length);
+    for (let i = 0; i < data.length; i++) out[i] = castFloat(data[i]!);
+  } else if (data instanceof BigInt64Array || data instanceof BigUint64Array) {
+    out = new Uint8Array(data.length);
+    for (let i = 0; i < data.length; i++) out[i] = Number(BigInt.asUintN(8, data[i]!));
+  } else {
+    out = Uint8Array.from(data as ArrayLike<number>);
+  }
+  return { data: out, height: image.height, width: image.width, channels: image.channels };
 }
