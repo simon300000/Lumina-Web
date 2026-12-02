@@ -14,32 +14,44 @@
 //   the LUT code.
 // - Functions of modules without a port yet are reached through `lut_ports.ts`.
 import { LUTMetadata, getCapabilities, getSchemaVersion } from "../../config/lut_metadata";
+import { type LutEntry, LUTMerger } from "../../core/lut_merger";
+import { dictGet, isDict, lutJsonLoads, lutMsgpackLoads } from "../../core/lut_payload";
 import { resolveLutLayout, type LutCardLayout } from "../../core/lut_card_layout";
 import { type LutDetailService, clearLutDetailsServiceCache, getLutDetailsService } from "../../core/lut_details/service";
-import { nativeFileExists, nativeOpenCV, opencvLabToRgbUint8, rethrowSiteErrors } from "../../core/native_reference";
+import {
+  buildModelPackageRuntimePayload, nativeFileExists, nativeOpenCV, opencvLabToRgbUint8, readNativeFile, rethrowSiteErrors,
+} from "../../core/native_reference";
 import { predictRecipeColor, resolvePredictiveRuntime } from "../../core/predictive_lut";
-import { KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
+import { withLock } from "../../engine/db";
+import {
+  EOFError, ImportError, KeyError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
+} from "../../engine/errors";
 import { HTTPException, HttpResponse } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
-import { getEngineId, removeFile } from "../../engine/storage";
+import { getEngineId, removeFile, writeFile } from "../../engine/storage";
 import { getUserFile } from "../../engine/user_files";
-import type { NpyArray } from "../../lib/npy";
-import { pyBool, pyStr, pyTypeName } from "../../lib/py_builtins";
+import { type NpyArray, NpzFile, npLoad } from "../../lib/npy";
+import { UnpackException } from "../../lib/msgpack";
+import { decodeUtf8 } from "../../lib/utf8";
+import { pyBool, pyLower, pyStr, pyStrip, pyTypeName } from "../../lib/py_builtins";
 import { compareCodePoints } from "../../lib/python_json";
 import { toPyFloat, toPyInt } from "../../core/lut_payload";
-import { LUTManager, stemOf } from "../../utils/lut_manager";
+import { LUTManager, libraryPathExists, stemOf, writeLutFile } from "../../utils/lut_manager";
 import { sessionStore } from "../dependencies";
-import { lutRegistrySync, materialLutSynthesis, pipelineUtils, previewCacheArtifacts, projectDependencies } from "../lut_ports";
+import {
+  lutRegistrySync, materialLutSynthesis, pipelineUtils, previewCacheArtifacts, projectDependencies, setLutRegistrySync,
+} from "../lut_ports";
+import { installedLutDisplays, installedLutVersions } from "../services/lut_registry_sync";
 import { resolveProjectLut } from "../project_workflows";
 import {
-  LutDetailsCatalogResponse, LutDetailsResponse, LutInfoResponseV2, LutSourceCatalogResponse, LutSourceSelection,
+  CompareRequest, CompareResponse, LutDetailsCatalogResponse, LutDetailsResponse, MergeRequest, MergeResponse, LutInfoResponseV2, LutSourceCatalogResponse, LutSourceSelection,
   PaletteEntrySchema, RecipeColorPredictRequest, RecipeColorPredictResponse, RecipeSearchRequest,
   RecipeSearchResponse, type RecipeSearchItem,
 } from "../schemas/lut";
 import { LUTListResponse, LutColorEntry, LutColorsResponse } from "../schemas/responses_lut";
 import {
-  buildLutInfoFromPath, cachedPreviewColorHex, canonicalizePublicColorMode, canonicalizePublicColorModeFields,
+  buildLutInfoFromPath, cachedPreviewColorHex, dedupeWarnings, canonicalizePublicColorMode, canonicalizePublicColorModeFields,
   canonicalizeSourceCatalogColorModes, hex2, intOfElement, publicLutPathReference, publicLutSourceCatalogPaths,
   recipeMatchesPattern, toPlainJson,
 } from "../services/lut_presentation";
@@ -47,6 +59,9 @@ import type { SessionData } from "../session_store";
 import { getLogger } from "../structured_logging";
 
 export const router = new APIRouter("/api/lut");
+
+// The registry sync module is ported; the port stays so that tests can connect fixed results.
+setLutRegistrySync({ installedLutDisplays, installedLutVersions });
 const log = getLogger("api.routers.lut");
 
 /** `ProjectContext = Annotated[str | None, Header(alias="X-Lumina-Project-Context")]` */
@@ -262,6 +277,491 @@ router.get("/details/catalog", { response: LutDetailsCatalogResponse }, async ()
         })),
       })),
   });
+});
+
+// ---- upload ----
+
+/** `_UploadedLutValidationError`: an uploaded file that is not a usable LUT preset. */
+class UploadedLutValidationError extends ValueError {}
+registerError("api.routers.lut._UploadedLutValidationError", UploadedLutValidationError);
+
+const uploadedLutError = (message: string) => new UploadedLutValidationError(`Invalid LUT file: ${message}`);
+
+/** `PurePosixPath(name).suffix` and `.stem` (Python 3.12). */
+function splitSuffix(name: string): [stem: string, suffix: string] {
+  const dot = name.lastIndexOf(".");
+  return dot > 0 && dot < name.length - 1 ? [name.slice(0, dot), name.slice(dot)] : [name, ""];
+}
+
+/** Return the safe upload stem and extension for a Custom LUT filename. */
+export function validateUploadedLutFilename(filename: string): [stem: string, extension: string] {
+  const rawFilename = pyStrip(filename);
+  if (!rawFilename) throw new ValueError("Invalid LUT filename");
+  if (
+    rawFilename.includes("/") || rawFilename.includes("\\") || rawFilename === "." || rawFilename === ".." ||
+    // PureWindowsPath(name).drive: any character before a colon.
+    rawFilename.length >= 2 && Array.from(rawFilename)[1] === ":"
+  ) {
+    throw new ValueError("Invalid LUT filename: path components are not allowed");
+  }
+  const [stem, suffix] = splitSuffix(rawFilename);
+  const extension = pyLower(suffix);
+  if (!stem || stem === "." || stem === "..") throw new ValueError("Invalid LUT filename");
+  if (!ALLOWED_LUT_EXTENSIONS.has(extension)) {
+    throw new HTTPException(422, `不支持的文件类型: ${extension}，仅支持 .npy/.json/.npz/.msgpack`);
+  }
+  return [stem, extension];
+}
+
+/** The first free `<stem>[_n]<ext>` in the Custom folder. */
+async function customLutDestination(customDir: string, stem: string, extension: string): Promise<string> {
+  for (let counter = 0; ; counter += 1) {
+    const path = `${customDir}/${stem}${counter === 0 ? "" : `_${counter}`}${extension}`;
+    if (!(await libraryPathExists(path))) return path;
+  }
+}
+
+/** `float(component)` for each value of a triplet; null when one is not a number (TypeError or ValueError). */
+function floatTriplet(value: unknown): number[] | null {
+  if (!Array.isArray(value) || value.length !== 3) return null;
+  const values: number[] = [];
+  for (const component of value) {
+    try {
+      values.push(toPyFloat(component));
+    } catch (error) {
+      if (error instanceof PyTypeError || error instanceof ValueError) return null;
+      throw error;
+    }
+  }
+  return values;
+}
+
+/** `_numeric_triplet()` */
+function numericTriplet(value: unknown): boolean {
+  const values = floatTriplet(value);
+  return values !== null && values.every(Number.isFinite);
+}
+
+/** `_rgb_triplet()` */
+function rgbTriplet(value: unknown): boolean {
+  const values = floatTriplet(value);
+  return values !== null && values.every(Number.isFinite) && values.every((component) => component >= 0 && component <= 255);
+}
+
+/** `_json_entry_has_real_color()` */
+function jsonEntryHasRealColor(entry: unknown): boolean {
+  if (!isDict(entry)) return false;
+  return rgbTriplet(dictGet(entry, "rgb")) || numericTriplet(dictGet(entry, "lab"));
+}
+
+/** `np.asarray(array, dtype=np.float64)` of a loaded array. */
+function float64Values(array: NpyArray | NpzFile): Float64Array {
+  if (array instanceof NpzFile) {
+    throw new PyTypeError("float() argument must be a string or a real number, not 'NpzFile'");
+  }
+  const data = array.data as ArrayLike<unknown>;
+  const values = new Float64Array(data.length);
+  for (let i = 0; i < data.length; i += 1) {
+    const value = data[i];
+    values[i] = typeof value === "number" ? value
+      : typeof value === "bigint" ? Number(value)
+      : toPyFloat(value instanceof Uint8Array ? String.fromCharCode(...value) : value);
+  }
+  return values;
+}
+
+/** `_require_rgb_rows()`: checks that the data are N x 3 RGB values from 0 to 255; returns N. */
+function requireRgbRows(value: NpyArray | NpzFile, label: string): number {
+  let values: Float64Array;
+  try {
+    values = float64Values(value);
+  } catch (error) {
+    if (error instanceof PyTypeError || error instanceof ValueError) throw uploadedLutError(`${label} RGB values must be numeric`);
+    throw error;
+  }
+  const shape = (value as NpyArray).shape;
+  if (values.length === 0) throw uploadedLutError(`${label} contains no RGB rows`);
+  if (!(shape.length === 2 && shape[1] === 3)) {
+    if (shape.length !== 1 && shape.length !== 3) throw uploadedLutError(`${label} RGB data must be shaped as N x 3`);
+    if (values.length % 3 !== 0) throw uploadedLutError(`${label} RGB data is not divisible into RGB triplets`);
+  }
+  const rows = values.length / 3;
+  if (rows === 0) throw uploadedLutError(`${label} contains no RGB rows`);
+  if (!values.every(Number.isFinite)) throw uploadedLutError(`${label} RGB data contains non-finite values`);
+  if (values.some((component) => component < 0 || component > 255)) {
+    throw uploadedLutError(`${label} RGB values must be between 0 and 255`);
+  }
+  return rows;
+}
+
+const isLoaderError = (error: unknown) =>
+  error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError || error instanceof KeyError ||
+  error instanceof RuntimeError || error instanceof ImportError;
+
+async function validateUploadedNpyLut(path: string): Promise<void> {
+  let rgb: NpyArray | NpzFile;
+  try {
+    rgb = npLoad(await readNativeFile(path));
+  } catch (error) {
+    rethrowSiteErrors(error);
+    if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError || error instanceof EOFError) {
+      throw uploadedLutError(`unable to parse NPY data: ${error.message}`);
+    }
+    throw error;
+  }
+  requireRgbRows(rgb, "NPY LUT");
+}
+
+/** The JSON and msgpack checks after parsing: a flat list or a keyed payload. */
+async function validateUploadedPayload(payload: unknown, path: string, kind: "JSON" | "msgpack"): Promise<void> {
+  const displayName = stemOf(path);
+  if (Array.isArray(payload) || isDict(payload)) {
+    if (Array.isArray(payload) && !payload.some(jsonEntryHasRealColor)) {
+      throw uploadedLutError(`${kind} LUT contains no valid rgb or lab entries`);
+    }
+    let rgb: NpyArray;
+    try {
+      ({ rgb } = Array.isArray(payload)
+        ? await LUTManager.loadKeyedJsonFlatList(payload, displayName, path)
+        : await LUTManager.loadKeyedPayload(payload, displayName, path, { skipMalformedRecipes: true }));
+    } catch (error) {
+      rethrowSiteErrors(error);
+      if (isLoaderError(error)) throw uploadedLutError(`invalid ${kind} LUT payload: ${(error as Error).message}`);
+      throw error;
+    }
+    requireRgbRows(rgb, `${kind} LUT`);
+    return;
+  }
+  throw uploadedLutError(`${kind} LUT root must be an object or list`);
+}
+
+async function validateUploadedJsonLut(path: string): Promise<void> {
+  let payload: unknown;
+  try {
+    payload = lutJsonLoads(decodeUtf8(await readNativeFile(path)));
+  } catch (error) {
+    rethrowSiteErrors(error);
+    if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError) {
+      throw uploadedLutError(`unable to parse JSON data: ${error.message}`);
+    }
+    throw error;
+  }
+  await validateUploadedPayload(payload, path, "JSON");
+}
+
+async function validateUploadedNpzLut(path: string): Promise<void> {
+  try {
+    const payload = npLoad(await readNativeFile(path));
+    // `with np.load(...)` of a .npy file: an ndarray is not a context manager.
+    if (!(payload instanceof NpzFile)) {
+      throw new PyTypeError("'numpy.ndarray' object does not support the context manager protocol");
+    }
+    if (!payload.files.includes("rgb")) throw uploadedLutError("NPZ LUT is missing rgb data");
+    const rows = requireRgbRows(payload.get("rgb"), "NPZ LUT");
+    if (payload.files.includes("stacks")) {
+      const stacks = payload.get("stacks");
+      if (stacks.shape.length < 2) throw uploadedLutError("NPZ stacks must be a 2D array");
+      if (stacks.shape[0] !== rows) throw uploadedLutError("NPZ stacks row count does not match rgb");
+    }
+  } catch (error) {
+    if (error instanceof UploadedLutValidationError) throw error;
+    rethrowSiteErrors(error);
+    if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError || error instanceof EOFError) {
+      throw uploadedLutError(`unable to parse NPZ data: ${error.message}`);
+    }
+    throw error;
+  }
+}
+
+async function validateUploadedMsgpackLut(path: string): Promise<void> {
+  let payload: unknown;
+  try {
+    payload = lutMsgpackLoads(await readNativeFile(path));
+  } catch (error) {
+    rethrowSiteErrors(error);
+    if (
+      error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError ||
+      error instanceof UnpackException
+    ) {
+      throw uploadedLutError(`unable to parse msgpack data: ${error.message}`);
+    }
+    throw error;
+  }
+  if (LUTManager.isModelPackagePayload(payload)) {
+    try {
+      buildModelPackageRuntimePayload(path, payload);
+    } catch (error) {
+      if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError || error instanceof KeyError) {
+        throw uploadedLutError(`model package contains no usable runtime modes: ${error.message}`);
+      }
+      throw error;
+    }
+    return;
+  }
+  await validateUploadedPayload(payload, path, "msgpack");
+}
+
+/** `_validate_uploaded_lut_file()` */
+async function validateUploadedLutFile(path: string, extension: string): Promise<void> {
+  if (extension === ".npy") return validateUploadedNpyLut(path);
+  if (extension === ".json") return validateUploadedJsonLut(path);
+  if (extension === ".npz") return validateUploadedNpzLut(path);
+  if (extension === ".msgpack") return validateUploadedMsgpackLut(path);
+  throw uploadedLutError(`unsupported extension: ${extension}`);
+}
+
+const MAX_LUT_SIZE = 50 * 1024 * 1024;
+
+/** Upload a LUT file to the Custom preset directory. `.npy` files are saved as Keyed JSON. */
+router.post("/upload", { form: { file: t.file() } }, async ({ form: { file } }) => {
+  const filename = file.name || "unknown";
+  let stem: string;
+  let extension: string;
+  try {
+    [stem, extension] = validateUploadedLutFilename(filename);
+  } catch (error) {
+    if (error instanceof ValueError) throw new HTTPException(422, error.message);
+    throw error;
+  }
+
+  const totalRead = file.size;
+  if (totalRead > MAX_LUT_SIZE) throw new HTTPException(413, `文件过大，最大允许 ${MAX_LUT_SIZE / (1024 * 1024)} MB`);
+  const tmpPath = await writeFile(new Uint8Array(await file.arrayBuffer()), extension);
+
+  try {
+    await validateUploadedLutFile(tmpPath, extension);
+    const customDir = LUTManager.customLutDir();
+    const destPath = await withLock("luts", async () => {
+      if (extension === ".npy") {
+        const loaded = npLoad(await readNativeFile(tmpPath)) as NpyArray;
+        let rgb = loaded;
+        if (rgb.shape.length === 3 || rgb.shape.length === 1) {
+          const size = rgb.shape.reduce((product, length) => product * length, 1);
+          rgb = { ...rgb, shape: [size / 3, 3] } as NpyArray;
+        }
+        const count = rgb.shape[0]!;
+        const metadata = LUTManager.inferDefaultMetadata(stem, tmpPath, count);
+        const stacks: NpyArray = { dtype: "int32", shape: [count, 0], data: new Int32Array(0) };
+        const dest = await customLutDestination(customDir, stem, ".json");
+        await LUTManager.saveKeyedJson(dest, rgb, stacks, metadata);
+        return dest;
+      }
+      const dest = await customLutDestination(customDir, stem, extension);
+      await writeLutFile(dest, await readNativeFile(tmpPath));
+      return dest;
+    });
+
+    invalidateLutDetailsServiceCache();
+    const displayName = `Custom - ${stemOf(destPath)}`;
+    log.info("LUT upload complete", {
+      event: "lut_upload_done",
+      original_filename: filename,
+      file_extension: extension,
+      dest_filename: destPath.slice(destPath.lastIndexOf("/") + 1),
+      display_name: displayName,
+      file_size_bytes: totalRead,
+      was_converted: extension === ".npy",
+    });
+    return { status: "ok", message: `LUT 已保存: ${displayName}`, name: displayName };
+  } catch (error) {
+    rethrowSiteErrors(error);
+    const fields = { original_filename: filename, file_extension: extension, file_size_bytes: totalRead, ...lutErrorFields(error) };
+    if (error instanceof UploadedLutValidationError) {
+      log.warning("LUT upload validation failed", { event: "lut_upload_validation_failed", ...fields });
+      throw new HTTPException(422, LUT_UPLOAD_INVALID_DETAIL);
+    }
+    log.error("LUT upload failed", { event: "lut_upload_failed", ...fields });
+    throw new HTTPException(500, LUT_UPLOAD_FAILED_DETAIL);
+  } finally {
+    await removeFile(tmpPath);
+  }
+});
+
+// ---- merge and compare ----
+
+/** `time.strftime("%Y%m%d_%H%M%S")` in local time. */
+function timestampNow(date = new Date()): string {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}_` +
+    `${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+}
+
+/** Execute LUT merge: primary + multiple secondary LUTs, saved to the Custom folder. */
+router.post("/merge", { body: MergeRequest, headers: PROJECT_CONTEXT, response: MergeResponse }, async ({ body: request, headers }) => {
+  const projectContext = headers["x-lumina-project-context"];
+  if (request.secondary_names.length === 0) throw new HTTPException(400, "At least one secondary LUT is required");
+
+  const primaryPath = await resolveProjectLut(request.primary_name, projectContext);
+  if (primaryPath === null) throw new HTTPException(404, LUT_NOT_FOUND_DETAIL);
+
+  try {
+    const [primaryMode] = await LUTMerger.detectColorMode(primaryPath);
+    if (!VALID_PRIMARY_MODES.has(primaryMode as string)) {
+      throw new HTTPException(400, "Primary LUT must be 6-Color or 8-Color");
+    }
+
+    const [primaryRgb, primaryStacks] = await LUTMerger.loadLutWithStacks(primaryPath, primaryMode as string);
+    const entries: LutEntry[] = [[primaryRgb, primaryStacks, primaryMode as string]];
+    const allModes: unknown[] = [primaryMode];
+    const allPaths: string[] = [primaryPath];
+    const allNames: string[] = [request.primary_name];
+
+    for (const secondaryName of request.secondary_names) {
+      const secondaryPath = await resolveProjectLut(secondaryName, projectContext);
+      if (secondaryPath === null) continue;
+      const [secondaryMode] = await LUTMerger.detectColorMode(secondaryPath);
+      if (secondaryMode === "Merged") continue;
+      const [secondaryRgb, secondaryStacks] = await LUTMerger.loadLutWithStacks(secondaryPath, secondaryMode as string);
+      entries.push([secondaryRgb, secondaryStacks, secondaryMode as string]);
+      allModes.push(secondaryMode);
+      allPaths.push(secondaryPath);
+      allNames.push(secondaryName);
+    }
+
+    if (entries.length < 2) throw new HTTPException(400, "At least one secondary LUT is required");
+
+    const [valid, errorMessage] = LUTMerger.validateCompatibility(allModes);
+    if (!valid) throw new HTTPException(400, errorMessage);
+
+    const allJson = allPaths.every((path) => pyLower(path).endsWith(".json"));
+    let metadataList: LUTMetadata[] | null = null;
+    if (allJson) {
+      metadataList = [];
+      for (const path of allPaths) metadataList.push((await LUTManager.loadLutWithMetadata(path)).metadata);
+    }
+
+    const [mergedRgb, mergedStacks, stats] = await LUTMerger.mergeLuts(
+      entries, request.dedup_threshold, metadataList, null, allNames,
+    );
+
+    const modeText = allModes.map((mode) => pyStr(mode)).join("+");
+    const outputExtension = allJson ? ".json" : ".npz";
+    const outputName = `Merged_${modeText}_${timestampNow()}${outputExtension}`;
+    const outputPath = `${LUTManager.customLutDir()}/${outputName}`;
+
+    let mergedMetadata = stats.merged_metadata;
+    if (allJson) {
+      mergedMetadata ??= (await LUTManager.loadLutWithMetadata(primaryPath)).metadata;
+      const jsonStacks = LUTMerger.reindexCanonicalStacksForPalette(mergedStacks, mergedMetadata.palette);
+      await LUTManager.saveKeyedJson(outputPath, mergedRgb, jsonStacks, mergedMetadata, { sources: stats.entry_sources });
+    } else {
+      await LUTMerger.saveMergedLut(mergedRgb, mergedStacks, outputPath);
+    }
+
+    invalidateLutDetailsServiceCache();
+    log.info("LUT merge complete", {
+      event: "lut_merge_done",
+      primary_lut_name: request.primary_name,
+      secondary_count: request.secondary_names.length,
+      merged_filename: outputName,
+      total_before: stats.total_before,
+      total_after: stats.total_after,
+      exact_dupes: stats.exact_dupes,
+      similar_removed: stats.similar_removed,
+      palette_size: mergedMetadata ? mergedMetadata.palette.length : 0,
+      warning_count: stats.warnings.length,
+    });
+    return MergeResponse.create({
+      status: "success",
+      message: `Merged ${stats.total_before} colors → ${stats.total_after} colors`,
+      filename: outputName,
+      stats: {
+        total_before: stats.total_before,
+        total_after: stats.total_after,
+        exact_dupes: stats.exact_dupes,
+        similar_removed: stats.similar_removed,
+      },
+      palette: (stats.merged_metadata?.palette ?? []).map((entry) => PaletteEntrySchema.create({
+        color: entry.color,
+        material: entry.material,
+        hex_color: entry.hex_color as string | null,
+        color_name: entry.color_name as string | null,
+      })),
+      warnings: dedupeWarnings([...stats.warnings]),
+    });
+  } catch (error) {
+    if (error instanceof HTTPException) throw error;
+    rethrowSiteErrors(error);
+    throw new HTTPException(500, LUT_MERGE_FAILED_DETAIL);
+  }
+});
+
+/** Compare two LUTs by shared recipe keys. */
+router.post("/compare", { body: CompareRequest, headers: PROJECT_CONTEXT, response: CompareResponse }, async ({ body: request, headers }) => {
+  const projectContext = headers["x-lumina-project-context"];
+  const pathA = await resolveProjectLut(request.lut_a_name, projectContext);
+  if (pathA === null) throw new HTTPException(404, LUT_NOT_FOUND_DETAIL);
+  const pathB = await resolveProjectLut(request.lut_b_name, projectContext);
+  if (pathB === null) throw new HTTPException(404, LUT_NOT_FOUND_DETAIL);
+
+  try {
+    const [modeA] = await LUTMerger.detectColorMode(pathA);
+    const [modeB] = await LUTMerger.detectColorMode(pathB);
+    const [rgbA, stacksA] = await LUTMerger.loadLutWithStacks(pathA, modeA as string);
+    const [rgbB, stacksB] = await LUTMerger.loadLutWithStacks(pathB, modeB as string);
+
+    const metadataOf = async (path: string, mode: unknown) => {
+      try {
+        return (await LUTManager.loadLutWithMetadata(path)).metadata;
+      } catch (error) {
+        rethrowSiteErrors(error);
+        return new LUTMetadata({ color_mode: mode });
+      }
+    };
+    const metadataA = await metadataOf(pathA, modeA);
+    const metadataB = await metadataOf(pathB, modeB);
+
+    const compareResult = LUTMerger.compareLutsByRecipe(rgbA, stacksA, rgbB, stacksB, request.top_n);
+    let warnings = [...compareResult.warnings];
+    if (modeA !== modeB) warnings.push(`color_mode 不一致: ${pyStr(modeA)} vs ${pyStr(modeB)}`);
+    if (stacksA.shape.length === 2 && stacksB.shape.length === 2 && stacksA.shape[1] !== stacksB.shape[1]) {
+      warnings.push(`recipe layer count differs: ${stacksA.shape[1]} vs ${stacksB.shape[1]}`);
+    }
+    const [, paramWarnings] = LUTMerger.validatePrintParams([metadataA, metadataB]);
+    warnings.push(...paramWarnings);
+    const pyBoolText = (value: boolean) => (value ? "True" : "False");
+    if (getSchemaVersion(metadataA) !== getSchemaVersion(metadataB)) {
+      warnings.push(`schema_version differs: ${getSchemaVersion(metadataA)} vs ${getSchemaVersion(metadataB)}`);
+    }
+    if (metadataA.supportsPredictiveMatch() !== metadataB.supportsPredictiveMatch()) {
+      warnings.push("predictive support differs: " +
+        `${pyBoolText(metadataA.supportsPredictiveMatch())} vs ${pyBoolText(metadataB.supportsPredictiveMatch())}`);
+    }
+    if (metadataA.supportsDynamicLayerHeight() !== metadataB.supportsDynamicLayerHeight()) {
+      warnings.push("dynamic_layer_height support differs: " +
+        `${pyBoolText(metadataA.supportsDynamicLayerHeight())} vs ${pyBoolText(metadataB.supportsDynamicLayerHeight())}`);
+    }
+
+    const stats = compareResult.stats;
+    if (stats.matched_recipe_count === 0) warnings.push("No shared recipes found; comparison metrics are zeroed.");
+    warnings = dedupeWarnings(warnings);
+    log.info("LUT compare complete", {
+      event: "lut_compare_done",
+      lut_a_name: request.lut_a_name,
+      lut_b_name: request.lut_b_name,
+      lut_a_mode: modeA,
+      lut_b_mode: modeB,
+      matched_recipe_count: stats.matched_recipe_count,
+      warning_count: warnings.length,
+      top_n: request.top_n,
+      worst_diffs_count: compareResult.worst_diffs.length,
+    });
+    return CompareResponse.create({
+      status: "success",
+      message: `Compared ${stats.matched_recipe_count} shared recipes between ${request.lut_a_name} and ${request.lut_b_name}`,
+      lut_a_name: request.lut_a_name,
+      lut_b_name: request.lut_b_name,
+      lut_a_mode: modeA as string,
+      lut_b_mode: modeB as string,
+      stats,
+      warnings,
+      worst_diffs: compareResult.worst_diffs as never,
+    });
+  } catch (error) {
+    if (error instanceof HTTPException) throw error;
+    rethrowSiteErrors(error);
+    throw new HTTPException(500, LUT_COMPARE_FAILED_DETAIL);
+  }
 });
 
 /** `np.asarray(rgb).reshape(-1, 3)`: the number of rows, or the NumPy ValueError. */

@@ -787,7 +787,8 @@ export class LUTManager {
     return { rgb, stacks: rows === null ? null : int32Rows(rows, rows[0]!.length), metadata };
   }
 
-  private static async loadKeyedJsonFlatList(data: unknown[], displayName: string, filePath: string): Promise<LoadedLut> {
+  /** `_load_keyed_json_flat_list()`; also used by the upload check of the LUT router. */
+  static async loadKeyedJsonFlatList(data: unknown[], displayName: string, filePath: string): Promise<LoadedLut> {
     void displayName;
     const legacyWidth = PrinterConfig.COLOR_LAYERS;
     const numericRows: number[][] = [];
@@ -1755,7 +1756,7 @@ export async function writeLutFile(path: string, data: string | Uint8Array): Pro
 }
 
 /** `os.path.exists()` for a library path: a file, or a folder that holds files. */
-async function libraryPathExists(path: string): Promise<boolean> {
+export async function libraryPathExists(path: string): Promise<boolean> {
   return (await getUserFile(path)) !== undefined || (await listUserFiles(path)).length > 0;
 }
 
