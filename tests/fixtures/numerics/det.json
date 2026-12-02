@@ -1,0 +1,2827 @@
+{
+ "versions": {
+  "numpy": "2.5.5",
+  "trimesh": "5.2.2"
+ },
+ "numpy_build": {
+  "blas": "accelerate",
+  "lapack": "accelerate"
+ },
+ "product": [
+  {
+   "name": "scale_default",
+   "source": "s08_auxiliary_meshes._generate_outline_mesh",
+   "note": "diag(pixel, pixel, layer height) = (0.1, 0.1, default)",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3fb999999999999a",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3fb999999999999a",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3fb47ae147ae147b"
+     ],
+     "det": "f64:3f4a36e2eb1c432f",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "scale_smallest_width",
+   "source": "s08_auxiliary_meshes._generate_outline_mesh",
+   "note": "target_width_mm 0.5 (the smallest value of the API) over 5000 pixels. Whether 5000 pixels are possible at this width was not checked.",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3f1a36e2eb1c432d",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3f1a36e2eb1c432d",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3fb47ae147ae147b"
+     ],
+     "det": "f64:3e0b7cdfd9d7bdc7",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "scale_layer_height_1e-300",
+   "source": "s11_glb_preview._build_backing_plate_mesh",
+   "note": "api/schemas/converter.py only requires layer_height_mm > 0 and <= 1. No whole request was run with this value.",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3fb999999999999a",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3fb999999999999a",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:01a56e1fc2f8f359"
+     ],
+     "det": "f64:013b6e3d2286577f",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "scale_layer_height_5e-324",
+   "source": "s11_glb_preview._build_backing_plate_mesh",
+   "note": "As above, with the smallest positive number. exp() underflows to 0.",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3fb999999999999a",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3fb999999999999a",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000001"
+     ],
+     "det": "f64:0000000000000000",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "calibration_scale",
+   "source": "calibration._generate_voxel_mesh (apply_scale)",
+   "note": "",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3fdae147ae147ae1",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3fdae147ae147ae1",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3fb47ae147ae147b"
+     ],
+     "det": "f64:3f8ce6c093d96639",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mirror_float",
+   "source": "single_stage.kit._apply_face_down_x_mirror",
+   "note": "diag(-1, 1, 1), float64",
+   "calls": [
+    {
+     "matrix": [
+      "f64:bff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000"
+     ],
+     "det": "f64:bff0000000000000",
+     "flips": true,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mirror_integer",
+   "source": "recipe_swatch.py:461-466, copied",
+   "note": "The product's matrix is int64 if the board width is an int",
+   "calls": [
+    {
+     "matrix": [
+      "f64:bff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000"
+     ],
+     "det": "f64:bff0000000000000",
+     "flips": true,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mirror_spill",
+   "source": "vector_mesh_spill.transform_layered_mesh",
+   "note": "",
+   "calls": [
+    {
+     "matrix": [
+      "f64:bff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000"
+     ],
+     "det": "f64:bff0000000000000",
+     "flips": true,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mirror_y",
+   "source": "vector_branch.py:797-799, copied",
+   "note": "",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3ff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:bff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000"
+     ],
+     "det": "f64:bff0000000000000",
+     "flips": true,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "face_down_pattern",
+   "source": "model_surface/pipeline.py:305-316, copied",
+   "note": "diag(-1, 1, -1)",
+   "calls": [
+    {
+     "matrix": [
+      "f64:bff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:bff0000000000000"
+     ],
+     "det": "f64:3ff0000000000000",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "euler_90_0_0",
+   "source": "model_surface.assembly.apply_model_transform_to_overlay_scene",
+   "note": "",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3ff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3c91a62633145c07",
+      "f64:bff0000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000",
+      "f64:3c91a62633145c07"
+     ],
+     "det": "f64:3ff0000000000000",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "euler_0_0_180",
+   "source": "model_surface.assembly.apply_model_transform_to_overlay_scene",
+   "note": "",
+   "calls": [
+    {
+     "matrix": [
+      "f64:bff0000000000000",
+      "f64:bca1a62633145c07",
+      "f64:0000000000000000",
+      "f64:3ca1a62633145c07",
+      "f64:bff0000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000"
+     ],
+     "det": "f64:3ff0000000000000",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "euler_30_45_60",
+   "source": "model_surface.assembly.apply_model_transform_to_overlay_scene",
+   "note": "",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3fd6a09e667f3bce",
+      "f64:bfe257d86660310d",
+      "f64:3fe7a7847e30b6ec",
+      "f64:3fe3988e1409212f",
+      "f64:3fe7a7847e30b6ed",
+      "f64:3fd1f0ed99bed9b2",
+      "f64:bfe6a09e667f3bcc",
+      "f64:3fd6a09e667f3bcc",
+      "f64:3fe3988e1409212f"
+     ],
+     "det": "f64:3ff0000000000000",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "euler_nan_0_0",
+   "source": "model_surface.assembly.apply_model_transform_to_overlay_scene",
+   "note": "The API reads these values with float() and does not reject this one (api/routers/converter/model_surface.py:428-439). No whole request was run with it.",
+   "calls": [
+    {
+     "matrix": [
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000"
+     ],
+     "det": "f64:7ff8000000000000",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "euler_inf_0_0",
+   "source": "model_surface.assembly.apply_model_transform_to_overlay_scene",
+   "note": "The API reads these values with float() and does not reject this one (api/routers/converter/model_surface.py:428-439). No whole request was run with it.",
+   "calls": [
+    {
+     "matrix": [
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000",
+      "f64:7ff8000000000000"
+     ],
+     "det": "f64:7ff8000000000000",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "half_turn_y",
+   "source": "model_surface.assembly.orient_overlay_scene_for_print (rotation_matrix(pi, y))",
+   "note": "",
+   "calls": [
+    {
+     "matrix": [
+      "f64:bff0000000000000",
+      "f64:0000000000000000",
+      "f64:3ca1a62633145c07",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000",
+      "f64:0000000000000000",
+      "f64:bca1a62633145c07",
+      "f64:0000000000000000",
+      "f64:bff0000000000000"
+     ],
+     "det": "f64:3ff0000000000000",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "surface_flat",
+   "source": "footprint.build_surface_footprint -> assembly._pattern_to_surface_transform",
+   "note": "[u*sx, v*sy, n], pattern 100 x 50 mm",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3fe999999999999a",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3fe3333333333333",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:0000000000000000",
+      "f64:3ff0000000000000"
+     ],
+     "det": "f64:3fdeb851eb851eb8",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "surface_tilted",
+   "source": "footprint.build_surface_footprint -> assembly._pattern_to_surface_transform",
+   "note": "As above, on a rotated model",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3fdd1b9a2905e6df",
+      "f64:bc8ad416841c91d1",
+      "f64:3fe7a7847e30b6ec",
+      "f64:bfca98826ebfd498",
+      "f64:3ff864da265a4c13",
+      "f64:3fd1f0ed99bed9b2",
+      "f64:bfdd0c7d57b22d23",
+      "f64:bfe65580330694fa",
+      "f64:3fe3988e14092130"
+     ],
+     "det": "f64:3ff21e0f0ca52dae",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "surface_small",
+   "source": "footprint.build_surface_footprint -> assembly._pattern_to_surface_transform",
+   "note": "Top face 5e-5 x 5e-5 mm: each triangle must have an area above 1e-9 mm2 (footprint.py:46). A larger pattern would give a smaller determinant, and no smallest value was proven. Only these two functions ran; limits of later steps (artwork, pocket) were not checked.",
+   "calls": [
+    {
+     "matrix": [
+      "f64:3e9f18f38172e147",
+      "f64:3b47163f47095241",
+      "f64:3fe7a7847e30ba45",
+      "f64:be8c69e67e173f6f",
+      "f64:3eb4fdeded38ee97",
+      "f64:3fd1f0ed99becc98",
+      "f64:be9f08ce3cd84bf9",
+      "f64:bea3381fafd4f84b",
+      "f64:3fe3988e14092024"
+     ],
+     "det": "f64:3d70a80a6d9c29a6",
+     "flips": false,
+     "cofactor_differs": false,
+     "seen": {
+      "type": "ndarray",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       3
+      ],
+      "strides": [
+       32,
+       8
+      ],
+      "c_contiguous": false,
+      "f_contiguous": false,
+      "owns_data": false,
+      "result_type": "float64"
+     }
+    }
+   ]
+  },
+  {
+   "name": "surface_too_small",
+   "source": "footprint.build_surface_footprint -> assembly._pattern_to_surface_transform",
+   "note": "Below that area: build_surface_footprint() reports an error",
+   "error": [
+    "ModelSurfaceError",
+    "Selected surface footprint is empty."
+   ],
+   "calls": []
+  }
+ ],
+ "geos_120": {
+  "file": "2cddb2842e60a875abc86214293598d62b732b0d:tests/fixtures/vector_edges/cases.json",
+  "sha256": "8afabb8d7fd3d566657450b6b06afbaefc5dfb8454b8235cab05e6c4d5379e89",
+  "cases": [
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:3ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": false
+   },
+   {
+    "matrix": [
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:8000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:8000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:3ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": false
+   },
+   {
+    "matrix": [
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000"
+    ],
+    "det": "f64:3ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000"
+    ],
+    "det": "f64:3ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000"
+    ],
+    "det": "f64:3ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000"
+    ],
+    "det": "f64:3ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000"
+    ],
+    "det": "f64:3ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:bff0000000000000",
+     "f64:8000000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000",
+     "f64:8000000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000",
+     "f64:bff0000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bcd1249249249257",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:3cd1249249249257",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fb999999999999a",
+     "f64:3fc999999999999a",
+     "f64:3fd3333333333334",
+     "f64:3fd999999999999a",
+     "f64:3fe0000000000000",
+     "f64:3fe3333333333334",
+     "f64:3fe6666666666667",
+     "f64:3fe999999999999a",
+     "f64:3feccccccccccccd"
+    ],
+    "det": "f64:3c58775e802572e4",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4000000000000000",
+     "f64:4010000000000000",
+     "f64:4018000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3bc79ca10c924223",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000",
+     "f64:3ff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3ff0000000000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000001",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000001",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000001"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000001",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000001",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:8000000000000001"
+    ],
+    "det": "f64:8000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:0000000000000001",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:7e37e43c8800759c"
+    ],
+    "det": "f64:bb17e43c88007626",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:16687e92154ef7ac",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:16687e92154ef7ac",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:16687e92154ef7ac"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:16687e92154ef7ac",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:16687e92154ef7ac",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:96687e92154ef7ac"
+    ],
+    "det": "f64:8000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:16687e92154ef7ac",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:6974e718d7d7625a"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2704a8729fc3ddb7",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2704a8729fc3ddb7",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2704a8729fc3ddb7"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2704a8729fc3ddb7",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2704a8729fc3ddb7",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:a704a8729fc3ddb7"
+    ],
+    "det": "f64:8000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2704a8729fc3ddb7",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:58d8c8dac6a0342a"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2982c9d0b1923745",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2982c9d0b1923745",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2982c9d0b1923745"
+    ],
+    "det": "f64:0000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2982c9d0b1923745",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2982c9d0b1923745",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:a982c9d0b1923745"
+    ],
+    "det": "f64:8000000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2982c9d0b1923745",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:565b403dcc834e11"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2b2bff2ee48e0530",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2b2bff2ee48e0530",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2b2bff2ee48e0530"
+    ],
+    "det": "f64:01a56e1fc2f8f13a",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2b2bff2ee48e0530",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2b2bff2ee48e0530",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:ab2bff2ee48e0530"
+    ],
+    "det": "f64:81a56e1fc2f8f13a",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:2b2bff2ee48e0530",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:54b249ad2594c37d"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3e45798ee2308c3a",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3e45798ee2308c3a",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3e45798ee2308c3a"
+    ],
+    "det": "f64:3af357c299a88e8b",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3e45798ee2308c3a",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3e45798ee2308c3a",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:be45798ee2308c3a"
+    ],
+    "det": "f64:baf357c299a88e8b",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3e45798ee2308c3a",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:4197d78400000000"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:4197d78400000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:4197d78400000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:4197d78400000000"
+    ],
+    "det": "f64:44ea784379d99ddb",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:4197d78400000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:4197d78400000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:c197d78400000000"
+    ],
+    "det": "f64:c4ea784379d99ddb",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:4197d78400000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:3e45798ee2308c3a"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:54b249ad2594c37d",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:54b249ad2594c37d",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:54b249ad2594c37d"
+    ],
+    "det": "f64:7e37e43c880077f9",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:54b249ad2594c37d",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:54b249ad2594c37d",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:d4b249ad2594c37d"
+    ],
+    "det": "f64:fe37e43c880077f9",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:54b249ad2594c37d",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2b2bff2ee48e0530"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:551c931e8ab87173",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:551c931e8ab87173",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:551c931e8ab87173"
+    ],
+    "det": "f64:7f76c8e5ca2390fa",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:551c931e8ab87173",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:551c931e8ab87173",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:d51c931e8ab87173"
+    ],
+    "det": "f64:ff76c8e5ca2390fa",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:551c931e8ab87173",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2ac1eaff4a98553d"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:5551dbf316b346e8",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:5551dbf316b346e8",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:5551dbf316b346e8"
+    ],
+    "det": "f64:7ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:5551dbf316b346e8",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:5551dbf316b346e8",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:d551dbf316b346e8"
+    ],
+    "det": "f64:fff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:5551dbf316b346e8",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:2a8cab3210f3bb95"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:5f138d352e5096af",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:5f138d352e5096af",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:5f138d352e5096af"
+    ],
+    "det": "f64:7ff0000000000000",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:5f138d352e5096af",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:5f138d352e5096af",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:df138d352e5096af"
+    ],
+    "det": "f64:fff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:5f138d352e5096af",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:bff0000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:0000000000000000",
+     "f64:20ca2fe76a3f9475"
+    ],
+    "det": "f64:bff0000000000000",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fefffffffffffff",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bcc124924924924e",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000001",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bce724924924923e",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:3fffffffffffffff",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bced249249249261",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000001",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:3cd800000000000e",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4007ffffffffffff",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:3cbb6db6db6db6eb",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000001",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bce492492492492d",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:400fffffffffffff",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bcf7924924924938",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000001",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:3cee000000000019",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4013ffffffffffff",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:3d04ffffffffffee",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000001",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bd0949249249248f",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4017ffffffffffff",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bcfc492492492490",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000001",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:3cf3b6db6db6db6e",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401bffffffffffff",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:3ce492492492492d",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000001",
+     "f64:4020000000000000",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bcd1249249249257",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:401fffffffffffff",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:bcfdffffffffffed",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000001",
+     "f64:4022000000000000"
+    ],
+    "det": "f64:3d03b6db6db6db79",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4021ffffffffffff"
+    ],
+    "det": "f64:3cf3b6db6db6db6e",
+    "flips": false,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3ff0000000000000",
+     "f64:4000000000000000",
+     "f64:4008000000000000",
+     "f64:4010000000000000",
+     "f64:4014000000000000",
+     "f64:4018000000000000",
+     "f64:401c000000000000",
+     "f64:4020000000000000",
+     "f64:4022000000000001"
+    ],
+    "det": "f64:bcfc492492492490",
+    "flips": true,
+    "cofactor_differs": false,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe4463617b95130",
+     "f64:3fe2936c809511c2",
+     "f64:3fe5580d9b4f5f12",
+     "f64:3fbced6ca5c4bb50",
+     "f64:3feca551ce488540",
+     "f64:bfcb4512e3a97df8",
+     "f64:bfcde27f7ae394ab",
+     "f64:bfe3f49a2b220cff",
+     "f64:3fd4c7c8a39800d8"
+    ],
+    "det": "f64:3c5b31ef0bd55f81",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fe0514bf87f3cf0",
+     "f64:3fd0be55903a0554",
+     "f64:bfe832a660c90734",
+     "f64:bfe81939bb168b64",
+     "f64:3fc768e7c7f19610",
+     "f64:bfe2b49809b13730",
+     "f64:3fe764d81b91f2ee",
+     "f64:3fc3f61dadb31096",
+     "f64:bfdb78858b2946e6"
+    ],
+    "det": "f64:bc8cabd7d14410ed",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfd8041f404884fc",
+     "f64:bfc8f1118e8da6c8",
+     "f64:3fe9f1008a89a7f0",
+     "f64:bfe82701211923f0",
+     "f64:bfecdd66ba988804",
+     "f64:bfe75e3a66904c02",
+     "f64:bfb817a6cdfdab61",
+     "f64:bfb1d4659f868166",
+     "f64:3fbb6e0b193144ec"
+    ],
+    "det": "f64:bc64300852854800",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfde30ba00ad030c",
+     "f64:bfe3ec42557c6344",
+     "f64:3fee3b9808a9e4ca",
+     "f64:3fc0a8e331e71498",
+     "f64:bfe77ab65849c32e",
+     "f64:bfc3e87a6069eab8",
+     "f64:bfd11ff85d281ed1",
+     "f64:bfe084c85529afb8",
+     "f64:3fe1c13bf8e7b5b9"
+    ],
+    "det": "f64:3c64897f4e0789d7",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfcd4f5bde551d08",
+     "f64:3fd2c6fdd8e9846c",
+     "f64:3fe82e3272c17b74",
+     "f64:bfec20c565f0e406",
+     "f64:3f947df11db1ec40",
+     "f64:bfea384b109a620a",
+     "f64:bfd98ac10fd88bbd",
+     "f64:bfb1274f34cc574e",
+     "f64:bfe417c2477955d3"
+    ],
+    "det": "f64:bc4260edd4448c2f",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfd5fc6668124ff0",
+     "f64:3fef871cc7dc000e",
+     "f64:3fe1652d88636cbe",
+     "f64:3fe867899564ad80",
+     "f64:bfa3f3968d986b20",
+     "f64:3fcc98eac3812e18",
+     "f64:3fbfa6b2ec3280d9",
+     "f64:3fb830a4e17533f7",
+     "f64:3fba74145a480711"
+    ],
+    "det": "f64:bc5e3e3f16a4009c",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe36aff18464cac",
+     "f64:bfd43b44f938d3b0",
+     "f64:bfe6e4bcd54044a0",
+     "f64:3fe3624a472a6df2",
+     "f64:3fc238192683b370",
+     "f64:3fddef191d38c284",
+     "f64:3fed3fcdab7d6a22",
+     "f64:3fd502097dcb3928",
+     "f64:3febc010c95868fa"
+    ],
+    "det": "f64:bc5a95dfc94fd81f",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fe449a27e65beda",
+     "f64:bfea6ebfb5006d90",
+     "f64:3fe1079c240a01fe",
+     "f64:bfa2193c60735560",
+     "f64:bfeff16474b212da",
+     "f64:3fe1a74e0107d75a",
+     "f64:bfd394eb835c3374",
+     "f64:3fc601f2b148f05a",
+     "f64:bfc0b850223e27e0"
+    ],
+    "det": "f64:bc262ef1614369e7",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fe6ab771bcb994a",
+     "f64:bfe08e965abb736c",
+     "f64:3fd7f6d8a691f9b4",
+     "f64:3fd3469a473c646c",
+     "f64:bfd84d964ed05e9c",
+     "f64:3fe6c5811361a914",
+     "f64:3fa183aeaf18bb6c",
+     "f64:3fb5f96c916ef7c6",
+     "f64:bfd75de6514467d3"
+    ],
+    "det": "f64:3c25050f5f4119db",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe96337a6585b82",
+     "f64:3fe92a75efb45f5c",
+     "f64:3fe25bc53e48913e",
+     "f64:3f7d0c0350fc7700",
+     "f64:3f84a59fa964dc00",
+     "f64:bfda320d30f4a170",
+     "f64:3fd6e93e892442cd",
+     "f64:bfd5d0a5e8330c52",
+     "f64:bfe2ddac1100967a"
+    ],
+    "det": "f64:3c48b1aa94ea05ad",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe953abaf206a60",
+     "f64:bfc5263bcc5dead8",
+     "f64:bfe34931f8cbbd0e",
+     "f64:3f965809e80ad8c0",
+     "f64:bfc4812f600010e8",
+     "f64:3fd459e15a7c5b0c",
+     "f64:bfe0b68e9f5e2efd",
+     "f64:3f7b8fdc322fb1a0",
+     "f64:bfe380cfff77be1a"
+    ],
+    "det": "f64:bc6f3489baab6d96",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfd8eba6045efac4",
+     "f64:3fe8d7799060e5b2",
+     "f64:3fe3e6bc57104044",
+     "f64:bfdf27e17902b918",
+     "f64:3fd828b7bf289ba4",
+     "f64:3fd37339b964bd6c",
+     "f64:3fb98a65071dc7f0",
+     "f64:bfe102e7e5aeb3c4",
+     "f64:bfdb33e8efb84b7b"
+    ],
+    "det": "f64:bc79ffb419a12d9a",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fe646b44c8688f4",
+     "f64:bfe0454a57c7f5d0",
+     "f64:3fcbed8898c2dc28",
+     "f64:3fe30ca1aaf4df62",
+     "f64:3fd019cb60398608",
+     "f64:bfc0aea1d8e6c910",
+     "f64:3fde44bffcb5ea1f",
+     "f64:bfc1901b6aeef817",
+     "f64:3faaab9fcf6cf9e0"
+    ],
+    "det": "f64:bc427444c3483056",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe913d004e48804",
+     "f64:bfc977b68ac203e8",
+     "f64:3f9f08acfc07d580",
+     "f64:bfd4e40d05e384a0",
+     "f64:bfe552505cbf38b0",
+     "f64:bfdee79c653daaa0",
+     "f64:3fe1ece63444944c",
+     "f64:3fa7d4ba6b965a76",
+     "f64:bfba59226d9afc49"
+    ],
+    "det": "f64:bc609ccabb781eb2",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3faef219d45b99c0",
+     "f64:bfed6403252f796e",
+     "f64:bfee104a0bf3fa86",
+     "f64:bfe0884584641658",
+     "f64:3fe60ad23770b050",
+     "f64:3fe2d3bd702c2fc4",
+     "f64:3fdd44546dfc8e77",
+     "f64:bff07be4f1175318",
+     "f64:bfeea60b17e4ba46"
+    ],
+    "det": "f64:3c42d190b0e14ca9",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfee4a845803b784",
+     "f64:bfe744b3a39ed79c",
+     "f64:bfa39cc4c6f25e00",
+     "f64:3fe5f5508f4e1460",
+     "f64:bfd5c68329ba9610",
+     "f64:bfde85899ba87908",
+     "f64:3ff59e6e92f66453",
+     "f64:3fdf44cb4f5b7d92",
+     "f64:bfd0f51f33a6fe07"
+    ],
+    "det": "f64:3c809ec506251fae",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fd2fadd1d9cffd4",
+     "f64:3fe6bc17bd111186",
+     "f64:bfd98026c46cc2b8",
+     "f64:bfeb8a5d3f99f870",
+     "f64:3fd62052caffed30",
+     "f64:3fd3059d46d4cc34",
+     "f64:3fda815730bf637a",
+     "f64:bfef4d4d8ca9919f",
+     "f64:3fc2c603736ce533"
+    ],
+    "det": "f64:bc67428fb5895ad9",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe74f06e4edad0a",
+     "f64:3fd7eb749f38e734",
+     "f64:3fec27607d533ed4",
+     "f64:bfd5068f4950c020",
+     "f64:3fe346d6e5cef52a",
+     "f64:3fe5f9fd937bf2b8",
+     "f64:bfba555558c58488",
+     "f64:3fc3370dcf0d5031",
+     "f64:3fc83b0fd17cb106"
+    ],
+    "det": "f64:bc594a3052c5cacb",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe2d89f47176488",
+     "f64:3fe30242a2b1b500",
+     "f64:bfefe9359b325c70",
+     "f64:3feec341093224aa",
+     "f64:3fe88c640db28838",
+     "f64:3fe29a43d3f70db2",
+     "f64:bfe034ba3b24973a",
+     "f64:3fe3b284fe43de44",
+     "f64:bfed75b6befc6669"
+    ],
+    "det": "f64:bca51e2810406f30",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe5345a95ac4fd2",
+     "f64:bfe09170d5fab2d6",
+     "f64:3f83f92704715d80",
+     "f64:bfd68d0b7a993088",
+     "f64:3fe93ecef3ee0ed4",
+     "f64:3fe710cdc22381b4",
+     "f64:3fdc05845456d237",
+     "f64:bfa6b978cc69c870",
+     "f64:bfd10b816fb8ce0f"
+    ],
+    "det": "f64:3c791f0b3938b504",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfee6c633418a636",
+     "f64:bfc7570d140c7a98",
+     "f64:3fea784b34db8400",
+     "f64:3fee8d4099be21c8",
+     "f64:bfe06df27ba15e8c",
+     "f64:3fd33e91e7c22550",
+     "f64:3fb6d793cfda4204",
+     "f64:3fcebc78d050b560",
+     "f64:bfdc26cf898f14d9"
+    ],
+    "det": "f64:bc4e6535b5ba3279",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fec6fe83544412e",
+     "f64:bfbe753590313b00",
+     "f64:3fd08ca0ccd193dc",
+     "f64:bfc352f8689ad440",
+     "f64:bfb398595f1f53d0",
+     "f64:3fedc215e8488d2c",
+     "f64:3fdda8443aa9361d",
+     "f64:3f927254a916bcd2",
+     "f64:bfe5784938988093"
+    ],
+    "det": "f64:bc5a4b380fba7be4",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fee99817e742a2a",
+     "f64:3fdf730c6fb4d628",
+     "f64:bfe9e9d9f6f16924",
+     "f64:bfdbfd95eece5c50",
+     "f64:bfc59b2d4c71ef90",
+     "f64:3fe9b9e347b715e6",
+     "f64:bff12e34b8f0a842",
+     "f64:bfe077130e0a25dc",
+     "f64:3ff32b6f355de9cc"
+    ],
+    "det": "f64:3c5cbab8b249e237",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfd754077cd52144",
+     "f64:bfb9501be0b95320",
+     "f64:bfe681adf3a3f684",
+     "f64:3fe30a81cd1f9a6e",
+     "f64:3fe70366f07bace0",
+     "f64:bfc27f4121158710",
+     "f64:bfd4174e3e8dd136",
+     "f64:bfbab02781450aed",
+     "f64:bfe1f7a5eb123fd7"
+    ],
+    "det": "f64:bc63343013c17c34",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fdafe54d2caf17c",
+     "f64:bfcd763bbe101e28",
+     "f64:bfe20cfc530ac762",
+     "f64:3fd6a51a140e5f1c",
+     "f64:bfdb235112bc4fb0",
+     "f64:3fd97041d8ec8a8c",
+     "f64:3fa55a75b91244f0",
+     "f64:bfcdc209354ce6fd",
+     "f64:3fe784835095a0e4"
+    ],
+    "det": "f64:bc6c90d2699358cf",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfdba84d536a04c8",
+     "f64:bfccb2485cedab38",
+     "f64:3fed372e63e79142",
+     "f64:bfeed461f42e436a",
+     "f64:3f7ec538f6e78600",
+     "f64:bfe900004c3d8d6c",
+     "f64:3fea05087ab190a2",
+     "f64:3fc5ca70b562f6ae",
+     "f64:bfd48b89e56d13cc"
+    ],
+    "det": "f64:bc61e853d4da9a72",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fd274e4b272873c",
+     "f64:bfd06d649baf6b48",
+     "f64:bfb4f81993c45a90",
+     "f64:bfd945f32030f4a0",
+     "f64:3fe0078dc27d9b46",
+     "f64:3fe122699a338924",
+     "f64:bfb2d4a9830d9d18",
+     "f64:3fc5c6bc3116ec4b",
+     "f64:3fd44f021640e454"
+    ],
+    "det": "f64:bc543f0410c41bbb",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fe3b7aff9c18530",
+     "f64:3fceb0bfde1a2180",
+     "f64:bfbb51b7d9aa14b0",
+     "f64:bfe02d8d356f86fa",
+     "f64:bfec62da89708996",
+     "f64:3fd9862f86c8c650",
+     "f64:bfd1f5280eb07a7a",
+     "f64:bfba5ae51beede09",
+     "f64:3fa7710a121b6ab1"
+    ],
+    "det": "f64:bc30ec5c4585eee1",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe40c7e62dde1ae",
+     "f64:3fea82b3917b9c8c",
+     "f64:bfb4e040d2e075e0",
+     "f64:bfb3194c23755b90",
+     "f64:3feaf9636133e63c",
+     "f64:bfd84b71b80440f8",
+     "f64:3fe0015989f9f473",
+     "f64:bf67d3f4e4a83e00",
+     "f64:bfd0c6dbc80f6abe"
+    ],
+    "det": "f64:bc7429d8d5ec3fc2",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fb2099ee107b050",
+     "f64:3fda975917a25850",
+     "f64:3fe7d301c8e238e6",
+     "f64:bfd24cefd8617720",
+     "f64:3fe21ed443f098b4",
+     "f64:bfb7a855acffcf30",
+     "f64:3fb44f5e8b5e8120",
+     "f64:3fd63f6713e1a74b",
+     "f64:3fe5d2cb59bab067"
+    ],
+    "det": "f64:bc45fcce77de7e0a",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe313bdec59b058",
+     "f64:bfd6cc167ed610e8",
+     "f64:bfe5b274bd6fadde",
+     "f64:3febf0abc051c156",
+     "f64:bfd33bc5d3629624",
+     "f64:bfd8860b8150c424",
+     "f64:3ff42366763f444c",
+     "f64:3fb5498dee412f84",
+     "f64:3fd3f689750ba711"
+    ],
+    "det": "f64:bc7ad976de339b50",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fe3fc9f9506c8d8",
+     "f64:bfe53241d21af6f2",
+     "f64:3fe381d1f74f92c6",
+     "f64:bfe22e1fc098a02e",
+     "f64:bfb67c38315ae4d0",
+     "f64:3fd04faad356a554",
+     "f64:bfd15f678e339196",
+     "f64:3fdae22ea72ff19c",
+     "f64:bfdadfa7e72248b5"
+    ],
+    "det": "f64:bc7ab6a9baa2e6ff",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe34e3dc2d054d0",
+     "f64:bfd4d3042bb9df2c",
+     "f64:3fd8c5a9a601b588",
+     "f64:bfea28fe01428368",
+     "f64:bfeeb2eefaa919c4",
+     "f64:bfd2244e5e3836f8",
+     "f64:bfe78c4467dea4e8",
+     "f64:bfe2d0e718a2c916",
+     "f64:3fc64e58bd5d1518"
+    ],
+    "det": "f64:bc25db13f0aa9bc5",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fb891e5d6286630",
+     "f64:3fce43dbab3d7b18",
+     "f64:bfdf954a7104ac14",
+     "f64:3fe43032aca18b04",
+     "f64:bfd6db1574da95a0",
+     "f64:3fe780e4c3a7099c",
+     "f64:bfcf2daceb635c86",
+     "f64:3fdaebbc385b67df",
+     "f64:bfebe85879635a1e"
+    ],
+    "det": "f64:bc65c4239f674087",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe0f3c5e5e38f06",
+     "f64:bfe1bff27ef0f296",
+     "f64:3fe93b64ba6ca406",
+     "f64:3feaaf84edf0e96e",
+     "f64:bfd181d03888bcc4",
+     "f64:bfcfbc6c45b037c0",
+     "f64:bfe8ec0e12086eb2",
+     "f64:bfce3a771756ccfa",
+     "f64:3fe5097cddf900ef"
+    ],
+    "det": "f64:3c7122cded2dad7c",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfd436f90aeae66c",
+     "f64:bfd44147fb0b4b90",
+     "f64:bfee34cd287b5c6c",
+     "f64:3fe8104ceec9f1fe",
+     "f64:3fe6d9bb113fc28c",
+     "f64:3feadcac1860c830",
+     "f64:3fd789d7dc2ccc69",
+     "f64:3fd6a13425d522b0",
+     "f64:3fe21a4015894662"
+    ],
+    "det": "f64:bc68607aa3db53bd",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fdf3d4d9d7980c0",
+     "f64:bfaa5493fb52dbe0",
+     "f64:3feac64e216fdae6",
+     "f64:bfe3cb3d684cc8c0",
+     "f64:bfe83bc0f50fb5f0",
+     "f64:3fd90c74aa362710",
+     "f64:bfe5e92c08e6c40c",
+     "f64:bfd4d0155bf4c5bf",
+     "f64:bfde3b73fd6e5f3e"
+    ],
+    "det": "f64:bc6c40edb8e1bdb9",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:bfe71ee2d36f7d88",
+     "f64:3fe652dc9e445c7a",
+     "f64:3fe5ec8c07aa83f6",
+     "f64:3fe00527e3d6ecda",
+     "f64:bfb0a413d55dccb0",
+     "f64:bfd8b76a24d527ec",
+     "f64:bfda670c07a9c916",
+     "f64:3fdcbc45c5728b02",
+     "f64:3fd9b8e41d2b8bc2"
+    ],
+    "det": "f64:bc4788a11589b2b3",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fd1c4f09d6bcb5c",
+     "f64:3fdc78fed0759628",
+     "f64:bfe916964c052b6c",
+     "f64:3fd1016fbc702418",
+     "f64:3f920dfb3375fb40",
+     "f64:bfe50d2953790792",
+     "f64:bfbf35e14965ce30",
+     "f64:3f846c0f44ec6e1a",
+     "f64:3fd30e56eedcb09c"
+    ],
+    "det": "f64:3c3ca4e621808a6a",
+    "flips": false,
+    "cofactor_differs": true,
+    "has_rotation": true
+   },
+   {
+    "matrix": [
+     "f64:3fed5388b827f5ec",
+     "f64:3fe10a9ef2a2c220",
+     "f64:3fe145ea7a8d8cc4",
+     "f64:bfe50db8a35b5a3a",
+     "f64:bfd277a175b7a3a4",
+     "f64:3fd62bffbc0c917c",
+     "f64:bfc37425f0840808",
+     "f64:bf8871961bb74910",
+     "f64:3fe04459811e18f8"
+    ],
+    "det": "f64:bc60132362bb2c36",
+    "flips": true,
+    "cofactor_differs": true,
+    "has_rotation": true
+   }
+  ]
+ },
+ "inf_twice": {
+  "file": "5e225e03b6f8b2c05c6222ab02987f5460c18641:tests/fixtures/vector_limits/cases.json",
+  "sha256": "e3c68d2ca468762e65f22106558735751956493cbf01e42979b8a1114fd05a3f",
+  "matrix": [
+   "f64:3ff0000000000000",
+   "f64:7ff0000000000000",
+   "f64:0000000000000000",
+   "f64:7ff0000000000000",
+   "f64:3ff0000000000000",
+   "f64:0000000000000000",
+   "f64:0000000000000000",
+   "f64:0000000000000000",
+   "f64:3ff0000000000000"
+  ],
+  "det": "f64:fff0000000000000",
+  "flips": true,
+  "cofactor_differs": true
+ }
+}

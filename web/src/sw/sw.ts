@@ -65,11 +65,11 @@ async function appFile(path: string, integrity: string, event: FetchEvent): Prom
   try {
     response = await fetchAppFile(path, integrity);
   } catch {
-    // Offline, or the server already has another version. Never run code that was not checked: it could mix
-    // versions without an error. The page can be newer, because it then loads the files of its own version.
-    if (/\.(js|mjs|wasm)$/.test(path)) return Response.error();
-    // A module that was not downloaded with the app must be from the same version as the code that calls it.
-    if (path.startsWith("/wasm/") && !manifest?.files[path]?.precache) return Response.error();
+    // Offline, or the server already has another version. Never use a file that was not checked: code could mix
+    // versions without an error, data and fonts change results, and images could belong to other data. A file
+    // that did not change still passes the check. Only the page can be newer, because it then loads the files
+    // of its own version.
+    if (path !== "/") return Response.error();
     return fetch(path);
   }
   if (response.ok) {
@@ -99,6 +99,16 @@ function withIsolation(response: Response, request: Request): Response {
   return new Response(body, { status: response.status, statusText: response.statusText, headers });
 }
 
+/**
+ * A WASM or data file that this version does not know. A newer page that runs with this service worker loads its
+ * own files, which have their version in the URL. Never answer with the page instead.
+ */
+async function newerSiteFile(request: Request): Promise<Response> {
+  const response = await fetch(request);
+  if (response.ok && !(response.headers.get("Content-Type") ?? "").includes("text/html")) return response;
+  return new Response("Not Found", { status: 404 });
+}
+
 async function site(event: FetchEvent, url: URL): Promise<Response> {
   const { request } = event;
   if (!manifest || request.method !== "GET") return fetch(request);
@@ -106,7 +116,7 @@ async function site(event: FetchEvent, url: URL): Promise<Response> {
   const file = Object.hasOwn(manifest.files, path) ? manifest.files[path] : null;
   if (file) return appFile(url.pathname, file.integrity, event);
   if (request.mode === "navigate") return appFile("/", manifest.files["/"].integrity, event);
-  if (path.startsWith("/data/") || path.startsWith("/wasm/")) return new Response("Not Found", { status: 404 });
+  if (path.startsWith("/data/") || path.startsWith("/wasm/")) return newerSiteFile(request);
   return fetch(request);
 }
 

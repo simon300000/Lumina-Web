@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createHash } from "node:crypto";
-import { cpSync, createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import type { ServerResponse } from "node:http";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,9 +12,14 @@ export const WEB_DIR = dirname(fileURLToPath(import.meta.url));
 export const REPO_DIR = resolve(WEB_DIR, "..");
 const UPSTREAM_DIR = join(REPO_DIR, "upstream");
 const WASM_DIR = join(REPO_DIR, "build/wasm");
-const WASM_EXTENSIONS = [".js", ".mjs", ".wasm", ".data"];
-/** Decoders that most visits do not need, so the first visit does not download them. */
-const ON_DEMAND = /^wasm\/(heif|libraw|resvg)\//;
+/** Small modules for the browser tests. Version 2 is used to test updates. */
+const E2E_WASM_DIR = join(REPO_DIR, "tests/e2e/wasm", process.env.LUMINA_E2E_VERSION === "2" ? "v2" : "v1");
+const WASM_EXTENSIONS = [".js", ".wasm", ".data"];
+/**
+ * Modules that are only downloaded when they are first used: decoders for rare image formats. All other modules
+ * are downloaded with the site, so that the usual functions work offline.
+ */
+const ON_DEMAND_WASM = new Set(["heif", "libraw", "e2e_lazy", "e2e_other"]);
 
 const MIME: Record<string, string> = {
   ".data": "application/octet-stream",
@@ -36,24 +41,71 @@ function listFiles(directory: string): string[] {
     .sort();
 }
 
-/** Every static data / WASM file as URL → source path. */
-export function staticFiles(): Map<string, string> {
-  const files = new Map<string, string>();
-  const add = (root: string, url: string, extensions?: string[]) => {
-    const sources = statSync(root).isDirectory() ? listFiles(root) : [root];
-    for (const source of sources) {
-      if (extensions && !extensions.includes(extname(source).toLowerCase())) continue;
-      const suffix = relative(root, source).split(sep).join("/");
-      files.set(suffix ? `${url}/${suffix}` : url, source);
+export interface StaticFile {
+  source: string;
+  /** The path for `siteFileUrl`, such as `wasm/geos/geos.js`. Null for files that keep their URL. */
+  path: string | null;
+  /** Downloaded when it is first used. */
+  onDemand: boolean;
+  /** The version in the URL, and the name of the file in its hash. */
+  version?: { id: string; group: string; name: string };
+}
+
+/** The version of a group of files: a hash of their names and contents. */
+function contentVersion(files: [name: string, source: string][]): string {
+  const hash = createHash("sha256");
+  for (const [name, source] of files) {
+    const bytes = readFileSync(source);
+    hash.update(`${name}\0${bytes.length}\0`).update(bytes);
+  }
+  return hash.digest("hex").slice(0, 16);
+}
+
+/**
+ * Every static data / WASM file as URL → file. With `versioned`, the URLs of WASM and data files contain the
+ * version of their module or data entry, so the files of one module always have the same version. Modules that are
+ * imported from the code (`.mjs`, such as OpenCV) are bundled by Vite and not published again.
+ */
+export function staticFiles(versioned: boolean): Map<string, StaticFile> {
+  const files = new Map<string, StaticFile>();
+  const add = (root: string, prefix: string, url: string, extensions: string[] | undefined, onDemand = false) => {
+    const sources = (statSync(root).isDirectory() ? listFiles(root) : [root])
+      .filter((source) => !extensions || extensions.includes(extname(source).toLowerCase()))
+      .map((source) => [relative(root, source).split(sep).join("/"), source] as [string, string]);
+    if (sources.length === 0) return;
+    const id = versioned && prefix ? contentVersion(sources) : null;
+    const base = id ? url.replace(/^\/(wasm|data)\/[^/]+/, `/$1/${id}`) : url;
+    for (const [suffix, source] of sources) {
+      const join = (start: string) => (suffix ? `${start}/${suffix}` : start);
+      files.set(join(base), {
+        source, path: prefix ? join(prefix) : null, onDemand, ...(id ? { version: { id, group: base, name: suffix } } : {}),
+      });
     }
   };
-  for (const entry of STATIC_DATA) add(join(UPSTREAM_DIR, entry.from), entry.to, entry.extensions);
-  if (existsSync(WASM_DIR)) {
-    for (const entry of readdirSync(WASM_DIR, { withFileTypes: true })) {
-      if (entry.isDirectory()) add(join(WASM_DIR, entry.name), `/wasm/${entry.name}`, WASM_EXTENSIONS);
+  for (const entry of STATIC_DATA) {
+    const path = entry.to.startsWith("/data/") ? entry.to.slice(1) : "";
+    // `/data/a/b.json` becomes `/data/<version>/a/b.json`.
+    const url = path ? `/data/_/${path.slice("data/".length)}` : entry.to;
+    add(join(UPSTREAM_DIR, entry.from), path, versioned || !path ? url : entry.to, entry.extensions);
+  }
+  for (const directory of [WASM_DIR, ...(process.env.LUMINA_E2E === "1" ? [E2E_WASM_DIR] : [])]) {
+    if (!existsSync(directory)) continue;
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const root = join(directory, entry.name);
+      if (existsSync(join(root, `${entry.name}.mjs`))) continue;
+      add(root, `wasm/${entry.name}`, versioned ? `/wasm/_` : `/wasm/${entry.name}`, WASM_EXTENSIONS,
+        ON_DEMAND_WASM.has(entry.name));
     }
   }
   return files;
+}
+
+/** Published path → URL, for `__STATIC_PATHS__`. */
+function staticPaths(files: Map<string, StaticFile>): Record<string, string> {
+  const paths: Record<string, string> = {};
+  for (const [url, file] of files) if (file.path) paths[file.path] = url;
+  return paths;
 }
 
 async function buildServiceWorker(manifest: AppManifest | null): Promise<string> {
@@ -150,8 +202,14 @@ export function computeEntryPlugin(): Plugin {
 /** Publish static data, WASM files and the service worker; serve the same URLs in development. */
 export function sitePlugin(): Plugin {
   let outDir = "";
+  let published: Map<string, StaticFile> | null = null;
   return {
     name: "lumina-web-site",
+    config(_config, { command }) {
+      // The code gets the URLs when it is built. The files are copied and checked again after the build.
+      if (command === "build") published = staticFiles(true);
+      return { define: { __STATIC_PATHS__: published ? JSON.stringify(staticPaths(published)) : "null" } };
+    },
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
     },
@@ -167,7 +225,7 @@ export function sitePlugin(): Plugin {
           return;
         }
         if (!/^\/(api|data|wasm)(\/|$)/.test(path)) return next();
-        const source = staticFiles().get(path);
+        const source = staticFiles(false).get(path)?.source;
         if (source === undefined) return sendNotFound(res);
         res.setHeader("Content-Type", MIME[extname(source).toLowerCase()] ?? "application/octet-stream");
         res.setHeader("Cache-Control", "no-cache");
@@ -175,12 +233,29 @@ export function sitePlugin(): Plugin {
       });
     },
     async closeBundle() {
-      if (!existsSync(join(outDir, "index.html"))) return;
-      for (const [url, source] of staticFiles()) {
+      if (!existsSync(join(outDir, "index.html")) || !published) return;
+      // The files must still be the ones whose versions are in the code.
+      const current = staticFiles(true);
+      if (JSON.stringify([...current]) !== JSON.stringify([...published])) {
+        throw new Error("WASM or data files changed during the build. Build the site again.");
+      }
+      for (const [url, { source }] of published) {
         const target = join(outDir, url);
         mkdirSync(dirname(target), { recursive: true });
-        cpSync(source, target);
+        writeFileSync(target, readFileSync(source));
       }
+      // Check the copies against the versions in their URLs.
+      const groups = new Map<string, { id: string; copies: [string, string][] }>();
+      for (const [url, { version }] of published) {
+        if (!version) continue;
+        const group = groups.get(version.group) ?? { id: version.id, copies: [] };
+        group.copies.push([version.name, join(outDir, url)]);
+        groups.set(version.group, group);
+      }
+      for (const [base, { id, copies }] of groups) {
+        if (contentVersion(copies) !== id) throw new Error(`${base}: the copied files do not match their version`);
+      }
+      const onDemand = new Set([...published].filter(([, file]) => file.onDemand).map(([url]) => url));
       const files: AppManifest["files"] = {};
       for (const file of listFiles(outDir)) {
         const name = relative(outDir, file).split(sep).join("/");
@@ -188,10 +263,10 @@ export function sitePlugin(): Plugin {
         const bytes = readFileSync(file);
         files[name === "index.html" ? "/" : `/${name}`] = {
           integrity: `sha256-${createHash("sha256").update(bytes).digest("base64")}`,
-          // Code must be available offline as one version. Large public resources and the decoders in
-          // ON_DEMAND are cached when first used. The service worker never uses another version of a decoder.
-          precache: (/\.(html|js|mjs|css|wasm)$/.test(name) && !ON_DEMAND.test(name))
-            || name.startsWith("data/") || name === "favicon.ico",
+          // Code must be available offline as one version. Large public resources and on-demand modules are
+          // cached when they are first used.
+          precache: !onDemand.has(`/${name}`) &&
+            (/\.(html|js|mjs|css|wasm)$/.test(name) || name.startsWith("data/") || name === "favicon.ico"),
         };
       }
       const manifest: AppManifest = {
