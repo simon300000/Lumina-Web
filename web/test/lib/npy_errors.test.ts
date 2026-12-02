@@ -71,6 +71,16 @@ test("npLoad gives the text of NumPy for the registry items, floats in headers a
   }
 });
 
+test("the cases that differ from NumPy are exactly the known differences", () => {
+  const differing = cases.filter((c) => {
+    const result = outcome(c);
+    return JSON.stringify(c.path.err ? { err: result.err } : { shape: result.ok?.shape, err: result.err }) !==
+      JSON.stringify(c.path.err ? { err: c.path.err } : { shape: c.path.ok!.shape });
+  }).map((c) => c.label);
+  // A new difference, or a known difference that has gone, fails this test (then change the list on purpose).
+  expect(differing.sort()).toEqual([...KNOWN].sort());
+});
+
 test("the known differences are in the data", () => {
   for (const [index, label] of KNOWN_DIFFERENCES) expect(cases[index].label).toBe(label);
 });
