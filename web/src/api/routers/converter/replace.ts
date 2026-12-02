@@ -20,12 +20,15 @@ import { DynamicMaterialCandidateError } from "../../../core/material_dynamic_er
 import { loadSolverRuntime } from "../../../core/material_lut_provider";
 import { loadMultipleMaterials } from "../../../core/material_lut_synthesis";
 import { extractColorPalette } from "../../../core/pipeline/pipeline_utils";
+import { requantizeGradientRegions } from "../../../core/gradient_region_requantize";
 import { REGION_ID_ENCODING_MULTIPLIER } from "../../../core/gradient_group_analyzer";
 import type { NdArray } from "../../../core/ndarray";
 import {
   EOFError, IndexError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
 import { HTTPException } from "../../../engine/http";
+import { fileExists, readFileBytes } from "../../../engine/storage";
+import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
 import { APIRouter } from "../../../engine/router";
 import type { LockToken } from "../../../engine/session_lock";
 import { pyRound } from "../../../lib/py_builtins";
@@ -39,7 +42,7 @@ import {
 import type { FileRegistry } from "../../file_registry";
 import {
   PreviewCacheRevisionConflict, getPreviewCacheMetadata, hydratePreviewCache, isPreviewCacheArtifactRef,
-  previewCacheTransaction,
+  persistPreviewCache, previewCacheTransaction,
 } from "../../preview_cache_artifacts";
 import {
   REPLACEMENT_CACHE_METADATA_FIELDS, type Checkpoint, canRedo, canUndo, pushReplacementCheckpoint, replacementHistoryLock, restoreFromHistory,
@@ -48,13 +51,13 @@ import {
 import { ColorReplaceResponse, MergePreviewResponse, ResetReplacementsResponse } from "../../schemas/responses";
 import {
   ColorHighlightRequest, ColorMergePreviewRequest, ColorReplaceBatchRequest, ColorReplaceRequest,
-  ResetReplacementsRequest, ColorHighlightResponse, EditorCommitStatusResponse, FreeColorMutationRequest,
+  RegionReplaceBatchRequest, RegionReplaceRequest, RegionReplaceResponse, RegionRequantizeRequest, ResetReplacementsRequest, ColorHighlightResponse, EditorCommitStatusResponse, FreeColorMutationRequest,
   FreeColorMutationResponse, RegionDetectRequest, RegionDetectResponse, ReplacementHistoryRequest,
   ReplacementHistoryResponse, SelectionDocumentResponse, SelectionMutationRequest, SourceColorPickRequest,
   SourceColorPickResponse,
 } from "../../schemas/converter";
 import {
-  RECIPE_OVERRIDE_APPLIED_MASKS_KEY, getSelectionMask, getSelectionRevision, mutateBrushStrokesAdd, mutateColorRangeToggle, mutateColorsSet,
+  RECIPE_OVERRIDE_APPLIED_MASKS_KEY, getSelectionMask, resolveSelectionMask, getSelectionRevision, mutateBrushStrokesAdd, mutateColorRangeToggle, mutateColorsSet,
   mutatePointRemove, mutatePointToggle, mutateSameColorRemove, mutateSameColorToggle, persistSelectionMask,
   selectionLock, selectionSummary, syncSelectionContentGeneration,
 } from "../../selection_state";
@@ -68,7 +71,9 @@ import {
 } from "../../visible_region_cache";
 import { scheduleGlbBuild } from "./async_glb";
 import {
-  GRADIENT_REGION_METADATA_STALE_DETAIL, GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL, PREVIEW_CACHE_INVALID_DETAIL,
+  GRADIENT_REGION_METADATA_STALE_DETAIL, GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL, MATCHED_COLORS_UNAVAILABLE_DETAIL,
+  MATERIAL_SOLVER_CACHE_UNAVAILABLE_DETAIL, PREVIEW_CACHE_INVALID_DETAIL, REGION_SELECTION_REQUIRED_DETAIL,
+  recomputeGradientGroupsIntoSession,
   PREVIEW_CACHE_UNAVAILABLE_DETAIL, handleCoreError, imageToPngBytes, isRouterHandledError, loadSessionLutRuntime,
   lutRowIndicesForColors, requireSession,
 } from "./common";
@@ -1511,5 +1516,450 @@ router.post("/merge-colors", { body: ColorMergePreviewRequest, response: MergePr
     if (error instanceof HTTPException) throw error;
     if (isReplaceHandledError(error)) handleCoreError(error, "Color merging");
     throw error;
+  }
+});
+
+// ================================================================ step C: region replacement and re-quantisation
+
+const SELECT_ALL_COLOR_REGION_PREFIX = "__select_all_color__:";
+const REGION_REQUANTIZE_MATERIALS_UNAVAILABLE_DETAIL =
+  "Region re-quantisation cannot load the selected material archives. Re-select the materials and run preview again.";
+const REGION_REQUANTIZE_SOURCE_IMAGE_UNAVAILABLE_DETAIL =
+  "Region re-quantisation cannot read the original source image. Re-upload the image and run preview again.";
+const REGION_REQUANTIZE_REQUEST_INVALID_DETAIL =
+  "Region re-quantisation could not process the selected region. Refresh preview and try again.";
+const REGION_REQUANTIZE_CACHE_CONFLICT_DETAIL =
+  "Preview cache changed while region re-quantisation was running. Refresh preview and try again.";
+
+/** `_raise_region_requantize_error` */
+function regionRequantizeError(error: Error, status: number, detail: string, sessionId: string, stage: string): never {
+  (status >= 500 ? log.error : log.warning).call(log, "Region re-quantisation failed", {
+    event: "converter_region_requantize_failed", session_id: sessionId, stage, status_code: status,
+    error_type: error.name, error_message: error.message,
+  });
+  throw new HTTPException(status, detail);
+}
+
+/** `_select_all_color_mask_for_region_id` */
+async function selectAllColorMaskForRegionId(sessionData: SessionData, regionId: unknown): Promise<NdArray<"bool"> | null> {
+  if (typeof regionId !== "string" || !regionId.startsWith(SELECT_ALL_COLOR_REGION_PREFIX)) return null;
+  const hex = regionId.slice(SELECT_ALL_COLOR_REGION_PREFIX.length).trim().replace(/^#+/, "");
+  if (hex.length !== 6 || !/^[0-9a-fA-F]{6}$/.test(hex)) return null;
+  const target = [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+  let cache: unknown = sessionData.preview_cache;
+  if (cache === null || typeof cache !== "object" || Array.isArray(cache)) return null;
+  if (isPreviewCacheArtifactRef(cache)) cache = await hydratePreviewCache(cache, { fields: ["matched_rgb", "mask_solid"] });
+  const matched = view((cache as Record<string, unknown>).matched_rgb ?? null);
+  const solid = view((cache as Record<string, unknown>).mask_solid ?? null);
+  if (matched === null || solid === null || matched.shape.length !== 3 || matched.shape[2]! < 3) return null;
+  if (!sameShape2(solid.shape, matched.shape[0]!, matched.shape[1]!)) return null;
+  const channels = matched.shape[2]!;
+  const out = new Uint8Array(solid.data.length);
+  let any = false;
+  for (let p = 0; p < out.length; p++) {
+    if (Number(solid.data[p]) && Number(matched.data[p * channels]) === target[0]
+      && Number(matched.data[p * channels + 1]) === target[1] && Number(matched.data[p * channels + 2]) === target[2]) {
+      out[p] = 1;
+      any = true;
+    }
+  }
+  return any ? { dtype: "bool", shape: [...solid.shape], data: out } : null;
+}
+
+/** `_get_cached_visible_region_mask` */
+function cachedVisibleRegionMask(sessionData: SessionData, regionId: unknown): NdArray | null {
+  if (typeof regionId !== "string" || !regionId) return null;
+  const refs: unknown = sessionData.selected_region_component_refs;
+  const ref = refs instanceof Map ? refs.get(regionId) : null;
+  if (ref === null || ref === undefined || typeof ref !== "object") return null;
+  const label = Number((ref as Record<string, unknown>).label);
+  const generation = Number((ref as Record<string, unknown>).generation);
+  if (!Number.isInteger(label) || !Number.isInteger(generation)) return null;
+  if (generation !== getVisibleRegionGeneration(sessionData)) return null;
+  const componentCache = getValidVisibleRegionCache(sessionData);
+  if (componentCache === null) return null;
+  try {
+    return componentMask(componentCache, label);
+  } catch (error) {
+    if (error instanceof KeyError || error instanceof PyTypeError || error instanceof ValueError) return null;
+    throw error;
+  }
+}
+
+/** `_get_region_mask_items_for_ids` */
+async function regionMaskItemsForIds(sessionData: SessionData, regionIds: string[]): Promise<[string, NdArray][]> {
+  const current: unknown = sessionData.selected_region_masks;
+  const masks: Map<string, unknown> = current instanceof Map ? current : new Map();
+  sessionData.selected_region_masks = masks;
+  const out: [string, NdArray][] = [];
+  const seen = new Set<string>();
+  for (const regionId of regionIds) {
+    let mask = masks.get(regionId);
+    if (!view(mask) || !("shape" in (mask as object))) {
+      const generated = cachedVisibleRegionMask(sessionData, regionId) ?? await selectAllColorMaskForRegionId(sessionData, regionId);
+      if (generated !== null) {
+        masks.set(regionId, generated);
+        mask = generated;
+      }
+    }
+    if (typeof regionId === "string" && view(mask) && "shape" in (mask as object) && !seen.has(regionId)) {
+      out.push([regionId, mask as NdArray]);
+      seen.add(regionId);
+    }
+  }
+  if (!out.length) {
+    let fallback: unknown = sessionData.selected_region_mask ?? null;
+    const fallbackId: unknown = sessionData.selected_region_id ?? null;
+    if (!view(fallback)) {
+      fallback = cachedVisibleRegionMask(sessionData, fallbackId);
+      if (typeof fallbackId === "string" && fallback !== null) masks.set(fallbackId, fallback);
+    }
+    if (typeof fallbackId === "string" && view(fallback) && (!regionIds.length || regionIds.includes(fallbackId))) {
+      out.push([fallbackId, fallback as NdArray]);
+    }
+  }
+  return out;
+}
+
+/** `_bump_region_replacement_count` */
+function bumpRegionReplacementCount(sessionId: string, store: SessionStore, sessionData: SessionData, amount = 1): number {
+  let current = Number(sessionData.region_replacement_count || 0);
+  if (!Number.isFinite(current)) current = 0;
+  const next = Math.max(0, Math.trunc(current) + Math.trunc(amount));
+  sessionData.region_replacement_count = next;
+  store.put(sessionId, "region_replacement_count", next);
+  return next;
+}
+
+/** Paint `rgb` with one colour where `mask` is set (`rgb[mask] = color`). */
+function paint(rgb: NdArray<"uint8">, mask: NdArray, color: readonly number[]): void {
+  for (let p = 0; p < mask.data.length; p++) if (Number(mask.data[p])) rgb.data.set(color, 3 * p);
+}
+
+/** `_preview_cache_transaction_with_history`: snapshot, then the transaction; failures to open mark the commit. */
+async function openTransactionWithHistory(
+  sessionId: string, store: SessionStore, sessionData: SessionData, fields: string[], label: string, operationId: string,
+) {
+  try {
+    const checkpoint = snapshotReplacementState(sessionData, { label });
+    const transaction = await openTransaction(sessionId, store, sessionData, fields);
+    return { checkpoint, transaction };
+  } catch (error) {
+    markEditorCommitFailedIfUnpublished(sessionId, store, sessionData, operationId, false, errorType(error));
+    throw error;
+  }
+}
+
+router.post("/region-replace", { body: RegionReplaceRequest, response: RegionReplaceResponse }, async ({ body }) => {
+  const sessionId = body.session_id;
+  const store = sessionStore;
+  const registry = fileRegistry;
+  const data = requireSession(store, sessionId);
+  const operationId = beginEditorCommit(sessionId, store, data, { operationId: body.operation_id ?? null, operation: "region_replace" });
+  let published = false;
+  try {
+    return await replacementHistoryLock(sessionId).run(async (history) => {
+      const { checkpoint, transaction } = await openTransactionWithHistory(sessionId, store, data, [
+        "matched_rgb", "material_matrix", "mask_solid", "original_matched_rgb", "original_material_matrix", "quantized_image",
+      ], "region_replace", operationId);
+      const cache = transaction.cache;
+      if (cache.matched_rgb == null) throw new HTTPException(409, "Preview cache missing matched_rgb.");
+      const matched = asRgb(cache.matched_rgb);
+      const [imgH, imgW] = matched.shape as [number, number];
+      let regionMask: NdArray | null;
+      let maskSource = "click";
+      const group = body.gradient_group_index ?? null;
+      const region = body.gradient_region_index ?? null;
+      if (body.selection_revision != null) {
+        maskSource = "selection";
+        try {
+          regionMask = resolveSelectionMask(data, [imgH, imgW], body.selection_revision);
+        } catch (error) {
+          if (error instanceof KeyError || error instanceof ValueError) throw new HTTPException(409, error.message);
+          throw error;
+        }
+      } else if (group !== null) {
+        regionMask = gradientRegionMask(data, group, region, [imgH, imgW]);
+        maskSource = region !== null ? "gradient_region" : "gradient_group";
+      } else {
+        const items = await regionMaskItemsForIds(data, [String(data.selected_region_id || "")]);
+        regionMask = items.length ? items[0]![1] : null;
+        if (regionMask === null) throw new HTTPException(409, REGION_SELECTION_REQUIRED_DETAIL);
+      }
+      const color = ColorReplacementManager.hexToColor(body.replacement_color);
+      const replaced = copyRgb(matched);
+      paint(replaced, regionMask, color);
+      cache.matched_rgb = replaced;
+      await syncMaterialMatrixAfterRgbChange(data, cache, matched, replaced);
+      const previewBytes = await renderStyledPreviewBytes(replaced, cache);
+      const previewId = await registry.registerBytes(sessionId, previewBytes, "preview_region_replaced.png");
+      const persisted = await transaction.commit(
+        dirtyArrayFields(cache, "matched_rgb", "material_matrix", "quantized_image", "preview_rgba"),
+        { metadataFields: REPLACEMENT_CACHE_METADATA_FIELDS },
+      );
+      published = true;
+      invalidateAndPrewarmVisibleRegionCache(sessionId, store, data, cache);
+      if (maskSource === "selection") {
+        await selectionLock(sessionId).run(() => persistSelectionMask(sessionId, store, data, regionMask!, {
+          content_generation: getVisibleRegionGeneration(data), revision: getSelectionRevision(data),
+        }));
+      }
+      bumpRegionReplacementCount(sessionId, store, data, 1);
+      await pushReplacementCheckpoint(sessionId, store, data, checkpoint, { held: history });
+      const revision = advanceEditorContentRevision(sessionId, store, data);
+      const selection = await selectionAfterContentCommit(sessionId, store, data, cache, undefined);
+      const previewUrl = `/api/files/${previewId}`;
+      publishEditorCommit(sessionId, store, data, {
+        operationId, editorContentRevision: revision, selectionRevision: getSelectionRevision(data),
+        result: editorCommitResult(data, { cache, previewUrl }),
+      });
+      // _schedule_or_run_overridden_glb_build with the default generate_segmented_glb
+      scheduleGlbBuildBestEffort(sessionId, store, registry, await persistPreviewCache(sessionId, store, persisted));
+      const contours = cache.color_contours ?? null;
+      if (maskSource === "click") {
+        store.put(sessionId, "selected_region_mask", null);
+        store.put(sessionId, "selected_region_id", null);
+      }
+      return {
+        preview_url: previewUrl, preview_glb_url: null, color_contours: contours,
+        message: "Region color replaced successfully", selection, ...dynamicFields(cache), ...historyFlags(data),
+        operation_id: operationId, editor_content_revision: revision,
+      };
+    });
+  } catch (error) {
+    handleContentError(error, sessionId, store, data, operationId, published, "Region replacement");
+  }
+});
+
+/** `_build_mask_for_region_batch_item` */
+async function maskForRegionBatchItem(
+  sessionId: string, store: SessionStore, sessionData: SessionData, item: Record<string, any>, imgH: number, imgW: number,
+  cache: Record<string, any>,
+): Promise<[NdArray, string]> {
+  const group = item.gradient_group_index ?? null;
+  const region = item.gradient_region_index ?? null;
+  if (group !== null) {
+    return [gradientRegionMask(sessionData, group, region, [imgH, imgW]), region !== null ? "gradient_region" : "gradient_group"];
+  }
+  if (item.click_x == null || item.click_y == null) {
+    throw new HTTPException(400,
+      "Each batch item must supply either gradient_group_index (+ optional gradient_region_index) or click_x + click_y.");
+  }
+  const x = Math.trunc(item.click_x);
+  const y = Math.trunc(item.click_y);
+  if (!(x >= 0 && x < imgW && y >= 0 && y < imgH)) {
+    throw new HTTPException(400, `Coordinates (${x}, ${y}) out of bounds for image ${imgW}x${imgH}.`);
+  }
+  const [componentCache] = await ensureVisibleRegionComponentCache(sessionId, store, sessionData, cache);
+  let label: number;
+  try {
+    ({ label } = getComponentAt(componentCache, x, y));
+  } catch (error) {
+    if (error instanceof KeyError) throw new HTTPException(400, `Click (${x}, ${y}) fell on background.`);
+    throw error;
+  }
+  const mask = componentMask(componentCache, label);
+  if (!mask.data.some((v) => Boolean(v))) throw new HTTPException(400, `No connected region at (${x}, ${y}).`);
+  return [mask, "click"];
+}
+
+router.post("/region-replace-batch", { body: RegionReplaceBatchRequest, response: RegionReplaceResponse }, async ({ body }) => {
+  const sessionId = body.session_id;
+  const store = sessionStore;
+  const registry = fileRegistry;
+  const data = requireSession(store, sessionId);
+  const operationId = beginEditorCommit(sessionId, store, data, {
+    operationId: body.operation_id ?? null, operation: "region_replace_batch",
+  });
+  let published = false;
+  try {
+    return await replacementHistoryLock(sessionId).run(async (history) => {
+      const { checkpoint, transaction } = await openTransactionWithHistory(sessionId, store, data,
+        ["matched_rgb", "material_matrix", "mask_solid", "quantized_image"], "region_replace_batch", operationId);
+      const cache = transaction.cache;
+      if (cache.matched_rgb == null) throw new HTTPException(409, "Preview cache missing matched_rgb.");
+      const matched = asRgb(cache.matched_rgb);
+      const [imgH, imgW] = matched.shape as [number, number];
+      const previous = copyRgb(matched);
+      const working = copyRgb(matched);
+      let anyClick = false;
+      for (const item of body.items as Record<string, any>[]) {
+        const [mask, source] = await maskForRegionBatchItem(sessionId, store, data, item, imgH, imgW, cache);
+        paint(working, mask, ColorReplacementManager.hexToColor(item.replacement_color));
+        if (source === "click") anyClick = true;
+      }
+      cache.matched_rgb = working;
+      await syncMaterialMatrixAfterRgbChange(data, cache, previous, working);
+      const previewBytes = await renderStyledPreviewBytes(working, cache);
+      const previewId = await registry.registerBytes(sessionId, previewBytes, "preview_region_batch_replaced.png");
+      const persisted = await transaction.commit(
+        dirtyArrayFields(cache, "matched_rgb", "material_matrix", "quantized_image", "preview_rgba"),
+        { metadataFields: REPLACEMENT_CACHE_METADATA_FIELDS },
+      );
+      published = true;
+      invalidateAndPrewarmVisibleRegionCache(sessionId, store, data, cache);
+      bumpRegionReplacementCount(sessionId, store, data, body.items.length);
+      await pushReplacementCheckpoint(sessionId, store, data, checkpoint, { held: history });
+      const revision = advanceEditorContentRevision(sessionId, store, data);
+      const selection = await selectionAfterContentCommit(sessionId, store, data, cache, undefined);
+      const previewUrl = `/api/files/${previewId}`;
+      publishEditorCommit(sessionId, store, data, {
+        operationId, editorContentRevision: revision, selectionRevision: getSelectionRevision(data),
+        result: editorCommitResult(data, { cache, previewUrl }),
+      });
+      scheduleGlbBuildBestEffort(sessionId, store, registry, persisted);
+      const contours = cache.color_contours ?? null;
+      if (anyClick) {
+        store.put(sessionId, "selected_region_mask", null);
+        store.put(sessionId, "selected_region_id", null);
+      }
+      return {
+        preview_url: previewUrl, preview_glb_url: null, color_contours: contours,
+        message: `Batch replaced ${body.items.length} regions successfully`, ...dynamicFields(cache), ...historyFlags(data),
+        operation_id: operationId, editor_content_revision: revision, selection,
+      };
+    });
+  } catch (error) {
+    handleContentError(error, sessionId, store, data, operationId, published, "Batch region replacement");
+  }
+});
+
+router.post("/region-requantize", { body: RegionRequantizeRequest, response: RegionReplaceResponse }, async ({ body }) => {
+  const sessionId = body.session_id;
+  const store = sessionStore;
+  const registry = fileRegistry;
+  const data = requireSession(store, sessionId);
+  const operationId = beginEditorCommit(sessionId, store, data, {
+    operationId: body.operation_id ?? null, operation: "region_requantize",
+  });
+  let published = false;
+  try {
+    return await replacementHistoryLock(sessionId).run(async (history) => {
+      const { checkpoint, transaction } = await openTransactionWithHistory(sessionId, store, data,
+        ["matched_rgb", "material_matrix", "mask_solid", "quantized_image"], "region_requantize", operationId);
+      const cache = transaction.cache;
+      if (cache.matched_rgb == null) throw new HTTPException(409, MATCHED_COLORS_UNAVAILABLE_DETAIL);
+      const matched = asRgb(cache.matched_rgb);
+      const materialSource = String(data.material_source || "lut");
+      if (materialSource !== "material_archive") {
+        throw new HTTPException(409,
+          `Region re-quantisation is only available in material-archive mode; current material_source is '${materialSource}'.`);
+      }
+      const regionMap = view(data.gradient_region_id_map ?? null);
+      if (regionMap === null) throw new HTTPException(409, GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL);
+      const [imgH, imgW] = matched.shape as [number, number];
+      if (!sameShape2(regionMap.shape, imgH, imgW)) throw new HTTPException(409, GRADIENT_REGION_METADATA_STALE_DETAIL);
+      const selected: unknown = data.selected_materials || [];
+      if (!Array.isArray(selected) || !selected.length) {
+        throw new HTTPException(409, "Session has no selected materials for material-archive mode.");
+      }
+      let materials;
+      try {
+        materials = await loadMultipleMaterials(selected as string[], {
+          materialsDir: data.project_materials_dir ? String(data.project_materials_dir) : null,
+        });
+      } catch (error) {
+        if (error instanceof OSError || error instanceof PyTypeError || error instanceof ValueError) {
+          regionRequantizeError(error, 409, REGION_REQUANTIZE_MATERIALS_UNAVAILABLE_DETAIL, sessionId, "load_materials");
+        }
+        throw error;
+      }
+      const layerCount = Math.trunc(Number(data.material_layer_count || cache.color_layers || 10));
+      const layerHeightMm = Number(data.material_layer_height_mm || cache.layer_height_mm || data.layer_height_mm || 0.08);
+      const substrate = String(cache.material_substrate || data.material_substrate || "white");
+      const gridResolution = Math.trunc(Number(data.material_grid_resolution || DEFAULT_GRID_RESOLUTION));
+      const [solverCache] = await loadMaterialSolverCacheWithFallback(materials, layerCount, layerHeightMm, substrate, {
+        gridResolution,
+      });
+      if (solverCache === null) throw new HTTPException(409, MATERIAL_SOLVER_CACHE_UNAVAILABLE_DETAIL);
+      const imagePath: unknown = data.image_path;
+      if (!imagePath || typeof imagePath !== "string" || !(await fileExists(imagePath))) {
+        throw new HTTPException(409, "Session has no original image_path on disk; re-upload.");
+      }
+      let original: NdArray<"uint8">;
+      try {
+        await initImageCodec();
+        const ext = /\.[^./]*$/.exec(imagePath)?.[0] ?? "";
+        let image = (await openImageAsync(await readFileBytes(imagePath), { filename: imagePath, extension: ext })).convert("RGB");
+        if (image.width !== imgW || image.height !== imgH) image = image.resize(imgW, imgH, "LANCZOS");
+        const array = image.toUint8Array();
+        original = { dtype: "uint8", shape: [array.height, array.width, 3], data: array.data };
+      } catch (error) {
+        if (error instanceof OSError || error instanceof ValueError) {
+          regionRequantizeError(error, 500, REGION_REQUANTIZE_SOURCE_IMAGE_UNAVAILABLE_DETAIL, sessionId, "load_source_image");
+        }
+        throw error;
+      }
+      const targets = (body.targets as { gradient_group_index: number; gradient_region_index: number }[])
+        .map((t) => [t.gradient_group_index, t.gradient_region_index] as [number, number]);
+      // Targets whose region is gone (the group was merged into one region) widen to their whole group, once.
+      const working = { dtype: "uint32" as const, shape: [imgH, imgW], data: Uint32Array.from(regionMap.data, (v) => Number(v) >>> 0) };
+      const widened = new Set<number>();
+      for (const [g, r] of targets) {
+        const encoded = (g * REGION_ID_ENCODING_MULTIPLIER + r) >>> 0;
+        if (working.data.includes(encoded)) continue;
+        const inGroup = (v: number) => Math.floor(v / REGION_ID_ENCODING_MULTIPLIER) === g;
+        if (!working.data.some(inGroup)) continue;
+        if (widened.has(g)) continue;
+        for (let i = 0; i < working.data.length; i++) if (inGroup(working.data[i]!)) working.data[i] = encoded;
+        widened.add(g);
+      }
+      let newMatched: NdArray<"uint8">;
+      let rewritten: number;
+      try {
+        [newMatched, rewritten] = await requantizeGradientRegions(await sharedOpenCV(), {
+          matchedRgb: matched, originalSourceRgb: original, regionIdMap: working as NdArray, targets, materials,
+          materialSolverCache: solverCache, localQuantizeColors: body.local_quantize_colors,
+        });
+      } catch (error) {
+        if (error instanceof ValueError || error instanceof PyTypeError) {
+          regionRequantizeError(error, 409, REGION_REQUANTIZE_REQUEST_INVALID_DETAIL, sessionId, "requantize_core");
+        }
+        throw error;
+      }
+      cache.matched_rgb = newMatched;
+      await syncMaterialMatrixAfterRgbChange(data, cache, matched, newMatched);
+      cache.color_palette = paletteOf(cache);
+      const solid = view(cache.mask_solid ?? null);
+      const solidMask = solid && sameShape2(solid.shape, imgH, imgW) ? boolMask(solid) : null;
+      const codes = new Set<number>();
+      for (let p = 0; p < imgH * imgW; p++) {
+        if (solidMask && !solidMask[p]) continue;
+        codes.add((newMatched.data[3 * p]! << 16) | (newMatched.data[3 * p + 1]! << 8) | newMatched.data[3 * p + 2]!);
+      }
+      const previousCap = Math.trunc(Number(cache.glb_max_meshes || 0));
+      if (codes.size > previousCap) cache.glb_max_meshes = codes.size;
+      const refreshedGroups = await recomputeGradientGroupsIntoSession(cache, sessionId, store);
+      const previewBytes = await renderStyledPreviewBytes(newMatched, cache);
+      const previewId = await registry.registerBytes(sessionId, previewBytes, "preview_region_requantized.png");
+      const persisted = await transaction.commit(
+        dirtyArrayFields(cache, "matched_rgb", "material_matrix", "quantized_image", "preview_rgba"),
+        { metadataFields: [...REPLACEMENT_CACHE_METADATA_FIELDS, "glb_max_meshes"] },
+      );
+      published = true;
+      invalidateAndPrewarmVisibleRegionCache(sessionId, store, data, cache);
+      bumpRegionReplacementCount(sessionId, store, data, body.targets.length);
+      await pushReplacementCheckpoint(sessionId, store, data, checkpoint, { held: history });
+      const revision = advanceEditorContentRevision(sessionId, store, data);
+      const selection = await selectionAfterContentCommit(sessionId, store, data, cache, undefined);
+      const previewUrl = `/api/files/${previewId}`;
+      publishEditorCommit(sessionId, store, data, {
+        operationId, editorContentRevision: revision, selectionRevision: getSelectionRevision(data),
+        result: editorCommitResult(data, { cache, previewUrl }),
+      });
+      scheduleGlbBuildBestEffort(sessionId, store, registry, persisted);
+      return {
+        preview_url: previewUrl, preview_glb_url: null, color_contours: cache.color_contours ?? null,
+        message: `Re-quantised ${body.targets.length} region(s) with ${body.local_quantize_colors} colours; rewrote ${rewritten} pixels.`,
+        gradient_groups: refreshedGroups, ...dynamicFields(cache), ...historyFlags(data),
+        operation_id: operationId, editor_content_revision: revision, selection,
+      };
+    });
+  } catch (error) {
+    if (error instanceof PreviewCacheRevisionConflict) {
+      markEditorCommitFailedIfUnpublished(sessionId, store, data, operationId, published, error.name);
+      regionRequantizeError(error, 409, REGION_REQUANTIZE_CACHE_CONFLICT_DETAIL, sessionId, "preview_cache_commit");
+    }
+    handleContentError(error, sessionId, store, data, operationId, published, "Region re-quantisation");
   }
 });
