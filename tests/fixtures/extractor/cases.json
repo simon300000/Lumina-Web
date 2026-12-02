@@ -1,0 +1,2220 @@
+{
+ "inputs": {
+  "dark": "iVBORw0KGgoAAAANSUhEUgAAAB4AAAAoCAIAAABmcd1FAAAAPElEQVR4nO3QoREAQAjEQHhx/ZeMz2sEM9kCItJJasdb6pbpj6/BIeAQcAg4BBwCDgGHgEPAIeAQuDlkAEbxAGKma8aqAAAAAElFTkSuQmCC",
+  "tiny": "iVBORw0KGgoAAAANSUhEUgAAAA0AAAAJCAIAAABmGDE9AAABc0lEQVR4nAFoAZf+AP/kInnzvQaDZqhSwbuWUfPNGOwI9qTnJNJvrNKusNryqXLNP6Av1AJQZE7/64gZ3AZ8Gy2KnQDxBrJOwkuoX52Wu07/9lJSwOPwNbR1A0kCv7/FurmYD916nDeuOqNJ3vC/Ds8JhfSLASoQBD5xfMRKZ0MmpO0HAh+XGPx1/fHQiljQbwNAYL/Lx9rEa08oWQDeXYBD8T8Ozkzv00R0XACS9yZD8xYTBTHmF8BFl+APTd7IR3b8jH/HeTV8TabvHdeXEfsANcUCLX0E7APIEI/mfr7LdHPB/P7+D0YUvbtJJRAiZvlzA7Xi3GwlKc2LAtXe/9lXGgvFtwdMh2R6N/G0bpHRH2T9x8bj9iRXhq9L6QHilKvEhgQ8kTPC5fXS6745bKiaDxLLYxoF4BkFzCy7rSg4r5rmxlTN/J6VuCMAA3I6Xlsk9g8hPAl1OBUupHpnI8VMJUbaKgMAN4n7ypcn/e/ND7+V5cSyGLOUr0sAAAAASUVORK5CYII=",
+  "gray_tinted": "iVBORw0KGgoAAAANSUhEUgAAAFAAAAA8CAIAAAB+RarbAAAAcElEQVR4nO3RAQkAIBTE0C+ufy5jCcaYe1yBY2vO7PlovH2EDstRYTkqLEeF5aiwHBWWo8JyVFiOCstRYTkqLEeF5aiwHBWWo8JyVFiOCstRYTkqLEeF5aiwHBWWo8JyVFiOCstRYTkqLEeF5ajwuF2DRwOP2wLkXAAAAABJRU5ErkJggg=="
+ },
+ "core": {
+  "geometry": [
+   {
+    "params": [
+     32,
+     34,
+     1.0,
+     0.0,
+     0,
+     0,
+     1
+    ],
+    "centers_x": "a80a3c7e1b49017e57824f60657f5fe3905a3a9feafda5c23a3aa8f1c35f84ca",
+    "centers_y": "432644666f750efe57d1b10de9ffce9383e7a49ae3f5aeda7d33e4b99fa33ed7",
+    "half_roi": "bebf53c4eb18d952518102d444ca981ba023cdf65332640eae648f8c79793941",
+    "half_roi_values": [
+     14
+    ]
+   },
+   {
+    "params": [
+     32,
+     34,
+     1.2,
+     0.2,
+     30,
+     -30,
+     1
+    ],
+    "centers_x": "f4970d464250f9f4176af35aa4ad67021ee4e3cd838a9066b389bb83f818583e",
+    "centers_y": "0f03fbcf0ef67d5717eb3d62a6802705ffa1a9dbd6c09aeacaf8a3d8d40bcfb1",
+    "half_roi": "bebf53c4eb18d952518102d444ca981ba023cdf65332640eae648f8c79793941",
+    "half_roi_values": [
+     14
+    ]
+   },
+   {
+    "params": [
+     32,
+     34,
+     0.8,
+     -0.2,
+     -7,
+     5,
+     1
+    ],
+    "centers_x": "772ba0f52c24743df37a551a794487032f6c58d3d80b2ab9bbe3944dadffd4cd",
+    "centers_y": "f308a650256b3afe74901575a421a3c76ced4e07bffc3c1cbc37e10df77430cb",
+    "half_roi": "e6c0b4632bee2bd55ea9d00d9db84a0e9b2828c4871ae7399a7d4ae19acc4297",
+    "half_roi_values": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "params": [
+     6,
+     8,
+     1.0,
+     0.0,
+     0,
+     0,
+     1
+    ],
+    "centers_x": "7324504ccd362dc953440adbf4d2042deb78a9f3da9e4b23be26a6fdd52ed79c",
+    "centers_y": "d4fae367b21d937274076bca82f594f8c84e18e9734432e56bb16ef9fa4c48ce",
+    "half_roi": "9c95110c895484a8d541ca5d43e8fdbdc161d184c323d838b8ff5d41882ffc3a",
+    "half_roi_values": [
+     62
+    ]
+   },
+   {
+    "params": [
+     36,
+     38,
+     1.1,
+     0.1,
+     3,
+     3,
+     1
+    ],
+    "centers_x": "749b35c1fbf27f2d4686f9cbeb0bb46e22182fce4eabc297a974e29f9da37927",
+    "centers_y": "125630da5c22cee5349ec0567fe382447485810abf5c7f9102eb03e51c72fb05",
+    "half_roi": "99792648fa4da5391e3bcf3e7139a724f527f3ff9cb5cb2a05caea9e22b90e9e",
+    "half_roi_values": [
+     13
+    ]
+   },
+   {
+    "params": [
+     37,
+     39,
+     0.9,
+     -0.1,
+     0,
+     0,
+     1
+    ],
+    "centers_x": "f87370892dfef5baaa544676c4b0ab0c25298dedee0d330ac54969b5236d4904",
+    "centers_y": "117c6b280f9b4662a58657f3d6c2da4bc23c7e045304586cfc70fde2731d70bc",
+    "half_roi": "1bc15603166a9ab7c3b19533adf120e10a7b08fc7d1ea33766ab7de8c78b18b2",
+    "half_roi_values": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "params": [
+     32,
+     40,
+     1.0,
+     0.05,
+     0,
+     0,
+     4
+    ],
+    "centers_x": "2fe6d539540d89c47b8001f188ddcfbc5c6ca940458f81f51659c69d149e330d",
+    "centers_y": "b43872eb13405eba784dadf54bb1ad437c7f93607c27bfc8dce22fd151539ee9",
+    "half_roi": "258a0e7cb07869b74f309445002f69aa16f968a696e38201ca8530b0874207dc",
+    "half_roi_values": [
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "params": [
+     38,
+     40,
+     1.0,
+     0.0,
+     0,
+     0,
+     1
+    ],
+    "centers_x": "02eb2d68c32754ba8ad688e9ff9e2b4f510c020299aaa3d37ebd56f13bc6f142",
+    "centers_y": "8938de093d10adf01cf128ddd2adde06dadd7d417379ea8023aa44865e02963e",
+    "half_roi": "fa95789d04b4a354d5a44fddc7adfddf008e1ca96e7b1bc10cb684e6e1857ce7",
+    "half_roi_values": [
+     12
+    ]
+   },
+   {
+    "params": [
+     1,
+     3,
+     1.0,
+     0.0,
+     0,
+     0,
+     1
+    ],
+    "centers_x": "9e0b5b2e8a56f32536bccac477ef257f2a0bdefee6b045fcb1e7e536ff83e498",
+    "centers_y": "9e0b5b2e8a56f32536bccac477ef257f2a0bdefee6b045fcb1e7e536ff83e498",
+    "half_roi": "95776494647594ad650c7dedc4558bdbdc44fc4c6588ad422f2a6dfe1af915e0",
+    "half_roi_values": [
+     166
+    ]
+   },
+   {
+    "params": [
+     32,
+     34,
+     3.0,
+     0.9,
+     0,
+     0,
+     1
+    ],
+    "centers_x": "771f63640947baadb4c7b32eaa59ce97181f9721a6c9b2cb48f40f2dc4b19cd2",
+    "centers_y": "a3bda4b95a654a85132ca709802f781299c45ddb6643e94e4d6f940385d5a04f",
+    "half_roi": "bebf53c4eb18d952518102d444ca981ba023cdf65332640eae648f8c79793941",
+    "half_roi_values": [
+     14
+    ]
+   }
+  ],
+  "white_balance": {
+   "photo": "31385d7b99e8aebb950b151fef779e950483a270bb7973e8e5063d4861a81220",
+   "dark": "3335aba8dff7031a7fec8536d003f948c2e6ff0bbc6722c3fb753e7e57c97154",
+   "tiny": "4061a4a352af6ed6447f3f1b22a0afab7cab7993608438816711460bec581658",
+   "gray_tinted": "a0c4277653420726fbbfcdf095bfc5fe0d55fa32f28eb1d8738e5f02c085c0e7"
+  },
+  "brightness": {
+   "warped": "8d5ccb42fc695e80258faa64e94ef344633df1e13ad0dfa580b38d59a4e34422",
+   "corrected": "94a2c821d84fa3e42a6e46980493f2e095637c0f855ba71d7bd0aa3f17b037ee",
+   "gray_tinted": "dd934dfac417cc377b6e0a68d5092b733b044d27289f2b63759d00b8839015fc"
+  },
+  "rotate": {
+   "左旋 90°": "9eabd43693ea87f9f909aacd4b7cce9eae546a7a49e3d3da87c7d46b0ba24aa7",
+   "Rotate Left 90°": "9eabd43693ea87f9f909aacd4b7cce9eae546a7a49e3d3da87c7d46b0ba24aa7",
+   "右旋 90°": "ff9c4f60d912faf806a07765e01f5dfcc474dde60ce8c786184ffd1bce1042bb",
+   "Rotate Right 90°": "ff9c4f60d912faf806a07765e01f5dfcc474dde60ce8c786184ffd1bce1042bb",
+   "other": "22b663e00e751d044a66c67852106a75495317004146426f8a50a580c0802bb8"
+  },
+  "recipes": [
+   {
+    "mode": "BW (Black & White)",
+    "cells": 32,
+    "page": "Page 1",
+    "full": false,
+    "digest": "92c937479620594ba68ef583c8d1602a2cbbef1cf42b72408d732060095dd967"
+   },
+   {
+    "mode": "BW",
+    "cells": 32,
+    "page": "Page 1",
+    "full": false,
+    "digest": "92c937479620594ba68ef583c8d1602a2cbbef1cf42b72408d732060095dd967"
+   },
+   {
+    "mode": "4-Color (RYBW)",
+    "cells": 1024,
+    "page": "Page 1",
+    "full": false,
+    "digest": "6099cec64354cf02e8125b53a6a66ad729b007982192edc2ff2775a8c5596e29"
+   },
+   {
+    "mode": "4-Color (CMYW)",
+    "cells": 1000,
+    "page": "Page 1",
+    "full": false,
+    "digest": "b4db8962c6fce0a17ae96f989361915c38adcb936166b23f22f7f7f84426f746"
+   },
+   {
+    "mode": "5-Color Extended",
+    "cells": 1024,
+    "page": "Page 1",
+    "full": false,
+    "digest": "6099cec64354cf02e8125b53a6a66ad729b007982192edc2ff2775a8c5596e29"
+   },
+   {
+    "mode": "5-Color Extended",
+    "cells": 1444,
+    "page": "Page 2",
+    "full": false,
+    "digest": "4350324fcc1cb107e2eaa5d2d2826b80d047d91511674a93d8d4b7026ccc6610"
+   },
+   {
+    "mode": "6-Color (CMYWGK 1296)",
+    "cells": 1296,
+    "page": "Page 1",
+    "full": false,
+    "digest": "88e99b9fa273a6a13e419bf12d825c90ba9c5625d5f8aa27f9dd753dcbbd5557"
+   },
+   {
+    "mode": "6-Color (RYBWGK 1296)",
+    "cells": 1296,
+    "page": "Page 1",
+    "full": false,
+    "digest": "88e99b9fa273a6a13e419bf12d825c90ba9c5625d5f8aa27f9dd753dcbbd5557"
+   },
+   {
+    "mode": "8-Color Max",
+    "cells": 1369,
+    "page": "Page 1",
+    "full": false,
+    "digest": "04e24b8c0a9091984c32f099f6b40bf37115261fed151ab3a3bab8cc3c4fd94f"
+   },
+   {
+    "mode": "8-Color Max",
+    "cells": 1369,
+    "page": "Page 2",
+    "full": false,
+    "digest": "e14526bc6795b70d914d0ebe240288ca0cae32b1294430b91d1f553c29df68d4"
+   },
+   {
+    "mode": "8-Color Max",
+    "cells": 1369,
+    "page": "Page 9",
+    "full": false,
+    "digest": "e14526bc6795b70d914d0ebe240288ca0cae32b1294430b91d1f553c29df68d4"
+   },
+   {
+    "mode": "8-Color Max",
+    "cells": 1369,
+    "page": "Page 1",
+    "full": true,
+    "digest": "ea77ff38b6b32c24497bacbd75eca2045fd190e88f7c223e67d8cf17e049f88c"
+   },
+   {
+    "mode": "8-Color Max",
+    "cells": 1369,
+    "page": "Page 24",
+    "full": true,
+    "digest": "46e6aadc1ceb586ef3dcbe113582708336ba0fdaeddd69bde52a5c3b021186d5"
+   },
+   {
+    "mode": "8-Color Max",
+    "cells": 1369,
+    "page": "Page 30",
+    "full": true,
+    "digest": "46e6aadc1ceb586ef3dcbe113582708336ba0fdaeddd69bde52a5c3b021186d5"
+   },
+   {
+    "mode": "8-Color Max",
+    "cells": 1369,
+    "page": "x",
+    "full": false,
+    "digest": "04e24b8c0a9091984c32f099f6b40bf37115261fed151ab3a3bab8cc3c4fd94f"
+   }
+  ],
+  "extraction": [
+   {
+    "args": {
+     "color_mode": "4-Color (RYBW)"
+    },
+    "vis": "9429871791bf8145774f9c04896fe398c5f52e0c0d0d6ae5dc327248b155214a",
+    "preview": "0c27a8c575feacfaf1c1d783bdb1c03525170861847526a2f28a4243d427aae1",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+    "lut_sha256": "2169bd2843b205697244275a33802be77ff2276ae025f4f1c5794f00058de625"
+   },
+   {
+    "args": {
+     "color_mode": "4-Color (CMYW)",
+     "offset_x": 7,
+     "offset_y": -4,
+     "zoom": 1.05,
+     "barrel": 0.08,
+     "bright": true
+    },
+    "vis": "66d3f934a580a30bdfca19475907db0f03451bd9739147b715285a6d7e52825b",
+    "preview": "b82be32dc6b7951010f383a4ceac1f8b5d7f19a708ab8e79c66cb6a084ae7fad",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+    "lut_sha256": "3255a7de6d02dd300745b878323ef126197cd9e5dc71ea582b7f0977763b043e"
+   },
+   {
+    "args": {
+     "color_mode": "4-Color (RYBW)",
+     "auto_wb": true,
+     "zoom": 0.92,
+     "barrel": -0.1
+    },
+    "vis": "c9173336b6c4d83faac4ddf94616a236afea4d6b81e4808ea77c06066da8bdb2",
+    "preview": "2e0b3d657f6b6b229d5ecc3a52231c6825d3b26e90609b8c0058ac2f0b2c8ae1",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+    "lut_sha256": "05ee5ed6aee81ec65f2ec210efcb790dd9fc9c23e89e5c01ce937bb286ac9851"
+   },
+   {
+    "args": {
+     "color_mode": "4-Color (RYBW)",
+     "auto_wb": true,
+     "bright": true
+    },
+    "vis": "601d0ba50fc59d4ebac8bcf9d02d1d5036841295ff0a998d2b59ed21877028ad",
+    "preview": "2e2f61eeea8fa1960ce44ace69723ebb868b6bd63ec269252b15ee915c1d56ab",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+    "lut_sha256": "213343819a8d011925ab4cbea73eab46c6bad0ae1dcf1b6b1aa5a7b607f9fd9d"
+   },
+   {
+    "args": {
+     "color_mode": "BW (Black & White)"
+    },
+    "vis": "0fae2bc7b4b8a7b65f3cb9b8bcff1ddcc8f118f9e8eb530919dd421a0844926a",
+    "preview": "88560c09b8f3cb992fb5be7490d669ebe0b80fdcd6898955176cf6af55be8c7a",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 6x6, 32 colors, LUT saved",
+    "lut_sha256": "fe4ed684920b4fb8685e3ea31a954f8b09d4837f903e15c167ab0a11c610fd9b"
+   },
+   {
+    "args": {
+     "color_mode": "6-Color (CMYWGK 1296)",
+     "offset_x": -3
+    },
+    "vis": "482cb3be8899c59d9c4f2a2553a3f85ed4da81ac5c462213b130e3dc7b65abb7",
+    "preview": "582f81e922f68cffc0c4be8cf729ac16956ee574192ddce3e70e752289cf4bc5",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 36x36, 1296 colors, LUT saved",
+    "lut_sha256": "495172f6df0833a1f42f9b6331b46acaafe8f0b4482549bee7d8c5dcb0df716b"
+   },
+   {
+    "args": {
+     "color_mode": "6-Color (RYBWGK 1296)"
+    },
+    "vis": "172ece1b210a324a38c0927d83cdf803950055b310bbd1de3bf58c0672ea64e1",
+    "preview": "d8f5b070ef70d7b95ca2f001a0e75cd9960c34a81df26138b114b124ca02594c",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 36x36, 1296 colors, LUT saved",
+    "lut_sha256": "b90bec8577f6a5d5c7958b17c6c870614ffe75d1622e3c3745494a5604b20365"
+   },
+   {
+    "args": {
+     "color_mode": "5-Color Extended",
+     "page_choice": "Page 1"
+    },
+    "vis": "c8b4a352949e00e26058c36e18d9a9cee547bbf6496a0cf76aae63615902ac3c",
+    "preview": "c21fa761846d1f354dec76b249e420f150b2258cb6dd88109d2eabc41fcca7aa",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+    "lut_sha256": "13f24f0f6948b9cc0f6c16610f102102126c9bd95c1d337e33426ce60643a7da"
+   },
+   {
+    "args": {
+     "color_mode": "5-Color Extended",
+     "page_choice": "Page 2"
+    },
+    "vis": "615dda279769ca0c311b4c8dec07df7ca17bc6401cfd3f1152fca6e6568e7935",
+    "preview": "a534f93666ab5a48f73585ee753ea266b4a459467c239aaa65d31efaf2bd51ce",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 38x38, 1444 colors, LUT saved",
+    "lut_sha256": "dffb7bc2d7145ca25d10b0aaf959e8d10443174ebc0ae0252474c7d8acab5758"
+   },
+   {
+    "args": {
+     "color_mode": "8-Color Max",
+     "page_choice": "Page 1"
+    },
+    "vis": "ca263309b89e0794b480df2d5ddd634fa05a3a89e935c6296ac8dbff354f055a",
+    "preview": "a9dabc6a9dd5dc1e437f4ee4cb361e50e1a84f0a06e933ae79365d4a6e918643",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 37x37, 1369 colors, LUT saved",
+    "lut_sha256": "dce13963558f200f2b26cb61e8b97e9fa971721fd2188e056728cc34ec491e99"
+   },
+   {
+    "args": {
+     "color_mode": "8-Color Max",
+     "page_choice": "Page 2",
+     "zoom": 1.2,
+     "barrel": 0.2
+    },
+    "vis": "ec30dbffbfa040cc3ec6f67d42ea3529d06de4feb68588a6e431c4be5f655fbb",
+    "preview": "f667211c888ba6d862e8870e4f98fcd36c7994d10ef8f62da447f7e71f5f678c",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 37x37, 1369 colors, LUT saved",
+    "lut_sha256": "623858b1afcfb952d568478ab0b1a7bcbd3bd3897d35faaa4626d962a0017361"
+   },
+   {
+    "args": {
+     "color_mode": "8-Color Max",
+     "page_choice": "Page 3",
+     "eight_color_full_export": true
+    },
+    "vis": "ca263309b89e0794b480df2d5ddd634fa05a3a89e935c6296ac8dbff354f055a",
+    "preview": "a9dabc6a9dd5dc1e437f4ee4cb361e50e1a84f0a06e933ae79365d4a6e918643",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 37x37, 1369 colors, LUT saved",
+    "lut_sha256": "c8257edc4f32778cfda24bf3e3e68e1eda53e2b9f5c1bc913fcc894d05707b4f"
+   },
+   {
+    "args": {
+     "color_mode": "4-Color (RYBW)",
+     "zoom": 1.2,
+     "barrel": 0.2,
+     "offset_x": 30,
+     "offset_y": 30
+    },
+    "vis": "8ae0dd2334380235c0a16a613e60fd94345ad0c16c62b947596e46569d5cbed6",
+    "preview": "84ca6cdc76f3542dc93296e0b8d37a6be33a26ad58c8f4ed819855c580799489",
+    "lut_path": "<dir>/output/lumina_lut.json",
+    "status": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+    "lut_sha256": "f329c8bf06d0d8de6eafb55aad31ac000bcb02286544cef0d7ed7df5c1ea886a"
+   }
+  ],
+  "extraction_errors": [
+   {
+    "case": "no image",
+    "result": [
+     null,
+     null,
+     null,
+     "[ERROR] 请先上传图片"
+    ]
+   },
+   {
+    "case": "three points",
+    "result": [
+     null,
+     null,
+     null,
+     "[ERROR] Please select 4 corner points"
+    ]
+   }
+  ],
+  "manual_fix": [
+   {
+    "case": {
+     "row_index": 5,
+     "color_input": "#ff0000"
+    },
+    "preview": "cfac7d82b6c845c72babd2f6941bf89c053069c3800affcc9169f90dc12e5a18",
+    "message": "[OK] Cell updated",
+    "lut_sha256": "52ee5cff0b9d1be1a0a71904ed960ab99c1093fad8eabcde0b1499e956d6db03"
+   },
+   {
+    "case": {
+     "coord": [
+      3,
+      4
+     ],
+     "color_input": "rgb(10, 20, 30)"
+    },
+    "preview": "2a06771ac3aa3fa4051c241d03ef78cbf4d6df1ad2ee0833085afe7f7f97afa6",
+    "message": "[OK] Cell updated",
+    "lut_sha256": "9bc13da534e6b26b82c596c6e6804cb20721e3d3669072d5f750fa5f57f56c94"
+   },
+   {
+    "case": {
+     "coord": [
+      31,
+      31
+     ],
+     "color_input": "rgba(1.5, 2.7, 300, 0.5)"
+    },
+    "error": {
+     "type": "OverflowError",
+     "message": "Python integer 300 out of bounds for uint8"
+    }
+   },
+   {
+    "case": {
+     "row_index": 7,
+     "color_input": "00ff7f"
+    },
+    "preview": "cb8b05bfa21279c492c6b4870951fb467969973a3210695398f531a0ce05a497",
+    "message": "[OK] Cell updated",
+    "lut_sha256": "35bd51d2fbbe6a41b1cb5fbef17e2f3154a1f1016484bb02ed4c5a5aaf071331"
+   },
+   {
+    "case": {
+     "row_index": 8,
+     "color_input": "#zz0000"
+    },
+    "preview": null,
+    "message": "[ERROR] 格式错误: #zz0000",
+    "lut_sha256": "35bd51d2fbbe6a41b1cb5fbef17e2f3154a1f1016484bb02ed4c5a5aaf071331"
+   },
+   {
+    "case": {
+     "row_index": 8,
+     "color_input": "rgb(1,2)"
+    },
+    "preview": "0967444d6aefc644d18a4b7b8f1734ba091e870dc9d3c76831e8acdeec5b49bd",
+    "message": "[OK] Cell updated",
+    "lut_sha256": "58c04f8db953eaba444fcdf92c3fcc96179cee602f4f06f05fa0603b0b9a879a"
+   },
+   {
+    "case": {
+     "row_index": 8,
+     "color_input": "#abc"
+    },
+    "preview": null,
+    "message": "[ERROR] 格式错误: #abc",
+    "lut_sha256": "58c04f8db953eaba444fcdf92c3fcc96179cee602f4f06f05fa0603b0b9a879a"
+   },
+   {
+    "case": {
+     "row_index": 1024,
+     "color_input": "#000000"
+    },
+    "preview": null,
+    "message": "[WARNING] 索引超出范围",
+    "lut_sha256": "58c04f8db953eaba444fcdf92c3fcc96179cee602f4f06f05fa0603b0b9a879a"
+   },
+   {
+    "case": {
+     "row_index": -1,
+     "color_input": "#000000"
+    },
+    "preview": null,
+    "message": "[WARNING] 索引超出范围",
+    "lut_sha256": "58c04f8db953eaba444fcdf92c3fcc96179cee602f4f06f05fa0603b0b9a879a"
+   },
+   {
+    "case": {
+     "coord": [
+      32,
+      0
+     ],
+     "color_input": "#000000"
+    },
+    "preview": null,
+    "message": "[WARNING] 索引超出范围",
+    "lut_sha256": "58c04f8db953eaba444fcdf92c3fcc96179cee602f4f06f05fa0603b0b9a879a"
+   },
+   {
+    "case": {
+     "coord": null,
+     "color_input": "#000000"
+    },
+    "preview": null,
+    "message": "[WARNING] 错误",
+    "lut_sha256": "58c04f8db953eaba444fcdf92c3fcc96179cee602f4f06f05fa0603b0b9a879a"
+   },
+   {
+    "case": {
+     "row_index": 9,
+     "color_input": "#123456",
+     "page": [
+      "4-Color (RYBW)",
+      "Page 1"
+     ]
+    },
+    "preview": "b2848e5dfdf449ece25626eb1873572db9e86348c5058b51ede9a2f7e3011784",
+    "message": "[OK] Cell updated",
+    "lut_sha256": "7e3e529e2bb380853fa3c658b55ff2be3dbbb56131f98338f63afcd4ace1fe58"
+   },
+   {
+    "case": {
+     "coord": [
+      2,
+      2
+     ],
+     "color_input": "#654321",
+     "page": [
+      "4-Color (RYBW)",
+      "Page 1"
+     ]
+    },
+    "preview": "fb89bd843b3b455625593312a3b916ef813a6b780f5a6158af4069bb7cf10951",
+    "message": "[OK] Cell updated",
+    "lut_sha256": "fc53cb934a3cb3eadbdfdfde51889a7e224d246a2bffdf01925071f1a0d8b019"
+   },
+   {
+    "case": {
+     "coord": [
+      33,
+      2
+     ],
+     "color_input": "#654321",
+     "page": [
+      "4-Color (RYBW)",
+      "Page 1"
+     ]
+    },
+    "preview": null,
+    "message": "[WARNING] 索引超出范围",
+    "lut_sha256": "fc53cb934a3cb3eadbdfdfde51889a7e224d246a2bffdf01925071f1a0d8b019"
+   },
+   {
+    "case": {
+     "row_index": 3,
+     "color_input": "#010203",
+     "lut_path": "missing.json"
+    },
+    "preview": null,
+    "message": "[WARNING] 错误",
+    "lut_sha256": "fc53cb934a3cb3eadbdfdfde51889a7e224d246a2bffdf01925071f1a0d8b019"
+   },
+   {
+    "case": {
+     "row_index": 40,
+     "color_input": "#0a0b0c",
+     "page": [
+      "8-Color Max",
+      "Page 2"
+     ]
+    },
+    "preview": "6ade24f8ad43fbfd451e5981f48cd9829afb9cedb2b1a4b2825fca1b8fc501d6",
+    "message": "[OK] Cell updated",
+    "lut_sha256": "2834a5a1ab73e8308704492541f051769f9735bd3aaa21fe146d643dcdaf0514",
+    "assets_copy_sha256": "2834a5a1ab73e8308704492541f051769f9735bd3aaa21fe146d643dcdaf0514"
+   }
+  ],
+  "probe": [
+   {
+    "click": [
+     0,
+     0
+    ],
+    "result": [
+     "\n    <div style='background:#1a1a2e; padding:10px; border-radius:8px; color:white;'>\n        <b>行 1 / 列 1</b><br>\n        <div style='background:#cddce9; width:60px; height:30px; border:2px solid white; \n             display:inline-block; vertical-align:middle; border-radius:4px;'></div>\n        <span style='margin-left:10px; font-family:monospace;'>#cddce9</span>\n    </div>\n    ",
+     "#cddce9",
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "click": [
+     100,
+     37
+    ],
+    "result": [
+     "\n    <div style='background:#1a1a2e; padding:10px; border-radius:8px; color:white;'>\n        <b>行 3 / 列 7</b><br>\n        <div style='background:#ce8f7a; width:60px; height:30px; border:2px solid white; \n             display:inline-block; vertical-align:middle; border-radius:4px;'></div>\n        <span style='margin-left:10px; font-family:monospace;'>#ce8f7a</span>\n    </div>\n    ",
+     "#ce8f7a",
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   {
+    "click": [
+     511,
+     511
+    ],
+    "result": [
+     "\n    <div style='background:#1a1a2e; padding:10px; border-radius:8px; color:white;'>\n        <b>行 32 / 列 32</b><br>\n        <div style='background:#0056db; width:60px; height:30px; border:2px solid white; \n             display:inline-block; vertical-align:middle; border-radius:4px;'></div>\n        <span style='margin-left:10px; font-family:monospace;'>#0056db</span>\n    </div>\n    ",
+     "#0056db",
+     [
+      31,
+      31
+     ]
+    ]
+   },
+   {
+    "click": [
+     600,
+     -5
+    ],
+    "result": [
+     "\n    <div style='background:#1a1a2e; padding:10px; border-radius:8px; color:white;'>\n        <b>行 1 / 列 32</b><br>\n        <div style='background:#747dc0; width:60px; height:30px; border:2px solid white; \n             display:inline-block; vertical-align:middle; border-radius:4px;'></div>\n        <span style='margin-left:10px; font-family:monospace;'>#747dc0</span>\n    </div>\n    ",
+     "#747dc0",
+     [
+      0,
+      31
+     ]
+    ]
+   },
+   {
+    "click": [
+     1,
+     1
+    ],
+    "path": "missing.json",
+    "result": [
+     "[WARNING] No LUT data",
+     null,
+     null
+    ]
+   }
+  ],
+  "draw_corner_points": [
+   {
+    "mode": "4-Color (RYBW)",
+    "page": null,
+    "digest": "3a2c66c33036bdc110b744ed91b69a85d6848b8ccc0160322df124108db9ba90"
+   },
+   {
+    "mode": "4-Color (CMYW)",
+    "page": null,
+    "digest": "9924bdb3cfaf456460137bfc28d2c36ea7802c408dbb29c19f8d67c3cec1aab8"
+   },
+   {
+    "mode": "BW (Black & White)",
+    "page": null,
+    "digest": "6c58629bb6696191310c2ebfb8a9aa06110f67e07240ff97e3b04680d240a845"
+   },
+   {
+    "mode": "8-Color Max",
+    "page": null,
+    "digest": "47f4e5dfbf34e873ef238d9395c505be8637a32f67e4207b6cec582141489ea4"
+   },
+   {
+    "mode": "6-Color (RYBWGK 1296)",
+    "page": null,
+    "digest": "9924bdb3cfaf456460137bfc28d2c36ea7802c408dbb29c19f8d67c3cec1aab8"
+   },
+   {
+    "mode": "5-Color Extended",
+    "page": "Page 1",
+    "digest": "288266c3c119a2966c7e16609060be3a4beef98a424585012c62e0e32d1174cc"
+   },
+   {
+    "mode": "5-Color Extended",
+    "page": "Page 2",
+    "digest": "13725adfd6874cf8fbb39ffffbe6cc68bb67830948b0613f72d2b9ee2f957170"
+   }
+  ],
+  "simulated_reference": "a0b6100543129695c94c0fa78f0b2bb51a4d3dc4a9d1bfbc38b56e6a9a71c441",
+  "constants": {
+   "EIGHT_COLOR_FULL_TOTAL_PAGES": 24,
+   "CELL_SIZE": 29.41176470588235
+  }
+ },
+ "routes": {
+  "corners": [
+   [
+    140,
+    98
+   ],
+   [
+    820,
+    79
+   ],
+   [
+    868,
+    690
+   ],
+   [
+    112,
+    719
+   ]
+  ],
+  "corner_floats": [
+   [
+    140.02488708496094,
+    98.15357208251953
+   ],
+   [
+    820.4617919921875,
+    78.62359619140625
+   ],
+   [
+    867.8670654296875,
+    690.1318969726562
+   ],
+   [
+    112.080078125,
+    719.0783081054688
+   ]
+  ],
+  "requests": [
+   {
+    "name": "rotate default",
+    "status": 200,
+    "body": {
+     "preview_url": "/api/files/<file0>",
+     "width": 780,
+     "height": 960
+    },
+    "files": {
+     "<file0>": {
+      "filename": "rotated.png",
+      "pixels": "9eabd43693ea87f9f909aacd4b7cce9eae546a7a49e3d3da87c7d46b0ba24aa7"
+     }
+    }
+   },
+   {
+    "name": "rotate cw",
+    "status": 200,
+    "body": {
+     "preview_url": "/api/files/<file1>",
+     "width": 780,
+     "height": 960
+    },
+    "files": {
+     "<file1>": {
+      "filename": "rotated.png",
+      "pixels": "ff9c4f60d912faf806a07765e01f5dfcc474dde60ce8c786184ffd1bce1042bb"
+     }
+    }
+   },
+   {
+    "name": "rotate bad",
+    "status": 422,
+    "body": {
+     "detail": "Invalid rotation direction 'up'; expected 'cw' or 'ccw'."
+    },
+    "files": {}
+   },
+   {
+    "name": "rotate not image",
+    "status": 422,
+    "body": {
+     "detail": "无法解码图像文件: 请重新上传有效的 PNG、JPEG、HEIC 或 RAW 图片后再试。"
+    },
+    "files": {}
+   },
+   {
+    "name": "preview-wb",
+    "status": 200,
+    "body": {
+     "preview_url": "/api/files/<file2>",
+     "width": 960,
+     "height": 780
+    },
+    "files": {
+     "<file2>": {
+      "filename": "wb_preview.png",
+      "pixels": "31385d7b99e8aebb950b151fef779e950483a270bb7973e8e5063d4861a81220"
+     }
+    }
+   },
+   {
+    "name": "extract bad json",
+    "status": 422,
+    "body": {
+     "detail": "Invalid corner_points JSON. Check the form value and try again."
+    },
+    "files": {}
+   },
+   {
+    "name": "extract three points",
+    "status": 422,
+    "body": {
+     "detail": "corner_points must contain exactly 4 points, got 3"
+    },
+    "files": {}
+   },
+   {
+    "name": "extract bad point",
+    "status": 422,
+    "body": {
+     "detail": "Invalid corner_points coordinates: could not convert string to float: 'a'"
+    },
+    "files": {}
+   },
+   {
+    "name": "extract no image",
+    "status": 422,
+    "body": {
+     "detail": "image is required"
+    },
+    "files": {}
+   },
+   {
+    "name": "extract bad zoom",
+    "status": 422,
+    "body": {
+     "detail": [
+      {
+       "type": "float_parsing",
+       "loc": [
+        "body",
+        "zoom"
+       ],
+       "msg": "Input should be a valid number, unable to parse string as a number"
+      }
+     ]
+    },
+    "files": {}
+   },
+   {
+    "name": "extract 4-color",
+    "status": 200,
+    "body": {
+     "session_id": "<session0>",
+     "workspace_session_id": null,
+     "status": "ok",
+     "message": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+     "lut_download_url": "/api/files/<file3>",
+     "warp_view_url": "/api/files/<file4>",
+     "lut_preview_url": "/api/files/<file5>",
+     "default_palette": [
+      {
+       "color": "White",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "White"
+      },
+      {
+       "color": "Red",
+       "material": "PLA Basic",
+       "hex_color": "#dc143c",
+       "color_name": "Red"
+      },
+      {
+       "color": "Yellow",
+       "material": "PLA Basic",
+       "hex_color": "#ffe600",
+       "color_name": "Yellow"
+      },
+      {
+       "color": "Blue",
+       "material": "PLA Basic",
+       "hex_color": "#0064f0",
+       "color_name": "Blue"
+      }
+     ],
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1024,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "1",
+        "card_index": 0,
+        "card_label": "1",
+        "start_index": 0,
+        "item_count": 1024,
+        "data_rows": 32,
+        "data_cols": 32,
+        "padding": 1,
+        "physical_rows": 34,
+        "physical_cols": 34
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file3>": {
+      "filename": "lumina_lut.json",
+      "sha256": "33306f25fad7480df6e57dfb23c0dde1a7fd66908001cdddeb395c4b332121b8"
+     },
+     "<file4>": {
+      "filename": "warp_view.png",
+      "pixels": "d03f5018c1ee0f84e39f12923732dbb834534e0933e604512359fdff0fa73cc6"
+     },
+     "<file5>": {
+      "filename": "lut_preview.png",
+      "pixels": "742e41119b880c54a39424d3def2eaa8e8fdea4a542f0518513ad349bb45de3f"
+     }
+    },
+    "session_lut_sha256": "1cfe3340e5faeec921e71ea35fdea1d202f1ed01008f16ae11a985f28d8cbf14",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "resolve-cell",
+    "status": 200,
+    "body": {
+     "cell": {
+      "card_index": 0,
+      "card_label": "1",
+      "page_index": 0,
+      "page_label": "1",
+      "grid_size": 32,
+      "data_rows": 32,
+      "data_cols": 32,
+      "row": 8,
+      "col": 16,
+      "data_row": 8,
+      "data_col": 16,
+      "display_row": 9,
+      "display_col": 17,
+      "physical_row": 9,
+      "physical_col": 17,
+      "row_index": 272
+     },
+     "rgb": [
+      213,
+      151,
+      176
+     ],
+     "hex": "#D597B0",
+     "overlay_bbox": {
+      "left": 0.5,
+      "top": 0.25,
+      "width": 0.03125,
+      "height": 0.03125
+     }
+    },
+    "files": {},
+    "session_lut_sha256": "1cfe3340e5faeec921e71ea35fdea1d202f1ed01008f16ae11a985f28d8cbf14",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "resolve-cell edge",
+    "status": 404,
+    "body": {
+     "detail": "Clicked cell is outside the valid LUT area"
+    },
+    "files": {},
+    "session_lut_sha256": "1cfe3340e5faeec921e71ea35fdea1d202f1ed01008f16ae11a985f28d8cbf14",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "resolve-cell card",
+    "status": 422,
+    "body": {
+     "detail": "Invalid card_index: Card index 3 is outside LUT card range"
+    },
+    "files": {},
+    "session_lut_sha256": "1cfe3340e5faeec921e71ea35fdea1d202f1ed01008f16ae11a985f28d8cbf14",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "resolve-cell unknown",
+    "status": 404,
+    "body": {
+     "detail": "Manual correction session not found or expired. Re-run extraction before editing the LUT."
+    },
+    "files": {}
+   },
+   {
+    "name": "manual-fix row",
+    "status": 200,
+    "body": {
+     "status": "ok",
+     "message": "[OK] Cell updated",
+     "lut_preview_url": "/api/files/<file6>",
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1024,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "1",
+        "card_index": 0,
+        "card_label": "1",
+        "start_index": 0,
+        "item_count": 1024,
+        "data_rows": 32,
+        "data_cols": 32,
+        "padding": 1,
+        "physical_rows": 34,
+        "physical_cols": 34
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file6>": {
+      "filename": "lut_preview.png",
+      "pixels": "91139e64a43bd4fdf535c6674b2f3e9bd208de72cd3c0cce6d97d89b8ab1016d"
+     }
+    },
+    "session_lut_sha256": "2e5c0dfb4679ffbc51782af7917a6256f6d3af715f1bf2b1ec00bf3a32db4e61",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "manual-fix coord",
+    "status": 200,
+    "body": {
+     "status": "ok",
+     "message": "[OK] Cell updated",
+     "lut_preview_url": "/api/files/<file7>",
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1024,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "1",
+        "card_index": 0,
+        "card_label": "1",
+        "start_index": 0,
+        "item_count": 1024,
+        "data_rows": 32,
+        "data_cols": 32,
+        "padding": 1,
+        "physical_rows": 34,
+        "physical_cols": 34
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file7>": {
+      "filename": "lut_preview.png",
+      "pixels": "e6f5ed6aedf79254caff4c5d3e744b431c99183294e06f5bf681aba4378ad346"
+     }
+    },
+    "session_lut_sha256": "8a3dcd46a009dc021e58ed641175dda250ac9fcce7ea4ec831c8f61ccfe33b9c",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "manual-fix bad color",
+    "status": 422,
+    "body": {
+     "detail": "Manual correction color is invalid. Use a valid hex or RGB color."
+    },
+    "files": {},
+    "session_lut_sha256": "8a3dcd46a009dc021e58ed641175dda250ac9fcce7ea4ec831c8f61ccfe33b9c",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "manual-fix out of range",
+    "status": 422,
+    "body": {
+     "detail": "Manual correction target is outside the current LUT. Refresh the preview and try again."
+    },
+    "files": {},
+    "session_lut_sha256": "8a3dcd46a009dc021e58ed641175dda250ac9fcce7ea4ec831c8f61ccfe33b9c",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "manual-fix no locator",
+    "status": 422,
+    "body": {
+     "detail": [
+      {
+       "type": "value_error",
+       "loc": [
+        "body"
+       ],
+       "msg": "Value error, row_index or cell_coord is required"
+      }
+     ]
+    },
+    "files": {}
+   },
+   {
+    "name": "manual-fix nothing",
+    "status": 422,
+    "body": {
+     "detail": "manual fix requires session_id or lut_path"
+    },
+    "files": {}
+   },
+   {
+    "name": "manual-fix unknown",
+    "status": 404,
+    "body": {
+     "detail": "Manual correction session not found or expired. Re-run extraction before editing the LUT."
+    },
+    "files": {}
+   },
+   {
+    "name": "confirm blank",
+    "status": 422,
+    "body": {
+     "detail": "Color name cannot be blank"
+    },
+    "files": {}
+   },
+   {
+    "name": "confirm unknown",
+    "status": 404,
+    "body": {
+     "detail": "Session nope not found"
+    },
+    "files": {}
+   },
+   {
+    "name": "confirm empty",
+    "status": 422,
+    "body": {
+     "detail": [
+      {
+       "type": "too_short",
+       "loc": [
+        "body",
+        "palette"
+       ],
+       "msg": "List should have at least 1 item after validation, not 0"
+      }
+     ]
+    },
+    "files": {}
+   },
+   {
+    "name": "install before confirm",
+    "status": 409,
+    "body": {
+     "detail": "Confirm the LUT palette before adding it to the local library."
+    },
+    "files": {},
+    "session_lut_sha256": "8a3dcd46a009dc021e58ed641175dda250ac9fcce7ea4ec831c8f61ccfe33b9c",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "confirm",
+    "status": 200,
+    "body": {
+     "status": "ok",
+     "message": "调色板已确认"
+    },
+    "files": {},
+    "session_lut_sha256": "9b2f8478341e2619a6211ba36c7ef62e5c42056ec9556e9affed7d862a2bbb75",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "install",
+    "status": 200,
+    "body": {
+     "status": "ok",
+     "message": "LUT 已保存: Custom - Calibration-18fd5e2c06c1d578",
+     "name": "Custom - Calibration-18fd5e2c06c1d578",
+     "contribution": null
+    },
+    "files": {},
+    "session_lut_sha256": "9b2f8478341e2619a6211ba36c7ef62e5c42056ec9556e9affed7d862a2bbb75",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "install again",
+    "status": 200,
+    "body": {
+     "status": "ok",
+     "name": "Custom - Calibration-18fd5e2c06c1d578"
+    },
+    "files": {},
+    "session_lut_sha256": "9b2f8478341e2619a6211ba36c7ef62e5c42056ec9556e9affed7d862a2bbb75",
+    "session": {
+     "color_mode": "4-Color (RYBW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "install unknown",
+    "status": 404,
+    "body": {
+     "detail": "Extraction session was not found. Extract the card again."
+    },
+    "files": {}
+   },
+   {
+    "name": "merge 5c missing",
+    "status": 400,
+    "body": {
+     "detail": "Missing temp pages. Please extract Page 1 and Page 2 first."
+    },
+    "files": {}
+   },
+   {
+    "name": "merge 8c missing",
+    "status": 400,
+    "body": {
+     "detail": "Missing temp pages. Please extract all required pages first. Missing: 1, 2, 3, 4, 5, 6, 7, 8, ..."
+    },
+    "files": {}
+   },
+   {
+    "name": "extract 5c page 1",
+    "status": 200,
+    "body": {
+     "session_id": "<session1>",
+     "workspace_session_id": "<workspace0>",
+     "status": "ok",
+     "message": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+     "lut_download_url": "/api/files/<file8>",
+     "warp_view_url": "/api/files/<file9>",
+     "lut_preview_url": "/api/files/<file10>",
+     "default_palette": [
+      {
+       "color": "White",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "White"
+      },
+      {
+       "color": "Red",
+       "material": "PLA Basic",
+       "hex_color": "#dc143c",
+       "color_name": "Red"
+      },
+      {
+       "color": "Yellow",
+       "material": "PLA Basic",
+       "hex_color": "#ffe600",
+       "color_name": "Yellow"
+      },
+      {
+       "color": "Blue",
+       "material": "PLA Basic",
+       "hex_color": "#0064f0",
+       "color_name": "Blue"
+      },
+      {
+       "color": "Black",
+       "material": "PLA Basic",
+       "hex_color": "#141414",
+       "color_name": "Black"
+      }
+     ],
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1024,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "1",
+        "card_index": 0,
+        "card_label": "1",
+        "start_index": 0,
+        "item_count": 1024,
+        "data_rows": 32,
+        "data_cols": 32,
+        "padding": 4,
+        "physical_rows": 40,
+        "physical_cols": 40
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file8>": {
+      "filename": "temp_5c_ext_page_1.json",
+      "sha256": "16cf7c36cf5b228bf43b3ec20f963d223e33b9070aa118090667280ded766cb9"
+     },
+     "<file9>": {
+      "filename": "warp_view.png",
+      "pixels": "c8b4a352949e00e26058c36e18d9a9cee547bbf6496a0cf76aae63615902ac3c"
+     },
+     "<file10>": {
+      "filename": "lut_preview.png",
+      "pixels": "c21fa761846d1f354dec76b249e420f150b2258cb6dd88109d2eabc41fcca7aa"
+     }
+    },
+    "session_lut_sha256": "5c437aa331897282ff89ff76516d64f6e8cdbb97d3c48c2bb566d03c688c7f73",
+    "session": {
+     "color_mode": "5-Color Extended",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "extract 5c page 2",
+    "status": 200,
+    "body": {
+     "session_id": "<session2>",
+     "workspace_session_id": "<workspace0>",
+     "status": "ok",
+     "message": "[OK] Extraction complete: 38x38, 1444 colors, LUT saved",
+     "lut_download_url": "/api/files/<file11>",
+     "warp_view_url": "/api/files/<file12>",
+     "lut_preview_url": "/api/files/<file13>",
+     "default_palette": [
+      {
+       "color": "White",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "White"
+      },
+      {
+       "color": "Red",
+       "material": "PLA Basic",
+       "hex_color": "#dc143c",
+       "color_name": "Red"
+      },
+      {
+       "color": "Yellow",
+       "material": "PLA Basic",
+       "hex_color": "#ffe600",
+       "color_name": "Yellow"
+      },
+      {
+       "color": "Blue",
+       "material": "PLA Basic",
+       "hex_color": "#0064f0",
+       "color_name": "Blue"
+      },
+      {
+       "color": "Black",
+       "material": "PLA Basic",
+       "hex_color": "#141414",
+       "color_name": "Black"
+      }
+     ],
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1444,
+      "pages": [
+       {
+        "page_index": 1,
+        "page_label": "2",
+        "card_index": 0,
+        "card_label": "2",
+        "start_index": 0,
+        "item_count": 1444,
+        "data_rows": 38,
+        "data_cols": 38,
+        "padding": 1,
+        "physical_rows": 40,
+        "physical_cols": 40
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file11>": {
+      "filename": "temp_5c_ext_page_2.json",
+      "sha256": "cc7dab02f4a955979fbad2316fa30d603110115b1fc2c6394f5bbe0c0647274b"
+     },
+     "<file12>": {
+      "filename": "warp_view.png",
+      "pixels": "6b3754cbba4e4b52c9547309503cecace0292c6264d4bb6884c5d1e904ac2d6c"
+     },
+     "<file13>": {
+      "filename": "lut_preview.png",
+      "pixels": "d26f12aa4babd4bc6408ae2d395e18b7e910c3a28fa1c0a5e4b4e3e9e754eedd"
+     }
+    },
+    "session_lut_sha256": "eb80e0f076d3d0176f9a1165572f04e10b0a7512bb22911112c63d6a9a5569b5",
+    "session": {
+     "color_mode": "5-Color Extended",
+     "page": "Page 2",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "merge 5c unknown workspace",
+    "status": 404,
+    "body": {
+     "detail": "Extraction workspace has expired; reopen the project"
+    },
+    "files": {}
+   },
+   {
+    "name": "merge 5c",
+    "status": 200,
+    "body": {
+     "session_id": "<session3>",
+     "workspace_session_id": "<workspace0>",
+     "status": "ok",
+     "message": "5-Color Extended LUT merged (2468x3)",
+     "lut_download_url": "/api/files/<file14>",
+     "warp_view_url": "",
+     "lut_preview_url": "",
+     "default_palette": [
+      {
+       "color": "White",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "White"
+      },
+      {
+       "color": "Red",
+       "material": "PLA Basic",
+       "hex_color": "#dc143c",
+       "color_name": "Red"
+      },
+      {
+       "color": "Yellow",
+       "material": "PLA Basic",
+       "hex_color": "#ffe600",
+       "color_name": "Yellow"
+      },
+      {
+       "color": "Blue",
+       "material": "PLA Basic",
+       "hex_color": "#0064f0",
+       "color_name": "Blue"
+      },
+      {
+       "color": "Black",
+       "material": "PLA Basic",
+       "hex_color": "#141414",
+       "color_name": "Black"
+      }
+     ],
+     "lut_layout": null
+    },
+    "files": {
+     "<file14>": {
+      "filename": "merged.json",
+      "sha256": "7173966b008af569c5449391e3f6c839739b6847e0c5f8712ca51330fdb3508c"
+     }
+    },
+    "session_lut_sha256": "7173966b008af569c5449391e3f6c839739b6847e0c5f8712ca51330fdb3508c",
+    "session": {
+     "project_extractor_merged": true,
+     "color_mode": "5-Color Extended"
+    }
+   },
+   {
+    "name": "manual-fix merged 5c",
+    "status": 200,
+    "body": {
+     "status": "ok",
+     "message": "[OK] Cell updated",
+     "lut_preview_url": "/api/files/<file15>",
+     "lut_layout": {
+      "color_mode": "5-Color Extended",
+      "total_count": 2468,
+      "pages": [
+       {
+        "page_index": 1,
+        "page_label": "2",
+        "card_index": 0,
+        "card_label": "2",
+        "start_index": 1024,
+        "item_count": 1444,
+        "data_rows": 38,
+        "data_cols": 38,
+        "padding": 1,
+        "physical_rows": 40,
+        "physical_cols": 40
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file15>": {
+      "filename": "lut_preview.png",
+      "pixels": "852772d6beb46d876a979fe66bcdf462b2a340d252fe5c2e8f37c50c0b37c091"
+     }
+    },
+    "session_lut_sha256": "03e3db6877c6bfee0755f518f926a88b5379ca76303871df850c03b4cbd109bf",
+    "session": {
+     "project_extractor_merged": true,
+     "color_mode": "5-Color Extended",
+     "page": "Page 2"
+    }
+   },
+   {
+    "name": "resolve-cell merged 5c",
+    "status": 200,
+    "body": {
+     "cell": {
+      "card_index": 1,
+      "card_label": "2",
+      "page_index": 1,
+      "page_label": "2",
+      "grid_size": 38,
+      "data_rows": 38,
+      "data_cols": 38,
+      "row": 34,
+      "col": 7,
+      "data_row": 34,
+      "data_col": 7,
+      "display_row": 35,
+      "display_col": 8,
+      "physical_row": 35,
+      "physical_col": 8,
+      "row_index": 2323
+     },
+     "rgb": [
+      235,
+      191,
+      91
+     ],
+     "hex": "#EBBF5B",
+     "overlay_bbox": {
+      "left": 0.18421052631578946,
+      "top": 0.8947368421052632,
+      "width": 0.02631578947368421,
+      "height": 0.02631578947368421
+     }
+    },
+    "files": {}
+   },
+   {
+    "name": "extract 8c page 1",
+    "status": 200,
+    "body": {
+     "session_id": "<session4>",
+     "workspace_session_id": null,
+     "status": "ok",
+     "message": "[OK] Extraction complete: 37x37, 1369 colors, LUT saved",
+     "lut_download_url": "/api/files/<file16>",
+     "warp_view_url": "/api/files/<file17>",
+     "lut_preview_url": "/api/files/<file18>",
+     "default_palette": [
+      {
+       "color": "Slot 1 (White)",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "Slot 1 (White)"
+      },
+      {
+       "color": "Slot 2 (Cyan)",
+       "material": "PLA Basic",
+       "hex_color": "#0086d6",
+       "color_name": "Slot 2 (Cyan)"
+      },
+      {
+       "color": "Slot 3 (Magenta)",
+       "material": "PLA Basic",
+       "hex_color": "#ec008c",
+       "color_name": "Slot 3 (Magenta)"
+      },
+      {
+       "color": "Slot 4 (Yellow)",
+       "material": "PLA Basic",
+       "hex_color": "#f4ee2a",
+       "color_name": "Slot 4 (Yellow)"
+      },
+      {
+       "color": "Slot 5 (Black)",
+       "material": "PLA Basic",
+       "hex_color": "#000000",
+       "color_name": "Slot 5 (Black)"
+      },
+      {
+       "color": "Slot 6 (Red)",
+       "material": "PLA Basic",
+       "hex_color": "#c12e1f",
+       "color_name": "Slot 6 (Red)"
+      },
+      {
+       "color": "Slot 7 (Deep Blue)",
+       "material": "PLA Basic",
+       "hex_color": "#0a2989",
+       "color_name": "Slot 7 (Deep Blue)"
+      },
+      {
+       "color": "Slot 8 (Green)",
+       "material": "PLA Basic",
+       "hex_color": "#00ae42",
+       "color_name": "Slot 8 (Green)"
+      }
+     ],
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1369,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "A",
+        "card_index": 0,
+        "card_label": "A",
+        "start_index": 0,
+        "item_count": 1369,
+        "data_rows": 37,
+        "data_cols": 37,
+        "padding": 1,
+        "physical_rows": 39,
+        "physical_cols": 39
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file16>": {
+      "filename": "temp_8c_page_1.json",
+      "sha256": "01095c1136bc45f0038455903aad3d885bcfc904800598b97beddef94a2d8557"
+     },
+     "<file17>": {
+      "filename": "warp_view.png",
+      "pixels": "ca263309b89e0794b480df2d5ddd634fa05a3a89e935c6296ac8dbff354f055a"
+     },
+     "<file18>": {
+      "filename": "lut_preview.png",
+      "pixels": "a9dabc6a9dd5dc1e437f4ee4cb361e50e1a84f0a06e933ae79365d4a6e918643"
+     }
+    },
+    "session_lut_sha256": "53b8077968a5a69e334d378f00a9a86d6d93112c216ebf6d718edf2c3314e932",
+    "session": {
+     "color_mode": "8-Color Max",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "manual-fix 8c page 1",
+    "status": 200,
+    "body": {
+     "status": "ok",
+     "message": "[OK] Cell updated",
+     "lut_preview_url": "/api/files/<file19>",
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1369,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "A",
+        "card_index": 0,
+        "card_label": "A",
+        "start_index": 0,
+        "item_count": 1369,
+        "data_rows": 37,
+        "data_cols": 37,
+        "padding": 1,
+        "physical_rows": 39,
+        "physical_cols": 39
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file19>": {
+      "filename": "lut_preview.png",
+      "pixels": "159129b1ca5df18bdee970fdb975848b8f83d867e707e0fd16d69421275998ef"
+     }
+    },
+    "session_lut_sha256": "688b084bf8ac7596ecb35115a8aa66656036232ceae2d5a2bb7c57cdf549e3ab",
+    "session": {
+     "color_mode": "8-Color Max",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "extract 8c page 2",
+    "status": 200,
+    "body": {
+     "session_id": "<session5>",
+     "workspace_session_id": null,
+     "status": "ok",
+     "message": "[OK] Extraction complete: 37x37, 1369 colors, LUT saved",
+     "lut_download_url": "/api/files/<file20>",
+     "warp_view_url": "/api/files/<file21>",
+     "lut_preview_url": "/api/files/<file22>",
+     "default_palette": [
+      {
+       "color": "Slot 1 (White)",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "Slot 1 (White)"
+      },
+      {
+       "color": "Slot 2 (Cyan)",
+       "material": "PLA Basic",
+       "hex_color": "#0086d6",
+       "color_name": "Slot 2 (Cyan)"
+      },
+      {
+       "color": "Slot 3 (Magenta)",
+       "material": "PLA Basic",
+       "hex_color": "#ec008c",
+       "color_name": "Slot 3 (Magenta)"
+      },
+      {
+       "color": "Slot 4 (Yellow)",
+       "material": "PLA Basic",
+       "hex_color": "#f4ee2a",
+       "color_name": "Slot 4 (Yellow)"
+      },
+      {
+       "color": "Slot 5 (Black)",
+       "material": "PLA Basic",
+       "hex_color": "#000000",
+       "color_name": "Slot 5 (Black)"
+      },
+      {
+       "color": "Slot 6 (Red)",
+       "material": "PLA Basic",
+       "hex_color": "#c12e1f",
+       "color_name": "Slot 6 (Red)"
+      },
+      {
+       "color": "Slot 7 (Deep Blue)",
+       "material": "PLA Basic",
+       "hex_color": "#0a2989",
+       "color_name": "Slot 7 (Deep Blue)"
+      },
+      {
+       "color": "Slot 8 (Green)",
+       "material": "PLA Basic",
+       "hex_color": "#00ae42",
+       "color_name": "Slot 8 (Green)"
+      }
+     ],
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1369,
+      "pages": [
+       {
+        "page_index": 1,
+        "page_label": "B",
+        "card_index": 0,
+        "card_label": "B",
+        "start_index": 0,
+        "item_count": 1369,
+        "data_rows": 37,
+        "data_cols": 37,
+        "padding": 1,
+        "physical_rows": 39,
+        "physical_cols": 39
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file20>": {
+      "filename": "temp_8c_page_2.json",
+      "sha256": "c3f26261ad5f732e68ea071d3db99ad885b35e796eae568103bd289bb775df1b"
+     },
+     "<file21>": {
+      "filename": "warp_view.png",
+      "pixels": "349e4ae5344be69c2e52a156748e4f982e2e37f692d1a108d7cd66dd2de7ab5e"
+     },
+     "<file22>": {
+      "filename": "lut_preview.png",
+      "pixels": "9b03c837e83d10bb6f6ae4047d2064a1ef7f922208b7855c2f8b813169ec1786"
+     }
+    },
+    "session_lut_sha256": "cfd7c21c13780e4238c640fcf3bdbc944522a5c72af29d6d7d2fb58bd1a68fe7",
+    "session": {
+     "color_mode": "8-Color Max",
+     "page": "Page 2",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "merge 8c",
+    "status": 200,
+    "body": {
+     "session_id": "<session6>",
+     "workspace_session_id": null,
+     "status": "ok",
+     "message": "8-Color LUT merged (2738x3)",
+     "lut_download_url": "/api/files/<file23>",
+     "warp_view_url": "",
+     "lut_preview_url": "",
+     "default_palette": [
+      {
+       "color": "Slot 1 (White)",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "Slot 1 (White)"
+      },
+      {
+       "color": "Slot 2 (Cyan)",
+       "material": "PLA Basic",
+       "hex_color": "#0086d6",
+       "color_name": "Slot 2 (Cyan)"
+      },
+      {
+       "color": "Slot 3 (Magenta)",
+       "material": "PLA Basic",
+       "hex_color": "#ec008c",
+       "color_name": "Slot 3 (Magenta)"
+      },
+      {
+       "color": "Slot 4 (Yellow)",
+       "material": "PLA Basic",
+       "hex_color": "#f4ee2a",
+       "color_name": "Slot 4 (Yellow)"
+      },
+      {
+       "color": "Slot 5 (Black)",
+       "material": "PLA Basic",
+       "hex_color": "#000000",
+       "color_name": "Slot 5 (Black)"
+      },
+      {
+       "color": "Slot 6 (Red)",
+       "material": "PLA Basic",
+       "hex_color": "#c12e1f",
+       "color_name": "Slot 6 (Red)"
+      },
+      {
+       "color": "Slot 7 (Deep Blue)",
+       "material": "PLA Basic",
+       "hex_color": "#0a2989",
+       "color_name": "Slot 7 (Deep Blue)"
+      },
+      {
+       "color": "Slot 8 (Green)",
+       "material": "PLA Basic",
+       "hex_color": "#00ae42",
+       "color_name": "Slot 8 (Green)"
+      }
+     ],
+     "lut_layout": null
+    },
+    "files": {
+     "<file23>": {
+      "filename": "lumina_lut.json",
+      "sha256": "4ae38faa42beadc88d7e2c696b8fdf4dc8d9c9e6411b3938dad12fc725fc47ad"
+     }
+    },
+    "session_lut_sha256": "4ae38faa42beadc88d7e2c696b8fdf4dc8d9c9e6411b3938dad12fc725fc47ad",
+    "session": {
+     "color_mode": "8-Color Max"
+    }
+   },
+   {
+    "name": "extract 6c rybw",
+    "status": 200,
+    "body": {
+     "session_id": "<session7>",
+     "workspace_session_id": null,
+     "status": "ok",
+     "message": "[OK] Extraction complete: 36x36, 1296 colors, LUT saved",
+     "lut_download_url": "/api/files/<file24>",
+     "warp_view_url": "/api/files/<file25>",
+     "lut_preview_url": "/api/files/<file26>",
+     "default_palette": [
+      {
+       "color": "White",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "White"
+      },
+      {
+       "color": "Red",
+       "material": "PLA Basic",
+       "hex_color": "#dc143c",
+       "color_name": "Red"
+      },
+      {
+       "color": "Yellow",
+       "material": "PLA Basic",
+       "hex_color": "#ffe600",
+       "color_name": "Yellow"
+      },
+      {
+       "color": "Blue",
+       "material": "PLA Basic",
+       "hex_color": "#0064f0",
+       "color_name": "Blue"
+      },
+      {
+       "color": "Green",
+       "material": "PLA Basic",
+       "hex_color": "#00ae42",
+       "color_name": "Green"
+      },
+      {
+       "color": "Black",
+       "material": "PLA Basic",
+       "hex_color": "#000000",
+       "color_name": "Black"
+      }
+     ],
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1296,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "1",
+        "card_index": 0,
+        "card_label": "1",
+        "start_index": 0,
+        "item_count": 1296,
+        "data_rows": 36,
+        "data_cols": 36,
+        "padding": 1,
+        "physical_rows": 38,
+        "physical_cols": 38
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file24>": {
+      "filename": "lumina_lut.json",
+      "sha256": "b90bec8577f6a5d5c7958b17c6c870614ffe75d1622e3c3745494a5604b20365"
+     },
+     "<file25>": {
+      "filename": "warp_view.png",
+      "pixels": "172ece1b210a324a38c0927d83cdf803950055b310bbd1de3bf58c0672ea64e1"
+     },
+     "<file26>": {
+      "filename": "lut_preview.png",
+      "pixels": "d8f5b070ef70d7b95ca2f001a0e75cd9960c34a81df26138b114b124ca02594c"
+     }
+    },
+    "session_lut_sha256": "aeda241133b744e7d000f5a96d1f749257c160595fbdac840cd481aa5437e7a1",
+    "session": {
+     "color_mode": "6-Color (RYBWGK 1296)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "extract bw",
+    "status": 200,
+    "body": {
+     "session_id": "<session8>",
+     "workspace_session_id": null,
+     "status": "ok",
+     "message": "[OK] Extraction complete: 6x6, 32 colors, LUT saved",
+     "lut_download_url": "/api/files/<file27>",
+     "warp_view_url": "/api/files/<file28>",
+     "lut_preview_url": "/api/files/<file29>",
+     "default_palette": [
+      {
+       "color": "White",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "White"
+      },
+      {
+       "color": "Black",
+       "material": "PLA Basic",
+       "hex_color": "#000000",
+       "color_name": "Black"
+      }
+     ],
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 32,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "1",
+        "card_index": 0,
+        "card_label": "1",
+        "start_index": 0,
+        "item_count": 32,
+        "data_rows": 6,
+        "data_cols": 6,
+        "padding": 1,
+        "physical_rows": 8,
+        "physical_cols": 8
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file27>": {
+      "filename": "lumina_lut.json",
+      "sha256": "fe4ed684920b4fb8685e3ea31a954f8b09d4837f903e15c167ab0a11c610fd9b"
+     },
+     "<file28>": {
+      "filename": "warp_view.png",
+      "pixels": "0fae2bc7b4b8a7b65f3cb9b8bcff1ddcc8f118f9e8eb530919dd421a0844926a"
+     },
+     "<file29>": {
+      "filename": "lut_preview.png",
+      "pixels": "88560c09b8f3cb992fb5be7490d669ebe0b80fdcd6898955176cf6af55be8c7a"
+     }
+    },
+    "session_lut_sha256": "b78b1c2b9edcc055ea1fbe748e2845813a8675ce85bf4da2533a410351498080",
+    "session": {
+     "color_mode": "BW (Black & White)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   },
+   {
+    "name": "extract legacy mode",
+    "status": 200,
+    "body": {
+     "session_id": "<session9>",
+     "workspace_session_id": null,
+     "status": "ok",
+     "message": "[OK] Extraction complete: 32x32, 1024 colors, LUT saved",
+     "lut_download_url": "/api/files/<file30>",
+     "warp_view_url": "/api/files/<file31>",
+     "lut_preview_url": "/api/files/<file32>",
+     "default_palette": [
+      {
+       "color": "White",
+       "material": "PLA Basic",
+       "hex_color": "#ffffff",
+       "color_name": "White"
+      },
+      {
+       "color": "Cyan",
+       "material": "PLA Basic",
+       "hex_color": "#0086d6",
+       "color_name": "Cyan"
+      },
+      {
+       "color": "Magenta",
+       "material": "PLA Basic",
+       "hex_color": "#ec008c",
+       "color_name": "Magenta"
+      },
+      {
+       "color": "Yellow",
+       "material": "PLA Basic",
+       "hex_color": "#f4ee2a",
+       "color_name": "Yellow"
+      }
+     ],
+     "lut_layout": {
+      "color_mode": "",
+      "total_count": 1024,
+      "pages": [
+       {
+        "page_index": 0,
+        "page_label": "1",
+        "card_index": 0,
+        "card_label": "1",
+        "start_index": 0,
+        "item_count": 1024,
+        "data_rows": 32,
+        "data_cols": 32,
+        "padding": 1,
+        "physical_rows": 34,
+        "physical_cols": 34
+       }
+      ]
+     }
+    },
+    "files": {
+     "<file30>": {
+      "filename": "lumina_lut.json",
+      "sha256": "f981f700c9ee430bc1bf67f1444a28c98c722b577b9ae8743b762013c9a4a726"
+     },
+     "<file31>": {
+      "filename": "warp_view.png",
+      "pixels": "9429871791bf8145774f9c04896fe398c5f52e0c0d0d6ae5dc327248b155214a"
+     },
+     "<file32>": {
+      "filename": "lut_preview.png",
+      "pixels": "0c27a8c575feacfaf1c1d783bdb1c03525170861847526a2f28a4243d427aae1"
+     }
+    },
+    "session_lut_sha256": "5faa7e5fdde1aed6d2a5f0d474457fbd3e4830b0aeb5401a9f7a9a451471989a",
+    "session": {
+     "color_mode": "4-Color (CMYW)",
+     "page": "Page 1",
+     "eight_color_full_export": false
+    }
+   }
+  ],
+  "installed": [
+   "Calibration-18fd5e2c06c1d578.json"
+  ],
+  "assets": [
+   "temp_8c_page_1.json",
+   "temp_8c_page_2.json"
+  ]
+ }
+}
