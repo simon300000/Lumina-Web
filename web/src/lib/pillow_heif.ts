@@ -55,10 +55,6 @@ class HeifImageFile extends Image {
   }
 }
 
-/**
- * Product code must not register this plugin. All tasks of a Worker share one list of plugins, and upstream
- * does not register HEIF in all of its processes, for example not in the vectorizer process.
- */
 export const heifPlugin: ImagePlugin = {
   format: 'HEIF',
   accept: isSupportedHeif,

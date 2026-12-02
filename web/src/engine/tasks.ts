@@ -34,6 +34,7 @@ export interface TaskContext {
  */
 export const TASKS = {
   ...e2eTasks,
+  "file_bridge.heicToPng": async () => (await import("../api/workers/file_bridge_workers")).workerHeicToPng,
   "file_bridge.rawToPng": async () => (await import("../api/workers/file_bridge_workers")).workerRawToPng,
   "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
 };

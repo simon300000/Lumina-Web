@@ -1,13 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// HEIF through the shared Image.open(), as in upstream processes that register it and open from bytes. The
-// references are heif.json (f3cda2d5) and heif_open.json (1b7487ca), each committed before the code it
-// checks. Everything must be equal, also the lossy pixels, for which rules.json allows a difference. Only
-// this test file registers the plugin; see heif_not_registered.test.ts. Files that upstream opens by path,
-// and uploads, are not tested here.
+// HEIF through the shared Image.open(), and ensure_png_tempfile() with HEIC files, against upstream. The
+// references are heif.json (f3cda2d5), heif_open.json (1b7487ca) and heif_upload.json (7702e082), each
+// committed before the code it checks. Everything must be equal, except lossy pixels (rules.json; they are
+// equal too) and the files that upstream leaves behind after an error that it does not catch.
+import { createHash } from "node:crypto";
 import { beforeAll, describe, expect, test, vi } from "vitest";
+import { workerPool } from "../../src/api/dependencies";
+import { ensurePngTempfile } from "../../src/api/file_bridge";
+import { BrokenProcessPool } from "../../src/engine/compute_client";
 import { DecompressionBombError, MemoryError, PySyntaxError } from "../../src/engine/errors";
+import { HTTPException } from "../../src/engine/http";
+import { readFileBytes } from "../../src/engine/storage";
 import { heifPlugin } from "../../src/lib/pillow_heif";
-import { initImageCodec, openImage, openImageAsync, registerImagePlugin } from "../../src/lib/pillow_open";
+import { initImageCodec, openImage, openImageAsync } from "../../src/lib/pillow_open";
 import * as heifModule from "../../src/wasm/heif";
 import { describeArray, FIXTURES, readBytes, readJson } from "./helpers";
 
@@ -15,8 +20,8 @@ const reference = readJson("heif_upload.json");
 const rgb = () => readBytes(new URL("heif/rgb.heic", FIXTURES));
 
 beforeAll(async () => {
+  workerPool.start(); // as in api/app.ts
   await initImageCodec();
-  registerImagePlugin(heifPlugin);
 });
 
 // This must run before any other test loads libheif.
@@ -106,5 +111,67 @@ describe("errors of HeifFile()", () => {
   test("the size limit is not converted", async () => {
     const bytes = readBytes(new URL("heif/bad_claims_30000x30000.heic", FIXTURES));
     await expect(openImageAsync(bytes)).rejects.toBeInstanceOf(DecompressionBombError);
+  });
+});
+
+async function upload(name: string, bytes: Uint8Array<ArrayBuffer>) {
+  try {
+    const path = await ensurePngTempfile(new File([bytes], name));
+    const image = openImage(await readFileBytes(path));
+    image.load();
+    const array = image.toUint8Array();
+    const info = [...image.info].map(([key, value]) => [key, value instanceof Uint8Array
+      ? { bytes: value.length, sha256: createHash("sha256").update(value).digest("hex") } : value]);
+    return {
+      format: image.format, mode: image.mode, size: image.size, info: Object.fromEntries(info),
+      sha256: describeArray(array.data, [array.height, array.width, array.channels]).sha256,
+    };
+  } catch (error) {
+    if (error instanceof HTTPException) return { status: error.status_code, detail: error.detail };
+    return { error: (error as Error).name, message: (error as Error).message };
+  }
+}
+
+describe("ensure_png_tempfile()", () => {
+  test("the references are complete", () => {
+    expect(Object.keys(reference.cases)).toHaveLength(49);
+    expect(Object.keys(reference.names)).toHaveLength(6);
+  });
+
+  test.each(Object.keys(reference.cases))("%s", async (name) => {
+    const { left: _left, ...expected } = reference.cases[name];
+    expect(await upload(name.split("/")[1], readBytes(new URL(name, FIXTURES)))).toEqual(expected);
+  });
+
+  test.each(Object.keys(reference.names))("name: %s", async (name) => {
+    const { left: _left, ...expected } = reference.names[name];
+    if (name === "heic_content.png") {
+      const path = await ensurePngTempfile(new File([rgb()], name));
+      const unchanged = Buffer.compare(await readFileBytes(path), rgb()) === 0;
+      expect({ unchanged, suffix: path.slice(path.lastIndexOf(".")) }).toEqual(expected);
+      return;
+    }
+    const bytes = name === "png_content.heic" ? Uint8Array.from<number>(reference.png_content.bytes) : rgb();
+    expect(await upload(name, bytes)).toEqual(expected);
+  });
+
+  test.each([
+    ["a crashed Worker", () => new BrokenProcessPool()],
+    ["a decoder that cannot be downloaded", () => new TypeError("Failed to fetch dynamically imported module")],
+  ])("%s is not reported as a damaged file", async (_name, makeError) => {
+    const failure = makeError();
+    const submit = vi.spyOn(workerPool, "submit").mockRejectedValueOnce(failure);
+    await expect(ensurePngTempfile(new File([rgb()], "photo.heic"))).rejects.toBe(failure);
+    submit.mockRestore();
+  });
+
+  test("a failed download inside the conversion is not reported as a damaged file", async () => {
+    const failure = new TypeError("Failed to fetch dynamically imported module");
+    const ready = vi.spyOn(heifPlugin, "ready").mockReturnValue(false);
+    const prepare = vi.spyOn(heifPlugin, "prepare").mockRejectedValueOnce(failure);
+    await expect(ensurePngTempfile(new File([rgb()], "photo.heic"))).rejects.toThrow(failure.message);
+    prepare.mockRestore();
+    ready.mockRestore();
+    expect((await upload("photo.heic", rgb())).format).toBe("PNG");
   });
 });
