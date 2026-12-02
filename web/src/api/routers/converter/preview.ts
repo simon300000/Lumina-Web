@@ -3,10 +3,9 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // All endpoints of preview.py. Differences:
-// - Steps that need modules not in main answer 501 with the missing module: LUTManager.resolve_source_selection
-//   (lutcore), BedManager and generate_empty_bed_glb, ImagePreprocessor (auto-detect-colors, crop),
-//   HeightmapLoader, editor_project_preview_params, the model-surface overlay, the keychain anchor worker,
-//   the material catalog worker, inspect_svg_large_format_support and project resources.
+// - Steps that need modules not in main answer 501 with the missing module: ImagePreprocessor
+//   (auto-detect-colors, crop), HeightmapLoader, editor_project_preview_params, the model-surface overlay, the
+//   keychain anchor worker, the material catalog worker and project resources.
 // - Publication is async (file writes); a request cancelled while it publishes waits for it and then rolls
 //   the session back, as the original does. Cancelling during the compute task deletes the inputs.
 // - Layer images are encoded in a compute task instead of a thread pool.
@@ -19,6 +18,7 @@ import { TaskCancelled } from "../../../core/task_cancellation";
 import { BedManager } from "../../../config/bed_manager";
 import { PrinterConfig } from "../../../config/printer_config";
 import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
+import { inspectSvgLargeFormatSupport } from "../../../core/vector_large_format";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, ValueError,
@@ -623,7 +623,7 @@ router.post("/preview", {
   const surfaceConfig: Record<string, unknown> | null = null;
   let tempNativeBundlePath: string | null = null;
   let projectResources: ProjectResources | null = null;
-  const svgLargeFormatPolicy: Record<string, unknown> | null = null;
+  let svgLargeFormatPolicy: Record<string, unknown> | null = null;
   const materialSource = validateMaterialSource(form.material_source);
   const [
     materialDynamicLayerCountEnabled, materialMinLayerCount, materialMaxLayerCount, materialDeltaE00Tolerance,
@@ -764,7 +764,13 @@ router.post("/preview", {
       materialDynamicLayerCountEnabled, materialMaxLayerCount, materialSource,
       selectedMaterialCount: (selectedMats ?? []).length, maxBytes: previewCacheMaxBytes,
     });
-    if (modelingMode === "vector" && isSvgUpload) throw notPorted("inspect_svg_large_format_support");
+    if (modelingMode === "vector" && isSvgUpload) {
+      await initElementTree();
+      svgLargeFormatPolicy = {
+        ...inspectSvgLargeFormatSupport(await readFileBytes(tempPath)),
+        inspection_source: "preview-vector-svg",
+      };
+    }
 
     log.debug("Submitting preview worker task", {
       event: "converter_preview_submit",
