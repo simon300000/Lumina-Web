@@ -1,0 +1,13486 @@
+{
+ "slots": [
+  "White",
+  "Red",
+  "Yellow",
+  "Deep Blue",
+  "Green",
+  "Black",
+  "  ",
+  "Mystery"
+ ],
+ "previews": {
+  "int keys": {
+   "dict": [
+    [
+     0,
+     [
+      250,
+      250,
+      250,
+      255
+     ]
+    ],
+    [
+     1,
+     "#ff0000"
+    ],
+    [
+     2,
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   ]
+  },
+  "str keys": {
+   "dict": [
+    [
+     "0",
+     [
+      250,
+      250,
+      250,
+      255
+     ]
+    ],
+    [
+     "1",
+     "FF0000"
+    ],
+    [
+     "2",
+     [
+      1.5,
+      2.5,
+      254.5,
+      128
+     ]
+    ]
+   ]
+  },
+  "name keys": {
+   "dict": [
+    [
+     "Red",
+     [
+      9,
+      9,
+      9
+     ]
+    ],
+    [
+     "Yellow",
+     "#12345"
+    ],
+    [
+     "Deep Blue",
+     [
+      1,
+      2
+     ]
+    ]
+   ]
+  },
+  "bad values": {
+   "dict": [
+    [
+     0,
+     [
+      256,
+      0,
+      0
+     ]
+    ],
+    [
+     1,
+     [
+      -1,
+      0,
+      0
+     ]
+    ],
+    [
+     2,
+     [
+      "nan",
+      1,
+      2
+     ]
+    ],
+    [
+     3,
+     [
+      {
+       "float": "inf"
+      },
+      1,
+      2
+     ]
+    ],
+    [
+     4,
+     "red"
+    ],
+    [
+     5,
+     [
+      true,
+      false,
+      3,
+      4,
+      5
+     ]
+    ]
+   ]
+  },
+  "both keys": {
+   "dict": [
+    [
+     1,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     "1",
+     [
+      2,
+      2,
+      2
+     ]
+    ],
+    [
+     "Red",
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   ]
+  },
+  "empty": {
+   "dict": []
+  },
+  "none": null
+ },
+ "resolve": [
+  {
+   "preview": "int keys",
+   "material_id": -1,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": -1,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": -1,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 0,
+   "color_conf": "six",
+   "result": [
+    0,
+    "White",
+    [
+     250,
+     250,
+     250,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 0,
+   "color_conf": "cmyw",
+   "result": [
+    0,
+    "White",
+    [
+     250,
+     250,
+     250,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 0,
+   "color_conf": "none",
+   "result": [
+    0,
+    "White",
+    [
+     250,
+     250,
+     250,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 1,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 1,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 1,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 2,
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     1,
+     2,
+     3,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 2,
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     1,
+     2,
+     3,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 2,
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     1,
+     2,
+     3,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 3,
+   "color_conf": "six",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 3,
+   "color_conf": "cmyw",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 3,
+   "color_conf": "none",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 4,
+   "color_conf": "six",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 4,
+   "color_conf": "cmyw",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 4,
+   "color_conf": "none",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 5,
+   "color_conf": "six",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 5,
+   "color_conf": "cmyw",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 5,
+   "color_conf": "none",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 6,
+   "color_conf": "six",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 6,
+   "color_conf": "cmyw",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 6,
+   "color_conf": "none",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 7,
+   "color_conf": "six",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 7,
+   "color_conf": "cmyw",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 7,
+   "color_conf": "none",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 8,
+   "color_conf": "six",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 8,
+   "color_conf": "cmyw",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 8,
+   "color_conf": "none",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": "2",
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     1,
+     2,
+     3,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": "2",
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     1,
+     2,
+     3,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": "2",
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     1,
+     2,
+     3,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": "x",
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": "x",
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": "x",
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": null,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": null,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": null,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "int keys",
+   "material_id": 1.9,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 1.9,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "int keys",
+   "material_id": 1.9,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": -1,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": -1,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": -1,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 0,
+   "color_conf": "six",
+   "result": [
+    0,
+    "White",
+    [
+     250,
+     250,
+     250,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 0,
+   "color_conf": "cmyw",
+   "result": [
+    0,
+    "White",
+    [
+     250,
+     250,
+     250,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 0,
+   "color_conf": "none",
+   "result": [
+    0,
+    "White",
+    [
+     250,
+     250,
+     250,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 1,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 1,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 1,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 2,
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     2,
+     2,
+     254,
+     128
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 2,
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     2,
+     2,
+     254,
+     128
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 2,
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     2,
+     2,
+     254,
+     128
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 3,
+   "color_conf": "six",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 3,
+   "color_conf": "cmyw",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 3,
+   "color_conf": "none",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 4,
+   "color_conf": "six",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 4,
+   "color_conf": "cmyw",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 4,
+   "color_conf": "none",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 5,
+   "color_conf": "six",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 5,
+   "color_conf": "cmyw",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 5,
+   "color_conf": "none",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 6,
+   "color_conf": "six",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 6,
+   "color_conf": "cmyw",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 6,
+   "color_conf": "none",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 7,
+   "color_conf": "six",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 7,
+   "color_conf": "cmyw",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 7,
+   "color_conf": "none",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 8,
+   "color_conf": "six",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 8,
+   "color_conf": "cmyw",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 8,
+   "color_conf": "none",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": "2",
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     2,
+     2,
+     254,
+     128
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": "2",
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     2,
+     2,
+     254,
+     128
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": "2",
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     2,
+     2,
+     254,
+     128
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": "x",
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": "x",
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": "x",
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": null,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": null,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": null,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "str keys",
+   "material_id": 1.9,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 1.9,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "str keys",
+   "material_id": 1.9,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     255,
+     0,
+     0,
+     255
+    ],
+    "preview_str",
+    [
+     "preview_int",
+     "preview_str"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": -1,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": -1,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": -1,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 0,
+   "color_conf": "six",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 0,
+   "color_conf": "cmyw",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 0,
+   "color_conf": "none",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 1,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     9,
+     9,
+     9,
+     255
+    ],
+    "preview_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 1,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     9,
+     9,
+     9,
+     255
+    ],
+    "preview_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 1,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     9,
+     9,
+     9,
+     255
+    ],
+    "preview_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 2,
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 2,
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 2,
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 3,
+   "color_conf": "six",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 3,
+   "color_conf": "cmyw",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 3,
+   "color_conf": "none",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 4,
+   "color_conf": "six",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 4,
+   "color_conf": "cmyw",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 4,
+   "color_conf": "none",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 5,
+   "color_conf": "six",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 5,
+   "color_conf": "cmyw",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 5,
+   "color_conf": "none",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 6,
+   "color_conf": "six",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 6,
+   "color_conf": "cmyw",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 6,
+   "color_conf": "none",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 7,
+   "color_conf": "six",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 7,
+   "color_conf": "cmyw",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 7,
+   "color_conf": "none",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 8,
+   "color_conf": "six",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 8,
+   "color_conf": "cmyw",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 8,
+   "color_conf": "none",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": "2",
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": "2",
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": "2",
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": "x",
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": "x",
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": "x",
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": null,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": null,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": null,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "name keys",
+   "material_id": 1.9,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     9,
+     9,
+     9,
+     255
+    ],
+    "preview_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 1.9,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     9,
+     9,
+     9,
+     255
+    ],
+    "preview_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "name keys",
+   "material_id": 1.9,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     9,
+     9,
+     9,
+     255
+    ],
+    "preview_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": -1,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": -1,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": -1,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 0,
+   "color_conf": "six",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 0,
+   "color_conf": "cmyw",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 0,
+   "color_conf": "none",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 1,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     220,
+     20,
+     60,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 1,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 1,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 2,
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 2,
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 2,
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 3,
+   "color_conf": "six",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 3,
+   "color_conf": "cmyw",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 3,
+   "color_conf": "none",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 4,
+   "color_conf": "six",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 4,
+   "color_conf": "cmyw",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 4,
+   "color_conf": "none",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 5,
+   "color_conf": "six",
+   "result": [
+    5,
+    "Black",
+    [
+     1,
+     0,
+     3,
+     4
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 5,
+   "color_conf": "cmyw",
+   "result": [
+    5,
+    "Black",
+    [
+     1,
+     0,
+     3,
+     4
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 5,
+   "color_conf": "none",
+   "result": [
+    5,
+    "Black",
+    [
+     1,
+     0,
+     3,
+     4
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 6,
+   "color_conf": "six",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 6,
+   "color_conf": "cmyw",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 6,
+   "color_conf": "none",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 7,
+   "color_conf": "six",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 7,
+   "color_conf": "cmyw",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 7,
+   "color_conf": "none",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 8,
+   "color_conf": "six",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 8,
+   "color_conf": "cmyw",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 8,
+   "color_conf": "none",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": "2",
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": "2",
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": "2",
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": "x",
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": "x",
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": "x",
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": null,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": null,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": null,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      6
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "bad values",
+   "material_id": 1.9,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     220,
+     20,
+     60,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 1.9,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "bad values",
+   "material_id": 1.9,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": -1,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": -1,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": -1,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 0,
+   "color_conf": "six",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 0,
+   "color_conf": "cmyw",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 0,
+   "color_conf": "none",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 1,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     1,
+     1,
+     1,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 1,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     1,
+     1,
+     1,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 1,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     1,
+     1,
+     1,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 2,
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 2,
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 2,
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 3,
+   "color_conf": "six",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 3,
+   "color_conf": "cmyw",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 3,
+   "color_conf": "none",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 4,
+   "color_conf": "six",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 4,
+   "color_conf": "cmyw",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 4,
+   "color_conf": "none",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 5,
+   "color_conf": "six",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 5,
+   "color_conf": "cmyw",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 5,
+   "color_conf": "none",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 6,
+   "color_conf": "six",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 6,
+   "color_conf": "cmyw",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 6,
+   "color_conf": "none",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 7,
+   "color_conf": "six",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 7,
+   "color_conf": "cmyw",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 7,
+   "color_conf": "none",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 8,
+   "color_conf": "six",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 8,
+   "color_conf": "cmyw",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 8,
+   "color_conf": "none",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": "2",
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": "2",
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": "2",
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": "x",
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": "x",
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": "x",
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": null,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": null,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": null,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      3
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      [
+       1
+      ]
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "both keys",
+   "material_id": 1.9,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     1,
+     1,
+     1,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 1.9,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     1,
+     1,
+     1,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "both keys",
+   "material_id": 1.9,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     1,
+     1,
+     1,
+     255
+    ],
+    "preview_int",
+    [
+     "preview_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": -1,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": -1,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": -1,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 0,
+   "color_conf": "six",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 0,
+   "color_conf": "cmyw",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 0,
+   "color_conf": "none",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 1,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     220,
+     20,
+     60,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 1,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 1,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 2,
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 2,
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 2,
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 3,
+   "color_conf": "six",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 3,
+   "color_conf": "cmyw",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 3,
+   "color_conf": "none",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 4,
+   "color_conf": "six",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 4,
+   "color_conf": "cmyw",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 4,
+   "color_conf": "none",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 5,
+   "color_conf": "six",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 5,
+   "color_conf": "cmyw",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 5,
+   "color_conf": "none",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 6,
+   "color_conf": "six",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 6,
+   "color_conf": "cmyw",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 6,
+   "color_conf": "none",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 7,
+   "color_conf": "six",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 7,
+   "color_conf": "cmyw",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 7,
+   "color_conf": "none",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 8,
+   "color_conf": "six",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 8,
+   "color_conf": "cmyw",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 8,
+   "color_conf": "none",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": "2",
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": "2",
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": "2",
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": "x",
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": "x",
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": "x",
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": null,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": null,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": null,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "empty",
+   "material_id": 1.9,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     220,
+     20,
+     60,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 1.9,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 1.9,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": -1,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": -1,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": -1,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 0,
+   "color_conf": "six",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 0,
+   "color_conf": "cmyw",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 0,
+   "color_conf": "none",
+   "result": [
+    0,
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 1,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     220,
+     20,
+     60,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 1,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 1,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 2,
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 2,
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 2,
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 3,
+   "color_conf": "six",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 3,
+   "color_conf": "cmyw",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 3,
+   "color_conf": "none",
+   "result": [
+    3,
+    "Deep Blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 4,
+   "color_conf": "six",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 4,
+   "color_conf": "cmyw",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 4,
+   "color_conf": "none",
+   "result": [
+    4,
+    "Green",
+    [
+     0,
+     174,
+     66,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 5,
+   "color_conf": "six",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 5,
+   "color_conf": "cmyw",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 5,
+   "color_conf": "none",
+   "result": [
+    5,
+    "Black",
+    [
+     0,
+     0,
+     0,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 6,
+   "color_conf": "six",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 6,
+   "color_conf": "cmyw",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 6,
+   "color_conf": "none",
+   "result": [
+    6,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      6
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 7,
+   "color_conf": "six",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 7,
+   "color_conf": "cmyw",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 7,
+   "color_conf": "none",
+   "result": [
+    7,
+    "Mystery",
+    null,
+    "unresolved_color",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "unresolved_color"
+     ],
+     [
+      "material_id",
+      7
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      [
+       "preview_int",
+       "preview_str",
+       "preview_name",
+       "color_conf_name",
+       "canonical_name"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 8,
+   "color_conf": "six",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 8,
+   "color_conf": "cmyw",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 8,
+   "color_conf": "none",
+   "result": [
+    8,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      8
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": "2",
+   "color_conf": "six",
+   "result": [
+    2,
+    "Yellow",
+    [
+     255,
+     230,
+     0,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": "2",
+   "color_conf": "cmyw",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": "2",
+   "color_conf": "none",
+   "result": [
+    2,
+    "Yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": "x",
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": "x",
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": "x",
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": null,
+   "color_conf": "six",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      6
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": null,
+   "color_conf": "cmyw",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      4
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": null,
+   "color_conf": "none",
+   "result": [
+    -1,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ],
+   "warning": {
+    "dict": [
+     [
+      "event",
+      "loop_material_preview_unresolved"
+     ],
+     [
+      "error_type",
+      "LoopMaterialResolutionError"
+     ],
+     [
+      "error_message",
+      "Loop material identity or preview color could not be resolved"
+     ],
+     [
+      "reason",
+      "invalid_material_id"
+     ],
+     [
+      "material_id",
+      -1
+     ],
+     [
+      "material_source",
+      "material_archive"
+     ],
+     [
+      "slot_count",
+      8
+     ],
+     [
+      "preview_color_count",
+      0
+     ],
+     [
+      "color_conf_preview_count",
+      0
+     ],
+     [
+      "available_material_ids",
+      []
+     ],
+     [
+      "resolution_attempts",
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "preview": "none",
+   "material_id": 1.9,
+   "color_conf": "six",
+   "result": [
+    1,
+    "Red",
+    [
+     220,
+     20,
+     60,
+     255
+    ],
+    "color_conf_int",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_int"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 1.9,
+   "color_conf": "cmyw",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "none",
+   "material_id": 1.9,
+   "color_conf": "none",
+   "result": [
+    1,
+    "Red",
+    [
+     193,
+     46,
+     31,
+     255
+    ],
+    "canonical_name",
+    [
+     "preview_int",
+     "preview_str",
+     "preview_name",
+     "color_conf_name",
+     "canonical_name"
+    ],
+    true
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 0,
+   "color_conf": "none",
+   "slot_names": null,
+   "result": [
+    0,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 0,
+   "color_conf": "none",
+   "slot_names": "abc",
+   "result": [
+    0,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ]
+  },
+  {
+   "preview": "empty",
+   "material_id": 0,
+   "color_conf": "none",
+   "slot_names": [],
+   "result": [
+    0,
+    null,
+    null,
+    "invalid_material_id",
+    [],
+    false
+   ]
+  }
+ ],
+ "normalized": [
+  [
+   "  Slot 3: deepBlue (Navy)  ",
+   "deep blue navy navy"
+  ],
+  [
+   "channel12-Red",
+   "red"
+  ],
+  [
+   "MATERIAL 1 : Cyan",
+   "cyan"
+  ],
+  [
+   "white",
+   "white"
+  ],
+  [
+   "Café",
+   "caf"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "a(b)(c)",
+   "a b c b c"
+  ],
+  [
+   "PLA-Matte Black",
+   "pla matte black"
+  ],
+  [
+   "x y z",
+   "x y z"
+  ],
+  [
+   "slot٣: Red",
+   "red"
+  ]
+ ],
+ "built": [
+  {
+   "palette": "hex wins",
+   "color_conf": "six",
+   "entries": [
+    [
+     "Red",
+     "PLA Basic",
+     "#00ff00",
+     null
+    ],
+    [
+     "Blue",
+     "PLA Basic",
+     "bad",
+     null
+    ]
+   ],
+   "result": [
+    [
+     "Red",
+     "Blue"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        0,
+        255,
+        0,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "hex wins",
+   "color_conf": "cmyw",
+   "entries": [
+    [
+     "Red",
+     "PLA Basic",
+     "#00ff00",
+     null
+    ],
+    [
+     "Blue",
+     "PLA Basic",
+     "bad",
+     null
+    ]
+   ],
+   "result": [
+    [
+     "Red",
+     "Blue"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        0,
+        255,
+        0,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "hex wins",
+   "color_conf": "bw",
+   "entries": [
+    [
+     "Red",
+     "PLA Basic",
+     "#00ff00",
+     null
+    ],
+    [
+     "Blue",
+     "PLA Basic",
+     "bad",
+     null
+    ]
+   ],
+   "result": [
+    [
+     "Red",
+     "Blue"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        0,
+        255,
+        0,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "hex wins",
+   "color_conf": "bare",
+   "entries": [
+    [
+     "Red",
+     "PLA Basic",
+     "#00ff00",
+     null
+    ],
+    [
+     "Blue",
+     "PLA Basic",
+     "bad",
+     null
+    ]
+   ],
+   "result": [
+    [
+     "Red",
+     "Blue"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        0,
+        255,
+        0,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "canonical",
+   "color_conf": "six",
+   "entries": [
+    [
+     "Blue",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Deep Blue",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Black",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Cyan",
+     "PLA Basic",
+     null,
+     "Sky"
+    ]
+   ],
+   "result": [
+    [
+     "Blue",
+     "Deep Blue",
+     "Black",
+     "Cyan"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        0,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        0,
+        134,
+        214,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "canonical",
+   "color_conf": "cmyw",
+   "entries": [
+    [
+     "Blue",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Deep Blue",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Black",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Cyan",
+     "PLA Basic",
+     null,
+     "Sky"
+    ]
+   ],
+   "result": [
+    [
+     "Blue",
+     "Deep Blue",
+     "Black",
+     "Cyan"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        0,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        0,
+        134,
+        214,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "canonical",
+   "color_conf": "bw",
+   "entries": [
+    [
+     "Blue",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Deep Blue",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Black",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Cyan",
+     "PLA Basic",
+     null,
+     "Sky"
+    ]
+   ],
+   "result": [
+    [
+     "Blue",
+     "Deep Blue",
+     "Black",
+     "Cyan"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        0,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        0,
+        134,
+        214,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "canonical",
+   "color_conf": "bare",
+   "entries": [
+    [
+     "Blue",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Deep Blue",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Black",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Cyan",
+     "PLA Basic",
+     null,
+     "Sky"
+    ]
+   ],
+   "result": [
+    [
+     "Blue",
+     "Deep Blue",
+     "Black",
+     "Cyan"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        41,
+        137,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        0,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        0,
+        134,
+        214,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "fuzzy",
+   "color_conf": "six",
+   "entries": [
+    [
+     "Bright yellow tone",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Magentaish",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Unknown",
+     "Green PLA",
+     null,
+     null
+    ],
+    [
+     "Totally",
+     "PLA Basic",
+     null,
+     "Light Cyan"
+    ],
+    [
+     "Nothing",
+     "PLA Basic",
+     null,
+     null
+    ]
+   ],
+   "result": [
+    [
+     "Bright yellow tone",
+     "Magentaish",
+     "Unknown",
+     "Totally",
+     "Nothing"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        255,
+        230,
+        0,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        220,
+        20,
+        60,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        174,
+        66,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        0,
+        100,
+        240,
+        255
+       ]
+      ],
+      [
+       4,
+       [
+        0,
+        174,
+        66,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "fuzzy",
+   "color_conf": "cmyw",
+   "entries": [
+    [
+     "Bright yellow tone",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Magentaish",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Unknown",
+     "Green PLA",
+     null,
+     null
+    ],
+    [
+     "Totally",
+     "PLA Basic",
+     null,
+     "Light Cyan"
+    ],
+    [
+     "Nothing",
+     "PLA Basic",
+     null,
+     null
+    ]
+   ],
+   "result": [
+    [
+     "Bright yellow tone",
+     "Magentaish",
+     "Unknown",
+     "Totally",
+     "Nothing"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        244,
+        238,
+        42,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        236,
+        0,
+        140,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        236,
+        0,
+        140,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        0,
+        134,
+        214,
+        255
+       ]
+      ],
+      [
+       4,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "fuzzy",
+   "color_conf": "bw",
+   "entries": [
+    [
+     "Bright yellow tone",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Magentaish",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Unknown",
+     "Green PLA",
+     null,
+     null
+    ],
+    [
+     "Totally",
+     "PLA Basic",
+     null,
+     "Light Cyan"
+    ],
+    [
+     "Nothing",
+     "PLA Basic",
+     null,
+     null
+    ]
+   ],
+   "result": [
+    [
+     "Bright yellow tone",
+     "Magentaish",
+     "Unknown",
+     "Totally",
+     "Nothing"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        0,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       4,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "fuzzy",
+   "color_conf": "bare",
+   "entries": [
+    [
+     "Bright yellow tone",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Magentaish",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Unknown",
+     "Green PLA",
+     null,
+     null
+    ],
+    [
+     "Totally",
+     "PLA Basic",
+     null,
+     "Light Cyan"
+    ],
+    [
+     "Nothing",
+     "PLA Basic",
+     null,
+     null
+    ]
+   ],
+   "result": [
+    [
+     "Bright yellow tone",
+     "Magentaish",
+     "Unknown",
+     "Totally",
+     "Nothing"
+    ],
+    {
+     "dict": [
+      [
+       0,
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      [
+       1,
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      [
+       2,
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      [
+       3,
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      [
+       4,
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "palette": "empty",
+   "color_conf": "six",
+   "entries": [],
+   "result": [
+    [],
+    {
+     "dict": []
+    }
+   ]
+  },
+  {
+   "palette": "empty",
+   "color_conf": "cmyw",
+   "entries": [],
+   "result": [
+    [],
+    {
+     "dict": []
+    }
+   ]
+  },
+  {
+   "palette": "empty",
+   "color_conf": "bw",
+   "entries": [],
+   "result": [
+    [],
+    {
+     "dict": []
+    }
+   ]
+  },
+  {
+   "palette": "empty",
+   "color_conf": "bare",
+   "entries": [],
+   "result": [
+    [],
+    {
+     "dict": []
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "palette",
+   "palette": [
+    [
+     "Red",
+     " PETG ",
+     null,
+     null
+    ],
+    [
+     "Blue",
+     "",
+     null,
+     null
+    ]
+   ],
+   "extensions": {
+    "dict": [
+     [
+      "native_material_type",
+      "PLA Matte"
+     ]
+    ]
+   },
+   "slot_names": [],
+   "result": {
+    "dict": [
+     [
+      "Red",
+      "PETG"
+     ],
+     [
+      "Blue",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "name": "native",
+   "palette": [],
+   "extensions": {
+    "dict": [
+     [
+      "source_kind",
+      "colordb_backed"
+     ],
+     [
+      "native_material_type",
+      " TPU "
+     ]
+    ]
+   },
+   "slot_names": [
+    "Red",
+    "Blue"
+   ],
+   "result": {
+    "dict": [
+     [
+      "Red",
+      "TPU"
+     ],
+     [
+      "Blue",
+      "TPU"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "standard",
+   "palette": [],
+   "extensions": {
+    "dict": []
+   },
+   "slot_names": [
+    "White",
+    "Red"
+   ],
+   "result": {
+    "dict": [
+     [
+      "White",
+      "PLA Basic"
+     ],
+     [
+      "Red",
+      "PLA Basic"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "standard with type",
+   "palette": [],
+   "extensions": {
+    "dict": [
+     [
+      "native_material_type",
+      "PETG"
+     ]
+    ]
+   },
+   "slot_names": [
+    "White"
+   ],
+   "result": {
+    "dict": [
+     [
+      "White",
+      "PETG"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "package",
+   "palette": [],
+   "extensions": {
+    "dict": [
+     [
+      "source_kind",
+      "predictive_package"
+     ]
+    ]
+   },
+   "slot_names": [
+    "A"
+   ],
+   "result": {
+    "dict": [
+     [
+      "A",
+      null
+     ]
+    ]
+   }
+  }
+ ],
+ "canonical": {
+  "dict": [
+   [
+    "white",
+    [
+     255,
+     255,
+     255,
+     255
+    ]
+   ],
+   [
+    "cyan",
+    [
+     0,
+     134,
+     214,
+     255
+    ]
+   ],
+   [
+    "magenta",
+    [
+     236,
+     0,
+     140,
+     255
+    ]
+   ],
+   [
+    "yellow",
+    [
+     244,
+     238,
+     42,
+     255
+    ]
+   ],
+   [
+    "black",
+    [
+     0,
+     0,
+     0,
+     255
+    ]
+   ],
+   [
+    "red",
+    [
+     193,
+     46,
+     31,
+     255
+    ]
+   ],
+   [
+    "deep blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ]
+   ],
+   [
+    "green",
+    [
+     0,
+     174,
+     66,
+     255
+    ]
+   ],
+   [
+    "blue",
+    [
+     10,
+     41,
+     137,
+     255
+    ]
+   ]
+  ]
+ }
+}
