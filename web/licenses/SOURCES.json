@@ -1,0 +1,185 @@
+{
+  "npm/@react-three__fiber@9.6.1/LICENSE": {
+    "source": "https://github.com/pmndrs/react-three-fiber tag v9.6.1 (2a528745e9aa7c9e6cca41e404b59d45cf0d0cc7); packages/fiber/package.json there has version 9.6.1. The npm package has no license file.",
+    "sha256": "9c35b5de7b7493a707fffe4eb23bd2f7f449153c1911f7c6eefb4e591fd5349a"
+  },
+  "third_party/Clipper2/LICENSE": {
+    "source": "third_party/Clipper2 at 21ebba05db8894f0c7217ad35ea518080f324946: LICENSE",
+    "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+  },
+  "third_party/earcut.hpp/LICENSE": {
+    "source": "https://github.com/mapbox/earcut.hpp at c68c8835ccff2b7532d31d8fa8dfcf398f629498 (the pinned submodule)",
+    "sha256": "828f2aed51b6526881a236758ec9b08cd69928fbfc70346d9d44a0b3a3444fe1"
+  },
+  "third_party/fatcat-metadata/COPYRIGHT.md": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: COPYRIGHT.md",
+    "sha256": "159b87a8df4873db622b7ed98486d697bbbd8bdbda45c748f02d19b62f2720f1"
+  },
+  "third_party/fatcat-metadata/LICENSE": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: LICENSE",
+    "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+  },
+  "third_party/fatcat-metadata/NOTICE.md": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: NOTICE.md",
+    "sha256": "0b43b46360ba2798f46cfe210860cc0e39d0710416e9fa58983be99b1dce107c"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/manifest.json": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/manifest.json",
+    "sha256": "30d1333c70d9bc4a9bd933aa82a1bff2f3621cc8b323ee4091497271c23a2f71"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/nlohmann-json/LICENSE.MIT": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/nlohmann-json/LICENSE.MIT",
+    "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/pybind11/LICENSE": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/pybind11/LICENSE",
+    "sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/slicer-profiles/anycubic-slicer-next/LICENSE.txt": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/slicer-profiles/anycubic-slicer-next/LICENSE.txt",
+    "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/slicer-profiles/bambu-studio/LICENSE": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/slicer-profiles/bambu-studio/LICENSE",
+    "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/slicer-profiles/elegooslicer/LICENSE.txt": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/slicer-profiles/elegooslicer/LICENSE.txt",
+    "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/slicer-profiles/flash-studio/LICENSE.txt": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/slicer-profiles/flash-studio/LICENSE.txt",
+    "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/slicer-profiles/orcaslicer/LICENSE.txt": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/slicer-profiles/orcaslicer/LICENSE.txt",
+    "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/slicer-profiles/prusaslicer/LICENSE": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/slicer-profiles/prusaslicer/LICENSE",
+    "sha256": "282751b8c98ee9e445346eb57a992c9ecbe25ed8dd554df046777313e19b10f9"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/slicer-profiles/qidi-studio/LICENSE": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/slicer-profiles/qidi-studio/LICENSE",
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/slicer-profiles/snapmaker-orca/LICENSE.txt": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/slicer-profiles/snapmaker-orca/LICENSE.txt",
+    "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+  },
+  "third_party/fatcat-metadata/licenses/third-party/tinyxml2/LICENSE.txt": {
+    "source": "third_party/fatcat-metadata at 08cf5302a73326df0748c15ae265127a4d295798: licenses/third-party/tinyxml2/LICENSE.txt",
+    "sha256": "9332252e9b9e46db8285d4a3f0bf25f139bf1dca6781b956d57f2302efca6432"
+  },
+  "third_party/geos/COPYING": {
+    "source": "third_party/geos at c389f532d25fe6228861d9b19339f9cb57ca4bdb: COPYING",
+    "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+  },
+  "third_party/geos/nlohmann-json-header.txt": {
+    "source": "third_party/geos at c389f532d25fe6228861d9b19339f9cb57ca4bdb: include/geos/vend/json.hpp (license comment)",
+    "sha256": "1a284e7eb62b30c152e0e051a8aac69582731c49c365fbc041c80e4801c506b3",
+    "source_sha256": "21e9d896a483be9b589767e3d3d2ba22b725ffbfd20c4a5b7497ea19805a78de"
+  },
+  "third_party/geos/ryu/LICENSE": {
+    "source": "third_party/geos at c389f532d25fe6228861d9b19339f9cb57ca4bdb: src/deps/ryu/LICENSE",
+    "sha256": "087edee322a9d2e527453ddc6731ccb4f015a36e55864b30715934f32a4879c1"
+  },
+  "third_party/geos/ryu/LICENSE-Apache2": {
+    "source": "third_party/geos at c389f532d25fe6228861d9b19339f9cb57ca4bdb: src/deps/ryu/LICENSE-Apache2",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "third_party/geos/ryu/LICENSE-Boost": {
+    "source": "third_party/geos at c389f532d25fe6228861d9b19339f9cb57ca4bdb: src/deps/ryu/LICENSE-Boost",
+    "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+  },
+  "third_party/neroued_3mf/LICENSE": {
+    "source": "third_party/neroued_3mf at 656f87c55caf742cef2e958a7fc5199cdba2c6f0: LICENSE",
+    "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+  },
+  "third_party/opencv4/COPYRIGHT": {
+    "source": "third_party/opencv4 at fe38fc608f6acb8b68953438a62305d8318f4fcd: COPYRIGHT",
+    "sha256": "854538f426422b0f989a5e5b7641e5943753d10ef29ea54901dcd36039e43f58"
+  },
+  "third_party/opencv4/LICENSE": {
+    "source": "third_party/opencv4 at fe38fc608f6acb8b68953438a62305d8318f4fcd: LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "third_party/opencv5/COPYRIGHT": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: COPYRIGHT",
+    "sha256": "5b8559278fabdb2d38e5251facf259e394f5dc2c604c5e91c1b3befb99ecbc11"
+  },
+  "third_party/opencv5/LICENSE": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "third_party/opencv5/Rubik_OFL.txt": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: modules/imgproc/fonts/Rubik_OFL.txt",
+    "sha256": "521fa3f83e0b1a4dc0163fff2d31445c6d38c103e47a19abc8f49b4f7b1818e4"
+  },
+  "third_party/opencv5/SoftFloat-COPYING.txt": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: modules/core/3rdparty/SoftFloat/COPYING.txt",
+    "sha256": "0c5b08365136da52639d777f1ebfc03988b0169d80655c90c59f1b3fa3e526a2"
+  },
+  "third_party/opencv5/carotene-header.txt": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: hal/carotene/include/carotene/functions.hpp (license comment)",
+    "sha256": "fb86be28d90bfef2fffcb86469f7c19962b7a367da9676a521cc1fc33f2996fc",
+    "source_sha256": "23e8d77b35922249c6754c78257209e17be317dbd1ae0d0da5d9bddf3ca0eb7a"
+  },
+  "third_party/opencv5/harfbuzz-COPYING": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: 3rdparty/harfbuzz/COPYING",
+    "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+  },
+  "third_party/opencv5/libjpeg-turbo-LICENSE.md": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: 3rdparty/libjpeg-turbo/LICENSE.md",
+    "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430"
+  },
+  "third_party/opencv5/libjpeg-turbo-README.ijg": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: 3rdparty/libjpeg-turbo/README.ijg",
+    "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+  },
+  "third_party/opencv5/libpng-LICENSE": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: 3rdparty/libpng/LICENSE",
+    "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+  },
+  "third_party/opencv5/libtiff-LICENSE.md": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: 3rdparty/libtiff/LICENSE.md",
+    "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade"
+  },
+  "third_party/opencv5/libwebp-COPYING": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: 3rdparty/libwebp/COPYING",
+    "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+  },
+  "third_party/opencv5/openjpeg-LICENSE": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: 3rdparty/openjpeg/LICENSE",
+    "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+  },
+  "third_party/opencv5/zlib-LICENSE": {
+    "source": "third_party/opencv5 at e4f78fbcf1a773fbed69e14500e8b734963eb585: 3rdparty/zlib/LICENSE",
+    "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+  },
+  "toolchain/emscripten-7.0.1/LICENSE": {
+    "source": "Emscripten 7.0.1 (emsdk): upstream/emscripten/LICENSE",
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+  },
+  "toolchain/emscripten-7.0.1/compiler-rt-LICENSE.TXT": {
+    "source": "Emscripten 7.0.1 (emsdk): upstream/emscripten/system/lib/compiler-rt/LICENSE.TXT",
+    "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+  },
+  "toolchain/emscripten-7.0.1/dlmalloc-header.txt": {
+    "source": "Emscripten 7.0.1 (emsdk): upstream/emscripten/system/lib/dlmalloc.c (license comment)",
+    "sha256": "46fdfb7382ff0119b2246609c343fafefef5521976f73d17cbcbb025432daecb",
+    "source_sha256": "175ef7cab6d59b858471ad8ba16ee8a2f0536ddf666742b5e044b187171695d6"
+  },
+  "toolchain/emscripten-7.0.1/libcxx-LICENSE.TXT": {
+    "source": "Emscripten 7.0.1 (emsdk): upstream/emscripten/system/lib/libcxx/LICENSE.TXT",
+    "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+  },
+  "toolchain/emscripten-7.0.1/libcxxabi-LICENSE.TXT": {
+    "source": "Emscripten 7.0.1 (emsdk): upstream/emscripten/system/lib/libcxxabi/LICENSE.TXT",
+    "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+  },
+  "toolchain/emscripten-7.0.1/musl-COPYRIGHT": {
+    "source": "Emscripten 7.0.1 (emsdk): upstream/emscripten/system/lib/libc/musl/COPYRIGHT",
+    "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+  }
+}
