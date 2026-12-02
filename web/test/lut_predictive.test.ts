@@ -112,11 +112,9 @@ it("has every reference case", () => {
   expect([...sources.keys()]).toEqual(expected.sources);
 });
 
-// Known difference, added after the results (coordinator's rule): a recipe file that is not UTF-8 raises a
-// JavaScript TypeError instead of Python's UnicodeDecodeError, until a shared decoder is in main. The API answers 422
-// for both. The strict tests of this source are skipped and do not pass; the reference data is unchanged.
-const KNOWN_DIFFERENCES = ["recipe_path_bad"];
-const strict = (expected.sources as string[]).filter((name) => !KNOWN_DIFFERENCES.includes(name));
+// The known difference of recipe_path_bad (a JavaScript TypeError for a recipe file that is not UTF-8) was removed
+// when lib/utf8.ts reached main: all sources are compared strictly again.
+const strict = expected.sources as string[];
 
 async function resolvedOutcomes(name: string): Promise<Outcome[]> {
   const metadata = sources.get(name)!;
@@ -150,21 +148,6 @@ it.each(strict.map((name) => [name]))("resolves the runtime of %s", async (name)
 
 it.each(strict.map((name) => [name]))("predicts recipe colours of %s", async (name) => {
   expect(await predictionOutcomes(name)).toEqual(wantedPredictions(name));
-});
-
-it.skip.each(KNOWN_DIFFERENCES.map((name) => [name]))("known differences: resolves and predicts with %s", async (name) => {
-  expect(await resolvedOutcomes(name)).toEqual(wantedResolved(name));
-  expect(await predictionOutcomes(name)).toEqual(wantedPredictions(name));
-});
-
-it.each(KNOWN_DIFFERENCES.map((name) => [name]))("differs with %s only by the class of the decoding error", async (name) => {
-  for (const [actual, wanted] of [
-    ...(await resolvedOutcomes(name)).map((item, i) => [item, wantedResolved(name)[i]] as const),
-    ...(await predictionOutcomes(name)).map((item, i) => [item, wantedPredictions(name)[i]] as const),
-  ]) {
-    if ("error" in wanted! && wanted.error[0] === "UnicodeDecodeError") expect("error" in actual).toBe(true);
-    else expect(actual).toEqual(wanted);
-  }
 });
 
 it("selects modes", async () => {

@@ -40,8 +40,11 @@ function sortPostprocessor(bufferItems: GltfBufferItems, tree: GltfTree): void {
 
 describe("trimesh GLB export", () => {
   test.each(cases.map((item) => [item.name, item] as const))("%s", (_name, item) => {
-    const scene = new Scene();
+    let scene = new Scene();
+    Object.assign(scene.metadata, item.metadata ?? {});
     for (const spec of item.geometry) scene.addGeometry(mesh(spec), spec.geom, spec.node);
+    // A copy must export the same bytes.
+    if (item.metadata) scene = scene.copy();
     const options = item.postprocessor === "sort" ? { bufferPostprocessor: sortPostprocessor } : {};
     if (item.error) {
       expect(() => exportSceneGlb(scene, options)).toThrow(item.error);

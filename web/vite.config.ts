@@ -4,13 +4,15 @@
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import upstream from "../upstream/frontend/vite.config";
+import { licenseCollectorPlugin } from "./licenses-plugin";
 import { REPO_DIR, computeEntryPlugin, entryPlugin, sitePlugin } from "./vite-plugins";
 import { overridesPlugin } from "./vite-overrides";
 
 export default defineConfig({
   ...upstream,
   root: join(REPO_DIR, "upstream/frontend"),
-  plugins: [entryPlugin(), computeEntryPlugin(), overridesPlugin(), ...(upstream.plugins as Plugin[]), sitePlugin()],
+  plugins: [entryPlugin(), computeEntryPlugin(), overridesPlugin(), ...(upstream.plugins as Plugin[]),
+    licenseCollectorPlugin(), sitePlugin()],
   define: {
     ...upstream.define,
     __LUMINA_E2E__: JSON.stringify(process.env.LUMINA_E2E === "1"),
@@ -26,7 +28,7 @@ export default defineConfig({
   },
   worker: {
     format: "es",
-    plugins: () => [computeEntryPlugin()],
+    plugins: () => [computeEntryPlugin(), licenseCollectorPlugin()],
     // Do not move tiny shared modules into the entry of the compute Workers.
     rollupOptions: { output: { experimentalMinChunkSize: 0 } },
   },

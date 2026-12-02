@@ -281,6 +281,29 @@ export class Trimesh {
     }
     return (this.cachedBounds = [...minimum, ...maximum] as unknown as Bounds);
   }
+
+  /**
+   * `mesh.copy()`: a deep copy of the metadata and a copy of the visual. Export part ranges are not
+   * copied, as in Python. The arrays of a shared mesh are immutable here, so unlike trimesh they are
+   * not duplicated.
+   */
+  copy(): Trimesh {
+    const result = new Trimesh(this.vertices, this.faces, copyMetadataValue(this.metadata) as Record<string, unknown>);
+    result.visual = this.visual.copy(result);
+    return result;
+  }
+}
+
+/** `copy.deepcopy` for metadata: containers are copied, other objects (such as PyFloat) are kept. */
+function copyMetadataValue(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(copyMetadataValue);
+  if (ArrayBuffer.isView(value)) return structuredClone(value);
+  if (value instanceof Map) return new Map([...value].map(([key, item]) => [key, copyMetadataValue(item)]));
+  if (value instanceof Set) return new Set([...value].map(copyMetadataValue));
+  if (typeof value === "object" && value !== null && Object.getPrototypeOf(value) === Object.prototype) {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, copyMetadataValue(item)]));
+  }
+  return value;
 }
 
 /**
@@ -317,6 +340,23 @@ export function uniqueName(start: string | null, contains: { has(name: string): 
 export class Scene {
   readonly geometry = new Map<string, Trimesh>();
   readonly nodes = new Map<string, string>();
+  /**
+   * `scene.metadata`, such as `layered_coordinate_domain`. The GLB export writes it to `scenes[0].extras`
+   * (keys that start with "_" are left out; `gltf_extensions` becomes the file's `extensions`).
+   */
+  readonly metadata: Record<string, unknown> = {};
+
+  /**
+   * `scene.copy()`: copies of the meshes under the same names, the same nodes, and a shallow copy of the
+   * metadata (`dict.copy()`, so nested values are shared).
+   */
+  copy(): Scene {
+    const result = new Scene();
+    for (const [name, mesh] of this.geometry) result.geometry.set(name, mesh.copy());
+    for (const [node, name] of this.nodes) result.nodes.set(node, name);
+    Object.assign(result.metadata, this.metadata);
+    return result;
+  }
 
   /**
    * `scene.add_geometry(mesh, node_name, geom_name)` without transforms. The geometry name is `geomName`,

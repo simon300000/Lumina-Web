@@ -16,9 +16,9 @@
  *   never use the legacy parser: the task would then return 200 with "fallback". After the file is back, later
  *   tasks work on every Worker of the pool.
  *
- * Known unresolved, not passed (the engine's Worker pool, reported to shell): after such a failure, one later
- * task sometimes fails as well. Seen in Firefox for both thread cases, and in WebKit for "svg-core.js changed"
- * and the changed thread script. These cases are marked fixme in those browsers.
+ * Before main 5e0e9d43, after such a failure one later task could fail as well (in Firefox for both thread
+ * cases, in WebKit for "svg-core.js changed" and the changed thread script). Those cases were marked fixme until
+ * shell's fix was merged.
  */
 import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -43,8 +43,6 @@ async function expectLoadError(response: { status: number; text: string }): Prom
   expect(response.status, response.text).toBe(503);
   expect(JSON.parse(response.text)).toMatchObject({ detail: { code: "resource_load_failed" } });
 }
-
-const UNRESOLVED = "known unresolved (shell): after a load failure, a later task can fail as well";
 
 // Each path has more than 128 points, so svg-core uses threads by its default rule.
 const FAST = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${Array.from(
@@ -214,8 +212,7 @@ const runNative = (page: Page, threads: number) =>
 
 for (const file of ["svg-core.js", "svg-core.wasm"]) {
   for (const problem of ["missing", "changed"] as const) {
-    test(`a file that cannot be loaded is a load error: ${file} ${problem}`, async ({ page, site, browserName }) => {
-      test.fixme(browserName === "webkit" && file === "svg-core.js" && problem === "changed", UNRESOLVED);
+    test(`a file that cannot be loaded is a load error: ${file} ${problem}`, async ({ page, site }) => {
       test.setTimeout(120_000);
       expect(await runNative(page, 4)).toMatchObject({ status: 200, text: '{"result":"native"}' });
       // Load the page again so that no Worker has the module.
@@ -233,8 +230,7 @@ for (const file of ["svg-core.js", "svg-core.wasm"]) {
 }
 
 for (const problem of ["missing", "changed"] as const) {
-  test(`a thread whose script cannot be loaded is an internal error: ${problem}`, async ({ page, site, browserName }) => {
-    test.fixme(browserName === "firefox" || (browserName === "webkit" && problem === "changed"), UNRESOLVED);
+  test(`a thread whose script cannot be loaded is an internal error: ${problem}`, async ({ page, site }) => {
     test.setTimeout(120_000);
     // This Worker now has the script, but it has not started any threads. The next task uses the same Worker.
     expect(await runNative(page, 1)).toMatchObject({ status: 200, text: '{"result":"native"}' });

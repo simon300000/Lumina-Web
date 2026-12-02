@@ -6,6 +6,7 @@ import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, type Plugin, type Rollup } from "vite";
 import { STATIC_DATA } from "./static-data";
+import { buildLicensePage, licenseCollectorPlugin, resetLicenseCollection, writeLicensePage } from "./licenses-plugin";
 import type { AppManifest } from "./src/sw/manifest";
 
 export const WEB_DIR = dirname(fileURLToPath(import.meta.url));
@@ -14,7 +15,8 @@ const UPSTREAM_DIR = join(REPO_DIR, "upstream");
 const WASM_DIR = join(REPO_DIR, "build/wasm");
 /** Small modules for the browser tests. Version 2 is used to test updates. */
 const E2E_WASM_DIR = join(REPO_DIR, "tests/e2e/wasm", process.env.LUMINA_E2E_VERSION === "2" ? "v2" : "v1");
-const WASM_EXTENSIONS = [".js", ".wasm", ".data"];
+// `.bin`: the data pack of fatcat (build/wasm/fatcat/fatcat-data.bin).
+const WASM_EXTENSIONS = [".js", ".wasm", ".data", ".bin"];
 /**
  * Modules that are only downloaded when they are first used: decoders for rare image formats. All other modules
  * are downloaded with the site, so that the usual functions work offline.
@@ -114,6 +116,7 @@ async function buildServiceWorker(manifest: AppManifest | null): Promise<string>
     logLevel: "warn",
     root: WEB_DIR,
     publicDir: false,
+    plugins: [licenseCollectorPlugin()],
     define: { __APP_MANIFEST__: JSON.stringify(manifest) },
     build: {
       write: false,
@@ -213,9 +216,22 @@ export function sitePlugin(): Plugin {
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
     },
+    buildStart() {
+      // Workers are built during this build, so their packages are collected after this.
+      resetLicenseCollection();
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname);
+        if (path.startsWith("/licenses/")) {
+          const name = path === "/licenses/" ? "index.html" : path.slice("/licenses/".length);
+          const file = buildLicensePage(false).files.get(name);
+          if (!file) return sendNotFound(res);
+          res.setHeader("Content-Type", name.endsWith(".html") ? "text/html; charset=utf-8"
+            : name.endsWith(".pdf") ? "application/pdf" : "text/plain; charset=utf-8");
+          res.end(file);
+          return;
+        }
         if (path === "/sw.js") {
           buildServiceWorker(null).then((code) => {
             res.setHeader("Content-Type", "text/javascript");
@@ -255,6 +271,9 @@ export function sitePlugin(): Plugin {
       for (const [base, { id, copies }] of groups) {
         if (contentVersion(copies) !== id) throw new Error(`${base}: the copied files do not match their version`);
       }
+      // The service worker is built last, so collect its packages with a first build.
+      await buildServiceWorker(null);
+      writeLicensePage(outDir);
       const onDemand = new Set([...published].filter(([, file]) => file.onDemand).map(([url]) => url));
       const files: AppManifest["files"] = {};
       for (const file of listFiles(outDir)) {
@@ -266,7 +285,7 @@ export function sitePlugin(): Plugin {
           // Code must be available offline as one version. Large public resources and on-demand modules are
           // cached when they are first used.
           precache: !onDemand.has(`/${name}`) &&
-            (/\.(html|js|mjs|css|wasm)$/.test(name) || name.startsWith("data/") || name === "favicon.ico"),
+            (/\.(html|js|mjs|css|wasm)$/.test(name) || /^(data|licenses)\//.test(name) || name === "favicon.ico"),
         };
       }
       const manifest: AppManifest = {
