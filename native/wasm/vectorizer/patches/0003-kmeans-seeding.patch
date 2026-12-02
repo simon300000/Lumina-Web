@@ -1,0 +1,29 @@
+--- a/modules/core/src/kmeans.cpp
++++ b/modules/core/src/kmeans.cpp
+@@ -75,7 +75,25 @@
+         const int end = range.end;
+         const int dims = data.cols;
+ 
+-        for (int i = begin; i<end; i++)
++        int i = begin;
++#if CV_SIMD128
++        // Lumina-Web: the loop below for 3 dimensions, with four points at a time.
++        if (dims == 3 && data.isContinuous())
++        {
++            const float *center = data.ptr<float>(ci);
++            const v_float32x4 c0 = v_setall_f32(center[0]), c1 = v_setall_f32(center[1]), c2 = v_setall_f32(center[2]);
++            for (; i <= end - 4; i += 4)
++            {
++                v_float32x4 t0, t1, t2;
++                v_load_deinterleave(data.ptr<float>(i), t0, t1, t2);
++                t0 = v_sub(t0, c0); t1 = v_sub(t1, c1); t2 = v_sub(t2, c2);
++                const v_float32x4 d = v_muladd(t2, t2, v_muladd(t1, t1, v_mul(t0, t0)));
++                const v_float32x4 old = v_load(dist + i);
++                v_store(tdist2 + i, v_select(v_lt(old, d), old, d));
++            }
++        }
++#endif
++        for (; i<end; i++)
+         {
+             tdist2[i] = std::min(hal::normL2Sqr_(data.ptr<float>(i), data.ptr<float>(ci), dims), dist[i]);
+         }

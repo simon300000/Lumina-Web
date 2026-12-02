@@ -83,7 +83,7 @@ function transformMesh(mesh: Trimesh, mirrorX: boolean, dx: number, dy: number):
     }
   }
   const result = new Trimesh(vertices, faces, mesh.metadata);
-  result.visual.copyFrom(mesh.visual);
+  result.visual = mesh.visual.copy(result);
   copyMeshExportPartRanges(mesh, result);
   return result;
 }

@@ -143,7 +143,8 @@ function decodeBase64(text: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(text), (char) => char.charCodeAt(0));
 }
 
-function cleanAndVerifyPrintPhoto(value: string): string {
+/** `_clean_and_verify_print_photo` (exported for the tests). */
+export function cleanAndVerifyPrintPhoto(value: string): string {
   const unreadable = () => new ValueError("Could not read this print photo. Use JPG, PNG or WebP.");
   const comma = value.indexOf(",");
   const cleaned = value.startsWith("data:image/") && comma >= 0 ? value.slice(comma + 1) : value;

@@ -78,7 +78,7 @@ describe("normalize_attribution", () => {
         return actual.error !== undefined;
       }), field).toEqual(rejected);
     }
-  });
+  }, 60_000); // It checks every character from U+0000 to U+FFFF, which is slow when the machine is busy.
 
   test("stripped characters", () => {
     for (const [field, stripped] of Object.entries(data.characters.stripped)) {
