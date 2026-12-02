@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_analysis_replacements.py",
+ "source": "tests/fixtures/common/svg/basic_shapes.svg; LUT tests/fixtures/common/luts/rybw4.npy (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 708719,
+   "sha256": "e35b86c501dbd6d0b46afb482fe3d07073b9de23e77b50d1e076d7325f900677"
+  }
+ }
+}

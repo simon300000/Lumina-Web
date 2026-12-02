@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_analysis_holes.py",
+ "source": "SVG files of tests/fixtures/common/svg; LUT tests/fixtures/common/luts/rybw4.npy (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 300103,
+   "sha256": "5dc29a3711c96e673a1f3cf89fa5a5541417fae831f719a5db6b7039fc3ac0fc"
+  }
+ }
+}
