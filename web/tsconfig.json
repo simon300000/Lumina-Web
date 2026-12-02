@@ -34,6 +34,7 @@
     "../tests/e2e"
   ],
   "exclude": [
-    "vite.config.ts"
+    "vite.config.ts",
+    "src/overrides"
   ]
 }

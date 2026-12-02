@@ -8,10 +8,19 @@ import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { getEngineId, newTempPath, openFileWriter, writeFile } from "../../engine/storage";
 import { fileRegistry, sessionStore, workerPool } from "../dependencies";
+import { setEnv } from "../environ";
+import { createE2eCommunityRouter } from "./e2e_community";
 
 /** A function, so that the normal build can remove these routes. */
 export function createE2eRouter(): APIRouter {
   const router = new APIRouter("/api/e2e");
+  router.include(createE2eCommunityRouter());
+
+  /** Set environment values in this engine, such as the address of a mock server. */
+  router.put("/env", { body: t.dict(t.str().nullable()) }, ({ body }) => {
+    for (const [name, value] of Object.entries(body)) setEnv(name, value);
+    return { ok: true };
+  });
 
   router.post("/upload", {
     query: { scale: t.int().ge(1) },
