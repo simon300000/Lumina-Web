@@ -1,0 +1,22 @@
+{
+ "about": "How the web port of core/colorchecker_adapter.py (ColorCheckerUnavailableError, ColorCheckerCalibrationError, decode_colorchecker_file) and core/colorchecker/image_io.py (RAW_EXTENSIONS, image_to_uint8_display, encode_jpeg_bytes and the decoding they use) is compared with upstream ec3df716 in the arm64 oracle (Pillow 13.0.0, pillow-heif 1.9.0, opencv-python 5.1.0.95, rawpy 0.28.0, numpy 2.5.5). Written and committed before the references and the code.",
+ "scope": "Only what api/preview_resources needs through ColorCheckerPorts. Not ported: decode_colorchecker_upload, the data URL and PNG functions, and the rest of core/colorchecker (detection, pipeline, reference, calibration). They are not imported by these functions.",
+ "E": [
+  "RAW_EXTENSIONS and STANDARD_IMAGE_EXTENSIONS as sets",
+  "looks_like_raw_input(mime_type, file_name) for every case",
+  "decode_colorchecker_file: dtype, shape and SHA-256 of image_bgr, and source_type",
+  "decode_colorchecker_file: error class (ColorCheckerCalibrationError, or another class that passes through) and message",
+  "which path decodes the file: Pillow, the cv2.imread fallback, the RAW decoder, or the RAW decoder after the standard decoders failed",
+  "image_to_uint8_display: dtype, shape and every value, also for negative values, values above 255, NaN and infinities of float input",
+  "encode_jpeg_bytes: the bytes, for quality 95 and one other quality; and the error for an image cv2.imencode refuses"
+ ],
+ "pixels": {
+  "standard": "Decoded through the shared Pillow port (openImageAsync with the extension of the path, exif_transpose, convert RGB). Every value equal; HEIC follows the HEIF rule of tests/fixtures/heicraw/rules.json (lossy: max channel difference 1, at most 0.5% of channels changed).",
+  "cv2_fallback": "cv2.imread(path, IMREAD_COLOR) through the OpenCV WASM imdecode on the bytes of the file. Every value equal.",
+  "raw": "rawpy postprocess (camera white balance, no auto bright, 8 bits, sRGB, AHD), then cv2.cvtColor RGB2BGR and the unsharp mask (GaussianBlur sigma 1.1, addWeighted 1.32 / -0.32). Every value equal. If a value differs, look at the GaussianBlur and addWeighted rounding in the WASM build first and report; no tolerance is added without approval."
+ },
+ "jpeg": "Bytes equal. If they are not, report the first differing offset and whether the decoded pixels are equal; no tolerance is added without approval.",
+ "known_differences": {
+  "ColorCheckerUnavailableError": "Upstream raises it only when `import core.colorchecker` fails. The web port has no such import; a WASM module that cannot be downloaded is a ResourceLoadError (API 503 resource_load_failed), as everywhere else. The class exists for the ports and is never raised."
+ }
+}

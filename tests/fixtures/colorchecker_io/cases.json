@@ -1,0 +1,1516 @@
+{
+ "generator": "tools/oracle/gen_colorchecker_io.py",
+ "inputs": {
+  "cmyk.jpg": "23703eaa5d1104f42067973279f19a529922894c3662d901fc8089479c342904",
+  "empty.jpg": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exif6.jpg": "6e30c204c51304359ff6062011a75c1dc8b2594c70a2c65dcabb11ccf60a0f5e",
+  "garbage.png": "7f3ba41c2f764a5174db2743ef4c994389b3c9fba6d8b1e61bf63473f98867e9",
+  "gray16.png": "4e39b376ea36293e80342cb862cc72f84b95b11c1aec41855cdae16e0011507a",
+  "image.bmp": "725fb44562fe4aa338624ed204fbe8178b9440a8c2d888e60f5efe7fe99413ae",
+  "image.gif": "10e4c35b2ef3d2e7ee884b6c3ccec88ab86e93e7a63f81b823d76fef56bf2cfa",
+  "image.tif": "c3ad98397a4fd52a39b7a5fd8757a3ce5cba0a1870f7f9fb8c91de002383179f",
+  "image.webp": "4207aa11371628a8b7561f31a148998ab80c118271ce39b13840cf531c3aaa28",
+  "la.png": "3bf53b91a7736bc5dacbdaf93f84082cf8a6c8bf897fdc9581035c72a731473e",
+  "palette.png": "d853bead647882bd080d099e279133c343708f0bdb41e9272d07eef04af5886c",
+  "photo.jpg": "330a73e7d8cd1caa12038571a2ace866c1f3c8458f33f1444d681dcfd7a698c6",
+  "radiance.hdr": "cd56e030e77408b0246b3f1c847b05b19d9297d1331ef0eb3622dbe8e3979b10",
+  "radiance.png": "cd56e030e77408b0246b3f1c847b05b19d9297d1331ef0eb3622dbe8e3979b10",
+  "rgb.png": "fe361e3e743a7a89842c8e1a906a7f08fbce375f4f064173384c4f7faa711473",
+  "rgba.png": "b84e6c1de0d00f083bae347f8ac2afe0e1f9e14168ffe362dc0e5e51152a83f6",
+  "truncated.jpg": "9a543c2fc58284b2dfee1c62519bfef2120687925ec141fc1ef8b779781817ed"
+ },
+ "raw_extensions": [
+  ".3fr",
+  ".arw",
+  ".cr2",
+  ".cr3",
+  ".dng",
+  ".erf",
+  ".kdc",
+  ".mdc",
+  ".mos",
+  ".mrw",
+  ".nef",
+  ".nrw",
+  ".orf",
+  ".pef",
+  ".raf",
+  ".raw",
+  ".rw2",
+  ".rwl",
+  ".sr2",
+  ".srf",
+  ".srw",
+  ".x3f"
+ ],
+ "standard_extensions": [
+  ".bmp",
+  ".heic",
+  ".heif",
+  ".jpeg",
+  ".jpg",
+  ".png",
+  ".tif",
+  ".tiff",
+  ".webp"
+ ],
+ "errors": {
+  "ColorCheckerUnavailableError": [
+   "RuntimeError",
+   "Exception",
+   "BaseException",
+   "object"
+  ],
+  "ColorCheckerCalibrationError": [
+   "RuntimeError",
+   "Exception",
+   "BaseException",
+   "object"
+  ]
+ },
+ "decode": [
+  {
+   "file": "colorchecker_io/files/rgb.png",
+   "file_name": "rgb.png",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     17,
+     23,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "3a8dfdff45aac36d6904ee05b4fa6dea4e7521c8b9b4105edb03368c3697ba44",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/rgba.png",
+   "file_name": "rgba.png",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     9,
+     11,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "7b15b666cff184a3744dfe1c3ea317ab1372c9bb6d2604e55505de9477bc0f24",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/palette.png",
+   "file_name": "palette.png",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     17,
+     23,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c4ba881b6025bd4d171fa59ddfcb497112322fe52589a6c965c53695ada1ef9f",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/gray16.png",
+   "file_name": "gray16.png",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     8,
+     10,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "44f2cc6504aace7ce9b46cf57a6d03bc9f4471bbd40c0efb205c9f5cea569343",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/la.png",
+   "file_name": "la.png",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     8,
+     10,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "16639db050ef7ef8f88201fbcf71ca410a1e5a87653cca21bae9b35971a90ca6",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/photo.jpg",
+   "file_name": "photo.jpg",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     17,
+     23,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "5deb09f8b617a5fa59c5a5eb1b5c56288befefa03a7ef4abc57aecf9c921007d",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/exif6.jpg",
+   "file_name": "exif6.jpg",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     23,
+     17,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "44767d970e576505f09e450a5231453f8b5f9c36eb40ca135866c705bffdf12f",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/cmyk.jpg",
+   "file_name": "cmyk.jpg",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     17,
+     23,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "fb84d0a199eeef255b454c1777764709a88d8c14ca88c6b40b5e25b12cee2f2d",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/image.bmp",
+   "file_name": "image.bmp",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     17,
+     23,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "3a8dfdff45aac36d6904ee05b4fa6dea4e7521c8b9b4105edb03368c3697ba44",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/image.gif",
+   "file_name": "image.gif",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "error": "ColorCheckerCalibrationError",
+    "message": "RAW 图片解码失败：b'Unsupported file format or not RAW file'"
+   },
+   "calls": [
+    "raw"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/image.tif",
+   "file_name": "image.tif",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     17,
+     23,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "3a8dfdff45aac36d6904ee05b4fa6dea4e7521c8b9b4105edb03368c3697ba44",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/image.webp",
+   "file_name": "image.webp",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     17,
+     23,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "3a8dfdff45aac36d6904ee05b4fa6dea4e7521c8b9b4105edb03368c3697ba44",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "colorchecker_io/files/empty.jpg",
+   "file_name": "empty.jpg",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "error": "ColorCheckerCalibrationError",
+    "message": "当前文件无法解码。支持常规图片，以及 DNG、NEF、CR2、CR3、ARW、RAF、ORF、RW2、PEF、SRW、RAW 等格式。"
+   },
+   "calls": [
+    "standard:none",
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "colorchecker_io/files/garbage.png",
+   "file_name": "garbage.png",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "error": "ColorCheckerCalibrationError",
+    "message": "当前文件无法解码。支持常规图片，以及 DNG、NEF、CR2、CR3、ARW、RAF、ORF、RW2、PEF、SRW、RAW 等格式。"
+   },
+   "calls": [
+    "standard:none",
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "colorchecker_io/files/truncated.jpg",
+   "file_name": "truncated.jpg",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     17,
+     23,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "7511b267246519f99d1f25b675194daa97aec147c55455ee46044ccc7cb3be91",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "colorchecker_io/files/radiance.hdr",
+   "file_name": "radiance.hdr",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "error": "ColorCheckerCalibrationError",
+    "message": "RAW 图片解码失败：b'Unsupported file format or not RAW file'"
+   },
+   "calls": [
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "colorchecker_io/files/radiance.png",
+   "file_name": "radiance.png",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     6,
+     7,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "93fb2a517a2bf1cb00e04267b2c9cca5ec47f9811c8e9bad50a9b53988ab57be",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "heicraw/heif/brand_mif1.heic",
+   "file_name": "photo.heic",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     64,
+     96,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "af9e74e899a08690de3c8dec344a3895ce0e50ac8eb3b86d3259052c4f82ea8e",
+    "source_type": "standard"
+   },
+   "calls": [
+    "standard:image"
+   ],
+   "pillow_opens": true
+  },
+  {
+   "file": "heicraw/raw/bayer_rggb.dng",
+   "file_name": "chart.dng",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e9fadf508345a25a2c377a78b962d5d93b5c131c2ff8c8b6c42f2ce82306e88c",
+    "source_type": "raw"
+   },
+   "calls": [
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "heicraw/raw/bayer_rggb.dng",
+   "file_name": "CHART.NEF",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e9fadf508345a25a2c377a78b962d5d93b5c131c2ff8c8b6c42f2ce82306e88c",
+    "source_type": "raw"
+   },
+   "calls": [
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "heicraw/raw/bayer_rggb.dng",
+   "file_name": "chart",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e9fadf508345a25a2c377a78b962d5d93b5c131c2ff8c8b6c42f2ce82306e88c",
+    "source_type": "raw"
+   },
+   "calls": [
+    "standard:none",
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "heicraw/raw/bayer_rggb.dng",
+   "file_name": "chart",
+   "mime_type": "image/x-adobe-dng",
+   "result": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e9fadf508345a25a2c377a78b962d5d93b5c131c2ff8c8b6c42f2ce82306e88c",
+    "source_type": "raw"
+   },
+   "calls": [
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "heicraw/raw/bayer_rggb.dng",
+   "file_name": "chart.png",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e9fadf508345a25a2c377a78b962d5d93b5c131c2ff8c8b6c42f2ce82306e88c",
+    "source_type": "raw"
+   },
+   "calls": [
+    "standard:none",
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "heicraw/raw/bad_garbage.dng",
+   "file_name": "bad.dng",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "error": "ColorCheckerCalibrationError",
+    "message": "RAW 图片解码失败：b'Unsupported file format or not RAW file'"
+   },
+   "calls": [
+    "raw"
+   ],
+   "pillow_opens": false
+  },
+  {
+   "file": "heicraw/raw/bad_empty.dng",
+   "file_name": "empty.dng",
+   "mime_type": "application/octet-stream",
+   "result": {
+    "error": "ColorCheckerCalibrationError",
+    "message": "RAW 图片解码失败：b'Input/output error'"
+   },
+   "calls": [
+    "raw"
+   ],
+   "pillow_opens": false
+  }
+ ],
+ "display": {
+  "uint8": {
+   "input": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "values": [
+     15,
+     204,
+     109,
+     130,
+     10,
+     159,
+     109,
+     226,
+     217,
+     184,
+     40,
+     245,
+     154,
+     227,
+     5,
+     61,
+     22,
+     63,
+     20,
+     236,
+     65,
+     119,
+     171,
+     173,
+     86,
+     92,
+     111,
+     182,
+     221,
+     118,
+     35,
+     65,
+     54,
+     82,
+     159,
+     115
+    ],
+    "nonfinite": null
+   },
+   "output": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "values": [
+     15,
+     204,
+     109,
+     130,
+     10,
+     159,
+     109,
+     226,
+     217,
+     184,
+     40,
+     245,
+     154,
+     227,
+     5,
+     61,
+     22,
+     63,
+     20,
+     236,
+     65,
+     119,
+     171,
+     173,
+     86,
+     92,
+     111,
+     182,
+     221,
+     118,
+     35,
+     65,
+     54,
+     82,
+     159,
+     115
+    ],
+    "same_object": true
+   }
+  },
+  "uint16": {
+   "input": {
+    "dtype": "uint16",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "values": [
+     61198,
+     2406,
+     53030,
+     40962,
+     9895,
+     52722,
+     28583,
+     51311,
+     30886,
+     5838,
+     14886,
+     13068,
+     16722,
+     30627,
+     16047,
+     33270,
+     56752,
+     33212,
+     19337,
+     22463,
+     23976,
+     19139,
+     403,
+     22549,
+     63358,
+     64130,
+     23021,
+     12079,
+     31161,
+     3940,
+     32,
+     63004,
+     3649,
+     53957,
+     65515,
+     30034
+    ],
+    "nonfinite": null
+   },
+   "output": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "values": [
+     239,
+     9,
+     207,
+     160,
+     38,
+     205,
+     111,
+     200,
+     120,
+     22,
+     58,
+     51,
+     65,
+     119,
+     62,
+     129,
+     221,
+     129,
+     75,
+     87,
+     93,
+     74,
+     1,
+     88,
+     247,
+     250,
+     89,
+     47,
+     121,
+     15,
+     0,
+     246,
+     14,
+     210,
+     255,
+     117
+    ],
+    "same_object": false
+   }
+  },
+  "int16": {
+   "input": {
+    "dtype": "int16",
+    "shape": [
+     1,
+     2,
+     3
+    ],
+    "values": [
+     -300,
+     -1,
+     0,
+     1,
+     255,
+     256
+    ],
+    "nonfinite": null
+   },
+   "output": {
+    "dtype": "uint8",
+    "shape": [
+     1,
+     2,
+     3
+    ],
+    "values": [
+     0,
+     0,
+     0,
+     1,
+     255,
+     255
+    ],
+    "same_object": false
+   }
+  },
+  "int32": {
+   "input": {
+    "dtype": "int32",
+    "shape": [
+     1,
+     1,
+     3
+    ],
+    "values": [
+     -70000,
+     128,
+     70000
+    ],
+    "nonfinite": null
+   },
+   "output": {
+    "dtype": "uint8",
+    "shape": [
+     1,
+     1,
+     3
+    ],
+    "values": [
+     0,
+     128,
+     255
+    ],
+    "same_object": false
+   }
+  },
+  "float32": {
+   "input": {
+    "dtype": "float32",
+    "shape": [
+     2,
+     2,
+     3
+    ],
+    "values": [
+     -1.0,
+     0.0,
+     0.4000000059604645,
+     0.6000000238418579,
+     254.5,
+     255.0,
+     255.89999389648438,
+     300.0,
+     null,
+     null,
+     null,
+     10000000000.0
+    ],
+    "nonfinite": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "nan",
+     "inf",
+     "-inf",
+     null
+    ]
+   },
+   "output": {
+    "dtype": "uint8",
+    "shape": [
+     2,
+     2,
+     3
+    ],
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     254,
+     255,
+     255,
+     255,
+     0,
+     255,
+     0,
+     255
+    ],
+    "same_object": false
+   }
+  },
+  "float64": {
+   "input": {
+    "dtype": "float64",
+    "shape": [
+     2,
+     2,
+     3
+    ],
+    "values": [
+     -1.0,
+     0.0,
+     0.4,
+     0.6,
+     254.5,
+     255.0,
+     255.9,
+     300.0,
+     null,
+     null,
+     null,
+     10000000000.0
+    ],
+    "nonfinite": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "nan",
+     "inf",
+     "-inf",
+     null
+    ]
+   },
+   "output": {
+    "dtype": "uint8",
+    "shape": [
+     2,
+     2,
+     3
+    ],
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     254,
+     255,
+     255,
+     255,
+     0,
+     255,
+     0,
+     255
+    ],
+    "same_object": false
+   }
+  },
+  "gray_uint16": {
+   "input": {
+    "dtype": "uint16",
+    "shape": [
+     2,
+     3
+    ],
+    "values": [
+     22641,
+     46135,
+     41661,
+     16628,
+     43010,
+     39970
+    ],
+    "nonfinite": null
+   },
+   "output": {
+    "dtype": "uint8",
+    "shape": [
+     2,
+     3
+    ],
+    "values": [
+     88,
+     180,
+     162,
+     64,
+     168,
+     156
+    ],
+    "same_object": false
+   }
+  }
+ },
+ "jpeg": {
+  "bgr.q95": {
+   "size": 1218,
+   "sha256": "a9e65078f6d03d396274e0369d4e4f5bd42b9a4fdcce94124bf9c17a01527680"
+  },
+  "bgr.q50": {
+   "size": 852,
+   "sha256": "e382abe86a9e150441b6bbdbd5e7a7e6d72c0dbd01df08e499ab772562209f39"
+  },
+  "bgr16.q95": {
+   "size": 1218,
+   "sha256": "a9e65078f6d03d396274e0369d4e4f5bd42b9a4fdcce94124bf9c17a01527680"
+  },
+  "bgr16.q50": {
+   "size": 852,
+   "sha256": "e382abe86a9e150441b6bbdbd5e7a7e6d72c0dbd01df08e499ab772562209f39"
+  },
+  "gray.q95": {
+   "size": 768,
+   "sha256": "ac0a7cd9e43666103e5ed69ce249fc12840dd157e9877aa5521d38213d000f4a"
+  },
+  "gray.q50": {
+   "size": 533,
+   "sha256": "abf353d831d1cd2eef5c672e16b7228cb6324747931b647b5c57559aa26a3d3d"
+  },
+  "bgra.q95": {
+   "size": 1218,
+   "sha256": "a9e65078f6d03d396274e0369d4e4f5bd42b9a4fdcce94124bf9c17a01527680"
+  },
+  "bgra.q50": {
+   "size": 852,
+   "sha256": "e382abe86a9e150441b6bbdbd5e7a7e6d72c0dbd01df08e499ab772562209f39"
+  },
+  "two_channels.q95": {
+   "error": "error",
+   "message": "OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1668: error: (-215:Assertion failed) channels == 1 || channels == 3 || channels == 4 in function 'imencodeWithMetadata'\n"
+  },
+  "two_channels.q50": {
+   "error": "error",
+   "message": "OpenCV(5.1.0) /Users/runner/work/opencv-python/opencv-python/opencv/modules/imgcodecs/src/loadsave.cpp:1668: error: (-215:Assertion failed) channels == 1 || channels == 3 || channels == 4 in function 'imencodeWithMetadata'\n"
+  }
+ },
+ "looks_like_raw_input": [
+  [
+   "application/octet-stream",
+   "photo.jpg",
+   false
+  ],
+  [
+   "application/octet-stream",
+   "x.JPEG",
+   false
+  ],
+  [
+   "application/octet-stream",
+   "x.heic",
+   false
+  ],
+  [
+   "application/octet-stream",
+   "x.dng",
+   true
+  ],
+  [
+   "application/octet-stream",
+   "X.CR3",
+   true
+  ],
+  [
+   "application/octet-stream",
+   "x.raw",
+   true
+  ],
+  [
+   "application/octet-stream",
+   "x.txt",
+   true
+  ],
+  [
+   "application/octet-stream",
+   "x",
+   false
+  ],
+  [
+   "application/octet-stream",
+   "",
+   false
+  ],
+  [
+   "application/octet-stream",
+   "dir.dng/x",
+   false
+  ],
+  [
+   "application/octet-stream",
+   "x.tar.gz",
+   true
+  ],
+  [
+   "application/octet-stream",
+   ".dng",
+   false
+  ],
+  [
+   "",
+   "photo.jpg",
+   false
+  ],
+  [
+   "",
+   "x.JPEG",
+   false
+  ],
+  [
+   "",
+   "x.heic",
+   false
+  ],
+  [
+   "",
+   "x.dng",
+   true
+  ],
+  [
+   "",
+   "X.CR3",
+   true
+  ],
+  [
+   "",
+   "x.raw",
+   true
+  ],
+  [
+   "",
+   "x.txt",
+   false
+  ],
+  [
+   "",
+   "x",
+   false
+  ],
+  [
+   "",
+   "",
+   false
+  ],
+  [
+   "",
+   "dir.dng/x",
+   false
+  ],
+  [
+   "",
+   "x.tar.gz",
+   false
+  ],
+  [
+   "",
+   ".dng",
+   false
+  ],
+  [
+   "image/jpeg",
+   "photo.jpg",
+   false
+  ],
+  [
+   "image/jpeg",
+   "x.JPEG",
+   false
+  ],
+  [
+   "image/jpeg",
+   "x.heic",
+   false
+  ],
+  [
+   "image/jpeg",
+   "x.dng",
+   true
+  ],
+  [
+   "image/jpeg",
+   "X.CR3",
+   true
+  ],
+  [
+   "image/jpeg",
+   "x.raw",
+   true
+  ],
+  [
+   "image/jpeg",
+   "x.txt",
+   false
+  ],
+  [
+   "image/jpeg",
+   "x",
+   false
+  ],
+  [
+   "image/jpeg",
+   "",
+   false
+  ],
+  [
+   "image/jpeg",
+   "dir.dng/x",
+   false
+  ],
+  [
+   "image/jpeg",
+   "x.tar.gz",
+   false
+  ],
+  [
+   "image/jpeg",
+   ".dng",
+   false
+  ],
+  [
+   "image/x-canon-cr2",
+   "photo.jpg",
+   false
+  ],
+  [
+   "image/x-canon-cr2",
+   "x.JPEG",
+   false
+  ],
+  [
+   "image/x-canon-cr2",
+   "x.heic",
+   false
+  ],
+  [
+   "image/x-canon-cr2",
+   "x.dng",
+   true
+  ],
+  [
+   "image/x-canon-cr2",
+   "X.CR3",
+   true
+  ],
+  [
+   "image/x-canon-cr2",
+   "x.raw",
+   true
+  ],
+  [
+   "image/x-canon-cr2",
+   "x.txt",
+   true
+  ],
+  [
+   "image/x-canon-cr2",
+   "x",
+   true
+  ],
+  [
+   "image/x-canon-cr2",
+   "",
+   true
+  ],
+  [
+   "image/x-canon-cr2",
+   "dir.dng/x",
+   true
+  ],
+  [
+   "image/x-canon-cr2",
+   "x.tar.gz",
+   true
+  ],
+  [
+   "image/x-canon-cr2",
+   ".dng",
+   true
+  ],
+  [
+   "image/dng",
+   "photo.jpg",
+   false
+  ],
+  [
+   "image/dng",
+   "x.JPEG",
+   false
+  ],
+  [
+   "image/dng",
+   "x.heic",
+   false
+  ],
+  [
+   "image/dng",
+   "x.dng",
+   true
+  ],
+  [
+   "image/dng",
+   "X.CR3",
+   true
+  ],
+  [
+   "image/dng",
+   "x.raw",
+   true
+  ],
+  [
+   "image/dng",
+   "x.txt",
+   true
+  ],
+  [
+   "image/dng",
+   "x",
+   true
+  ],
+  [
+   "image/dng",
+   "",
+   true
+  ],
+  [
+   "image/dng",
+   "dir.dng/x",
+   true
+  ],
+  [
+   "image/dng",
+   "x.tar.gz",
+   true
+  ],
+  [
+   "image/dng",
+   ".dng",
+   true
+  ],
+  [
+   "image/x-raw",
+   "photo.jpg",
+   false
+  ],
+  [
+   "image/x-raw",
+   "x.JPEG",
+   false
+  ],
+  [
+   "image/x-raw",
+   "x.heic",
+   false
+  ],
+  [
+   "image/x-raw",
+   "x.dng",
+   true
+  ],
+  [
+   "image/x-raw",
+   "X.CR3",
+   true
+  ],
+  [
+   "image/x-raw",
+   "x.raw",
+   true
+  ],
+  [
+   "image/x-raw",
+   "x.txt",
+   true
+  ],
+  [
+   "image/x-raw",
+   "x",
+   true
+  ],
+  [
+   "image/x-raw",
+   "",
+   true
+  ],
+  [
+   "image/x-raw",
+   "dir.dng/x",
+   true
+  ],
+  [
+   "image/x-raw",
+   "x.tar.gz",
+   true
+  ],
+  [
+   "image/x-raw",
+   ".dng",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   "photo.jpg",
+   false
+  ],
+  [
+   "IMAGE/X-RAW",
+   "x.JPEG",
+   false
+  ],
+  [
+   "IMAGE/X-RAW",
+   "x.heic",
+   false
+  ],
+  [
+   "IMAGE/X-RAW",
+   "x.dng",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   "X.CR3",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   "x.raw",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   "x.txt",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   "x",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   "",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   "dir.dng/x",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   "x.tar.gz",
+   true
+  ],
+  [
+   "IMAGE/X-RAW",
+   ".dng",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   "photo.jpg",
+   false
+  ],
+  [
+   "application/x-raw-data",
+   "x.JPEG",
+   false
+  ],
+  [
+   "application/x-raw-data",
+   "x.heic",
+   false
+  ],
+  [
+   "application/x-raw-data",
+   "x.dng",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   "X.CR3",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   "x.raw",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   "x.txt",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   "x",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   "",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   "dir.dng/x",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   "x.tar.gz",
+   true
+  ],
+  [
+   "application/x-raw-data",
+   ".dng",
+   true
+  ],
+  [
+   "text/plain",
+   "photo.jpg",
+   false
+  ],
+  [
+   "text/plain",
+   "x.JPEG",
+   false
+  ],
+  [
+   "text/plain",
+   "x.heic",
+   false
+  ],
+  [
+   "text/plain",
+   "x.dng",
+   true
+  ],
+  [
+   "text/plain",
+   "X.CR3",
+   true
+  ],
+  [
+   "text/plain",
+   "x.raw",
+   true
+  ],
+  [
+   "text/plain",
+   "x.txt",
+   false
+  ],
+  [
+   "text/plain",
+   "x",
+   false
+  ],
+  [
+   "text/plain",
+   "",
+   false
+  ],
+  [
+   "text/plain",
+   "dir.dng/x",
+   false
+  ],
+  [
+   "text/plain",
+   "x.tar.gz",
+   false
+  ],
+  [
+   "text/plain",
+   ".dng",
+   false
+  ]
+ ]
+}

@@ -1,0 +1,4514 @@
+{
+ "case": "import_merge",
+ "about": "Imports same_thickness and transparent unchanged. The new photos are uniform, because the app\n    excludes older runs with more structural flags than the new one or another white. The first merge\n    fits all samples together, the second one also fits each run alone (cross-validation).",
+ "steps": [
+  {
+   "request": {
+    "call": "gradient-card-materials/import",
+    "files": {
+     "archives": "same_thickness_transparent.zip"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Imported 1 saved materials",
+    "imported_count": 1,
+    "imported_materials": [
+     {
+      "material_name": "Imported",
+      "directory_name": "Imported",
+      "brand": null,
+      "verification_count": 2,
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "updated_at": "2026-01-01T00:00:00+00:00",
+      "aggregation_method": "mean",
+      "aggregation_selection": null
+     }
+    ]
+   },
+   "server_files": {
+    "Imported/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Imported",
+     "brand": null,
+     "material_profile_id": "profile_0",
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "2026-01-01T00:00:00+00:00",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "PLA Basic"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 0.0,
+       "max_delta_e": 0.0,
+       "rmse_linear": 1.6747440194840547e-05,
+       "channel_rmse": [
+        1.6747440194840547e-05,
+        1.6747440194840547e-05,
+        1.6747440194840547e-05
+       ]
+      },
+      "warnings": []
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": [],
+      "white_zero_rgb": [
+       237,
+       237,
+       237
+      ],
+      "black_zero_rgb": [
+       39,
+       39,
+       39
+      ],
+      "estimated_rgb": [
+       176,
+       176,
+       176
+      ],
+      "estimated_k": [
+       9.3e-05,
+       9.3e-05,
+       9.3e-05
+      ]
+     },
+     "source": {
+      "image_source": "raw"
+     },
+     "verification_count": 2,
+     "verification_runs": [
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.350283,
+         0.350283,
+         0.350283
+        ],
+        "k": [
+         0.000146,
+         0.000146,
+         0.000146
+        ],
+        "white_C0": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "black_C0": [
+         0.2,
+         0.2,
+         0.2
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 8.171610258421497,
+         "max_delta_e": 24.3347268294789,
+         "rmse_linear": 0.13648242032370464,
+         "channel_rmse": [
+          0.13648242032370464,
+          0.13648242032370464,
+          0.13648242032370464
+         ]
+        },
+        "warnings": [
+         "Stage A 拟合误差较高，请检查图像方向和角点选择。"
+        ]
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         188,
+         188,
+         188
+        ],
+        "black_zero_rgb": [
+         124,
+         124,
+         124
+        ],
+        "estimated_rgb": [
+         160,
+         160,
+         160
+        ],
+        "estimated_k": [
+         0.000146,
+         0.000146,
+         0.000146
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_0"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_0"
+       }
+      },
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.435,
+         0.435,
+         0.435
+        ],
+        "k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "white_C0": [
+         0.85,
+         0.85,
+         0.85
+        ],
+        "black_C0": [
+         0.02,
+         0.02,
+         0.02
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.0,
+         "max_delta_e": 0.0,
+         "rmse_linear": 1.6747440194840547e-05,
+         "channel_rmse": [
+          1.6747440194840547e-05,
+          1.6747440194840547e-05,
+          1.6747440194840547e-05
+         ]
+        },
+        "warnings": []
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         39,
+         39,
+         39
+        ],
+        "estimated_rgb": [
+         176,
+         176,
+         176
+        ],
+        "estimated_k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_1"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_1"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "mean",
+      "aggregated_at": "2026-01-01T00:00:00+00:00",
+      "image_source": "raw",
+      "selection": null
+     }
+    },
+    "Imported/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "2026-01-01T00:00:00+00:00",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [
+       "Stage A 拟合误差较高，请检查图像方向和角点选择。"
+      ]
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.350283,
+         0.350283,
+         0.350283
+        ],
+        "k": [
+         0.000146,
+         0.000146,
+         0.000146
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.2,
+         0.2,
+         0.2
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      },
+      "black": {
+       "C0": [
+        0.2,
+        0.2,
+        0.2
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 8.171610258421497,
+       "max_delta_e": 24.3347268294789,
+       "rmse_linear": 0.13648242032370464,
+       "channel_rmse": [
+        0.13648242032370464,
+        0.13648242032370464,
+        0.13648242032370464
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_2"
+      },
+      "manifest": {
+       "schema_version": null,
+       "workflow": null,
+       "material_default": null,
+       "substrate_id": null,
+       "substrate_display_name": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "uniform_0.7_white.png",
+     "black_image": "uniform_0.7_black.png"
+    }
+   },
+   "status": 200,
+   "response": {
+    "session_id": "<varies:session:1>",
+    "status": "ok",
+    "message": "Gradient card Stage A material extracted successfully",
+    "stage_a_params_url": "<varies>",
+    "white_warp_preview_url": "<varies>",
+    "black_warp_preview_url": "<varies>",
+    "fit_summary": {
+     "substrate_count": 2,
+     "channel_count": 1,
+     "substrates": [
+      "black",
+      "white"
+     ],
+     "colors": [
+      "PLA Basic"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 0.0,
+      "max_delta_e": 0.0,
+      "rmse_linear": 1.3737205242868976e-05,
+      "channel_rmse": [
+       1.3737205242868974e-05,
+       1.3737205242868974e-05,
+       1.3737205242868974e-05
+      ]
+     },
+     "warnings": []
+    },
+    "material_summary": {
+     "sample_count": 36,
+     "per_substrate_sample_count": 18,
+     "grid_rows": 3,
+     "grid_cols": 6,
+     "layer_height_mm": 0.04,
+     "warp_width_px": 1340,
+     "warp_height_px": 680,
+     "thickness_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      25
+     ],
+     "sample_boxes": {
+      "$shared": "sample_boxes_5"
+     },
+     "white_zero_rgb": [
+      218,
+      218,
+      218
+     ],
+     "black_zero_rgb": [
+      39,
+      39,
+      39
+     ],
+     "estimated_rgb": [
+      162,
+      162,
+      162
+     ],
+     "estimated_k": [
+      9.3e-05,
+      9.3e-05,
+      9.3e-05
+     ]
+    },
+    "orientation_ranking": {
+     "orientation_reliable": true,
+     "delta_e_gap": null,
+     "top_candidates": [
+      {
+       "white_orientation": "identity",
+       "black_orientation": "identity",
+       "anchor_penalty": 0.089752,
+       "mean_delta_e": 0.0,
+       "rmse_linear": 1.4e-05,
+       "max_delta_e": 0.0
+      }
+     ],
+     "white_signal_strength": 0.0,
+     "black_signal_strength": 0.0,
+     "white_orientation_info": {
+      "signal_strength": 0.0,
+      "flat": true,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.0,
+      "flat": true,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     }
+    },
+    "warnings": []
+   },
+   "trace": {
+    "source_summary": {
+     "kit_manifest": {
+      "$shared": "kit_manifest_3"
+     },
+     "white_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "black_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "white_detected_orientation": "identity",
+     "black_detected_orientation": "identity",
+     "white_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "black_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "white_orientation_info": {
+      "signal_strength": 0.0,
+      "flat": true,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.0,
+      "flat": true,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "orientation_ranking": {
+      "orientation_reliable": true,
+      "delta_e_gap": "<Infinity>",
+      "top_candidates": [
+       {
+        "white_orientation": "identity",
+        "black_orientation": "identity",
+        "anchor_penalty": 0.089752,
+        "mean_delta_e": 0.0,
+        "rmse_linear": 1.4e-05,
+        "max_delta_e": 0.0
+       }
+      ],
+      "white_signal_strength": 0.0,
+      "black_signal_strength": 0.0,
+      "white_orientation_info": {
+       "signal_strength": 0.0,
+       "flat": true,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.0,
+       "flat": true,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      }
+     },
+     "spec": {
+      "$shared": "spec_4"
+     },
+     "image_source": "raw"
+    },
+    "params_payload": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw"
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.360696,
+         0.360696,
+         0.360696
+        ],
+        "k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.701102,
+         0.701102,
+         0.701102
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.020289,
+         0.020289
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.701102,
+        0.701102,
+        0.701102
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.020289,
+        0.020289
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.0,
+       "max_delta_e": 0.0,
+       "rmse_linear": 1.3737205242868976e-05,
+       "channel_rmse": [
+        1.3737205242868974e-05,
+        1.3737205242868974e-05,
+        1.3737205242868974e-05
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_4"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    },
+    "preview_sha256": {
+     "white": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+     "black": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404"
+    },
+    "candidates": {
+     "white": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      }
+     ],
+     "black": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      }
+     ]
+    },
+    "fit_calls": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "sorted": [
+     {
+      "white": "identity",
+      "black": "identity",
+      "score": [
+       0.08975170479695184,
+       0.0,
+       1.3737205242868976e-05,
+       0.0
+      ],
+      "E": [
+       0.360696,
+       0.360696,
+       0.360696
+      ],
+      "k": [
+       9.3e-05,
+       9.3e-05,
+       9.3e-05
+      ],
+      "warnings": []
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<varies:session:1>",
+     "material_name": "Imported",
+     "target_directory_name": "Imported",
+     "save_mode": "merge"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Gradient card verification saved successfully (3 runs aggregated)",
+    "material_file_url": "<varies>",
+    "stage_a_params_url": "<varies>",
+    "material_summary": {
+     "material_name": "Imported",
+     "directory_name": "Imported",
+     "brand": null,
+     "verification_count": 3,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "<varies>",
+     "aggregation_method": "refit_combined_samples",
+     "aggregation_selection": {
+      "selected_indices": [
+       0,
+       1,
+       2
+      ],
+      "excluded_runs": [],
+      "selection_strategy": "bias_filter_v1",
+      "run_scores": [
+       {
+        "index": 0,
+        "is_fresh": false,
+        "bias_flag_count": 2,
+        "bias_flags": [
+         "c0_white_avg_lt_0_60",
+         "mean_de_gt_3"
+        ],
+        "structural_flag_count": 2,
+        "structural_flags": [
+         "c0_white_avg_lt_0_60",
+         "mean_de_gt_3"
+        ],
+        "white_c0_avg": 0.5,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       },
+       {
+        "index": 1,
+        "is_fresh": false,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.85,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       },
+       {
+        "index": 2,
+        "is_fresh": true,
+        "bias_flag_count": 2,
+        "bias_flags": [
+         "white_substrate_flat",
+         "black_substrate_flat"
+        ],
+        "structural_flag_count": 2,
+        "structural_flags": [
+         "white_substrate_flat",
+         "black_substrate_flat"
+        ],
+        "white_c0_avg": 0.701102,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       }
+      ],
+      "fresh_index": 2
+     }
+    },
+    "contribution": null
+   },
+   "server_files": {
+    "Imported/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Imported",
+     "brand": null,
+     "material_profile_id": "profile_0",
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "<varies>",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "Imported"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 11.67683685482537,
+       "max_delta_e": 34.387224780624194,
+       "rmse_linear": 0.14237089052860705,
+       "channel_rmse": [
+        0.14237089052860705,
+        0.14237089052860705,
+        0.14237089052860705
+       ],
+       "best_run_mean_delta_e": 0.0,
+       "verification_count": 3,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 3,
+       "selection_strategy": "bias_filter_v1"
+      },
+      "warnings": [
+       "Stage A 拟合误差较高，请检查图像方向和角点选择。"
+      ],
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.089752,
+         "mean_delta_e": 0.0,
+         "rmse_linear": 1.4e-05,
+         "max_delta_e": 0.0
+        }
+       ],
+       "white_signal_strength": 0.0,
+       "black_signal_strength": 0.0,
+       "white_orientation_info": {
+        "signal_strength": 0.0,
+        "flat": true,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.0,
+        "flat": true,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      }
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": {
+       "$shared": "sample_boxes_5"
+      },
+      "white_zero_rgb": [
+       228,
+       228,
+       228
+      ],
+      "black_zero_rgb": [
+       39,
+       39,
+       39
+      ],
+      "estimated_rgb": [
+       154,
+       154,
+       154
+      ],
+      "estimated_k": [
+       0.569297,
+       0.569297,
+       0.569297
+      ],
+      "verification_count": 3,
+      "aggregation_method": "refit_combined_samples",
+      "selected_run_count": 3
+     },
+     "source": {
+      "kit_manifest": {
+       "$shared": "kit_manifest_3"
+      },
+      "white_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "black_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "white_detected_orientation": "identity",
+      "black_detected_orientation": "identity",
+      "white_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "black_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "white_orientation_info": {
+       "signal_strength": 0.0,
+       "flat": true,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.0,
+       "flat": true,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.089752,
+         "mean_delta_e": 0.0,
+         "rmse_linear": 1.4e-05,
+         "max_delta_e": 0.0
+        }
+       ],
+       "white_signal_strength": 0.0,
+       "black_signal_strength": 0.0,
+       "white_orientation_info": {
+        "signal_strength": 0.0,
+        "flat": true,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.0,
+        "flat": true,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      },
+      "spec": {
+       "$shared": "spec_4"
+      },
+      "image_source": "raw"
+     },
+     "verification_count": 3,
+     "verification_runs": [
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.350283,
+         0.350283,
+         0.350283
+        ],
+        "k": [
+         0.000146,
+         0.000146,
+         0.000146
+        ],
+        "white_C0": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "black_C0": [
+         0.2,
+         0.2,
+         0.2
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 8.171610258421497,
+         "max_delta_e": 24.3347268294789,
+         "rmse_linear": 0.13648242032370464,
+         "channel_rmse": [
+          0.13648242032370464,
+          0.13648242032370464,
+          0.13648242032370464
+         ]
+        },
+        "warnings": [
+         "Stage A 拟合误差较高，请检查图像方向和角点选择。"
+        ]
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         188,
+         188,
+         188
+        ],
+        "black_zero_rgb": [
+         124,
+         124,
+         124
+        ],
+        "estimated_rgb": [
+         160,
+         160,
+         160
+        ],
+        "estimated_k": [
+         0.000146,
+         0.000146,
+         0.000146
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_0"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_0"
+       }
+      },
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.435,
+         0.435,
+         0.435
+        ],
+        "k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "white_C0": [
+         0.85,
+         0.85,
+         0.85
+        ],
+        "black_C0": [
+         0.02,
+         0.02,
+         0.02
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.0,
+         "max_delta_e": 0.0,
+         "rmse_linear": 1.6747440194840547e-05,
+         "channel_rmse": [
+          1.6747440194840547e-05,
+          1.6747440194840547e-05,
+          1.6747440194840547e-05
+         ]
+        },
+        "warnings": []
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         39,
+         39,
+         39
+        ],
+        "estimated_rgb": [
+         176,
+         176,
+         176
+        ],
+        "estimated_k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_1"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_1"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.360696,
+         0.360696,
+         0.360696
+        ],
+        "k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "white_C0": [
+         0.701102,
+         0.701102,
+         0.701102
+        ],
+        "black_C0": [
+         0.020289,
+         0.020289,
+         0.020289
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.0,
+         "max_delta_e": 0.0,
+         "rmse_linear": 1.3737205242868976e-05,
+         "channel_rmse": [
+          1.3737205242868974e-05,
+          1.3737205242868974e-05,
+          1.3737205242868974e-05
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.089752,
+           "mean_delta_e": 0.0,
+           "rmse_linear": 1.4e-05,
+           "max_delta_e": 0.0
+          }
+         ],
+         "white_signal_strength": 0.0,
+         "black_signal_strength": 0.0,
+         "white_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_5"
+        },
+        "white_zero_rgb": [
+         218,
+         218,
+         218
+        ],
+        "black_zero_rgb": [
+         39,
+         39,
+         39
+        ],
+        "estimated_rgb": [
+         162,
+         162,
+         162
+        ],
+        "estimated_k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_6"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_3"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.0,
+         "flat": true,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.0,
+         "flat": true,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.089752,
+           "mean_delta_e": 0.0,
+           "rmse_linear": 1.4e-05,
+           "max_delta_e": 0.0
+          }
+         ],
+         "white_signal_strength": 0.0,
+         "black_signal_strength": 0.0,
+         "white_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_4"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_6"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "refit_combined_samples",
+      "aggregated_at": "<varies>",
+      "image_source": "raw",
+      "selection": {
+       "selected_indices": [
+        0,
+        1,
+        2
+       ],
+       "excluded_runs": [],
+       "selection_strategy": "bias_filter_v1",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "white_c0_avg": 0.5,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 1,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.85,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 2,
+         "is_fresh": true,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "white_c0_avg": 0.701102,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        }
+       ],
+       "fresh_index": 2
+      }
+     }
+    },
+    "Imported/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [
+       "Stage A 拟合误差较高，请检查图像方向和角点选择。"
+      ],
+      "image_source": "raw",
+      "verification_count": 3,
+      "aggregation_method": "refit_combined_samples",
+      "selection": {
+       "selected_indices": [
+        0,
+        1,
+        2
+       ],
+       "excluded_runs": [],
+       "selection_strategy": "bias_filter_v1",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "white_c0_avg": 0.5,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 1,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.85,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 2,
+         "is_fresh": true,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "white_c0_avg": 0.701102,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        }
+       ],
+       "fresh_index": 2
+      }
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "Imported",
+        "E": [
+         0.321765,
+         0.321765,
+         0.321765
+        ],
+        "k": [
+         0.569297,
+         0.569297,
+         0.569297
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.775551,
+         0.775551,
+         0.775551
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020144,
+         0.020144,
+         0.020144
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.775551,
+        0.775551,
+        0.775551
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020144,
+        0.020144,
+        0.020144
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 11.67683685482537,
+       "max_delta_e": 34.387224780624194,
+       "rmse_linear": 0.14237089052860705,
+       "channel_rmse": [
+        0.14237089052860705,
+        0.14237089052860705,
+        0.14237089052860705
+       ],
+       "best_run_mean_delta_e": 0.0,
+       "verification_count": 3,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 3,
+       "selection_strategy": "bias_filter_v1"
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_4"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    }
+   },
+   "trace": {
+    "session_white_c0_reference": null,
+    "cross_validation_fits": [],
+    "refit": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "uniform_0.7_white.png",
+     "black_image": "uniform_0.7_black.png"
+    }
+   },
+   "status": 200,
+   "response": {
+    "session_id": "<varies:session:2>",
+    "status": "ok",
+    "message": "Gradient card Stage A material extracted successfully",
+    "stage_a_params_url": "<varies>",
+    "white_warp_preview_url": "<varies>",
+    "black_warp_preview_url": "<varies>",
+    "fit_summary": {
+     "substrate_count": 2,
+     "channel_count": 1,
+     "substrates": [
+      "black",
+      "white"
+     ],
+     "colors": [
+      "PLA Basic"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 0.0,
+      "max_delta_e": 0.0,
+      "rmse_linear": 1.3737205242868976e-05,
+      "channel_rmse": [
+       1.3737205242868974e-05,
+       1.3737205242868974e-05,
+       1.3737205242868974e-05
+      ]
+     },
+     "warnings": []
+    },
+    "material_summary": {
+     "sample_count": 36,
+     "per_substrate_sample_count": 18,
+     "grid_rows": 3,
+     "grid_cols": 6,
+     "layer_height_mm": 0.04,
+     "warp_width_px": 1340,
+     "warp_height_px": 680,
+     "thickness_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      25
+     ],
+     "sample_boxes": {
+      "$shared": "sample_boxes_5"
+     },
+     "white_zero_rgb": [
+      218,
+      218,
+      218
+     ],
+     "black_zero_rgb": [
+      39,
+      39,
+      39
+     ],
+     "estimated_rgb": [
+      162,
+      162,
+      162
+     ],
+     "estimated_k": [
+      9.3e-05,
+      9.3e-05,
+      9.3e-05
+     ]
+    },
+    "orientation_ranking": {
+     "orientation_reliable": true,
+     "delta_e_gap": null,
+     "top_candidates": [
+      {
+       "white_orientation": "identity",
+       "black_orientation": "identity",
+       "anchor_penalty": 0.089752,
+       "mean_delta_e": 0.0,
+       "rmse_linear": 1.4e-05,
+       "max_delta_e": 0.0
+      }
+     ],
+     "white_signal_strength": 0.0,
+     "black_signal_strength": 0.0,
+     "white_orientation_info": {
+      "signal_strength": 0.0,
+      "flat": true,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.0,
+      "flat": true,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     }
+    },
+    "warnings": []
+   },
+   "trace": {
+    "source_summary": {
+     "kit_manifest": {
+      "$shared": "kit_manifest_3"
+     },
+     "white_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "black_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "white_detected_orientation": "identity",
+     "black_detected_orientation": "identity",
+     "white_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "black_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "white_orientation_info": {
+      "signal_strength": 0.0,
+      "flat": true,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.0,
+      "flat": true,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "orientation_ranking": {
+      "orientation_reliable": true,
+      "delta_e_gap": "<Infinity>",
+      "top_candidates": [
+       {
+        "white_orientation": "identity",
+        "black_orientation": "identity",
+        "anchor_penalty": 0.089752,
+        "mean_delta_e": 0.0,
+        "rmse_linear": 1.4e-05,
+        "max_delta_e": 0.0
+       }
+      ],
+      "white_signal_strength": 0.0,
+      "black_signal_strength": 0.0,
+      "white_orientation_info": {
+       "signal_strength": 0.0,
+       "flat": true,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.0,
+       "flat": true,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      }
+     },
+     "spec": {
+      "$shared": "spec_4"
+     },
+     "image_source": "raw"
+    },
+    "params_payload": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw"
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.360696,
+         0.360696,
+         0.360696
+        ],
+        "k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.701102,
+         0.701102,
+         0.701102
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.020289,
+         0.020289
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.701102,
+        0.701102,
+        0.701102
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.020289,
+        0.020289
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.0,
+       "max_delta_e": 0.0,
+       "rmse_linear": 1.3737205242868976e-05,
+       "channel_rmse": [
+        1.3737205242868974e-05,
+        1.3737205242868974e-05,
+        1.3737205242868974e-05
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_4"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    },
+    "preview_sha256": {
+     "white": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+     "black": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404"
+    },
+    "candidates": {
+     "white": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "0c89a87b60c1b42ad90665377a61ff3b7714b1b44d1a2922d58b9027a617fc40",
+       "samples_sha256": "472c2fe3557dff2381e46a32d0ad4e0dbb953267e007e5ee31f2e2ee6da3a980"
+      }
+     ],
+     "black": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "5ca503711727a7988937479360751e2531efce3fc2b7a37301a7ef36d9845404",
+       "samples_sha256": "d6bd777af7fdad3969ed78b5cee2cd6b2b8f30f15e723dceab7612e4f0395f2f"
+      }
+     ]
+    },
+    "fit_calls": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "sorted": [
+     {
+      "white": "identity",
+      "black": "identity",
+      "score": [
+       0.08975170479695184,
+       0.0,
+       1.3737205242868976e-05,
+       0.0
+      ],
+      "E": [
+       0.360696,
+       0.360696,
+       0.360696
+      ],
+      "k": [
+       9.3e-05,
+       9.3e-05,
+       9.3e-05
+      ],
+      "warnings": []
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<varies:session:2>",
+     "material_name": "Imported",
+     "target_directory_name": "Imported",
+     "save_mode": "merge"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Gradient card verification saved successfully (4 runs aggregated)",
+    "material_file_url": "<varies>",
+    "stage_a_params_url": "<varies>",
+    "material_summary": {
+     "material_name": "Imported",
+     "directory_name": "Imported",
+     "brand": null,
+     "verification_count": 4,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "<varies>",
+     "aggregation_method": "refit_combined_samples",
+     "aggregation_selection": {
+      "selected_indices": [
+       1,
+       2,
+       3
+      ],
+      "excluded_runs": [
+       {
+        "index": 0,
+        "reason": "cross_val",
+        "bias_flags": [
+         "c0_white_avg_lt_0_60",
+         "mean_de_gt_3"
+        ],
+        "structural_flags": [],
+        "cross_val_rmse": 0.22375455877945358
+       }
+      ],
+      "selection_strategy": "bias_filter_v1+cross_val",
+      "run_scores": [
+       {
+        "index": 0,
+        "is_fresh": false,
+        "bias_flag_count": 2,
+        "bias_flags": [
+         "c0_white_avg_lt_0_60",
+         "mean_de_gt_3"
+        ],
+        "structural_flag_count": 2,
+        "structural_flags": [
+         "c0_white_avg_lt_0_60",
+         "mean_de_gt_3"
+        ],
+        "white_c0_avg": 0.5,
+        "image_source": "raw",
+        "cross_val_rmse": 0.22375455877945358
+       },
+       {
+        "index": 1,
+        "is_fresh": false,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.85,
+        "image_source": "raw",
+        "cross_val_rmse": 0.19852446293516954
+       },
+       {
+        "index": 2,
+        "is_fresh": false,
+        "bias_flag_count": 2,
+        "bias_flags": [
+         "white_substrate_flat",
+         "black_substrate_flat"
+        ],
+        "structural_flag_count": 2,
+        "structural_flags": [
+         "white_substrate_flat",
+         "black_substrate_flat"
+        ],
+        "white_c0_avg": 0.701102,
+        "image_source": "raw",
+        "cross_val_rmse": 0.148412456366851
+       },
+       {
+        "index": 3,
+        "is_fresh": true,
+        "bias_flag_count": 2,
+        "bias_flags": [
+         "white_substrate_flat",
+         "black_substrate_flat"
+        ],
+        "structural_flag_count": 2,
+        "structural_flags": [
+         "white_substrate_flat",
+         "black_substrate_flat"
+        ],
+        "white_c0_avg": 0.701102,
+        "image_source": "raw",
+        "cross_val_rmse": 0.148412456366851
+       }
+      ],
+      "fresh_index": 3
+     }
+    },
+    "contribution": null
+   },
+   "server_files": {
+    "Imported/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Imported",
+     "brand": null,
+     "material_profile_id": "profile_0",
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "updated_at": "<varies>",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "Imported"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 1.5228271484375,
+       "max_delta_e": 4.205322265625,
+       "rmse_linear": 0.04963279639056235,
+       "channel_rmse": [
+        0.049632796390562346,
+        0.049632796390562346,
+        0.049632796390562346
+       ],
+       "best_run_mean_delta_e": 0.0,
+       "verification_count": 4,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 3,
+       "selection_strategy": "bias_filter_v1+cross_val"
+      },
+      "warnings": [
+       "Stage A 拟合误差较高，请检查图像方向和角点选择。"
+      ],
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.089752,
+         "mean_delta_e": 0.0,
+         "rmse_linear": 1.4e-05,
+         "max_delta_e": 0.0
+        }
+       ],
+       "white_signal_strength": 0.0,
+       "black_signal_strength": 0.0,
+       "white_orientation_info": {
+        "signal_strength": 0.0,
+        "flat": true,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.0,
+        "flat": true,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      }
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": {
+       "$shared": "sample_boxes_5"
+      },
+      "white_zero_rgb": [
+       225,
+       225,
+       225
+      ],
+      "black_zero_rgb": [
+       39,
+       39,
+       39
+      ],
+      "estimated_rgb": [
+       167,
+       167,
+       167
+      ],
+      "estimated_k": [
+       4.4e-05,
+       4.4e-05,
+       4.4e-05
+      ],
+      "verification_count": 4,
+      "aggregation_method": "refit_combined_samples",
+      "selected_run_count": 3
+     },
+     "source": {
+      "kit_manifest": {
+       "$shared": "kit_manifest_3"
+      },
+      "white_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "black_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "white_detected_orientation": "identity",
+      "black_detected_orientation": "identity",
+      "white_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "black_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "white_orientation_info": {
+       "signal_strength": 0.0,
+       "flat": true,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.0,
+       "flat": true,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.089752,
+         "mean_delta_e": 0.0,
+         "rmse_linear": 1.4e-05,
+         "max_delta_e": 0.0
+        }
+       ],
+       "white_signal_strength": 0.0,
+       "black_signal_strength": 0.0,
+       "white_orientation_info": {
+        "signal_strength": 0.0,
+        "flat": true,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.0,
+        "flat": true,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      },
+      "spec": {
+       "$shared": "spec_4"
+      },
+      "image_source": "raw"
+     },
+     "verification_count": 4,
+     "verification_runs": [
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.350283,
+         0.350283,
+         0.350283
+        ],
+        "k": [
+         0.000146,
+         0.000146,
+         0.000146
+        ],
+        "white_C0": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "black_C0": [
+         0.2,
+         0.2,
+         0.2
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 8.171610258421497,
+         "max_delta_e": 24.3347268294789,
+         "rmse_linear": 0.13648242032370464,
+         "channel_rmse": [
+          0.13648242032370464,
+          0.13648242032370464,
+          0.13648242032370464
+         ]
+        },
+        "warnings": [
+         "Stage A 拟合误差较高，请检查图像方向和角点选择。"
+        ]
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10,
+         10
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         188,
+         188,
+         188
+        ],
+        "black_zero_rgb": [
+         124,
+         124,
+         124
+        ],
+        "estimated_rgb": [
+         160,
+         160,
+         160
+        ],
+        "estimated_k": [
+         0.000146,
+         0.000146,
+         0.000146
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_0"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_0"
+       }
+      },
+      {
+       "captured_at": "2026-01-01T00:00:00+00:00",
+       "params": {
+        "E": [
+         0.435,
+         0.435,
+         0.435
+        ],
+        "k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "white_C0": [
+         0.85,
+         0.85,
+         0.85
+        ],
+        "black_C0": [
+         0.02,
+         0.02,
+         0.02
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.0,
+         "max_delta_e": 0.0,
+         "rmse_linear": 1.6747440194840547e-05,
+         "channel_rmse": [
+          1.6747440194840547e-05,
+          1.6747440194840547e-05,
+          1.6747440194840547e-05
+         ]
+        },
+        "warnings": []
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": [],
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         39,
+         39,
+         39
+        ],
+        "estimated_rgb": [
+         176,
+         176,
+         176
+        ],
+        "estimated_k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_1"
+        }
+       },
+       "source": {
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_1"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.360696,
+         0.360696,
+         0.360696
+        ],
+        "k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "white_C0": [
+         0.701102,
+         0.701102,
+         0.701102
+        ],
+        "black_C0": [
+         0.020289,
+         0.020289,
+         0.020289
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.0,
+         "max_delta_e": 0.0,
+         "rmse_linear": 1.3737205242868976e-05,
+         "channel_rmse": [
+          1.3737205242868974e-05,
+          1.3737205242868974e-05,
+          1.3737205242868974e-05
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.089752,
+           "mean_delta_e": 0.0,
+           "rmse_linear": 1.4e-05,
+           "max_delta_e": 0.0
+          }
+         ],
+         "white_signal_strength": 0.0,
+         "black_signal_strength": 0.0,
+         "white_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_5"
+        },
+        "white_zero_rgb": [
+         218,
+         218,
+         218
+        ],
+        "black_zero_rgb": [
+         39,
+         39,
+         39
+        ],
+        "estimated_rgb": [
+         162,
+         162,
+         162
+        ],
+        "estimated_k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_6"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_3"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.0,
+         "flat": true,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.0,
+         "flat": true,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.089752,
+           "mean_delta_e": 0.0,
+           "rmse_linear": 1.4e-05,
+           "max_delta_e": 0.0
+          }
+         ],
+         "white_signal_strength": 0.0,
+         "black_signal_strength": 0.0,
+         "white_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_4"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_6"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.360696,
+         0.360696,
+         0.360696
+        ],
+        "k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "white_C0": [
+         0.701102,
+         0.701102,
+         0.701102
+        ],
+        "black_C0": [
+         0.020289,
+         0.020289,
+         0.020289
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.0,
+         "max_delta_e": 0.0,
+         "rmse_linear": 1.3737205242868976e-05,
+         "channel_rmse": [
+          1.3737205242868974e-05,
+          1.3737205242868974e-05,
+          1.3737205242868974e-05
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.089752,
+           "mean_delta_e": 0.0,
+           "rmse_linear": 1.4e-05,
+           "max_delta_e": 0.0
+          }
+         ],
+         "white_signal_strength": 0.0,
+         "black_signal_strength": 0.0,
+         "white_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_5"
+        },
+        "white_zero_rgb": [
+         218,
+         218,
+         218
+        ],
+        "black_zero_rgb": [
+         39,
+         39,
+         39
+        ],
+        "estimated_rgb": [
+         162,
+         162,
+         162
+        ],
+        "estimated_k": [
+         9.3e-05,
+         9.3e-05,
+         9.3e-05
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_6"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_3"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.0,
+         "flat": true,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.0,
+         "flat": true,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.089752,
+           "mean_delta_e": 0.0,
+           "rmse_linear": 1.4e-05,
+           "max_delta_e": 0.0
+          }
+         ],
+         "white_signal_strength": 0.0,
+         "black_signal_strength": 0.0,
+         "white_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.0,
+          "flat": true,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_4"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_6"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "refit_combined_samples",
+      "aggregated_at": "<varies>",
+      "image_source": "raw",
+      "selection": {
+       "selected_indices": [
+        1,
+        2,
+        3
+       ],
+       "excluded_runs": [
+        {
+         "index": 0,
+         "reason": "cross_val",
+         "bias_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "cross_val_rmse": 0.22375455877945358
+        }
+       ],
+       "selection_strategy": "bias_filter_v1+cross_val",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "white_c0_avg": 0.5,
+         "image_source": "raw",
+         "cross_val_rmse": 0.22375455877945358
+        },
+        {
+         "index": 1,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.85,
+         "image_source": "raw",
+         "cross_val_rmse": 0.19852446293516954
+        },
+        {
+         "index": 2,
+         "is_fresh": false,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "white_c0_avg": 0.701102,
+         "image_source": "raw",
+         "cross_val_rmse": 0.148412456366851
+        },
+        {
+         "index": 3,
+         "is_fresh": true,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "white_c0_avg": 0.701102,
+         "image_source": "raw",
+         "cross_val_rmse": 0.148412456366851
+        }
+       ],
+       "fresh_index": 3
+      }
+     }
+    },
+    "Imported/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [
+       "Stage A 拟合误差较高，请检查图像方向和角点选择。"
+      ],
+      "image_source": "raw",
+      "verification_count": 4,
+      "aggregation_method": "refit_combined_samples",
+      "selection": {
+       "selected_indices": [
+        1,
+        2,
+        3
+       ],
+       "excluded_runs": [
+        {
+         "index": 0,
+         "reason": "cross_val",
+         "bias_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "cross_val_rmse": 0.22375455877945358
+        }
+       ],
+       "selection_strategy": "bias_filter_v1+cross_val",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "c0_white_avg_lt_0_60",
+          "mean_de_gt_3"
+         ],
+         "white_c0_avg": 0.5,
+         "image_source": "raw",
+         "cross_val_rmse": 0.22375455877945358
+        },
+        {
+         "index": 1,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.85,
+         "image_source": "raw",
+         "cross_val_rmse": 0.19852446293516954
+        },
+        {
+         "index": 2,
+         "is_fresh": false,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "white_c0_avg": 0.701102,
+         "image_source": "raw",
+         "cross_val_rmse": 0.148412456366851
+        },
+        {
+         "index": 3,
+         "is_fresh": true,
+         "bias_flag_count": 2,
+         "bias_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "structural_flag_count": 2,
+         "structural_flags": [
+          "white_substrate_flat",
+          "black_substrate_flat"
+         ],
+         "white_c0_avg": 0.701102,
+         "image_source": "raw",
+         "cross_val_rmse": 0.148412456366851
+        }
+       ],
+       "fresh_index": 3
+      }
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "Imported",
+        "E": [
+         0.385467,
+         0.385467,
+         0.385467
+        ],
+        "k": [
+         4.4e-05,
+         4.4e-05,
+         4.4e-05
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.750735,
+         0.750735,
+         0.750735
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020192,
+         0.020192,
+         0.020192
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.750735,
+        0.750735,
+        0.750735
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020192,
+        0.020192,
+        0.020192
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 1.5228271484375,
+       "max_delta_e": 4.205322265625,
+       "rmse_linear": 0.04963279639056235,
+       "channel_rmse": [
+        0.049632796390562346,
+        0.049632796390562346,
+        0.049632796390562346
+       ],
+       "best_run_mean_delta_e": 0.0,
+       "verification_count": 4,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 3,
+       "selection_strategy": "bias_filter_v1+cross_val"
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_4"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    }
+   },
+   "trace": {
+    "session_white_c0_reference": null,
+    "cross_validation_fits": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "refit": [
+     4,
+     4,
+     4
+    ]
+   }
+  }
+ ],
+ "shared": {
+  "fit_samples_0": {
+   "schema_version": "1.0",
+   "thickness_mm": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "white_linear": [
+    [
+     0.2,
+     0.2,
+     0.2
+    ],
+    [
+     0.23529411764705885,
+     0.23529411764705885,
+     0.23529411764705885
+    ],
+    [
+     0.2705882352941177,
+     0.2705882352941177,
+     0.2705882352941177
+    ],
+    [
+     0.3058823529411765,
+     0.3058823529411765,
+     0.3058823529411765
+    ],
+    [
+     0.3411764705882353,
+     0.3411764705882353,
+     0.3411764705882353
+    ],
+    [
+     0.37647058823529417,
+     0.37647058823529417,
+     0.37647058823529417
+    ],
+    [
+     0.411764705882353,
+     0.411764705882353,
+     0.411764705882353
+    ],
+    [
+     0.44705882352941184,
+     0.44705882352941184,
+     0.44705882352941184
+    ],
+    [
+     0.48235294117647065,
+     0.48235294117647065,
+     0.48235294117647065
+    ],
+    [
+     0.5176470588235295,
+     0.5176470588235295,
+     0.5176470588235295
+    ],
+    [
+     0.5529411764705883,
+     0.5529411764705883,
+     0.5529411764705883
+    ],
+    [
+     0.5882352941176472,
+     0.5882352941176472,
+     0.5882352941176472
+    ],
+    [
+     0.6235294117647059,
+     0.6235294117647059,
+     0.6235294117647059
+    ],
+    [
+     0.6588235294117648,
+     0.6588235294117648,
+     0.6588235294117648
+    ],
+    [
+     0.6941176470588236,
+     0.6941176470588236,
+     0.6941176470588236
+    ],
+    [
+     0.7294117647058824,
+     0.7294117647058824,
+     0.7294117647058824
+    ],
+    [
+     0.7647058823529413,
+     0.7647058823529413,
+     0.7647058823529413
+    ],
+    [
+     0.8,
+     0.8,
+     0.8
+    ]
+   ],
+   "black_linear": [
+    [
+     0.1,
+     0.1,
+     0.1
+    ],
+    [
+     0.11176470588235295,
+     0.11176470588235295,
+     0.11176470588235295
+    ],
+    [
+     0.12352941176470589,
+     0.12352941176470589,
+     0.12352941176470589
+    ],
+    [
+     0.13529411764705884,
+     0.13529411764705884,
+     0.13529411764705884
+    ],
+    [
+     0.14705882352941177,
+     0.14705882352941177,
+     0.14705882352941177
+    ],
+    [
+     0.1588235294117647,
+     0.1588235294117647,
+     0.1588235294117647
+    ],
+    [
+     0.17058823529411765,
+     0.17058823529411765,
+     0.17058823529411765
+    ],
+    [
+     0.1823529411764706,
+     0.1823529411764706,
+     0.1823529411764706
+    ],
+    [
+     0.19411764705882353,
+     0.19411764705882353,
+     0.19411764705882353
+    ],
+    [
+     0.20588235294117646,
+     0.20588235294117646,
+     0.20588235294117646
+    ],
+    [
+     0.21764705882352942,
+     0.21764705882352942,
+     0.21764705882352942
+    ],
+    [
+     0.22941176470588234,
+     0.22941176470588234,
+     0.22941176470588234
+    ],
+    [
+     0.2411764705882353,
+     0.2411764705882353,
+     0.2411764705882353
+    ],
+    [
+     0.2529411764705882,
+     0.2529411764705882,
+     0.2529411764705882
+    ],
+    [
+     0.2647058823529412,
+     0.2647058823529412,
+     0.2647058823529412
+    ],
+    [
+     0.27647058823529413,
+     0.27647058823529413,
+     0.27647058823529413
+    ],
+    [
+     0.28823529411764703,
+     0.28823529411764703,
+     0.28823529411764703
+    ],
+    [
+     0.3,
+     0.3,
+     0.3
+    ]
+   ]
+  },
+  "fit_samples_1": {
+   "schema_version": "1.0",
+   "thickness_mm": [
+    0.0,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28,
+    0.32,
+    0.36,
+    0.4,
+    0.44,
+    0.48,
+    0.52,
+    0.56,
+    0.6,
+    0.64,
+    1.0
+   ],
+   "white_linear": [
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ],
+    [
+     0.85,
+     0.85,
+     0.85
+    ]
+   ],
+   "black_linear": [
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.02,
+     0.02,
+     0.02
+    ]
+   ]
+  },
+  "spec_2": {
+   "grid_cols": 6,
+   "grid_rows": 3,
+   "block_mm": 10.0,
+   "gap_mm": 1.0,
+   "margin_mm": 1.0,
+   "pixel_mm": 1.0,
+   "layer_height_mm": 0.04,
+   "base_mm": 1.0,
+   "max_step_layers": 25,
+   "step_layers": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "shrink_xy_mm": 0.02
+  },
+  "kit_manifest_3": {
+   "schema_version": "1.0",
+   "workflow": "single-stage-kit",
+   "substrate_id": "white",
+   "substrate_display_name": "White",
+   "material_default": "PLA Basic",
+   "dataset_layout": "{substrate_id}/{color_name}/",
+   "spec": {
+    "grid_cols": 6,
+    "grid_rows": 3,
+    "block_mm": 10.0,
+    "gap_mm": 1.0,
+    "margin_mm": 1.0,
+    "pixel_mm": 1.0,
+    "layer_height_mm": 0.04,
+    "base_mm": 1.0,
+    "max_step_layers": 25,
+    "step_layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     25
+    ],
+    "shrink_xy_mm": 0.02
+   },
+   "labelme": {
+    "required_labels": [
+     "ColorChecker",
+     "stage"
+    ],
+    "dataset_layout": "{substrate_id}/{color_name}/",
+    "color_source": "folder_name"
+   },
+   "shared_model_filename": "single_stage_white.3mf",
+   "jobs": []
+  },
+  "spec_4": {
+   "grid_cols": 6,
+   "grid_rows": 3,
+   "block_mm": 10.0,
+   "gap_mm": 1.0,
+   "margin_mm": 1.0,
+   "pixel_mm": 1.0,
+   "layer_height_mm": 0.04,
+   "base_mm": 1.0,
+   "max_step_layers": 25,
+   "step_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    25
+   ],
+   "shrink_xy_mm": 0.02
+  },
+  "sample_boxes_5": [
+   {
+    "row": 0,
+    "col": 0,
+    "x": 56,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 0
+   },
+   {
+    "row": 0,
+    "col": 1,
+    "x": 276,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 1
+   },
+   {
+    "row": 0,
+    "col": 2,
+    "x": 496,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 2
+   },
+   {
+    "row": 0,
+    "col": 3,
+    "x": 716,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 3
+   },
+   {
+    "row": 0,
+    "col": 4,
+    "x": 936,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 4
+   },
+   {
+    "row": 0,
+    "col": 5,
+    "x": 1156,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 5
+   },
+   {
+    "row": 1,
+    "col": 0,
+    "x": 56,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 6
+   },
+   {
+    "row": 1,
+    "col": 1,
+    "x": 276,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 7
+   },
+   {
+    "row": 1,
+    "col": 2,
+    "x": 496,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 8
+   },
+   {
+    "row": 1,
+    "col": 3,
+    "x": 716,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 9
+   },
+   {
+    "row": 1,
+    "col": 4,
+    "x": 936,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 10
+   },
+   {
+    "row": 1,
+    "col": 5,
+    "x": 1156,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 11
+   },
+   {
+    "row": 2,
+    "col": 0,
+    "x": 56,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 12
+   },
+   {
+    "row": 2,
+    "col": 1,
+    "x": 276,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 13
+   },
+   {
+    "row": 2,
+    "col": 2,
+    "x": 496,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 14
+   },
+   {
+    "row": 2,
+    "col": 3,
+    "x": 716,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 15
+   },
+   {
+    "row": 2,
+    "col": 4,
+    "x": 936,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 16
+   },
+   {
+    "row": 2,
+    "col": 5,
+    "x": 1156,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 25
+   }
+  ],
+  "fit_samples_6": {
+   "schema_version": "1.0",
+   "thickness_mm": [
+    0.0,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28,
+    0.32,
+    0.36,
+    0.4,
+    0.44,
+    0.48,
+    0.52,
+    0.56,
+    0.6,
+    0.64,
+    1.0
+   ],
+   "white_linear": [
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ],
+    [
+     0.7011018919329731,
+     0.7011018919329731,
+     0.7011018919329731
+    ]
+   ],
+   "black_linear": [
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ],
+    [
+     0.0202885630566524,
+     0.0202885630566524,
+     0.0202885630566524
+    ]
+   ]
+  }
+ }
+}

@@ -16,7 +16,9 @@ import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../..
 import { sanitize, stripTempPrefix } from "../../../core/naming";
 import type { NdArray } from "../../../core/ndarray";
 import { TaskCancelled } from "../../../core/task_cancellation";
+import { BedManager } from "../../../config/bed_manager";
 import { PrinterConfig } from "../../../config/printer_config";
+import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   EOFError, KeyError, NotImplementedError, OSError, PyTypeError, ValueError,
@@ -42,8 +44,10 @@ import { meshInputDigest } from "../../preview_mesh_cache";
 import { buildPreviewResponsePalette } from "../../preview_response_payload";
 import { type ProjectResources, discardProjectResources, stageProjectResources } from "../../project_resources";
 import { clearReplacementHistory } from "../../replacement_history";
-import { ColorReplacementItem, KeychainAnchorRequest, KeychainAnchorResponse, VectorPreviewRendererRequest,
-  VectorPreviewRendererResponse } from "../../schemas/converter";
+import {
+  BedSizeListResponse, ColorReplacementItem, KeychainAnchorRequest, KeychainAnchorResponse,
+  VectorPreviewRendererRequest, VectorPreviewRendererResponse,
+} from "../../schemas/converter";
 import { LutSourceSelection } from "../../schemas/lut";
 import { AutoDetectColorsResponse, CropResponse, PreviewResponse } from "../../schemas/responses";
 import type { SessionStore } from "../../session_store";
@@ -52,7 +56,8 @@ import { scheduleVisibleRegionCachePrewarm, visibleRegionInput } from "../../vis
 import type { PreviewWorkerParams, PreviewWorkerResult } from "../../workers/converter_workers";
 import { getGlbStatus, scheduleGlbBuild } from "./async_glb";
 import {
-  LUT_SOURCE_SELECTION_INVALID_DETAIL, PREVIEW_CACHE_UNAVAILABLE_DETAIL, handleCoreError, imageToPngBytes,
+  EPHEMERAL_PREVIEW_TTL_SECONDS, LUT_SOURCE_SELECTION_INVALID_DETAIL, PREVIEW_CACHE_UNAVAILABLE_DETAIL,
+  handleCoreError, imageToPngBytes,
   isNonFatalGlbError, isRouterHandledError, publicPipelineValidationDetail, recomputeGradientGroupsIntoSession,
   requireSession, resolveMaterialBackingIndex, validateDynamicMaterialSettings, validateMaterialSource,
   validateSvgHoleCompensation, validateUniqueDynamicMaterialSelection,
@@ -408,12 +413,43 @@ function parsePreviewReplacementRegions(value: string | null): Record<string, un
   }
 }
 
-router.get("/bed-sizes", {}, () => {
-  throw notPorted("BedManager (config.py)");
+router.get("/bed-sizes", { response: BedSizeListResponse }, () => {
+  const beds = BedManager.getAllBedOptions().map(([label, w, h, printerId]) => ({
+    label, width_mm: w, height_mm: h, is_default: label === BedManager.DEFAULT_BED, printer_id: printerId,
+  }));
+  return { beds };
 });
 
-router.get("/bed-preview", { query: { bed_label: t.str().nullable().default(null) } }, () => {
-  throw notPorted("BedManager and generate_empty_bed_glb");
+router.get("/bed-preview", { query: { bed_label: t.str().default(BedManager.DEFAULT_BED) } }, async ({ query }) => {
+  const [bedW, bedH] = BedManager.getBedSize(query.bed_label);
+  let glbPath: string | null = null;
+  try {
+    glbPath = await generateEmptyBedGlb(bedW, bedH);
+  } catch (error) {
+    if (isRouterHandledError(error)) handleCoreError(error, "Bed preview generation");
+    throw error;
+  }
+  if (glbPath === null) throw new HTTPException(500, "Failed to generate bed preview");
+  let glbId: string;
+  try {
+    glbId = await fileRegistry.registerPath(crypto.randomUUID(), glbPath, undefined, {
+      ttlSeconds: EPHEMERAL_PREVIEW_TTL_SECONDS,
+    });
+  } catch (error) {
+    try {
+      await removeFile(glbPath);
+    } catch (cleanupError) {
+      if (!(cleanupError instanceof OSError)) throw cleanupError;
+      log.warning("Failed to clean unregistered bed preview GLB", {
+        event: "converter_bed_preview_cleanup_failed",
+        path: glbPath,
+        error_type: cleanupError.name,
+        error_message: cleanupError.message,
+      });
+    }
+    throw error;
+  }
+  return { preview_3d_url: `/api/files/${glbId}` };
 });
 
 router.post("/auto-detect-colors", {

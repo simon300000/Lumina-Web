@@ -177,7 +177,6 @@ test("samples boundaries with GEOS and shares their mask with helper Workers", a
   const { files } = JSON.parse(readFileSync(file, "utf8")) as Json;
   let count = 0;
   for (const { name, bytes, error, mask } of files) {
-    if (name === "bad_utf8") continue; // unfinished, see pipeline_s07.test.ts
     if (error) {
       expect((await send(page, { boundary: bytes })).status, name).not.toBe(200);
       continue;

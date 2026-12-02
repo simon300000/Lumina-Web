@@ -145,7 +145,6 @@ describe("mesh generators", () => {
       else s07.expectArray(rasterizeBoundaryGeometry(await loaded, size), [20, 24], entry.result, "bool");
     }
     for (const entry of bounds.index.files) {
-      if (entry.name === "bad_utf8") continue; // see below
       const loaded = loadBoundaryGeometry(await store(entry.name, Uint8Array.from(entry.bytes as number[])));
       if (entry.error) {
         await expect(loaded, entry.name).rejects.toMatchObject({ name: entry.error, message: entry.message });
@@ -162,7 +161,6 @@ describe("mesh generators", () => {
         .toThrow(expect.objectContaining({ name: entry.error, message: entry.message }));
     }
   });
-  it.todo("has Python's error for boundary files that are not UTF-8 (needs the shared decoder)");
 });
 
 function context(entry: Json): MeshContext {

@@ -17,6 +17,7 @@ import {
 import { readFileBytes } from "../../engine/storage.ts";
 import { type TaskContext, transferResult } from "../../engine/tasks.ts";
 import { pyJsonLoads, toNumber } from "../../lib/python_json.ts";
+import { decodeUtf8 } from "../../lib/utf8.ts";
 import { Scene, Trimesh } from "../../lib/trimesh.ts";
 import { type Matrix4, applyTransform } from "../../lib/trimesh_ops.ts";
 import type { NumberArray } from "../../lib/types.ts";
@@ -245,8 +246,8 @@ function shareArray<T extends NumberArray>(data: T, arrays: MeshArrays): T {
 /** Load the optional puzzle boundary, in pixels with y down, from a JSON file. */
 export async function loadBoundaryGeometry(path: string | null | undefined): Promise<Geometry | null> {
   if (!path) return null;
-  // To do: Python's UnicodeDecodeError, once the shared UTF-8 decoder is exported.
-  const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await readFileBytes(path));
+  // open(..., encoding="utf-8"): a BOM is kept, so json.load() rejects it, and invalid bytes raise UnicodeDecodeError.
+  const text = decodeUtf8(await readFileBytes(path));
   // Python also translates line ends, which changes the positions in errors. The numbers become plain numbers.
   const payload = pyJsonLoads(text.replace(/\r\n?/g, "\n")) as Record<"polygon_px" | "holes_px", unknown>;
   const toRing = (ring: unknown): [number, number][] =>
