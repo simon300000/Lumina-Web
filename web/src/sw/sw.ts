@@ -65,9 +65,11 @@ async function appFile(path: string, integrity: string, event: FetchEvent): Prom
   try {
     response = await fetchAppFile(path, integrity);
   } catch {
+    // Offline, or the server already has another version. Never run code that was not checked: it could mix
+    // versions without an error. The page can be newer, because it then loads the files of its own version.
+    if (/\.(js|mjs|wasm)$/.test(path)) return Response.error();
     // A module that was not downloaded with the app must be from the same version as the code that calls it.
     if (path.startsWith("/wasm/") && !manifest?.files[path]?.precache) return Response.error();
-    // A newer version may already be on the server. Use the file, but do not cache it as ours.
     return fetch(path);
   }
   if (response.ok) {

@@ -13,6 +13,7 @@
 // Indices and counts are Int32Array. Flat arrays are in C order.
 
 import { ValueError } from "../engine/errors.ts";
+import { ReservedArrays, type ReserveMemory } from "./reserve.ts";
 import type { TypedArray } from "./types.ts";
 
 type BigIntArray = BigInt64Array | BigUint64Array;
@@ -67,31 +68,46 @@ function less(a: number, b: number): boolean {
 // ------------------------------------------------------------------ keys
 
 /** A new array with the same values, or undefined if an int64/uint64 value is beyond 2**53. */
-function toFloat64(a: TypedArray): Float64Array | undefined {
-  if (!isBig(a)) return new Float64Array(a);
+function toFloat64(a: TypedArray, arrays?: ReservedArrays): Float64Array | undefined {
   const n = a.length;
-  const out = new Float64Array(n);
+  if (!isBig(a)) {
+    if (!arrays) return new Float64Array(a);
+    const copy = arrays.create(Float64Array, n);
+    copy.set(a);
+    return copy;
+  }
+  const out = arrays ? arrays.create(Float64Array, n) : new Float64Array(n);
   // 32-bit halves avoid allocating a BigInt for every element.
   const low = new Uint32Array(a.buffer, a.byteOffset, n * 2);
   const high = a instanceof BigInt64Array ? new Int32Array(a.buffer, a.byteOffset, n * 2) : low;
   for (let i = 0; i < n; i++) {
     const h = high[2 * i + 1];
-    if (h >= 0x200000 || h < -0x200000) return undefined;
+    if (h >= 0x200000 || h < -0x200000) {
+      arrays?.release(out);
+      return undefined;
+    }
     out[i] = h * 4294967296 + low[2 * i];
   }
   return out;
 }
 
 /** Numbers that compare exactly like the values of `a`. The sorts only compare, so they make the same moves. */
-function orderKeys(a: TypedArray): Float64Array {
-  const numbers = toFloat64(a);
+function orderKeys(a: TypedArray, arrays?: ReservedArrays): Float64Array {
+  const numbers = toFloat64(a, arrays);
   if (numbers) return numbers;
   const big = a as BigIntArray;
-  const { values } = unique(big);
-  const out = new Float64Array(big.length);
-  for (let i = 0; i < out.length; i++) {
+  const n = big.length;
+  const type: { new (length: number): BigIntArray; readonly BYTES_PER_ELEMENT: number } =
+    big instanceof BigInt64Array ? BigInt64Array : BigUint64Array;
+  const values = arrays ? arrays.create(type, n) : new type(n);
+  values.set(big as never);
+  values.sort();
+  let groups = 0;
+  for (let i = 0; i < n; i++) if (i === 0 || values[i] !== values[i - 1]) values[groups++] = values[i];
+  const out = arrays ? arrays.create(Float64Array, n) : new Float64Array(n);
+  for (let i = 0; i < n; i++) {
     let lo = 0;
-    let hi = values.length;
+    let hi = groups;
     while (lo < hi) {
       const mid = (lo + hi) >>> 1;
       if (values[mid] < big[i]) lo = mid + 1;
@@ -99,6 +115,7 @@ function orderKeys(a: TypedArray): Float64Array {
     }
     out[i] = lo;
   }
+  arrays?.release(values);
   return out;
 }
 
@@ -304,11 +321,26 @@ function introsort(k: Float64Array, t: Int32Array): void {
   }
 }
 
-/** numpy.argsort(a), also with kind="quicksort". */
-export function argsort(a: TypedArray): Int32Array {
-  const order = arange(a.length);
-  introsort(orderKeys(a), order);
-  return order;
+/** numpy.argsort(a), also with kind="quicksort". `reserve` does not count what the JS engine uses to sort. */
+export function argsort(a: TypedArray, reserve?: ReserveMemory): Int32Array {
+  if (!reserve) {
+    const order = arange(a.length);
+    introsort(orderKeys(a), order);
+    return order;
+  }
+  const arrays = new ReservedArrays(reserve);
+  try {
+    const order = arrays.create(Int32Array, a.length);
+    for (let i = 0; i < order.length; i++) order[i] = i;
+    const keys = orderKeys(a, arrays);
+    introsort(keys, order);
+    arrays.release(keys);
+    arrays.keep(order);
+    return order;
+  } catch (e) {
+    arrays.releaseAll();
+    throw e;
+  }
 }
 
 /** numpy.argsort(a, axis=1) of a (rows, cols) array. */
