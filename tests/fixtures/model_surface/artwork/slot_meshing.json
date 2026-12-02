@@ -1,0 +1,1382 @@
+{
+ "scenes": [
+  {
+   "name": "adjacent",
+   "matrix": "adjacent",
+   "args": {
+    "slot_names": [
+     "Red",
+     "Green"
+    ],
+    "preview_colors": {
+     "0": [
+      255,
+      0,
+      0,
+      255
+     ],
+     "1": [
+      0,
+      255,
+      0
+     ]
+    },
+    "target_h": 3,
+    "pixel_scale": 0.4,
+    "layer_heights_mm": [
+     0.08,
+     0.08
+    ]
+   },
+   "preview_ndarray_keys": [],
+   "result": {
+    "value": {
+     "nodes": {
+      "Red": "Red",
+      "Green": "Green"
+     },
+     "geometry": [
+      {
+       "name": "Red",
+       "metadata_name": "Red",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.07680000000000002,
+       "bounds": [
+        0.0,
+        0.0,
+        0.0,
+        0.8,
+        1.2000000000000002,
+        0.08
+       ],
+       "components": [
+        {
+         "volume": 0.07680000000000002,
+         "bounds": [
+          0.0,
+          0.0,
+          0.0,
+          0.8,
+          1.2000000000000002,
+          0.08
+         ]
+        }
+       ],
+       "euler_number": 2,
+       "face_colors": [
+        [
+         255,
+         0,
+         0,
+         255
+        ]
+       ],
+       "z_levels": [
+        0.0,
+        0.08
+       ]
+      },
+      {
+       "name": "Green",
+       "metadata_name": "Green",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.06400000000000002,
+       "bounds": [
+        0.4,
+        0.0,
+        0.0,
+        1.2000000000000002,
+        0.8,
+        0.16
+       ],
+       "components": [
+        {
+         "volume": 0.06400000000000003,
+         "bounds": [
+          0.4,
+          0.0,
+          0.0,
+          1.2000000000000002,
+          0.8,
+          0.16
+         ]
+        }
+       ],
+       "euler_number": 2,
+       "face_colors": [
+        [
+         0,
+         255,
+         0,
+         255
+        ]
+       ],
+       "z_levels": [
+        0.0,
+        0.08,
+        0.16
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "half",
+   "matrix": "half",
+   "args": {
+    "slot_names": [
+     "Artwork"
+    ],
+    "preview_colors": {
+     "0": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    "target_h": 2,
+    "pixel_scale": 0.1,
+    "layer_heights_mm": [
+     0.04,
+     0.08,
+     0.1
+    ]
+   },
+   "preview_ndarray_keys": [],
+   "result": {
+    "value": {
+     "nodes": {
+      "Artwork": "Artwork"
+     },
+     "geometry": [
+      {
+       "name": "Artwork",
+       "metadata_name": "Artwork",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.005800000000000002,
+       "bounds": [
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        0.2,
+        0.22
+       ],
+       "components": [
+        {
+         "volume": 0.0058000000000000005,
+         "bounds": [
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          0.2,
+          0.22
+         ]
+        }
+       ],
+       "euler_number": 0,
+       "face_colors": [
+        [
+         255,
+         0,
+         0,
+         255
+        ]
+       ],
+       "z_levels": [
+        0.0,
+        0.04,
+        0.08,
+        0.12,
+        0.22
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mixed",
+   "matrix": "mixed",
+   "args": {
+    "slot_names": [
+     "White",
+     "Cyan",
+     "Magenta"
+    ],
+    "preview_colors": {
+     "0": [
+      250,
+      250,
+      250,
+      255
+     ],
+     "1": [
+      10.9,
+      20,
+      30
+     ]
+    },
+    "target_h": 6,
+    "pixel_scale": 0.25,
+    "layer_heights_mm": [
+     0.12,
+     0.04,
+     0.08,
+     0.06
+    ]
+   },
+   "preview_ndarray_keys": [
+    "0"
+   ],
+   "result": {
+    "value": {
+     "nodes": {
+      "White": "White",
+      "Cyan": "Cyan",
+      "Magenta": "Magenta"
+     },
+     "geometry": [
+      {
+       "name": "White",
+       "metadata_name": "White",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.21374999999999997,
+       "bounds": [
+        0.0,
+        0.0,
+        0.0,
+        1.75,
+        1.5,
+        0.3
+       ],
+       "components": [
+        {
+         "volume": 0.007499999999999993,
+         "bounds": [
+          1.0,
+          1.25,
+          0.0,
+          1.25,
+          1.5,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.015,
+         "bounds": [
+          0.5,
+          1.0,
+          0.0,
+          1.0,
+          1.25,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.007500000000000009,
+         "bounds": [
+          1.5,
+          1.0,
+          0.0,
+          1.75,
+          1.25,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.0075,
+         "bounds": [
+          0.0,
+          0.75,
+          0.0,
+          0.25,
+          1.0,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.015000000000000005,
+         "bounds": [
+          1.0,
+          0.5,
+          0.0,
+          1.5,
+          0.75,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.0024999999999999966,
+         "bounds": [
+          0.0,
+          1.25,
+          0.12,
+          0.25,
+          1.5,
+          0.16
+         ]
+        },
+        {
+         "volume": 0.005000000000000005,
+         "bounds": [
+          1.5,
+          1.0,
+          0.16,
+          1.75,
+          1.25,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.005,
+         "bounds": [
+          1.5,
+          0.25,
+          0.16,
+          1.75,
+          0.5,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.008749999999999999,
+         "bounds": [
+          1.0,
+          0.0,
+          0.16,
+          1.25,
+          0.25,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.003749999999999993,
+         "bounds": [
+          0.25,
+          1.25,
+          0.24,
+          0.5,
+          1.5,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.0037499999999999873,
+         "bounds": [
+          1.5,
+          1.25,
+          0.24,
+          1.75,
+          1.5,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.0075,
+         "bounds": [
+          0.5,
+          0.25,
+          0.24,
+          1.0,
+          0.5,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.06874999999999999,
+         "bounds": [
+          0.25,
+          0.0,
+          0.0,
+          1.25,
+          1.5,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.010000000000000018,
+         "bounds": [
+          1.0,
+          1.0,
+          0.12,
+          1.75,
+          1.5,
+          0.16
+         ]
+        },
+        {
+         "volume": 0.033749999999999974,
+         "bounds": [
+          0.75,
+          0.5,
+          0.12,
+          1.5,
+          1.25,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.012499999999999995,
+         "bounds": [
+          0.0,
+          0.5,
+          0.16,
+          0.5,
+          0.75,
+          0.3
+         ]
+        }
+       ],
+       "euler_number": 32,
+       "face_colors": [
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       "z_levels": [
+        0.0,
+        0.12,
+        0.16,
+        0.24,
+        0.3
+       ]
+      },
+      {
+       "name": "Cyan",
+       "metadata_name": "Cyan",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.14125,
+       "bounds": [
+        0.0,
+        0.0,
+        0.0,
+        1.75,
+        1.5,
+        0.3
+       ],
+       "components": [
+        {
+         "volume": 0.0075,
+         "bounds": [
+          0.0,
+          1.25,
+          0.0,
+          0.25,
+          1.5,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.015,
+         "bounds": [
+          0.25,
+          0.5,
+          0.0,
+          0.5,
+          1.0,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.01,
+         "bounds": [
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.5,
+          0.16
+         ]
+        },
+        {
+         "volume": 0.007500000000000002,
+         "bounds": [
+          1.5,
+          0.25,
+          0.0,
+          1.75,
+          0.5,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.0025000000000000022,
+         "bounds": [
+          0.75,
+          0.25,
+          0.12,
+          1.0,
+          0.5,
+          0.16
+         ]
+        },
+        {
+         "volume": 0.0025,
+         "bounds": [
+          0.25,
+          0.0,
+          0.12,
+          0.5,
+          0.25,
+          0.16
+         ]
+        },
+        {
+         "volume": 0.009999999999999998,
+         "bounds": [
+          0.25,
+          0.5,
+          0.16,
+          0.75,
+          0.75,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.004999999999999999,
+         "bounds": [
+          0.5,
+          0.0,
+          0.16,
+          0.75,
+          0.25,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.003750000000000009,
+         "bounds": [
+          1.25,
+          1.25,
+          0.24,
+          1.5,
+          1.5,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.007500000000000004,
+         "bounds": [
+          0.0,
+          0.75,
+          0.24,
+          0.5,
+          1.0,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.0074999999999999815,
+         "bounds": [
+          1.25,
+          0.5,
+          0.24,
+          1.75,
+          0.75,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.00375,
+         "bounds": [
+          0.0,
+          0.25,
+          0.24,
+          0.25,
+          0.5,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.0037500000000000033,
+         "bounds": [
+          0.75,
+          0.0,
+          0.24,
+          1.0,
+          0.25,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.02250000000000002,
+         "bounds": [
+          0.75,
+          0.75,
+          0.0,
+          1.75,
+          1.0,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.01750000000000001,
+         "bounds": [
+          0.25,
+          1.0,
+          0.12,
+          1.0,
+          1.5,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.015000000000000013,
+         "bounds": [
+          1.25,
+          0.0,
+          0.12,
+          1.75,
+          0.25,
+          0.3
+         ]
+        }
+       ],
+       "euler_number": 32,
+       "face_colors": [
+        [
+         10,
+         20,
+         30,
+         255
+        ]
+       ],
+       "z_levels": [
+        0.0,
+        0.12,
+        0.16,
+        0.24,
+        0.3
+       ]
+      },
+      {
+       "name": "Magenta",
+       "metadata_name": "Magenta",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.1325,
+       "bounds": [
+        0.0,
+        0.0,
+        0.0,
+        1.75,
+        1.5,
+        0.3
+       ],
+       "components": [
+        {
+         "volume": 0.00750000000000002,
+         "bounds": [
+          1.25,
+          1.25,
+          0.0,
+          1.5,
+          1.5,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.007500000000000001,
+         "bounds": [
+          0.75,
+          0.75,
+          0.0,
+          1.0,
+          1.0,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.007500000000000001,
+         "bounds": [
+          0.75,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.007500000000000002,
+         "bounds": [
+          1.5,
+          0.0,
+          0.0,
+          1.75,
+          0.25,
+          0.12
+         ]
+        },
+        {
+         "volume": 0.002500000000000001,
+         "bounds": [
+          0.5,
+          0.25,
+          0.12,
+          0.75,
+          0.5,
+          0.16
+         ]
+        },
+        {
+         "volume": 0.0025,
+         "bounds": [
+          1.25,
+          0.25,
+          0.12,
+          1.5,
+          0.5,
+          0.16
+         ]
+        },
+        {
+         "volume": 0.005000000000000004,
+         "bounds": [
+          1.0,
+          1.0,
+          0.16,
+          1.25,
+          1.25,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.00500000000000001,
+         "bounds": [
+          1.5,
+          0.75,
+          0.16,
+          1.75,
+          1.0,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.005,
+         "bounds": [
+          1.25,
+          0.5,
+          0.16,
+          1.5,
+          0.75,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.004999999999999998,
+         "bounds": [
+          0.0,
+          0.0,
+          0.16,
+          0.25,
+          0.25,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.003750000000000001,
+         "bounds": [
+          1.5,
+          1.0,
+          0.24,
+          1.75,
+          1.25,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.0037499999999999986,
+         "bounds": [
+          0.75,
+          0.75,
+          0.24,
+          1.0,
+          1.0,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.0037499999999999916,
+         "bounds": [
+          1.0,
+          0.5,
+          0.24,
+          1.25,
+          0.75,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.00375,
+         "bounds": [
+          0.25,
+          0.0,
+          0.24,
+          0.5,
+          0.25,
+          0.3
+         ]
+        },
+        {
+         "volume": 0.047500000000000014,
+         "bounds": [
+          0.0,
+          0.75,
+          0.0,
+          0.75,
+          1.5,
+          0.24
+         ]
+        },
+        {
+         "volume": 0.014999999999999994,
+         "bounds": [
+          0.75,
+          0.0,
+          0.16,
+          1.25,
+          0.5,
+          0.24
+         ]
+        }
+       ],
+       "euler_number": 32,
+       "face_colors": [
+        [
+         200,
+         200,
+         200,
+         255
+        ]
+       ],
+       "z_levels": [
+        0.0,
+        0.12,
+        0.16,
+        0.24,
+        0.3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ring",
+   "matrix": "ring",
+   "args": {
+    "slot_names": [
+     "Only"
+    ],
+    "preview_colors": {
+     "0": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "target_h": 5,
+    "pixel_scale": 1.0,
+    "layer_heights_mm": [
+     0.2,
+     0.2
+    ]
+   },
+   "preview_ndarray_keys": [],
+   "result": {
+    "value": {
+     "nodes": {
+      "Only": "Only"
+     },
+     "geometry": [
+      {
+       "name": "Only",
+       "metadata_name": "Only",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 9.600000000000001,
+       "bounds": [
+        0.0,
+        0.0,
+        0.0,
+        5.0,
+        5.0,
+        0.4
+       ],
+       "components": [
+        {
+         "volume": 9.600000000000001,
+         "bounds": [
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          5.0,
+          0.4
+         ]
+        }
+       ],
+       "euler_number": 0,
+       "face_colors": [
+        [
+         1,
+         2,
+         3,
+         4
+        ]
+       ],
+       "z_levels": [
+        0.0,
+        0.4
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "air",
+   "matrix": "air",
+   "args": {
+    "slot_names": [
+     "A",
+     "B"
+    ],
+    "preview_colors": {},
+    "target_h": 3,
+    "pixel_scale": 0.5,
+    "layer_heights_mm": [
+     0.1,
+     0.1
+    ]
+   },
+   "preview_ndarray_keys": [],
+   "result": {
+    "value": {
+     "nodes": {},
+     "geometry": []
+    }
+   }
+  },
+  {
+   "name": "single",
+   "matrix": "single",
+   "args": {
+    "slot_names": [
+     "Same",
+     "Same",
+     "X",
+     "Y"
+    ],
+    "preview_colors": {
+     "3": [
+      9,
+      8,
+      7,
+      6
+     ]
+    },
+    "target_h": 3,
+    "pixel_scale": 0.3,
+    "layer_heights_mm": [
+     0.1,
+     0.05
+    ]
+   },
+   "preview_ndarray_keys": [],
+   "result": {
+    "value": {
+     "nodes": {
+      "Same": "Same_1",
+      "Y": "Y"
+     },
+     "geometry": [
+      {
+       "name": "Same",
+       "metadata_name": "Same",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.026999999999999996,
+       "bounds": [
+        0.3,
+        0.3,
+        0.0,
+        1.2,
+        0.6,
+        0.1
+       ],
+       "components": [
+        {
+         "volume": 0.026999999999999996,
+         "bounds": [
+          0.3,
+          0.3,
+          0.0,
+          1.2,
+          0.6,
+          0.1
+         ]
+        }
+       ],
+       "euler_number": 2,
+       "face_colors": [
+        [
+         200,
+         200,
+         200,
+         255
+        ]
+       ],
+       "z_levels": [
+        0.0,
+        0.1
+       ]
+      },
+      {
+       "name": "Same_1",
+       "metadata_name": "Same",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.013500000000000003,
+       "bounds": [
+        0.6,
+        0.0,
+        0.1,
+        0.8999999999999999,
+        0.8999999999999999,
+        0.15000000000000002
+       ],
+       "components": [
+        {
+         "volume": 0.013500000000000003,
+         "bounds": [
+          0.6,
+          0.0,
+          0.1,
+          0.8999999999999999,
+          0.8999999999999999,
+          0.15000000000000002
+         ]
+        }
+       ],
+       "euler_number": 2,
+       "face_colors": [
+        [
+         200,
+         200,
+         200,
+         255
+        ]
+       ],
+       "z_levels": [
+        0.1,
+        0.15000000000000002
+       ]
+      },
+      {
+       "name": "Y",
+       "metadata_name": "Y",
+       "physical_z_schedule": true,
+       "is_watertight": true,
+       "is_volume": true,
+       "volume": 0.0045000000000000005,
+       "bounds": [
+        1.2,
+        0.0,
+        0.1,
+        1.5,
+        0.3,
+        0.15000000000000002
+       ],
+       "components": [
+        {
+         "volume": 0.004500000000000001,
+         "bounds": [
+          1.2,
+          0.0,
+          0.1,
+          1.5,
+          0.3,
+          0.15000000000000002
+         ]
+        }
+       ],
+       "euler_number": 2,
+       "face_colors": [
+        [
+         9,
+         8,
+         7,
+         6
+        ]
+       ],
+       "z_levels": [
+        0.1,
+        0.15000000000000002
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "scene_errors": {
+  "ndim2": {
+   "error": [
+    "ValueError",
+    "full_matrix must be a 3D voxel matrix."
+   ]
+  },
+  "target_h_zero": {
+   "error": [
+    "ValueError",
+    "target_h and pixel_scale must be positive."
+   ]
+  },
+  "pixel_scale_negative": {
+   "error": [
+    "ValueError",
+    "target_h and pixel_scale must be positive."
+   ]
+  },
+  "heights_length": {
+   "error": [
+    "ValueError",
+    "layer_heights_mm must match the voxel matrix Z depth."
+   ]
+  },
+  "heights_zero": {
+   "error": [
+    "ValueError",
+    "layer_heights_mm must contain positive finite values."
+   ]
+  },
+  "heights_nan": {
+   "error": [
+    "ValueError",
+    "layer_heights_mm must contain positive finite values."
+   ]
+  },
+  "height_mismatch": {
+   "error": [
+    "ValueError",
+    "height_px must be an integer covering the label rows"
+   ]
+  }
+ },
+ "footprints": [
+  {
+   "matrix": "mixed",
+   "material_count": 3,
+   "target_h": 6,
+   "pixel_scale": 0.25,
+   "result": {
+    "value": {
+     "geom_type": "Polygon",
+     "is_empty": false,
+     "area": 2.625,
+     "bounds": [
+      0.0,
+      0.0,
+      1.75,
+      1.5
+     ],
+     "polygon_count": 1,
+     "interior_count": 0
+    }
+   }
+  },
+  {
+   "matrix": "mixed",
+   "material_count": 1,
+   "target_h": 6,
+   "pixel_scale": 0.25,
+   "result": {
+    "value": {
+     "geom_type": "MultiPolygon",
+     "is_empty": false,
+     "area": 1.75,
+     "bounds": [
+      0.0,
+      0.0,
+      1.75,
+      1.5
+     ],
+     "polygon_count": 3,
+     "interior_count": 2
+    }
+   }
+  },
+  {
+   "matrix": "mixed",
+   "material_count": 6,
+   "target_h": 6,
+   "pixel_scale": 0.3,
+   "result": {
+    "value": {
+     "geom_type": "Polygon",
+     "is_empty": false,
+     "area": 3.78,
+     "bounds": [
+      0.0,
+      0.0,
+      2.1,
+      1.7999999999999998
+     ],
+     "polygon_count": 1,
+     "interior_count": 0
+    }
+   }
+  },
+  {
+   "matrix": "ring",
+   "material_count": 1,
+   "target_h": 5,
+   "pixel_scale": 1.0,
+   "result": {
+    "value": {
+     "geom_type": "Polygon",
+     "is_empty": false,
+     "area": 24.0,
+     "bounds": [
+      0.0,
+      0.0,
+      5.0,
+      5.0
+     ],
+     "polygon_count": 1,
+     "interior_count": 1
+    }
+   }
+  },
+  {
+   "matrix": "air",
+   "material_count": 2,
+   "target_h": 3,
+   "pixel_scale": 0.5,
+   "result": {
+    "value": {
+     "geom_type": "GeometryCollection",
+     "is_empty": true,
+     "area": 0.0,
+     "bounds": null,
+     "polygon_count": 0,
+     "interior_count": 0
+    }
+   }
+  },
+  {
+   "matrix": "single",
+   "material_count": 1,
+   "target_h": 3,
+   "pixel_scale": 0.3,
+   "result": {
+    "value": {
+     "geom_type": "Polygon",
+     "is_empty": false,
+     "area": 0.26999999999999996,
+     "bounds": [
+      0.3,
+      0.3,
+      1.2,
+      0.6
+     ],
+     "polygon_count": 1,
+     "interior_count": 0
+    }
+   }
+  },
+  {
+   "matrix": "single",
+   "material_count": 4,
+   "target_h": 3,
+   "pixel_scale": 0.3,
+   "result": {
+    "value": {
+     "geom_type": "MultiPolygon",
+     "is_empty": false,
+     "area": 0.5399999999999998,
+     "bounds": [
+      0.3,
+      0.0,
+      1.5,
+      0.8999999999999999
+     ],
+     "polygon_count": 2,
+     "interior_count": 0
+    }
+   }
+  },
+  {
+   "matrix": "adjacent",
+   "material_count": 2,
+   "target_h": 4,
+   "pixel_scale": 0.7,
+   "result": {
+    "value": {
+     "geom_type": "Polygon",
+     "is_empty": false,
+     "area": 3.919999999999998,
+     "bounds": [
+      0.0,
+      0.7,
+      2.0999999999999996,
+      2.8
+     ],
+     "polygon_count": 1,
+     "interior_count": 0
+    }
+   }
+  }
+ ],
+ "footprint_errors": {
+  "ndim2": {
+   "error": [
+    "ValueError",
+    "full_matrix must be a 3D voxel matrix."
+   ]
+  },
+  "material_count_zero": {
+   "error": [
+    "ValueError",
+    "material_count must be positive."
+   ]
+  },
+  "target_h_zero": {
+   "error": [
+    "ValueError",
+    "target_h and pixel_scale must be positive."
+   ]
+  },
+  "pixel_scale_zero": {
+   "error": [
+    "ValueError",
+    "target_h and pixel_scale must be positive."
+   ]
+  }
+ }
+}
