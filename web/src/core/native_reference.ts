@@ -3,16 +3,15 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Native ChromaPrint3D sources: ColorDB JSON, stage model JSON, representative recipe JSON and ModelPackage v2
-// msgpack. The functions that find related files are added separately. synthesize_rgb_and_stacks_from_model_package
-// is not ported, because nothing calls it.
+// msgpack. synthesize_rgb_and_stacks_from_model_package is not ported, because nothing calls it.
 import { FileNotFoundError, OSError, PyTypeError, ValueError } from "../engine/errors";
 import { readStaticData } from "../engine/static_data";
 import { ResourceLoadError } from "../engine/site_files";
-import { readFile, readFileBytes } from "../engine/storage";
-import { getUserFile, readUserFileBytes } from "../engine/user_files";
+import { listFilePaths, readFile, readFileBytes } from "../engine/storage";
+import { getUserFile, listUserFiles, readUserFileBytes } from "../engine/user_files";
 import { mean } from "../lib/np_reduce";
 import { formatFixed, pyBool, pyInt, pyIterate, pyLower, pySplit, pyStr, pyStrip, pyTypeName } from "../lib/py_builtins";
-import { PyFloat, pyFloat } from "../lib/python_json";
+import { PyFloat, compareCodePoints, pyFloat } from "../lib/python_json";
 import {
   COLOR_BGR2Lab, COLOR_BGR2RGB, COLOR_Lab2BGR, COLOR_RGB2BGR, type OpenCV, loadOpenCV,
 } from "../wasm/opencv";
@@ -516,7 +515,8 @@ export function resolveNativePath(path: string): string {
   return path.startsWith("/") ? path : (resolveRelativePath(path) ?? path);
 }
 
-const isLibraryPath = (path: string) => path.startsWith("lut-preset/");
+const LUTS_ROOT = "lut-preset";
+const isLibraryPath = (path: string) => path.startsWith(`${LUTS_ROOT}/`);
 
 /**
  * Reads a LUT file: a user's library file, a bundled file or a temporary file of `engine/storage` (such as the
@@ -826,8 +826,8 @@ function firstRecipeLength(data: LutDict): number {
 
 /**
  * The native assets of a source file. `data` is its parsed content; without it, a JSON file is read. Model
- * packages are read again from their file, as upstream does. Stage models look for related files, which is not
- * connected yet.
+ * packages are read again from their file, as upstream does. Stage models also use the model package and ColorDBs
+ * next to them or bundled for their vendor and material.
  */
 export async function discoverNativeReferenceContext(
   path: string, data?: unknown,
@@ -877,8 +877,104 @@ export async function discoverNativeReferenceContext(
     });
   }
   if (looksLikeReferenceStageModel(content)) {
-    // A plain Error: not connected yet, so no handler of upstream's errors can take it for a damaged file.
-    throw new Error(`Native stage models are not available in Lumina-Web yet: ${path}`);
+    const map = content as LutDict;
+    const [vendor, materialType] = inferVendorMaterialFromStagePath(resolved);
+    const channelKeys = extractStageModelChannelKeys(map);
+    const selectedDbPaths = dictGet(map, "selected_db_paths");
+    let packages: string[];
+    let dbPaths: string[];
+    if (Array.isArray(selectedDbPaths) && selectedDbPaths.length > 0) {
+      dbPaths = (selectedDbPaths as unknown[]).map(pyStr).filter((item) => item !== "").map(resolveNativePath);
+      packages = [];
+    } else {
+      packages = await findNearbyMsgpack(resolved);
+      dbPaths = await findNearbyJson(resolved, looksLikeReferenceColordb);
+    }
+    const globalPackage = globalModelPackFor(vendor, materialType);
+    if (globalPackage && !packages.includes(globalPackage)) packages.unshift(globalPackage);
+    if (!pyBool(selectedDbPaths)) {
+      const globalDbs = globalDbsFor(vendor, materialType);
+      if (globalDbs.length > 0) dbPaths = [...new Set([...globalDbs, ...dbPaths])];
+    }
+    packages = await filterCompatiblePaths(packages, channelKeys, isCompatibleModelPackage);
+    dbPaths = await filterCompatiblePaths(dbPaths, channelKeys, isCompatibleColordb);
+    const supportedModes = packages.length > 0 ? (await parseModelPackageFile(packages[0]!)).supported_modes : [];
+    return nativeContext({
+      source_kind: SOURCE_KIND_STAGE_MODEL,
+      primary_path: resolved,
+      package_path: packages[0] ?? null,
+      stage_model_path: resolved,
+      db_paths: dbPaths,
+      supported_modes: supportedModes,
+      channel_keys: channelKeys,
+      vendor,
+      material_type: materialType,
+    });
   }
   return null;
+}
+
+/** Vendor and material type from a stage model name: `<vendor>_<material>[_stage_B].json`. */
+function inferVendorMaterialFromStagePath(path: string): [vendor: string | null, materialType: string | null] {
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  const dot = name.lastIndexOf(".");
+  let stem = pyLower(dot > 0 ? name.slice(0, dot) : name);
+  if (stem.endsWith("_stage_b")) stem = stem.slice(0, -8);
+  const parts = stem.split("_");
+  return parts.length >= 2 ? [parts[0]!.replaceAll("bambulab", "BambuLab"), parts[1]!.toUpperCase()] : [null, null];
+}
+
+const parentOf = (path: string) => (path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "");
+
+/**
+ * The files directly in `directory` with this extension (`Path(directory).glob("*.ext")`, which includes names
+ * starting with "."). Folders that can be listed here: bundled folders, folders of the user's LUT library, and the
+ * temporary folder of an engine. Any other folder, such as the folder above the library, has no files here.
+ */
+async function filesIn(directory: string, extension: string): Promise<string[]> {
+  const direct = (paths: string[]) => paths.filter((path) =>
+    path.startsWith(`${directory}/`) && !path.slice(directory.length + 1).includes("/") && path.endsWith(extension));
+  if (directory === BUNDLED_DATA_ROOT || directory.startsWith(`${BUNDLED_DATA_ROOT}/`)) {
+    return bundledFiles(directory, false, extension);
+  }
+  if (directory === LUTS_ROOT || directory.startsWith(`${LUTS_ROOT}/`)) {
+    return direct((await listUserFiles(directory)).map((file) => file.path));
+  }
+  // A temporary file is `<engine id>/<name>`.
+  if (directory !== "" && !directory.includes("/") && directory !== "assets") return direct(await listFilePaths());
+  return [];
+}
+
+/** The folder of `path` and the folder above it (upstream: unless it is the file system root). */
+function nearbyRoots(path: string): string[] {
+  const parent = parentOf(path);
+  return parent === "" ? [parent] : [parent, parentOf(parent)];
+}
+
+/** `_find_nearby_json`: readable JSON files next to `path` or one folder up that pass `predicate`, sorted. */
+async function findNearbyJson(path: string, predicate: (data: unknown) => boolean): Promise<string[]> {
+  const results: string[] = [];
+  for (const root of nearbyRoots(path)) {
+    for (const candidate of await filesIn(root, ".json")) {
+      if (results.includes(candidate)) continue;
+      let data: unknown;
+      try {
+        data = await readNativeJson(candidate);
+      } catch (error) {
+        rethrowSiteErrors(error);
+        continue;
+      }
+      if (predicate(data)) results.push(candidate);
+    }
+  }
+  return results.sort(compareCodePoints);
+}
+
+/** `_find_nearby_msgpack`: msgpack files next to `path` or one folder up, sorted. */
+async function findNearbyMsgpack(path: string): Promise<string[]> {
+  const results: string[] = [];
+  for (const root of nearbyRoots(path)) {
+    for (const candidate of await filesIn(root, ".msgpack")) if (!results.includes(candidate)) results.push(candidate);
+  }
+  return results.sort(compareCodePoints);
 }
