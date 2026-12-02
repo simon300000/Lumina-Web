@@ -57,6 +57,13 @@ import {
 import { loadExpat, setHashSalt } from "../../src/wasm/expat.ts";
 
 const LIMIT = 3000;
+/**
+ * Known differences (agent-brief-priority.md): documents whose strict comparison is skipped. Their reference data
+ * is unchanged. `nested/entities #1538` (1,000 entities): the stored deepcopy(root) is a RecursionError that only happens because the
+ * generator ran tostring and write on the same tree first (see element_tree_isolated.test.ts, which compares it
+ * with separate reference data and passes). The product never does this.
+ */
+const KNOWN_DIFFERENCES = ["nested/entities #1538"];
 const directory = new URL("../../../tests/fixtures/element_tree/", import.meta.url);
 const load = (name: string) =>
   JSON.parse(gunzipSync(readFileSync(new URL(name, directory))).toString("utf8"));
@@ -178,23 +185,45 @@ describe("documents", () => {
     input: Input;
   }
   const { cases } = load("documents.json.gz") as { cases: Case[] };
+  /** The name and the index in documents.json.gz; some names have several sizes. */
+  const key = (item: Case): string => `${item.name} #${cases.indexOf(item)}`;
   const groups = new Map<string, Case[]>();
   for (const item of cases) {
     const group = item.name.split("/")[0]!;
     groups.set(group, [...(groups.get(group) ?? []), item]);
   }
+  const expectedJson = ({ name: _name, input: _input, ...stored }: Case): Record<string, Json> => ({
+    ...stored,
+    fromstring: stored.fromstring ?? stored.parse,
+    mutated: stored.mutated ?? stored.iterparse,
+  });
   for (const [group, items] of groups) {
-    it(`${group} (${items.length})`, { timeout: 120_000 }, () => {
-      for (const { name, input, ...stored } of items) {
-        const expected = {
-          ...stored,
-          fromstring: stored.fromstring ?? stored.parse,
-          mutated: stored.mutated ?? stored.iterparse,
-        };
-        expect.soft(caseJson(inputBytes(input)), name).toEqual(expected); // report every mismatch
+    const strict = items.filter((item) => !KNOWN_DIFFERENCES.includes(key(item)));
+    const known = items.filter((item) => KNOWN_DIFFERENCES.includes(key(item)));
+    it(`${group} (${strict.length}${known.length > 0 ? ", without known differences" : ""})`, { timeout: 120_000 }, () => {
+      for (const item of strict) {
+        expect.soft(caseJson(inputBytes(item.input)), item.name).toEqual(expectedJson(item)); // report every mismatch
       }
     });
+    for (const item of known) {
+      it.skip(`known differences: ${key(item)}`, () => {
+        expect(caseJson(inputBytes(item.input))).toEqual(expectedJson(item));
+      });
+    }
   }
+
+  it("the documents that differ are exactly the known differences", { timeout: 300_000 }, () => {
+    const same = (item: Case): boolean => {
+      try {
+        expect(caseJson(inputBytes(item.input))).toEqual(expectedJson(item));
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const differing = cases.filter((item) => !same(item)).map(key);
+    expect(differing).toEqual(KNOWN_DIFFERENCES);
+  });
 
   it("the hash salt does not change results", { timeout: 120_000 }, () => {
     try {

@@ -17,11 +17,12 @@ test("parameters are checked like a Python call", async () => {
   await expect(generatePreviewCached({ lut_path: "x" })).rejects.toThrow(TypeError);
 });
 
-test("unported steps are handled like upstream's errors; unported options throw", async () => {
-  expect((await convertImageTo3d(REQUIRED))[3]).toMatch(/^\[S01\] S01 is not ported yet/);
+test("pipeline errors are status messages; unported options throw", async () => {
+  // modeling_mode defaults to vector, which needs an SVG.
+  expect((await convertImageTo3d(REQUIRED))[3]).toMatch(/^⚠️ Vector Native mode requires SVG files!/);
   const preview = await generatePreviewCached({ image_path: "a.png", lut_path: "x", target_width_mm: 60, color_mode: "BW" });
   expect(preview.slice(0, 2)).toEqual([null, null]);
-  expect(preview[2]).toMatch(/^\[P01\] P01 is not ported yet/);
+  expect(preview[2]).toMatch(/^\[P03\] /);
   await expect(convertImageTo3d({ ...REQUIRED, material_source: "material_archive" })).rejects.toThrow(NotPortedError);
 });
 

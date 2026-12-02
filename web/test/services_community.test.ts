@@ -9,7 +9,6 @@ import { readFileSync } from "node:fs";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { handleRequest } from "../src/api/app";
 import { resetEnv, setEnv } from "../src/api/environ";
-import { materialContentHashFromFileRecords } from "../src/api/routers/e2e_community";
 import { setPrintPhotoCodec } from "../src/api/print_photo_codec";
 import { captureCalibration, ownsCalibration, processOne } from "../src/api/services/contribution_queue";
 import { localResourceOrigin, localResourceReferences } from "../src/api/services/resource_activity";
@@ -20,7 +19,8 @@ import { normalizeAttribution } from "../src/core/resource_attribution";
 import {
   type Bytes, PreparedContribution, type ResourceKind, contributionPackage, prepareContribution, prepareOwnedRevision,
 } from "../src/core/resource_contribution";
-import { type ParsedLut, setResourceContributionDeps } from "../src/core/resource_contribution_deps";
+import { setResourceContributionDeps } from "../src/core/resource_contribution_deps";
+import { registryContributionDeps as real } from "../src/core/resource_contribution_registry_wiring";
 import { transaction } from "../src/engine/db";
 import {
   DecompressionBombWarning, FileNotFoundError, KeyError, OSError, UnidentifiedImageError,
@@ -153,20 +153,18 @@ async function setUpLibrary(): Promise<void> {
   let current = "";
   const recorded = (kind: ResourceKind, key: string, name: string) =>
     python(functions.prepare.find((item) => item.kind === kind && item.key === key)!.calls[name]!);
+  // The material functions are the real ones (the reference used the original ones too), except
+  // `measured_gradient_preview`, which is not ported: it returns what the original returned.
   setResourceContributionDeps({
     resolveSavedMaterialDir(key) {
-      if (!functions.prepare.some((item) => item.key === key && Object.keys(item.files).length > 0)) {
-        throw new FileNotFoundError(`Saved material directory not found: ${key}`);
-      }
       current = key;
-      return `materials/${key}`;
+      return real.resolveSavedMaterialDir(key);
     },
-    resolveStageAParamsPath: (directory) => `${directory}/stage_A_parameters.json`,
-    displayPayloadFromMaterialArchive: (_archive, key) => recorded("materials", key, "display_payload"),
+    resolveStageAParamsPath: real.resolveStageAParamsPath,
+    displayPayloadFromMaterialArchive: real.displayPayloadFromMaterialArchive,
     measuredGradientPreview: () => recorded("materials", current, "gradient_preview"),
-    pickerMetadataFromArchive: (_archive, options) =>
-      recorded("materials", options.relative_directory_name, "picker_metadata"),
-    materialContentHashFromFileRecords,
+    pickerMetadataFromArchive: real.pickerMetadataFromArchive,
+    materialContentHashFromFileRecords: real.materialContentHashFromFileRecords,
     localMaterialContentHash(directory) {
       const hash = world.hashes[directory.replace("materials/", "")];
       if (hash === undefined) throw new KeyError(directory);
@@ -176,12 +174,6 @@ async function setUpLibrary(): Promise<void> {
     catalogMaterialSource: (row) => (row.test_source ?? null) as string | null,
     getLutPath: (key) => lutPaths.get(key) ?? null,
     getAllLutFiles: () => [...lutPaths],
-    parseLut(name) {
-      current = name;
-      return { rgb: null, ...recorded("luts", name, "parsed") } as unknown as ParsedLut;
-    },
-    filamentDisplay: () => recorded("luts", current, "filament_display"),
-    lutBoardPreview: () => recorded("luts", current, "lut_board_preview"),
     readInstalledLutIndex: () => ({ luts: world.luts }),
     safeIndexInstalledPath: (row) => row.installed_path ? `${LUT_DIR}/${String(row.installed_path)}` : null,
   });

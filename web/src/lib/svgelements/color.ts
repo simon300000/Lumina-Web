@@ -59,18 +59,8 @@ const toInt = (value: bigint): Int => {
   return Number.isSafeInteger(number) ? number : value;
 };
 
-/** `int(text)`, including Python's limit on the number of digits. */
+/** `int(text)`; `pyInt` applies Python's limit on the number of digits. */
 export function intFromString(text: string): Int {
-  const digits = /^[+-]?([\p{Nd}_]*)/u.exec(pyStrip(text))![1]!.replaceAll("_", "");
-  if (digits.length > 4300) {
-    const count = Array.from(digits).length;
-    if (count > 4300) {
-      throw new ValueError(
-        `Exceeds the limit (4300 digits) for integer string conversion: value has ${count} digits; ` +
-          "use sys.set_int_max_str_digits() to increase the limit",
-      );
-    }
-  }
   return toInt(pyInt(text));
 }
 

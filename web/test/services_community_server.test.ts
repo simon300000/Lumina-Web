@@ -7,12 +7,12 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi 
 import { handleRequest } from "../src/api/app";
 import { resetEnv, setEnv } from "../src/api/environ";
 import { setPrintPhotoCodec } from "../src/api/print_photo_codec";
-import { materialContentHashFromFileRecords } from "../src/api/routers/e2e_community";
 import { captureCalibration, processOne, queueStore } from "../src/api/services/contribution_queue";
 import { ContributionConnection, connection } from "../src/api/services/resource_contribution";
 import { databaseLogSink, flushLogs, getLogger, setLogSink } from "../src/api/structured_logging";
 import { MAX_BYTES } from "../src/core/contribution_queue";
 import { setResourceContributionDeps } from "../src/core/resource_contribution_deps";
+import { materialContentHashFromFileRecords } from "../src/core/single_stage/material_package";
 import { DB_NAME, transaction, withLock } from "../src/engine/db";
 import { serializeError } from "../src/engine/errors";
 import { changeUserFiles } from "../src/engine/user_files";

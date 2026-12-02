@@ -5,7 +5,7 @@
 // The segmented GLB, as a standard installation builds it: without rasterio, every mesh uses the Shapely v1
 // kernel. The GLB is written to temporary storage; `glb_path` is its storage path.
 // Not ported: the material-archive branch of generate_segmented_glb (material_matrix: run() never uses it;
-// it throws NotPortedError), generate_realtime_glb with _create_preview_mesh, generate_empty_bed_glb, the v2
+// it throws NotPortedError), generate_realtime_glb with _create_preview_mesh, the v2
 // kernel (rasterio and manifold3d), and the timings that upstream writes to the cache.
 
 import { getLogger } from "../../api/structured_logging";
@@ -20,6 +20,7 @@ import { type GltfBufferItems, type GltfTree, exportSceneGlb } from "../../lib/t
 import { applyTransform, concatenate, extrudePolygon } from "../../lib/trimesh_ops";
 import type { ImageArray } from "../../lib/types";
 import { initEarcut } from "../../wasm/earcut";
+import { initImageCodec } from "../../wasm/imagecodec";
 import { type Geometry, MultiPolygon, Polygon, box, initGeos, unionAll } from "../../wasm/geos";
 import {
   CHAIN_APPROX_SIMPLE, INTER_NEAREST, RETR_EXTERNAL, type OpenCV, loadOpenCV,
@@ -28,6 +29,8 @@ import { generatePreviewFilename } from "../naming";
 import { resolveLayerHeightMm } from "../print_layers";
 import { checkTaskCancelled } from "../task_cancellation";
 import { NotPortedError } from "./not_ported";
+import { BedManager } from "../../config/bed_manager";
+import { createBedMesh } from "./p06_bed_rendering";
 
 const log = getLogger("core.pipeline.s11_glb_preview");
 
@@ -540,16 +543,8 @@ export function buildSegmentedGlbScene(
     if (outlineMesh !== null) scene.addGeometry(outlineMesh, "Outline", "Outline");
 
     checkTaskCancelled();
-    if (width > 0 && height > 0 && pixelScale > 0) {
-      const canvasWidth = width * pixelScale;
-      const canvasHeight = height * pixelScale;
-      const canvas = new Trimesh(
-        Float64Array.of(0, 0, 0, canvasWidth, 0, 0, canvasWidth, canvasHeight, 0, 0, canvasHeight, 0),
-        Uint32Array.of(0, 1, 2, 0, 2, 3),
-      );
-      canvas.visual.faceColors = [0, 0, 0, 0];
-      scene.addGeometry(canvas, null, PREVIEW_CANVAS_BOUNDS_NODE_NAME);
-    }
+    const canvas = buildPreviewCanvasBoundsMesh(width, height, pixelScale);
+    if (canvas !== null) scene.addGeometry(canvas, null, PREVIEW_CANVAS_BOUNDS_NODE_NAME);
     cache.color_contours = contours;
     log.debug(`Extracted contours for ${contours.size} colors`);
     return { scene, colorContours: contours };
@@ -592,6 +587,47 @@ export async function generateSegmentedGlb(
       geometryCount: scene.geometry.size,
       maxMeshes: Math.max(options.maxMeshes ?? 128, typeof cache.glb_max_meshes === "number" ? cache.glb_max_meshes : 0),
     });
+    return null;
+  }
+}
+
+/**
+ * _build_preview_canvas_bounds_mesh: an invisible rectangle of the whole canvas (mm, Z = 0), which the
+ * frontend uses to place overlays. Null for an empty canvas.
+ */
+export function buildPreviewCanvasBoundsMesh(width: number, height: number, pixelScale: number): Trimesh | null {
+  if (width <= 0 || height <= 0 || pixelScale <= 0) return null;
+  const canvasW = width * pixelScale;
+  const canvasH = height * pixelScale;
+  const mesh = new Trimesh(
+    Float64Array.of(0, 0, 0, canvasW, 0, 0, canvasW, canvasH, 0, 0, canvasH, 0),
+    Uint32Array.of(0, 1, 2, 0, 2, 3),
+  );
+  mesh.visual.faceColors = [0, 0, 0, 0];
+  return mesh;
+}
+
+/**
+ * generate_empty_bed_glb: a GLB with only the print bed. Upstream writes OUTPUT_DIR/empty_bed_{w}x{h}.glb;
+ * here the GLB is a new file in temporary storage, and its storage path is returned. Null on failure.
+ */
+export async function generateEmptyBedGlb(
+  bedW: number | null = null,
+  bedH: number | null = null,
+  isDark = false,
+): Promise<string | null> {
+  try {
+    // The texture is written as PNG with imagecodec.
+    await Promise.all([initEarcut(), initImageCodec()]);
+    if (bedW === null || bedH === null) [bedW, bedH] = BedManager.getBedSize(BedManager.DEFAULT_BED);
+    const bedMesh = createBedMesh(bedW, bedH, isDark);
+    if (bedMesh === null) return null;
+    const glbScene = new Scene();
+    glbScene.addGeometry(bedMesh, null, "bed");
+    return await writeFile(exportSceneGlb(glbScene), ".glb");
+  } catch (error) {
+    if (![OSError, ValueError, PyTypeError, RuntimeError].some((type) => error instanceof type)) throw error;
+    log.warning(`Failed: ${(error as Error).message}`);
     return null;
   }
 }

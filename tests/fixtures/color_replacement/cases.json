@@ -1,0 +1,1494 @@
+{
+ "validate": [
+  {
+   "op": "validate",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "result": {
+    "tuple": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "result": {
+    "tuple": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "result": {
+    "tuple": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     -5,
+     300,
+     128
+    ]
+   ],
+   "result": {
+    "tuple": [
+     0,
+     255,
+     128
+    ]
+   }
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     1.9,
+     -0.5,
+     254.99
+    ]
+   ],
+   "result": {
+    "tuple": [
+     1,
+     0,
+     254
+    ]
+   }
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     "12",
+     " 7 ",
+     "+3"
+    ]
+   ],
+   "result": {
+    "tuple": [
+     12,
+     7,
+     3
+    ]
+   }
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     true,
+     false,
+     1
+    ]
+   ],
+   "result": {
+    "tuple": [
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     1,
+     2
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got [1, 2]"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got [1, 2, 3, 4]"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    []
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got []"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    "abc"
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got abc"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    null
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got None"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    5
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got 5"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     "a",
+     1,
+     2
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'a'"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     "1.5",
+     1,
+     2
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: '1.5'"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     {
+      "f": "nan"
+     },
+     1,
+     2
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "cannot convert float NaN to integer"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     {
+      "f": "inf"
+     },
+     1,
+     2
+    ]
+   ],
+   "error": [
+    "OverflowError",
+    "cannot convert float infinity to integer"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     null,
+     1,
+     2
+    ]
+   ],
+   "error": [
+    "TypeError",
+    "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     [
+      1
+     ],
+     2,
+     3
+    ]
+   ],
+   "error": [
+    "TypeError",
+    "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+   ]
+  },
+  {
+   "op": "validate",
+   "args": [
+    [
+     "١",
+     "٢",
+     3
+    ]
+   ],
+   "result": {
+    "tuple": [
+     1,
+     2,
+     3
+    ]
+   }
+  }
+ ],
+ "hex": [
+  {
+   "op": "hex",
+   "args": [
+    "#aabbcc"
+   ],
+   "result": {
+    "tuple": [
+     170,
+     187,
+     204
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "AABBCC"
+   ],
+   "result": {
+    "tuple": [
+     170,
+     187,
+     204
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "  #AaBbCc  "
+   ],
+   "result": {
+    "tuple": [
+     170,
+     187,
+     204
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "##aabbcc"
+   ],
+   "result": {
+    "tuple": [
+     170,
+     187,
+     204
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "#abc"
+   ],
+   "error": [
+    "ValueError",
+    "Invalid hex color: abc"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "#aabbccdd"
+   ],
+   "error": [
+    "ValueError",
+    "Invalid hex color: aabbccdd"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    ""
+   ],
+   "error": [
+    "ValueError",
+    "Invalid hex color: "
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "#"
+   ],
+   "error": [
+    "ValueError",
+    "Invalid hex color: "
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "#gggggg"
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 16: 'gg'"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "#12 345"
+   ],
+   "result": {
+    "tuple": [
+     18,
+     3,
+     69
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "+1+2+3"
+   ],
+   "result": {
+    "tuple": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "-1-2-3"
+   ],
+   "result": {
+    "tuple": [
+     -1,
+     -2,
+     -3
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "_1_2_3"
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 16: '_1'"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "0x1234"
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 16: '0x'"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgb(1, 2, 3)"
+   ],
+   "result": {
+    "tuple": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgba(10,20,30,0.5)"
+   ],
+   "result": {
+    "tuple": [
+     10,
+     20,
+     30
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgb(300, 2, 3)"
+   ],
+   "result": {
+    "tuple": [
+     300,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgb ( 4 ,5,6 )"
+   ],
+   "result": {
+    "tuple": [
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgb(a, b, c)"
+   ],
+   "error": [
+    "ValueError",
+    "Invalid rgb format: rgb(a, b, c)"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgbx(1,2,3)"
+   ],
+   "error": [
+    "ValueError",
+    "Invalid rgb format: rgbx(1,2,3)"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgb(1,2)"
+   ],
+   "error": [
+    "ValueError",
+    "Invalid rgb format: rgb(1,2)"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgb(1,2,3) rgb(4,5,6)"
+   ],
+   "result": {
+    "tuple": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgbxyz rgb(7,8,9)"
+   ],
+   "result": {
+    "tuple": [
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgb(١,٢,٣)"
+   ],
+   "result": {
+    "tuple": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "op": "hex",
+   "args": [
+    "rgb(-1,2,3)"
+   ],
+   "error": [
+    "ValueError",
+    "Invalid rgb format: rgb(-1,2,3)"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "RGB(1,2,3)"
+   ],
+   "error": [
+    "ValueError",
+    "Invalid hex color: RGB(1,2,3)"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    5
+   ],
+   "error": [
+    "AttributeError",
+    "'int' object has no attribute 'strip'"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    null
+   ],
+   "error": [
+    "AttributeError",
+    "'NoneType' object has no attribute 'strip'"
+   ]
+  },
+  {
+   "op": "hex",
+   "args": [
+    "#١٢aabb"
+   ],
+   "result": {
+    "tuple": [
+     18,
+     170,
+     187
+    ]
+   }
+  }
+ ],
+ "to_hex": [
+  {
+   "op": "to_hex",
+   "args": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "result": "#000000"
+  },
+  {
+   "op": "to_hex",
+   "args": [
+    [
+     255,
+     16,
+     1
+    ]
+   ],
+   "result": "#ff1001"
+  },
+  {
+   "op": "to_hex",
+   "args": [
+    [
+     171,
+     205,
+     239
+    ]
+   ],
+   "result": "#abcdef"
+  }
+ ],
+ "lifecycle": [
+  {
+   "op": "len",
+   "args": [],
+   "result": 0
+  },
+  {
+   "op": "get_replacement",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     7,
+     7,
+     7
+    ],
+    [
+     7,
+     7,
+     7
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     9,
+     9,
+     9
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     10,
+     11,
+     12
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     -1,
+     256,
+     3.7
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     9,
+     9,
+     9
+    ],
+    [
+     9,
+     9,
+     9
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "len",
+   "args": [],
+   "result": 3
+  },
+  {
+   "op": "get_replacement",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "result": {
+    "tuple": [
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "op": "get_replacement",
+   "args": [
+    [
+     1.2,
+     2.9,
+     3
+    ]
+   ],
+   "result": {
+    "tuple": [
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "op": "get_replacement",
+   "args": [
+    [
+     0,
+     255,
+     3
+    ]
+   ],
+   "result": {
+    "tuple": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "get_replacement",
+   "args": [
+    [
+     5,
+     5,
+     5
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "contains",
+   "args": [
+    [
+     9,
+     9,
+     9
+    ]
+   ],
+   "result": true
+  },
+  {
+   "op": "contains",
+   "args": [
+    [
+     8,
+     8,
+     8
+    ]
+   ],
+   "result": false
+  },
+  {
+   "op": "contains",
+   "args": [
+    [
+     1,
+     2
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got [1, 2]"
+   ]
+  },
+  {
+   "op": "get_all_replacements",
+   "args": [],
+   "result": {
+    "pairs": [
+     [
+      {
+       "tuple": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tuple": [
+        10,
+        11,
+        12
+       ]
+      }
+     ],
+     [
+      {
+       "tuple": [
+        9,
+        9,
+        9
+       ]
+      },
+      {
+       "tuple": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     [
+      {
+       "tuple": [
+        0,
+        255,
+        3
+       ]
+      },
+      {
+       "tuple": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "op": "to_dict",
+   "args": [],
+   "result": {
+    "pairs": [
+     [
+      "#010203",
+      "#0a0b0c"
+     ],
+     [
+      "#090909",
+      "#010101"
+     ],
+     [
+      "#00ff03",
+      "#000000"
+     ]
+    ]
+   }
+  },
+  {
+   "op": "remove_replacement",
+   "args": [
+    [
+     9,
+     9,
+     9
+    ]
+   ],
+   "result": true
+  },
+  {
+   "op": "remove_replacement",
+   "args": [
+    [
+     9,
+     9,
+     9
+    ]
+   ],
+   "result": false
+  },
+  {
+   "op": "remove_replacement",
+   "args": [
+    [
+     1,
+     2
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got [1, 2]"
+   ]
+  },
+  {
+   "op": "to_dict",
+   "args": [],
+   "result": {
+    "pairs": [
+     [
+      "#010203",
+      "#0a0b0c"
+     ],
+     [
+      "#00ff03",
+      "#000000"
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got [1, 2]"
+   ]
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ],
+    "x"
+   ],
+   "error": [
+    "ValueError",
+    "Color must be a tuple of 3 integers, got x"
+   ]
+  },
+  {
+   "op": "clear",
+   "args": [],
+   "result": null
+  },
+  {
+   "op": "len",
+   "args": [],
+   "result": 0
+  },
+  {
+   "op": "to_dict",
+   "args": [],
+   "result": {
+    "pairs": []
+   }
+  }
+ ],
+ "from_dict": [
+  {
+   "op": "from_dict",
+   "args": [
+    {
+     "pairs": [
+      [
+       "#ff0000",
+       "#00ff00"
+      ],
+      [
+       "rgb(0, 0, 255)",
+       "00FF00"
+      ],
+      [
+       "#FF0000",
+       "#0000ff"
+      ],
+      [
+       "#123456",
+       "#123456"
+      ],
+      [
+       " 000001 ",
+       "rgba(2,2,2,1)"
+      ]
+     ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "op": "to_dict",
+   "args": [],
+   "result": {
+    "pairs": [
+     [
+      "#ff0000",
+      "#0000ff"
+     ],
+     [
+      "#0000ff",
+      "#00ff00"
+     ],
+     [
+      "#000001",
+      "#020202"
+     ]
+    ]
+   }
+  },
+  {
+   "op": "len",
+   "args": [],
+   "result": 3
+  },
+  {
+   "op": "get_all_replacements",
+   "args": [],
+   "result": {
+    "pairs": [
+     [
+      {
+       "tuple": [
+        255,
+        0,
+        0
+       ]
+      },
+      {
+       "tuple": [
+        0,
+        0,
+        255
+       ]
+      }
+     ],
+     [
+      {
+       "tuple": [
+        0,
+        0,
+        255
+       ]
+      },
+      {
+       "tuple": [
+        0,
+        255,
+        0
+       ]
+      }
+     ],
+     [
+      {
+       "tuple": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "tuple": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "op": "from_dict",
+   "args": [
+    {
+     "pairs": [
+      [
+       "#ff0000",
+       "#00ff00"
+      ],
+      [
+       "#ff0000 ",
+       "#ff0000"
+      ]
+     ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "op": "to_dict",
+   "args": [],
+   "result": {
+    "pairs": [
+     [
+      "#ff0000",
+      "#00ff00"
+     ]
+    ]
+   }
+  },
+  {
+   "op": "from_dict",
+   "args": [
+    {
+     "pairs": []
+    }
+   ],
+   "result": null
+  },
+  {
+   "op": "len",
+   "args": [],
+   "result": 0
+  },
+  {
+   "op": "from_dict",
+   "args": [
+    {
+     "pairs": [
+      [
+       "#ff0000",
+       "#00ff00"
+      ],
+      [
+       "#bad",
+       "#000000"
+      ]
+     ]
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Invalid hex color: bad"
+   ]
+  },
+  {
+   "op": "to_dict",
+   "args": [],
+   "result": {
+    "pairs": []
+   }
+  },
+  {
+   "op": "from_dict",
+   "args": [
+    {
+     "pairs": [
+      [
+       "rgb(300,0,0)",
+       "#000000"
+      ]
+     ]
+    }
+   ],
+   "result": null
+  },
+  {
+   "op": "to_dict",
+   "args": [],
+   "result": {
+    "pairs": [
+     [
+      "#ff0000",
+      "#000000"
+     ]
+    ]
+   }
+  }
+ ],
+ "apply": [
+  {
+   "op": "apply",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     1,
+     2,
+     3,
+     7,
+     8,
+     9,
+     4,
+     5,
+     6,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     3
+    ]
+   ],
+   "result": {
+    "ndarray": "|u1",
+    "shape": [
+     2,
+     3,
+     3
+    ],
+    "data": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     1,
+     2,
+     3,
+     7,
+     8,
+     9,
+     4,
+     5,
+     6,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8,
+     9
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "apply",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     1,
+     2,
+     3,
+     7,
+     8,
+     9,
+     4,
+     5,
+     6,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     3
+    ]
+   ],
+   "result": {
+    "ndarray": "|u1",
+    "shape": [
+     2,
+     3,
+     3
+    ],
+    "data": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     7,
+     8,
+     9,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_replacement",
+   "args": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "result": null
+  },
+  {
+   "op": "apply",
+   "args": [
+    [
+     0,
+     0,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "result": {
+    "ndarray": "|u1",
+    "shape": [
+     1,
+     2,
+     3
+    ],
+    "data": [
+     255,
+     255,
+     255,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "op": "apply",
+   "args": [
+    [],
+    [
+     0,
+     4,
+     3
+    ]
+   ],
+   "result": {
+    "ndarray": "|u1",
+    "shape": [
+     0,
+     4,
+     3
+    ],
+    "data": []
+   }
+  }
+ ]
+}

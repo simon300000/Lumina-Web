@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_s03.py",
+ "source": "Upstream ec3df716 results for synthetic input (fixed seeds) and common/luts/rybw4.npy",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 25131,
+   "sha256": "e4cbdd4dd2390b9d899bde34612fb939beddce860e6f536b22b7f86092bd64ad"
+  },
+  "cases.json": {
+   "bytes": 23636,
+   "sha256": "3610e8b008ee62ae9c961de82b4ccf8185fb406eefae546e222d7f306d613f61"
+  }
+ }
+}

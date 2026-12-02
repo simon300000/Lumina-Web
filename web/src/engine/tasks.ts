@@ -54,6 +54,8 @@ export const TASKS = {
   "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
   "vector.material": async () => (await import("../core/vector_material_meshing")).buildMaterialMesh,
   "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
+  "vector.legacy_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySvgWorker,
+  "vector.legacy_surface_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySurfaceSvgWorker,
   "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,
   "system.prepare_browser_preview": async () => (await import("../api/workers/system_images")).prepareBrowserPreview,
 };
