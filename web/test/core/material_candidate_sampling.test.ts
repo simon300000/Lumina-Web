@@ -51,10 +51,33 @@ describe("candidate recipe sampling", () => {
     expect(Array.from(result.pinnedMask, Boolean)).toEqual(Array.from((arrays.get(entry.pinned_mask) as Json).data, Boolean));
   });
 
-  it.each(cases("low_discrepancy"))("samples %s", (_, entry) => {
+  /**
+   * Known differences: more than 30 layers. lib/sobol.ts has 30 dimensions, which is the product's
+   * MAX_LAYER_COUNT, so these calls throw an explicit error, while SciPy still has Sobol points.
+   */
+  const KNOWN_DIFFERENCES = ['{"material_count":5,"layer_count":31,"count":20,"seed":4,"block_rows":null}',
+    '{"material_count":5,"layer_count":31,"count":20,"seed":4,"block_rows":8}'];
+  const sample = (entry: Json): Json => {
     const { material_count: materialCount, layer_count: layerCount, count, seed, block_rows: blockRows } = entry.args;
-    const { result } = outcome(() => lowDiscrepancyRecipes({ materialCount, layerCount, count, seed, blockRows }));
-    expect(asRows(result, layerCount)).toEqual(rows(entry.result));
+    const { result, error } = outcome(() => lowDiscrepancyRecipes({ materialCount, layerCount, count, seed, blockRows }));
+    return error ?? asRows(result, layerCount);
+  };
+  for (const [name, entry] of cases("low_discrepancy")) {
+    if (KNOWN_DIFFERENCES.includes(name)) {
+      it.skip(`known differences: samples ${name}`, () => expect(sample(entry)).toEqual(rows(entry.result)));
+    } else {
+      it(`samples ${name}`, () => expect(sample(entry)).toEqual(rows(entry.result)));
+    }
+  }
+
+  it("the known differences are exactly the samples that differ", () => {
+    const differ = cases("low_discrepancy").filter(([, entry]) => JSON.stringify(sample(entry)) !== JSON.stringify(rows(entry.result)))
+      .map(([name]) => name);
+    expect(differ).toEqual(KNOWN_DIFFERENCES);
+    for (const name of KNOWN_DIFFERENCES) {
+      const entry = cases("low_discrepancy").find(([key]) => key === name)![1];
+      expect(sample(entry).message).toBe("Sobol sampling supports at most 30 layers here");
+    }
   });
 
   it.each(cases("pair_ramp"))("makes pair ramps %s", (_, entry) => {
