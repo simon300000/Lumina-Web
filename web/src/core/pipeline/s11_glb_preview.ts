@@ -543,16 +543,8 @@ export function buildSegmentedGlbScene(
     if (outlineMesh !== null) scene.addGeometry(outlineMesh, "Outline", "Outline");
 
     checkTaskCancelled();
-    if (width > 0 && height > 0 && pixelScale > 0) {
-      const canvasWidth = width * pixelScale;
-      const canvasHeight = height * pixelScale;
-      const canvas = new Trimesh(
-        Float64Array.of(0, 0, 0, canvasWidth, 0, 0, canvasWidth, canvasHeight, 0, 0, canvasHeight, 0),
-        Uint32Array.of(0, 1, 2, 0, 2, 3),
-      );
-      canvas.visual.faceColors = [0, 0, 0, 0];
-      scene.addGeometry(canvas, null, PREVIEW_CANVAS_BOUNDS_NODE_NAME);
-    }
+    const canvas = buildPreviewCanvasBoundsMesh(width, height, pixelScale);
+    if (canvas !== null) scene.addGeometry(canvas, null, PREVIEW_CANVAS_BOUNDS_NODE_NAME);
     cache.color_contours = contours;
     log.debug(`Extracted contours for ${contours.size} colors`);
     return { scene, colorContours: contours };
@@ -597,6 +589,22 @@ export async function generateSegmentedGlb(
     });
     return null;
   }
+}
+
+/**
+ * _build_preview_canvas_bounds_mesh: an invisible rectangle of the whole canvas (mm, Z = 0), which the
+ * frontend uses to place overlays. Null for an empty canvas.
+ */
+export function buildPreviewCanvasBoundsMesh(width: number, height: number, pixelScale: number): Trimesh | null {
+  if (width <= 0 || height <= 0 || pixelScale <= 0) return null;
+  const canvasW = width * pixelScale;
+  const canvasH = height * pixelScale;
+  const mesh = new Trimesh(
+    Float64Array.of(0, 0, 0, canvasW, 0, 0, canvasW, canvasH, 0, 0, canvasH, 0),
+    Uint32Array.of(0, 1, 2, 0, 2, 3),
+  );
+  mesh.visual.faceColors = [0, 0, 0, 0];
+  return mesh;
 }
 
 /**
