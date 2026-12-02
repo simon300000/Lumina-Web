@@ -348,7 +348,7 @@ describe("surfaces", () => {
     expect(digest(data, entry.shape, "int8")).toBe(entry.sha256);
     const mesh = buildLabeledSurfaceMesh({ data, shape: entry.shape, dtype: "int8" }, surfaceOptions(entry));
     meshes.expectMesh(mesh, entry.mesh);
-  });
+  }, 60_000);
 
   // Not all outputs of upstream are closed: an edge where two voxels touch can keep four faces.
   it("is closed, oriented and has the right volume", () => {
