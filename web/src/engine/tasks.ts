@@ -64,6 +64,7 @@ export const TASKS = {
   "vector.legacy_surface_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySurfaceSvgWorker,
   "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,
   "system.prepare_browser_preview": async () => (await import("../api/workers/system_images")).prepareBrowserPreview,
+  "single_stage.kit": async () => (await import("../core/single_stage/kit")).singleStageKitTask,
 };
 
 type Tasks = typeof TASKS;
