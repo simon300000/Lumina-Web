@@ -3,12 +3,12 @@ import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { E2E_DIST, PRODUCTION_DIST, REPO_DIR } from "./fixtures";
+import { E2E_DIST, NEXT_DIST, PRODUCTION_DIST, REPO_DIR } from "./fixtures";
 
-function build(outDir: string, e2e: "0" | "1"): void {
+function build(outDir: string, e2e: "0" | "1", version: "1" | "2"): void {
   execFileSync("pnpm", ["build"], {
     cwd: join(REPO_DIR, "web"),
-    env: { ...process.env, LUMINA_E2E: e2e, LUMINA_OUT_DIR: outDir },
+    env: { ...process.env, LUMINA_E2E: e2e, LUMINA_E2E_VERSION: version, LUMINA_OUT_DIR: outDir },
     stdio: ["ignore", "ignore", "inherit"],
   });
 }
@@ -21,10 +21,11 @@ async function freePort(): Promise<number> {
   return port;
 }
 
-/** Build the test site and the normal site, and start one development server. Returns the cleanup function. */
+/** Build both versions of the test site and the normal site, and start one development server. Returns the cleanup function. */
 export default async function setup(): Promise<() => Promise<void>> {
-  build(E2E_DIST, "1");
-  build(PRODUCTION_DIST, "0");
+  build(E2E_DIST, "1", "1");
+  build(NEXT_DIST, "1", "2");
+  build(PRODUCTION_DIST, "0", "1");
 
   const port = await freePort();
   // Start Vite itself, so that stopping this process stops the server.

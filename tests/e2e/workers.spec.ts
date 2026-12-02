@@ -22,10 +22,10 @@ import { appendFileSync, cpSync, mkdtempSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  E2E_DIST, PRODUCTION_DIST, Site, api, createNextVersion, expect, openApp, test, type Page,
+  E2E_DIST, PRODUCTION_DIST, Site, registryPath, api, createNextVersion, expect, openApp, test, type Page,
 } from "./fixtures";
 
-const DATA = "GET /data/machine_registry/registry.json";
+const DATA = `GET ${registryPath(E2E_DIST)}`;
 const FAILED = { status: 500, text: '{"detail":"Internal server error"}' };
 
 function runTask(page: Page, task: string, payload: unknown, threads = 1) {
