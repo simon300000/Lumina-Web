@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_analysis_palette.py",
+ "source": "SVG and LUT files of tests/fixtures/common (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 255569,
+   "sha256": "1270a40c953cc852190114db1514aa7eff5b042b1f8303b2ec10acbaf5ee62ce"
+  }
+ }
+}

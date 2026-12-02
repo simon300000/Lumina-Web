@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (_replacement_hex_to_rgb,
+// _normalise_vector_replacement_input, _rematch_static_vector_replacement_records) @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// Colour replacements of analyze_svg: a legacy {matched_hex: replacement_hex} map, or API records
+// (ColorReplacementItem). Records are plain objects; a dict is a plain object or a Map.
+
+import { ValueError } from "../../engine/errors.ts";
+import { pyInt, pyStrip } from "../../lib/py_builtins.ts";
+import type { Rgb } from "./analysis.ts";
+
+type Record_ = Record<string, unknown>;
+
+const isDict = (value: unknown): value is Record_ | Map<unknown, unknown> =>
+  value instanceof Map || (value !== null && typeof value === "object" && !Array.isArray(value)
+    && Object.getPrototypeOf(value) === Object.prototype);
+
+/** Python's truthiness of JSON-like values. */
+function truthy(value: unknown): boolean {
+  if (value === null || value === undefined || value === false || value === 0 || value === "") return false;
+  if (Array.isArray(value)) return value.length > 0;
+  if (value instanceof Map) return value.size > 0;
+  if (typeof value === "object") return Object.keys(value).length > 0;
+  return true;
+}
+
+/** `a or b or c`: the first truthy value, else the last one. */
+function pyOr(...values: unknown[]): unknown {
+  for (const value of values) if (truthy(value)) return value;
+  return values[values.length - 1];
+}
+
+const get = (item: Record_, key: string): unknown => item[key];
+
+/** `_replacement_hex_to_rgb`: '#rrggbb' or 'rrggbb' to RGB, else null. */
+export function replacementHexToRgb(value: unknown): Rgb | null {
+  if (typeof value !== "string") return null;
+  let normalized = pyStrip(value).toLowerCase();
+  if (normalized.startsWith("#")) normalized = normalized.slice(1);
+  const chars = [...normalized];
+  if (chars.length !== 6) return null;
+  try {
+    return [0, 2, 4].map((i) => Number(pyInt(chars.slice(i, i + 2).join(""), 16))) as Rgb;
+  } catch (error) {
+    if (error instanceof ValueError) return null;
+    throw error;
+  }
+}
+
+export interface NormalisedReplacements {
+  /** Targets by matched (palette) RGB, keyed "r,g,b". */
+  byMatched: Map<string, Rgb>;
+  /** Targets by source (quantized) RGB, keyed "r,g,b". */
+  bySource: Map<string, Rgb>;
+  /** The historical {matched_hex: replacement_hex} map, in order. */
+  legacy: Map<string, string>;
+}
+
+const rgbKey = (rgb: Rgb) => `${rgb[0]},${rgb[1]},${rgb[2]}`;
+
+/** `_normalise_vector_replacement_input`: splits records into matched and source targets and the legacy map. */
+export function normaliseVectorReplacementInput(colorReplacements: unknown): NormalisedReplacements {
+  const result: NormalisedReplacements = { byMatched: new Map(), bySource: new Map(), legacy: new Map() };
+  if (isDict(colorReplacements)) {
+    const entries = colorReplacements instanceof Map ? [...colorReplacements] : Object.entries(colorReplacements);
+    for (const [source, target] of entries) {
+      if (typeof source !== "string" || typeof target !== "string") continue;
+      const [from, to] = [pyStrip(source).toLowerCase(), pyStrip(target).toLowerCase()];
+      if (from && to) result.legacy.set(from, to);
+    }
+    return result;
+  }
+  if (!Array.isArray(colorReplacements)) return result;
+  for (const item of colorReplacements) {
+    if (!isDict(item) || item instanceof Map) continue;
+    const source = pyOr(get(item, "matched"), get(item, "matched_hex"), get(item, "source"), get(item, "quantized"),
+      get(item, "quantized_hex"), get(item, "selected_color"));
+    const target = pyOr(get(item, "replacement_hex"), get(item, "replacement"), get(item, "replacement_color"));
+    if (typeof source !== "string" || typeof target !== "string") continue;
+    const [from, to] = [pyStrip(source).toLowerCase(), pyStrip(target).toLowerCase()];
+    if (!from || !to) continue;
+    result.legacy.set(from, to);
+    const [sourceRgb, targetRgb] = [replacementHexToRgb(from), replacementHexToRgb(to)];
+    // The last record wins, as in upstream.
+    if (sourceRgb !== null && targetRgb !== null) result.byMatched.set(rgbKey(sourceRgb), targetRgb);
+    const quantized = pyOr(get(item, "quantized"), get(item, "quantized_hex"));
+    const quantizedRgb = typeof quantized === "string" ? replacementHexToRgb(quantized) : null;
+    if (quantizedRgb !== null && targetRgb !== null) result.bySource.set(rgbKey(quantizedRgb), targetRgb);
+  }
+  return result;
+}
+
+/** What `_rematch_static_vector_replacement_records` needs from VectorProcessor. */
+export interface ReplacementMatcher {
+  img_processor: { lut_rgb: { data: ArrayLike<number | bigint> }; dynamic_layer_count_enabled?: unknown; solve_for_fills?: unknown };
+  matchLutIndexForRgb(rgb: Rgb): [number, number];
+}
+
+/**
+ * `_rematch_static_vector_replacement_records`: copies of the records whose `matched_hex` is the current LUT match
+ * of their quantized colour. Anything that is not a list is returned unchanged.
+ */
+export function rematchStaticVectorReplacementRecords(records: unknown, processor: ReplacementMatcher): unknown {
+  if (!Array.isArray(records)) return records;
+  const matcher = processor.img_processor;
+  if (truthy(matcher.dynamic_layer_count_enabled)) return records;
+  const parsed: [Record_, Rgb | null][] = [];
+  for (const item of records) {
+    if (!isDict(item) || item instanceof Map) continue;
+    const quantized = pyOr(get(item, "quantized"), get(item, "quantized_hex"));
+    parsed.push([{ ...item }, typeof quantized === "string" ? replacementHexToRgb(quantized) : null]);
+  }
+  if (matcher.solve_for_fills !== undefined && parsed.some(([, rgb]) => rgb !== null)) {
+    throw new Error("solve_for_fills of replacement records (material archive) is not ported yet");
+  }
+  return parsed.map(([item, sourceRgb]) => {
+    if (sourceRgb === null) return item;
+    const [index] = processor.matchLutIndexForRgb(sourceRgb);
+    const lut = matcher.lut_rgb.data;
+    const channel = (k: number) => Number(lut[3 * index + k]!).toString(16).padStart(2, "0");
+    item.matched_hex = `#${channel(0)}${channel(1)}${channel(2)}`;
+    return item;
+  });
+}
