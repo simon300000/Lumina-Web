@@ -9,6 +9,7 @@
  * `submit(…, { transfer })` and return `transferResult(value)`.
  */
 import { e2eTasks } from "./e2e_tasks";
+import { ResourceLoadError } from "./site_files";
 
 export interface TaskContext {
   /** How many threads this task may use in total, including its own: WASM pthreads plus this Worker. */
@@ -85,5 +86,11 @@ export function resultTransferList(value: unknown): Transferable[] {
 export async function loadTask(name: string): Promise<(payload: unknown, context: TaskContext) => unknown> {
   const loader = (TASKS as Record<string, (() => Promise<unknown>) | undefined>)[name];
   if (!loader) throw new Error(`Unknown task: ${name}`);
-  return (await loader()) as (payload: unknown, context: TaskContext) => unknown;
+  try {
+    return (await loader()) as (payload: unknown, context: TaskContext) => unknown;
+  } catch (error) {
+    // The code of the task is part of the site. Its own errors happen when it runs, not here.
+    if (error instanceof TypeError) throw new ResourceLoadError(`task ${name}`, { cause: error });
+    throw error;
+  }
 }

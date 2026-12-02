@@ -7,6 +7,7 @@
 import { TaskCancelled, checkTaskCancelled, taskCancellationScope } from "../core/task_cancellation";
 import { BrokenProcessPool, ComputeWorker } from "../engine/compute_client";
 import { RuntimeError, isMemoryError } from "../engine/errors";
+import { ResourceLoadError } from "../engine/site_files";
 import { type TaskContext, type TaskName, type TaskPayload, type TaskResult, loadTask } from "../engine/tasks";
 import { getLogger } from "./structured_logging";
 
@@ -158,6 +159,7 @@ export class WorkerPoolManager {
       graceTimer = setTimeout(() => worker?.terminate(), CANCEL_GRACE_MS);
     };
     let memoryFailure = false;
+    let resourceFailure = false;
     try {
       worker = this.takeWorker();
       job.options.signal?.addEventListener("abort", stopWhenStuck, { once: true });
@@ -170,6 +172,7 @@ export class WorkerPoolManager {
       }));
     } catch (error) {
       memoryFailure = isMemoryError(error);
+      resourceFailure = error instanceof ResourceLoadError;
       const broken = error instanceof BrokenProcessPool;
       if ((memoryFailure || broken) && !job.cancelled) {
         // Keep the result quality and run fewer tasks at the same time instead.
@@ -190,7 +193,8 @@ export class WorkerPoolManager {
       this.running -= 1;
       this.usedThreads -= threads;
       this.usedMemory -= memory;
-      if (worker) this.releaseWorker(worker, memoryFailure);
+      // A browser can remember a module that failed to load, so the next task needs a new Worker.
+      if (worker) this.releaseWorker(worker, memoryFailure || resourceFailure);
       this.schedule();
     }
   }
