@@ -8,7 +8,7 @@
 //   class and message. Arrays: the same dtype, shape and SHA-256 of their bytes (array_digest). Metadata: the same
 //   JSON text of LUTMetadata.to_dict() (order of keys, 1 / 1.0).
 // - infer_default_metadata(): the same JSON text.
-// Not covered here: msgpack files, keyed JSON entries with only Lab values, native ChromaPrint3D sources.
+// Not covered here: msgpack files and native ChromaPrint3D sources.
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -75,7 +75,7 @@ beforeAll(async () => {
 
 it("has every reference case", () => {
   expect([Object.keys(expected.files).length, Object.keys(expected.loads).length, expected.defaults.length])
-    .toEqual([44, 49, 7]);
+    .toEqual([45, 50, 7]);
 });
 
 it("finds the same LUT files in the same order", async () => {

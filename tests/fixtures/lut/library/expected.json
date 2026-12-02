@@ -24,6 +24,7 @@
   "Custom - keyed6": "lut-preset/Custom/keyed6.json",
   "Custom - keyed_bad_layers": "lut-preset/Custom/keyed_bad_layers.json",
   "Custom - keyed_count": "lut-preset/Custom/keyed_count.json",
+  "Custom - keyed_lab": "lut-preset/Custom/keyed_lab.json",
   "Custom - keyed_missing": "lut-preset/Custom/keyed_missing.json",
   "Custom - keyed_mode": "lut-preset/Custom/keyed_mode.json",
   "Custom - keyed_nopalette": "lut-preset/Custom/keyed_nopalette.json",
@@ -70,6 +71,7 @@
   "Custom - keyed6",
   "Custom - keyed_bad_layers",
   "Custom - keyed_count",
+  "Custom - keyed_lab",
   "Custom - keyed_missing",
   "Custom - keyed_mode",
   "Custom - keyed_nopalette",
@@ -116,6 +118,7 @@
   "Custom - keyed6": "lut-preset/Custom/keyed6.json",
   "Custom - keyed_bad_layers": "lut-preset/Custom/keyed_bad_layers.json",
   "Custom - keyed_count": "lut-preset/Custom/keyed_count.json",
+  "Custom - keyed_lab": "lut-preset/Custom/keyed_lab.json",
   "Custom - keyed_missing": "lut-preset/Custom/keyed_missing.json",
   "Custom - keyed_mode": "lut-preset/Custom/keyed_mode.json",
   "Custom - keyed_nopalette": "lut-preset/Custom/keyed_nopalette.json",
@@ -688,6 +691,32 @@
       "sha256": "ee2f84e051f2953528917ab11fd8c5dee16ee89874bd1ebc9657800fa7542d31"
      },
      "metadata": "{\"source_kind\": \"colordb_backed\", \"supported_modes\": [{\"color_layers\": 0, \"layer_height_mm\": 0.08, \"mode_key\": \"0.08x0\", \"layer_order\": \"Top2Bottom\"}], \"custom_recipe_supported\": false, \"native_db_paths\": [\"lut-preset/Custom/keyed_count.json\"], \"native_channel_keys\": [\"Red|P\", \"Blue|PLA Basic\"], \"palette\": {\"Red\": {\"material\": \"P\"}, \"Blue\": {\"material\": \"\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\", \"capabilities\": [\"legacy_lookup\"]}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed_lab.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       130,
+       3
+      ],
+      "sha256": "d3a23c75240615b7b2d954b03150cd3133da8538d35470141d9d21d33d805044"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       130,
+       5
+      ],
+      "sha256": "50aeb92bc12811719d9eb31a38230827cd6870e3cca63da1fb8678231bf74706"
+     },
+     "metadata": "{\"stack_recipe_widths\": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\", \"hex_color\": \"#0000FF\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
     }
    }
   },

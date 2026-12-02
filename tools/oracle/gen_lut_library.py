@@ -5,7 +5,7 @@
     tools/oracle/run.sh python tools/oracle/gen_lut_library.py --check   # writes to build/ to compare
 
 Every file is made here with formulas. No user file, public LUT or bundled ChromaPrint3D data is used. msgpack
-files, keyed JSON entries with only Lab values (colormath) and native ChromaPrint3D sources are not covered yet.
+files and native ChromaPrint3D sources are not covered yet.
 The comparison rules are in web/test/lut_library.test.ts.
 """
 from __future__ import annotations
@@ -112,6 +112,12 @@ put("Custom/keyed_count.json", keyed([{"rgb": [i % 256, 0, 0], "recipe": []} for
                                      palette=[{"color": "Red", "material": "P"}, {"color": "Blue"}]))
 put("Custom/keyed_mode.json", keyed([], color_mode="  RYBWGK  ", palette={"Cyan": {}}))
 put("Custom/keyed_bad_layers.json", keyed([{"rgb": [1, 2, 3], "recipe": [0]}], max_color_layers="x"))
+# Entries with only Lab values (colormath, through float32). Grid values and rows that are left out.
+lab_rows: list[Any] = [[l, a, b] for l in (0, 12.5, 50, 87.25, 100) for a in (-90, -20.5, 0, 33, 110) for b in (-100, -7, 0, 64.5, 127)]
+lab_rows += [[50, 0.1, 1e-7], [53.2408, 80.0925, 67.2032], [120, 0, 0], [-5, 0, 0], ["50", "1e1", True], [None, 0, 0],
+             ["x", 0, 0], [float("nan"), 0, 0], [1e39, 0, 0], "abc", {"a": 1, "b": 2, "c": 3}, [1, 2]]
+put("Custom/keyed_lab.json", keyed([{"lab": lab, "recipe": ["White", "Red", "Yellow", "Blue", "White"]} for lab in lab_rows],
+                                   palette=PALETTE4))
 put("Custom/flat.json", json.dumps([
     {"recipe": ["White", "Red", "Air", "Blue", "1"], "rgb": [10, 20, 30], "source": "s"},
     {"recipe": ["Red", "Red", "Red", "Red", "Red"], "rgb": [300, -4, 5]}, {"recipe": "x", "rgb": [1, 2, 3]},
