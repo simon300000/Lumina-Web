@@ -62,6 +62,14 @@ export const TASKS = {
   "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
   "material.candidate_predict": async () => (await import("../core/material_candidate_cache")).predictCandidateChunkTask,
   "material.dynamic_search": async () => (await import("../core/material_dynamic_solver")).searchExactBlockTask,
+  "material_workbench.material_gamut_coverage": async () =>
+    (await import("../api/workers/material_workbench_workers")).workerMaterialGamutCoverage,
+  "material_workbench.material_gamut_contributions": async () =>
+    (await import("../api/workers/material_workbench_workers")).workerMaterialGamutContributions,
+  "material_workbench.material_cache_prepare": async () =>
+    (await import("../api/workers/material_workbench_workers")).workerMaterialCachePrepare,
+  "material_workbench.material_cache_delete": async () =>
+    (await import("../api/workers/material_workbench_workers")).workerMaterialCacheDelete,
   "vector.legacy_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySvgWorker,
   "vector.legacy_surface_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySurfaceSvgWorker,
   "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,
