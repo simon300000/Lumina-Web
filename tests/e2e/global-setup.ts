@@ -8,7 +8,9 @@ import { E2E_DIST, NEXT_DIST, PRODUCTION_DIST, REPO_DIR } from "./fixtures";
 function build(outDir: string, e2e: "0" | "1", version: "1" | "2"): void {
   execFileSync("pnpm", ["build"], {
     cwd: join(REPO_DIR, "web"),
-    env: { ...process.env, LUMINA_E2E: e2e, LUMINA_E2E_VERSION: version, LUMINA_OUT_DIR: outDir },
+    // A page refreshes the public catalogs when it starts, but tests may only use servers of this machine.
+    // The registry tests start the refresh themselves.
+    env: { ...process.env, VITE_LUMINA_MATERIAL_SYNC_STARTUP_REFRESH: "0", VITE_LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S: "0", LUMINA_E2E: e2e, LUMINA_E2E_VERSION: version, LUMINA_OUT_DIR: outDir },
     stdio: ["ignore", "ignore", "inherit"],
   });
 }
