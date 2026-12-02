@@ -2,14 +2,14 @@
 // How the vectorizer worker opens TIFF and WebP files, and which errors it handles
 // (_transcode_for_native_loader in upstream/api/workers/vectorizer_workers.py).
 //
-// Limits: the original opens these files by path, so Pillow first uses the plugin for the file extension,
-// and its worker process has no HEIF plugin. openImageAsync() uses another order that includes HEIF. No HEIF
-// plugin or plugin without accept() is registered now. Before one is, that order must be decided
-// (imageformats). Only small generated files were opened, each in a new child process.
-// Windows and Linux, where a child runs several tasks, were not checked.
+// The original opens these files by path, so Pillow first uses the plugin for the file extension, and its worker
+// process has no HEIF plugin. The worker passes the extension of the temporary file and `heif: false` to
+// openImageAsync(). plugin_order.test.ts checks the recorded order itself. Only small generated files were
+// opened, each in a new child process. Windows and Linux, where a child runs several tasks, were not checked.
 
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { fileExtension, uploadToTempfile } from "../../src/api/file_bridge";
 import { transcodeForNativeLoader } from "../../src/api/workers/vectorizer_workers";
 import {
   DecompressionBombError, MemoryError, OSError, PySyntaxError, RuntimeError, UnidentifiedImageError, ValueError,
@@ -49,17 +49,25 @@ describe("files", () => {
     expect(files["tiff.png"].plugins_after[0]).toBe("PNG");
   });
 
-  test.each(Object.entries(files))("%s", async (_name, { content, opened_by }) => {
-    const png = await transcodeForNativeLoader(input(content));
+  test.each(Object.entries(files))("%s", async (name, { content, opened_by }) => {
+    const png = await transcodeForNativeLoader(input(content), fileExtension(name));
     if (opened_by === "not opened") {
       expect(png).toBeNull();
       return;
     }
     await initImageCodec();
-    expect(opened_by.split(" ")[1]).toBe((await openImageAsync(input(content))).format);
+    expect(opened_by.split(" ")[1]).toBe((await openImageAsync(input(content), { extension: fileExtension(name), heif: false })).format);
     const image = await openImageAsync(png!);
     expect([image.format, image.width, image.height]).toEqual(["PNG", 5, 4]);
   });
+});
+
+test("the temporary file keeps the suffix of the upload, which the worker passes on", async () => {
+  // os.path.splitext(filename)[1] or ".tmp", with the case of the upload
+  for (const [name, suffix] of [["a.TIF", ".TIF"], ["photo.webp", ".webp"], [".tif", ".tmp"], ["x", ".tmp"]]) {
+    const path = await uploadToTempfile(new File(["x"], name));
+    expect(fileExtension(path), name).toBe(suffix);
+  }
 });
 
 describe("errors", () => {
@@ -70,17 +78,17 @@ describe("errors", () => {
 
   test.each(fallback)("opening: %s uses the original file", async (error) => {
     vi.spyOn(tiffPlugin, "open").mockImplementation(() => { throw error; });
-    expect(await transcodeForNativeLoader(input("TIFF"))).toBeNull();
+    expect(await transcodeForNativeLoader(input("TIFF"), ".tif")).toBeNull();
   });
 
   test("opening: a SyntaxError means another format, so this is an unidentified image", async () => {
     vi.spyOn(tiffPlugin, "open").mockImplementation(() => { throw new PySyntaxError("not a TIFF file"); });
-    expect(await transcodeForNativeLoader(input("TIFF"))).toBeNull();
+    expect(await transcodeForNativeLoader(input("TIFF"), ".tif")).toBeNull();
   });
 
   test.each(thrown)("opening: %s is not handled", async (error) => {
     vi.spyOn(tiffPlugin, "open").mockImplementation(() => { throw error; });
-    await expect(transcodeForNativeLoader(input("TIFF"))).rejects.toBe(error);
+    await expect(transcodeForNativeLoader(input("TIFF"), ".tif")).rejects.toBe(error);
   });
 
   async function failingLoad(error: Error) {
@@ -88,7 +96,7 @@ describe("errors", () => {
     const image = await openImageAsync(input("TIFF"));
     vi.spyOn(image, "load").mockImplementation(() => { throw error; });
     vi.spyOn(tiffPlugin, "open").mockReturnValue(image);
-    return transcodeForNativeLoader(input("TIFF"));
+    return transcodeForNativeLoader(input("TIFF"), ".tif");
   }
 
   test.each(fallback)("decoding: %s uses the original file", async (error) => {
@@ -108,13 +116,13 @@ describe("errors", () => {
     const error = new OSError("conversion");
     vi.spyOn(image, "convert").mockImplementation(() => { throw error; });
     vi.spyOn(tiffPlugin, "open").mockReturnValue(image);
-    await expect(transcodeForNativeLoader(input("TIFF"))).rejects.toBe(error);
+    await expect(transcodeForNativeLoader(input("TIFF"), ".tif")).rejects.toBe(error);
   });
 
   test("a module that cannot be loaded is not a broken image", async () => {
     const error = new TypeError("Failed to fetch dynamically imported module");
     tiffPlugin.ready = () => false;
     tiffPlugin.prepare = () => Promise.reject(error);
-    await expect(transcodeForNativeLoader(input("TIFF"))).rejects.toBe(error);
+    await expect(transcodeForNativeLoader(input("TIFF"), ".tif")).rejects.toBe(error);
   });
 });
