@@ -1,0 +1,1456 @@
+{
+ "files": {
+  "BW 黑白": "lut-preset/BW 黑白.npy",
+  "Cloud - merged3d": "lut-preset/Cloud/merged3d.npz",
+  "Cloud - v - m": "lut-preset/Cloud/v/m.npy",
+  "Custom - a": "lut-preset/Custom/a.json",
+  "Custom - bad": "lut-preset/Custom/bad.msgpack",
+  "Custom - bad_empty": "lut-preset/Custom/bad_empty.npy",
+  "Custom - bad_meta": "lut-preset/Custom/bad_meta.npz",
+  "Custom - bad_object": "lut-preset/Custom/bad_object.npy",
+  "Custom - bad_syntax": "lut-preset/Custom/bad_syntax.json",
+  "Custom - bad_text": "lut-preset/Custom/bad_text.npy",
+  "Custom - bad_truncated": "lut-preset/Custom/bad_truncated.npy",
+  "Custom - bad_utf8": "lut-preset/Custom/bad_utf8.json",
+  "Custom - bad_zip": "lut-preset/Custom/bad_zip.npz",
+  "Custom - colordb": "lut-preset/Custom/colordb.msgpack",
+  "Custom - empty": "lut-preset/Custom/empty.npy",
+  "Custom - flat": "lut-preset/Custom/flat.msgpack",
+  "Custom - flat8色": "lut-preset/Custom/flat8色.npy",
+  "Custom - flat_bad_rgb": "lut-preset/Custom/flat_bad_rgb.json",
+  "Custom - flat_missing": "lut-preset/Custom/flat_missing.json",
+  "Custom - flat_numeric": "lut-preset/Custom/flat_numeric.json",
+  "Custom - float": "lut-preset/Custom/float.npy",
+  "Custom - int64": "lut-preset/Custom/int64.npy",
+  "Custom - keyed": "lut-preset/Custom/keyed.msgpack",
+  "Custom - keyed6": "lut-preset/Custom/keyed6.json",
+  "Custom - keyed_bad_layers": "lut-preset/Custom/keyed_bad_layers.json",
+  "Custom - keyed_count": "lut-preset/Custom/keyed_count.json",
+  "Custom - keyed_lab": "lut-preset/Custom/keyed_lab.json",
+  "Custom - keyed_missing": "lut-preset/Custom/keyed_missing.json",
+  "Custom - keyed_mode": "lut-preset/Custom/keyed_mode.json",
+  "Custom - keyed_nopalette": "lut-preset/Custom/keyed_nopalette.json",
+  "Custom - keyed_order": "lut-preset/Custom/keyed_order.json",
+  "Custom - merged": "lut-preset/Custom/merged.npz",
+  "Custom - meta_list": "lut-preset/Custom/meta_list.npz",
+  "Custom - meta_mode": "lut-preset/Custom/meta_mode.npz",
+  "Custom - nested_mode": "lut-preset/Custom/nested_mode.json",
+  "Custom - no_rgb": "lut-preset/Custom/no_rgb.npz",
+  "Custom - object_stacks": "lut-preset/Custom/object_stacks.npz",
+  "Custom - one_dim": "lut-preset/Custom/one_dim.npy",
+  "Custom - pkg": "lut-preset/Custom/pkg.msgpack",
+  "Custom - pkg_bambu": "lut-preset/Custom/pkg_bambu.msgpack",
+  "Custom - pkg_bambu_other": "lut-preset/Custom/pkg_bambu_other.msgpack",
+  "Custom - pkg_nomodes": "lut-preset/Custom/pkg_nomodes.msgpack",
+  "Custom - pkg_selected": "lut-preset/Custom/pkg_selected.msgpack",
+  "Custom - plain": "lut-preset/Custom/plain.npz",
+  "Custom - recipes": "lut-preset/Custom/recipes.msgpack",
+  "Custom - scalar": "lut-preset/Custom/scalar.msgpack",
+  "Custom - string": "lut-preset/Custom/string.json",
+  "Custom - uint16": "lut-preset/Custom/uint16.npy",
+  "RYBW top": "lut-preset/RYBW top.npy",
+  "_syncx - x": "lut-preset/_syncx/x.npy",
+  "ab-BW-cd": "lut-preset/ab-BW-cd.npy",
+  "sub - 5COLOR": "lut-preset/sub/5COLOR.npy",
+  "sub - dir - CMYW 6-color": "lut-preset/sub/dir/CMYW 6-color.npy"
+ },
+ "choices": [
+  "BW 黑白",
+  "Cloud - merged3d",
+  "Cloud - v - m",
+  "Custom - a",
+  "Custom - bad",
+  "Custom - bad_empty",
+  "Custom - bad_meta",
+  "Custom - bad_object",
+  "Custom - bad_syntax",
+  "Custom - bad_text",
+  "Custom - bad_truncated",
+  "Custom - bad_utf8",
+  "Custom - bad_zip",
+  "Custom - colordb",
+  "Custom - empty",
+  "Custom - flat",
+  "Custom - flat8色",
+  "Custom - flat_bad_rgb",
+  "Custom - flat_missing",
+  "Custom - flat_numeric",
+  "Custom - float",
+  "Custom - int64",
+  "Custom - keyed",
+  "Custom - keyed6",
+  "Custom - keyed_bad_layers",
+  "Custom - keyed_count",
+  "Custom - keyed_lab",
+  "Custom - keyed_missing",
+  "Custom - keyed_mode",
+  "Custom - keyed_nopalette",
+  "Custom - keyed_order",
+  "Custom - merged",
+  "Custom - meta_list",
+  "Custom - meta_mode",
+  "Custom - nested_mode",
+  "Custom - no_rgb",
+  "Custom - object_stacks",
+  "Custom - one_dim",
+  "Custom - pkg",
+  "Custom - pkg_bambu",
+  "Custom - pkg_bambu_other",
+  "Custom - pkg_nomodes",
+  "Custom - pkg_selected",
+  "Custom - plain",
+  "Custom - recipes",
+  "Custom - scalar",
+  "Custom - string",
+  "Custom - uint16",
+  "RYBW top",
+  "_syncx - x",
+  "ab-BW-cd",
+  "sub - 5COLOR",
+  "sub - dir - CMYW 6-color"
+ ],
+ "paths": {
+  "BW 黑白": "lut-preset/BW 黑白.npy",
+  "Cloud - merged3d": "lut-preset/Cloud/merged3d.npz",
+  "Cloud - v - m": "lut-preset/Cloud/v/m.npy",
+  "Custom - a": "lut-preset/Custom/a.json",
+  "Custom - bad": "lut-preset/Custom/bad.msgpack",
+  "Custom - bad_empty": "lut-preset/Custom/bad_empty.npy",
+  "Custom - bad_meta": "lut-preset/Custom/bad_meta.npz",
+  "Custom - bad_object": "lut-preset/Custom/bad_object.npy",
+  "Custom - bad_syntax": "lut-preset/Custom/bad_syntax.json",
+  "Custom - bad_text": "lut-preset/Custom/bad_text.npy",
+  "Custom - bad_truncated": "lut-preset/Custom/bad_truncated.npy",
+  "Custom - bad_utf8": "lut-preset/Custom/bad_utf8.json",
+  "Custom - bad_zip": "lut-preset/Custom/bad_zip.npz",
+  "Custom - colordb": "lut-preset/Custom/colordb.msgpack",
+  "Custom - empty": "lut-preset/Custom/empty.npy",
+  "Custom - flat": "lut-preset/Custom/flat.msgpack",
+  "Custom - flat8色": "lut-preset/Custom/flat8色.npy",
+  "Custom - flat_bad_rgb": "lut-preset/Custom/flat_bad_rgb.json",
+  "Custom - flat_missing": "lut-preset/Custom/flat_missing.json",
+  "Custom - flat_numeric": "lut-preset/Custom/flat_numeric.json",
+  "Custom - float": "lut-preset/Custom/float.npy",
+  "Custom - int64": "lut-preset/Custom/int64.npy",
+  "Custom - keyed": "lut-preset/Custom/keyed.msgpack",
+  "Custom - keyed6": "lut-preset/Custom/keyed6.json",
+  "Custom - keyed_bad_layers": "lut-preset/Custom/keyed_bad_layers.json",
+  "Custom - keyed_count": "lut-preset/Custom/keyed_count.json",
+  "Custom - keyed_lab": "lut-preset/Custom/keyed_lab.json",
+  "Custom - keyed_missing": "lut-preset/Custom/keyed_missing.json",
+  "Custom - keyed_mode": "lut-preset/Custom/keyed_mode.json",
+  "Custom - keyed_nopalette": "lut-preset/Custom/keyed_nopalette.json",
+  "Custom - keyed_order": "lut-preset/Custom/keyed_order.json",
+  "Custom - merged": "lut-preset/Custom/merged.npz",
+  "Custom - meta_list": "lut-preset/Custom/meta_list.npz",
+  "Custom - meta_mode": "lut-preset/Custom/meta_mode.npz",
+  "Custom - nested_mode": "lut-preset/Custom/nested_mode.json",
+  "Custom - no_rgb": "lut-preset/Custom/no_rgb.npz",
+  "Custom - object_stacks": "lut-preset/Custom/object_stacks.npz",
+  "Custom - one_dim": "lut-preset/Custom/one_dim.npy",
+  "Custom - pkg": "lut-preset/Custom/pkg.msgpack",
+  "Custom - pkg_bambu": "lut-preset/Custom/pkg_bambu.msgpack",
+  "Custom - pkg_bambu_other": "lut-preset/Custom/pkg_bambu_other.msgpack",
+  "Custom - pkg_nomodes": "lut-preset/Custom/pkg_nomodes.msgpack",
+  "Custom - pkg_selected": "lut-preset/Custom/pkg_selected.msgpack",
+  "Custom - plain": "lut-preset/Custom/plain.npz",
+  "Custom - recipes": "lut-preset/Custom/recipes.msgpack",
+  "Custom - scalar": "lut-preset/Custom/scalar.msgpack",
+  "Custom - string": "lut-preset/Custom/string.json",
+  "Custom - uint16": "lut-preset/Custom/uint16.npy",
+  "RYBW top": "lut-preset/RYBW top.npy",
+  "_syncx - x": "lut-preset/_syncx/x.npy",
+  "ab-BW-cd": "lut-preset/ab-BW-cd.npy",
+  "sub - 5COLOR": "lut-preset/sub/5COLOR.npy",
+  "sub - dir - CMYW 6-color": "lut-preset/sub/dir/CMYW 6-color.npy",
+  "missing": null,
+  "Custom - a ": null,
+  "Aliz - PETG - Aliz&4色PETG&CMYW": null
+ },
+ "aliases": {},
+ "loads": {
+  "lut-preset/.hidden.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       4,
+       3
+      ],
+      "sha256": "22026fede773afc36d7b36a9589983ee8a82d6dca28e2019ec3a6ba158f94a45"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/BW 黑白.npy": {
+   "mode": {
+    "value": "BW (Black & White)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       32,
+       3
+      ],
+      "sha256": "afd3adbf3466118710b472bf59cf320961f9596de164096f522f14051c35adfc"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\"}"
+    }
+   }
+  },
+  "lut-preset/Cloud/merged3d.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       2,
+       4,
+       3,
+       3
+      ],
+      "sha256": "92c97f9097a82efb2422c6d9581ede9771a4e43b3784be531b17fa1265a16f3e"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       24,
+       5
+      ],
+      "sha256": "22b283853e1f69c7e81a2aab0a42a90206664bfe327d274a624302b835e6eb92"
+     },
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Cloud/v/m.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       4,
+       3
+      ],
+      "sha256": "0d1aba5fd50a94c3c9d1cb954a393e69af257873a7e7d07874ad1bf79b63d8b9"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/.dot/h.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       4,
+       3
+      ],
+      "sha256": "423e813fcfe8933947ba6a87cfe3f10b5da510767f33b994ad2f43f6f44836f0"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/a.json": {
+   "mode": {
+    "value": "4-Color (RYBW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       1,
+       3
+      ],
+      "sha256": "e72ec8896cbd3bd2ba88e5f9b4c25688e8e964a672530cf1fbfd56f9e5bf13ac"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       1,
+       5
+      ],
+      "sha256": "2af05ce24b8ff970fed201b7ab6ec105828862cef4e85563bc1257d1ce023ca5"
+     },
+     "metadata": "{\"stack_recipe_widths\": [5], \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\", \"hex_color\": \"#0000FF\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (RYBW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/a.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       32,
+       32,
+       3
+      ],
+      "sha256": "1d38c1b60d90428409f7c8c271381fe8df75f0f97bf4b29bc7d154858dfa8961"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad.msgpack": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad_empty.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad_meta.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       3,
+       3
+      ],
+      "sha256": "89df4a3cb1c48e0fcea7d5edcfc6c69bb69dafd5972d935af0176cd6ad63ebb2"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad_object.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad_syntax.json": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad_text.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad_truncated.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad_utf8.json": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/bad_zip.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/colordb.msgpack": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       1,
+       3
+      ],
+      "sha256": "920132dcb59b6ca2880b090b91856832727082841d1691f95906b32e8b79eca9"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       1,
+       5
+      ],
+      "sha256": "e22daa73f43ca3d078d6fb806ff5d49260338b79d814ba11a058380b3aa653eb"
+     },
+     "metadata": "{\"source_kind\": \"predictive_package\", \"supported_modes\": [], \"custom_recipe_supported\": true, \"native_model_package_path\": \"lut-preset/Custom/colordb.msgpack\", \"palette\": {\"White\": {\"material\": \"\"}, \"Red\": {\"material\": \"PETG\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.04, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\", \"capabilities\": [\"custom_recipe\", \"dynamic_layer_count\", \"predictive_match\"]}"
+    }
+   }
+  },
+  "lut-preset/Custom/empty.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/flat.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       6,
+       3
+      ],
+      "sha256": "28a5f8cfdb7e942eee1dcb918582e5d0c1a5bc3a733e328562111049d9c1f3c1"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       6,
+       5
+      ],
+      "sha256": "8f6571066ccfe21436552084291cbd131911ac0d2dcb9e69f0066f27dec65434"
+     },
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}, \"Green\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/flat.msgpack": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "error": [
+     "ValueError",
+     "Invalid model package payload"
+    ]
+   }
+  },
+  "lut-preset/Custom/flat8色.npy": {
+   "mode": {
+    "value": "8-Color Max"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       2738,
+       3
+      ],
+      "sha256": "f491cf92c03370a21ee978c6f31252190c1c1592fa60d27726e95c772fb0aef2"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/flat_bad_rgb.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'x'"
+    ]
+   }
+  },
+  "lut-preset/Custom/flat_missing.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       1024,
+       3
+      ],
+      "sha256": "8590fa17a3e052381d3b57027a71037efa42675c08eb0e061bf4d3d8a94f8603"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/flat_numeric.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       6,
+       3
+      ],
+      "sha256": "412b81c2bc0a33b7d594a3f57266921aa07feaba553ba87472fbf0b2b418b7f3"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       6,
+       5
+      ],
+      "sha256": "034c991c42ecd9be4eeb3f45638c85bab7a929395838aa88ed89259b01c16a8d"
+     },
+     "metadata": "{\"inferred_color_count\": 3, \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/float.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "<f8",
+      "shape": [
+       30,
+       3
+      ],
+      "sha256": "492a751cdf773cc02d23b1a25c4ab64e27e16f15c1622d7859166532d366c13a"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/int64.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "<i8",
+      "shape": [
+       36,
+       3
+      ],
+      "sha256": "4e1c18901fbf60e277aba3baa1d2fc1bbab0cac41c6b3c63631dd93b28ca53b8"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed.json": {
+   "mode": {
+    "value": "4-Color (RYBW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       13,
+       3
+      ],
+      "sha256": "299ac6a503585e8620b23f863a4f5e8b36b60c48182dd0f118ef7e0f277004a1"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       13,
+       5
+      ],
+      "sha256": "b6150570bab6fba33be3b49883e68ccee9eb9368eab7d36be46da583ea308f1f"
+     },
+     "metadata": "{\"x_extra\": {\"b\": 1, \"a\": [1.0]}, \"stack_recipe_widths\": [5, 5, 5, 5, 5, 5, 4, 6, 0, 5, 5, 5, 5], \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\", \"hex_color\": \"#0000FF\"}}, \"manufacturer\": \"M\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.1, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (RYBW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed.msgpack": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       2,
+       3
+      ],
+      "sha256": "a4c8d5ca86371b00276be7ecb5532b9289fa01c7988436f9b82d52fb4fd3349a"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       2,
+       5
+      ],
+      "sha256": "a78d7f43e2a2512a13307c0782dc3931e41a0463598d7fa99560b3116f87205c"
+     },
+     "metadata": "{\"stack_recipe_widths\": [5, 5], \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\", \"hex_color\": \"#0000FF\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 1.0, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (RYBW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed6.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       3,
+       3
+      ],
+      "sha256": "295c09185d88ed0f39a6e68e7586cd7a82297a104f77902f3993d38077469ee8"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       3,
+       6
+      ],
+      "sha256": "70a535142497097340ccfc64655fbfccc6f6016b675f71eb8cb52b0123c48fdf"
+     },
+     "metadata": "{\"stack_recipe_widths\": [6, 5, 4], \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\", \"hex_color\": \"#0000FF\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 6, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed_bad_layers.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'x'"
+    ]
+   }
+  },
+  "lut-preset/Custom/keyed_count.json": {
+   "mode": {
+    "value": "BW (Black & White)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       1296,
+       3
+      ],
+      "sha256": "b9630810ca92eef5f4541b2c1ca64fe673527ec9f7e87e7ed497d04bd560ca47"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       1296,
+       5
+      ],
+      "sha256": "ee2f84e051f2953528917ab11fd8c5dee16ee89874bd1ebc9657800fa7542d31"
+     },
+     "metadata": "{\"source_kind\": \"colordb_backed\", \"supported_modes\": [{\"color_layers\": 0, \"layer_height_mm\": 0.08, \"mode_key\": \"0.08x0\", \"layer_order\": \"Top2Bottom\"}], \"custom_recipe_supported\": false, \"native_db_paths\": [\"lut-preset/Custom/keyed_count.json\"], \"native_channel_keys\": [\"Red|P\", \"Blue|PLA Basic\"], \"palette\": {\"Red\": {\"material\": \"P\"}, \"Blue\": {\"material\": \"\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\", \"capabilities\": [\"legacy_lookup\"]}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed_lab.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       130,
+       3
+      ],
+      "sha256": "d3a23c75240615b7b2d954b03150cd3133da8538d35470141d9d21d33d805044"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       130,
+       5
+      ],
+      "sha256": "50aeb92bc12811719d9eb31a38230827cd6870e3cca63da1fb8678231bf74706"
+     },
+     "metadata": "{\"stack_recipe_widths\": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\", \"hex_color\": \"#0000FF\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed_missing.json": {
+   "mode": {
+    "value": "BW (Black & White)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       32,
+       3
+      ],
+      "sha256": "b1990f85b0668624c92e8b6c7dfb1ef4760709b66ccb6f8655cc0f13e3c23e57"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed_mode.json": {
+   "mode": {
+    "value": "6-Color (RYBWGK 1296)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"Cyan\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"6-Color (RYBWGK 1296)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed_nopalette.json": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       1,
+       3
+      ],
+      "sha256": "54e43017572546a90b13ed18a32dd6fc95cec7e9d9a7306ef8bd5eca4e0e9131"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       1,
+       5
+      ],
+      "sha256": "4239ae3feac06a58631acddf0d806e882ed63793e6bebbef69f77a0cad3ec091"
+     },
+     "metadata": "{\"stack_recipe_widths\": [5], \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/keyed_order.json": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       2,
+       3
+      ],
+      "sha256": "cfecec64b3bc6bff8846767eb501e7ac6546b982ae151c3d49400b12fc1a379e"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       2,
+       5
+      ],
+      "sha256": "853913bbff71da98f49dff167d5ddcdbcc7a63fb9bbb963dc81a122d17967893"
+     },
+     "metadata": "{\"stack_recipe_widths\": [5, 5], \"palette\": {\"2\": {\"material\": \"PLA Basic\"}, \"10\": {\"material\": \"B\"}, \"1\": {\"material\": \"PLA Basic\", \"hex_color\": \"#111111\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/merged.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       40,
+       3
+      ],
+      "sha256": "f9b00f6cf6ef9df077b397eb0ad0e0e76f61fe7b98653bd49274326da8075c73"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       40,
+       5
+      ],
+      "sha256": "d2e6b1ac4697e90c0074444da5ba7a442c7d85492d35950e760091616148b0b1"
+     },
+     "metadata": "{\"note\": \"x\", \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PETG\", \"hex_color\": \"#FF0000\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/meta_list.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       3,
+       3
+      ],
+      "sha256": "92a8fabba52e8c08b1e1640260279b9d63654a09119679e3faeacfa538c1ac99"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/meta_mode.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       3,
+       3
+      ],
+      "sha256": "6eaf6e53eac8528f21c13feb9b9cfa84d9ca9dadc9f2c3b87f9d437df46cdbed"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"Red\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"6-Color (RYBWGK 1296)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/nested_mode.json": {
+   "mode": {
+    "value": "8-Color Max"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/no_rgb.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       40,
+       5
+      ],
+      "sha256": "d2e6b1ac4697e90c0074444da5ba7a442c7d85492d35950e760091616148b0b1"
+     },
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/object_stacks.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       8,
+       3
+      ],
+      "sha256": "ec2adf9cbf159003a408254712e013b9514d2cb777fa4b9859acc49963c7059b"
+     },
+     "stacks": {
+      "dtype": "<i8",
+      "shape": [
+       8,
+       5
+      ],
+      "sha256": "c2c56029d7d4eba646470d617a0a313e65a9004dc35c1a7887333eeaedefa9e5"
+     },
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/one_dim.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       12
+      ],
+      "sha256": "2fefdb95e4f738d06aa99c4c05db44d6944c2cb412dda6652279db7b1673d51b"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/pkg.msgpack": {
+   "mode": {
+    "value": "4-Color (RYBW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"runtime_package\": {\"defaults\": {\"threshold\": 4.0, \"margin\": 0.5}, \"modes\": {\"0.08x6\": {\"layer_height_mm\": 0.08, \"color_layers\": 6, \"layer_order\": \"Bottom2Top\", \"candidate_recipes\": [[3, 3, 0, 1, 3, 3], [2, 3, 1, 1, 3, 2], [1, 2, 2, 3, 2, 3], [0, 3, 1, 1, 1, 0], [2, 2, 0, 1, 0, 2]], \"pred_lab\": [[62.20297622680664, 32.10340118408203, 7.081149578094482], [82.53414154052734, -56.25387191772461, -26.24494171142578], [43.75960159301758, 18.328388214111328, 59.0593376159668], [42.080970764160156, 31.378931045532227, 78.0049057006836], [11.198786735534668, -56.72810745239258, 16.060731887817383]], \"threshold\": 4.0, \"margin\": 0.5}, \"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 0, 3, 2], [2, 2, 2, 3, 1], [0, 0, 2, 2, 3], [3, 3, 0, 3, 2], [1, 2, 2, 2, 0], [3, 0, 0, 0, 1], [3, 3, 1, 3, 2]], \"pred_lab\": [[5.454929828643799, -41.25881576538086, -76.77889251708984], [94.35298919677734, 29.943395614624023, 66.71000671386719], [29.492259979248047, -33.08806228637695, 10.73125171661377], [45.354427337646484, 26.306011199951172, -36.40027618408203], [11.491003036499023, -25.559646606445312, -47.21769714355469], [99.44123840332031, -72.05413818359375, -21.646739959716797], [37.558719635009766, -43.33115768432617, 44.760623931884766]], \"threshold\": 2.5, \"margin\": 0.5}, \"0.04x10\": {\"layer_height_mm\": 0.04, \"color_layers\": 10, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[1, 3, 1, 2, 1, 3, 3, 0, 1, 3], [1, 1, 3, 3, 3, 1, 0, 3, 2, 2], [1, 0, 2, 2, 1, 1, 3, 2, 1, 0]], \"pred_lab\": [[66.0794906616211, -19.28474998474121, -64.4473876953125], [28.25968360900879, -59.964962005615234, 40.68461990356445], [80.34247589111328, 61.3800163269043, 57.865447998046875]], \"threshold\": 4.0, \"margin\": 0.5}}}, \"native_db_subset_explicit\": false, \"source_kind\": \"predictive_package\", \"supported_modes\": [{\"mode_key\": \"0.08x6\", \"color_layers\": 6, \"layer_height_mm\": 0.08, \"layer_order\": \"Bottom2Top\"}, {\"mode_key\": \"0.08x5\", \"color_layers\": 5, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"0.04x10\", \"color_layers\": 10, \"layer_height_mm\": 0.04, \"layer_order\": \"Top2Bottom\"}], \"custom_recipe_supported\": true, \"native_model_package_path\": \"lut-preset/Custom/pkg.msgpack\", \"native_channel_keys\": [\"White|PLA Basic\", \"Red|PLA Basic\", \"Yellow|PLA Basic\", \"Blue|PLA Basic\"], \"native_vendor\": \"V\", \"native_material_type\": \"X\", \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 1, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (RYBW)\", \"schema_version\": \"2.0\", \"capabilities\": [\"custom_recipe\", \"dynamic_layer_count\", \"predictive_match\"]}"
+    }
+   }
+  },
+  "lut-preset/Custom/pkg_bambu.msgpack": {
+   "mode": {
+    "value": "8-Color Max"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"runtime_package\": {\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[2, 2, 1, 0, 3], [2, 1, 3, 1, 0], [0, 2, 3, 0, 3], [2, 3, 2, 0, 1]], \"pred_lab\": [[36.63279342651367, 44.88499069213867, 5.2935404777526855], [80.5694580078125, -52.78303146362305, 8.798628807067871], [13.714841842651367, -5.173641204833984, -3.3936033248901367], [63.72367858886719, 65.23377990722656, -67.75763702392578]], \"threshold\": 5.0, \"margin\": 0.7}}}, \"native_db_subset_explicit\": false, \"source_kind\": \"predictive_package\", \"supported_modes\": [{\"mode_key\": \"0.08x5\", \"color_layers\": 5, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}], \"custom_recipe_supported\": true, \"native_model_package_path\": \"lut-preset/Custom/pkg_bambu.msgpack\", \"native_stage_model_path\": \"assets/native_sources/ChromaPrint3D/data/models/forward/bambulab_pla_stage_B.json\", \"native_db_paths\": [\"assets/native_sources/ChromaPrint3D/data/dbs/PLA/BambuLab/CMYW_008_5L.json\", \"assets/native_sources/ChromaPrint3D/data/dbs/PLA/BambuLab/RYBWCMKG_004_10L_001.json\", \"assets/native_sources/ChromaPrint3D/data/dbs/PLA/BambuLab/RYBWCMKG_008_5L_001.json\", \"assets/native_sources/ChromaPrint3D/data/dbs/PLA/BambuLab/RYBW_008_5L.json\"], \"native_channel_keys\": [\"bambugreen|plabasic\", \"black|plabasic\", \"blue|plabasic\", \"cyan|plabasic\", \"magenta|plabasic\", \"red|plabasic\", \"white|plabasic\", \"yellow|plabasic\"], \"native_vendor\": \"BambuLab\", \"native_material_type\": \"PLA\", \"palette\": {\"bambugreen\": {\"material\": \"plabasic\"}, \"black\": {\"material\": \"plabasic\"}, \"blue\": {\"material\": \"plabasic\"}, \"cyan\": {\"material\": \"plabasic\"}, \"magenta\": {\"material\": \"plabasic\"}, \"red\": {\"material\": \"plabasic\"}, \"white\": {\"material\": \"plabasic\"}, \"yellow\": {\"material\": \"plabasic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 6, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\", \"schema_version\": \"2.0\", \"capabilities\": [\"custom_recipe\", \"dynamic_layer_count\", \"predictive_match\", \"predictive_model\"]}"
+    }
+   }
+  },
+  "lut-preset/Custom/pkg_bambu_other.msgpack": {
+   "mode": {
+    "value": "4-Color (RYBW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"runtime_package\": {\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[1, 1, 2, 3, 3], [0, 1, 1, 1, 3], [1, 2, 2, 1, 1], [0, 3, 2, 2, 0]], \"pred_lab\": [[57.29518508911133, 59.18986892700195, -71.31488037109375], [8.898981094360352, 8.380102157592773, -69.5923080444336], [94.99107360839844, 12.553509712219238, 76.038818359375], [73.35201263427734, -15.053882598876953, -77.63077545166016]], \"threshold\": 5.0, \"margin\": 0.7}}}, \"native_db_subset_explicit\": false, \"source_kind\": \"predictive_package\", \"supported_modes\": [{\"mode_key\": \"0.08x5\", \"color_layers\": 5, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}], \"custom_recipe_supported\": true, \"native_model_package_path\": \"lut-preset/Custom/pkg_bambu_other.msgpack\", \"native_db_paths\": [\"assets/native_sources/ChromaPrint3D/data/dbs/PLA/BambuLab/RYBW_008_5L.json\"], \"native_channel_keys\": [\"White|PLA Basic\", \"Red|PLA Basic\", \"Yellow|PLA Basic\", \"Blue|PLA Basic\"], \"native_vendor\": \"BambuLab\", \"native_material_type\": \"PLA\", \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (RYBW)\", \"schema_version\": \"2.0\", \"capabilities\": [\"custom_recipe\", \"dynamic_layer_count\", \"predictive_match\"]}"
+    }
+   }
+  },
+  "lut-preset/Custom/pkg_nomodes.msgpack": {
+   "mode": {
+    "value": "4-Color (RYBW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"channel_keys\": [\"White|PLA Basic\", \"Red|PLA Basic\", \"Yellow|PLA Basic\", \"Blue|PLA Basic\"], \"modes\": [{\"num_candidates\": 0, \"pred_lab\": {\"$bytes\": \"\"}}], \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/pkg_selected.msgpack": {
+   "mode": {
+    "value": "4-Color (RYBW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       0,
+       3
+      ],
+      "sha256": "afe77d51bd620315d0ae9a0103624349c97bab56c4a1ff1d22109c50b81004c1"
+     },
+     "stacks": null,
+     "metadata": "{\"runtime_package\": {\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[2, 2, 0, 0, 3], [3, 2, 1, 1, 1]], \"pred_lab\": [[53.982696533203125, 51.571746826171875, -11.353131294250488], [97.92159271240234, 72.94412231445312, -64.32469940185547]], \"threshold\": 5.0, \"margin\": 0.7}}}, \"native_db_subset_explicit\": true, \"source_kind\": \"predictive_package\", \"supported_modes\": [{\"mode_key\": \"0.08x5\", \"color_layers\": 5, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}], \"custom_recipe_supported\": true, \"native_model_package_path\": \"lut-preset/Custom/pkg_selected.msgpack\", \"native_db_paths\": [\"lut-preset/Custom/missing.json\", \"assets/native_sources/ChromaPrint3D/data/dbs/PLA/BambuLab/RYBW_008_5L.json\"], \"native_channel_keys\": [\"White|PLA Basic\", \"Red|PLA Basic\", \"Yellow|PLA Basic\", \"Blue|PLA Basic\"], \"native_vendor\": \"BambuLab\", \"native_material_type\": \"PLA\", \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (RYBW)\", \"schema_version\": \"2.0\", \"capabilities\": [\"custom_recipe\", \"dynamic_layer_count\", \"predictive_match\"]}"
+    }
+   }
+  },
+  "lut-preset/Custom/plain.npz": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "<i2",
+      "shape": [
+       12,
+       3
+      ],
+      "sha256": "d27aac66e3f9ff436cc194be8d8f49cf9388be640c7a4075974d6796914036b6"
+     },
+     "stacks": {
+      "dtype": "<i8",
+      "shape": [
+       12,
+       5
+      ],
+      "sha256": "9acd59c396828ab7e0e2c99c02645808c73464388b985121f629d064d12068ba"
+     },
+     "metadata": "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+    }
+   }
+  },
+  "lut-preset/Custom/recipes.msgpack": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       2,
+       3
+      ],
+      "sha256": "ae81772dc889a47d3e0dad65ae22abb9759cae3af50df320e58abcdcb69f1700"
+     },
+     "stacks": {
+      "dtype": "<i4",
+      "shape": [
+       2,
+       3
+      ],
+      "sha256": "a15217e26b997b6b7e7c36aeb0d5c282926cd525c10575adaa5fdbbe243f3fd4"
+     },
+     "metadata": "{\"runtime_package\": {\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.12x3\": {\"layer_height_mm\": 0.12, \"color_layers\": 3, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 0], [1, 1, 1]], \"pred_lab\": [[60.0, 10.0, 20.0], [30.5, -4.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}, \"source_kind\": \"predictive_package\", \"supported_modes\": [], \"custom_recipe_supported\": true, \"native_model_package_path\": \"lut-preset/Custom/recipes.msgpack\", \"palette\": {\"White\": {\"material\": \"\"}, \"Red\": {\"material\": \"\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 3, \"layer_height_mm\": 0.12, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\", \"schema_version\": \"1.0\", \"capabilities\": [\"custom_recipe\", \"dynamic_layer_count\", \"predictive_match\"]}"
+    }
+   }
+  },
+  "lut-preset/Custom/scalar.json": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "error": [
+     "AttributeError",
+     "'int' object has no attribute 'get'"
+    ]
+   }
+  },
+  "lut-preset/Custom/scalar.msgpack": {
+   "mode": {
+    "value": "Merged"
+   },
+   "load": {
+    "error": [
+     "ValueError",
+     "Invalid model package payload"
+    ]
+   }
+  },
+  "lut-preset/Custom/string.json": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "error": [
+     "AttributeError",
+     "'str' object has no attribute 'get'"
+    ]
+   }
+  },
+  "lut-preset/Custom/uint16.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "<u2",
+      "shape": [
+       1296,
+       3
+      ],
+      "sha256": "d3bdcb5c85d0995f4379fefe65958c7d1bc80a6bbdade29acb91933eb0ff2e52"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/RYBW top.npy": {
+   "mode": {
+    "value": "4-Color (RYBW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       1024,
+       3
+      ],
+      "sha256": "ac3a4f1f209feba19eddd6ae163746051256ea03ce63d112acbfe63739466eea"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (RYBW)\"}"
+    }
+   }
+  },
+  "lut-preset/UPPER.NPY": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       4,
+       3
+      ],
+      "sha256": "381edd93509a22c0946774a480b2e67370fc83a85c92dccdff33ae68405abcf3"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/_sync/luts/x.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       4,
+       3
+      ],
+      "sha256": "bcf65454344ef0f1245984545646bbc69e64fc3bc352f3f1348788d400cb457f"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/_syncx/x.npy": {
+   "mode": {
+    "value": "4-Color (CMYW)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       4,
+       3
+      ],
+      "sha256": "927e121457da28c4374e1afee371aca1554fdab7a41406647f692a1c1279c1e6"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+    }
+   }
+  },
+  "lut-preset/ab-BW-cd.npy": {
+   "mode": {
+    "value": "BW (Black & White)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       5,
+       3
+      ],
+      "sha256": "b4a2d128e1325d77a519d8a897b2dc26e6cca0409a3d26d6cbc743947b5ac345"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\"}"
+    }
+   }
+  },
+  "lut-preset/sub/5COLOR.npy": {
+   "mode": {
+    "value": "5-Color Extended"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       2468,
+       3
+      ],
+      "sha256": "7291876600355efbed81e70c2b53e2671d0e2558439403aa547eca85292fd178"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"5-Color Extended\"}"
+    }
+   }
+  },
+  "lut-preset/sub/dir/CMYW 6-color.npy": {
+   "mode": {
+    "value": "6-Color (CMYWGK 1296)"
+   },
+   "load": {
+    "value": {
+     "rgb": {
+      "dtype": "|u1",
+      "shape": [
+       1296,
+       3
+      ],
+      "sha256": "d9eea21db62456812b3e9e23db36a4beadd5985b0c2473b9754fb88dfedab67c"
+     },
+     "stacks": null,
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Green\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"6-Color (CMYWGK 1296)\"}"
+    }
+   }
+  }
+ },
+ "defaults": [
+  [
+   "biqu",
+   "x.npy",
+   1296,
+   "6-Color (RYBWGK 1296)",
+   "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Green\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"6-Color (RYBWGK 1296)\"}"
+  ],
+  [
+   "必趣",
+   "x.npy",
+   1296,
+   "RYBWGK",
+   "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Blue\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA Basic\"}, \"Green\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"6-Color (RYBWGK 1296)\"}"
+  ],
+  [
+   "x",
+   "BIQU.npy",
+   1296,
+   null,
+   "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+  ],
+  [
+   "x",
+   "a.npy",
+   32,
+   "bw",
+   "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\"}"
+  ],
+  [
+   "x",
+   "a.npy",
+   0,
+   null,
+   "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+  ],
+  [
+   "x",
+   "a.npy",
+   7,
+   "merged",
+   "{\"palette\": {\"Slot 1 (White)\": {\"material\": \"PLA Basic\"}, \"Slot 2 (Cyan)\": {\"material\": \"PLA Basic\"}, \"Slot 3 (Magenta)\": {\"material\": \"PLA Basic\"}, \"Slot 4 (Yellow)\": {\"material\": \"PLA Basic\"}, \"Slot 5 (Black)\": {\"material\": \"PLA Basic\"}, \"Slot 6 (Red)\": {\"material\": \"PLA Basic\"}, \"Slot 7 (Deep Blue)\": {\"material\": \"PLA Basic\"}, \"Slot 8 (Green)\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"Merged\"}"
+  ],
+  [
+   "İx",
+   "a.json",
+   2,
+   "cmyw",
+   "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+  ]
+ ]
+}
