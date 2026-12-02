@@ -41,12 +41,13 @@ export function dynamicMaterialResultFromCache(cache: unknown): DynamicMaterialR
     pixelCount = null;
   } else if (pixelCount !== null) {
     try {
-      pixelCount = Number(pyInt(pixelCount));
+      // Kept as a bigint: the schema takes Python's unbounded int and rejects floats of 2**63 and more.
+      pixelCount = pyInt(pixelCount);
     } catch (error) {
       if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
       pixelCount = null;
     }
-    if (pixelCount !== null && (pixelCount as number) < 0) pixelCount = null;
+    if (pixelCount !== null && (pixelCount as bigint) < 0n) pixelCount = null;
   }
   if ((scope === null) !== (pixelCount === null)) {
     // Legacy caches do not have a reliable persisted coverage count.
@@ -57,6 +58,6 @@ export function dynamicMaterialResultFromCache(cache: unknown): DynamicMaterialR
     material_dynamic_recipes: Array.isArray(recipes) ? (recipes as never) : null,
     material_layer_benefit_curve: Array.isArray(benefitCurve) ? (benefitCurve as never) : null,
     material_layer_benefit_scope: scope as never,
-    material_layer_benefit_pixel_count: pixelCount as number | null,
+    material_layer_benefit_pixel_count: pixelCount as unknown as number | null,
   });
 }
