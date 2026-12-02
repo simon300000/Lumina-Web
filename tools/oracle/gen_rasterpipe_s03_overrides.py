@@ -41,7 +41,9 @@ def ref(a: np.ndarray) -> dict[str, Any]:
 
 def plain(value: Any) -> Any:
     if isinstance(value, dict):
-        return [[plain(k), plain(v)] for k, v in value.items()]  # keys may be int or str
+        if all(isinstance(k, str) for k in value):
+            return {k: plain(v) for k, v in value.items()}
+        return [[plain(k), plain(v)] for k, v in value.items()]  # int keys: [key, value] pairs
     if isinstance(value, (list, tuple)):
         return [plain(v) for v in value]
     if isinstance(value, np.generic):
@@ -100,6 +102,7 @@ def add(name: str, overrides: Any, masks: Any, *, lut: str | None = "rybw4.npy",
                            "recipe_override_masks_path"}}
     case: dict[str, Any] = {
         "name": name, "lut": lut, "inputs": inputs, "material": ref(material_in), "masks_file": masks_file,
+        "matched": ref(matched), "solid": ref(solid),
         "masks": [[k, ref(v)] for k, v in masks.items()] if isinstance(masks, dict) else None,
     }
     try:
