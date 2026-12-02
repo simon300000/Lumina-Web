@@ -1,0 +1,17 @@
+{
+ "generator": "gen_numerics_color.py",
+ "source": "Synthetic colours made by this script with formulas and seeded random numbers",
+ "license": "AGPL-3.0-only",
+ "colormath": "3.0.0",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.npz": {
+   "bytes": 793764,
+   "sha256": "11ee95be51213608dec90b52e0faa88c7fd930ede1dd2f4e312c9c9b4e92e326"
+  },
+  "errors.json": {
+   "bytes": 2230,
+   "sha256": "2e068790703c4b4736da00105bd7721991f63b427296701cc0865e5adf941b35"
+  }
+ }
+}

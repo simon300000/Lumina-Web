@@ -1,0 +1,13 @@
+{
+ "generator": "gen_numerics_matmul_zeros.py",
+ "source": "synthetic: constants",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "system": "macOS 27.2.1 arm64",
+ "files": {
+  "cases.json": {
+   "bytes": 12358,
+   "sha256": "781ae5b1005afb757868d0141e862c7c40214fbb58830e1a27a2f5b12cb4b942"
+  }
+ }
+}

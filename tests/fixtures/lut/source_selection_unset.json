@@ -1,0 +1,392 @@
+{
+ "cases": [
+  null,
+  {
+   "lut_name": "a"
+  },
+  null,
+  {
+   "lut_name": " "
+  },
+  null,
+  null,
+  {
+   "lut_name": "a",
+   "lut_names": [
+    "b"
+   ]
+  },
+  null,
+  null,
+  null,
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a",
+    "b"
+   ]
+  },
+  null,
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "b",
+   "lut_names": [
+    "b"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "b",
+   "lut_names": [
+    "b",
+    "B"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "﻿a",
+   "lut_names": [
+    "﻿a",
+    "a"
+   ]
+  },
+  {
+   "source_kind": "native_bundle",
+   "material_type": "PLA",
+   "vendor": "V",
+   "db_names": [
+    "a.json"
+   ]
+  },
+  null,
+  null,
+  null,
+  {
+   "source_kind": "native_bundle",
+   "material_type": "PLA",
+   "vendor": "V",
+   "db_names": [
+    ""
+   ]
+  },
+  null,
+  null,
+  null,
+  {
+   "source_kind": "native_bundle",
+   "lut_name": "x",
+   "lut_names": [
+    "y",
+    "z"
+   ],
+   "material_type": "PLA",
+   "vendor": "V",
+   "db_names": [
+    "a.json"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": []
+  },
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": []
+  },
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": []
+  },
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "a"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": []
+  },
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "a",
+    "a"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": []
+  },
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "a"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a"
+   ]
+  },
+  null,
+  null,
+  null,
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "[\"a\""
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "[\"a\"",
+   "lut_names": [
+    "[\"a\""
+   ]
+  },
+  null,
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "["
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "[",
+   "lut_names": [
+    "["
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "]"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "]",
+   "lut_names": [
+    "]"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "{\"a\": 1}"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "{\"a\": 1}",
+   "lut_names": [
+    "{\"a\": 1}"
+   ]
+  },
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "﻿a"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "﻿a",
+   "lut_names": [
+    "﻿a"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "​a"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "​a",
+   "lut_names": [
+    "​a"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": []
+  },
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "a",
+    "a",
+    "a"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a"
+   ]
+  },
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": []
+  },
+  null,
+  {
+   "source_kind": "legacy_single",
+   "lut_name": "n",
+   "lut_names": [
+    "x",
+    "﻿x"
+   ]
+  },
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "x",
+   "lut_names": [
+    "x",
+    "﻿x"
+   ]
+  },
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  {
+   "lut_name": "a"
+  },
+  null,
+  {
+   "source_kind": "legacy_multi",
+   "lut_name": "a",
+   "lut_names": [
+    "a",
+    "b"
+   ],
+   "extra_value": 8
+  },
+  null,
+  null,
+  null
+ ]
+}
