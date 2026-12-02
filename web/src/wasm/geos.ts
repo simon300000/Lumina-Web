@@ -18,7 +18,7 @@
  * `x, y`. Never modify the arrays that a geometry exposes.
  */
 
-import { MemoryError, PyTypeError, ValueError, registerError } from "../engine/errors.ts";
+import { MemoryError, PyTypeError, UnicodeDecodeError, ValueError, registerError } from "../engine/errors.ts";
 import { type EmscriptenModule, loadWasm } from "./loader.ts";
 
 // --------------------------------------------------------------------- errors
@@ -1167,6 +1167,36 @@ export function predicate(
       }
     }));
   return isArray(a) || isArray(b) ? result : result[0]!;
+}
+
+/** `a.relate_pattern(b, pattern)`, a DE-9IM pattern such as `"**F******"`. */
+export function relatePattern(a: Geometry, b: Geometry, pattern: string): boolean;
+export function relatePattern(a: GeometryArray, b: Geometry, pattern: string): boolean[];
+export function relatePattern(a: Geometry | GeometryArray, b: Geometry, pattern: string): boolean | boolean[] {
+  const sources = (isArray(a) ? a : [a]) as GeometryArray;
+  const result = withList(sources, (m, left) =>
+    withList([b], (_m, right) => {
+      const bytes = new TextEncoder().encode(pattern);
+      const n = sources.length; // the results come first, then the pattern
+      const text = malloc(m, n + bytes.length + 1);
+      try {
+        m.HEAPU8.set(bytes, text + n);
+        m.HEAPU8[text + n + bytes.length] = 0;
+        if (m._lg_relate_pattern!(left, right, text + n, text) === 0) {
+          // GEOS puts one byte of the pattern in its message. Python cannot decode it if it is the first
+          // byte of a longer character.
+          const start = m._lg_error() >>> 0;
+          const message = m.HEAPU8.slice(start, m.HEAPU8.indexOf(0, start));
+          const bad = message.findIndex((byte, i) => byte >= 0xc2 && message[i + 1] === 0x0a);
+          if (bad >= 0) throw new UnicodeDecodeError("utf-8", message, bad, bad + 1, "invalid continuation byte");
+          raise(m);
+        }
+        return Array.from(m.HEAPU8.subarray(text, text + n), (value) => value === 1);
+      } finally {
+        m._free(text);
+      }
+    }));
+  return isArray(a) ? result : result[0]!;
 }
 
 /** Python `a == b` for geometries: same type and exactly the same coordinates. */

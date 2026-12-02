@@ -55,6 +55,42 @@ Each component keeps its own license files. Notices for the original application
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
+## Vector geometry
+
+- **GEOS 3.14.1** (`third_party/geos`, commit `c389f532d25fe6228861d9b19339f9cb57ca4bdb`,
+  https://libgeos.org) — LGPL-2.1, see `third_party/geos/COPYING`. Built as the separate WebAssembly module
+  `geos.wasm` by `native/wasm/geos/build.sh`. Our changes are in `native/wasm/geos/patches/` and are applied
+  only to the build copy. To use a modified GEOS, change the sources or patches, run the script again, and
+  replace `geos.js` and `geos.wasm`. GEOS also contains Ryu and nlohmann/json; their notices are in its source.
+- **Shapely 2.2.0** (https://github.com/shapely/shapely) — BSD-3-Clause, Copyright (c) 2007 Sean C. Gillies,
+  2019 Casper van der Wel, 2007-2022 Shapely Contributors. Parts of `native/wasm/geos/binding.cpp` and
+  `web/src/wasm/geos.ts` follow its code. License text: `native/wasm/geos/LICENSE.shapely`.
+- **earcut.hpp 3.2.3** (`third_party/earcut.hpp`, commit `c68c8835ccff2b7532d31d8fa8dfcf398f629498`,
+  https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
+- **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
+  code. License text: `web/src/lib/LICENSE.trimesh`.
+- **svgelements 1.9.6** (https://github.com/meerk40t/svgelements) — MIT, Copyright (c) 2019 meerk40t. The files in
+  `web/src/lib/svgelements/`, except `scipy.ts`, are a TypeScript port of the parts that Lumina uses. License text:
+  `web/src/lib/svgelements/LICENSE.svgelements`.
+- **SciPy 1.18.1** (https://github.com/scipy/scipy) and **xsf** (commit `f7b85f505a94fd398024478d2e747b01dd2d7a6d`,
+  https://github.com/scipy/xsf) — BSD-3-Clause. `web/src/lib/svgelements/scipy.ts` is a TypeScript port of
+  `quad` (the C translation of QUADPACK) and `ellipeinc` (from the Cephes Math Library). License texts:
+  `web/src/lib/svgelements/LICENSE.scipy`.
+
+### XML
+
+- **libexpat 2.9.0** (`third_party/expat`, tag `R_2_9_0`, commit `a76b1174c1ea52abb639a4c69d52b630a8a106a2`,
+  https://github.com/libexpat/libexpat) — MIT, see `third_party/expat/COPYING`. Built without changes into
+  `expat.wasm` by `native/wasm/expat/build.sh`.
+- **CPython 3.12.16** (https://github.com/python/cpython, tag `v3.12.16`) — PSF-2.0, Copyright (c) 2001 Python
+  Software Foundation; All Rights Reserved. `_elementtree.c`: Copyright (c) 1999-2009 by Secret Labs AB and
+  Fredrik Lundh. `ElementTree.py` and `ElementPath.py`: Copyright (c) 1999-2009 by Fredrik Lundh. License text:
+  `native/wasm/expat/LICENSE.cpython`, with the notices of the two Python files. `native/wasm/expat/binding.c` and `web/src/lib/element_tree.ts` are ported
+  from `Modules/_elementtree.c`, `Modules/pyexpat.c`, `Lib/xml/etree/ElementTree.py` and
+  `Lib/xml/etree/ElementPath.py`. Changes: the handlers write operations for JavaScript instead of creating
+  Python objects, and the tree code is rewritten in TypeScript without recursion, only for the functions that
+  upstream uses. `native/wasm/expat/python_codecs.h` is a table generated from Python's codecs.
+
 ## Lumina Workshop SDK
 
 `@lumina/workshop-sdk` 1.0.1 is a dependency of `upstream/frontend`. It is not changed.
