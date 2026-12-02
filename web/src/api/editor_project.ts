@@ -14,7 +14,8 @@ import { EditProjectionGrid } from "../core/edit_projection";
 import { inferMaterialArchiveBaseChannelIdx } from "../core/material_lut_synthesis";
 import { type NdArray, isNdArray } from "../core/ndarray";
 import { EOFError, KeyError, OSError, PyTypeError, ValueError, ZlibError } from "../engine/errors";
-import { fileExists, readFileBytes } from "../engine/storage";
+import { readFileBytes } from "../engine/storage";
+import { lutPathExists } from "./lut_path";
 import { pyJsonDumps, pyJsonLoads } from "../lib/python_json";
 import { gzipRead } from "../lib/zlib";
 import { LUTManager } from "../utils/lut_manager";
@@ -214,7 +215,7 @@ function bindingShape(binding: Record<string, any>): [number, number] {
 async function bindingOf(session: SessionData, cache: Record<string, any>): Promise<Record<string, any>> {
   let metadata: unknown = cache.lut_metadata ?? null;
   const lutPath: unknown = session.lut_path;
-  if ((session.material_source ?? "lut") === "lut" && lutPath && await fileExists(String(lutPath))) {
+  if ((session.material_source ?? "lut") === "lut" && lutPath && await lutPathExists(String(lutPath))) {
     metadata = (await LUTManager.loadLutWithMetadata(String(lutPath))).metadata;
   }
   let dict: Record<string, any> = metadata instanceof LUTMetadata ? plainDict(metadata.toDict()) : plainDict(metadata) || {};
