@@ -21,11 +21,12 @@ import {
 } from "../core/custom_3mf_templates";
 import { type DeviceProfile, loadMachineRegistry, resolveInstalledBedModel, resolveMachineRegistryRoot } from "../core/machine_registry";
 import { setResourceContributionDeps } from "../core/resource_contribution_deps";
+import { OSError } from "../engine/errors";
 import type { Image } from "../lib/pillow_image";
 import { loadFatcat } from "../wasm/fatcat";
 import { workerPool } from "./dependencies";
 import { setFeedbackLutPathResolver, setFeedbackTemplateLoader } from "./feedback_ports";
-import { ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
+import { MachineRegistryFileError, ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
 import { type PrintPhoto, type PrintPhotoCodec, setPrintPhotoCodec } from "./print_photo_codec";
 import { type SystemPorts, setSystemPorts } from "./system_ports";
 import { BrowserTemplateStore } from "../core/custom_3mf_template_store";
@@ -66,9 +67,17 @@ export const pillowPrintPhotoCodec: PrintPhotoCodec = {
 const lutManager = async () => (await import("../utils/lut_manager")).LUTManager;
 const lutWiring = async () => (await import("../core/resource_contribution_wiring")).lutContributionDeps;
 
-/** `_try_load_machine_registry`: null without `registry.json`; otherwise `load_machine_registry`. */
+/**
+ * `_try_load_machine_registry`: null without `registry.json`; otherwise `load_machine_registry`. A registry file that
+ * cannot be loaded is Python's `OSError` from `read_text`, which the system router turns into "no registry".
+ */
 async function siteMachineRegistry(): ReturnType<SystemPorts["loadMachineRegistry"]> {
-  await ensureMachineRegistrySource();
+  try {
+    await ensureMachineRegistrySource();
+  } catch (exc) {
+    if (exc instanceof MachineRegistryFileError) throw new OSError(exc.message, { cause: exc });
+    throw exc;
+  }
   const source = resolveMachineRegistryRoot();
   if (source === null) return null;
   await loadFatcat();
