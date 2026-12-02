@@ -1,0 +1,12 @@
+{
+  "threemf": {
+    "sha256": "583c41767dc9cc8fc4fa467f05eb96701e2ebaefc687903095c80635688f67dd",
+    "size": 29338,
+    "hasL2": true
+  },
+  "glb": {
+    "sha256": "d56574ae91f439404c2af36a0f0b6e10094e570d5dd98746412335388fcf3d75",
+    "size": 1872
+  },
+  "failedWriteRemoved": true
+}
