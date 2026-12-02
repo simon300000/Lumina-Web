@@ -1,0 +1,1040 @@
+{
+ "old_references": "core, files and large: the wheel's default thread count, with no record of the real number of threads. api.json: does not run the wheel.",
+ "runs_sha256": "f6f8cb197ce2c44299ac58bfeca89a053b05e3df424fa679c9d0310913bf7a8d",
+ "stages_sha256": "023fab31f8e2915ee381b99f55e16a968faeca2c0ac47b9a88417f5ed6a375b2",
+ "groups": {
+  "core": {
+   "settings": {
+    "default": {
+     "runs": 124,
+     "same_as_old_reference": 124,
+     "confirmed": 116,
+     "confirmed_with_a_conversion": 116,
+     "threads_reported": [
+      18
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       18
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      1.0064
+     ]
+    },
+    "1": {
+     "runs": 124,
+     "same_as_old_reference": 124,
+     "confirmed": 124,
+     "confirmed_with_a_conversion": 124,
+     "threads_reported": [
+      1
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       1
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.0
+     ]
+    },
+    "2": {
+     "runs": 124,
+     "same_as_old_reference": 124,
+     "confirmed": 108,
+     "confirmed_with_a_conversion": 108,
+     "threads_reported": [
+      2
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       2
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.3651
+     ]
+    },
+    "8": {
+     "runs": 124,
+     "same_as_old_reference": 124,
+     "confirmed": 116,
+     "confirmed_with_a_conversion": 116,
+     "threads_reported": [
+      8
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       8
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.8205
+     ]
+    },
+    "18": {
+     "runs": 124,
+     "same_as_old_reference": 124,
+     "confirmed": 117,
+     "confirmed_with_a_conversion": 117,
+     "threads_reported": [
+      18
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       9
+      ],
+      [
+       1,
+       18
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.7795
+     ]
+    }
+   },
+   "cases": [
+    "logo",
+    "gradient",
+    "line_art",
+    "alpha",
+    "voronoi",
+    "noise",
+    "speckles",
+    "icon",
+    "gray",
+    "solid",
+    "solid_black",
+    "transparent",
+    "one_pixel",
+    "strip",
+    "large",
+    "alpha-num_colors=2",
+    "alpha-num_colors=256",
+    "speckles-enable_coverage_fix=False",
+    "alpha-smoothing_spatial=0.0",
+    "alpha-smoothing_spatial=50.0",
+    "large-max_working_pixels=100000",
+    "alpha-slic_region_size=5",
+    "alpha-slic_region_size=100",
+    "alpha-edge_sensitivity=0.0",
+    "alpha-edge_sensitivity=1.0",
+    "alpha-refine_passes=0",
+    "alpha-enable_antialias_detect=True",
+    "voronoi-num_colors=3",
+    "voronoi-num_colors=8",
+    "logo-pixel-kmeans",
+    "large-full-size"
+   ],
+   "cases_not_run": [
+    "alpha-smoothness=0.0",
+    "alpha-smoothness=1.0",
+    "alpha-detail_level=0.0",
+    "alpha-detail_level=1.0",
+    "alpha-svg_enable_stroke=False",
+    "alpha-svg_stroke_width=0.0",
+    "alpha-svg_stroke_width=20.0",
+    "alpha-thin_line_max_radius=0.5",
+    "alpha-thin_line_max_radius=10.0",
+    "alpha-enable_coverage_fix=False",
+    "alpha-min_coverage_ratio=0.0",
+    "speckles-min_coverage_ratio=0.0",
+    "alpha-min_coverage_ratio=1.0",
+    "speckles-min_coverage_ratio=1.0",
+    "alpha-smoothing_color=0.0",
+    "alpha-smoothing_color=80.0",
+    "alpha-max_working_pixels=100000000",
+    "alpha-refine_passes=20",
+    "alpha-aa_tolerance=1.0",
+    "alpha-aa_tolerance=50.0",
+    "alpha-curve_fit_error=0.1",
+    "alpha-curve_fit_error=5.0",
+    "alpha-contour_simplify=0.0",
+    "speckles-contour_simplify=0.0",
+    "line_art-contour_simplify=0.0",
+    "alpha-contour_simplify=2.0",
+    "speckles-contour_simplify=2.0",
+    "line_art-contour_simplify=2.0",
+    "alpha-merge_segment_tolerance=0.0",
+    "alpha-merge_segment_tolerance=0.5",
+    "alpha-min_region_area=0",
+    "speckles-min_region_area=0",
+    "alpha-min_region_area=1000000",
+    "speckles-min_region_area=1000000",
+    "alpha-max_merge_color_dist=0.0",
+    "speckles-max_merge_color_dist=0.0",
+    "alpha-max_merge_color_dist=2000.0",
+    "speckles-max_merge_color_dist=2000.0",
+    "alpha-min_contour_area=0.0",
+    "speckles-min_contour_area=0.0",
+    "line_art-min_contour_area=0.0",
+    "alpha-min_contour_area=1000000.0",
+    "speckles-min_contour_area=1000000.0",
+    "line_art-min_contour_area=1000000.0",
+    "alpha-min_hole_area=0.0",
+    "speckles-min_hole_area=0.0",
+    "line_art-min_hole_area=0.0",
+    "alpha-min_hole_area=100000.0",
+    "speckles-min_hole_area=100000.0",
+    "line_art-min_hole_area=100000.0",
+    "voronoi-num_colors=1",
+    "line_art-2-colors",
+    "icon-3-colors"
+   ],
+   "cases_with_more_than_one_output": [],
+   "not_confirmed": [
+    "gray threads=2 count 0",
+    "solid threads=2 time 2",
+    "transparent threads=default time 2",
+    "transparent threads=2 time 1",
+    "transparent threads=2 time 2",
+    "transparent threads=8 time 0",
+    "transparent threads=8 time 1",
+    "transparent threads=18 time 1",
+    "one_pixel threads=default time 0",
+    "one_pixel threads=default time 2",
+    "one_pixel threads=default time 1",
+    "one_pixel threads=2 time 0",
+    "one_pixel threads=2 time 1",
+    "one_pixel threads=2 time 2",
+    "one_pixel threads=8 time 0",
+    "one_pixel threads=8 time 1",
+    "one_pixel threads=8 time 2",
+    "one_pixel threads=18 time 0",
+    "one_pixel threads=18 time 1",
+    "one_pixel threads=18 time 2",
+    "strip threads=default time 0",
+    "strip threads=default time 1",
+    "strip threads=default time 2",
+    "strip threads=2 time 0",
+    "strip threads=2 time 1",
+    "strip threads=2 time 2",
+    "strip threads=8 time 0",
+    "strip threads=8 time 1",
+    "strip threads=8 time 2",
+    "strip threads=18 time 0",
+    "strip threads=18 time 1",
+    "strip threads=18 time 2",
+    "alpha-num_colors=2 threads=default time 0",
+    "alpha-num_colors=2 threads=2 time 0",
+    "alpha-num_colors=2 threads=2 time 1",
+    "alpha-num_colors=2 threads=2 time 2",
+    "speckles-enable_coverage_fix=False threads=2 time 0",
+    "speckles-enable_coverage_fix=False threads=2 time 1",
+    "speckles-enable_coverage_fix=False threads=2 time 2"
+   ]
+  },
+  "files": {
+   "settings": {
+    "default": {
+     "runs": 180,
+     "same_as_old_reference": 180,
+     "confirmed": 164,
+     "confirmed_with_a_conversion": 164,
+     "threads_reported": [
+      18
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       18
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.0353
+     ]
+    },
+    "1": {
+     "runs": 180,
+     "same_as_old_reference": 180,
+     "confirmed": 180,
+     "confirmed_with_a_conversion": 164,
+     "threads_reported": [
+      1
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       1
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.0
+     ]
+    },
+    "2": {
+     "runs": 180,
+     "same_as_old_reference": 180,
+     "confirmed": 41,
+     "confirmed_with_a_conversion": 41,
+     "threads_reported": [
+      2
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.0046
+     ]
+    },
+    "8": {
+     "runs": 180,
+     "same_as_old_reference": 180,
+     "confirmed": 158,
+     "confirmed_with_a_conversion": 158,
+     "threads_reported": [
+      8
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       8
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.0181
+     ]
+    },
+    "18": {
+     "runs": 180,
+     "same_as_old_reference": 180,
+     "confirmed": 163,
+     "confirmed_with_a_conversion": 163,
+     "threads_reported": [
+      18
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       18
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.0368
+     ]
+    }
+   },
+   "cases": [
+    "rgb.png",
+    "rgba.png",
+    "gray.png",
+    "gray_alpha.png",
+    "palette.png",
+    "palette_transparent.png",
+    "rgb_transparent.png",
+    "one_bit.png",
+    "interlace_orientation.png",
+    "gray16.png",
+    "bgra16.png",
+    "rgb.jpg",
+    "rgb_420_progressive.jfif",
+    "gray.jpg",
+    "orientation.jpg",
+    "srgb_profile.jpg",
+    "wide_gamut.jpg",
+    "wide_gamut_orientation.jpg",
+    "gray_rgb_profile.jpg",
+    "broken_profile.jpg",
+    "cmyk.jpg",
+    "cmyk_profile.jpg",
+    "rgb.bmp",
+    "rgba.bmp",
+    "palette.bmp",
+    "rgb.webp",
+    "rgba_lossless.webp",
+    "orientation.webp",
+    "webp_named.png",
+    "rgb.tif",
+    "rgba.tiff",
+    "palette.tif",
+    "cmyk.tif",
+    "orientation.tif",
+    "gray16.tif",
+    "gray16_big_endian.tif",
+    "signed16_little_endian.tif",
+    "signed16_big_endian.tif",
+    "int32.tif",
+    "float32.tif",
+    "palette.gif",
+    "truncated.png",
+    "truncated.webp",
+    "garbage.png",
+    "empty.png"
+   ],
+   "cases_not_run": [],
+   "cases_with_more_than_one_output": [],
+   "not_confirmed": [
+    "rgb.png threads=2 time 0",
+    "rgb.png threads=2 time 2",
+    "rgb.png threads=2 time 1",
+    "rgba.png threads=2 time 0",
+    "rgba.png threads=2 time 1",
+    "rgba.png threads=2 time 2",
+    "gray.png threads=2 time 0",
+    "gray.png threads=2 time 1",
+    "gray.png threads=2 time 2",
+    "gray_alpha.png threads=2 time 0",
+    "gray_alpha.png threads=2 time 1",
+    "gray_alpha.png threads=2 time 2",
+    "palette.png threads=2 time 1",
+    "palette.png threads=2 time 0",
+    "palette.png threads=2 time 2",
+    "palette_transparent.png threads=2 time 0",
+    "palette_transparent.png threads=2 time 2",
+    "palette_transparent.png threads=2 time 1",
+    "rgb_transparent.png threads=2 time 0",
+    "rgb_transparent.png threads=2 time 2",
+    "rgb_transparent.png threads=2 time 1",
+    "one_bit.png threads=2 time 0",
+    "one_bit.png threads=2 time 1",
+    "one_bit.png threads=2 time 2",
+    "interlace_orientation.png threads=2 time 0",
+    "interlace_orientation.png threads=2 time 2",
+    "interlace_orientation.png threads=2 time 1",
+    "gray16.png threads=2 time 0",
+    "gray16.png threads=2 time 1",
+    "gray16.png threads=2 time 2",
+    "bgra16.png threads=2 time 0",
+    "bgra16.png threads=2 time 1",
+    "bgra16.png threads=2 time 2",
+    "rgb.jpg threads=2 time 0",
+    "rgb.jpg threads=2 time 2",
+    "rgb.jpg threads=2 time 1",
+    "rgb_420_progressive.jfif threads=2 time 0",
+    "rgb_420_progressive.jfif threads=2 time 1",
+    "rgb_420_progressive.jfif threads=2 time 2",
+    "gray.jpg threads=2 time 0",
+    "gray.jpg threads=2 time 1",
+    "gray.jpg threads=2 time 2",
+    "orientation.jpg threads=2 time 0",
+    "orientation.jpg threads=2 time 1",
+    "orientation.jpg threads=2 time 2",
+    "srgb_profile.jpg threads=2 time 0",
+    "srgb_profile.jpg threads=2 time 1",
+    "srgb_profile.jpg threads=2 time 2",
+    "wide_gamut.jpg threads=2 time 1",
+    "wide_gamut.jpg threads=2 time 0",
+    "wide_gamut.jpg threads=2 time 2",
+    "wide_gamut_orientation.jpg threads=2 time 1",
+    "wide_gamut_orientation.jpg threads=2 time 0",
+    "wide_gamut_orientation.jpg threads=2 time 2",
+    "gray_rgb_profile.jpg threads=2 time 0",
+    "gray_rgb_profile.jpg threads=2 time 2",
+    "gray_rgb_profile.jpg threads=2 time 1",
+    "broken_profile.jpg threads=2 time 0",
+    "broken_profile.jpg threads=2 time 1",
+    "broken_profile.jpg threads=2 time 2",
+    "cmyk.jpg threads=2 time 1",
+    "cmyk.jpg threads=2 time 2",
+    "cmyk.jpg threads=2 time 0",
+    "cmyk_profile.jpg threads=2 time 0",
+    "cmyk_profile.jpg threads=2 time 1",
+    "cmyk_profile.jpg threads=2 time 2",
+    "rgb.bmp threads=2 time 1",
+    "rgb.bmp threads=2 time 0",
+    "rgb.bmp threads=2 time 2",
+    "rgba.bmp threads=2 time 0",
+    "rgba.bmp threads=2 time 1",
+    "rgba.bmp threads=2 time 2",
+    "palette.bmp threads=2 time 0",
+    "palette.bmp threads=2 time 1",
+    "palette.bmp threads=2 time 2",
+    "rgb.webp threads=2 time 0",
+    "rgb.webp threads=2 time 1",
+    "rgb.webp threads=2 time 2",
+    "rgba_lossless.webp threads=2 time 0",
+    "rgba_lossless.webp threads=2 time 1",
+    "rgba_lossless.webp threads=2 time 2",
+    "orientation.webp threads=2 time 0",
+    "orientation.webp threads=2 time 1",
+    "orientation.webp threads=2 time 2",
+    "webp_named.png threads=2 time 0",
+    "webp_named.png threads=2 time 1",
+    "webp_named.png threads=2 time 2",
+    "rgb.tif threads=2 time 0",
+    "rgb.tif threads=2 time 1",
+    "rgb.tif threads=2 time 2",
+    "rgb.tif threads=8 time 1",
+    "rgba.tiff threads=2 time 0",
+    "rgba.tiff threads=2 time 2",
+    "rgba.tiff threads=2 time 1",
+    "palette.tif threads=2 time 0",
+    "palette.tif threads=2 time 1",
+    "palette.tif threads=2 time 2",
+    "palette.tif threads=8 time 1",
+    "palette.tif threads=8 time 2",
+    "palette.tif threads=18 time 2",
+    "cmyk.tif threads=2 time 0",
+    "cmyk.tif threads=2 time 1",
+    "cmyk.tif threads=2 time 2",
+    "cmyk.tif threads=8 time 2",
+    "orientation.tif threads=2 time 0",
+    "orientation.tif threads=2 time 1",
+    "orientation.tif threads=2 time 2",
+    "orientation.tif threads=8 time 0",
+    "gray16.tif threads=2 time 0",
+    "gray16.tif threads=2 time 1",
+    "gray16.tif threads=2 time 2",
+    "gray16.tif threads=8 time 2",
+    "gray16_big_endian.tif threads=2 time 0",
+    "gray16_big_endian.tif threads=2 time 2",
+    "gray16_big_endian.tif threads=2 time 1",
+    "signed16_little_endian.tif threads=2 time 0",
+    "signed16_little_endian.tif threads=2 time 1",
+    "signed16_little_endian.tif threads=2 time 2",
+    "signed16_big_endian.tif threads=2 time 0",
+    "signed16_big_endian.tif threads=2 time 1",
+    "signed16_big_endian.tif threads=2 time 2",
+    "int32.tif threads=2 time 0",
+    "int32.tif threads=2 time 1",
+    "int32.tif threads=2 time 2",
+    "float32.tif threads=2 time 0",
+    "float32.tif threads=2 time 1",
+    "float32.tif threads=2 time 2",
+    "palette.gif threads=2 time 1",
+    "palette.gif threads=2 time 0",
+    "palette.gif threads=2 time 2",
+    "truncated.png threads=default time 0",
+    "truncated.png threads=default time 1",
+    "truncated.png threads=default time 2",
+    "truncated.png threads=default count 0",
+    "truncated.png threads=2 time 0",
+    "truncated.png threads=2 time 1",
+    "truncated.png threads=2 time 2",
+    "truncated.png threads=2 count 0",
+    "truncated.png threads=8 time 0",
+    "truncated.png threads=8 time 1",
+    "truncated.png threads=8 time 2",
+    "truncated.png threads=8 count 0",
+    "truncated.png threads=18 time 0",
+    "truncated.png threads=18 time 1",
+    "truncated.png threads=18 time 2",
+    "truncated.png threads=18 count 0",
+    "truncated.webp threads=default time 0",
+    "truncated.webp threads=default time 1",
+    "truncated.webp threads=default time 2",
+    "truncated.webp threads=default count 0",
+    "truncated.webp threads=2 time 1",
+    "truncated.webp threads=2 time 0",
+    "truncated.webp threads=2 time 2",
+    "truncated.webp threads=8 time 0",
+    "truncated.webp threads=2 count 0",
+    "truncated.webp threads=8 time 1",
+    "truncated.webp threads=8 time 2",
+    "truncated.webp threads=8 count 0",
+    "truncated.webp threads=18 time 0",
+    "truncated.webp threads=18 time 1",
+    "truncated.webp threads=18 time 2",
+    "truncated.webp threads=18 count 0",
+    "garbage.png threads=default time 1",
+    "garbage.png threads=default time 0",
+    "garbage.png threads=default time 2",
+    "garbage.png threads=default count 0",
+    "garbage.png threads=2 time 0",
+    "garbage.png threads=2 time 1",
+    "garbage.png threads=2 time 2",
+    "garbage.png threads=2 count 0",
+    "garbage.png threads=8 time 0",
+    "garbage.png threads=8 time 1",
+    "garbage.png threads=8 time 2",
+    "garbage.png threads=8 count 0",
+    "garbage.png threads=18 time 0",
+    "garbage.png threads=18 time 1",
+    "garbage.png threads=18 time 2",
+    "garbage.png threads=18 count 0",
+    "empty.png threads=default time 0",
+    "empty.png threads=default time 1",
+    "empty.png threads=default time 2",
+    "empty.png threads=default count 0",
+    "empty.png threads=2 time 0",
+    "empty.png threads=2 time 1",
+    "empty.png threads=2 time 2",
+    "empty.png threads=2 count 0",
+    "empty.png threads=8 time 0",
+    "empty.png threads=8 time 1",
+    "empty.png threads=8 time 2",
+    "empty.png threads=8 count 0",
+    "empty.png threads=18 time 0",
+    "empty.png threads=18 time 1",
+    "empty.png threads=18 time 2",
+    "empty.png threads=18 count 0"
+   ]
+  },
+  "large": {
+   "settings": {
+    "default": {
+     "runs": 48,
+     "same_as_old_reference": 48,
+     "confirmed": 48,
+     "confirmed_with_a_conversion": 48,
+     "threads_reported": [
+      18
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       18
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0285,
+      18.7951
+     ]
+    },
+    "1": {
+     "runs": 48,
+     "same_as_old_reference": 48,
+     "confirmed": 48,
+     "confirmed_with_a_conversion": 48,
+     "threads_reported": [
+      1
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       1
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0,
+      0.0
+     ]
+    },
+    "2": {
+     "runs": 48,
+     "same_as_old_reference": 48,
+     "confirmed": 46,
+     "confirmed_with_a_conversion": 46,
+     "threads_reported": [
+      2
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0088,
+      11.3386
+     ]
+    },
+    "8": {
+     "runs": 48,
+     "same_as_old_reference": 48,
+     "confirmed": 43,
+     "confirmed_with_a_conversion": 43,
+     "threads_reported": [
+      8
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       8
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       12
+      ],
+      [
+       1,
+       15
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0224,
+      19.3472
+     ]
+    },
+    "18": {
+     "runs": 48,
+     "same_as_old_reference": 48,
+     "confirmed": 48,
+     "confirmed_with_a_conversion": 48,
+     "threads_reported": [
+      18
+     ],
+     "os_threads_before_and_after": [
+      [
+       1,
+       18
+      ]
+     ],
+     "other_cpu_s_min_max": [
+      0.0362,
+      18.8259
+     ]
+    }
+   },
+   "cases": [
+    "plain-1400-256-pixel-kmeans",
+    "plain-1000-default",
+    "plain-2000-default",
+    "large-60-default",
+    "noise-200-default",
+    "noise-512",
+    "checker1-512",
+    "checker2-512",
+    "holes-512",
+    "checker1-1024",
+    "checker2-1024",
+    "holes-1024"
+   ],
+   "cases_not_run": [
+    "gradient-320",
+    "voronoi-420",
+    "large-60",
+    "voronoi-420-num_colors=1",
+    "voronoi-420-num_colors=3",
+    "voronoi-420-num_colors=8",
+    "voronoi-420-num_colors=24",
+    "voronoi-300-num_colors=24",
+    "voronoi-420-max_working_pixels=100000",
+    "voronoi-300-max_working_pixels=100000",
+    "line_art-8-colors",
+    "large-60-full-size",
+    "noise-200-cell1",
+    "noise-200-cell1-pixel-kmeans",
+    "noise-200-cell1-keep-small",
+    "noise-144-cell1",
+    "noise-144-cell1-pixel-kmeans",
+    "noise-144-cell1-keep-small",
+    "noise-144-cell2",
+    "noise-144-cell2-pixel-kmeans",
+    "noise-144-cell2-keep-small",
+    "noise-144-cell4",
+    "noise-144-cell4-pixel-kmeans",
+    "noise-144-cell4-keep-small",
+    "speckles-contour_simplify=0.0",
+    "speckles-contour_simplify=2.0",
+    "speckles-enable_coverage_fix=False",
+    "speckles-max_merge_color_dist=0.0",
+    "speckles-max_merge_color_dist=2000.0",
+    "speckles-min_contour_area=0.0",
+    "speckles-min_contour_area=1000000.0",
+    "speckles-min_coverage_ratio=0.0",
+    "speckles-min_coverage_ratio=1.0",
+    "speckles-min_hole_area=0.0",
+    "speckles-min_hole_area=100000.0",
+    "speckles-min_region_area=0",
+    "speckles-min_region_area=1000000",
+    "plain-3000-256",
+    "plain-6000-256",
+    "noise-1024",
+    "noise-2048",
+    "checker1-2048",
+    "checker2-2048",
+    "holes-2048"
+   ],
+   "cases_with_more_than_one_output": [],
+   "not_confirmed": [
+    "plain-1400-256-pixel-kmeans threads=2 time 1",
+    "plain-1400-256-pixel-kmeans threads=8 time 0",
+    "plain-1400-256-pixel-kmeans threads=8 time 1",
+    "plain-1400-256-pixel-kmeans threads=8 time 2",
+    "noise-200-default threads=2 time 2",
+    "checker2-1024 threads=8 count 0",
+    "holes-1024 threads=8 time 0"
+   ]
+  }
+ },
+ "stages": {
+  "cases": [
+   "logo",
+   "gradient",
+   "line_art",
+   "alpha",
+   "voronoi",
+   "noise",
+   "speckles",
+   "icon",
+   "gray",
+   "solid",
+   "solid_black",
+   "transparent",
+   "one_pixel",
+   "strip",
+   "large",
+   "alpha-num_colors=2",
+   "alpha-num_colors=256",
+   "speckles-enable_coverage_fix=False",
+   "alpha-smoothing_spatial=0.0",
+   "alpha-smoothing_spatial=50.0",
+   "large-max_working_pixels=100000",
+   "alpha-slic_region_size=5",
+   "alpha-slic_region_size=100",
+   "alpha-edge_sensitivity=0.0",
+   "alpha-edge_sensitivity=1.0",
+   "alpha-refine_passes=0",
+   "alpha-enable_antialias_detect=True",
+   "voronoi-num_colors=3",
+   "voronoi-num_colors=8",
+   "logo-pixel-kmeans",
+   "large-full-size",
+   "plain-1400-256-pixel-kmeans",
+   "plain-1000-default",
+   "plain-2000-default",
+   "large-60-default",
+   "noise-200-default",
+   "noise-512",
+   "checker1-512",
+   "checker2-512",
+   "holes-512",
+   "checker1-1024",
+   "checker2-1024",
+   "holes-1024"
+  ],
+  "runs_with_the_wheel_opencv": 559,
+  "final_svg_same_as_the_wheel": 559,
+  "steps_that_change_with_the_thread_count": {
+   "plain-1400-256-pixel-kmeans": {
+    "default-0": "STAGE edge_map",
+    "default-1": "STAGE edge_map",
+    "default-2": "STAGE edge_map",
+    "2-0": "STAGE edge_map",
+    "2-1": "STAGE edge_map",
+    "2-2": "STAGE edge_map",
+    "8-0": "STAGE edge_map",
+    "8-1": "STAGE edge_map",
+    "8-2": "STAGE edge_map",
+    "18-0": "STAGE edge_map",
+    "18-1": "STAGE edge_map",
+    "18-2": "STAGE edge_map"
+   }
+  },
+  "our_native_build_with_one_thread": {
+   "logo": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "gradient": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "line_art": {
+    "svg_same": true,
+    "different_steps": "none"
+   },
+   "alpha": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "voronoi": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "noise": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "speckles": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "icon": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "gray": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "solid": {
+    "svg_same": true,
+    "different_steps": "none"
+   },
+   "solid_black": {
+    "svg_same": true,
+    "different_steps": "none"
+   },
+   "transparent": {
+    "svg_same": true,
+    "different_steps": "none"
+   },
+   "one_pixel": {
+    "svg_same": true,
+    "different_steps": "none"
+   },
+   "strip": {
+    "svg_same": true,
+    "different_steps": "none"
+   },
+   "large": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-num_colors=2": {
+    "svg_same": true,
+    "different_steps": "none"
+   },
+   "alpha-num_colors=256": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "speckles-enable_coverage_fix=False": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-smoothing_spatial=0.0": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-smoothing_spatial=50.0": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "large-max_working_pixels=100000": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-slic_region_size=5": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-slic_region_size=100": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-edge_sensitivity=0.0": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-edge_sensitivity=1.0": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-refine_passes=0": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "alpha-enable_antialias_detect=True": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "voronoi-num_colors=3": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "voronoi-num_colors=8": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "logo-pixel-kmeans": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "large-full-size": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "plain-1400-256-pixel-kmeans": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "plain-1000-default": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "plain-2000-default": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "large-60-default": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "noise-200-default": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "noise-512": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "checker1-512": {
+    "svg_same": false,
+    "different_steps": "STAGE edge_map, STAGE slic, CENTERS slic, STAGE segment, CENTERS segment, STAGE refine, STAGE merge_small, CENTERS merge_small, STAGE morphology, STAGE palette, STAGE boundary_graph, STAGE shapes, STAGE shapes_merged, STAGE shapes_coverage, STAGE shapes_final, STAGE svg"
+   },
+   "checker2-512": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "holes-512": {
+    "svg_same": false,
+    "different_steps": "STAGE edge_map, STAGE slic, CENTERS slic, STAGE segment, CENTERS segment, STAGE refine, STAGE merge_small, CENTERS merge_small, STAGE morphology, STAGE boundary_graph, STAGE shapes, STAGE shapes_merged, STAGE shapes_coverage, STAGE shapes_final, STAGE svg"
+   },
+   "checker1-1024": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "checker2-1024": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   },
+   "holes-1024": {
+    "svg_same": true,
+    "different_steps": "STAGE edge_map"
+   }
+  }
+ }
+}
