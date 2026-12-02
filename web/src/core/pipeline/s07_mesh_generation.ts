@@ -18,11 +18,12 @@ import { readFileBytes } from "../../engine/storage.ts";
 import { type TaskContext, transferResult } from "../../engine/tasks.ts";
 import { pyJsonLoads, toNumber } from "../../lib/python_json.ts";
 import { Scene, Trimesh } from "../../lib/trimesh.ts";
+import { type Matrix4, applyTransform } from "../../lib/trimesh_ops.ts";
 import type { NumberArray } from "../../lib/types.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
 import { type Geometry, Polygon, initGeos } from "../../wasm/geos.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh } from "../layered_meshing.ts";
-import { setMeshExportPartRanges } from "../mesh_export_parts.ts";
+import { copyMeshExportPartRanges, setMeshExportPartRanges } from "../mesh_export_parts.ts";
 import {
   type BaseMesher, HighFidelityMesher, type MesherConfig, type ModelingMode, getMesher,
 } from "../mesh_generators.ts";
@@ -281,25 +282,27 @@ export function toTrimesh(surface: SurfaceMesh): Trimesh {
   return mesh;
 }
 
+/** The registered bytes of a mesh in a scene: its vertices and faces. */
+export const meshBytes = (mesh: Trimesh): number => mesh.vertices.byteLength + mesh.faces.byteLength;
+
+/** The 4x4 matrix with this diagonal and translation. */
+export const diagonalMatrix = (
+  [sx, sy, sz]: readonly number[], [tx, ty, tz]: readonly number[] = [0, 0, 0],
+): Matrix4 => [sx, 0, 0, tx, 0, sy, 0, ty, 0, 0, sz, tz, 0, 0, 0, 1];
+
 /**
- * `Trimesh.apply_transform()` for a matrix with this diagonal and translation, in place. The other terms of
- * upstream's matrix product are zero, so it has the same rounding. An almost unchanged matrix is ignored.
- * To do: use the shared applyTransform (geos) once it is in main. It also reverses faces for a negative
- * determinant, which this does not.
+ * `mesh.apply_transform(matrix)`. The shared function returns a new mesh, so its export parts and face
+ * colours are copied, as they stay on the mesh in upstream. A new mesh is registered and the old one is
+ * released; both are reported to `reserve`, which the caller of the old mesh must not do again.
  */
-export function applyDiagonalTransform(
-  vertices: Float64Array | Float32Array, scales: readonly [number, number, number], offsets: readonly [number, number, number],
-): void {
-  // Every other element of the matrix minus the identity is 0.
-  const changes = [0, ...scales.map((scale) => scale - 1), ...offsets];
-  const range = Math.max(...changes) - Math.min(...changes);
-  if (range < 1e-8 || Math.max(...changes.map(Math.abs)) < 1e-8) return;
-  for (let index = 0; index < vertices.length; index += 3) {
-    const [x, y, z] = [vertices[index], vertices[index + 1], vertices[index + 2]];
-    vertices[index] = scales[0] * x + 0 * y + 0 * z + offsets[0];
-    vertices[index + 1] = 0 * x + scales[1] * y + 0 * z + offsets[1];
-    vertices[index + 2] = 0 * x + 0 * y + scales[2] * z + offsets[2];
-  }
+export function transformMesh(mesh: Trimesh, matrix: Matrix4, reserve?: ReserveMemory): Trimesh {
+  const result = applyTransform(mesh, matrix);
+  if (result === mesh) return mesh;
+  copyMeshExportPartRanges(mesh, result);
+  result.visual.copyFrom(mesh.visual);
+  reserve?.(meshBytes(result));
+  reserve?.(-meshBytes(mesh));
+  return result;
 }
 
 /**
@@ -393,19 +396,25 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
       throw new ValueError("Material mesh generation failed; refusing partial model export", { cause: failed[0][1] });
     }
 
-    const added: SurfaceMesh[] = [];
+    const added: Trimesh[] = [];
     meshes.forEach((surface, materialId) => {
       if (surface === null) return;
       const applyStart = performance.now();
       const slotName = slotNames[materialId];
-      applyDiagonalTransform(surface.vertices, [pixelScale, pixelScale, layerHeightMm], [0, 0, 0]);
-      const mesh = toTrimesh(surface);
+      const built = toTrimesh(surface);
+      const mesh = transformMesh(built, diagonalMatrix([pixelScale, pixelScale, layerHeightMm]));
+      if (mesh !== built) {
+        reserve?.(meshBytes(mesh));
+        arrays.adopt(mesh.vertices);
+        arrays.adopt(mesh.faces);
+        arrays.release(surface.vertices, surface.faces);
+      }
       const colors = ctx.preview_colors;
       mesh.visual.faceColors = (colors instanceof Map ? colors.get(materialId)
         : (colors as Record<number, Rgba>)[materialId])!;
       mesh.metadata.name = slotName;
       scene.addGeometry(mesh, slotName, slotName);
-      added.push(surface);
+      added.push(mesh);
       validSlotNames.push(slotName);
       applySeconds += (performance.now() - applyStart) / 1000;
       if (slotNames.length <= 8) {
@@ -419,7 +428,7 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
       }
     });
     // Only the vertices and faces of the scene stay in use.
-    for (const surface of added) arrays.keep(surface.vertices, surface.faces);
+    for (const mesh of added) arrays.keep(mesh.vertices, mesh.faces);
     if (boundaryMask !== null) arrays.keep(boundaryMask.data);
   } finally {
     arrays.releaseAll();
