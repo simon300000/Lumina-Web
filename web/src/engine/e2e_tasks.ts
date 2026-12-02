@@ -38,6 +38,7 @@ const tasks = {
     return { threads: context.threads, values: results.map((result) => result[0]) };
   },
   "e2e.decode": async () => (await import("./e2e_decoders")).decodeForTest,
+  "e2e.geos": async () => (await import("./e2e_geos")).runGeosCheck,
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {
     const writer = await openFileWriter();

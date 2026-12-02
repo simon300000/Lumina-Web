@@ -1,0 +1,19 @@
+{
+ "about": "Extra run of the phase 1 random comparisons with the changed code for opening images. It only covers imageformats at b1441a3c, where it was run, and was committed later. It is not the third repeat of random_repeat_177646c1.json, which follows after the new formats are connected.",
+ "time": "2026-12-02, between 05:39:27 and 05:40:03 (+0800), in the checks that started at 05:35 in the imageformats worktree. The load was 8 at the end.",
+ "reference": "Pillow 13.0.0, only through tools/oracle/run.sh python. PIL is imported alone, so pillow-heif is not registered. All five reference files were made again and are byte-identical to those of random_repeat_bb160937.json (cmp exit code 0 for each).",
+ "web": {
+  "commit": "b1441a3cb2117e33e14b9a93dd58b59759df0e6d, with a clean worktree before and after the runs",
+  "module_note": "The imagecodec files were the copied ones of random_repeat_bb160937.json. Their full SHA-256 values were checked before and after the runs. This was not a new build."
+ },
+ "scripts": "The same files as in random_repeat_bb160937.json, with the same SHA-256 values. The commands are the same too. The Web scripts also exit with 0 when they find differences, so the printed differences were checked. No log has a line with DIFFERENT, a Python traceback, a Web error, a crash or a bomb warning. Canvases above 4,000,000 pixels are left out, so this run does not cover bomb warnings.",
+ "damaged_files": [
+  {"seed": 77, "per_file": 16, "fixture": "76218f2a", "cases": 5387, "differences": 0, "reference_exit": 0, "web_exit": 0},
+  {"seed": 4242, "per_file": 90, "fixture": "76218f2a", "cases": 30300, "differences": 0, "reference_exit": 0, "web_exit": 0},
+  {"seed": 909, "per_file": 60, "fixture": "177646c1", "cases": 20989, "differences": 0, "reference_exit": 0, "web_exit": 0}
+ ],
+ "operations": [
+  {"seed": 5, "iterations": 900, "operations": 3600, "differences": 0, "reference_exit": 0, "web_exit": 0},
+  {"seed": 31, "iterations": 500, "operations": 2000, "differences": 0, "reference_exit": 0, "web_exit": 0}
+ ]
+}
