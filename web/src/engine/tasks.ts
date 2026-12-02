@@ -74,6 +74,14 @@ export const TASKS = {
     (await import("../api/workers/material_workbench_workers")).workerMaterialCachePrepare,
   "material_workbench.material_cache_delete": async () =>
     (await import("../api/workers/material_workbench_workers")).workerMaterialCacheDelete,
+  "material_workbench.material_solver_cache_build": async () =>
+    (await import("../api/workers/material_workbench_workers")).workerMaterialSolverCacheBuild,
+  "material_workbench.material_solver_runtime_build": async () =>
+    (await import("../api/workers/material_workbench_workers")).workerMaterialSolverRuntimeBuild,
+  "material_workbench.material_suggest_colors": async () =>
+    (await import("../api/workers/material_workbench_workers")).workerMaterialSuggestColors,
+  "material_workbench.material_preview_runtime_suggest": async () =>
+    (await import("../api/workers/material_workbench_workers")).workerMaterialPreviewRuntimeSuggest,
   "vector.legacy_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySvgWorker,
   "vector.legacy_surface_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySurfaceSvgWorker,
   "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,

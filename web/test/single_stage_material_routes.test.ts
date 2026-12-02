@@ -26,6 +26,7 @@ import { fileRegistry, workerPool } from "../src/api/dependencies";
 import type { EngineRequest, FormEntry } from "../src/engine/http";
 import { readFileBytes } from "../src/engine/storage";
 import { changeUserFiles } from "../src/engine/user_files";
+import { installMachineRegistry } from "./support/threemf_package";
 
 const fixtures = fileURLToPath(new URL("../../tests/fixtures/", import.meta.url));
 const { records } = JSON.parse(
@@ -41,6 +42,8 @@ function files(folder: string): string[] {
 }
 
 beforeAll(async () => {
+  // The printer profiles of the swatch 3MF (published site data in the app).
+  installMachineRegistry();
   workerPool.start();
   await changeUserFiles(async (changes) => {
     for (const file of files(library)) {

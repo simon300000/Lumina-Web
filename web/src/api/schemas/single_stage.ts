@@ -5,6 +5,7 @@
 import { pyStrip } from "../../core/single_stage/python_support";
 import { ValueError } from "../../engine/errors";
 import * as t from "../../engine/schema";
+import { pyLower } from "../../lib/py_builtins";
 
 const nonEmpty = () =>
   t.str().after((value) => {
@@ -60,3 +61,57 @@ export const MaterialLibraryBulkExportRequest = t.model("MaterialLibraryBulkExpo
   }),
 });
 export type MaterialLibraryBulkExportRequest = t.Infer<typeof MaterialLibraryBulkExportRequest>;
+
+// ---- material recipe preview and swatch (material-workbench routes) ----
+
+/** Forward-simulate the predicted color of a stacked-material recipe. */
+export const MaterialRecipePreviewRequest = t.model("MaterialRecipePreviewRequest", {
+  directory_names: t.list(t.str()).minLength(1).maxLength(64).after((value) => {
+    const cleaned = value.filter((name) => typeof name === "string" && pyStrip(name)).map((name) => pyStrip(name));
+    if (cleaned.length !== value.length || cleaned.length === 0) {
+      throw new ValueError("directory_names must contain non-empty strings");
+    }
+    return cleaned;
+  }),
+  layer_height_mm: t.float().gt(0.0).le(1.0).default(0.08),
+  substrate: t.str().default("white").after((value) => {
+    const cleaned = pyLower(pyStrip(value));
+    if (cleaned !== "white" && cleaned !== "black") throw new ValueError("substrate must be 'white' or 'black'");
+    return cleaned;
+  }),
+});
+export type MaterialRecipePreviewRequest = t.Infer<typeof MaterialRecipePreviewRequest>;
+
+/** Single material-archive recipe for swatch generation. */
+export const MaterialRecipeSwatchItemRequest = t.model("MaterialRecipeSwatchItemRequest", {
+  directory_names: t.list(t.str()).minLength(1).maxLength(64),
+  result_hex: t.str(),
+  layer_height_mm: t.float().gt(0.0).le(1.0).default(0.08),
+  substrate: t.str().default("white"),
+});
+
+/** Batch request for generating a 3MF swatch file from material-archive recipes. */
+export const MaterialRecipeSwatchRequest = t.model("MaterialRecipeSwatchRequest", {
+  recipes: t.list(MaterialRecipeSwatchItemRequest).minLength(1).maxLength(100),
+  block_size_mm: t.float().ge(5.0).le(50.0).default(15.0),
+  gap_mm: t.float().ge(0.5).le(10.0).default(2.0),
+  cols: t.int().ge(0).le(20).default(0),
+  structure_mode: t.str().default("Single-sided"),
+  printer_id: t.str().default("bambu-h2d"),
+  slicer: t.str().default("BambuStudio"),
+  custom_3mf_template_id: t.str().nullable().default(null),
+  nozzle_size: t.str().default("0.4"),
+  device_profile_id: t.str().nullable().default(null),
+  build_plate_id: t.str().nullable().default(null),
+});
+export type MaterialRecipeSwatchRequest = t.Infer<typeof MaterialRecipeSwatchRequest>;
+
+/** Response for material-archive swatch generation. */
+export const MaterialRecipeSwatchResponse = t.model("MaterialRecipeSwatchResponse", {
+  status: t.str(),
+  message: t.str(),
+  download_url: t.str(),
+  preview_url: t.str().nullable().default(null),
+  recipe_count: t.int(),
+});
+export type MaterialRecipeSwatchResponse = t.Infer<typeof MaterialRecipeSwatchResponse>;

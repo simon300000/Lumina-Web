@@ -7,7 +7,7 @@
 import * as t from "../../engine/schema";
 import { RecipeOverrideItem, SelectionDocumentResponse } from "./converter";
 import { DynamicMaterialResultResponse, validateBenefitCaps } from "./dynamic_material";
-import { PaletteEntrySchema } from "./lut";
+import { LutCoverageStatsResponse, LutHullPoint, LutPlotPoint, LutPlotPoint3D, PaletteEntrySchema } from "./lut";
 import { LutCardLayoutResponse } from "./responses_lut";
 
 const optionalStr = () => t.str().nullable().default(null);
@@ -669,4 +669,332 @@ export const GradientCardStageAExtractResponse = t.model("GradientCardStageAExtr
   material_summary: GradientCardMaterialSummaryResponse,
   orientation_ranking: OrientationRankingResponse.nullable().default(null),
   warnings: strList(),
+});
+
+// ---- material solver caches, runtimes, suggestions, gamut and cache overview (material-workbench routes) ----
+
+const intList = () => t.list(t.int()).default(() => []);
+
+/** Metadata for a single persisted material-solver cache entry. */
+export const MaterialSolverCacheEntryResponse = t.model("MaterialSolverCacheEntryResponse", {
+  palette_hash: t.str(),
+  material_directory_names: strList(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  grid_resolution: t.int(),
+  total_combinations: t.int(),
+  valid_cell_count: t.int(),
+  total_cell_count: t.int(),
+  mean_delta_e: t.float(),
+  max_delta_e: t.float(),
+  build_time_seconds: t.float(),
+  built_at: optionalStr(),
+  cache_file_size_bytes: t.int().default(0),
+});
+
+export const MaterialSolverCacheBuildPolicy = t.model("MaterialSolverCacheBuildPolicy", {
+  supported: t.bool(),
+  max_layers: t.int(),
+  max_combinations: t.int(),
+  total_combinations: t.int(),
+  estimated_peak_bytes: t.int(),
+  max_build_bytes: t.int(),
+});
+
+/** Status check for a specific (palette, N, t, substrate) combination. */
+export const MaterialSolverCacheStatusResponse = t.model("MaterialSolverCacheStatusResponse", {
+  status: t.str(),
+  message: t.str(),
+  cached: t.bool(),
+  palette_hash: t.str(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  build_policy: MaterialSolverCacheBuildPolicy,
+  entry: MaterialSolverCacheEntryResponse.nullable().default(null),
+});
+
+/** Response after an explicit cache build. */
+export const MaterialSolverCacheBuildResponse = t.model("MaterialSolverCacheBuildResponse", {
+  status: t.str(),
+  message: t.str(),
+  entry: MaterialSolverCacheEntryResponse,
+});
+
+/** Listing response for all persisted solver caches. */
+export const MaterialSolverCacheListResponse = t.model("MaterialSolverCacheListResponse", {
+  status: t.str(),
+  message: t.str(),
+  entries: t.list(MaterialSolverCacheEntryResponse).default(() => []),
+});
+
+/** One layer in a forward-simulated material recipe. */
+export const MaterialRecipeLayerResponse = t.model("MaterialRecipeLayerResponse", {
+  layer_index: t.int(),
+  directory_name: t.str(),
+  material_name: t.str(),
+  estimated_rgb: t.list(t.int()),
+  estimated_hex: t.str(),
+});
+
+/** Forward-model prediction of a stacked-material recipe. */
+export const MaterialRecipePreviewResponse = t.model("MaterialRecipePreviewResponse", {
+  status: t.str().default("ok"),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  predicted_rgb: t.list(t.int()),
+  predicted_hex: t.str(),
+  layers: t.list(MaterialRecipeLayerResponse).default(() => []),
+});
+
+/** One achievable-color candidate returned by the suggester. */
+export const MaterialColorSuggestionItem = t.model("MaterialColorSuggestionItem", {
+  hex: t.str(),
+  rgb: t.list(t.int()),
+  delta_e: t.float(),
+  recipe: t.list(t.int()),
+  recipe_display: t.str(),
+});
+
+/** Response for the "suggest achievable colors near target" endpoint. */
+export const MaterialColorSuggestionsResponse = t.model("MaterialColorSuggestionsResponse", {
+  status: t.str(),
+  message: t.str(),
+  source: t.str(),
+  palette_hash: t.str(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  target_hex: t.str(),
+  target_rgb: t.list(t.int()),
+  suggestions: t.list(MaterialColorSuggestionItem).default(() => []),
+});
+
+/** Delete response for a solver cache entry. */
+export const MaterialSolverCacheDeleteResponse = t.model("MaterialSolverCacheDeleteResponse", {
+  status: t.str(),
+  message: t.str(),
+  deleted: t.bool(),
+  palette_hash: t.str(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+});
+
+/** Metadata for one persisted hybrid material runtime. */
+export const MaterialSolverRuntimeEntryResponse = t.model("MaterialSolverRuntimeEntryResponse", {
+  palette_hash: t.str(),
+  material_directory_names: strList(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  mode: t.str(),
+  candidate_budget: t.int(),
+  candidate_count: t.int(),
+  candidate_pool_multiplier: t.int(),
+  batch_recipe_count: t.int(),
+  lab_grid_resolution: t.int(),
+  seed: t.int(),
+  inverse_refinement_enabled: t.bool(),
+  built_at: optionalStr(),
+  cache_file_size_bytes: t.int().default(0),
+});
+
+/** Status for a hybrid material runtime combination. */
+export const MaterialSolverRuntimeStatusResponse = t.model("MaterialSolverRuntimeStatusResponse", {
+  status: t.str(),
+  message: t.str(),
+  cached: t.bool(),
+  palette_hash: t.str(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  candidate_budget: t.int(),
+  entry: MaterialSolverRuntimeEntryResponse.nullable().default(null),
+});
+
+/** Response after explicit hybrid runtime build. */
+export const MaterialSolverRuntimeBuildResponse = t.model("MaterialSolverRuntimeBuildResponse", {
+  status: t.str(),
+  message: t.str(),
+  entry: MaterialSolverRuntimeEntryResponse,
+});
+
+/** Delete response for a hybrid runtime entry. */
+export const MaterialSolverRuntimeDeleteResponse = t.model("MaterialSolverRuntimeDeleteResponse", {
+  status: t.str(),
+  message: t.str(),
+  deleted: t.bool(),
+  palette_hash: t.str(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  candidate_budget: t.int(),
+});
+
+const chartFields = () => ({
+  coverage_stats: LutCoverageStatsResponse,
+  lab_points: t.list(LutPlotPoint).default(() => []),
+  lab_points_3d: t.list(LutPlotPoint3D).default(() => []),
+  lab_hull: t.list(LutHullPoint).default(() => []),
+  rgb_points: t.list(LutPlotPoint).default(() => []),
+});
+
+/** Visualization payload for a hybrid runtime entry. */
+export const MaterialSolverRuntimeDetailsResponse = t.model("MaterialSolverRuntimeDetailsResponse", {
+  status: t.str(),
+  message: t.str(),
+  palette_hash: t.str(),
+  material_directory_names: strList(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  grid_resolution: t.int(),
+  valid_cell_count: t.int(),
+  total_cell_count: t.int(),
+  candidate_budget: t.int(),
+  candidate_count: t.int(),
+  ...chartFields(),
+});
+
+/** Visualization payload for a single solver-cache entry. */
+export const MaterialSolverCacheDetailsResponse = t.model("MaterialSolverCacheDetailsResponse", {
+  status: t.str(),
+  message: t.str(),
+  palette_hash: t.str(),
+  material_directory_names: strList(),
+  layer_count: t.int(),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  grid_resolution: t.int(),
+  valid_cell_count: t.int(),
+  total_cell_count: t.int(),
+  ...chartFields(),
+});
+
+/** Reached and total sRGB reference cells. */
+export const MaterialGamutCoverageValue = t.model("MaterialGamutCoverageValue", {
+  reached_cell_count: t.int(),
+  reference_cell_count: t.int(),
+  percent: t.float(),
+});
+
+/** Mean estimated CIEDE2000 error over the eight nearest Lab candidates. */
+export const MaterialGamutGroupAccuracy = t.model("MaterialGamutGroupAccuracy", {
+  group: t.literal("all", "neutral", "dark", "skin", "vivid"),
+  target_count: t.int(),
+  mean_delta_e: t.float().nullable().default(null),
+});
+
+/** Per-group match accuracy and the printable lightness range. */
+export const MaterialGamutAccuracy = t.model("MaterialGamutAccuracy", {
+  groups: t.list(MaterialGamutGroupAccuracy).default(() => []),
+  darkest_lightness: t.float().nullable().default(null),
+  lightest_lightness: t.float().nullable().default(null),
+});
+
+/** Where the evaluated colors came from. */
+export const MaterialGamutSourceResponse = t.model("MaterialGamutSourceResponse", {
+  kind: t.literal("exhaustive_cache", "saved_smart_cache", "quick_sample", "dynamic_catalog"),
+  candidate_budget: t.int().nullable().default(null),
+  is_complete: t.bool(),
+  was_cached: t.bool(),
+});
+
+/** Coverage when recipes use at most `layer_count` color layers. */
+export const MaterialGamutLayerCapResponse = t.model("MaterialGamutLayerCapResponse", {
+  layer_count: t.int(),
+  coverage: MaterialGamutCoverageValue,
+});
+
+/** sRGB coverage, provenance, and charts for one material combination. */
+export const MaterialGamutCoverageResponse = t.model("MaterialGamutCoverageResponse", {
+  status: t.str(),
+  message: t.str(),
+  material_directory_names: strList(),
+  layer_mode: t.literal("fixed", "dynamic"),
+  layer_count: t.int(),
+  min_layer_count: t.int().nullable().default(null),
+  layer_height_mm: t.float(),
+  substrate: t.str(),
+  backing_material_directory_name: optionalStr(),
+  cell_size_delta_e: t.float(),
+  coverage: MaterialGamutCoverageValue,
+  accuracy: MaterialGamutAccuracy,
+  color_count: t.int(),
+  source: MaterialGamutSourceResponse,
+  layer_cap_coverage: t.list(MaterialGamutLayerCapResponse).default(() => []),
+  ...chartFields(),
+});
+
+/** Coverage and accuracy lost when one material is removed. */
+export const MaterialGamutContributionItem = t.model("MaterialGamutContributionItem", {
+  directory_name: t.str(),
+  material_name: t.str(),
+  coverage_without: MaterialGamutCoverageValue,
+  drop_percent: t.float(),
+  accuracy_without: MaterialGamutAccuracy,
+  largest_loss_group: t.literal("neutral", "dark", "skin", "vivid").nullable().default(null),
+  largest_loss_delta_e: t.float().nullable().default(null),
+});
+
+/** Per-material coverage contributions measured with one method. */
+export const MaterialGamutContributionsResponse = t.model("MaterialGamutContributionsResponse", {
+  status: t.str(),
+  message: t.str(),
+  layer_count: t.int(),
+  cell_size_delta_e: t.float(),
+  baseline: MaterialGamutCoverageValue,
+  baseline_accuracy: MaterialGamutAccuracy,
+  is_complete: t.bool(),
+  items: t.list(MaterialGamutContributionItem).default(() => []),
+});
+
+/** Size and modification time of one saved cache file. */
+export const MaterialSavedFileResponse = t.model("MaterialSavedFileResponse", {
+  size_bytes: t.int(),
+  modified_at: optionalStr(),
+});
+
+/** Saved caches a fixed-layer conversion can use. */
+export const MaterialFixedCacheOverviewResponse = t.model("MaterialFixedCacheOverviewResponse", {
+  exhaustive_grid_resolutions: intList(),
+  saved_runtime_budgets: intList(),
+});
+
+/** Saved data a dynamic-layer conversion can use. */
+export const MaterialDynamicCacheOverviewResponse = t.model("MaterialDynamicCacheOverviewResponse", {
+  candidate_budget: t.int(),
+  is_ready: t.bool(),
+  catalog: MaterialSavedFileResponse.nullable().default(null),
+  saved_layer_counts: intList(),
+  missing_layer_counts: intList(),
+  prepared_layer_counts: intList(),
+});
+
+/** Cache readiness for one combination in fixed or dynamic layer mode. */
+export const MaterialCacheOverviewResponse = t.model("MaterialCacheOverviewResponse", {
+  status: t.str(),
+  message: t.str(),
+  layer_mode: t.literal("fixed", "dynamic"),
+  fixed: MaterialFixedCacheOverviewResponse.nullable().default(null),
+  dynamic: MaterialDynamicCacheOverviewResponse.nullable().default(null),
+});
+
+/** Result of preparing the dynamic-layer cache ahead of conversion. */
+export const MaterialDynamicCachePrepareResponse = t.model("MaterialDynamicCachePrepareResponse", {
+  status: t.str(),
+  message: t.str(),
+  built: t.bool(),
+  elapsed_seconds: t.float(),
+  dynamic: MaterialDynamicCacheOverviewResponse,
+});
+
+/** Result of deleting a saved dynamic-layer catalog. */
+export const MaterialDynamicCacheDeleteResponse = t.model("MaterialDynamicCacheDeleteResponse", {
+  status: t.str(),
+  message: t.str(),
+  deleted: t.bool(),
 });
