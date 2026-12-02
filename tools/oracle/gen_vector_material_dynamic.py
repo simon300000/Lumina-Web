@@ -10,7 +10,7 @@ Writes tests/fixtures/vector_material_dynamic/{cases.json,arrays.npz,manifest.js
 
 Materials: PLA White, PLA Red, Brand/PLA Blue of tests/fixtures/material_solver/materials (MATERIALS_DIR as in
 gen_vector_matchers.py). The dynamic path loads no fixed solver cache; its catalog and match caches go to run.sh's
-runtime cache directory, emptied first. Dynamic settings: min 3, max 6 layers, ΔE00 tolerance 0.5, 0.08 mm,
+runtime cache directory, emptied first. Dynamic settings: min 5, max 6 layers (the solver allows 5..30), ΔE00 tolerance 0.5, 0.08 mm,
 white substrate, backing material 0. SVG: basic_shapes.svg at 60 mm.
 
 Function cases (a fresh matcher each):
@@ -62,7 +62,7 @@ SVG = FIXTURES / "common" / "svg" / "basic_shapes.svg"
 OUT = FIXTURES / "vector_material_dynamic"
 NAMES = ["PLA White", "PLA Red", "Brand/PLA Blue"]
 HEIGHT = 0.08
-DYNAMIC = {"min": 3, "max": 6, "tolerance": 0.5}
+DYNAMIC = {"min": 5, "max": 6, "tolerance": 0.5}
 FIELDS = ["matched_shapes", "slot_names", "preview_colors", "num_layers", "num_channels",
           "material_dynamic_layer_info", "material_solver_info"]
 CACHE_KEYS = ["matched_rgb", "mask_solid", "material_matrix", "height_identity_rgb"]
