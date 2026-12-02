@@ -27,6 +27,14 @@ function load(file: string): { seconds: string; cases: Case[] } {
 const reference = load("cases.json");
 export const SECONDS = reference.seconds;
 export const cases = reference.cases;
+/**
+ * Cases that cannot be compared since floats are plain numbers: the input is the float 3.0 and Python raises
+ * TypeError only because it is a float (a slice end, an array size). A plain number 3 is an int, as far as
+ * TypeScript can see. A float that is not integral still raises, and those cases are compared. This is a
+ * consequence of the approved rule change, listed here and in the report, not a way to make a test pass.
+ */
+export const FLOAT_ONLY = new Set(["cube top float", "target height is a float"]);
+
 /** Added later: images that are not uint8. cases.json was not changed. */
 export const castCases = load("casts.json").cases;
 

@@ -17,6 +17,8 @@
 // - Ties are included: more than 16 colours that have the same distance, which NumPy's argsort (not stable)
 //   puts in an order that depends on its algorithm, and equal counts in the palette (stable).
 // - Rounding to two digits and one digit is compared at exact ties (3.125, 0.25, ...).
+// Two reference cases are not compared (FLOAT_ONLY in utils_reference.ts): the input is the float 3.0 and
+// Python fails only because it is a float, which a plain number cannot say. See the comment there.
 // Not ported, so not tested: extract_lut_available_colors, get_lut_color_choices, detect_lut_color_mode and
 // _resolve_color_mode_from_size (they need the LUT loader and ColorMode, which are not ready), and
 // detect_image_type (it needs config.ModelingMode and has no product caller: only a re-export in
@@ -28,7 +30,7 @@
 import { describe, expect, test } from "vitest";
 import * as utils from "../../src/core/pipeline/pipeline_utils.ts";
 import {
-  type Case, applyAlias, cases, expectError, expectSame, expected, groups, input, pool,
+  FLOAT_ONLY, type Case, applyAlias, cases, expectError, expectSame, expected, groups, input, pool,
 } from "./utils_reference.ts";
 
 const FUNCTIONS: Record<string, (...args: any[]) => any> = {
@@ -79,7 +81,7 @@ function check(c: Case): void {
 
 for (const fn of Object.keys(FUNCTIONS)) {
   describe(fn, () => {
-    const mine = cases.filter((c) => c.fn === fn);
+    const mine = cases.filter((c) => c.fn === fn && !FLOAT_ONLY.has(c.name));
     test("has cases", () => expect(mine.length).toBeGreaterThan(0));
     test.each(mine.map((c, i) => [`${i} ${c.name}`, c] as const))("%s", (_, c) => check(c));
   });

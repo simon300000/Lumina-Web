@@ -18,14 +18,13 @@
 //   mask_solid, material_matrix and the original_* arrays that are not given are the input arrays.
 // - Material matrices are { dtype, shape, data } and keep their dtype. Masks are uint8 arrays of 0 and 1.
 // Not covered: matched images with 1 channel (they would be broadcast), a material matrix of None
-// (upstream makes an object array), arrays that are not uint8 in original_matched_rgb and height_identity_rgb
-// (upstream converts them), masks and images with other numbers of dimensions, and log texts.
+// (upstream makes an object array), masks and images with other numbers of dimensions, and log texts.
 // Reference data: tools/oracle/gen_rasterpipe_utils.py. It must not be changed to make a test pass.
 import { describe, expect, test } from "vitest";
 import { run as runP04 } from "../../src/core/pipeline/p04_cache_building.ts";
 import { run as runP05 } from "../../src/core/pipeline/p05_palette_extraction.ts";
 import {
-  SECONDS, type Case, applyAlias, cases, expectError, expectSame, expected, groups, input, pool,
+  FLOAT_ONLY, SECONDS, type Case, applyAlias, cases, expectError, expectSame, expected, groups, input, pool,
 } from "./utils_reference.ts";
 
 const RUN: Record<string, (ctx: any) => any> = { "p04.run": runP04, "p05.run": runP05 };
@@ -71,7 +70,7 @@ function check(c: Case): void {
 
 for (const fn of Object.keys(RUN)) {
   describe(fn, () => {
-    const mine = cases.filter((c) => c.fn === fn);
+    const mine = cases.filter((c) => c.fn === fn && !FLOAT_ONLY.has(c.name));
     test("has cases", () => expect(mine.length).toBeGreaterThan(0));
     test.each(mine.map((c, i) => [`${i} ${c.name}`, c] as const))("%s", (_, c) => check(c));
   });
