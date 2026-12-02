@@ -1,0 +1,23 @@
+{
+ "generator": "gen_registry_material.py",
+ "source": "Materials, packages and catalogs made by this script",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "archives.json": {
+   "bytes": 426528,
+   "sha256": "cf395085e90541822d396b6fda6f5ea11a6bcd0f0860a1e27de60511cb9028ab"
+  },
+  "calls.json": {
+   "bytes": 102684,
+   "sha256": "5f3ed9101608fe8a31f5ba790222853991ca0f6badedfd815edc7b8c6c0a67d8"
+  },
+  "cases.json": {
+   "bytes": 2135607,
+   "sha256": "1fdcc1b8216f61960135b04fa8ed8723bb8131e0c1fee585c44b9ab174a49c3b"
+  },
+  "functions.json": {
+   "bytes": 16606,
+   "sha256": "ea31d133772fbfa1a507c981c3ac840dfc8e223277dd34372cbc33907f835af3"
+  }
+ }
+}

@@ -4,7 +4,7 @@
 
 import { ValueError } from "../engine/errors.ts";
 import { type FaceArray, Trimesh, type VertexArray } from "../lib/trimesh.ts";
-import { type Matrix4, applyTransform, flipFaces, flipsWinding } from "../lib/trimesh_ops.ts";
+import { type Matrix4, applyTransform, flipFaces } from "../lib/trimesh_ops.ts";
 
 /**
  * Convert a flat Nx3 mesh array to the 3MF writer's element type, subtracting
@@ -91,6 +91,6 @@ export function transformLayeredMesh(mesh: Trimesh, matrix: Matrix4): Trimesh {
   for (let i = 0; i < vertices.length; i += 1) {
     vertices[i] = vertices[i]! * signs[i % 3]! + 0; // never -0, as after a matrix product
   }
-  if (flipsWinding(matrix)) flipFaces(faces);
+  if (signs[0]! * signs[1]! * signs[2]! < 0) flipFaces(faces);
   return new Trimesh(vertices, faces, mesh.metadata);
 }

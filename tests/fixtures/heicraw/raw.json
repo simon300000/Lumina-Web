@@ -1,0 +1,9589 @@
+{
+ "generator": "tools/oracle/gen_heicraw_raw.py",
+ "license": "AGPL-3.0-only; all files in raw/ are generated",
+ "rawpy": "0.28.0",
+ "libraw": [
+  0,
+  22,
+  2
+ ],
+ "flags": {
+  "DNGLOSSYCODEC": true,
+  "DNGDEFLATECODEC": true,
+  "OPENMP": false,
+  "LCMS": true,
+  "REDCINECODEC": true,
+  "RAWSPEED": false,
+  "DEMOSAIC_PACK_GPL2": false,
+  "DEMOSAIC_PACK_GPL3": false,
+  "X3FTOOLS": true,
+  "6BY9RPI": true
+ },
+ "cases": {
+  "bayer_rggb.dng": {
+   "preview": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c5fbefc0b0cc1e0221e828b85991ebaf1fd15422137dd3d8f15e7cb3957cfb1c"
+   },
+   "colorchecker": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "644300fddecc040a008cf923a01b19fe53cb0a14a7ec9ecfb14af7fd1820af4d"
+   },
+   "strict_rgb16": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "f900fdca59e04f963ea1755640ea87e28f4fcc158279abf84b771a3f890ad7d8"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      70,
+      94,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "efacce56b8e980d1c14946051bdcd533beab1cf58728a1a09922f66a51695286"
+    },
+    "preview_bgr": {
+     "shape": [
+      70,
+      94,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "8e516a0f0c0bad55971ec8448d6b22df0f4b97c3a03b5569fd39d0fe5a7387c1"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      94,
+      70
+     ],
+     "raw_shape": [
+      70,
+      94
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00400203,
+      "white_ratio": 0.12978723,
+      "pixel_count": 6580
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "bayer_gbrg_large.dng": {
+   "preview": {
+    "shape": [
+     530,
+     700,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "f834827ded88a29d305792013f9d82db53ff5d94237d72046b82ba245038a2dc"
+   },
+   "colorchecker": {
+    "shape": [
+     530,
+     700,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "a1e2a7ed26ba3da9747584c9750bf643218dcf5ebbda686514806668f74473da"
+   },
+   "strict_rgb16": {
+    "shape": [
+     530,
+     700,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "486c4267ac82995b2374d8a57a70ec696651cbdf060aea8e5f8b973fd7c41181"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      530,
+      700,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "f9d86b61325ea5229faad270da4e27a4ba71f2515587bf6950639f691ab7efb8"
+    },
+    "preview_bgr": {
+     "shape": [
+      530,
+      700,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "6923abb20b62d6416fadba7e7f25e1b49137f9bd25a61c3a5695c674121fccae"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      700,
+      530
+     ],
+     "raw_shape": [
+      530,
+      700
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00489847,
+      "white_ratio": 0.13984906,
+      "pixel_count": 371000
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "bayer_black_per_channel.dng": {
+   "preview": {
+    "shape": [
+     66,
+     80,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "fbf106fc67ff5bdc40c392f9e260521f1d3fb8ecbea373e17ebe3f94f9cc6199"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     80,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6d67ab81db916f08a46a4bc27063d918e3f4830f0438177120506c0f3011530e"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     80,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "f3b1dbbdfe160ada59d6db7fac1fdda1c7db32ce44f97a849395f1de7cbf00e2"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      80,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "6ce0667e8c30c734f0938013e8a5b266791abc3ad0c3bc74435807490d085281"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      80,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "ec506bed422d83c3759362be291a6ca51b7135fc800bfc9497e6fe2fbe79b7a3"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      80,
+      66
+     ],
+     "raw_shape": [
+      66,
+      80
+     ],
+     "black_level_per_channel": [
+      500,
+      520,
+      510,
+      540
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      500.0,
+      530.0,
+      510.0
+     ],
+     "normalization_denominator_rgb": [
+      14500.0,
+      14470.0,
+      14490.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14500.0,
+     "clipping": {
+      "black_ratio": 0.00366162,
+      "white_ratio": 0.12758838,
+      "pixel_count": 5280
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "orientation_2.dng": {
+   "preview": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "7ab254e587111b37e09ebb433473daf7968a9e60bc4ba3658af3f9f49d84a9d4"
+   },
+   "colorchecker": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "948b57bdc84b8ce05c2fc31386491d13f84f4150109f25ea5252e6f569b5cfb7"
+   },
+   "strict_rgb16": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9385bab6347eb7c099d95fa4a7c5948b1e1d392bb0fce78b52fcc8916ea616e1"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      70,
+      94,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "26f496d3682e053c20e20fdce6175a0fcf11e1a1aba3d7ea4cb5221f86313793"
+    },
+    "preview_bgr": {
+     "shape": [
+      70,
+      94,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "d1464524e9f4f750f647820e00b6cdb411ed84f5bc556496e3d336e67fa61ac8"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      94,
+      70
+     ],
+     "raw_shape": [
+      70,
+      94
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00400203,
+      "white_ratio": 0.12978723,
+      "pixel_count": 6580
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "orientation_3.dng": {
+   "preview": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "5e568379a182be989be1efcb9d8953a8c8aca30e17b8e02a2725b5296dda633d"
+   },
+   "colorchecker": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "fb7e8253a42eae42ffa5a45f0da9378c9de37ed4efada15fbdceaaf3b5e9cfcb"
+   },
+   "strict_rgb16": {
+    "shape": [
+     70,
+     94,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "2ebd99624d2ffaae34afde6dc0a71e7909f304492c71d5d27cabc7d5d1ea52c2"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      70,
+      94,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "651c3d43c88f4425a86a47d2e3a0c9b771f12abb9d74116bbdade154400ac109"
+    },
+    "preview_bgr": {
+     "shape": [
+      70,
+      94,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "a76376247cf3faeb33de4fc5497efdfef672ef28236f65451d050c81fa17db23"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      94,
+      70
+     ],
+     "raw_shape": [
+      70,
+      94
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00400203,
+      "white_ratio": 0.12978723,
+      "pixel_count": 6580
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "orientation_5.dng": {
+   "preview": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "473c435fdaacb288e14aa25615b0bf3513dce21f34daf24157486490178aa32c"
+   },
+   "colorchecker": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "04f3b111d8cd869652e3e3570ebc95a3af69ebfe431e80087b1a05bcc56ae371"
+   },
+   "strict_rgb16": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "3f113ca08968aacb56b4d320d941730dc47e726504ed368032ecb19ab4eb71e2"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      94,
+      70,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "38dbb284559d57459811dde496eeebfd52b45c8c6619c0aef04ac50d43da8a09"
+    },
+    "preview_bgr": {
+     "shape": [
+      94,
+      70,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "954bc9f3d4ba4e3ba33d57049028d87076f656ddf0f02ad76ed8761b1e26b203"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      94,
+      70
+     ],
+     "raw_shape": [
+      70,
+      94
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00400203,
+      "white_ratio": 0.12978723,
+      "pixel_count": 6580
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "orientation_6.dng": {
+   "preview": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c6995e8443018c996bd1a4083d54bf687cf4cc5bc321340e4998c4f3aac07ebf"
+   },
+   "colorchecker": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "74268c3898ffe24231dc3a96a78cffb70bd8f7bfbbad50c19d36741114965009"
+   },
+   "strict_rgb16": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "232fe8174806d5cda616c50b0c5f1a3aa5a1915d85e6e3d6eda705dd842950cf"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      94,
+      70,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "59565d368a0d2b716b5c163e07164a7ae233c5ce5d66d59ac921dae972790f38"
+    },
+    "preview_bgr": {
+     "shape": [
+      94,
+      70,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "0785eb5d6122eb5ef1372e564b88f8b3b7ca27cafac75f82515d8242e678104a"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      94,
+      70
+     ],
+     "raw_shape": [
+      70,
+      94
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00400203,
+      "white_ratio": 0.12978723,
+      "pixel_count": 6580
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "orientation_8.dng": {
+   "preview": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "2654bf09c7c422ebccec8bc332887fd3f975e8ad406476dfeeafb9c35ac7b6ff"
+   },
+   "colorchecker": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "5fb3775eab16f12d828850477bbc7c9fe55277807fd2f1315a93c4fb1f50c6c6"
+   },
+   "strict_rgb16": {
+    "shape": [
+     94,
+     70,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "7dd1b2ee6187500c6c456c09ead82b1a708df475d206d9b272c479feef287957"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      94,
+      70,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "a88de5ac601556cd006138815d7c34bbcf6e88841f56dc3faf8028cfdb44f695"
+    },
+    "preview_bgr": {
+     "shape": [
+      94,
+      70,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "db0bc037433da94a6976d7e18b15b1d0fe3941152dda9d98f9df57d41bd2ec98"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      94,
+      70
+     ],
+     "raw_shape": [
+      70,
+      94
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00400203,
+      "white_ratio": 0.12978723,
+      "pixel_count": 6580
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "linear_rgb.dng": {
+   "preview": {
+    "shape": [
+     44,
+     60,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "11f400f219c5eeac0dd56cfd42bbcffffbb92a822ca04cf936c93bc04b6a330d"
+   },
+   "colorchecker": {
+    "shape": [
+     44,
+     60,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6d0c611cc0951f07f3a4183da0ed9ceaa0971407d7f5f6e087f3c0a1e4ac5ccb"
+   },
+   "strict_rgb16": {
+    "shape": [
+     44,
+     60,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "3947ca85705f576ba5209fa73089bf26893652e27f351cff3eb9f521d90d57a1"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      44,
+      60,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b66fdf8c804b61ab661072f0c9b5bc8f9d18d10d937713f131b6fe383d454b6e"
+    },
+    "preview_bgr": {
+     "shape": [
+      44,
+      60,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "c924be6242ac237b8d5b1b63a195668a8644dc0cc911ec7911a19e2deab091b7"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      60,
+      44
+     ],
+     "raw_shape": [
+      44,
+      60,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      15000.0,
+      15000.0,
+      15000.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 15000.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 0.0,
+      "pixel_count": 2640
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "monochrome.dng": {
+   "preview": {
+    "shape": [
+     44,
+     60,
+     1
+    ],
+    "dtype": "uint8",
+    "sha256": "cb73decf72afeec91af69371fc13783d026f1fd223ddeae07dfd03cce11c8261"
+   },
+   "colorchecker": {
+    "shape": [
+     44,
+     60,
+     1
+    ],
+    "dtype": "uint8",
+    "sha256": "13ff14b7ae8e853f77cef8295018227ac2eb5e186dae1773ba99570e3866ef3a"
+   },
+   "strict_rgb16": {
+    "shape": [
+     44,
+     60,
+     1
+    ],
+    "dtype": "uint16",
+    "sha256": "52cffc3eba960115e8a36edf518a3dca2bafd625943f7fc061aee37ae4dc9060"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      44,
+      60,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "9587f88c33ebc7b31ecee3e05cd3f38dca56f8e36b7be751a2b92395fc5c972b"
+    },
+    "preview_bgr": {
+     "shape": [
+      44,
+      60,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "f724ece366a6828d680cb81d53dd96381087e6170b19d769614fb38a99fd8332"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      60,
+      44
+     ],
+     "raw_shape": [
+      44,
+      60
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "GMCY",
+     "camera_whitebalance": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 0.1375,
+      "pixel_count": 2640
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "bad_truncated.dng": {
+   "preview": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "colorchecker": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Input/output error'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Input/output error'"
+   }
+  },
+  "bad_header_only.dng": {
+   "preview": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "colorchecker": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Input/output error'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Input/output error'"
+   }
+  },
+  "bad_empty.dng": {
+   "preview": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "colorchecker": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Input/output error'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Input/output error'"
+   }
+  },
+  "bad_garbage.dng": {
+   "preview": {
+    "error": "LibRawFileUnsupportedError",
+    "message": "b'Unsupported file format or not RAW file'"
+   },
+   "colorchecker": {
+    "error": "LibRawFileUnsupportedError",
+    "message": "b'Unsupported file format or not RAW file'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawFileUnsupportedError",
+    "message": "b'Unsupported file format or not RAW file'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Unsupported file format or not RAW file'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Unsupported file format or not RAW file'"
+   }
+  },
+  "bad_png.dng": {
+   "preview": {
+    "error": "LibRawFileUnsupportedError",
+    "message": "b'Unsupported file format or not RAW file'"
+   },
+   "colorchecker": {
+    "error": "LibRawFileUnsupportedError",
+    "message": "b'Unsupported file format or not RAW file'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawFileUnsupportedError",
+    "message": "b'Unsupported file format or not RAW file'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Unsupported file format or not RAW file'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Unsupported file format or not RAW file'"
+   }
+  },
+  "bad_claims_30000x30000.dng": {
+   "preview": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "colorchecker": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Input/output error'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Input/output error'"
+   }
+  },
+  "bad_claims_60000x60000.dng": {
+   "preview": {
+    "error": "LibRawTooBigError",
+    "message": "b'Image too big for processing'"
+   },
+   "colorchecker": {
+    "error": "LibRawTooBigError",
+    "message": "b'Image too big for processing'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawTooBigError",
+    "message": "b'Image too big for processing'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Image too big for processing'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Image too big for processing'"
+   }
+  },
+  "cfa_grbg.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "85190c9ec10e77e04d1b6ef627668603aabc22341e2553aaba6ce6d592260589"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "7ca8728199ecdbf2e7b6686824007d0f4fb661eba2f49a3c2f7dc3764d579e3b"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "72015bf81e886936e64bb4dee8e22df132b100dcd040f736636ac3d54dcde4b2"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "810f0b67ddb04cf0394608faef5134cbb7d013ca0b1e06347c654db7782ed7ad"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "b7d9c98660f7f8ca9faa36e41a5ca581469a9e0938cff26b9845c36be450d8e7"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03372615,
+      "white_ratio": 0.071156,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "cfa_bggr.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "87f0ceeea7e8392fc51189e80d5bdf674b0484b8f4fc69c7cf8a13255ebdb39b"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "1205fb95b3fb38fd83f9ef24750becd729e24c370d66c9ff0acfa6018e8c7a75"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "02f7e702402959daa8dc08ea29a6264d20220422a1dd1b844538faa83f35a37c"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "388a85887b523cc07c442c397fe7be3da34e7f65990b492f4a8adbf5c85d4e88"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "dad0d04201536f5d3d04445c3ab34ddd8853c54219174e46388af2c7e18098f4"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.0328844,
+      "white_ratio": 0.06964085,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "cfa_gbrg.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "19f5d4b3f00594404e39a4193159a678afca51d059b236dfa76d7f2c31fb7240"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "39ad2c37492df274a3bf8316e1d5663e426b874074734d5c7c63b96edbed5978"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "975b165809a8f4291d11f2f69f4192ae8dff87ad353df5b6273cede4f8a49433"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "edc4dfc31bf77d88221e58508a072c143e555d72f0c2acdd27709e04f8ee15b7"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "d8e1816ae2e9434369c7e7c039634e5355b471353e5aecb694583c1c66fcc059"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03367003,
+      "white_ratio": 0.06969697,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "cfa_rggb.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "b3de0d2c65077adc045cc0586a0e7a484efba60de7d0bb79274e3b3ae3680d70"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "15d3ed25db84174b8811c1c60372ffaa03cba03199ae92b994f2d726e2d47f08"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9f92c33f124748d79c3d13a3c19c658f1c0dfb97e2df8aade248eef0e3c79f3b"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b4d242b37f469e80d7fadb896726b464fed0ae30ec6d2df6525e74b2bb945b4d"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "410cd9edf92b9be41ee38bd9bec2023d21a564c15d035e01270d3494dfe8b531"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "cfa_not_bayer.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "67dd61e2f7b2ff283b2cc0c34a1dfce47740d92cc237dca346d3ce5933eb6868"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "b23fab62de3d9d38c6d31b10240979877e88a6859ebb817562c3dfe629aa2044"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "22ec40d91d4737c633f04387148cb41f57ddd5b4bffda865cc8558378d9d5111"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "2724bd3904e00a1dde5b7a3c5b499007d525a989cf756021cd8e571abf76bd64"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "0408d547c823ad8024e5eca3fe9340ad95f6728f59f8776b1135c5d438ab47c3"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.01290685,
+      "white_ratio": 0.06621773,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "cfa_four_colours.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "15e6e0fccfb77ff87133c4c48325be1295e73b75c7f4c3cd0cb56eee6646d80d"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "a47df85ceec68223f0e8b1783bf632f3ae0efd86ead2cdfa4b7f4d01ca4c1215"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     4
+    ],
+    "dtype": "uint16",
+    "sha256": "14abf9eba1b7e7299d6a36bd1f6bba93c5cd02c42d5b67f7b5fad2d3641c3cd6"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "d7ede2e5241077cc0e9cade3459d1f5e98f50c94e31481ad61f5545e066c9450"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "b8fa9cdcc2ee3ab536b0c299da4510dbb86e511aff66bcfd2c6bb010bf6b8936"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "GMCY",
+     "camera_whitebalance": [
+      2.0,
+      1.0,
+      1.6666666269302368,
+      1.1111111640930176
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.01245791,
+      "white_ratio": 0.0667789,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "bad_xtrans_below_512.dng": {
+   "preview": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "colorchecker": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawIOError",
+    "message": "b'Input/output error'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Input/output error'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Input/output error'"
+   }
+  },
+  "cfa_xtrans.dng": {
+   "preview": {
+    "shape": [
+     514,
+     520,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "7d1037541b2df2614cf2be302b3eaa68c17f489dfb01d71fe2d63ac66d2987b8"
+   },
+   "colorchecker": {
+    "shape": [
+     514,
+     520,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4986f11d0ae3244666e22ac512e47c7115887a4a7966c7ff41ed8d94c950a1fb"
+   },
+   "strict_rgb16": {
+    "shape": [
+     514,
+     520,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "6a027edef456711e11d21a9a2a2b19e88160055e1b8580b19ce2baf3e21baa1f"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      514,
+      520,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "abd10bd5862141aeb7b2c1e6586d11f2ef79b4e0bd80cedb88fb7908d04b3755"
+    },
+    "preview_bgr": {
+     "shape": [
+      514,
+      520,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "5a3a239e719d6bd351259c29cb128ece667561c4d2771a67668e9a328a661c52"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      520,
+      514
+     ],
+     "raw_shape": [
+      514,
+      520
+     ],
+     "black_level_per_channel": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "white_level": 240,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "normalization_denominator_rgb": [
+      232.0,
+      232.0,
+      232.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 232.0,
+     "clipping": {
+      "black_ratio": 0.02573456,
+      "white_ratio": 0.06901626,
+      "pixel_count": 267280
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "cfa_rotated.dng": {
+   "preview": {
+    "shape": [
+     93,
+     62,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "1653741bd0091fb67d64086d16d50db678546c37bd0f7d0112b719d9542a5456"
+   },
+   "colorchecker": {
+    "shape": [
+     93,
+     62,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c2bc161ea18aa95a33ba84b99ab10bc385c4aa6dc9d07204de786deda1420c28"
+   },
+   "strict_rgb16": {
+    "shape": [
+     93,
+     62,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "d90e0e69916060e83498454d703905d5b711dc57028717ec3efc9b01a7618edd"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      93,
+      62,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "05cad245199ffb58be771276e2cf58699f07a70370337128b1bb36ca25986204"
+    },
+    "preview_bgr": {
+     "shape": [
+      93,
+      62,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "b4eeba6ac5fa93e41379aa9813b4efc7674eb2c83cf2886cc78da562e5e126fc"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      111,
+      110
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00017343,
+      "white_ratio": 0.01693837,
+      "pixel_count": 5766
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "size_smallest.dng": {
+   "preview": {
+    "shape": [
+     22,
+     22,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4a9cde97eccb52dec640256c5073eb0c271547e508fcd97b7bf1425a2a2fb8b0"
+   },
+   "colorchecker": {
+    "shape": [
+     22,
+     22,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "101e42b0e94e522c1cf694249a536d7a1b6abfb4a33907da56f16026fd88b539"
+   },
+   "strict_rgb16": {
+    "shape": [
+     22,
+     22,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "8470748d72b0af2c4c63871326af141c0ce178a298a88184b7b1f6457677b12c"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      22,
+      22,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "191f4f52feb61f4c8b8149f2d8455be14624d5d1ca792ffa1a512040adedd96f"
+    },
+    "preview_bgr": {
+     "shape": [
+      22,
+      22,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "db822ed81c3c3609b635dd4a0295e75bd06fc9d51d73cb8119294344416557a7"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      22,
+      22
+     ],
+     "raw_shape": [
+      22,
+      22
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.0130854,
+      "white_ratio": 0.1053719,
+      "pixel_count": 484
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "size_odd.dng": {
+   "preview": {
+    "shape": [
+     35,
+     47,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "55316b1e8457fe41ddcebcd204473d2e8c7090a90eec1a032f998cddff8b854a"
+   },
+   "colorchecker": {
+    "shape": [
+     35,
+     47,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "801c35627f60a648a80cc162f673c52fda9b4dccf2f596b7a1832494e2f14362"
+   },
+   "strict_rgb16": {
+    "shape": [
+     35,
+     47,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "1940702a33bc769f8e01d5d20cbf4c9f4b850f8e82580855c79e5a4f9184f822"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      35,
+      47,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "ed645731a7191159f0416c9ce58c2e3d61fb3d96d4b069b9f634a6ef196c1963"
+    },
+    "preview_bgr": {
+     "shape": [
+      35,
+      47,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "1495a0231af0b6e50bbf6e18d811f300d8a3a01796b73d50c1e9f4b70d051de7"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      47,
+      35
+     ],
+     "raw_shape": [
+      35,
+      47
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.02046606,
+      "white_ratio": 0.05795339,
+      "pixel_count": 1645
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "aspect_0.5.dng": {
+   "preview": {
+    "shape": [
+     132,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "648914eb960b5b820b0192ee8bf4c405f2220d60e56bfc52fadab5243bd1c388"
+   },
+   "colorchecker": {
+    "shape": [
+     132,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4db9c38c9c5df69f50d7b518a654854f4f2e53528799646eff26780d8637ae9f"
+   },
+   "strict_rgb16": {
+    "shape": [
+     132,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "cb2194b87e24d965a3adf3b590ecd514c32c55e4c46a10c86a1c2303fb6b4e35"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      132,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "570066def521b07b7e7e72f8f4aa70aa479b1ed12bf2a4166fbd4d30b58bc061"
+    },
+    "preview_bgr": {
+     "shape": [
+      132,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "1b5aaa2bc9a67370e55b99729d3c49202bb133a84ea60a2cbf5d73576a1ad07f"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 11880
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "aspect_2.dng": {
+   "preview": {
+    "shape": [
+     66,
+     180,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "57e5a49c44370aced6b535cab9266f753002df673cfdff1652f9cc983c133440"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     180,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "00994fd2230b5f08169149db78d7cfbe3420b9623e4b97cfd94b2e1cef5b6e03"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     180,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "ecf46a9a310fd94d62930cbbf26354614496e96764b60205f7cb3c8e82470c85"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      180,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "291c3069ee7495ddc1d0d60a0cde479275ce1994cd59a49190e0009e45841eb4"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      180,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "49ac67a50e079a30378ff63763c2b8dc027a7aa018215acd160c2a1ac5721e54"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 11880
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "aspect_0.7.dng": {
+   "preview": {
+    "shape": [
+     94,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "b8a2c650c852d5f45e6979b95daffa7b5bdae449da52355facc9c15cd5c12e55"
+   },
+   "colorchecker": {
+    "shape": [
+     94,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "65f32257fdd00b580ce0fc681d4c60a92b54c88860ff3a8e8ea36d14a014d4cc"
+   },
+   "strict_rgb16": {
+    "shape": [
+     94,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "6bf7daaea813f029d53033ce9d615424ebd7a6d1f394beee60bc0637b9760598"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      94,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "21bcc680c75d6a2fe87dd7e71a3222fd774a66050f0ae6fff07f3ffb411cc967"
+    },
+    "preview_bgr": {
+     "shape": [
+      94,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "f0ee49e0f9ff2d890fcad03fc2341987692b1652a5d467c3740eafa9d488f8f2"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03353034,
+      "white_ratio": 0.07245863,
+      "pixel_count": 8460
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "aspect_1.37.dng": {
+   "preview": {
+    "shape": [
+     66,
+     123,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "3eac89d3facd429f6536a53c1276eb69f6e0996556ec3eb9acdffb44e017b2dd"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     123,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "d9044e9c5b34bff627a70b9bb9d8978454b1b30690a4194a44efedddf4bd0805"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     123,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "0d8064fc3dcc0874f524f13b725a09c80745267ddcbf982c8f47a89b0de4c7bd"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      123,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "c4f1eb9170e9751e2407a59015c56c039eca7942fae9342804afae3565d0ef8f"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      123,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "eb68204887d047545d3c308564475308a43347ec35d80b495d0d43e149f6c158"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03383428,
+      "white_ratio": 0.07222633,
+      "pixel_count": 8118
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "aspect_9.9.dng": {
+   "preview": {
+    "shape": [
+     66,
+     891,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "881631d6daa140e83d714190c575fc6f20c7333a80eab920b0b62b7f6de487bb"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     891,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4625eda528409c3b82a3c38333fa71457a021a3954150c99f6c4b11647da1cf1"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     891,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "1d48dfb1d3215bee5af2758685db09db5d800abb03830ec8033b827a6cdd3736"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      891,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "15aa289566b91b086a47a1d31e07dafd294b829eeaa688969f87c1a364f21ef4"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      891,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "843588bea1b8f4f1916253c17fff538e24b3ffedb871857f61d7fdfabfd5f7d7"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361902,
+      "white_ratio": 0.07227721,
+      "pixel_count": 58806
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "aspect_0.1001.dng": {
+   "preview": {
+    "shape": [
+     659,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "a999bf86a0fc8740b8170f1150298f27500ff5f9d1b171bc90a0332df8515027"
+   },
+   "colorchecker": {
+    "shape": [
+     659,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4437c8860ba0a715cc47b12d0e5f8a0b4e2ad91bc897d1a93809ed486a576114"
+   },
+   "strict_rgb16": {
+    "shape": [
+     659,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "e15a9f6aaf041045a7a9c6cc45280fd90e808ffb10fbeaf9956977cd76213173"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      659,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "caee9782596b6d2939122d2c261d5b4a39559b70ee9b47d33517cd52c8b57df5"
+    },
+    "preview_bgr": {
+     "shape": [
+      659,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "9c79d41cb9c9940490fd72af776957ccb1028328c10a6dafd4238cf5c0cfa32a"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03366492,
+      "white_ratio": 0.07230371,
+      "pixel_count": 59310
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "aspect_1.5_rotated.dng": {
+   "preview": {
+    "shape": [
+     135,
+     66,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "85f8a289ed538498e2b6e9e93c6cc3421d3871262582a4385a99222e1910633e"
+   },
+   "colorchecker": {
+    "shape": [
+     135,
+     66,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "99d74b634270efed2d5489370ca68b3cc4bf56c8b88f6583a527515aed567e34"
+   },
+   "strict_rgb16": {
+    "shape": [
+     135,
+     66,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "d022602fa7eef1dc079666180f7d8fa7d1414bd3cd0f7e76c0ba09ab08ffc463"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      135,
+      66,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "5f6fc6a67efc7f6056d8c952d6931e1b94b6b825a277e0a882b52afb41347ddb"
+    },
+    "preview_bgr": {
+     "shape": [
+      135,
+      66,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "69608b6f3a7c74212c9e6cee2139c0d66a4a7c1c061b39e0510418733f97ef17"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03367003,
+      "white_ratio": 0.07224093,
+      "pixel_count": 8910
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "black_4x3.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "ea13383d88c09e85667093dec718c905f52dce3fae152c7d02bdc2f0dfda4cdc"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "931f9865b4eaf671fefd176b91859b0b359f76a9e6831a9665131055dbfb42e5"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "2c7f53bbdb6fb038860ea9f85bcbbcc8974ca03b7cc13807a75181071f40cec4"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "229707ffb29539eafefac9b08dfa6b14cc0ea62975f8cc4e23899b7fab0301e9"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "7811f90f2e05261f83268af5309f41da2efcd2feb7c77adb50a371c6a0f3f933"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      500,
+      500,
+      500,
+      500
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      500.0,
+      500.0,
+      500.0
+     ],
+     "normalization_denominator_rgb": [
+      14500.0,
+      14500.0,
+      14500.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14500.0,
+     "clipping": {
+      "black_ratio": 0.03299663,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "black_deltas.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "d055dfba96d79178999145b96b97f5bf946b89ca91ac5148298eef0bf43b6efb"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "1f49cf4848f5e6c1e487cbcaa75b5a065e8c52478836705219864e54ee859a16"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "514a665a60de9a61d349f291147572860bf084e2a947bca17142b9240567e4a0"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "878768947a7603868463c054ebbf537df11b7511f93f24ea8c483aec017257a5"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "f80fe0e1a901babbe2f77ce6976ae69671302805471bf4273eb90e690c41574b"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      503,
+      514,
+      502,
+      523
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      503.0,
+      518.5,
+      502.0
+     ],
+     "normalization_denominator_rgb": [
+      14497.0,
+      14481.5,
+      14498.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14498.0,
+     "clipping": {
+      "black_ratio": 0.03299663,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "black_negative.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "f3e965e56052eac931f5c68018c9504d95a593e76ea67bf4a24a11ceaf482128"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e145ef6386cf3d2e0b65f23bcddf862958ca0ed79a1b2920ea65b17cb09d4d2a"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "ca0a0b7090fac21b5fadf8d3fba4f78a36eb914d33ce47396aac9e049af78f20"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "d68a01c73230629233b4733e00a6779a6edcad2aaaf44c476cd430355b9abdc2"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "0abaa32e3a4b7c6f6ffa4d47c64b2fe991259d5c26d3c8ff8d056bc323a4587d"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      15000.0,
+      15000.0,
+      15000.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 15000.0,
+     "clipping": {
+      "black_ratio": 0.02233446,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "black_above_data.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "67abf7d58e5c39b26036ea6b3e25711128b09f7c7814fba686b4b7bb68265a97"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "70303a8947faab7be444a5d60c8de2ae2e77589d8ec3198245a7cc2b5adbdc92"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "457307644e3187fad36c8ebb3b778dfc5de56c81a24543cee991f00386954952"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "c1125d181a5ac04a6b397df3cee53105b1663caf75aeced7222477b934883c23"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "dcd1e813ba7ce835fb610ea2efec7ae09c9e53fd7571d08bbeaa687ebf4fd08f"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      14999,
+      14999,
+      14999,
+      14999
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      14999.0,
+      14999.0,
+      14999.0
+     ],
+     "normalization_denominator_rgb": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 1.0,
+     "clipping": {
+      "black_ratio": 0.8506734,
+      "white_ratio": 0.1493266,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "black_above_white.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "d954c2bba8716a7522636898ba877233d25155be467e09c9183a1dfc95c7cb47"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "beba4c2f30260b4bdb1eb19caa0364183f631bb3562c022660c30961f793352f"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "8d1dc5f940f40ec056beed0b2ba74e839bd847760e211ad7e9ea293f673f8b58"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      16000,
+      16000,
+      16000,
+      16000
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.85089787,
+      "white_ratio": 0.0,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "active_area_masked.dng": {
+   "preview": {
+    "shape": [
+     58,
+     76,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "a7bbbd04d42f2edf6c371661929c4a8fcb004c12cdfa4cddf7c96fde457b1e88"
+   },
+   "colorchecker": {
+    "shape": [
+     58,
+     76,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "f74074720686be0e50ff49ddade814f15800d9412eabf75e763a9156938cbe00"
+   },
+   "strict_rgb16": {
+    "shape": [
+     58,
+     76,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "ed8a669096046d909624036f74bb142c2d9f02292493b8efa09488bd694187a9"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      58,
+      76,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "a9d59a0fbd0e42500e3f95a952501233adbcb402a1577b401c690b3e6d6bb474"
+    },
+    "preview_bgr": {
+     "shape": [
+      58,
+      76,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "3ad7e6ecbf697d80659f73adf2fc369d0f013bd73217bbb41087065f67fc5ad4"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      76,
+      58
+     ],
+     "raw_shape": [
+      58,
+      76
+     ],
+     "black_level_per_channel": [
+      8744,
+      5538,
+      2493,
+      5510
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      8744.0,
+      5524.0,
+      2493.0
+     ],
+     "normalization_denominator_rgb": [
+      6256.0,
+      9476.0,
+      12507.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 12507.0,
+     "clipping": {
+      "black_ratio": 0.54446461,
+      "white_ratio": 0.06692377,
+      "pixel_count": 4408
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "linearization_8bit.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "637b94279f1f7a7a2a679fd5dc2531d7b64f3b4e9bf8f85ec6fd4ec8edb7c84c"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4dc2b90d1241c27592d5b3641791f471adccbe66829fccd710abc1dae99c6945"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "66f4e99a9af5d4c3d7f1ddf37b96546d1ad89b72d0c2aea7fef647ff14704c30"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "4534df8de6ec769c9ac419b42a71ed6ca644db3e3e84faeed82a9420730e68f3"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "c5ae5efcc8db519c4777d92d59d576857e0db4414180e195158f57939f266369"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      200,
+      200,
+      200,
+      200
+     ],
+     "white_level": 60000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      200.0,
+      200.0,
+      200.0
+     ],
+     "normalization_denominator_rgb": [
+      59800.0,
+      59800.0,
+      59800.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 59800.0,
+     "clipping": {
+      "black_ratio": 0.05420875,
+      "white_ratio": 0.0,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "linearization_short.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c16af255e56366e89a9a8686352e227888c2b0b27fc9f4735f77784fcf44a3a1"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "fd273bc63f272f4560c1df57e8b63c3632852e9ed80dcaa4b61c9ec5d1d7aa16"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9a5e04c76646856cfac96e456b2f1aadebe0d9b048abf877c6dd2c57af3d8ef5"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "fce693e1d57ffc3ae5f40fd20d4b744d79bb279a6114d6e5d7271da5723ef1fd"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "d44322bba59f0c5847e4e4abc7f57ad40b64ce7f9ecced155bb508daea95133d"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 60000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      59488.0,
+      59488.0,
+      59488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 59488.0,
+     "clipping": {
+      "black_ratio": 0.0285073,
+      "white_ratio": 0.00768799,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "packed_12bit.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "2eea49cdbee1b8a0e2b7450d0d688cec96333ef984c2eff16fe78a6076b30a84"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "b174d9bfa59dd622d082e2274a3239a58257dad6655073788889702e0f219ac4"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "54e60fcbe1078b022b75dca9dc8065854510a0c1c3a6329e4564504c9658f531"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "cb76703c06d6de06aaa1e7311a51695b80ee6bb41b4e96db53699cf85a6b4daf"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "b872ac60bf37ddfc9d9363c54c9ffec7975fccfc9f84dba1a21b3d1dddf7c014"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.16324355,
+      "white_ratio": 0.0,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "white_65535.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "5231b8208fe7c35022cd86e5b568f26de9534dcf09e97911a688ad623f0e68ab"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "3b132154f4288ade5fb3e44d33aa5ad79bc8e33b3903f30acf9dda3b7d8d8052"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "1161c7cc6b605d854ee82b29afefffe80a3a75c99c03cdb5d4949731a1c3883f"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "1e1f42d2d541fd67f5c78265d29acd8fa82b6e27ad824354a9b5d93278e4eb7c"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "938a76b1f07c0259834cf41fa288ed228eacda15e076d8759a35a205ebea1fbe"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      65023.0,
+      65023.0,
+      65023.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65023.0,
+     "clipping": {
+      "black_ratio": 0.02345679,
+      "white_ratio": 0.06279461,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "exposure_all_clipped.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "116a5e77a1955e6af919748c26c2f132cb7eec706d52cadc9838333768335b39"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "116a5e77a1955e6af919748c26c2f132cb7eec706d52cadc9838333768335b39"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "8d19752546d4a183590ded3541ae85fb0f7a566ac695f943f5fea3c70266170c"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "cf51b7eff0f0598ba356a03e1228ef6525584a16ea6a7d9bb78afadc1363d296"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "116a5e77a1955e6af919748c26c2f132cb7eec706d52cadc9838333768335b39"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 1.0,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "exposure_all_zero.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "a0b36517458c752607a7f381d8d7e4dfa4df1fc21153bacb7380259ee2c438c3"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "f3a90d281894bda3c403023490a8814c12507da0eed00f3a7e1892ec3bdfb603"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 1.0,
+      "white_ratio": 0.0,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "exposure_dark.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6a584ba632da4cd3e00782c0539b124781176623e3d7616754335e30ac04636e"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "b867265727e1163877fc9c6866f83ca6eca26e7f1e6e049676190a7a4f950fbe"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "f237b1ca15075d5898abd83f05554bf7c904d9f9597c4dd7ccb14d9a18bc122d"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b2591537b293efebf3509983f0b3c413ebc95a9bbc2fd49f35786a884b100609"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "1c3fe673addba3008c11cbfd6082b80fe5d3858a172a839738aea8bf3e1e4498"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.07491582,
+      "white_ratio": 0.0,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "exposure_above_adjust.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c93b9aeafa93dd1c72352e1077e54a23dc77b680c8d5108067b0216d870c8c37"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "161759036679b476f18e725a106a88a2b1b7702469ff414b2c276292116660b8"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "e2d5dec2b47859593ee1367dbfbe70090cc2fd122ed0ea51ca1092eacb20b337"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "bdf6b89ff208f073df9d79a70e6f0df18951fb6d0c34cf2add9315693515f306"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "8050804d385d4449deec8c0961f7478fc3a5cf040211db639187062b9d37e853"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.02979798,
+      "white_ratio": 0.00061728,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "exposure_noise.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "0d0613e05027f413a32e3f9109ced598d4b04f36bc03bf90a65d860f52282cda"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4bafe2cff0ea64d44e4724c7791afa8214dead3bae63a936d701ee774b79b4b7"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "59256338c87d78fe4fc1297c64b2a7d06656978d2b64138f4e763e4b54797ff4"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "3cce9c7f1cb0ab9a3b0df591983915385d193abe3c3e9c150563e5ecbeaa8f66"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "40620172fc7cc3b497193d79ac95287667bd51613a09bf20f87e681055ec9313"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.0362514,
+      "white_ratio": 0.0654321,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "wb_red.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "33ea7092f6181a79bab28827ea68e7273a4d4fef481565012ab1eb51d0d9e751"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "578bea3fb0f56aac48564d2721518035101c9416f8800265993ca091c708dd3c"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9f92c33f124748d79c3d13a3c19c658f1c0dfb97e2df8aade248eef0e3c79f3b"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b4d242b37f469e80d7fadb896726b464fed0ae30ec6d2df6525e74b2bb945b4d"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "410cd9edf92b9be41ee38bd9bec2023d21a564c15d035e01270d3494dfe8b531"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      0.0,
+      1.0,
+      1.1111111640930176,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "wb_blue.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "33ea7092f6181a79bab28827ea68e7273a4d4fef481565012ab1eb51d0d9e751"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "578bea3fb0f56aac48564d2721518035101c9416f8800265993ca091c708dd3c"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9f92c33f124748d79c3d13a3c19c658f1c0dfb97e2df8aade248eef0e3c79f3b"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b4d242b37f469e80d7fadb896726b464fed0ae30ec6d2df6525e74b2bb945b4d"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "410cd9edf92b9be41ee38bd9bec2023d21a564c15d035e01270d3494dfe8b531"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      0.0,
+      1.25,
+      1428.571533203125,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "wb_tiny.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "b2d805bda8c5d5bf457868afab99fe8d83e91d0563ceaecef872c02530819a66"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "3fd36f20d758d2c4ca0b14a8d1a12210339d49087e1f1eb766cc18515cd2f1a9"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9f92c33f124748d79c3d13a3c19c658f1c0dfb97e2df8aade248eef0e3c79f3b"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b4d242b37f469e80d7fadb896726b464fed0ae30ec6d2df6525e74b2bb945b4d"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "410cd9edf92b9be41ee38bd9bec2023d21a564c15d035e01270d3494dfe8b531"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      9090.9091796875,
+      8333.333984375,
+      7692.3076171875,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "wb_zero.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "76c6057bef5a728d479eff9ef668d9e163fec08c2c1baddc8ccff2400f807f8e"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "5525ab79dc518e58587e7179cad3c28ed134d050d575d8d21a7ae0bc8494543b"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9f92c33f124748d79c3d13a3c19c658f1c0dfb97e2df8aade248eef0e3c79f3b"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b4d242b37f469e80d7fadb896726b464fed0ae30ec6d2df6525e74b2bb945b4d"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "410cd9edf92b9be41ee38bd9bec2023d21a564c15d035e01270d3494dfe8b531"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0,
+      1.0,
+      1.6666666269302368,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "wb_missing.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "33ea7092f6181a79bab28827ea68e7273a4d4fef481565012ab1eb51d0d9e751"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "578bea3fb0f56aac48564d2721518035101c9416f8800265993ca091c708dd3c"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9f92c33f124748d79c3d13a3c19c658f1c0dfb97e2df8aade248eef0e3c79f3b"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b4d242b37f469e80d7fadb896726b464fed0ae30ec6d2df6525e74b2bb945b4d"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "410cd9edf92b9be41ee38bd9bec2023d21a564c15d035e01270d3494dfe8b531"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "wb_xy.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "85ef5701bf6f5dc3a94618b1f98249b286e4fb8a35c53b4586f49720a9f60593"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "2e94c61be7e1bd759ca1cfac7fed08d5cc2d1f20a4ef345c3b073d0d8562ad36"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "0ce50ca3b4460851d938869f79b4f64879bd11dd6f003f6f7d4185c74edc4658"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "74c8ec0a06e125e30eab42b3ef933be1943cc5bb59b89cfec34f8658f3899ed2"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "3937801ec5e05ca8c3cb77e3f7aa7230a3bdb8d848e9079d1f2a38f9ef10cee9"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03361392,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "matrix_identity.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "7343d5da4672e398d9f40ccd9189f5de6ff3794a2b87fd25621edbf113a08306"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "a589395ba280d69d6789b6e53e60c2d6168ac8149603ba0a5d9cb1c42f93be14"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "85235a57721c74d5c059a5e96dc01b37ca8de6db3ad724806916f0ab13c98386"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "2809b12cac3bd262905bc2507055c7182dccf19c161a088102d16edd7ced293f"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "4317b2848866fe480060f87774e940b8ba0b7a0facbe29b7b0721f4946bbddea"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03378227,
+      "white_ratio": 0.07222222,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "matrix_negative.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "599f1e41432427d6ba58751ca63288a6d710290e5b22189f7d3aaa5c44ea7597"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "5ad3db0d6274df00ecaaccbceeca885e112f9cb25414b90855e2097d379c1b06"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9d38e2449c9f73c5080f4601e1b95b8e7d9492c85ce4b1c0bff489f4ac3d53bf"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "bc8727eea66cec5de06e3d2b5437c451727677bb4024d407a5d25344bd009556"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "27c0e02ad0099b90263c6b4384595b7cf1a59449180598c601b40c911f083446"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03383838,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "matrix_singular.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "26cb33df6888aea8f3406b54ed1bdd00fc99536d74379abb559ed8a44653f6cc"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "08ebd25c9f31ea74c7b4e71978b7431439679b342eb0935269e5e8479824f75b"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "696d9d76b611cb053bf9285b7d140d83076535f264e3dfe3ba198066e0dca6d3"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "d6ebf9d3509b40baa962680d20171540ab9dcc3c5d8f1f3f5ad1b6748c93759a"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "9cf4bb4cf986e24260c1407ad876c6c40dc411904e9ea9aea2309d2986c5caf8"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03338945,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "matrix_zero.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e5adf7a1d70f4206874570bde15e1ef90946637a07a0a31d39191cf3e86ad509"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "61219202f8dfb391fddf09fe5292fded3c2c822578e8674280777c8aaf4dafb7"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "a81bf8a8575b4f2c7a686a2b9668de4c0069eb73362b5c104eaf488f80c5e35a"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "54f8b6fcbeebe4a505cf47d56cb1e7a37bad123c73034e232c33432cb9af5732"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "84c380db72d705d46be442f01acdd4bc08443bde4d32b34234cef1c6133688e8"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.0332211,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "matrix_large.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "8648c13ad5943ea50f5b6022c4d53b2387eeb83d64c27a254368b278aa932e09"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "dca08c7b625468e07acbfb201719f62b968193932add81feaaade40060a83101"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "35770f9fac7abbf1f6be961281f2dc6b2e3d9a5347d502bd08bf9632bde13a76"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "32e2f5a824774a229ca1e59b9b99b747d431e121d8e6bb70a104ce6019ba5dda"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "8c99989ca0f78aeb7bb58bf3d347ada441c8a80b68342b11c686501c22771d8e"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03350168,
+      "white_ratio": 0.07222222,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "matrix_missing.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e5adf7a1d70f4206874570bde15e1ef90946637a07a0a31d39191cf3e86ad509"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "61219202f8dfb391fddf09fe5292fded3c2c822578e8674280777c8aaf4dafb7"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "a81bf8a8575b4f2c7a686a2b9668de4c0069eb73362b5c104eaf488f80c5e35a"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "54f8b6fcbeebe4a505cf47d56cb1e7a37bad123c73034e232c33432cb9af5732"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "84c380db72d705d46be442f01acdd4bc08443bde4d32b34234cef1c6133688e8"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.0332211,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "matrix_nan.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e5adf7a1d70f4206874570bde15e1ef90946637a07a0a31d39191cf3e86ad509"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "61219202f8dfb391fddf09fe5292fded3c2c822578e8674280777c8aaf4dafb7"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "a81bf8a8575b4f2c7a686a2b9668de4c0069eb73362b5c104eaf488f80c5e35a"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "54f8b6fcbeebe4a505cf47d56cb1e7a37bad123c73034e232c33432cb9af5732"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "84c380db72d705d46be442f01acdd4bc08443bde4d32b34234cef1c6133688e8"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.0332211,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "matrix_calibration.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "2029486e8b8cf2cf6fe084f5c64ee336daac3123c8bf4f326198a54f2d4c7819"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "2589d54f5b5b6b555f68844ddd64ee7a79670f6ce2cd48e48c8b5db6d7c6009a"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "d61f78ad2c77ec5bd9f4adf52c7e10119b66bfbdf96bb2a55738aaef6b8c0175"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "fb5f5116036c57a3b3c5275a9eb62d830ee0e231257e56539051b02456ea2fed"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "cc2d0a724a12f85fa8596059a7a90d96a64860d110f78331fa8baeb762c974c0"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.03367003,
+      "white_ratio": 0.07227834,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "linear_rgb_black.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c3e106a4f8c35ab801acfd41192cb47279273a0cc6baa76459112d1a28964174"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4d70b186c30f9c27a996c6e68b40205d52a6d9f5ea5af6ddd3f67e04fb4a8ca4"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "f55e87114f08095750d876ac80c7eb301701d7c714bee52eadfad3338d01cb96"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "f794dc3596ca0b2392f8329bba7efe4ecf1ad9191dbafee95be54ea5e6bcb813"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "06985a89ff8fd986523f5c59b5879de7fab8e22eb1e8c17fa12850b3fa5f10c4"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90,
+      4
+     ],
+     "black_level_per_channel": [
+      100,
+      201,
+      300,
+      0
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0068248510360718,
+      1.6088975667953491,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      100.0,
+      100.5,
+      300.0
+     ],
+     "normalization_denominator_rgb": [
+      14900.0,
+      14899.5,
+      14700.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14900.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 0.09225589,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "linear_four.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "5f07e7585b892ea0d31ebcf9619d631ff881f8972bffdc0d23b850cdef8ef331"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "59c36fdce220338a54193e471f20aa346b6a54dec0a501ff924769f9ace32f70"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     4
+    ],
+    "dtype": "uint16",
+    "sha256": "2f686f93a73ace0d9b27c3c7182488b3a4f117f20d13d717c733fa80b19b8859"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "5f576bbcbbfcf35ad74e584f73535b97b3cdc7320b84549f734d6fbc8fdb90b3"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "7b7825714ab4ecc331bc3d7e6be620b2c30d46d8e503795ac074c7f43da0b7d8"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 15000,
+     "color_desc": "GMCY",
+     "camera_whitebalance": [
+      2.0,
+      1.0,
+      1.6666666269302368,
+      1.1111111640930176
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      15000.0,
+      15000.0,
+      15000.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 15000.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 0.09225589,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "linear_aspect.dng": {
+   "preview": {
+    "shape": [
+     66,
+     120,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "03547d9d923bc394ce5f73aee276371ca6d91ef9e30b78f4fda363e0110fb355"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     120,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "9b175f51e3221d8f489dfef98e39dfa0fcf265c784446d133e0d1b6ba5f6b67c"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     120,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "40423f60b896b116b306a2da644dfb94a656a7798580b42af54089346128ca97"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      120,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "9c1983f45535e1d8d95482d51338680457374e0b3d8c35bc252aa4369cdc3e0b"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      120,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "5abec4c9f5562ee8f9bf5105ef119ebda96dd7d9d53f23e53a523cebf30eedad"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 15000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      15000.0,
+      15000.0,
+      15000.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 15000.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 0.09229798,
+      "pixel_count": 7920
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "monochrome_aspect.dng": {
+   "preview": {
+    "shape": [
+     88,
+     90,
+     1
+    ],
+    "dtype": "uint8",
+    "sha256": "ae49e9dd015c9d11bcf80c566d8ae9737362887ae75fceca03d46b37b7803f84"
+   },
+   "colorchecker": {
+    "shape": [
+     88,
+     90,
+     1
+    ],
+    "dtype": "uint8",
+    "sha256": "261ce749c25db2e18f2c7b9ada9f6a84658dc403e812611d92fdd8819345b6bf"
+   },
+   "strict_rgb16": {
+    "shape": [
+     88,
+     90,
+     1
+    ],
+    "dtype": "uint16",
+    "sha256": "538e650b29c0a32c68421196d4232694bc40395d11d53adfa8842c1090a21e1b"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      88,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "6d24420cd2499f54ae1b32a658ce1ca04d467e6d93761fbf7103f0f4754c579c"
+    },
+    "preview_bgr": {
+     "shape": [
+      88,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "9f20be834e47bb7aa9efa968393571ad16ed92cb4f7187aef78e54766185c2f4"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 15000,
+     "color_desc": "GMCY",
+     "camera_whitebalance": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      14488.0,
+      14488.0,
+      14488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 14488.0,
+     "clipping": {
+      "black_ratio": 0.00151515,
+      "white_ratio": 0.09545455,
+      "pixel_count": 7920
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_16.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "e7550856c01feac0a627a0cd9731b72c61e93e2112fce49083472ed552a241df"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c02f82fc48d8f60d8ee872c7b1794b224f1836b8aae792a24814a3eb5eac1378"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "50258882710d7d39d7aa73c3ebbf446783308c9f15865e94a621ed208b713fd0"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "75c610a4922d1d9c1dbc2038f90ba7a3a90618c476c68f55c0e41b5202137d65"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "10e3ff2bfbe9b7e6d087eba6789c4f2bedd541c3c35af9663d5024b0d614fbc7"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 16383,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      16383.0,
+      16383.0,
+      16383.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 16383.0,
+     "clipping": {
+      "black_ratio": 0.02239057,
+      "white_ratio": 0.0627385,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_32.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6d78f95fb77819842b2b8427d4af46c51a6df9f386bd6c62a1b5d0c5ab2757f5"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "0a99def8b0a1478b183f8edd86fb70acceb293bb6a066fc720e80328a8b986ea"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "ca0a0b7090fac21b5fadf8d3fba4f78a36eb914d33ce47396aac9e049af78f20"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "4b586485a57223a96145079f7874329bc4ea05f7349ad2c823f8c1e92ae46aed"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "6d3fe819578d0f3ac0e9857eaaf48fb61cbdac8c39d94422f1fcc8c665e2cf8a"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 16383,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      16383.0,
+      16383.0,
+      16383.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 16383.0,
+     "clipping": {
+      "black_ratio": 0.02233446,
+      "white_ratio": 0.0627385,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_24.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "80ee94802295e851bf28d1f58ddf248d54478a2bdd0fb2610c5ccedeb284e70b"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "a9fd5b27c8afe46d31d198485733805a9543f559161faf070bc72e306b94bba4"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "3b9f1d9da633dbaafed550a3f43e5bba04a579d117327a204c3387820ba10986"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "1b25ef145d3701de817cf28ce1d8b1d4bcd3e43e8bada4ac6de3642829937a60"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "2e4fc9f836f94504e3b3f948f12386f683ca3ee845caff83bc6af83cccdb9b35"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 16383,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      16383.0,
+      16383.0,
+      16383.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 16383.0,
+     "clipping": {
+      "black_ratio": 0.02239057,
+      "white_ratio": 0.0627385,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_scaled.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "21b9f1826a7d83674741ce8b54165987d150b53b7a0f410f8450c92070b7a29a"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "25c91a6c51c8490a15e311797737781311f5027909d55bff9f8a71ed42261074"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "77d6ae475db6b584759e9601c35b30117292a7f88b15776d6442596dda09e178"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "91fe0f829436b4f2b6810609b8ec17b09268fb43aa008e55c9a82edaf7b09f3f"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "a9b5f5863dc1d563f05935ccf57e7e6f90fd77f4f8c6f562e334ea391a0c84a7"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 20000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      19488.0,
+      19488.0,
+      19488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 19488.0,
+     "clipping": {
+      "black_ratio": 0.02598204,
+      "white_ratio": 0.08243547,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_large.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6e3e74bc17d59662ecea98b086133effe525ed6f554596be1d2954d542353f39"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6086b55b3f9b2ba96447ed9052c94f0104e4a23e32bf120bb5035733d6c0ac8d"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "b561a0eb4ec20d46960d0a9ffb4c85a1e5a6e564156cb905ded488b238cf64de"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "053b9e386fd329ebbd44423527e225fbccd9f72f1f6aea2e77aa32a436b06609"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "1ede2ca7ab1a3517929fde4ede4c64d8442d5353bc3f47e105650578a4e6c558"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      301,
+      301,
+      301,
+      301
+     ],
+     "white_level": 16383,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      301.0,
+      301.0,
+      301.0
+     ],
+     "normalization_denominator_rgb": [
+      16082.0,
+      16082.0,
+      16082.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 16082.0,
+     "clipping": {
+      "black_ratio": 0.02603816,
+      "white_ratio": 0.06262626,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_nan_negative.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "20196ba138fbf15d429838aa9c27e3df4254373a8a44c86acbe51d7213a850a9"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "60d6b54248e7f300b72fb04f4e2174199e6d1db755550135069fcb8e84e17aa9"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "8910d6b77307971770b27756d4cbf814f0fdb376a379d22f28dca5fbcb0903d6"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "0596c3622f0f4f28cc4c6a3c81da77441d1e2a22c00958452c8a3314006ef46b"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "b7091dbe19da864749de8de058ddb679bb2910afe8fa44f7f5d745ec1db3a0d3"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 20000,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      19488.0,
+      19488.0,
+      19488.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 19488.0,
+     "clipping": {
+      "black_ratio": 0.07065095,
+      "white_ratio": 0.0795174,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_infinite.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "a0b36517458c752607a7f381d8d7e4dfa4df1fc21153bacb7380259ee2c438c3"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "f3a90d281894bda3c403023490a8814c12507da0eed00f3a7e1892ec3bdfb603"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "bfb21c157161b94b09dde0d27712c6f6ed8550254952fd48b61769624f9ece14"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 16383,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      16383.0,
+      16383.0,
+      16383.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 16383.0,
+     "clipping": {
+      "black_ratio": 1.0,
+      "white_ratio": 0.0,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_rgb.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "1b27332f307e92c10a0dae8e2451807b4614098e45ab08837d00a7e78cc8e29f"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "f4d39a15dd8100b4622e4263636e94d41ae4b5f81571f5788820ba888ae1138e"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "ba8ac5005c41af22b1de562355d8a4ebdc0771300c2a93799411a852b2b30a53"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "b4d85c0e0fefa27a1696f8b4962f8a8871e57a46c70c3be216c19779e84ba3d2"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "ace54277da7af1cdc91a0c0b8b0d8da82de5a269f2f4a29f46f44be33f54bffa"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90,
+      3
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 16383,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      16383.0,
+      16383.0,
+      16383.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 16383.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 0.09225589,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "float_deflate.dng": {
+   "preview": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6d78f95fb77819842b2b8427d4af46c51a6df9f386bd6c62a1b5d0c5ab2757f5"
+   },
+   "colorchecker": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "0a99def8b0a1478b183f8edd86fb70acceb293bb6a066fc720e80328a8b986ea"
+   },
+   "strict_rgb16": {
+    "shape": [
+     66,
+     90,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "ca0a0b7090fac21b5fadf8d3fba4f78a36eb914d33ce47396aac9e049af78f20"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "4b586485a57223a96145079f7874329bc4ea05f7349ad2c823f8c1e92ae46aed"
+    },
+    "preview_bgr": {
+     "shape": [
+      66,
+      90,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "6d3fe819578d0f3ac0e9857eaaf48fb61cbdac8c39d94422f1fcc8c665e2cf8a"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      90,
+      66
+     ],
+     "raw_shape": [
+      66,
+      90
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 16383,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      16383.0,
+      16383.0,
+      16383.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 16383.0,
+     "clipping": {
+      "black_ratio": 0.02233446,
+      "white_ratio": 0.0627385,
+      "pixel_count": 5940
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "bad_deflate_integer.dng": {
+   "preview": {
+    "error": "LibRawDataError",
+    "message": "b'Corrupted data or unexpected EOF'"
+   },
+   "colorchecker": {
+    "error": "LibRawDataError",
+    "message": "b'Corrupted data or unexpected EOF'"
+   },
+   "strict_rgb16": {
+    "error": "LibRawDataError",
+    "message": "b'Corrupted data or unexpected EOF'"
+   },
+   "strict": {
+    "error": "ValueError",
+    "message": "RAW strict 解码失败：b'Corrupted data or unexpected EOF'"
+   },
+   "image_io_error": {
+    "error": "ValueError",
+    "message": "RAW 图片解码失败：b'Corrupted data or unexpected EOF'"
+   }
+  },
+  "lossy_srgb.dng": {
+   "preview": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "f7781f14b49c0f03aeffacb65398d2033dffa83679ffcd28821e835ed3778ddc"
+   },
+   "colorchecker": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "1fb809f77aa9fa344e865185931c03d7d93f8007ad772bba7f198ef32091d11c"
+   },
+   "strict_rgb16": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "6a4a99948255ac6ca209c4f80aa23ce13bf7e9d9713888b660b746833a1f4dda"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "caa60149e13a359ad49b93ac7ea82d7d5dd0e23b5f97c9979abba3682bd35bcd"
+    },
+    "preview_bgr": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "5bdca2b289070fd4132b9c3d13f1d1dd4ee69bebddefd478a9dc7f07ed031ab6"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      256,
+      48
+     ],
+     "raw_shape": [
+      48,
+      256,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.00520833,
+      "white_ratio": 0.00292969,
+      "pixel_count": 12288
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossy_polynomial.dng": {
+   "preview": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4576f50828a5c35d337fc59b9fc45d2980b4a6a6849cedbcc70c092d3d3ec6de"
+   },
+   "colorchecker": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "ce51295aca4018894a8d428ff10a41acafd2720408ab29d22c3bb24c2cef8c1d"
+   },
+   "strict_rgb16": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "d43ddd0ad32fbc7d4c3731a4247dfdf98da1b1d68e4bb0cfe6d7954ebae47d39"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "7b232c868c932f14162732d563abf5bfadf129f80840e6989869fb4abc2c8208"
+    },
+    "preview_bgr": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "49cc3bc9b679d90287eabbcd05ffc19bd68c95256bd707b299e8c41b0044f0c2"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      256,
+      48
+     ],
+     "raw_shape": [
+      48,
+      256,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.00561523,
+      "white_ratio": 0.00333659,
+      "pixel_count": 12288
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossy_degree_8.dng": {
+   "preview": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "2017ad648504406dd3787456274ad5fa6cedffdfccd7fd9b680395f0960d753b"
+   },
+   "colorchecker": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "52214415aa5f15c98b3197430d89ee7879f3d4d5ca4cd7aae3bdd0276eaa16ab"
+   },
+   "strict_rgb16": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "2fe16bfcc0c10679ef0e6e30dcf1927dc29e1e4c7b0c6d15840d0d50b0213335"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "1eeb14243797254741f9515109585287da392a61012a75589aefc52bfb46e1a5"
+    },
+    "preview_bgr": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "95a9412d7e170319c1ed3883e253072602bc8ccb48ea55635a8d43f2466fc5a3"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      256,
+      48
+     ],
+     "raw_shape": [
+      48,
+      256,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 0.0,
+      "pixel_count": 12288
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossy_negative.dng": {
+   "preview": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "d0b3f3227ca5d69302a0946156b943d8c8e9a38ee785c27577515b55220d42d4"
+   },
+   "colorchecker": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "8e4ba8acca3eff2b81ed30cf7a365120ca5822925b3e6af2f3bfa7ca16a5b195"
+   },
+   "strict_rgb16": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "80aa271b1616e1c4e57574ddee83ceb2aba75a67d2e5e2ec5d55e4e332cfb37c"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "e057cbf12dc2a206aeac40db7d05093922dcbadc26afb4683857edd372787c0b"
+    },
+    "preview_bgr": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "b3609dfefde91afe799666215fe0224c1ea71b149259566bdcb2f6a2dd1ea242"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      256,
+      48
+     ],
+     "raw_shape": [
+      48,
+      256,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.0,
+      "white_ratio": 0.00488281,
+      "pixel_count": 12288
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossy_above_one.dng": {
+   "preview": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "cd4c1b5577d8743945f96a452fbe9dcdc0c35f8bb725cbc66cbe62b1464cb0a2"
+   },
+   "colorchecker": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6875dbeb542f6dd18c049790f9c2fbf27e9e503dd19b3c3da4481d9c683df1c0"
+   },
+   "strict_rgb16": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "3144a77a3a2a31e67273db1cbad8f31c2ca3bd5462567c9869ae3d57a64534b6"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "1449755c717e31184842e187208f1d76ddb388d3fd0b32b4f9b9e2da84d1c45c"
+    },
+    "preview_bgr": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "e470416ff1f1b0ed28775b7c97ebe5648fa6f5acb24d22d715c042e8e04dbf81"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      256,
+      48
+     ],
+     "raw_shape": [
+      48,
+      256,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.00358073,
+      "white_ratio": 0.16341146,
+      "pixel_count": 12288
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossy_pow.dng": {
+   "preview": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "656ddfde78b6355769b745547b23ffec918db802b6be7d5f2ea48c373947ad14"
+   },
+   "colorchecker": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "573bb5b0358e5fb5a3c95778efff710d46f5d1a95208b7f0079fe41e79a0f039"
+   },
+   "strict_rgb16": {
+    "shape": [
+     48,
+     256,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "39ad3252d0bac65a2d7e899c724604857cd96785b0ab9706ad8f46f4a048881f"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "62c683c1071c3d052af2d3210b7f03abc235711596f8c3837e71b29ba8fb8a1f"
+    },
+    "preview_bgr": {
+     "shape": [
+      48,
+      256,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "50a3eaa40bf96731d2f82e7dcf03a5188249b684da81e6f46acbfb2e3000c739"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      256,
+      48
+     ],
+     "raw_shape": [
+      48,
+      256,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.03515625,
+      "white_ratio": 0.0,
+      "pixel_count": 12288
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossy_444.dng": {
+   "preview": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "174c0a255378f159011db1cfbcc76eba9bcb3d3bb362e5c240f963236b4e83b9"
+   },
+   "colorchecker": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "4d1766b3cd34ea04ae46900263bd35d71782530eee267a1dbc76df8579a5b62a"
+   },
+   "strict_rgb16": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "518dd35da432560acf181cc36bfa2486f4842fe4e960b712f6d5a2ad287e3475"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      75,
+      109,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "bdf9c867e71fdeb3744d1eba1078d53313d1f7f101b5e5a2f58a8514b36b3e1b"
+    },
+    "preview_bgr": {
+     "shape": [
+      75,
+      109,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "b4df81442dd2655c6db8a45d5d66989cd7a1e04875092d53d2ffdf487916cbc4"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      109,
+      75
+     ],
+     "raw_shape": [
+      75,
+      109,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.01834862,
+      "white_ratio": 0.04493374,
+      "pixel_count": 8175
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossy_422.dng": {
+   "preview": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "79ad557bd4b024f91b8699a0933856d70db7e180dc1554077fa6c49fd4b16bde"
+   },
+   "colorchecker": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "85ef68c75fb3fd3a2692702a86845c0bd4ef48d64280da6ee6d68149feb69381"
+   },
+   "strict_rgb16": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "839af3cc3154da88bb59510aa9d7e25062a64d8ad60ccfdecdf2a91ed4de5de6"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      75,
+      109,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "8de6b7a667b13c9b353c3c47c4067e7ed81002aa8cd435b35dab5aea53dbe356"
+    },
+    "preview_bgr": {
+     "shape": [
+      75,
+      109,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "7b6496d3b5790aed24d823519f35f41883bd502542834a1f13e98d3c091c7d8a"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      109,
+      75
+     ],
+     "raw_shape": [
+      75,
+      109,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.02988787,
+      "white_ratio": 0.02422018,
+      "pixel_count": 8175
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossy_420.dng": {
+   "preview": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "53198222dddf6a21d1a487e1f0c088d324728f73e3f97e838b506ad7e94456be"
+   },
+   "colorchecker": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "0e9ff0df0a54905434b2260dc6e4f0ae8fc5842961a6d6fd60d4fc6993d7dc6f"
+   },
+   "strict_rgb16": {
+    "shape": [
+     75,
+     109,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "61b1d1777496b3d20a91225ccc1926d0a986b3ff6db9dc810c0d59ad82a89ad7"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      75,
+      109,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "e785c0bf1cbc1b1c8b3d1969acfafe1f84d124abcc1665d2683a8df486cde33b"
+    },
+    "preview_bgr": {
+     "shape": [
+      75,
+      109,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "e1f28cde3c4f1f13e98a7bc64cfd99db087e7733610ea1d437ceff12499fc6da"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      109,
+      75
+     ],
+     "raw_shape": [
+      75,
+      109,
+      4
+     ],
+     "black_level_per_channel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normalization_denominator_rgb": [
+      65535.0,
+      65535.0,
+      65535.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65535.0,
+     "clipping": {
+      "black_ratio": 0.03918451,
+      "white_ratio": 0.01765545,
+      "pixel_count": 8175
+     }
+    }
+   },
+   "image_io_error": null
+  },
+  "lossless_dct.dng": {
+   "preview": {
+    "shape": [
+     64,
+     96,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "c1848e0011a6e31863df54ccd691dfe93a36236932cac7cadd2874e88f3d0dba"
+   },
+   "colorchecker": {
+    "shape": [
+     64,
+     96,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "6820f88ae60767d522d4da57e881b788e0296246a0f9f90ffb0a06dc90382ed7"
+   },
+   "strict_rgb16": {
+    "shape": [
+     64,
+     96,
+     3
+    ],
+    "dtype": "uint16",
+    "sha256": "9800e1af285e86ecf46e52c9d2e4049e6210c09ef09d6bccbfa88782e2c82ef9"
+   },
+   "strict": {
+    "linear_rgb": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "dtype": "float32",
+     "sha256": "925d6509ee13e347cd173637a1bed13db038ce76fd059dd5e95bbcb316f329e0"
+    },
+    "preview_bgr": {
+     "shape": [
+      64,
+      96,
+      3
+     ],
+     "dtype": "uint8",
+     "sha256": "73f8cd2b52fd93f94eedd420cc4a3d3d2da8083364135519373873da0e467f9e"
+    },
+    "metadata": {
+     "file_name": "名字.dng",
+     "decoder": "rawpy/libraw",
+     "rawpy_version": "0.28.0",
+     "parameters": {
+      "use_camera_wb": false,
+      "use_auto_wb": false,
+      "user_wb": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_auto_bright": true,
+      "bright": 1.0,
+      "gamma": [
+       1.0,
+       1.0
+      ],
+      "output_bps": 16,
+      "no_auto_scale": true
+     },
+     "visible_size": [
+      96,
+      64
+     ],
+     "raw_shape": [
+      64,
+      96
+     ],
+     "black_level_per_channel": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "white_level": 65535,
+     "color_desc": "RGBG",
+     "camera_whitebalance": [
+      2.0833334922790527,
+      1.0,
+      1.5873016119003296,
+      0.0
+     ],
+     "strict_notes": [
+      "linear camera RGB postprocess",
+      "auto bright disabled",
+      "gamma set to linear",
+      "no sharpening or aesthetic enhancement"
+     ],
+     "normalization_black_level_rgb": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "normalization_denominator_rgb": [
+      65023.0,
+      65023.0,
+      65023.0
+     ],
+     "normalization_black_subtracted_by_decoder": true,
+     "normalization_denominator": 65023.0,
+     "clipping": {
+      "black_ratio": 0.18142361,
+      "white_ratio": 0.0,
+      "pixel_count": 6144
+     }
+    }
+   },
+   "image_io_error": null
+  }
+ },
+ "repeated": {
+  "bayer_gbrg_large.dng": [
+   {
+    "shape": [
+     530,
+     700,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "f834827ded88a29d305792013f9d82db53ff5d94237d72046b82ba245038a2dc"
+   },
+   {
+    "shape": [
+     530,
+     700,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "f834827ded88a29d305792013f9d82db53ff5d94237d72046b82ba245038a2dc"
+   }
+  ],
+  "cfa_xtrans.dng": [
+   {
+    "shape": [
+     514,
+     520,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "7d1037541b2df2614cf2be302b3eaa68c17f489dfb01d71fe2d63ac66d2987b8"
+   },
+   {
+    "shape": [
+     514,
+     520,
+     3
+    ],
+    "dtype": "uint8",
+    "sha256": "7d1037541b2df2614cf2be302b3eaa68c17f489dfb01d71fe2d63ac66d2987b8"
+   }
+  ]
+ }
+}

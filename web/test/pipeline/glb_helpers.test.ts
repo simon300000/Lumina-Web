@@ -8,7 +8,8 @@
 //    so colours with equal counts depend on NumPy's order, and equal distances use the first kept colour.
 // 2. The requested kernel is level E. The browser has no LUMINA_GLB_KERNEL, so it always requests
 //    "rasterio_manifold3d" and cannot force v2. Cache keys use the requested kernel, not the one used.
-// 3. Not tested yet, because GEOS and trimesh are not in main. kernels.json is the reference for:
+// 3. Tested in glb_scene.test.ts ("kernel meshes", and the warnings of the first scene). kernels.json is the
+//    reference for:
 //    - The kernel that is used: always shapely_v1, as in a standard installation without rasterio.
 //    - Warnings ("fallback" in kernels.json): the same two texts and fields, in the same order, each once
 //      per process, however many colours there are. Level E. The run with "v1" has no warnings.
@@ -17,7 +18,6 @@
 //      triangles need not be the same.
 //    - "default" is what this reference environment does, because it has rasterio: it uses v2. It only
 //      documents that and must never be used as the expected result.
-//    Until those tests exist and pass, S11 is not complete.
 // The fallback reference was first made with an entry in sys.modules, which changed the error text. Before
 // it was committed, and before there was any TypeScript code, it was replaced by the error that Python
 // raises when rasterio is not installed. Only those two texts changed.

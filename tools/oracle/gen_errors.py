@@ -29,7 +29,7 @@ CLASSES: dict[str, type[BaseException]] = {
     for item in (
         ValueError, TypeError, SyntaxError, AttributeError, LookupError, KeyError, IndexError, ArithmeticError,
         OverflowError, RuntimeError, NotImplementedError, RecursionError, MemoryError, EOFError, ImportError,
-        ModuleNotFoundError, OSError, FileNotFoundError, FileExistsError, NotADirectoryError, PermissionError,
+        ModuleNotFoundError, OSError, FileNotFoundError, FileExistsError, NotADirectoryError, IsADirectoryError, PermissionError,
         TimeoutError, UnicodeError, UnicodeDecodeError, UnicodeEncodeError, json.JSONDecodeError,
         decimal.InvalidOperation, zipfile.BadZipFile, zipfile.LargeZipFile, ZeroDivisionError, NameError,
         UnboundLocalError, SystemError, UserWarning, ET.ParseError, np.linalg.LinAlgError,
