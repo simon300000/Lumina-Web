@@ -4,9 +4,16 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Shared input checks of S01 (raster) and P01 (preview).
-// Not ported: the material-archive branch (it needs material_lut_provider and material_lut_synthesis, which have
-// no port) and svg_uses_partial_opacity (only for SVGs in vector mode, whose branch is not ported either). Both
-// throw NotPortedError.
+// Not ported: svg_uses_partial_opacity (only for SVGs in vector mode); it throws NotPortedError.
+import type { Logger } from "../../api/structured_logging";
+import { FileNotFoundError, PyTypeError, ValueError } from "../../engine/errors";
+import { formatFixed, pyBool, pyFloatValue, pyInt, pyRepr, pyStr } from "../../lib/py_builtins";
+import { ALLOWED_GRID_RESOLUTIONS, DEFAULT_GRID_RESOLUTION } from "../material_cache";
+import type { MaterialParams } from "../material_color_solver";
+import { loadMaterials } from "../material_lut_provider";
+import {
+  buildMaterialPreviewColors, buildMaterialSlotNames, inferMaterialArchiveBaseChannelIdx,
+} from "../material_lut_synthesis";
 import { NotPortedError } from "./not_ported";
 
 export const VECTOR_NATIVE_REQUIRES_SVG_DETAIL =
@@ -40,11 +47,97 @@ export function resolveLutPathOrError(ctx: Record<string, any>, errorPrefix: str
   return [null, "[ERROR] Invalid LUT file format"];
 }
 
-/** `_apply_material_archive_branch`. */
-export function applyMaterialArchiveBranch(): never {
-  throw new NotPortedError(
-    "The material archive is not ported yet: it needs material_lut_provider and material_lut_synthesis",
+/**
+ * `_apply_material_archive_branch`: the shared `material_source == "material_archive"` block of S01 and P01.
+ * Updates ctx in place and returns "validated", or writes ctx.error and returns "error". `log` is the caller's
+ * logger and `eventPrefix` is "s01" or "p01".
+ */
+export async function applyMaterialArchiveBranch(
+  ctx: Record<string, any>,
+  { log, eventPrefix, defaultLayerCount = 5, defaultLayerHeightMm = 0.08 }: {
+    log: Logger; eventPrefix: string; defaultLayerCount?: number; defaultLayerHeightMm?: number;
+  },
+): Promise<"error" | "validated"> {
+  const selectedMaterials = (pyBool(ctx.selected_materials) ? ctx.selected_materials : []) as string[];
+  if (!pyBool(selectedMaterials)) {
+    ctx.error = "[ERROR] No materials selected for material-archive mode";
+    return "error";
+  }
+
+  let materials: readonly MaterialParams[];
+  try {
+    materials = await loadMaterials(selectedMaterials, pyBool(ctx.materials_dir) ? { materialsDir: ctx.materials_dir } : {});
+  } catch (error) {
+    if (error instanceof FileNotFoundError || error instanceof ValueError) {
+      ctx.error = `[ERROR] Failed to load materials: ${pyStr(error)}`;
+      return "error";
+    }
+    throw error;
+  }
+
+  const slotNames = buildMaterialSlotNames(materials);
+  const previewColors = buildMaterialPreviewColors(materials);
+  const baseChannelIdx = inferMaterialArchiveBaseChannelIdx(selectedMaterials, slotNames, previewColors);
+  const colorConf = {
+    name: "Material",
+    slots: slotNames,
+    preview: previewColors,
+    map: Object.fromEntries(slotNames.map((name, index) => [name, index])),
+  };
+  const fixedMaterialLayerCount = Number(pyInt(pyBool(ctx.material_layer_count) ? ctx.material_layer_count : defaultLayerCount));
+  const materialLayerCount = pyBool(ctx.material_dynamic_layer_count_enabled ?? false)
+    ? Number(pyInt(pyBool(ctx.material_max_layer_count) ? ctx.material_max_layer_count : 10))
+    : fixedMaterialLayerCount;
+  const materialLayerHeight = pyFloatValue(pyBool(ctx.material_layer_height_mm) ? ctx.material_layer_height_mm : defaultLayerHeightMm);
+
+  ctx.actual_lut_path = "__material_archive__";
+  ctx.color_conf = colorConf;
+  ctx.slot_names = slotNames;
+  ctx.material_types = Object.fromEntries(slotNames.map((name, index) => [name, materials[index]!.material_type]));
+  ctx.preview_colors = previewColors;
+  ctx.color_layers = materialLayerCount;
+  ctx.layer_height_mm = materialLayerHeight;
+  ctx.material_base_channel_idx = baseChannelIdx;
+  ctx._material_params = materials;
+  ctx.material_source = "material_archive";
+
+  // Normalise the opt-in exhaustive-cache grid_resolution: None or an unsupported value falls back to the default.
+  const requestedGrid = ctx.material_grid_resolution ?? null;
+  let resolvedGrid: number;
+  if (requestedGrid === null) {
+    resolvedGrid = DEFAULT_GRID_RESOLUTION;
+  } else {
+    let requestedGridInt: number | null;
+    try {
+      requestedGridInt = Number(pyInt(requestedGrid));
+    } catch (error) {
+      if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+      requestedGridInt = null;
+    }
+    if (requestedGridInt !== null && ALLOWED_GRID_RESOLUTIONS.includes(requestedGridInt)) {
+      resolvedGrid = requestedGridInt;
+    } else {
+      log.warning(
+        "material_archive mode: ignoring unsupported " +
+        `material_grid_resolution=${pyRepr(requestedGrid)}, falling back to default=${DEFAULT_GRID_RESOLUTION}`,
+      );
+      resolvedGrid = DEFAULT_GRID_RESOLUTION;
+    }
+  }
+  ctx.grid_resolution = resolvedGrid;
+
+  log.debug(
+    `material_archive mode: ${materials.length} materials, ${materialLayerCount} layers, ` +
+    `${formatFixed(materialLayerHeight, 2)} mm/layer, grid=${resolvedGrid}`,
+    {
+      event: `${eventPrefix}_material_archive_validated`,
+      count: materials.length,
+      layer_count: materialLayerCount,
+      layer_height_mm: materialLayerHeight,
+      grid_resolution: resolvedGrid,
+    },
   );
+  return "validated";
 }
 
 /** `is_five_color_extended_mode` of svg_opacity.py. */

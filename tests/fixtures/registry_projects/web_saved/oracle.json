@@ -1,0 +1,2121 @@
+{
+ "generator": "gen_registry_projects_web.py",
+ "source": "upstream ec3df716 reading web_saved/*.lum (made by web/test/registry_projects_web_saved_gen.test.ts)",
+ "cases": [
+  {
+   "name": "single_stage",
+   "kind": "single-stage",
+   "lum_sha256": "1805911655ede86c448a649ac408df585e206f56e44e3dc8d314d74cd158a0e8",
+   "read": {
+    "project_id": "web-saved-single_stage",
+    "revision_id": "web-saved-single_stage-r2",
+    "name": "Web saved single_stage",
+    "workflow_kinds": [
+     "single-stage"
+    ],
+    "entry_document_id": "single-stage.main",
+    "created_at": "2026-12-02T00:00:00+00:00",
+    "modified_at": "2026-12-02T00:00:01+00:00",
+    "required_capabilities": [],
+    "documents": [
+     {
+      "document_id": "single-stage.main",
+      "kind": "single-stage",
+      "schema_version": 2,
+      "payload": {
+       "checkpoint": "single-stage.0",
+       "colorchecker": {},
+       "luts": {},
+       "settings": null,
+       "state": {
+        "layerHeightMm": 0.04,
+        "previewScale": 1,
+        "selectedColor": [
+         0,
+         255,
+         255
+        ],
+        "thicknessMm": 1
+       },
+       "template": null
+      },
+      "payload_types": {
+       "/state/layerHeightMm": "float",
+       "/state/previewScale": "int",
+       "/state/selectedColor/0": "int",
+       "/state/selectedColor/1": "int",
+       "/state/selectedColor/2": "int",
+       "/state/thicknessMm": "int"
+      },
+      "resource_refs": [
+       "single-stage.0"
+      ],
+      "required_capabilities": [
+       "workflow.single-stage-v2"
+      ],
+      "canonical_same_as_member": true,
+      "member_sha256": "a079c3cbe760a89ea7ce88bed869a08e2c0e50cd3ae63b52dfa56e8bc640daaf",
+      "float_payload_sha256": "9df6a45e109d5d69bd18a1f82ead600d9cca81b6bb696d595c91378a6750c8b4",
+      "float_payload_compare": {
+       "types": [
+        {
+         "path": "/state/previewScale",
+         "original": "float",
+         "web": "int",
+         "value": 1.0
+        },
+        {
+         "path": "/state/thicknessMm",
+         "original": "float",
+         "web": "int",
+         "value": 1.0
+        }
+       ],
+       "values": []
+      }
+     }
+    ],
+    "assets": [
+     {
+      "asset_id": "single-stage.0",
+      "sha256": "592150992ed4c0e9321754e88f627f6556e7590e4182185cd4b041e086cba32a",
+      "byte_size": 1360,
+      "media_type": "application/zip",
+      "filename": "checkpoint.zip",
+      "role": "resource",
+      "member_sha256": "592150992ed4c0e9321754e88f627f6556e7590e4182185cd4b041e086cba32a"
+     }
+    ],
+    "manifest": {
+     "containerVersion": 1,
+     "createdAt": "2026-12-02T00:00:00+00:00",
+     "degradedFields": [],
+     "documents": [
+      {
+       "documentId": "single-stage.main",
+       "kind": "single-stage",
+       "path": "documents/single-stage.main.json",
+       "schemaVersion": 2
+      }
+     ],
+     "entryDocumentId": "single-stage.main",
+     "format": "lumina-project",
+     "modifiedAt": "2026-12-02T00:00:01+00:00",
+     "name": "Web saved single_stage",
+     "projectId": "web-saved-single_stage",
+     "requiredCapabilities": [],
+     "resources": [
+      {
+       "assetId": "single-stage.0",
+       "byteSize": 1360,
+       "filename": "checkpoint.zip",
+       "mediaType": "application/zip",
+       "path": "resources/592150992ed4c0e9321754e88f627f6556e7590e4182185cd4b041e086cba32a",
+       "role": "resource",
+       "sha256": "592150992ed4c0e9321754e88f627f6556e7590e4182185cd4b041e086cba32a"
+      }
+     ],
+     "revisionId": "web-saved-single_stage-r2",
+     "schemaVersion": 1,
+     "thumbnail": null,
+     "warnings": [],
+     "workflowKinds": [
+      "single-stage"
+     ]
+    },
+    "manifest_canonical": true
+   },
+   "checkpoint": {
+    "members": [
+     "checkpoint.json",
+     "single_stage_stage_json_path.json",
+     "stage_a_params_path.json"
+    ],
+    "same_members": true,
+    "same_file_bytes": true,
+    "web_text_sha256": "dec90a010c2e2fc8477da074ca22cedc92eed4c06b0f2c005b3d79170166a9da",
+    "original_text_sha256": "d9db478e689ce7b07d7166bd84616ccea98f0fa718609f9490a68abc302f237d",
+    "web_fields_types": {
+     "/single_stage_dataset_summary/substrate_count": "int",
+     "/single_stage_dataset_summary/color_count": "int",
+     "/single_stage_dataset_summary/dataset_count": "int",
+     "/single_stage_dataset_summary/image_count": "int",
+     "/single_stage_dataset_summary/datasets/0/layer_height_mm": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/0": "int",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/1": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/2": "int",
+     "/single_stage_dataset_summary/datasets/0/exposure": "int",
+     "/stage_a_fit_summary/substrate_count": "int",
+     "/stage_a_fit_summary/channel_count": "int",
+     "/stage_a_fit_summary/overall_validation/mean_delta_e": "int",
+     "/stage_a_fit_summary/overall_validation/max_delta_e": "int",
+     "/stage_a_fit_summary/overall_validation/rmse_linear": "float",
+     "/stage_a_fit_summary/orientation_ranking/delta_e_gap": "int",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/0": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/1": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/2": "int",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/0": "int",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/1": "int",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/2": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/0": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/1": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/2": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/0": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/1": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/2": "int",
+     "/gradient_card_stage_a_params/parameters/layer_height_mm": "float",
+     "/gradient_card_stage_a_params/meta/scale": "int",
+     "/gradient_card_stage_a_params/meta/angle_deg": "int",
+     "/gradient_card_fit_summary/overall_validation/mean_delta_e": "int",
+     "/gradient_card_fit_summary/overall_validation/max_delta_e": "int",
+     "/gradient_card_fit_summary/overall_validation/rmse_linear": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/0": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/1": "int",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/2": "float",
+     "/gradient_card_fit_summary/orientation_ranking/delta_e_gap": "int",
+     "/gradient_card_material_summary/sample_count": "int",
+     "/gradient_card_material_summary/per_substrate_sample_count": "int",
+     "/gradient_card_material_summary/grid_rows": "int",
+     "/gradient_card_material_summary/grid_cols": "int",
+     "/gradient_card_material_summary/layer_height_mm": "float",
+     "/gradient_card_material_summary/warp_width_px": "int",
+     "/gradient_card_material_summary/warp_height_px": "int",
+     "/gradient_card_material_summary/thickness_layers/0": "int",
+     "/gradient_card_material_summary/thickness_layers/1": "int",
+     "/gradient_card_material_summary/white_zero_rgb/0": "int",
+     "/gradient_card_material_summary/white_zero_rgb/1": "int",
+     "/gradient_card_material_summary/white_zero_rgb/2": "int",
+     "/gradient_card_material_summary/black_zero_rgb/0": "int",
+     "/gradient_card_material_summary/black_zero_rgb/1": "int",
+     "/gradient_card_material_summary/black_zero_rgb/2": "int",
+     "/gradient_card_material_summary/estimated_rgb/0": "int",
+     "/gradient_card_material_summary/estimated_rgb/1": "int",
+     "/gradient_card_material_summary/estimated_rgb/2": "int",
+     "/gradient_card_material_summary/estimated_k/0": "int",
+     "/gradient_card_material_summary/estimated_k/1": "int",
+     "/gradient_card_material_summary/estimated_k/2": "int",
+     "/gradient_card_material_summary/fit_samples/thickness_mm/0": "int",
+     "/gradient_card_material_summary/fit_samples/thickness_mm/1": "int",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/0": "int",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/1": "int",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/2": "int",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/0": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/1": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/2": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/0": "int",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/1": "int",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/2": "int",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/0": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/1": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/2": "float",
+     "/gradient_card_source_summary/exposure_scale": "int",
+     "/gradient_card_source_summary/white_balance/0": "int",
+     "/gradient_card_source_summary/white_balance/1": "int",
+     "/gradient_card_source_summary/white_balance/2": "int"
+    },
+    "original_fields_types": {
+     "/gradient_card_source_summary/exposure_scale": "float",
+     "/gradient_card_source_summary/white_balance/0": "float",
+     "/gradient_card_source_summary/white_balance/1": "float",
+     "/gradient_card_source_summary/white_balance/2": "float",
+     "/stage_a_fit_summary/substrate_count": "int",
+     "/stage_a_fit_summary/channel_count": "int",
+     "/stage_a_fit_summary/overall_validation/mean_delta_e": "float",
+     "/stage_a_fit_summary/overall_validation/max_delta_e": "float",
+     "/stage_a_fit_summary/overall_validation/rmse_linear": "float",
+     "/stage_a_fit_summary/orientation_ranking/delta_e_gap": "float",
+     "/gradient_card_fit_summary/overall_validation/mean_delta_e": "float",
+     "/gradient_card_fit_summary/overall_validation/max_delta_e": "float",
+     "/gradient_card_fit_summary/overall_validation/rmse_linear": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/0": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/1": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/2": "float",
+     "/gradient_card_fit_summary/orientation_ranking/delta_e_gap": "float",
+     "/single_stage_dataset_summary/substrate_count": "int",
+     "/single_stage_dataset_summary/color_count": "int",
+     "/single_stage_dataset_summary/dataset_count": "int",
+     "/single_stage_dataset_summary/image_count": "int",
+     "/single_stage_dataset_summary/datasets/0/layer_height_mm": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/0": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/1": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/2": "float",
+     "/single_stage_dataset_summary/datasets/0/exposure": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/0": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/1": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/2": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/0": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/1": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/2": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/0": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/1": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/2": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/0": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/1": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/2": "float",
+     "/gradient_card_stage_a_params/parameters/layer_height_mm": "float",
+     "/gradient_card_stage_a_params/meta/scale": "float",
+     "/gradient_card_stage_a_params/meta/angle_deg": "float",
+     "/gradient_card_material_summary/sample_count": "int",
+     "/gradient_card_material_summary/per_substrate_sample_count": "int",
+     "/gradient_card_material_summary/grid_rows": "int",
+     "/gradient_card_material_summary/grid_cols": "int",
+     "/gradient_card_material_summary/layer_height_mm": "float",
+     "/gradient_card_material_summary/warp_width_px": "int",
+     "/gradient_card_material_summary/warp_height_px": "int",
+     "/gradient_card_material_summary/thickness_layers/0": "int",
+     "/gradient_card_material_summary/thickness_layers/1": "int",
+     "/gradient_card_material_summary/white_zero_rgb/0": "int",
+     "/gradient_card_material_summary/white_zero_rgb/1": "int",
+     "/gradient_card_material_summary/white_zero_rgb/2": "int",
+     "/gradient_card_material_summary/black_zero_rgb/0": "int",
+     "/gradient_card_material_summary/black_zero_rgb/1": "int",
+     "/gradient_card_material_summary/black_zero_rgb/2": "int",
+     "/gradient_card_material_summary/estimated_rgb/0": "int",
+     "/gradient_card_material_summary/estimated_rgb/1": "int",
+     "/gradient_card_material_summary/estimated_rgb/2": "int",
+     "/gradient_card_material_summary/estimated_k/0": "float",
+     "/gradient_card_material_summary/estimated_k/1": "float",
+     "/gradient_card_material_summary/estimated_k/2": "float",
+     "/gradient_card_material_summary/fit_samples/thickness_mm/0": "float",
+     "/gradient_card_material_summary/fit_samples/thickness_mm/1": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/0": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/1": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/2": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/0": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/1": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/2": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/0": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/1": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/2": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/0": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/1": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/2": "float"
+    },
+    "compare": {
+     "types": [
+      {
+       "path": "/fields/gradient_card_source_summary/exposure_scale",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_source_summary/white_balance/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_source_summary/white_balance/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_source_summary/white_balance/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/stage_a_fit_summary/overall_validation/mean_delta_e",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/stage_a_fit_summary/overall_validation/max_delta_e",
+       "original": "float",
+       "web": "int",
+       "value": 2.0
+      },
+      {
+       "path": "/fields/stage_a_fit_summary/orientation_ranking/delta_e_gap",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_fit_summary/overall_validation/mean_delta_e",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_fit_summary/overall_validation/max_delta_e",
+       "original": "float",
+       "web": "int",
+       "value": 3.0
+      },
+      {
+       "path": "/fields/gradient_card_fit_summary/overall_validation/channel_rmse/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_fit_summary/orientation_ranking/delta_e_gap",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/single_stage_dataset_summary/datasets/0/thickness_mm/0",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/fields/single_stage_dataset_summary/datasets/0/thickness_mm/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/single_stage_dataset_summary/datasets/0/exposure",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/channels/0/E/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/channels/0/k/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/channels/0/k/1",
+       "original": "float",
+       "web": "int",
+       "value": 2.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/channels/0/k/2",
+       "original": "float",
+       "web": "int",
+       "value": 3.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/substrates/0/C0/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/substrates/0/C0/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/substrates/0/C0/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/substrates/1/C0/0",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/substrates/1/C0/1",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/parameters/substrates/1/C0/2",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/meta/scale",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_stage_a_params/meta/angle_deg",
+       "original": "float",
+       "web": "int",
+       "value": 90.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/estimated_k/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/estimated_k/1",
+       "original": "float",
+       "web": "int",
+       "value": 2.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/estimated_k/2",
+       "original": "float",
+       "web": "int",
+       "value": 3.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/fit_samples/thickness_mm/0",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/fit_samples/thickness_mm/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/fit_samples/white_linear/0/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/fit_samples/white_linear/0/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/fit_samples/white_linear/0/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/fit_samples/black_linear/0/0",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/fit_samples/black_linear/0/1",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/fields/gradient_card_material_summary/fit_samples/black_linear/0/2",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      }
+     ],
+     "values": []
+    }
+   },
+   "session": {
+    "web": {
+     "single_stage_dataset_summary": {
+      "substrate_count": 2,
+      "color_count": 1,
+      "dataset_count": 2,
+      "image_count": 2,
+      "substrates": [
+       "white",
+       "black"
+      ],
+      "coverage": [
+       {
+        "substrate_id": "white",
+        "colors": [
+         "Cyan"
+        ]
+       },
+       {
+        "substrate_id": "black",
+        "colors": [
+         "Cyan"
+        ]
+       }
+      ],
+      "datasets": [
+       {
+        "substrate_id": "white",
+        "layer_height_mm": 0.04,
+        "thickness_mm": [
+         0,
+         0.04,
+         1
+        ],
+        "exposure": 1
+       }
+      ]
+     },
+     "single_stage_warnings": [
+      "Low contrast on the black substrate"
+     ],
+     "stage_a_fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 6,
+      "substrates": [
+       "white",
+       "black"
+      ],
+      "colors": [
+       "Cyan"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 1,
+       "max_delta_e": 2,
+       "rmse_linear": 0.5
+      },
+      "warnings": [],
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": 1,
+       "top_candidates": []
+      }
+     },
+     "gradient_card_stage_a_params": {
+      "version": "stage_a/v1",
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "Cyan",
+         "E": [
+          0.2,
+          0.4,
+          1
+         ],
+         "k": [
+          1,
+          2,
+          3
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          1,
+          1,
+          1
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0,
+          0,
+          0
+         ]
+        }
+       ],
+       "layer_height_mm": 0.04
+      },
+      "meta": {
+       "scale": 1,
+       "angle_deg": 90,
+       "image_source": "manual"
+      }
+     },
+     "gradient_card_fit_summary": {
+      "overall_validation": {
+       "mean_delta_e": 1,
+       "max_delta_e": 3,
+       "rmse_linear": 0.5,
+       "channel_rmse": [
+        0.5,
+        1,
+        0.25
+       ]
+      },
+      "warnings": [],
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": 1,
+       "top_candidates": []
+      }
+     },
+     "gradient_card_material_summary": {
+      "sample_count": 4,
+      "per_substrate_sample_count": 2,
+      "grid_rows": 1,
+      "grid_cols": 2,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 8,
+      "warp_height_px": 8,
+      "thickness_layers": [
+       0,
+       25
+      ],
+      "sample_boxes": [],
+      "white_zero_rgb": [
+       255,
+       255,
+       255
+      ],
+      "black_zero_rgb": [
+       0,
+       0,
+       0
+      ],
+      "estimated_rgb": [
+       128,
+       130,
+       132
+      ],
+      "estimated_k": [
+       1,
+       2,
+       3
+      ],
+      "fit_samples": {
+       "thickness_mm": [
+        0,
+        1
+       ],
+       "white_linear": [
+        [
+         1,
+         1,
+         1
+        ],
+        [
+         0.5,
+         0.25,
+         0.125
+        ]
+       ],
+       "black_linear": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         0.125,
+         0.0625
+        ]
+       ]
+      }
+     },
+     "gradient_card_source_summary": {
+      "image_source": "manual",
+      "exposure_scale": 1,
+      "white_balance": [
+       1,
+       1,
+       1
+      ]
+     },
+     "single_stage_stage_json_path": "<root>/single_stage_stage_json_path.json",
+     "stage_a_params_path": "<root>/stage_a_params_path.json"
+    },
+    "web_types": {
+     "/single_stage_dataset_summary/substrate_count": "int",
+     "/single_stage_dataset_summary/color_count": "int",
+     "/single_stage_dataset_summary/dataset_count": "int",
+     "/single_stage_dataset_summary/image_count": "int",
+     "/single_stage_dataset_summary/datasets/0/layer_height_mm": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/0": "int",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/1": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/2": "int",
+     "/single_stage_dataset_summary/datasets/0/exposure": "int",
+     "/stage_a_fit_summary/substrate_count": "int",
+     "/stage_a_fit_summary/channel_count": "int",
+     "/stage_a_fit_summary/overall_validation/mean_delta_e": "int",
+     "/stage_a_fit_summary/overall_validation/max_delta_e": "int",
+     "/stage_a_fit_summary/overall_validation/rmse_linear": "float",
+     "/stage_a_fit_summary/orientation_ranking/delta_e_gap": "int",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/0": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/1": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/2": "int",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/0": "int",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/1": "int",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/2": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/0": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/1": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/2": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/0": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/1": "int",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/2": "int",
+     "/gradient_card_stage_a_params/parameters/layer_height_mm": "float",
+     "/gradient_card_stage_a_params/meta/scale": "int",
+     "/gradient_card_stage_a_params/meta/angle_deg": "int",
+     "/gradient_card_fit_summary/overall_validation/mean_delta_e": "int",
+     "/gradient_card_fit_summary/overall_validation/max_delta_e": "int",
+     "/gradient_card_fit_summary/overall_validation/rmse_linear": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/0": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/1": "int",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/2": "float",
+     "/gradient_card_fit_summary/orientation_ranking/delta_e_gap": "int",
+     "/gradient_card_material_summary/sample_count": "int",
+     "/gradient_card_material_summary/per_substrate_sample_count": "int",
+     "/gradient_card_material_summary/grid_rows": "int",
+     "/gradient_card_material_summary/grid_cols": "int",
+     "/gradient_card_material_summary/layer_height_mm": "float",
+     "/gradient_card_material_summary/warp_width_px": "int",
+     "/gradient_card_material_summary/warp_height_px": "int",
+     "/gradient_card_material_summary/thickness_layers/0": "int",
+     "/gradient_card_material_summary/thickness_layers/1": "int",
+     "/gradient_card_material_summary/white_zero_rgb/0": "int",
+     "/gradient_card_material_summary/white_zero_rgb/1": "int",
+     "/gradient_card_material_summary/white_zero_rgb/2": "int",
+     "/gradient_card_material_summary/black_zero_rgb/0": "int",
+     "/gradient_card_material_summary/black_zero_rgb/1": "int",
+     "/gradient_card_material_summary/black_zero_rgb/2": "int",
+     "/gradient_card_material_summary/estimated_rgb/0": "int",
+     "/gradient_card_material_summary/estimated_rgb/1": "int",
+     "/gradient_card_material_summary/estimated_rgb/2": "int",
+     "/gradient_card_material_summary/estimated_k/0": "int",
+     "/gradient_card_material_summary/estimated_k/1": "int",
+     "/gradient_card_material_summary/estimated_k/2": "int",
+     "/gradient_card_material_summary/fit_samples/thickness_mm/0": "int",
+     "/gradient_card_material_summary/fit_samples/thickness_mm/1": "int",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/0": "int",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/1": "int",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/2": "int",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/0": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/1": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/2": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/0": "int",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/1": "int",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/2": "int",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/0": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/1": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/2": "float",
+     "/gradient_card_source_summary/exposure_scale": "int",
+     "/gradient_card_source_summary/white_balance/0": "int",
+     "/gradient_card_source_summary/white_balance/1": "int",
+     "/gradient_card_source_summary/white_balance/2": "int"
+    },
+    "original_types": {
+     "/gradient_card_source_summary/exposure_scale": "float",
+     "/gradient_card_source_summary/white_balance/0": "float",
+     "/gradient_card_source_summary/white_balance/1": "float",
+     "/gradient_card_source_summary/white_balance/2": "float",
+     "/stage_a_fit_summary/substrate_count": "int",
+     "/stage_a_fit_summary/channel_count": "int",
+     "/stage_a_fit_summary/overall_validation/mean_delta_e": "float",
+     "/stage_a_fit_summary/overall_validation/max_delta_e": "float",
+     "/stage_a_fit_summary/overall_validation/rmse_linear": "float",
+     "/stage_a_fit_summary/orientation_ranking/delta_e_gap": "float",
+     "/gradient_card_fit_summary/overall_validation/mean_delta_e": "float",
+     "/gradient_card_fit_summary/overall_validation/max_delta_e": "float",
+     "/gradient_card_fit_summary/overall_validation/rmse_linear": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/0": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/1": "float",
+     "/gradient_card_fit_summary/overall_validation/channel_rmse/2": "float",
+     "/gradient_card_fit_summary/orientation_ranking/delta_e_gap": "float",
+     "/single_stage_dataset_summary/substrate_count": "int",
+     "/single_stage_dataset_summary/color_count": "int",
+     "/single_stage_dataset_summary/dataset_count": "int",
+     "/single_stage_dataset_summary/image_count": "int",
+     "/single_stage_dataset_summary/datasets/0/layer_height_mm": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/0": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/1": "float",
+     "/single_stage_dataset_summary/datasets/0/thickness_mm/2": "float",
+     "/single_stage_dataset_summary/datasets/0/exposure": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/0": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/1": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/E/2": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/0": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/1": "float",
+     "/gradient_card_stage_a_params/parameters/channels/0/k/2": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/0": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/1": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/0/C0/2": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/0": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/1": "float",
+     "/gradient_card_stage_a_params/parameters/substrates/1/C0/2": "float",
+     "/gradient_card_stage_a_params/parameters/layer_height_mm": "float",
+     "/gradient_card_stage_a_params/meta/scale": "float",
+     "/gradient_card_stage_a_params/meta/angle_deg": "float",
+     "/gradient_card_material_summary/sample_count": "int",
+     "/gradient_card_material_summary/per_substrate_sample_count": "int",
+     "/gradient_card_material_summary/grid_rows": "int",
+     "/gradient_card_material_summary/grid_cols": "int",
+     "/gradient_card_material_summary/layer_height_mm": "float",
+     "/gradient_card_material_summary/warp_width_px": "int",
+     "/gradient_card_material_summary/warp_height_px": "int",
+     "/gradient_card_material_summary/thickness_layers/0": "int",
+     "/gradient_card_material_summary/thickness_layers/1": "int",
+     "/gradient_card_material_summary/white_zero_rgb/0": "int",
+     "/gradient_card_material_summary/white_zero_rgb/1": "int",
+     "/gradient_card_material_summary/white_zero_rgb/2": "int",
+     "/gradient_card_material_summary/black_zero_rgb/0": "int",
+     "/gradient_card_material_summary/black_zero_rgb/1": "int",
+     "/gradient_card_material_summary/black_zero_rgb/2": "int",
+     "/gradient_card_material_summary/estimated_rgb/0": "int",
+     "/gradient_card_material_summary/estimated_rgb/1": "int",
+     "/gradient_card_material_summary/estimated_rgb/2": "int",
+     "/gradient_card_material_summary/estimated_k/0": "float",
+     "/gradient_card_material_summary/estimated_k/1": "float",
+     "/gradient_card_material_summary/estimated_k/2": "float",
+     "/gradient_card_material_summary/fit_samples/thickness_mm/0": "float",
+     "/gradient_card_material_summary/fit_samples/thickness_mm/1": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/0": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/1": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/0/2": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/0": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/1": "float",
+     "/gradient_card_material_summary/fit_samples/white_linear/1/2": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/0": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/1": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/0/2": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/0": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/1": "float",
+     "/gradient_card_material_summary/fit_samples/black_linear/1/2": "float"
+    },
+    "compare": {
+     "types": [
+      {
+       "path": "/gradient_card_source_summary/exposure_scale",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_source_summary/white_balance/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_source_summary/white_balance/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_source_summary/white_balance/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/stage_a_fit_summary/overall_validation/mean_delta_e",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/stage_a_fit_summary/overall_validation/max_delta_e",
+       "original": "float",
+       "web": "int",
+       "value": 2.0
+      },
+      {
+       "path": "/stage_a_fit_summary/orientation_ranking/delta_e_gap",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_fit_summary/overall_validation/mean_delta_e",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_fit_summary/overall_validation/max_delta_e",
+       "original": "float",
+       "web": "int",
+       "value": 3.0
+      },
+      {
+       "path": "/gradient_card_fit_summary/overall_validation/channel_rmse/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_fit_summary/orientation_ranking/delta_e_gap",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/single_stage_dataset_summary/datasets/0/thickness_mm/0",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/single_stage_dataset_summary/datasets/0/thickness_mm/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/single_stage_dataset_summary/datasets/0/exposure",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/channels/0/E/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/channels/0/k/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/channels/0/k/1",
+       "original": "float",
+       "web": "int",
+       "value": 2.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/channels/0/k/2",
+       "original": "float",
+       "web": "int",
+       "value": 3.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/substrates/0/C0/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/substrates/0/C0/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/substrates/0/C0/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/substrates/1/C0/0",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/substrates/1/C0/1",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/parameters/substrates/1/C0/2",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/meta/scale",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_stage_a_params/meta/angle_deg",
+       "original": "float",
+       "web": "int",
+       "value": 90.0
+      },
+      {
+       "path": "/gradient_card_material_summary/estimated_k/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_material_summary/estimated_k/1",
+       "original": "float",
+       "web": "int",
+       "value": 2.0
+      },
+      {
+       "path": "/gradient_card_material_summary/estimated_k/2",
+       "original": "float",
+       "web": "int",
+       "value": 3.0
+      },
+      {
+       "path": "/gradient_card_material_summary/fit_samples/thickness_mm/0",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/gradient_card_material_summary/fit_samples/thickness_mm/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_material_summary/fit_samples/white_linear/0/0",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_material_summary/fit_samples/white_linear/0/1",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_material_summary/fit_samples/white_linear/0/2",
+       "original": "float",
+       "web": "int",
+       "value": 1.0
+      },
+      {
+       "path": "/gradient_card_material_summary/fit_samples/black_linear/0/0",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/gradient_card_material_summary/fit_samples/black_linear/0/1",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      },
+      {
+       "path": "/gradient_card_material_summary/fit_samples/black_linear/0/2",
+       "original": "float",
+       "web": "int",
+       "value": 0.0
+      }
+     ],
+     "values": []
+    },
+    "web_files": {
+     "single_stage_stage_json_path": "6e897efc11a56d533753418ec3beeed7ffd856fadc5f1bdb7185dba8054b1501",
+     "stage_a_params_path": "2bc2d3bfb634d6804b2c5ba17aa54d2db2e82c9ce6520ef08cc025e10250aa2b"
+    },
+    "same_files": true
+   },
+   "downstream": {
+    "save_material": {
+     "web": {
+      "first_material_json": "{\n  \"schema_version\": \"1.1\",\n  \"kind\": \"lumina_stage_a_material\",\n  \"material_name\": \"Cyan Test\",\n  \"brand\": null,\n  \"material_profile_id\": \"profile_00000000000000000000000000000001\",\n  \"created_at\": \"2026-12-02T00:00:00+00:00\",\n  \"updated_at\": \"2026-12-02T00:00:00+00:00\",\n  \"stage_a_params_file\": \"stage_A_parameters.json\",\n  \"fit_summary\": {\n    \"overall_validation\": {\n      \"mean_delta_e\": 0.0,\n      \"max_delta_e\": 0.0,\n      \"rmse_linear\": 1.5672771868592073e-09,\n      \"channel_rmse\": [\n        8.207394576532066e-15,\n        2.6633233583312593e-10,\n        2.7015070660966704e-09\n      ],\n      \"best_run_mean_delta_e\": 1.0,\n      \"verification_count\": 1,\n      \"aggregation_method\": \"refit_combined_samples\",\n      \"selected_run_count\": 1,\n      \"selection_strategy\": \"bias_filter_v1\"\n    },\n    \"warnings\": [],\n    \"orientation_ranking\": {\n      \"orientation_reliable\": true,\n      \"delta_e_gap\": 1,\n      \"top_candidates\": []\n    },\n    \"colors\": [\n      \"Cyan Test\"\n    ]\n  },\n  \"material_summary\": {\n    \"sample_count\": 4,\n    \"per_substrate_sample_count\": 2,\n    \"grid_rows\": 1,\n    \"grid_cols\": 2,\n    \"layer_height_mm\": 0.04,\n    \"warp_width_px\": 8,\n    \"warp_height_px\": 8,\n    \"thickness_layers\": [\n      0,\n      25\n    ],\n    \"sample_boxes\": [],\n    \"white_zero_rgb\": [\n      255,\n      255,\n      255\n    ],\n    \"black_zero_rgb\": [\n      0,\n      0,\n      0\n    ],\n    \"estimated_rgb\": [\n      156,\n      106,\n      73\n    ],\n    \"estimated_k\": [\n      1.386294,\n      2.079442,\n      2.772589\n    ],\n    \"verification_count\": 1,\n    \"aggregation_method\": \"refit_combined_samples\",\n    \"selected_run_count\": 1\n  },\n  \"source\": {\n    \"image_source\": \"manual\",\n    \"exposure_scale\": 1,\n    \"white_balance\": [\n      1,\n      1,\n      1\n    ]\n  },\n  \"verification_count\": 1,\n  \"verification_runs\": [\n    {\n      \"captured_at\": \"2026-12-02T00:00:00+00:00\",\n      \"params\": {\n        \"E\": [\n          0.2,\n          0.4,\n          1.0\n        ],\n        \"k\": [\n          1.0,\n          2.0,\n          3.0\n        ],\n        \"white_C0\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"black_C0\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"fit_summary\": {\n        \"overall_validation\": {\n          \"mean_delta_e\": 1,\n          \"max_delta_e\": 3,\n          \"rmse_linear\": 0.5,\n          \"channel_rmse\": [\n            0.5,\n            1,\n            0.25\n          ]\n        },\n        \"warnings\": [],\n        \"orientation_ranking\": {\n          \"orientation_reliable\": true,\n          \"delta_e_gap\": 1,\n          \"top_candidates\": []\n        }\n      },\n      \"material_summary\": {\n        \"sample_count\": 4,\n        \"per_substrate_sample_count\": 2,\n        \"grid_rows\": 1,\n        \"grid_cols\": 2,\n        \"layer_height_mm\": 0.04,\n        \"warp_width_px\": 8,\n        \"warp_height_px\": 8,\n        \"thickness_layers\": [\n          0,\n          25\n        ],\n        \"sample_boxes\": [],\n        \"white_zero_rgb\": [\n          255,\n          255,\n          255\n        ],\n        \"black_zero_rgb\": [\n          0,\n          0,\n          0\n        ],\n        \"estimated_rgb\": [\n          128,\n          130,\n          132\n        ],\n        \"estimated_k\": [\n          1,\n          2,\n          3\n        ],\n        \"fit_samples\": {\n          \"thickness_mm\": [\n            0,\n            1\n          ],\n          \"white_linear\": [\n            [\n              1,\n              1,\n              1\n            ],\n            [\n              0.5,\n              0.25,\n              0.125\n            ]\n          ],\n          \"black_linear\": [\n            [\n              0,\n              0,\n              0\n            ],\n            [\n              0.25,\n              0.125,\n              0.0625\n            ]\n          ]\n        }\n      },\n      \"source\": {\n        \"image_source\": \"manual\",\n        \"exposure_scale\": 1,\n        \"white_balance\": [\n          1,\n          1,\n          1\n        ]\n      },\n      \"samples\": {\n        \"schema_version\": \"1.0\",\n        \"thickness_mm\": [\n          0.0,\n          1.0\n        ],\n        \"white_linear\": [\n          [\n            1.0,\n            1.0,\n            1.0\n          ],\n          [\n            0.5,\n            0.25,\n            0.125\n          ]\n        ],\n        \"black_linear\": [\n          [\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.25,\n            0.125,\n            0.0625\n          ]\n        ]\n      }\n    }\n  ],\n  \"aggregation\": {\n    \"method\": \"refit_combined_samples\",\n    \"aggregated_at\": \"2026-12-02T00:00:00+00:00\",\n    \"image_source\": null,\n    \"selection\": {\n      \"selected_indices\": [\n        0\n      ],\n      \"excluded_runs\": [],\n      \"selection_strategy\": \"bias_filter_v1\",\n      \"run_scores\": [\n        {\n          \"index\": 0,\n          \"is_fresh\": true,\n          \"bias_flag_count\": 1,\n          \"bias_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"structural_flag_count\": 1,\n          \"structural_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"white_c0_avg\": 1.0,\n          \"image_source\": \"manual\",\n          \"cross_val_rmse\": null\n        }\n      ],\n      \"fresh_index\": 0\n    }\n  }\n}",
+      "material_json": "{\n  \"schema_version\": \"1.1\",\n  \"kind\": \"lumina_stage_a_material\",\n  \"material_name\": \"Cyan Test\",\n  \"brand\": null,\n  \"material_profile_id\": \"profile_00000000000000000000000000000001\",\n  \"created_at\": \"2026-12-02T00:00:00+00:00\",\n  \"updated_at\": \"2026-12-02T00:00:00+00:00\",\n  \"stage_a_params_file\": \"stage_A_parameters.json\",\n  \"fit_summary\": {\n    \"overall_validation\": {\n      \"mean_delta_e\": 0.0,\n      \"max_delta_e\": 0.0,\n      \"rmse_linear\": 1.5376706131770563e-10,\n      \"channel_rmse\": [\n        8.207394576532066e-15,\n        2.6633236260623023e-10,\n        2.6703474716024767e-16\n      ],\n      \"best_run_mean_delta_e\": 1.0,\n      \"verification_count\": 2,\n      \"aggregation_method\": \"refit_combined_samples\",\n      \"selected_run_count\": 2,\n      \"selection_strategy\": \"bias_filter_v1\"\n    },\n    \"warnings\": [],\n    \"orientation_ranking\": {\n      \"orientation_reliable\": true,\n      \"delta_e_gap\": 1,\n      \"top_candidates\": []\n    },\n    \"colors\": [\n      \"Cyan Test\"\n    ]\n  },\n  \"material_summary\": {\n    \"sample_count\": 4,\n    \"per_substrate_sample_count\": 2,\n    \"grid_rows\": 1,\n    \"grid_cols\": 2,\n    \"layer_height_mm\": 0.04,\n    \"warp_width_px\": 8,\n    \"warp_height_px\": 8,\n    \"thickness_layers\": [\n      0,\n      25\n    ],\n    \"sample_boxes\": [],\n    \"white_zero_rgb\": [\n      255,\n      255,\n      255\n    ],\n    \"black_zero_rgb\": [\n      0,\n      0,\n      0\n    ],\n    \"estimated_rgb\": [\n      156,\n      106,\n      73\n    ],\n    \"estimated_k\": [\n      1.386294,\n      2.079442,\n      2.772589\n    ],\n    \"verification_count\": 2,\n    \"aggregation_method\": \"refit_combined_samples\",\n    \"selected_run_count\": 2\n  },\n  \"source\": {\n    \"image_source\": \"manual\",\n    \"exposure_scale\": 1,\n    \"white_balance\": [\n      1,\n      1,\n      1\n    ]\n  },\n  \"verification_count\": 2,\n  \"verification_runs\": [\n    {\n      \"captured_at\": \"2026-12-02T00:00:00+00:00\",\n      \"params\": {\n        \"E\": [\n          0.2,\n          0.4,\n          1.0\n        ],\n        \"k\": [\n          1.0,\n          2.0,\n          3.0\n        ],\n        \"white_C0\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"black_C0\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"fit_summary\": {\n        \"overall_validation\": {\n          \"mean_delta_e\": 1,\n          \"max_delta_e\": 3,\n          \"rmse_linear\": 0.5,\n          \"channel_rmse\": [\n            0.5,\n            1,\n            0.25\n          ]\n        },\n        \"warnings\": [],\n        \"orientation_ranking\": {\n          \"orientation_reliable\": true,\n          \"delta_e_gap\": 1,\n          \"top_candidates\": []\n        }\n      },\n      \"material_summary\": {\n        \"sample_count\": 4,\n        \"per_substrate_sample_count\": 2,\n        \"grid_rows\": 1,\n        \"grid_cols\": 2,\n        \"layer_height_mm\": 0.04,\n        \"warp_width_px\": 8,\n        \"warp_height_px\": 8,\n        \"thickness_layers\": [\n          0,\n          25\n        ],\n        \"sample_boxes\": [],\n        \"white_zero_rgb\": [\n          255,\n          255,\n          255\n        ],\n        \"black_zero_rgb\": [\n          0,\n          0,\n          0\n        ],\n        \"estimated_rgb\": [\n          128,\n          130,\n          132\n        ],\n        \"estimated_k\": [\n          1,\n          2,\n          3\n        ],\n        \"fit_samples\": {\n          \"thickness_mm\": [\n            0,\n            1\n          ],\n          \"white_linear\": [\n            [\n              1,\n              1,\n              1\n            ],\n            [\n              0.5,\n              0.25,\n              0.125\n            ]\n          ],\n          \"black_linear\": [\n            [\n              0,\n              0,\n              0\n            ],\n            [\n              0.25,\n              0.125,\n              0.0625\n            ]\n          ]\n        }\n      },\n      \"source\": {\n        \"image_source\": \"manual\",\n        \"exposure_scale\": 1,\n        \"white_balance\": [\n          1,\n          1,\n          1\n        ]\n      },\n      \"samples\": {\n        \"schema_version\": \"1.0\",\n        \"thickness_mm\": [\n          0.0,\n          1.0\n        ],\n        \"white_linear\": [\n          [\n            1.0,\n            1.0,\n            1.0\n          ],\n          [\n            0.5,\n            0.25,\n            0.125\n          ]\n        ],\n        \"black_linear\": [\n          [\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.25,\n            0.125,\n            0.0625\n          ]\n        ]\n      }\n    },\n    {\n      \"captured_at\": \"2026-12-02T00:00:00+00:00\",\n      \"params\": {\n        \"E\": [\n          0.2,\n          0.4,\n          1.0\n        ],\n        \"k\": [\n          1.0,\n          2.0,\n          3.0\n        ],\n        \"white_C0\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"black_C0\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"fit_summary\": {\n        \"overall_validation\": {\n          \"mean_delta_e\": 1,\n          \"max_delta_e\": 3,\n          \"rmse_linear\": 0.5,\n          \"channel_rmse\": [\n            0.5,\n            1,\n            0.25\n          ]\n        },\n        \"warnings\": [],\n        \"orientation_ranking\": {\n          \"orientation_reliable\": true,\n          \"delta_e_gap\": 1,\n          \"top_candidates\": []\n        }\n      },\n      \"material_summary\": {\n        \"sample_count\": 4,\n        \"per_substrate_sample_count\": 2,\n        \"grid_rows\": 1,\n        \"grid_cols\": 2,\n        \"layer_height_mm\": 0.04,\n        \"warp_width_px\": 8,\n        \"warp_height_px\": 8,\n        \"thickness_layers\": [\n          0,\n          25\n        ],\n        \"sample_boxes\": [],\n        \"white_zero_rgb\": [\n          255,\n          255,\n          255\n        ],\n        \"black_zero_rgb\": [\n          0,\n          0,\n          0\n        ],\n        \"estimated_rgb\": [\n          128,\n          130,\n          132\n        ],\n        \"estimated_k\": [\n          1,\n          2,\n          3\n        ],\n        \"fit_samples\": {\n          \"thickness_mm\": [\n            0,\n            1\n          ],\n          \"white_linear\": [\n            [\n              1,\n              1,\n              1\n            ],\n            [\n              0.5,\n              0.25,\n              0.125\n            ]\n          ],\n          \"black_linear\": [\n            [\n              0,\n              0,\n              0\n            ],\n            [\n              0.25,\n              0.125,\n              0.0625\n            ]\n          ]\n        }\n      },\n      \"source\": {\n        \"image_source\": \"manual\",\n        \"exposure_scale\": 1,\n        \"white_balance\": [\n          1,\n          1,\n          1\n        ]\n      },\n      \"samples\": {\n        \"schema_version\": \"1.0\",\n        \"thickness_mm\": [\n          0.0,\n          1.0\n        ],\n        \"white_linear\": [\n          [\n            1.0,\n            1.0,\n            1.0\n          ],\n          [\n            0.5,\n            0.25,\n            0.125\n          ]\n        ],\n        \"black_linear\": [\n          [\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.25,\n            0.125,\n            0.0625\n          ]\n        ]\n      }\n    }\n  ],\n  \"aggregation\": {\n    \"method\": \"refit_combined_samples\",\n    \"aggregated_at\": \"2026-12-02T00:00:00+00:00\",\n    \"image_source\": null,\n    \"selection\": {\n      \"selected_indices\": [\n        0,\n        1\n      ],\n      \"excluded_runs\": [],\n      \"selection_strategy\": \"bias_filter_v1\",\n      \"run_scores\": [\n        {\n          \"index\": 0,\n          \"is_fresh\": false,\n          \"bias_flag_count\": 1,\n          \"bias_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"structural_flag_count\": 1,\n          \"structural_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"white_c0_avg\": 1.0,\n          \"image_source\": \"manual\",\n          \"cross_val_rmse\": null\n        },\n        {\n          \"index\": 1,\n          \"is_fresh\": true,\n          \"bias_flag_count\": 1,\n          \"bias_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"structural_flag_count\": 1,\n          \"structural_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"white_c0_avg\": 1.0,\n          \"image_source\": \"manual\",\n          \"cross_val_rmse\": null\n        }\n      ],\n      \"fresh_index\": 1\n    }\n  }\n}",
+      "stage_a_parameters_json": "{\n  \"version\": \"stage_a/v1\",\n  \"parameters\": {\n    \"channels\": [\n      {\n        \"color_name\": \"Cyan Test\",\n        \"E\": [\n          0.333333,\n          0.142857,\n          0.066667\n        ],\n        \"k\": [\n          1.386294,\n          2.079442,\n          2.772589\n        ]\n      }\n    ],\n    \"substrates\": [\n      {\n        \"substrate_id\": \"white\",\n        \"C0\": [\n          1.0,\n          1.0,\n          1.0\n        ]\n      },\n      {\n        \"substrate_id\": \"black\",\n        \"C0\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      }\n    ],\n    \"layer_height_mm\": 0.04\n  },\n  \"meta\": {\n    \"scale\": 1,\n    \"angle_deg\": 90,\n    \"image_source\": \"manual\",\n    \"generated_at\": \"2026-12-02T00:00:00+00:00\",\n    \"warnings\": [],\n    \"verification_count\": 2,\n    \"aggregation_method\": \"refit_combined_samples\",\n    \"selection\": {\n      \"selected_indices\": [\n        0,\n        1\n      ],\n      \"excluded_runs\": [],\n      \"selection_strategy\": \"bias_filter_v1\",\n      \"run_scores\": [\n        {\n          \"index\": 0,\n          \"is_fresh\": false,\n          \"bias_flag_count\": 1,\n          \"bias_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"structural_flag_count\": 1,\n          \"structural_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"white_c0_avg\": 1.0,\n          \"image_source\": \"manual\",\n          \"cross_val_rmse\": null\n        },\n        {\n          \"index\": 1,\n          \"is_fresh\": true,\n          \"bias_flag_count\": 1,\n          \"bias_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"structural_flag_count\": 1,\n          \"structural_flags\": [\n            \"c0_white_avg_gt_0_95\"\n          ],\n          \"white_c0_avg\": 1.0,\n          \"image_source\": \"manual\",\n          \"cross_val_rmse\": null\n        }\n      ],\n      \"fresh_index\": 1\n    }\n  },\n  \"fitted_substrates\": {\n    \"white\": {\n      \"C0\": [\n        1.0,\n        1.0,\n        1.0\n      ]\n    },\n    \"black\": {\n      \"C0\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    }\n  },\n  \"validation\": {\n    \"overall\": {\n      \"mean_delta_e\": 0.0,\n      \"max_delta_e\": 0.0,\n      \"rmse_linear\": 1.5376706131770563e-10,\n      \"channel_rmse\": [\n        8.207394576532066e-15,\n        2.6633236260623023e-10,\n        2.6703474716024767e-16\n      ],\n      \"best_run_mean_delta_e\": 1.0,\n      \"verification_count\": 2,\n      \"aggregation_method\": \"refit_combined_samples\",\n      \"selected_run_count\": 2,\n      \"selection_strategy\": \"bias_filter_v1\"\n    }\n  }\n}",
+      "response_summary": {
+       "material_name": "Cyan Test",
+       "directory_name": "Cyan Test",
+       "brand": null,
+       "material_type": null,
+       "material_type_source": null,
+       "material_product_id": null,
+       "material_profile_id": "profile_00000000000000000000000000000001",
+       "contributor_name": null,
+       "archive_path": "<root>/materials/Cyan Test/material.json",
+       "stage_a_params_path": "<root>/materials/Cyan Test/stage_A_parameters.json",
+       "verification_count": 2,
+       "created_at": "2026-12-02T00:00:00+00:00",
+       "updated_at": "2026-12-02T00:00:00+00:00",
+       "aggregation_method": "refit_combined_samples",
+       "aggregation_selection": {
+        "selected_indices": [
+         0,
+         1
+        ],
+        "excluded_runs": [],
+        "selection_strategy": "bias_filter_v1",
+        "run_scores": [
+         {
+          "index": 0,
+          "is_fresh": false,
+          "bias_flag_count": 1,
+          "bias_flags": [
+           "c0_white_avg_gt_0_95"
+          ],
+          "structural_flag_count": 1,
+          "structural_flags": [
+           "c0_white_avg_gt_0_95"
+          ],
+          "white_c0_avg": 1.0,
+          "image_source": "manual",
+          "cross_val_rmse": null
+         },
+         {
+          "index": 1,
+          "is_fresh": true,
+          "bias_flag_count": 1,
+          "bias_flags": [
+           "c0_white_avg_gt_0_95"
+          ],
+          "structural_flag_count": 1,
+          "structural_flags": [
+           "c0_white_avg_gt_0_95"
+          ],
+          "white_c0_avg": 1.0,
+          "image_source": "manual",
+          "cross_val_rmse": null
+         }
+        ],
+        "fresh_index": 1
+       },
+       "usage_total": 0,
+       "usage_by_color_mode": {},
+       "usage_last_used_at": null,
+       "usage_last_used_color_mode": null
+      },
+      "loaded": [
+       {
+        "name": "Cyan Test",
+        "directory_name": "Cyan Test",
+        "material_type": null,
+        "E": {
+         "dtype": "float64",
+         "shape": [
+          3
+         ],
+         "values": [
+          0.333333,
+          0.142857,
+          0.066667
+         ]
+        },
+        "k": {
+         "dtype": "float64",
+         "shape": [
+          3
+         ],
+         "values": [
+          1.386294,
+          2.079442,
+          2.772589
+         ]
+        },
+        "C0_white": {
+         "dtype": "float64",
+         "shape": [
+          3
+         ],
+         "values": [
+          1.0,
+          1.0,
+          1.0
+         ]
+        },
+        "estimated_rgb": {
+         "dtype": "uint8",
+         "shape": [
+          3
+         ],
+         "values": [
+          156,
+          106,
+          73
+         ]
+        }
+       }
+      ]
+     },
+     "first_material_json_compare": {
+      "types": [
+       {
+        "path": "/fit_summary/orientation_ranking/delta_e_gap",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/source/exposure_scale",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/source/white_balance/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/source/white_balance/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/source/white_balance/2",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/fit_summary/overall_validation/mean_delta_e",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/fit_summary/overall_validation/max_delta_e",
+        "original": "float",
+        "web": "int",
+        "value": 3.0
+       },
+       {
+        "path": "/verification_runs/0/fit_summary/overall_validation/channel_rmse/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/fit_summary/orientation_ranking/delta_e_gap",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/estimated_k/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/estimated_k/1",
+        "original": "float",
+        "web": "int",
+        "value": 2.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/estimated_k/2",
+        "original": "float",
+        "web": "int",
+        "value": 3.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/thickness_mm/0",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/thickness_mm/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/white_linear/0/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/white_linear/0/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/white_linear/0/2",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/black_linear/0/0",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/black_linear/0/1",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/black_linear/0/2",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/0/source/exposure_scale",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/source/white_balance/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/source/white_balance/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/source/white_balance/2",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       }
+      ],
+      "values": []
+     },
+     "material_json_same_text": false,
+     "stage_a_parameters_json_same_text": false,
+     "material_json_compare": {
+      "types": [
+       {
+        "path": "/fit_summary/orientation_ranking/delta_e_gap",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/source/exposure_scale",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/source/white_balance/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/source/white_balance/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/source/white_balance/2",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/fit_summary/overall_validation/mean_delta_e",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/fit_summary/overall_validation/max_delta_e",
+        "original": "float",
+        "web": "int",
+        "value": 3.0
+       },
+       {
+        "path": "/verification_runs/0/fit_summary/overall_validation/channel_rmse/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/fit_summary/orientation_ranking/delta_e_gap",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/estimated_k/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/estimated_k/1",
+        "original": "float",
+        "web": "int",
+        "value": 2.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/estimated_k/2",
+        "original": "float",
+        "web": "int",
+        "value": 3.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/thickness_mm/0",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/thickness_mm/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/white_linear/0/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/white_linear/0/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/white_linear/0/2",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/black_linear/0/0",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/black_linear/0/1",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/0/material_summary/fit_samples/black_linear/0/2",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/0/source/exposure_scale",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/source/white_balance/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/source/white_balance/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/0/source/white_balance/2",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/fit_summary/overall_validation/mean_delta_e",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/fit_summary/overall_validation/max_delta_e",
+        "original": "float",
+        "web": "int",
+        "value": 3.0
+       },
+       {
+        "path": "/verification_runs/1/fit_summary/overall_validation/channel_rmse/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/fit_summary/orientation_ranking/delta_e_gap",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/estimated_k/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/estimated_k/1",
+        "original": "float",
+        "web": "int",
+        "value": 2.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/estimated_k/2",
+        "original": "float",
+        "web": "int",
+        "value": 3.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/fit_samples/thickness_mm/0",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/fit_samples/thickness_mm/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/fit_samples/white_linear/0/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/fit_samples/white_linear/0/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/fit_samples/white_linear/0/2",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/fit_samples/black_linear/0/0",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/fit_samples/black_linear/0/1",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/1/material_summary/fit_samples/black_linear/0/2",
+        "original": "float",
+        "web": "int",
+        "value": 0.0
+       },
+       {
+        "path": "/verification_runs/1/source/exposure_scale",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/source/white_balance/0",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/source/white_balance/1",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/verification_runs/1/source/white_balance/2",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       }
+      ],
+      "values": []
+     },
+     "stage_a_parameters_compare": {
+      "types": [
+       {
+        "path": "/meta/scale",
+        "original": "float",
+        "web": "int",
+        "value": 1.0
+       },
+       {
+        "path": "/meta/angle_deg",
+        "original": "float",
+        "web": "int",
+        "value": 90.0
+       }
+      ],
+      "values": []
+     },
+     "response_compare": {
+      "types": [],
+      "values": []
+     },
+     "loaded_same": true
+    }
+   }
+  },
+  {
+   "name": "extractor",
+   "kind": "extractor",
+   "lum_sha256": "881f7e4492e55e8f343039527ee5b8b6ce64920b347d955d8a8a0f39b59ffd3c",
+   "read": {
+    "project_id": "web-saved-extractor",
+    "revision_id": "web-saved-extractor-r2",
+    "name": "Web saved extractor",
+    "workflow_kinds": [
+     "extractor"
+    ],
+    "entry_document_id": "extractor.main",
+    "created_at": "2026-12-02T00:00:00+00:00",
+    "modified_at": "2026-12-02T00:00:01+00:00",
+    "required_capabilities": [],
+    "documents": [
+     {
+      "document_id": "extractor.main",
+      "kind": "extractor",
+      "schema_version": 2,
+      "payload": {
+       "checkpoint": "extractor.0",
+       "colorchecker": {},
+       "luts": {
+        "My LUT": "extractor.1"
+       },
+       "settings": null,
+       "state": {
+        "corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          100,
+          0
+         ],
+         [
+          100,
+          100
+         ],
+         [
+          0,
+          100
+         ]
+        ],
+        "offset_x": 0.5,
+        "page": "Page 1",
+        "zoom": 1
+       },
+       "template": null
+      },
+      "payload_types": {
+       "/state/corner_points/0/0": "int",
+       "/state/corner_points/0/1": "int",
+       "/state/corner_points/1/0": "int",
+       "/state/corner_points/1/1": "int",
+       "/state/corner_points/2/0": "int",
+       "/state/corner_points/2/1": "int",
+       "/state/corner_points/3/0": "int",
+       "/state/corner_points/3/1": "int",
+       "/state/offset_x": "float",
+       "/state/zoom": "int"
+      },
+      "resource_refs": [
+       "extractor.0",
+       "extractor.1"
+      ],
+      "required_capabilities": [
+       "workflow.extractor-v2"
+      ],
+      "canonical_same_as_member": true,
+      "member_sha256": "edbbdd26b311c12df1295455383d1f0a142483516ab035a2bbb51129d9c8d140",
+      "float_payload_sha256": "d07cc44e86dfa294190991cac246a1d3ac92454fd76ca17b623a7b86970588d0",
+      "float_payload_compare": {
+       "types": [
+        {
+         "path": "/state/zoom",
+         "original": "float",
+         "web": "int",
+         "value": 1.0
+        },
+        {
+         "path": "/state/corner_points/0/0",
+         "original": "float",
+         "web": "int",
+         "value": 0.0
+        },
+        {
+         "path": "/state/corner_points/0/1",
+         "original": "float",
+         "web": "int",
+         "value": 0.0
+        },
+        {
+         "path": "/state/corner_points/1/0",
+         "original": "float",
+         "web": "int",
+         "value": 100.0
+        },
+        {
+         "path": "/state/corner_points/1/1",
+         "original": "float",
+         "web": "int",
+         "value": 0.0
+        },
+        {
+         "path": "/state/corner_points/2/0",
+         "original": "float",
+         "web": "int",
+         "value": 100.0
+        },
+        {
+         "path": "/state/corner_points/2/1",
+         "original": "float",
+         "web": "int",
+         "value": 100.0
+        },
+        {
+         "path": "/state/corner_points/3/0",
+         "original": "float",
+         "web": "int",
+         "value": 0.0
+        },
+        {
+         "path": "/state/corner_points/3/1",
+         "original": "float",
+         "web": "int",
+         "value": 100.0
+        }
+       ],
+       "values": []
+      }
+     }
+    ],
+    "assets": [
+     {
+      "asset_id": "extractor.0",
+      "sha256": "ecd6a14e20b2da3299b98f2012309ae4ca97f57a231a1913e7be81628d62a592",
+      "byte_size": 1589,
+      "media_type": "application/zip",
+      "filename": "checkpoint.zip",
+      "role": "resource",
+      "member_sha256": "ecd6a14e20b2da3299b98f2012309ae4ca97f57a231a1913e7be81628d62a592"
+     },
+     {
+      "asset_id": "extractor.1",
+      "sha256": "6b917b2dad73f071706dd7d18184c407f98b1c6e0b63cceee224e340adad9590",
+      "byte_size": 961,
+      "media_type": "application/zip",
+      "filename": "source.lut.zip",
+      "role": "resource",
+      "member_sha256": "6b917b2dad73f071706dd7d18184c407f98b1c6e0b63cceee224e340adad9590"
+     }
+    ],
+    "manifest": {
+     "containerVersion": 1,
+     "createdAt": "2026-12-02T00:00:00+00:00",
+     "degradedFields": [],
+     "documents": [
+      {
+       "documentId": "extractor.main",
+       "kind": "extractor",
+       "path": "documents/extractor.main.json",
+       "schemaVersion": 2
+      }
+     ],
+     "entryDocumentId": "extractor.main",
+     "format": "lumina-project",
+     "modifiedAt": "2026-12-02T00:00:01+00:00",
+     "name": "Web saved extractor",
+     "projectId": "web-saved-extractor",
+     "requiredCapabilities": [],
+     "resources": [
+      {
+       "assetId": "extractor.0",
+       "byteSize": 1589,
+       "filename": "checkpoint.zip",
+       "mediaType": "application/zip",
+       "path": "resources/ecd6a14e20b2da3299b98f2012309ae4ca97f57a231a1913e7be81628d62a592",
+       "role": "resource",
+       "sha256": "ecd6a14e20b2da3299b98f2012309ae4ca97f57a231a1913e7be81628d62a592"
+      },
+      {
+       "assetId": "extractor.1",
+       "byteSize": 961,
+       "filename": "source.lut.zip",
+       "mediaType": "application/zip",
+       "path": "resources/6b917b2dad73f071706dd7d18184c407f98b1c6e0b63cceee224e340adad9590",
+       "role": "resource",
+       "sha256": "6b917b2dad73f071706dd7d18184c407f98b1c6e0b63cceee224e340adad9590"
+      }
+     ],
+     "revisionId": "web-saved-extractor-r2",
+     "schemaVersion": 1,
+     "thumbnail": null,
+     "warnings": [],
+     "workflowKinds": [
+      "extractor"
+     ]
+    },
+    "manifest_canonical": true
+   },
+   "checkpoint": {
+    "members": [
+     "checkpoint.json",
+     "lut_path.json",
+     "pages/temp_5c_ext_page_1.json"
+    ],
+    "same_members": true,
+    "same_file_bytes": true,
+    "web_text_sha256": "3670d415c2a1659331fc24b8985782fe5dd83613fb1c156f88f7160b9c853f80",
+    "original_text_sha256": "123aadcd9e3b02a58afc9d9f7a5b2f36eedf11989560e25a33104f6813cba7d3",
+    "web_fields_types": {
+     "/lut_metadata/nozzle_diameter_mm": "float",
+     "/lut_metadata/scale": "float",
+     "/lut_metadata/white_point/0": "float",
+     "/lut_metadata/white_point/1": "float",
+     "/lut_metadata/white_point/2": "float",
+     "/lut_metadata/print/angle_deg": "float",
+     "/lut_metadata/print/thickness_mm": "float",
+     "/lut_metadata/print/passes": "int",
+     "/lut_metadata/max_color_layers": "int",
+     "/lut_metadata/layer_height_mm": "float",
+     "/lut_metadata/line_width_mm": "float",
+     "/lut_metadata/base_layers": "int",
+     "/lut_metadata/base_channel_idx": "int"
+    },
+    "original_fields_types": {
+     "/lut_metadata/nozzle_diameter_mm": "float",
+     "/lut_metadata/scale": "float",
+     "/lut_metadata/white_point/0": "float",
+     "/lut_metadata/white_point/1": "float",
+     "/lut_metadata/white_point/2": "float",
+     "/lut_metadata/print/angle_deg": "float",
+     "/lut_metadata/print/thickness_mm": "float",
+     "/lut_metadata/print/passes": "int",
+     "/lut_metadata/max_color_layers": "int",
+     "/lut_metadata/layer_height_mm": "float",
+     "/lut_metadata/line_width_mm": "float",
+     "/lut_metadata/base_layers": "int",
+     "/lut_metadata/base_channel_idx": "int"
+    },
+    "compare": {
+     "types": [],
+     "values": []
+    }
+   },
+   "session": {
+    "web": {
+     "color_mode": "5-Color Extended",
+     "page": "Page 1",
+     "eight_color_full_export": false,
+     "lut_metadata": {
+      "lut_metadata": {
+       "nozzle_diameter_mm": 0.4,
+       "scale": 1.0,
+       "white_point": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "print": {
+        "angle_deg": 90.0,
+        "thickness_mm": 1.0,
+        "passes": 2
+       },
+       "palette": {
+        "White": {
+         "material": "PLA Basic",
+         "hex_color": "#FFFFFF"
+        },
+        "Cyan": {
+         "material": "PLA Basic",
+         "hex_color": "#00FFFF",
+         "color_name": "Cyan"
+        }
+       },
+       "manufacturer": "Bambu Lab",
+       "type": "PLA",
+       "max_color_layers": 5,
+       "layer_height_mm": 0.08,
+       "line_width_mm": 0.42,
+       "base_layers": 10,
+       "base_channel_idx": 0,
+       "layer_order": "Top2Bottom",
+       "color_mode": "5-Color Extended"
+      }
+     },
+     "project_extractor_merged": false,
+     "lut_path": "<root>/pages/temp_5c_ext_page_1.json",
+     "project_extractor_pages_dir": "<root>/pages"
+    },
+    "web_types": {
+     "/lut_metadata/lut_metadata/nozzle_diameter_mm": "float",
+     "/lut_metadata/lut_metadata/scale": "float",
+     "/lut_metadata/lut_metadata/white_point/0": "float",
+     "/lut_metadata/lut_metadata/white_point/1": "float",
+     "/lut_metadata/lut_metadata/white_point/2": "float",
+     "/lut_metadata/lut_metadata/print/angle_deg": "float",
+     "/lut_metadata/lut_metadata/print/thickness_mm": "float",
+     "/lut_metadata/lut_metadata/print/passes": "int",
+     "/lut_metadata/lut_metadata/max_color_layers": "int",
+     "/lut_metadata/lut_metadata/layer_height_mm": "float",
+     "/lut_metadata/lut_metadata/line_width_mm": "float",
+     "/lut_metadata/lut_metadata/base_layers": "int",
+     "/lut_metadata/lut_metadata/base_channel_idx": "int"
+    },
+    "original_types": {
+     "/lut_metadata/lut_metadata/nozzle_diameter_mm": "float",
+     "/lut_metadata/lut_metadata/scale": "float",
+     "/lut_metadata/lut_metadata/white_point/0": "float",
+     "/lut_metadata/lut_metadata/white_point/1": "float",
+     "/lut_metadata/lut_metadata/white_point/2": "float",
+     "/lut_metadata/lut_metadata/print/angle_deg": "float",
+     "/lut_metadata/lut_metadata/print/thickness_mm": "float",
+     "/lut_metadata/lut_metadata/print/passes": "int",
+     "/lut_metadata/lut_metadata/max_color_layers": "int",
+     "/lut_metadata/lut_metadata/layer_height_mm": "float",
+     "/lut_metadata/lut_metadata/line_width_mm": "float",
+     "/lut_metadata/lut_metadata/base_layers": "int",
+     "/lut_metadata/lut_metadata/base_channel_idx": "int"
+    },
+    "compare": {
+     "types": [],
+     "values": []
+    },
+    "web_files": {
+     "lut_path": "37761ba47039fdad5b7ab34fbc36933f7732ad71ada77daa3d03e97523882e5a",
+     "pages/temp_5c_ext_page_1.json": "37761ba47039fdad5b7ab34fbc36933f7732ad71ada77daa3d03e97523882e5a"
+    },
+    "same_files": true
+   },
+   "downstream": {
+    "install_lut": {
+     "web": {
+      "sha256": "b82c011b846f8794ca733aea892e488bf22e376f01a6b165fac7c3e22b2ad54d",
+      "filename": "Calibration-b82c011b846f8794.json",
+      "text": "{\n    \"nozzle_diameter_mm\": 0.4,\n    \"scale\": 1.0,\n    \"white_point\": [\n        1.0,\n        1.0,\n        1.0\n    ],\n    \"print\": {\n        \"angle_deg\": 90.0,\n        \"thickness_mm\": 1.0,\n        \"passes\": 2\n    },\n    \"palette\": {\n        \"White\": {\n            \"material\": \"PLA Basic\",\n            \"hex_color\": \"#FFFFFF\"\n        },\n        \"Cyan\": {\n            \"material\": \"PLA Basic\",\n            \"hex_color\": \"#00FFFF\",\n            \"color_name\": \"Cyan\"\n        }\n    },\n    \"manufacturer\": \"Bambu Lab\",\n    \"type\": \"PLA\",\n    \"max_color_layers\": 5,\n    \"layer_height_mm\": 0.08,\n    \"line_width_mm\": 0.42,\n    \"base_layers\": 10,\n    \"base_channel_idx\": 0,\n    \"layer_order\": \"Top2Bottom\",\n    \"color_mode\": \"5-Color Extended\",\n    \"name\": \"confirmed\",\n    \"entries\": [\n        {\n            \"rgb\": [\n                12,\n                200,\n                210\n            ],\n            \"hex\": \"#0CC8D2\",\n            \"lab\": [\n                73.72549,\n                -37.0,\n                -17.0\n            ],\n            \"recipe\": [\n                \"White\",\n                \"Cyan\",\n                \"White\",\n                \"Cyan\",\n                \"White\"\n            ]\n        },\n        {\n            \"rgb\": [\n                255,\n                255,\n                255\n            ],\n            \"hex\": \"#FFFFFF\",\n            \"lab\": [\n                100.0,\n                0.0,\n                0.0\n            ],\n            \"recipe\": [\n                \"White\",\n                \"White\",\n                \"White\",\n                \"White\",\n                \"White\"\n            ]\n        }\n    ]\n}"
+     },
+     "same_bytes": true
+    },
+    "lut_metadata_compare": {
+     "types": [],
+     "values": []
+    },
+    "lut_sources": [
+     {
+      "label": "My LUT",
+      "asset_id": "extractor.1",
+      "web": {
+       "rgb": {
+        "dtype": "uint8",
+        "values": [
+         [
+          12,
+          200,
+          210
+         ],
+         [
+          255,
+          255,
+          255
+         ]
+        ]
+       },
+       "stacks": {
+        "dtype": "int32",
+        "values": [
+         [
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       },
+       "metadata": {
+        "nozzle_diameter_mm": 0.4,
+        "scale": 1.0,
+        "white_point": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "print": {
+         "angle_deg": 90.0,
+         "thickness_mm": 1.0,
+         "passes": 2
+        },
+        "stack_recipe_widths": [
+         5,
+         5
+        ],
+        "palette": {
+         "White": {
+          "material": "PLA Basic",
+          "hex_color": "#FFFFFF"
+         },
+         "Cyan": {
+          "material": "PLA Basic",
+          "hex_color": "#00FFFF"
+         }
+        },
+        "manufacturer": "Bambu Lab",
+        "type": "PLA",
+        "max_color_layers": 5,
+        "layer_height_mm": 0.08,
+        "line_width_mm": 0.42,
+        "base_layers": 10,
+        "base_channel_idx": 0,
+        "layer_order": "Top2Bottom",
+        "color_mode": "5-Color Extended"
+       },
+       "metadata_json": "{\"nozzle_diameter_mm\": 0.4, \"scale\": 1.0, \"white_point\": [1.0, 1.0, 1.0], \"print\": {\"angle_deg\": 90.0, \"thickness_mm\": 1.0, \"passes\": 2}, \"stack_recipe_widths\": [5, 5], \"palette\": {\"White\": {\"material\": \"PLA Basic\", \"hex_color\": \"#FFFFFF\"}, \"Cyan\": {\"material\": \"PLA Basic\", \"hex_color\": \"#00FFFF\"}}, \"manufacturer\": \"Bambu Lab\", \"type\": \"PLA\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"5-Color Extended\"}"
+      },
+      "metadata_types": {
+       "/nozzle_diameter_mm": "float",
+       "/scale": "float",
+       "/white_point/0": "float",
+       "/white_point/1": "float",
+       "/white_point/2": "float",
+       "/print/angle_deg": "float",
+       "/print/thickness_mm": "float",
+       "/print/passes": "int",
+       "/stack_recipe_widths/0": "int",
+       "/stack_recipe_widths/1": "int",
+       "/max_color_layers": "int",
+       "/layer_height_mm": "float",
+       "/line_width_mm": "float",
+       "/base_layers": "int",
+       "/base_channel_idx": "int"
+      },
+      "same": true,
+      "compare": {
+       "types": [],
+       "values": []
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

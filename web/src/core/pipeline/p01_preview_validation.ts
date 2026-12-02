@@ -62,7 +62,15 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
   validateVectorSvgInput(ctx, imagePath, modelingMode as string);
   if (ctx.error) return ctx;
 
-  if (materialSource === "material_archive") applyMaterialArchiveBranch();
+  if (materialSource === "material_archive") {
+    const outcome = await applyMaterialArchiveBranch(ctx, { log, eventPrefix: "p01" });
+    if (outcome === "error") return ctx;
+    // P01 finalises modeling_mode and quantize_colors, normalised above (the helper does not see them).
+    ctx.modeling_mode = modelingMode;
+    ctx.quantize_colors = quantizeColors;
+    (ctx._preview_timings ??= {}).p01_s = (performance.now() - t0) / 1000;
+    return ctx;
+  }
 
   const [actualLutPath, lutError] = resolveLutPathOrError(ctx, "[WARNING] Please select or upload calibration file");
   if (lutError !== null) {
