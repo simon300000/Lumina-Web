@@ -406,7 +406,10 @@ export async function buildVectorProcessor(
     const layerCount = dynamicLayerCountEnabled ? dynamicMaxLayerCount : Number(pyInt(or(ctx.color_layers, 5)));
     const substrate = String(or(ctx.material_substrate, "white"));
     const slotNames = [...(or(ctx.slot_names, []) as string[])];
-    const previewColors = { ...(or(ctx.preview_colors, {}) as Record<number, number[]>) };
+    // dict(ctx.get("preview_colors") or {}): S01/P01 give a Map (number keys); the matcher takes a plain object.
+    const rawPreviewColors = or(ctx.preview_colors, {});
+    const previewColors = (rawPreviewColors instanceof Map
+      ? Object.fromEntries(rawPreviewColors) : { ...(rawPreviewColors as object) }) as Record<number, number[]>;
     const colorConf = { ...(or(ctx.color_conf, {}) as Record<string, unknown>) };
     const gridResolution = Number(pyInt(or(ctx.grid_resolution, DEFAULT_GRID_RESOLUTION)));
 
