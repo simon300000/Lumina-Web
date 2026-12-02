@@ -29,6 +29,8 @@ export const STATIC_DATA: StaticDataEntry[] = [
   { from: "assets/smart_6color_stacks.npy", to: "/data/assets/smart_6color_stacks.npy" },
   { from: "assets/legacy-lut-migration.json", to: "/data/assets/legacy-lut-migration.json" },
   { from: "assets/smart_8color_stacks.npy", to: "/data/assets/smart_8color_stacks.npy" },
+  // Manufacturer and material aliases of the LUT details catalog (core/lut_details).
+  { from: "assets/lut_details_aliases.json", to: "/data/assets/lut_details_aliases.json" },
   // The bundled ChromaPrint3D data (Apache-2.0, unchanged), used without reference/ChromaPrint3D
   // (core/native_reference.py). 8.5 MB, so it is only downloaded when a native source needs it.
   ...[
