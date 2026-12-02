@@ -182,7 +182,7 @@ describe("vector material dynamic", () => {
       // The generator edits the arrays of build_preview_cache; the Web's cache of the same analysis must match the
       // unedited parts, so check the mask first and then apply the reference's edited arrays.
       const cache = buildPreviewCache(cv, analysis);
-      expect(Array.from(cache.mask_solid.data)).toEqual(Array.from((arrays.get(wanted.inputs.mask_solid) as NpyArray).data as Uint8Array));
+      expect(Array.from(cache.mask_solid.data as ArrayLike<number>)).toEqual(Array.from((arrays.get(wanted.inputs.mask_solid) as NpyArray).data as Uint8Array));
       const input = (key: string) => arrays.get(wanted.inputs[key]) as NpyArray;
       const result = applyMatchedRgbOverridesToAnalysis(cv, analysis, {
         matchedRgb: input("matched_rgb"), heightIdentityRgb: input("height_identity_rgb"),
