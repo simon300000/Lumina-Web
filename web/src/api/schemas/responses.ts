@@ -7,6 +7,8 @@
 import * as t from "../../engine/schema";
 import { RecipeOverrideItem, SelectionDocumentResponse } from "./converter";
 import { DynamicMaterialResultResponse, validateBenefitCaps } from "./dynamic_material";
+import { PaletteEntrySchema } from "./lut";
+import { LutCardLayoutResponse } from "./responses_lut";
 
 const optionalStr = () => t.str().nullable().default(null);
 const strList = () => t.list(t.str()).default(() => []);
@@ -492,6 +494,29 @@ export const BatchResponse = t.model("BatchResponse", {
 });
 export type BatchResponse = t.Infer<typeof BatchResponse>;
 
+/** 颜色提取响应。 */
+export const ExtractResponse = t.model("ExtractResponse", {
+  session_id: t.str(),
+  workspace_session_id: t.str().nullable().default(null),
+  status: t.str(),
+  message: t.str(),
+  lut_download_url: t.str(),
+  warp_view_url: t.str(),
+  lut_preview_url: t.str(),
+  default_palette: t.list(PaletteEntrySchema).default(() => []),
+  lut_layout: LutCardLayoutResponse.nullable().default(null),
+});
+export type ExtractResponse = t.Infer<typeof ExtractResponse>;
+
+/** 手动修正响应。 */
+export const ManualFixResponse = t.model("ManualFixResponse", {
+  status: t.str(),
+  message: t.str(),
+  lut_preview_url: t.str(),
+  lut_layout: LutCardLayoutResponse.nullable().default(null),
+});
+export type ManualFixResponse = t.Infer<typeof ManualFixResponse>;
+
 /** Heightmap upload response. */
 export const HeightmapUploadResponse = t.model("HeightmapUploadResponse", {
   status: t.str(),
@@ -521,6 +546,35 @@ export const AutoDetectColorsResponse = t.model("AutoDetectColorsResponse", {
   complexity_score: t.int(),
 });
 export type AutoDetectColorsResponse = t.Infer<typeof AutoDetectColorsResponse>;
+
+/** Resolved coordinate for one LUT row. */
+export const LutCardCellCoordinateResponse = t.model("LutCardCellCoordinateResponse", {
+  card_index: t.int(),
+  card_label: t.str(),
+  page_index: t.int(),
+  page_label: t.str(),
+  grid_size: t.int(),
+  data_rows: t.int(),
+  data_cols: t.int(),
+  row: t.int(),
+  col: t.int(),
+  data_row: t.int(),
+  data_col: t.int(),
+  display_row: t.int(),
+  display_col: t.int(),
+  physical_row: t.int(),
+  physical_col: t.int(),
+  row_index: t.int(),
+});
+
+/** Resolved LUT preview click target. */
+export const LutPreviewResolvedCell = t.model("LutPreviewResolvedCell", {
+  cell: LutCardCellCoordinateResponse,
+  rgb: t.tuple<[number, number, number]>(t.int(), t.int(), t.int()),
+  hex: t.str(),
+  overlay_bbox: t.dict(t.float()),
+});
+export type LutPreviewResolvedCell = t.Infer<typeof LutPreviewResolvedCell>;
 
 /** Color replacement reset response. */
 export const ResetReplacementsResponse = DynamicMaterialResultResponse.extend("ResetReplacementsResponse", {

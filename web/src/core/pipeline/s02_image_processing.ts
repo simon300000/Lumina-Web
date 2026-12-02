@@ -7,7 +7,8 @@
 // and material_matrix stay { dtype, shape, data } with upstream's dtypes.
 // - preview_analysis_reuse_is_required (core/preview_analysis_cache.py, converterapi) is one comparison and is
 //   written here.
-// - Not ported: the material archive (NotPortedError).
+// - A material archive reuses the preview arrays or runs P03's material-archive branch (runMaterialArchiveBranch,
+//   which throws NotPortedError for dynamic layer counts).
 import { getLogger } from "../../api/structured_logging";
 import { OSError, PyTypeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
@@ -17,7 +18,9 @@ import { loadOpenCV, type OpenCV } from "../../wasm/opencv";
 import { CachedPreviewAnalysisError } from "../errors";
 import { LuminaImageProcessor, type ModelingMode } from "../image_processing";
 import { rethrowSiteErrors } from "../native_reference";
+import type { TaskContext } from "../../engine/tasks";
 import { NotPortedError } from "./not_ported";
+import { runMaterialArchiveBranch } from "./p03_core_processing";
 import { toImage } from "./pipeline_context";
 import { KeyError } from "../../engine/errors";
 
@@ -96,12 +99,50 @@ async function loadReusedPreviewAnalysis(ctx: Record<string, any>): Promise<[Npy
 
 export interface S02Dependencies {
   cv?: OpenCV;
+  /** The compute task of a material archive's runtime build. */
+  context?: TaskContext;
+}
+
+/**
+ * The material-archive branch: the arrays of the preview analysis when they are reused, otherwise P03's
+ * material-archive branch without replacements (S03 applies them after loading the confirmed arrays).
+ */
+async function runMaterialArchive(ctx: Record<string, any>, deps: S02Dependencies): Promise<Record<string, any>> {
+  ctx.lut_metadata = null;
+  const reuseStarted = performance.now();
+  const reused = await loadReusedPreviewAnalysis(ctx);
+  if (reused !== null) {
+    const [matchedRgb, maskSolid, materialMatrix] = reused;
+    const [targetH, targetW] = maskSolid.shape;
+    const pixelScale = reusedPixelScale(ctx, targetW);
+    ctx.matched_rgb = toImage(matchedRgb);
+    ctx.material_matrix = materialMatrix;
+    ctx.mask_solid = maskSolid;
+    ctx.target_w = targetW;
+    ctx.target_h = targetH;
+    ctx.pixel_scale = pixelScale;
+    ctx.mode_info = { mode: ctx.modeling_mode ?? null, lut_match_mode: "material_archive" };
+    ctx.debug_data = null;
+    ctx.lut_match_info = null;
+    const elapsed = (performance.now() - reuseStarted) / 1000;
+    (ctx._hifi_timings ??= {}).image_proc_s = elapsed;
+    log.debug(
+      `material archive preview analysis reused: ${elapsed.toFixed(3)}s, ${targetW}x${targetH}px, scale=${pixelScale}mm/px`,
+      {
+        event: "s02_preview_analysis_reused", duration_ms: Math.round(elapsed * 1e6) / 1e3, width: targetW,
+        height: targetH, pixel_scale: pixelScale, mode: "material_archive",
+      },
+    );
+    return ctx;
+  }
+  // Preview applies portable edits in P03; final generation owns them in S03.
+  const analysis = await runMaterialArchiveBranch({ ...ctx, replacement_regions: null }, deps);
+  analysis.replacement_regions = ctx.replacement_regions ?? null;
+  return Object.assign(ctx, analysis);
 }
 
 export async function run(ctx: Record<string, any>, deps: S02Dependencies = {}): Promise<Record<string, any>> {
-  if (ctx.material_source === "material_archive") {
-    throw new NotPortedError("S02 for a material archive is not ported yet: it needs P03's material-archive branch");
-  }
+  if (ctx.material_source === "material_archive") return runMaterialArchive(ctx, deps);
   const actualLutPath = required(ctx, "actual_lut_path");
   const colorMode = required(ctx, "color_mode");
   const imagePath = required(ctx, "image_path");

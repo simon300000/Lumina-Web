@@ -1,0 +1,15 @@
+{
+ "generator": "gen_vector_matched_rgb_overrides.py",
+ "source": "SVG and LUT files of tests/fixtures (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 343921,
+   "sha256": "e6174d13129c46bf3d889c2912339279968f0b06fbe0144c83f5a36c1b90db71"
+  },
+  "cases.json": {
+   "bytes": 396858,
+   "sha256": "bb22b7d3967e97a01e7692f83515506106090fe993704e8849e230fbc45c498a"
+  }
+ }
+}

@@ -14,6 +14,7 @@ import { router as generateRouter } from "./generate";
 import { router as gradientGroupsRouter } from "./gradient_groups";
 import { router as previewRouter } from "./preview";
 import { router as replaceRouter } from "./replace";
+import { router as similarRecipesRouter } from "./similar_recipes";
 
 export const router = new APIRouter("/api/convert");
 router.include(previewRouter);
@@ -23,3 +24,4 @@ router.include(cleanupRouter);
 router.include(colorCardRouter);
 router.include(exportMaterialsRouter);
 router.include(replaceRouter);
+router.include(similarRecipesRouter);

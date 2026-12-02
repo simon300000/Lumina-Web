@@ -9,8 +9,9 @@
 // parse_warnings and _last_image_vectorizer_bounds). The mesh (block B) reads the fields marked "mesh". Tell the
 // mesh owner before changing one of them.
 //
-// Not ported yet, and raising VectorNotPortedError instead: the dynamic material projection of replacements, the
-// material-archive matcher hooks, and the hue-aware matcher (hue_weight > 0). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
+// Not ported yet, and raising VectorNotPortedError instead: the dynamic material projection of replacements (and
+// the dynamic layer count of MaterialVectorMatcher), and the hue-aware matcher (hue_weight > 0). Replacement records
+// with a material archive still stop in rematchStaticVectorReplacementRecords (replacements.ts). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
 import { ColorSystem } from "../../config/color_system.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
@@ -51,11 +52,12 @@ import { ColorReplacementManager } from "../color_replacement.ts";
 
 /**
  * The colour matcher that analyze_svg and _match_colors use: the slice of LuminaImageProcessor (LUT) or of
- * MaterialVectorMatcher (material archive, not ported yet) that they read.
+ * MaterialVectorMatcher (material archive, core/vector_matchers.ts) that they read.
  */
 export interface VectorColorMatcher {
   lut_rgb: LutColors;
-  lut_lab: Float64Array;
+  /** Only a LUT has it (the hue-aware matcher reads it). */
+  lut_lab?: Float64Array;
   ref_stacks: MaterialMatrix;
   kdtree: { query(x: ArrayLike<number>, k?: number): KDTreeResult } | null;
   lut_path?: string;
@@ -63,17 +65,18 @@ export interface VectorColorMatcher {
   _rgb_to_lab(rgb: Uint8Array): Float64Array;
   /** Only with hue_weight > 0. */
   hue_matcher?: unknown;
-  /** Only a material archive has these. */
+  /** Only a material archive (MaterialVectorMatcher, core/vector_matchers.ts) has these. */
   color_conf?: Record<string, unknown>;
   slot_names?: string[];
   preview_colors?: Record<number, number[]>;
   layer_count?: number;
+  dynamic_layer_count_enabled?: boolean;
   dynamic_layer_info?: Record<string, unknown> | null;
   material_solver_info?: Record<string, unknown> | null;
-  exact_lut_index_for_rgb?: unknown;
-  dynamic_metadata_for_fill?: unknown;
-  solve_for_fills?: unknown;
-  solve_for_clipped_shapes?: unknown;
+  exact_lut_index_for_rgb?(rgb: unknown): number | null;
+  dynamic_metadata_for_fill?(rgb: unknown): Record<string, unknown> | null;
+  solve_for_fills?(rgbs: Iterable<unknown>): Promise<void>;
+  solve_for_clipped_shapes?(clippedShapes: Iterable<unknown> | null, options: { scaleFactor: unknown }): Promise<void>;
 }
 
 /** The matcher of a LUT-backed LuminaImageProcessor (web/src/core/image_processing.ts). */
@@ -403,7 +406,13 @@ export class VectorProcessor implements LegacyProcessor {
     let numChannels: number;
     let numLayers: number;
     if (matcher.color_conf !== undefined && matcher.color_conf !== null) {
-      throw new VectorNotPortedError("the material-archive matcher of analyze_svg is not ported yet");
+      // A material archive: the matcher's colour system, and its recipe length instead of the printer default.
+      colorConf = { ...matcher.color_conf } as ColorConf;
+      previewColors = new Map(Object.entries(matcher.preview_colors ?? colorConf.preview ?? {})
+        .map(([key, value]) => [Number(key), value]));
+      slotNames = [...(matcher.slot_names ?? colorConf.slots ?? [])];
+      numChannels = slotNames.length;
+      numLayers = Math.trunc(matcher.layer_count ?? PrinterConfig.COLOR_LAYERS);
     } else {
       const lutRows = matcher.lut_rgb.shape[0] ?? 0;
       if (lutRows === 1296) {
@@ -446,16 +455,17 @@ export class VectorProcessor implements LegacyProcessor {
       }
     }
 
-    for (const hook of ["solve_for_clipped_shapes", "solve_for_fills"] as const) {
-      if (matcher[hook] !== undefined) throw new VectorNotPortedError(`${hook} (material archive) is not ported yet`);
-    }
+    // A material-archive matcher solves every fill before _match_colors queries its KDTree (opt-in hooks).
     stageTimings.fill_dedup_s = 0.0;
     stageTimings.material_solve_s = 0.0;
     const matchStarted = now();
-    // Colour replacements on the static LUT palette. The dynamic material projection needs the material-archive
-    // hooks, which are refused above.
     const rematched = rematchStaticVectorReplacementRecords(colorReplacements, this);
-    const { legacy } = normaliseVectorReplacementInput(rematched);
+    const { byMatched, bySource, legacy } = normaliseVectorReplacementInput(rematched);
+    const dynamicReplacementProjection = Boolean((byMatched.size || bySource.size)
+      && matcher.solve_for_clipped_shapes !== undefined && matcher.dynamic_layer_count_enabled);
+    if (dynamicReplacementProjection && clippedShapes.length) {
+      throw new VectorNotPortedError("the dynamic material projection of replacements is not ported yet");
+    }
     let replacementManager: ColorReplacementManager | null = null;
     if (legacy.size) {
       try {
@@ -469,6 +479,24 @@ export class VectorProcessor implements LegacyProcessor {
           replacement_count: Array.isArray(rematched) ? rematched.length
             : rematched instanceof Map ? rematched.size : Object.keys(rematched ?? {}).length,
         });
+      }
+    }
+    if (matcher.solve_for_clipped_shapes !== undefined && clippedShapes.length) {
+      const solveStarted = now();
+      await matcher.solve_for_clipped_shapes(clippedShapes, { scaleFactor });
+      stageTimings.material_solve_s = (stageTimings.material_solve_s as number) + (now() - solveStarted);
+    } else if (matcher.solve_for_fills !== undefined && clippedShapes.length) {
+      const dedupStarted = now();
+      const uniqueFills = new Map<string, Rgb>();
+      for (const item of clippedShapes) {
+        const rgb = intRgb(item.color);
+        if (rgb !== null) uniqueFills.set(rgbKey(rgb), rgb);
+      }
+      stageTimings.fill_dedup_s = (stageTimings.fill_dedup_s as number) + (now() - dedupStarted);
+      if (uniqueFills.size) {
+        const solveStarted = now();
+        await matcher.solve_for_fills([...uniqueFills.values()].sort(compareTuples));
+        stageTimings.material_solve_s = (stageTimings.material_solve_s as number) + (now() - solveStarted);
       }
     }
     const matchInput = this.withNearFillMatchQueries(clippedShapes);
@@ -614,7 +642,8 @@ export class VectorProcessor implements LegacyProcessor {
   matchLutIndexForRgb(queryRgb: Rgb): [index: number, labDistance: number] {
     const matcher = this.img_processor;
     if (matcher.exact_lut_index_for_rgb !== undefined) {
-      throw new VectorNotPortedError("exact_lut_index_for_rgb (material archive) is not ported yet");
+      const exactIndex = matcher.exact_lut_index_for_rgb(queryRgb);
+      if (exactIndex !== null) return [Math.trunc(exactIndex), 0.0];
     }
     const queryLab = matcher._rgb_to_lab(Uint8Array.from(queryRgb));
     if (matcher.hue_matcher !== undefined && matcher.hue_matcher !== null) {
@@ -632,9 +661,6 @@ export class VectorProcessor implements LegacyProcessor {
   ): MatchedShape[] {
     const layers = numLayers ?? PrinterConfig.COLOR_LAYERS;
     const matcher = this.img_processor;
-    if (matcher.dynamic_metadata_for_fill !== undefined) {
-      throw new VectorNotPortedError("dynamic_metadata_for_fill (material archive) is not ported yet");
-    }
     const lutRgb = matcher.lut_rgb.data as ArrayLike<number | bigint>;
     const stacks = matcher.ref_stacks;
     const stackWidth = stacks.shape[1] ?? 0;
@@ -674,7 +700,7 @@ export class VectorProcessor implements LegacyProcessor {
         };
         cache.set(rgbKey(queryRgb), cached);
       }
-      matched.push({
+      const matchedShape: MatchedShape = {
         ...item,
         geometry: item.geometry,
         recipe: cached.recipe,
@@ -684,7 +710,13 @@ export class VectorProcessor implements LegacyProcessor {
         lut_idx: cached.lut_idx,
         height_identity_rgb: cached.height_identity_rgb,
         original_recipe: [...cached.original_recipe],
-      });
+      };
+      if (matcher.dynamic_metadata_for_fill !== undefined) {
+        // The effective-depth recipe of a dynamic material fill, next to the padded physical recipe.
+        const dynamicRecipe = matcher.dynamic_metadata_for_fill(queryRgb);
+        if (dynamicRecipe !== null) matchedShape.material_dynamic_recipe = dynamicRecipe;
+      }
+      matched.push(matchedShape);
     }
     return matched;
   }

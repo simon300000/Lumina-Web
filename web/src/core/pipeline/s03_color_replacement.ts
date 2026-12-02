@@ -7,13 +7,15 @@
 // engine/storage, and np.load is loadNpy. As upstream does, global replacements and the matched_rgb_path
 // override write the recipes into the material matrix that was given (in place).
 // Not ported yet (they throw NotPortedError): edit_projection (needs core/edit_projection of converterapi),
-// replacements in a material archive (and its dynamic layers, also for recipe overrides), and replacement
-// records with a source_scope (needs core/color_replay_scope).
+// replacements in a material archive with dynamic layers (also for recipe overrides), and replacement records
+// with a source_scope (needs core/color_replay_scope).
 // recipe_override_masks_path: upstream unpickles {region_id: mask}; here it is converterapi's .npz
 // (core/recipe_override_masks.ts). A file that cannot be read gives no masks, as a failed unpickle does.
 
 import { getLogger } from "../../api/structured_logging";
-import { AttributeError, BadZipFile, ImportError, OSError, PyTypeError, ValueError } from "../../engine/errors";
+import {
+  AttributeError, BadZipFile, ImportError, OSError, PyTypeError, RuntimeError, ValueError,
+} from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
 import { loadNpy, type NpyArray } from "../../lib/npy";
 import {
@@ -27,6 +29,11 @@ import { loadRecipeOverrideMasks } from "../recipe_override_masks";
 import { convertRecipeBetweenOrders, type MaterialMatrix, padMaterialMatrixLayers, padRecipeToLayerCount } from "../recipe_order";
 import { buildVirtualMaterialRegistry, type VirtualMaterial } from "../recipe_virtual_materials";
 import type { LuminaImageProcessor } from "../image_processing";
+import { DEFAULT_GRID_RESOLUTION } from "../material_cache";
+import {
+  MITM_MAX_LAYER_COUNT, type MaterialParams, ensureNotWorseThanSmallerN, solveImageColorsOptimal,
+} from "../material_color_solver";
+import { loadSolverCache, loadSolverRuntime } from "../material_lut_provider";
 import { checkTaskCancelled } from "../task_cancellation";
 import { NotPortedError } from "./not_ported";
 import { asUint8Image, isDict, toImage } from "./pipeline_context";
@@ -132,7 +139,7 @@ export function computeConnectedRegionMask4n(
 // ========== Replacements ==========
 
 type Values = { [index: number]: number | bigint; length: number };
-type Matrix = { dtype: string; shape: number[]; data: Values & ArrayBufferView };
+export type Matrix = { dtype: string; shape: number[]; data: Values & ArrayBufferView };
 /** A replacement: the target colour and the pixels (0 or 1) it applies to. */
 export type ReplacementJob = [targetHex: string, mask: Uint8Array];
 
@@ -434,6 +441,136 @@ async function prepareAuthoritativeMaterialOverride(
   const mask = new Uint8Array(height * width);
   for (let i = 0; i < mask.length; i++) if (alignedMask.data[i] && solidPixels[i]) mask[i] = 1;
   return [copy(aligned), mask];
+}
+
+/** The settings of `_apply_material_archive_color_replacements` after its arrays. */
+export interface MaterialArchiveReplacementSettings {
+  materials: readonly MaterialParams[];
+  layerCount: number;
+  layerHeightMm: number;
+  substrate: string;
+  gridResolution?: number | null;
+}
+
+/** `matrix` with `layers` layers: padded with zeros or trimmed (a copy of the same dtype). */
+function resizeLayers(matrix: Matrix, layers: number): Matrix {
+  const [height, width, current] = matrix.shape as [number, number, number];
+  const Ctor = (matrix.data as unknown as { constructor: new (n: number) => Values & ArrayBufferView }).constructor;
+  const data = new Ctor(height * width * layers);
+  const keep = Math.min(current, layers);
+  for (let p = 0; p < height * width; p++) {
+    for (let l = 0; l < keep; l++) data[p * layers + l] = matrix.data[p * current + l]!;
+  }
+  return { dtype: matrix.dtype, shape: [height, width, layers], data };
+}
+
+/**
+ * _apply_material_archive_color_replacements: each replacement target is solved again against the archive's
+ * materials (persisted cache, else the candidate runtime above MITM_MAX_LAYER_COUNT layers, else the strict MITM
+ * solver), the not-worse fallback is applied, and the achieved colour and Top2Bottom recipe are written to copies of
+ * matched_rgb and material_matrix (resized to the solver's layer count). `colorReplacements` is a list of jobs or a
+ * {source hex: target hex} map. Returns the inputs themselves when no replacement applies.
+ */
+export async function applyMaterialArchiveColorReplacements(
+  cv: OpenCV,
+  matchedRgb: ImageArray,
+  materialMatrix: Matrix,
+  maskSolid: unknown,
+  colorReplacements: readonly ReplacementJob[] | Map<string, string>,
+  { materials, layerCount, layerHeightMm, substrate, gridResolution = null }: MaterialArchiveReplacementSettings,
+): Promise<[ImageArray, Matrix, number]> {
+  const size = colorReplacements instanceof Map ? colorReplacements.size : colorReplacements.length;
+  if (size === 0 || materials.length === 0) return [matchedRgb, materialMatrix, 0];
+
+  const jobs: [string, [number, number, number], Uint8Array][] = [];
+  const sourceJobs = colorReplacements instanceof Map
+    ? colorReplacementJobs(colorReplacements, matchedRgb, maskPixels(maskSolid))
+    : colorReplacements;
+  for (const [replacementHex, mask] of sourceJobs) {
+    let rgb: [number, number, number];
+    try {
+      rgb = hexToRgbTuple(replacementHex);
+    } catch (error) {
+      if (!(error instanceof ValueError)) throw error;
+      log.warning("Invalid replacement target skipped", {
+        event: "color_replacement_invalid_target", replacement_hex: String(replacementHex),
+        error_type: error.name, error_message: error.message,
+      });
+      continue;
+    }
+    jobs.push([replacementHex, rgb, mask]);
+  }
+  if (jobs.length === 0) return [matchedRgb, materialMatrix, 0];
+
+  const targets = { data: Uint8Array.from(jobs.flatMap(([, rgb]) => rgb)), shape: [jobs.length, 3] };
+  const effectiveGrid = Math.trunc(pyBool(gridResolution) ? gridResolution! : DEFAULT_GRID_RESOLUTION);
+  const [cache] = await loadSolverCache(materials, layerCount, layerHeightMm, substrate, { gridResolution: effectiveGrid });
+  let matchedUnique: Uint8Array;
+  let recipesUnique: Int32Array;
+  let deltaE: Float64Array;
+  let solverPath: string;
+  try {
+    if (cache !== null) {
+      [matchedUnique, recipesUnique, deltaE] = await cache.lookup(cv, targets, materials);
+      solverPath = "cache";
+    } else if (Math.trunc(layerCount) > MITM_MAX_LAYER_COUNT) {
+      // Deep stacks: MITM is infeasible; the candidate runtime (layer-wise DP) is used.
+      const [runtime] = await loadSolverRuntime(cv, materials, layerCount, layerHeightMm, substrate, {
+        gridResolution: effectiveGrid,
+      });
+      [matchedUnique, recipesUnique, deltaE] = await runtime!.lookup(cv, targets, materials);
+      solverPath = "runtime";
+    } else {
+      [matchedUnique, recipesUnique, deltaE] = solveImageColorsOptimal(
+        cv, targets.data, materials, layerCount, layerHeightMm, substrate,
+      );
+      solverPath = "mitm";
+    }
+  } catch (error) {
+    if (!(error instanceof ValueError || error instanceof PyTypeError || error instanceof RuntimeError ||
+      error instanceof OSError)) throw error;
+    log.warning(`Solver call failed (${error.message}); ${jobs.length} replacements skipped`);
+    return [matchedRgb, materialMatrix, 0];
+  }
+
+  // The not-worse guarantee of P03; a failure keeps the baseline recipes.
+  try {
+    let stats;
+    [matchedUnique, recipesUnique, deltaE, stats] = ensureNotWorseThanSmallerN(
+      cv, targets.data, materials, matchedUnique, recipesUnique, deltaE,
+      { targetLayerCount: layerCount, layerHeightMm, substrate },
+    );
+    if (stats.applied && stats.improved_pixels > 0) {
+      log.debug(
+        `Not-worse fallback replaced ${stats.improved_pixels}/${jobs.length} replacement colours ` +
+          `(mean ΔE ${stats.mean_delta_e_before.toFixed(2)}→${stats.mean_delta_e_after.toFixed(2)}, ` +
+          `max ΔE ${stats.max_delta_e_before.toFixed(2)}→${stats.max_delta_e_after.toFixed(2)})`,
+      );
+    }
+  } catch (error) {
+    if (!(error instanceof ValueError || error instanceof PyTypeError || error instanceof RuntimeError)) throw error;
+    log.warning(`Not-worse fallback failed (${error.message}); keeping baseline recipes`);
+  }
+
+  // Solver output is Bottom2Top; the pipeline stores Top2Bottom.
+  const recipeLayers = recipesUnique.length / jobs.length;
+  const newMatchedRgb = { ...matchedRgb, data: matchedRgb.data.slice() };
+  const newMaterialMatrix = materialMatrix.shape[2] === recipeLayers
+    ? { ...materialMatrix, shape: [...materialMatrix.shape], data: (materialMatrix.data as any).slice() as Matrix["data"] }
+    : resizeLayers(materialMatrix, recipeLayers);
+  let applied = 0;
+  for (let j = 0; j < jobs.length; j++) {
+    const [targetHex, , mask] = jobs[j]!;
+    const achieved = [...matchedUnique.subarray(j * 3, j * 3 + 3)];
+    const recipe = Int32Array.from(recipesUnique.subarray(j * recipeLayers, (j + 1) * recipeLayers)).reverse();
+    paint(newMatchedRgb, mask, achieved);
+    assignRow(newMaterialMatrix, mask, recipe);
+    applied++;
+    log.debug(
+      `${solverPath} ${targetHex} → rgb(${achieved.join(",")}) ΔE=${deltaE[j]!.toFixed(2)} recipe=[${recipe.join(", ")}]`,
+    );
+  }
+  return [newMatchedRgb, newMaterialMatrix, applied];
 }
 
 /**
@@ -755,10 +892,21 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
     jobs = [];
   }
   if (jobs.length > 0 && isMaterialArchive) {
-    throw new NotPortedError(
-      "Colour replacements in a material archive are not ported yet: they need material_lut_provider, " +
-        "material_lut_synthesis and material_dynamic_*",
+    // Every replacement target is solved again against the archive's materials (cache first, MITM otherwise).
+    const materials = or(pyGet(ctx, "_material_params"), []) as readonly MaterialParams[];
+    const layerCount = pyIntNumber(or(pyGet(ctx, "color_layers"), materialMatrix.shape[2]));
+    const layerHeightMm = pyFloatValue(or(pyGet(ctx, "layer_height_mm"), 0.08));
+    const substrate = pyStr(or(pyGet(ctx, "material_substrate"), "white"));
+    const gridResolution = pyGet(ctx, "grid_resolution");
+    if (pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false))) {
+      throw new NotPortedError("Colour replacements with dynamic material layers are not ported yet");
+    }
+    let applied: number;
+    [matchedRgb, materialMatrix, applied] = await applyMaterialArchiveColorReplacements(
+      await loadOpenCV(), matchedRgb, materialMatrix, maskSolid, jobs,
+      { materials, layerCount, layerHeightMm, substrate, gridResolution },
     );
+    log.debug(`Applied ${applied} material-archive color replacements`);
   } else if (jobs.length > 0) {
     log.debug(`Applying ${jobs.length} color replacements`);
     matchedRgb = applyLutColorReplacements(processor!, matchedRgb, materialMatrix, jobs);
