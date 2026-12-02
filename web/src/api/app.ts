@@ -13,6 +13,7 @@ import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
 import * as t from "../engine/schema";
 import { cleanupAbandonedFiles } from "../engine/storage";
 import { tryLock } from "../engine/db";
+import { startMaterialSyncAutoRefreshTasks } from "./material_sync_scheduler";
 import { activeRequests, fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { resourceLoadException, toHttpException } from "./errors";
 import { startFeedbackCleanup } from "./feedback_assembler";
@@ -22,7 +23,10 @@ import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
 import { router as feedbackRouter } from "./routers/feedback";
 import { router as healthRouter } from "./routers/health";
+import { router as lutRegistryRouter } from "./routers/lut_registry";
+import { router as materialSyncRouter } from "./routers/material_sync";
 import { router as resourceActivityRouter } from "./routers/resource_activity";
+import { router as resourcesRouter } from "./routers/resources";
 import { router as sessionRouter } from "./routers/session";
 import { router as slicerRouter } from "./routers/slicer";
 import { router as systemRouter } from "./routers/system";
@@ -136,8 +140,11 @@ const ROUTERS: APIRouter[] = [
   converterRouter,
   feedbackRouter,
   healthRouter,
+  lutRegistryRouter,
+  resourcesRouter,
   contributionsRouter,
   resourceActivityRouter,
+  materialSyncRouter,
   sessionRouter,
   slicerRouter,
   systemRouter,
@@ -234,7 +241,12 @@ export async function runCleanupPass(): Promise<void> {
  * Startup tasks of other modules, like the upstream `lifespan` function. They start after the database is
  * ready, must not delay startup, and must catch their own errors.
  */
-const STARTUP_TASKS: (() => void)[] = [startFeedbackCleanup, startContributionWorker];
+const STARTUP_TASKS: (() => void)[] = [
+  startFeedbackCleanup,
+  startContributionWorker,
+  () => void startMaterialSyncAutoRefreshTasks().catch((error: unknown) =>
+    log.error("Material sync auto refresh failed to start", { event: "material_sync_auto_refresh_start_failed", error })),
+];
 
 export function startApp(): void {
   workerPool.start();

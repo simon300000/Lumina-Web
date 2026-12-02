@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// generate_final_model (core/converter.py:728 of upstream ec3df716): what it passes to the pipeline. The
+// expectations come from reading the upstream code; the pipeline itself is replaced here.
+import { beforeEach, expect, test, vi } from "vitest";
+
+const contexts = vi.hoisted(() => [] as Record<string, any>[]);
+vi.mock("../../src/core/pipeline/coordinator.ts", async (importOriginal) => {
+  const original = await importOriginal<typeof import("../../src/core/pipeline/coordinator.ts")>();
+  return {
+    ...original,
+    runRasterPipeline: async (ctx: Record<string, any>) => {
+      contexts.push(ctx);
+      ctx.export_transform_metadata.x_mirrored = true;
+      return { ...ctx, result_tuple: ["a.3mf", "a.glb", null, "[OK]", null] };
+    },
+  };
+});
+const { generateFinalModel } = await import("../../src/core/converter.ts");
+const { NotPortedError } = await import("../../src/core/pipeline/coordinator.ts");
+
+const REQUIRED = {
+  image_path: "a.png", lut_path: "lut.npy", target_width_mm: 60, spacer_thick: 1.2, structure_mode: "双面",
+  color_mode: "4-Color (RYBW)", add_loop: false, loop_width: 4, loop_length: 8, loop_hole: 2.5, loop_pos: null,
+};
+
+beforeEach(() => { contexts.length = 0; });
+
+test("defaults: blur 0, sigma 10, 64 colours, the backing colour from its name", async () => {
+  const metadata: Record<string, unknown> = {};
+  const result = await generateFinalModel({ ...REQUIRED, backing_color_name: "Blue", export_transform_metadata: metadata });
+  expect(result).toEqual(["a.3mf", "a.glb", null, "[OK]", null]);
+  const [ctx] = contexts;
+  expect([ctx.blur_kernel, ctx.smooth_sigma, ctx.quantize_colors]).toEqual([0, 10, 64]);
+  expect([ctx.backing_color_id, ctx.separate_backing_color_id, ctx.separate_backing]).toEqual([3, 3, false]);
+  expect(ctx.color_height_map).toEqual({});
+  expect(metadata).toEqual({ x_mirrored: true });
+  expect("backing_color_name" in ctx).toBe(false);
+});
+
+test("a separate backing is -2; an unknown colour name is 0; an explicit separate id is kept", async () => {
+  await generateFinalModel({ ...REQUIRED, separate_backing: true, backing_color_name: "Red", export_transform_metadata: {} });
+  await generateFinalModel({ ...REQUIRED, backing_color_name: "Nope", separate_backing_color_id: 2, export_transform_metadata: {} });
+  expect(contexts.map((ctx) => [ctx.backing_color_id, ctx.separate_backing_color_id, ctx.separate_backing]))
+    .toEqual([[-2, 1, true], [0, 2, false]]);
+});
+
+test("parameters", async () => {
+  await expect(generateFinalModel({ ...REQUIRED, blur_kernel: 3 } as never)).rejects.toThrow(TypeError);
+  const { image_path: _, ...missing } = REQUIRED;
+  await expect(generateFinalModel(missing)).rejects.toThrow(TypeError);
+  await expect(generateFinalModel({ ...REQUIRED, material_source: "material_archive" })).rejects.toThrow(NotPortedError);
+});

@@ -318,11 +318,14 @@ export function buildPaletteMaterialTypes(
 }
 
 /** The source materials of a LUT. Only a standard colour palette without a material uses "PLA Basic". */
-export function buildLutMaterialTypes(metadata: LUTMetadata, slotNames: readonly string[]): Map<string, string | null> {
-  const extensions = metadata.extensions ?? new Map();
+export function buildLutMaterialTypes(
+  metadata: LUTMetadata | null | undefined, slotNames: readonly string[],
+): Map<string, string | null> {
+  // getattr(metadata, "extensions", None) or {}: metadata may be None.
+  const extensions = metadata?.extensions ?? new Map();
   let nativeType = extensions.get("native_material_type") as unknown;
   nativeType = typeof nativeType === "string" ? pyStrip(nativeType) || null : null;
-  const palette = metadata.palette ?? [];
+  const palette = metadata?.palette ?? [];
   if (palette.length) return buildPaletteMaterialTypes(palette as EntryLike[], nativeType as string | null);
   const sourceKind = extensions.get("source_kind");
   if ([SOURCE_KIND_COLORD_DB, SOURCE_KIND_STAGE_MODEL, SOURCE_KIND_PACKAGE].includes(sourceKind as string)) {

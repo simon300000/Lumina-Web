@@ -17,10 +17,11 @@ test("parameters are checked like a Python call", async () => {
   await expect(generatePreviewCached({ lut_path: "x" })).rejects.toThrow(TypeError);
 });
 
-test("unported steps are not turned into status messages", async () => {
-  await expect(convertImageTo3d(REQUIRED)).rejects.toThrow(NotPortedError);
-  await expect(generatePreviewCached({ image_path: "a.png", lut_path: "x", target_width_mm: 60, color_mode: "BW" }))
-    .rejects.toThrow(NotPortedError);
+test("unported steps are handled like upstream's errors; unported options throw", async () => {
+  expect((await convertImageTo3d(REQUIRED))[3]).toMatch(/^\[S01\] S01 is not ported yet/);
+  const preview = await generatePreviewCached({ image_path: "a.png", lut_path: "x", target_width_mm: 60, color_mode: "BW" });
+  expect(preview.slice(0, 2)).toEqual([null, null]);
+  expect(preview[2]).toMatch(/^\[P01\] P01 is not ported yet/);
   await expect(convertImageTo3d({ ...REQUIRED, material_source: "material_archive" })).rejects.toThrow(NotPortedError);
 });
 

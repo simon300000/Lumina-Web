@@ -21,6 +21,7 @@ import { packMaterials } from "../src/api/feedback_materials_bundle";
 import { guessMime } from "../src/api/feedback_mime";
 import { SUPPORTED_UPLOAD_IMAGE_EXTENSIONS } from "../src/api/file_bridge";
 import { setFeedbackLutPathResolver } from "../src/api/feedback_ports";
+import { lutPath } from "../src/api/ports_wiring";
 import { type PyDict, dumpIndented } from "../src/api/feedback_python";
 import { reserveTicketId, ticketDirFor, ticketDirFromId } from "../src/api/feedback_ticket";
 import { formatReceivedCst, formatTicketDate, formatUtc } from "../src/api/feedback_time";
@@ -31,7 +32,6 @@ import { encodeSessionValue } from "../src/api/session_value_codec";
 import { setLogSink } from "../src/api/structured_logging";
 import { writeArchive } from "../src/api/workers/feedback_worker";
 import { transaction } from "../src/engine/db";
-import { NotImplementedError } from "../src/engine/errors";
 import type { FormEntry } from "../src/engine/http";
 import { getEngineId, writeFile } from "../src/engine/storage";
 import { changeUserFiles } from "../src/engine/user_files";
@@ -62,7 +62,7 @@ beforeEach(async () => {
 });
 afterEach(() => {
   resetEnv();
-  setFeedbackLutPathResolver(null);
+  setFeedbackLutPathResolver(lutPath);
 });
 
 describe("times, IDs and settings", () => {
@@ -348,11 +348,7 @@ describe("attachment collection", () => {
     expect(await attachmentTexts(directory)).toEqual(files);
   });
 
-  it("reports that the LUT module is not connected", async () => {
-    const collected = await collectSyncAttachments(await makeTicket(), { context: { lut_name: "a" } }, fileRegistry);
-    expect(collected.lut).toMatchObject({ status: "failed", error_type: "NotImplementedError" });
-    expect(NotImplementedError.name).toBeTruthy();
-  });
+  // The real LUTManager.get_lut_path is compared in services_ports2.test.ts (tests/fixtures/services/ports2/luts.json).
 
   it.each(collection.manifests.map((item, number) => ({ ...item, number })))("manifest $number", async (item) => {
     await installLibrary();

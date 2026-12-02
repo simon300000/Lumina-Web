@@ -14,6 +14,8 @@
  */
 import { ValidationError, type Infer, type Loc, type Schema, type ValidationIssue } from "./schema";
 import { type EngineRequest, HTTPException, HttpResponse, jsonResponse, type FormEntry } from "./http";
+import { JSONDecodeError, RecursionError, ValueError } from "./errors";
+import { PyFloat, pyJsonLoads } from "../lib/python_json";
 
 type Params = Record<string, Schema<unknown>>;
 type Values<P> = P extends Params ? { [K in keyof P]: Infer<P[K]> } : Record<string, never>;
@@ -191,11 +193,40 @@ async function readJson(request: EngineRequest): Promise<unknown> {
   // FastAPI passes other content types on as bytes, which no model accepts.
   if (!/^application\/(.+\+)?json$/.test(contentType)) return new TextEncoder().encode(text);
   try {
-    return JSON.parse(text) as unknown;
+    // Like `json.loads` of the body bytes: NaN, Infinity and large integers are accepted, and a UTF-8 BOM is removed.
+    return pyJsonLoads(text.startsWith("\ufeff") ? text.slice(1) : text);
   } catch (error) {
-    const position = Number(/position (\d+)/.exec((error as Error).message)?.[1] ?? 0);
-    throw new RequestValidationError([{ type: "json_invalid", loc: ["body", position], msg: "JSON decode error" }]);
+    if (error instanceof JSONDecodeError) {
+      throw new RequestValidationError([{ type: "json_invalid", loc: ["body", error.pos], msg: "JSON decode error" }]);
+    }
+    // Too deep, or an integer with too many digits.
+    if (error instanceof RecursionError || error instanceof ValueError) {
+      throw new HTTPException(400, "There was an error parsing the body");
+    }
+    throw error;
   }
+}
+
+/**
+ * After validation, values of `Any` fields become plain JavaScript numbers, as `JSON.parse` would give them, so that
+ * handlers do not see `PyFloat` or `bigint`. Objects are changed in place, so model objects stay the same.
+ */
+function plainNumbers(value: unknown, seen = new Set<object>()): unknown {
+  if (value instanceof PyFloat) return value.value;
+  if (typeof value === "bigint") return Number(value);
+  if (value === null || typeof value !== "object" || seen.has(value)) return value;
+  seen.add(value);
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => {
+      value[index] = plainNumbers(item, seen);
+    });
+  } else if (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null) {
+    for (const [key, item] of Object.entries(value)) {
+      const plain = plainNumbers(item, seen);
+      if (plain !== item) Object.defineProperty(value, key, { value: plain, writable: true, enumerable: true, configurable: true });
+    }
+  }
+  return value;
 }
 
 async function callRoute(route: Route, match: RegExpExecArray, request: EngineRequest): Promise<HttpResponse> {
@@ -227,7 +258,7 @@ async function callRoute(route: Route, match: RegExpExecArray, request: EngineRe
     const value = received.length === 0 ? MISSING : schema.isSequence ? received : received[0];
     form[name] = validateParam(schema, value, ["body", name], issues);
   }
-  const body = options.body ? validateParam(options.body, json, ["body"], issues) : undefined;
+  const body = options.body ? plainNumbers(validateParam(options.body, json, ["body"], issues)) : undefined;
   if (issues.length > 0) throw new RequestValidationError(issues);
 
   const result = await (route.handler as Handler<unknown>)({ request, path, query, headers, form, body });

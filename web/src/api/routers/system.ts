@@ -132,9 +132,9 @@ router.delete("/3mf-templates/{template_id}", {}, async ({ path }) => {
 // ---------------------------------------------------------------------------
 
 /** Load optional generated machine registry, returning null on absence/failure. */
-function tryLoadMachineRegistry(): MachineRegistryView | null {
+async function tryLoadMachineRegistry(): Promise<MachineRegistryView | null> {
   try {
-    return systemPorts().loadMachineRegistry();
+    return await systemPorts().loadMachineRegistry();
   } catch (exc) {
     if (exc instanceof OSError || exc instanceof JSONDecodeError || exc instanceof KeyError ||
       exc instanceof PyTypeError || exc instanceof ValueError) {
@@ -189,8 +189,8 @@ interface RegistryMachine {
 /** A tuple key like Python's `(a, b)` for a Map. */
 const machineKey = (name: string, brand: string): string => JSON.stringify([pyCasefold(name), pyCasefold(brand)]);
 
-function registryMachinesByKey(): Map<string, RegistryMachine> {
-  const registry = tryLoadMachineRegistry();
+async function registryMachinesByKey(): Promise<Map<string, RegistryMachine>> {
+  const registry = await tryLoadMachineRegistry();
   const machines = new Map<string, RegistryMachine>();
   if (registry === null) return machines;
   const devices = [...registry.devicesById.values()].sort((a, b) =>
@@ -614,7 +614,7 @@ router.post("/preview-artifacts", { form: { resource_id: t.str(), context: t.str
 router.get("/printers", { response: PrinterListResponse }, async () => {
   const ports = systemPorts();
   const profiles = ports.listPrinterProfiles();
-  const registryMachines = registryMachinesByKey();
+  const registryMachines = await registryMachinesByKey();
   const printers: PrinterInfo[] = [];
   const existingIds = new Set(profiles.map((profile) => profile.id));
   const attachedRegistryKeys = new Set<string>();
@@ -667,8 +667,8 @@ router.get("/printers", { response: PrinterListResponse }, async () => {
 });
 
 /** Serve an installed slicer's native bed model for one device profile. 返回本机切片软件原生热床模型。 */
-router.get("/machine-registry/bed-model", { query: { device_profile_id: t.str() } }, ({ query }) => {
-  const registry = tryLoadMachineRegistry();
+router.get("/machine-registry/bed-model", { query: { device_profile_id: t.str() } }, async ({ query }) => {
+  const registry = await tryLoadMachineRegistry();
   if (registry === null) throw new HTTPException(404, "Machine registry not found");
   let profile: DeviceProfileView;
   try {
