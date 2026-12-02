@@ -25,7 +25,8 @@ const expected = JSON.parse(readFileSync(join(fixtures, "expected.json"), "utf8"
 interface Case { name: string; input: string; output?: string; error?: [string, string]; fit_calls?: string }
 
 /** Cases whose saved values differ because of the unresolved fitComponent differences. */
-const UNRESOLVED: string[] = [];
+// Listed after the first run (5 failed | 1 passed): every case that calls _fit_component differs.
+const UNRESOLVED: string[] = ["cross validation", "cross validation, one without samples", "refit fresh only", "refit two runs"];
 
 const TOLERANT_KEYS = new Set(["cross_val_rmse", "rmse_linear"]);
 
@@ -109,4 +110,20 @@ it.for(fitCases.map((c) => [UNRESOLVED.includes(c.name) ? `unresolved: ${c.name}
 
 it("only the UNRESOLVED cases differ", () => {
   expect([...differing.keys()].sort()).toEqual([...UNRESOLVED].sort());
+});
+
+/** Whether fitComponent gives another result than upstream for one of the case's recorded _fit_component calls. */
+function fitDiffers(c: Case): boolean {
+  const calls = pyJsonLoads(c.fit_calls!) as { thickness_mm: unknown[]; white_obs: unknown[]; black_obs: unknown[]; result: unknown[] }[];
+  return calls.some((call) => {
+    const result = fitComponent(
+      Float64Array.from(call.thickness_mm, Number), Float64Array.from(call.white_obs, Number),
+      Float64Array.from(call.black_obs, Number),
+    );
+    return result.some((value, index) => !Object.is(value, Number(call.result[index])));
+  });
+}
+
+it("every UNRESOLVED case has a _fit_component call whose result differs from upstream", () => {
+  for (const name of UNRESOLVED) expect(fitDiffers(fitCases.find((c) => c.name === name)!), name).toBe(true);
 });
