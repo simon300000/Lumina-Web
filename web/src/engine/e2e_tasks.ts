@@ -157,6 +157,23 @@ const tasks = {
     const results = await context.map("e2e.workerId", indices, () => [], payload.maxWorkers);
     return { order: results.map(({ index }) => index), workers: results.map(({ worker }) => worker) };
   },
+  /**
+   * Like svg-core: load a module, then start `count` threads from the same script. Emscripten throws in
+   * `onerror`. The threads are stopped after `ms`.
+   */
+  "e2e.moduleThreads": async () => async (payload: { count: number; ms: number }): Promise<string> => {
+    await loadWasm("e2e_other");
+    const threads = Array.from({ length: payload.count }, () => {
+      const thread = new Worker(siteFileUrl("wasm/e2e_other/e2e_other.js"), { type: "module" });
+      thread.onerror = (event) => {
+        throw event;
+      };
+      return thread;
+    });
+    await new Promise((resolve) => setTimeout(resolve, payload.ms));
+    for (const thread of threads) thread.terminate();
+    return "done";
+  },
   "e2e.geos": async () => (await import("./e2e_geos")).runGeosCheck,
   /** Leaves an unfinished file open until its Worker is stopped. */
   "e2e.partialWrite": async () => async (payload: { bytes: number }) => {

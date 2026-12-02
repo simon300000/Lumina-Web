@@ -186,6 +186,52 @@ test("threads that fail together only end their own task", async ({ page, site }
   await expectPoolWorks(page);
 });
 
+for (const problem of ["missing", "changed"] as const) {
+  test(`threads whose cached script was lost: ${problem}`, async ({ page, site }) => {
+    await openApp(page, site);
+    const file = (await page.evaluate(async () => {
+      const urls: string[] = [];
+      for (const name of await caches.keys()) {
+        for (const request of await (await caches.open(name)).keys()) urls.push(new URL(request.url).pathname);
+      }
+      return urls;
+    })).filter((path) => path.endsWith("/e2e_other.js"));
+    expect(file).toEqual([]);
+    const done = { status: 200, text: '{"result":"done"}' };
+    // The same Worker loads the module first and later starts its threads.
+    expect(await runTask(page, "e2e.moduleThreads", { count: 0, ms: 0 })).toMatchObject(done);
+    const deleted = await page.evaluate(async () => {
+      let count = 0;
+      for (const name of await caches.keys()) {
+        const cache = await caches.open(name);
+        for (const request of await cache.keys()) {
+          if (new URL(request.url).pathname.endsWith("/e2e_other.js") && (await cache.delete(request))) count += 1;
+        }
+      }
+      return count;
+    });
+    expect(deleted).toBe(1);
+    const original = site.directory;
+    if (problem === "missing") await site.stop();
+    else {
+      site.directory = mkdtempSync(join(tmpdir(), "lumina-e2e-"));
+      cpSync(original, site.directory, { recursive: true });
+      const path = readdirSync(join(site.directory, "wasm"), { recursive: true, withFileTypes: true })
+        .find((entry) => entry.name === "e2e_other.js")!;
+      appendFileSync(join(path.parentPath, path.name), "\n// changed\n");
+    }
+    expect(await runTask(page, "e2e.moduleThreads", { count: 3, ms: 2000 }, 4)).toMatchObject(FAILED);
+    if (problem === "missing") await site.start();
+    site.directory = original;
+    for (let round = 0; round < 3; round++) {
+      expect(await runTask(page, "e2e.moduleThreads", { count: 3, ms: 300 }, 4), `round ${round}`).toMatchObject(done);
+    }
+    const together = await Promise.all(Array.from({ length: 6 }, () =>
+      runTask(page, "e2e.moduleThreads", { count: 3, ms: 300 }, 4)));
+    for (const result of together) expect(result).toMatchObject(done);
+  });
+}
+
 test("a late error of a stopped thread affects neither its task nor a later one", async ({ page, site }) => {
   await openApp(page, site);
   for (let round = 0; round < 2; round++) {
