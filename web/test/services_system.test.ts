@@ -243,7 +243,7 @@ function printerPorts(c: PrinterCase, defaults: PrinterCase, slicers: { id: stri
     })),
     supportedSlicers: slicers,
     defaultSlicerId: "BambuStudio",
-    loadMachineRegistry: () => {
+    loadMachineRegistry: async () => {
       if (registry === null) return null;
       if ("error" in registry) {
         throw registry.error === "JSONDecodeError" ? new JSONDecodeError("bad", "x", 0) : new KeyError("schema");
@@ -298,7 +298,7 @@ describe("printers and slicers", () => {
 describe("routes that use other modules", () => {
   const basePorts = (over: Partial<SystemPorts>): SystemPorts => ({
     listPrinterProfiles: () => [], supportedSlicers: [], defaultSlicerId: "BambuStudio",
-    loadMachineRegistry: () => null, machineRegistryAssetExists: async () => false, resolveInstalledBedModel: () => null,
+    loadMachineRegistry: async () => null, machineRegistryAssetExists: async () => false, resolveInstalledBedModel: () => null,
     templates: {
       listTemplates: async () => [{ id: "a" }],
       importTemplate: async () => ({ id: "t1" }),

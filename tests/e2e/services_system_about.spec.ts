@@ -32,7 +32,7 @@ test("About window shows the credit, license and modification note (Chinese)", a
   await expect(notices).toContainText("修改说明: 本版本是 Lumina-Layers 的修改版");
   await expect(notices).toContainText("在浏览器中本地运行");
   const hrefs = await dialog.locator("a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
-  expect(hrefs.sort()).toEqual([ORIGINAL_URL, ORIGINAL_URL, "https://luminastudio.com.cn/"].sort());
+  expect(hrefs.sort()).toEqual([ORIGINAL_URL, ORIGINAL_URL, "https://luminastudio.com.cn/", `${new URL(page.url()).origin}/licenses/index.html`].sort());
 
   // No horizontal scrolling on a phone-width screen.
   await page.setViewportSize({ width: 360, height: 700 });

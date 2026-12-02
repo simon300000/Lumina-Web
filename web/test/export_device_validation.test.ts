@@ -4,7 +4,7 @@
 // and str(error), plus the template loader's arguments, all compared exactly. FatCat's Prusa catalog comes from
 // tests/fixtures/machine_registry/prusa_catalog.json (dumped from the Python FatCat); loadFatcat is stubbed.
 import { readFileSync } from "node:fs";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { fixtureLoads } from "./support/threemf.ts";
 
 const templateCalls: unknown[][] = [];
@@ -53,6 +53,16 @@ const reference = JSON.parse(
 );
 const bundledJson = readFileSync(new URL("../../upstream/machine_registry/registry.json", import.meta.url), "utf8");
 
+const { ensureMachineRegistrySource } = await import("../src/api/machine_registry_source.ts");
+const { resolveMachineRegistryRoot } = await import("../src/core/machine_registry.ts");
+
+// The validation loads the site registry once (api/machine_registry_source.ts); each case then injects its own.
+let siteSource: ReturnType<typeof resolveMachineRegistryRoot> = null;
+beforeAll(async () => {
+  await ensureMachineRegistrySource();
+  siteSource = resolveMachineRegistryRoot();
+  setMachineRegistrySource(null);
+});
 afterEach(() => setMachineRegistrySource(null));
 
 describe("validate_export_device_selection matches the original", () => {
@@ -91,6 +101,10 @@ describe("validate_export_device_selection matches the original", () => {
 });
 
 describe("registry path", () => {
+  it("is loaded from the published registry.json", () => {
+    expect(siteSource?.registryJson).toBe(bundledJson);
+  });
+
   it("is the injected source", () => {
     expect(machineRegistryPath()).toBeNull();
     const source = { registryJson: bundledJson };

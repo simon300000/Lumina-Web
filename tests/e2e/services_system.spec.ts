@@ -72,6 +72,10 @@ test("clear cache from the settings panel, and its statistics in the answer", as
   // Files that the cleanup may delete: two uploads of the test route become download entries of a session.
   const session = await apiJson<{ session_id: string }>(page, "POST", "/api/e2e/session");
   expect(session.session_id).toBeTruthy();
+  // Settings and statistics are not cache. (Checked around the direct call: once the settings panel has the
+  // printer list, the interface saves its own settings, which do not have this value.)
+  const saved = await apiJson<SettingsResponse>(page, "GET", "/api/system/settings");
+  await apiJson(page, "POST", "/api/system/settings", { ...saved.settings, last_lut: "kept" });
   const direct = await apiJson<{
     status: string; message: string; deleted_files: number; freed_bytes: number;
     details: { registry_cleaned: number; sessions_cleaned: number; output_files_cleaned: number };
@@ -81,9 +85,7 @@ test("clear cache from the settings panel, and its statistics in the answer", as
   // Only files count, and the session had none.
   expect(direct.deleted_files).toBe(direct.details.registry_cleaned + direct.details.output_files_cleaned);
   expect(direct.message).toBe(`Cache cleared: ${direct.deleted_files} files deleted`);
-  // Settings and statistics are not cache.
-  const saved = await apiJson<SettingsResponse>(page, "GET", "/api/system/settings");
-  await apiJson(page, "POST", "/api/system/settings", { ...saved.settings, last_lut: "kept" });
+  expect((await apiJson<SettingsResponse>(page, "GET", "/api/system/settings")).settings.last_lut).toBe("kept");
   await page.getByTestId("header-menu-button").click();
   await page.getByRole("menuitem", { name: /设置/ }).or(page.getByRole("button", { name: /设置/ })).first().click();
   const panel = page.getByTestId("settings-panel");
@@ -91,8 +93,6 @@ test("clear cache from the settings panel, and its statistics in the answer", as
   await panel.getByRole("button", { name: /维护|Maintenance/ }).first().click();
   await panel.getByRole("button", { name: "清除缓存" }).click();
   await expect(panel.getByText(/已清除 \d+ 个临时文件，释放 [\d.]+ (KB|MB)/)).toBeVisible();
-  const after = await apiJson<SettingsResponse>(page, "GET", "/api/system/settings");
-  expect(after.settings.last_lut).toBe("kept");
   const stats = await apiJson<Record<string, number>>(page, "GET", "/api/system/stats");
   expect(stats).toEqual({ calibrations: 0, extractions: 0, conversions: 0 });
 });
