@@ -1,0 +1,11 @@
+{
+ "generator": "gen_material_layer_fallback_policy.py",
+ "source": "Upstream ec3df716 results",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 12089,
+   "sha256": "b82cd05c845f9a62963e51c7675aab4a966f433435af2e6fb7c1fbeb460a3b22"
+  }
+ }
+}
