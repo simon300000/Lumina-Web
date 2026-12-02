@@ -1,0 +1,15 @@
+{
+ "generator": "gen_vector_material_3mf.py",
+ "source": "SVG of tests/fixtures/common and material archives of tests/fixtures/material_solver (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 19879,
+   "sha256": "0b304fa36fe4dec84a3e56b2b0e86d95219d18adc0061f3540c0f9b4a45ef9e1"
+  },
+  "cases.json": {
+   "bytes": 15193,
+   "sha256": "0150bd4999c2b4d1645a9612e19dbde9c5da78fee829643d13bbb61bb15a4693"
+  }
+ }
+}

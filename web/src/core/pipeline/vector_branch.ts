@@ -1033,7 +1033,10 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       slicer: ctx.slicer ?? "BambuStudio",
       nozzleSize: ctx.nozzle_size ?? "0.4",
       projectSlotNames: slotList,
-      materialTypes: ctx.material_types ?? null,
+      // S01 stores the material-archive dict as a plain object; the writer takes a Map.
+      materialTypes: ctx.material_types === null || ctx.material_types === undefined || ctx.material_types instanceof Map
+        ? ctx.material_types ?? null
+        : new Map(Object.entries(ctx.material_types as Record<string, string | null>)),
       backingOutput: ctx.backing_output ?? "same_project",
       externalSpoolMaterial: ctx.external_spool_material ?? null,
       nativeFilamentProfiles: ctx.native_filament_profiles ?? null,
