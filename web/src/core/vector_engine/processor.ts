@@ -10,8 +10,7 @@
 // mesh owner before changing one of them.
 //
 // Not ported yet, and raising VectorNotPortedError instead: the dynamic material projection of replacements, the
-// material-archive matcher hooks, the hue-aware matcher (hue_weight > 0), and the hole filter of the legacy path (core/vector_structure.py, owned by
-// legacysvg). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
+// material-archive matcher hooks, and the hue-aware matcher (hue_weight > 0). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
 import { ColorSystem } from "../../config/color_system.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
@@ -21,6 +20,7 @@ import { LUTManager } from "../../utils/lut_manager.ts";
 import { buildPalettePreviewColors } from "../pipeline/preview_color_utils.ts";
 import * as svgCore from "../../wasm/svg_core.ts";
 import { CoreDependencyError } from "../errors.ts";
+import { filterBackingHoles } from "../vector_structure.ts";
 import {
   type HoleCompensationKernel, compensateSvgRegions, compensateSvgRegionsInDomain,
 } from "../svg_hole_compensation.ts";
@@ -160,11 +160,6 @@ function intRgb(color: unknown): Rgb | null {
   return result as Rgb;
 }
 
-/** `vector_structure._filter_backing_holes`. Owned by legacysvg and not ported yet. */
-function structureFilterBackingHoles(_geometry: Geometry, _minHoleAreaMm2: number): Geometry {
-  throw new VectorNotPortedError(
-    "core/vector_structure.py _filter_backing_holes is not ported yet (legacysvg); it is needed after a fallback");
-}
 
 /** `_normalise_cached_stack_for_vector_recipe` */
 export function normaliseCachedStackForVectorRecipe(
@@ -481,7 +476,8 @@ export class VectorProcessor implements LegacyProcessor {
 
     if (stageTimings.geometry_backend !== "native" && !this.svg_hole_compensation_enabled) {
       clippedShapes.forEach((item, index) => {
-        const filtered = structureFilterBackingHoles(item.geometry, MIN_COLOR_HOLE_AREA_MM2);
+        // VectorProcessor._filter_backing_holes -> vector_structure._filter_backing_holes (legacysvg).
+        const filtered = filterBackingHoles(item.geometry, MIN_COLOR_HOLE_AREA_MM2) as Geometry;
         item.geometry = filtered;
         if (index < matchedShapes.length) matchedShapes[index]!.geometry = filtered;
       });
