@@ -11,7 +11,7 @@ import { PrinterConfig } from "../config/printer_config";
 import { NotImplementedError, ValueError } from "../engine/errors";
 import type { KDTree } from "../lib/kdtree";
 import type { NpyArray } from "../lib/npy";
-import { openImage } from "../lib/pillow_open";
+import { openImageAsync } from "../lib/pillow_open";
 import type { Image } from "../lib/pillow_image";
 import { unique } from "../lib/np_sort";
 import type { ImageArray } from "../lib/types";
@@ -171,17 +171,19 @@ export class LuminaImageProcessor {
   }
 
   /** Loads the image and resizes it to the target size with NEAREST. */
-  loadAndResizeImage(
+  async loadAndResizeImage(
     file: ImageFile,
     targetWidthMm: number,
     modelingMode: ModelingMode,
     blurKernel: number,
     smoothSigma: number,
-  ): { image: Image; targetW: number; targetH: number; pixelScale: number; blurKernel: number; smoothSigma: number } {
+  ): Promise<{ image: Image; targetW: number; targetH: number; pixelScale: number; blurKernel: number; smoothSigma: number }> {
     if (file.filename.toLowerCase().endsWith(".svg")) {
       throw new NotImplementedError("SVG input needs svg_rasterizer, which is not ported yet");
     }
-    const image = openImage(file.bytes, file.filename).convert("RGBA");
+    // Upstream opens the path, so Pillow tries the plugin of its extension first. Its process registers HEIF.
+    const extension = /\.[^./\\]*$/.exec(file.filename)?.[0];
+    const image = (await openImageAsync(file.bytes, { filename: file.filename, extension })).convert("RGBA");
     let targetW: number;
     let pixelScale: number;
     if (modelingMode === "high-fidelity") {
@@ -211,16 +213,16 @@ export class LuminaImageProcessor {
   }
 
   /** process_image: the matched colors, recipes and solid mask of an image. */
-  processImage(
+  async processImage(
     file: ImageFile,
     targetWidthMm: number,
     modelingMode: ModelingMode,
     quantizeColorCount: number,
     blurKernel = 0,
     smoothSigma = 10,
-  ): ProcessResult {
+  ): Promise<ProcessResult> {
     const started = performance.now();
-    const loaded = this.loadAndResizeImage(file, targetWidthMm, modelingMode, blurKernel, smoothSigma);
+    const loaded = await this.loadAndResizeImage(file, targetWidthMm, modelingMode, blurKernel, smoothSigma);
     const { targetW, targetH, pixelScale } = loaded;
     const rgba = loaded.image.toUint8Array();
     const pixels = targetW * targetH;
