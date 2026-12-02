@@ -153,13 +153,16 @@ import { mean } from '../../../src/lib/np_reduce.ts';
 import { pyRound } from '../../../src/lib/py_builtins.ts';
 import { fixtureJson, fixtureNpz } from '../../lib/fixtures.ts';
 
-// Added after the first run of fitComponent() (main's decision, following the project's convention for
-// differences that wait for the user). Limits and references are unchanged. The saved fits whose results
-// do not meet the limits above, with the fields that fail. They are skipped as "unresolved:", which is
-// neither accepted nor passed: only the user can accept them. A separate test requires that exactly these
-// fits differ. Of 301 saved fits, 104 differ: E or k beyond least_squares_parameters (largest: E by
-// 0.0034, k by 2.6e-4) and in 25 fits also the stored 6-decimal E or k. C0 and rmse meet their limits.
-const UNRESOLVED: Record<string, string> = {
+// Known differences, accepted by the user (2026-12-02). Limits and references are unchanged. The saved
+// fits whose results do not meet the limits above, with the fields that fail. They are skipped as
+// "known differences:", which is not a pass. A separate test requires that exactly these fits differ.
+// Of 301 saved fits, 104 differ: E or k beyond least_squares_parameters (largest: E by 0.003424, k by
+// 2.58e-4) and in 25 fits also the stored 6-decimal E or k. C0 and rmse meet their limits.
+// Cause: the last bits of exp and log differ from the macOS math library, and the original SVD is Apple's
+// closed-source Accelerate. Effect: chosen parameters differ in the 6th decimal (k60, uniform,
+// none_selected, import_merge); fits that are not chosen differ in E by up to 0.0034. Predicted uint8
+// colors, orientation choice, order and RMSE do not change; "known differences: effect" checks this.
+const KNOWN_DIFFERENCES: Record<string, string> = {
   "normal_auto fit5": "k",
   "normal_auto fit8": "E, k",
   "normal_auto fit10": "E, k",
@@ -365,14 +368,18 @@ function rmseOf(t: Float64Array, white: Float64Array, black: Float64Array, [e, k
   return Math.sqrt(mean(squares));
 }
 
+/** The port's results by "<case> fitN" */
+const webFits = new Map<string, number[]>();
+
 /** Every difference of one saved fit; an empty list means that the fit meets the rules. */
-function compareFit(input: Float64Array, out: Float64Array): string[] {
+function compareFit(name: string, input: Float64Array, out: Float64Array): string[] {
   const n = input.length / 3;
   const [t, white, black] = [0, 1, 2].map((r) => input.slice(r * n, (r + 1) * n));
   const failures: string[] = [];
   let result: number[];
   try {
     result = fitComponent(t, white, black);
+    webFits.set(name, result);
   } catch (error) {
     return [`throws ${error}`];
   }
@@ -399,7 +406,7 @@ const fits: [string, string[]][] = CASES.flatMap((name) => {
     .filter((key) => /^fit\d+\.in$/.test(key))
     .map((key) => {
       const fit = key.slice(0, -3);
-      return [`${name} ${fit}`, compareFit(arrays[key].data, arrays[`${fit}.out`].data)] as [string, string[]];
+      return [`${name} ${fit}`, compareFit(`${name} ${fit}`, arrays[key].data, arrays[`${fit}.out`].data)] as [string, string[]];
     });
 });
 const report = Object.fromEntries(fits.filter(([, f]) => f.length));
@@ -412,9 +419,120 @@ afterAll(() => {
 
 describe('fitComponent', () => {
   it('has saved fits', () => expect(fits.length).toBeGreaterThan(0));
-  it.each(fits.filter(([name]) => !(name in UNRESOLVED)))('%s', (_, failures) => expect(failures).toEqual([]));
-  it.skip.each(Object.entries(UNRESOLVED))('unresolved: %s (%s)', () => {});
-  it('the fits that differ are exactly the unresolved ones', () => {
-    expect(Object.keys(report).sort()).toEqual(Object.keys(UNRESOLVED).sort());
+  it.each(fits.filter(([name]) => !(name in KNOWN_DIFFERENCES)))('%s', (_, failures) => expect(failures).toEqual([]));
+  it.skip.each(Object.entries(KNOWN_DIFFERENCES))('known differences: %s (%s)', () => {});
+  it('the fits that differ are exactly the known differences', () => {
+    expect(Object.keys(report).sort()).toEqual(Object.keys(KNOWN_DIFFERENCES).sort());
+  });
+});
+
+// ---------------------------------------------------------------------------------------------- effect
+// Added with the known differences (main's decision after the user accepted them). The workflow is not
+// ported here, so this replaces only the fit results: each value below is calculated twice with the same
+// JS code, once with the saved fits of the original ("fitN.out") and once with fitComponent(). Both must
+// give the same predicted uint8 colors (both photos, all thicknesses and channels) for every combination
+// of every extraction, the same rmse_linear in 6 decimals and within the limit for squares, the same order
+// of all combinations (saved keys 0, 1 and 3 with the recalculated rmse_linear as key 2) and the saved
+// first choice; and for cross-validation the same scores within the limit for squares and the same order
+// with ties. The differences of E and k must stay within the largest ones seen (E 0.003424, k 2.58e-4).
+const LARGEST = { e: 0.00343, k: 2.6e-4 };
+
+/** _linear_to_srgb_uint8() of one value; np.round rounds half to even. */
+function srgb8(v: number): number {
+  const c = Math.min(Math.max(v, 0), 1);
+  const s = (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055) * 255;
+  let r = Math.round(s);
+  if (Math.abs(s % 1) === 0.5) r = 2 * Math.round(s / 2);
+  return Math.min(Math.max(r, 0), 255);
+}
+
+describe('known differences: effect', () => {
+  it('E and k differ by no more than the largest differences seen', () => {
+    const beyond: string[] = [];
+    for (const name of CASES) {
+      const arrays = fixtureNpz(`gradient_fit/${name}.npz`);
+      for (const key of Object.keys(arrays).filter((k) => /^fit\d+\.out$/.test(k))) {
+        const fit = `${name} ${key.slice(0, -4)}`;
+        const [a, b] = [webFits.get(fit)!, arrays[key].data as Float64Array];
+        if (!(Math.abs(a[0] - b[0]) <= LARGEST.e) || !(Math.abs(a[1] - b[1]) <= LARGEST.k)) beyond.push(fit);
+      }
+    }
+    expect(beyond).toEqual([]);
+  });
+
+  it.each(CASES)('%s: colors, rmse, orientation, order and cross-validation do not change', (name) => {
+    const j = fixtureJson(`gradient_fit/${name}.json`);
+    const z = fixtureNpz(`gradient_fit/${name}.npz`);
+    const deref = (v: any) => (v && typeof v === 'object' && '$shared' in v ? j.shared[v.$shared] : v);
+    const port = (f: number) => webFits.get(`${name} fit${f}`)!;
+    const saved = (f: number) => [...(z[`fit${f}.out`].data as Float64Array)];
+    const input = (f: number) => z[`fit${f}.in`].data as Float64Array;
+    const problems: string[] = [];
+    j.steps.forEach((step: any, s: number) => {
+      const tr = deref(step.trace);
+      const cv: number[] | undefined = tr?.cross_validation_fits;
+      if (cv?.length) {
+        const runs = Array.from({ length: cv.length / 3 }, (_, r) => cv.slice(3 * r, 3 * r + 3));
+        const score = (r: number, params: (f: number) => number[]) => {
+          const squares: number[] = [];
+          runs.forEach((fits, o) => {
+            if (o === r) return;
+            const t = input(fits[0]);
+            const n = t.length / 3;
+            for (const sub of [0, 1]) for (let i = 0; i < n; i++) for (let ch = 0; ch < 3; ch++) {
+              const [e, k, c0w, c0b] = params(runs[r][ch]);
+              const p = e + ((sub ? c0b : c0w) - e) * Math.exp(-(t[i] * k));
+              squares.push((p - input(fits[ch])[(1 + sub) * n + i]) ** 2);
+            }
+          });
+          return Math.sqrt(mean(Float64Array.from(squares)));
+        };
+        const [a, b] = [runs.map((_, r) => score(r, port)), runs.map((_, r) => score(r, saved))];
+        a.forEach((v, r) => {
+          if (!rmseLimit(v, b[r])) problems.push(`step ${s} cross-validation run ${r}: ${v} instead of ${b[r]}`);
+        });
+        const order = (x: number[]) => x.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map((p) => p[1]).join();
+        if (order(a) !== order(b)) problems.push(`step ${s} cross-validation order`);
+        const ties = (x: number[]) => x.map((v, i) => x.indexOf(v) === i).join();
+        if (ties(a) !== ties(b)) problems.push(`step ${s} cross-validation ties`);
+      }
+      if (!tr?.fit_calls) return;
+      const calls: number[][] = deref(tr.fit_calls);
+      const sorted: any[] = deref(tr.sorted);
+      const cand = deref(tr.candidates);
+      const whites = deref(cand.white).map((c: any) => c.orientation);
+      const blacks = deref(cand.black).map((c: any) => c.orientation);
+      const keyOf = (i: number) => (calls.length === 1 ? `${sorted[0].white}/${sorted[0].black}`
+        : `${whites[Math.floor(i / blacks.length)]}/${blacks[i % blacks.length]}`);
+      const rmse = { port: new Map<string, number>(), saved: new Map<string, number>() };
+      calls.forEach((fits, i) => {
+        const n = input(fits[0]).length / 3;
+        const predict = (params: number[][]) => {
+          const colors: number[] = [];
+          const squares: number[] = [];
+          for (const sub of [0, 1]) for (let r = 0; r < n; r++) for (let ch = 0; ch < 3; ch++) {
+            const [e, k, c0w, c0b] = params[ch];
+            const p = e + ((sub ? c0b : c0w) - e) * Math.exp(-(input(fits[ch])[r] * k));
+            colors.push(srgb8(p));
+            squares.push((p - input(fits[ch])[(1 + sub) * n + r]) ** 2);
+          }
+          return { colors: colors.join(), rmse: Math.sqrt(mean(Float64Array.from(squares))) };
+        };
+        const [a, b] = [predict(fits.map(port)), predict(fits.map(saved))];
+        const at = `step ${s} ${keyOf(i)}`;
+        if (a.colors !== b.colors) problems.push(`${at}: uint8 colors`);
+        if (!rmseLimit(a.rmse, b.rmse) || pyRound(a.rmse, 6) !== pyRound(b.rmse, 6)) problems.push(`${at}: rmse_linear ${a.rmse} instead of ${b.rmse}`);
+        rmse.port.set(keyOf(i), a.rmse);
+        rmse.saved.set(keyOf(i), b.rmse);
+      });
+      const order = (side: 'port' | 'saved') => sorted
+        .map((r, i) => ({ r, i, rm: rmse[side].get(`${r.white}/${r.black}`)! }))
+        .sort((x, y) => x.r.score[0] - y.r.score[0] || x.r.score[1] - y.r.score[1] || x.rm - y.rm
+          || x.r.score[3] - y.r.score[3] || x.i - y.i)
+        .map((x) => `${x.r.white}/${x.r.black}`).join();
+      if (order('port') !== order('saved')) problems.push(`step ${s}: order of the combinations`);
+      if (order('port').split(',')[0] !== `${sorted[0].white}/${sorted[0].black}`) problems.push(`step ${s}: chosen orientation`);
+    });
+    expect(problems).toEqual([]);
   });
 });
