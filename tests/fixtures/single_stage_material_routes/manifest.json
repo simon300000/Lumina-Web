@@ -1,0 +1,11 @@
+{
+ "generator": "gen_single_stage_material_routes.py",
+ "source": "Synthetic requests; responses of the original routes (upstream ec3df716, TestClient)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "routes.json": {
+   "bytes": 405818,
+   "sha256": "5fe9a23299b03352aa103ddc56520b5a53191aec503bb767ab274dbd26ee2b91"
+  }
+ }
+}
