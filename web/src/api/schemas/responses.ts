@@ -60,6 +60,24 @@ export const SavedMaterialSummaryResponse = t.model("SavedMaterialSummaryRespons
   aggregation_selection: AggregationSelectionResponse.nullable().default(null),
 });
 
+/** Gradient-card material archive save response. */
+export const GradientCardMaterialSaveResponse = t.model("GradientCardMaterialSaveResponse", {
+  status: t.str(),
+  message: t.str(),
+  material_file_url: t.str(),
+  stage_a_params_url: t.str(),
+  material_summary: SavedMaterialSummaryResponse,
+  contribution: t.dict(t.any()).nullable().default(null),
+});
+
+/** Gradient-card material archive delete response. */
+export const GradientCardMaterialDeleteResponse = t.model("GradientCardMaterialDeleteResponse", {
+  status: t.str(),
+  message: t.str(),
+  directory_name: t.str(),
+  material_name: t.str(),
+});
+
 /** Summary row for a single saved material verification run. */
 export const SavedMaterialVerificationHistoryItemResponse = t.model("SavedMaterialVerificationHistoryItemResponse", {
   verification_index: t.int(),
@@ -106,11 +124,36 @@ export const SavedMaterialLibraryItemResponse = t.model("SavedMaterialLibraryIte
   sync_official: t.bool().default(false),
 });
 
+/** Gradient-card material archive metadata update response. */
+export const GradientCardMaterialUpdateResponse = t.model("GradientCardMaterialUpdateResponse", {
+  status: t.str(),
+  message: t.str(),
+  material: SavedMaterialLibraryItemResponse,
+});
+
 /** Saved gradient-card material archive library response. */
 export const GradientCardMaterialLibraryResponse = t.model("GradientCardMaterialLibraryResponse", {
   status: t.str(),
   message: t.str(),
   materials: t.list(SavedMaterialLibraryItemResponse).default(() => []),
+});
+
+/** Saved gradient-card material archive bulk export response. */
+export const GradientCardMaterialBulkExportResponse = t.model("GradientCardMaterialBulkExportResponse", {
+  status: t.str(),
+  message: t.str(),
+  download_url: t.str(),
+  filename: t.str(),
+  exported_count: t.int(),
+  exported_directory_names: t.list(t.str()).default(() => []),
+});
+
+/** Saved gradient-card material archive bulk import response. */
+export const GradientCardMaterialBulkImportResponse = t.model("GradientCardMaterialBulkImportResponse", {
+  status: t.str(),
+  message: t.str(),
+  imported_count: t.int(),
+  imported_materials: t.list(SavedMaterialSummaryResponse).default(() => []),
 });
 
 export const MaterialSyncRevisionResponse = t.model("MaterialSyncRevisionResponse", {

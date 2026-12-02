@@ -10,12 +10,12 @@
 // The per-shape diagnostics of upstream (debug log only) are not ported.
 
 import { getLogger } from "../../api/structured_logging.ts";
-import { IndexError, PyTypeError, ValueError } from "../../engine/errors.ts";
+import { AttributeError, IndexError, PyTypeError, ValueError } from "../../engine/errors.ts";
 import type { NpyArray } from "../../lib/npy.ts";
 import type { Geometry } from "../../wasm/geos.ts";
 import type { OpenCV } from "../../wasm/opencv.ts";
 import type { MatchedShape, Rgb, VectorAnalysis } from "./analysis.ts";
-import { type VectorColorMatcher, VectorNotPortedError, normaliseCachedStackForVectorRecipe } from "./processor.ts";
+import { type VectorColorMatcher, normaliseCachedStackForVectorRecipe } from "./processor.ts";
 import { type CoordScale, iterRasterPolygonComponents, rasterizeGeometryRoiMask } from "./raster_roi.ts";
 
 const log = getLogger("core.vector_engine");
@@ -382,7 +382,8 @@ function applyImpl(
     const cached = lutIndexCache.get(code);
     if (cached !== undefined) return cached;
     const queryLab = imgProcessor._rgb_to_lab(Uint8Array.from(rgb));
-    if (imgProcessor.kdtree === null) throw new VectorNotPortedError("a LUT without a KDTree is not supported here");
+    // A material archive without colours has no KDTree; upstream's kdtree.query raises AttributeError then.
+    if (imgProcessor.kdtree === null) throw new AttributeError("'NoneType' object has no attribute 'query'");
     const { indices } = imgProcessor.kdtree.query(queryLab);
     const lutIndex = Math.trunc(indices[0]!);
     lutIndexCache.set(code, lutIndex);

@@ -489,7 +489,7 @@ export async function runVectorPreviewBranch(ctx: PipelineContext, env: Pipeline
   try {
     const { cv, native } = await loadEngines(env);
     let t0 = performance.now();
-    const processor = await buildVectorProcessor(cv, ctx, colorMode);
+    const processor = await buildVectorProcessor(cv, ctx, colorMode, env.context);
     previewTiming.processor_init_s = (performance.now() - t0) / 1000;
     t0 = performance.now();
     const svg = await readFileBytes(imagePath);
@@ -746,7 +746,7 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
 
   try {
     const { cv, native } = await loadEngines(env);
-    const processor = await buildVectorProcessor(cv, ctx, colorMode);
+    const processor = await buildVectorProcessor(cv, ctx, colorMode, env.context);
     processor.enable_fridge_magnet = Boolean(enableFridgeMagnet);
     processor.fridge_magnets = [...fridgeMagnets];
     processor.enable_coating = coatingHeightMm > 0;
@@ -1033,7 +1033,10 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       slicer: ctx.slicer ?? "BambuStudio",
       nozzleSize: ctx.nozzle_size ?? "0.4",
       projectSlotNames: slotList,
-      materialTypes: ctx.material_types ?? null,
+      // S01 stores the material-archive dict as a plain object; the writer takes a Map.
+      materialTypes: ctx.material_types === null || ctx.material_types === undefined || ctx.material_types instanceof Map
+        ? ctx.material_types ?? null
+        : new Map(Object.entries(ctx.material_types as Record<string, string | null>)),
       backingOutput: ctx.backing_output ?? "same_project",
       externalSpoolMaterial: ctx.external_spool_material ?? null,
       nativeFilamentProfiles: ctx.native_filament_profiles ?? null,

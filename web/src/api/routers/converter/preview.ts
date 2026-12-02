@@ -3,8 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // All endpoints of preview.py. Differences:
-// - Steps that need modules not in main answer 501 with the missing module: the model-surface overlay and the
-//   material catalog worker.
+// - Steps that need modules not in main answer 501 with the missing module: the material catalog worker.
 // - Publication is async (file writes); a request cancelled while it publishes waits for it and then rolls
 //   the session back, as the original does. Cancelling during the compute task deletes the inputs.
 // - Layer images are encoded in a compute task instead of a thread pool.
@@ -72,6 +71,7 @@ import {
   requireSession, resolveMaterialBackingIndex, validateDynamicMaterialSettings, validateMaterialSource,
   validateSvgHoleCompensation, validateUniqueDynamicMaterialSelection,
 } from "./common";
+import { resolveSurfacePreviewConfig } from "./model_surface";
 import { ConverterSourceValidationError, validateConverterSource } from "./source_validation";
 
 export const router = new APIRouter();
@@ -694,8 +694,8 @@ router.post("/preview", {
   let targetWidthMm = form.target_width_mm;
   const modelingMode = form.modeling_mode;
   let tempPath: string | null = null;
-  const surfaceOriginalImagePath: string | null = null;
-  const surfaceConfig: Record<string, unknown> | null = null;
+  let surfaceOriginalImagePath: string | null = null;
+  let surfaceConfig: Record<string, any> | null = null;
   let tempNativeBundlePath: string | null = null;
   let projectResources: ProjectResources | null = null;
   let svgLargeFormatPolicy: Record<string, unknown> | null = null;
@@ -814,16 +814,19 @@ router.post("/preview", {
       if (error instanceof NotImplementedError) throw new HTTPException(501, error.message);
       throw error;
     }
-    const surfaceSupplied = [
-      form.surface_model_file_id, form.surface_selection_json, form.surface_footprint_json,
-      form.surface_placement_json, form.surface_model_transform_json,
-    ];
-    if (surfaceSupplied.some((value) => value)) {
-      if (![form.surface_model_file_id, form.surface_selection_json, form.surface_footprint_json,
-        form.surface_placement_json].every((value) => value)) {
-        throw new HTTPException(422, "Model surface preview requires model, selection, footprint, and placement.");
-      }
-      throw notPorted("The model-surface preview (resolve_surface_preview_config)");
+    surfaceConfig = await resolveSurfacePreviewConfig({
+      registry,
+      modelFileId: form.surface_model_file_id,
+      selectionJson: form.surface_selection_json,
+      footprintJson: form.surface_footprint_json,
+      placementJson: form.surface_placement_json,
+      sourcePath: tempPath,
+      transformJson: form.surface_model_transform_json,
+    });
+    if (surfaceConfig !== null) {
+      surfaceOriginalImagePath = tempPath;
+      tempPath = surfaceConfig.surface_artwork_path as string;
+      targetWidthMm = pyFloatValue(surfaceConfig.target_width_mm);
     }
     if (form.project_editor !== null) {
       let editorParams: Record<string, number>;
@@ -1079,6 +1082,21 @@ router.post("/preview", {
       }
       store.put(sessionId, "image_path", tempPath);
       store.put(sessionId, "source_basename", resolveUploadSourceBasename(sourceFilename, tempPath!));
+      if (surfaceConfig !== null) {
+        store.put(sessionId, "surface_overlay_enabled", true);
+        store.put(sessionId, "surface_model_file_id", surfaceConfig.surface_model_file_id);
+        store.put(sessionId, "surface_model_path", surfaceConfig.surface_model_path);
+        store.put(sessionId, "surface_selection", surfaceConfig.surface_selection);
+        store.put(sessionId, "surface_footprint", surfaceConfig.surface_footprint);
+        store.put(sessionId, "surface_placement", surfaceConfig.surface_placement);
+        store.put(sessionId, "surface_model_transform", surfaceConfig.surface_model_transform);
+        store.put(sessionId, "surface_artwork_path", surfaceConfig.surface_artwork_path);
+        store.put(sessionId, "surface_target_width_mm", surfaceConfig.target_width_mm);
+        store.put(sessionId, "surface_target_height_mm", surfaceConfig.target_height_mm);
+        if (surfaceOriginalImagePath !== null) {
+          store.put(sessionId, "surface_source_image_path", surfaceOriginalImagePath);
+        }
+      }
       store.put(sessionId, "lut_path", lutPath);
       if (projectResources !== null) {
         store.put(sessionId, "project_materials_dir", projectResources.materials_dir);
@@ -1115,6 +1133,7 @@ router.post("/preview", {
       store.put(sessionId, "free_color_set", new Set());
       if (svgLargeFormatPolicy !== null) store.put(sessionId, "svg_large_format_policy", svgLargeFormatPolicy);
       store.registerTempFile(sessionId, tempPath!);
+      if (surfaceOriginalImagePath !== null) store.registerTempFile(sessionId, surfaceOriginalImagePath);
       if (tempNativeBundlePath !== null) store.registerTempFile(sessionId, tempNativeBundlePath);
       store.registerTempFile(sessionId, workerPreviewPngPath);
       if (workerRawPreviewPngPath !== null) store.registerTempFile(sessionId, workerRawPreviewPngPath);

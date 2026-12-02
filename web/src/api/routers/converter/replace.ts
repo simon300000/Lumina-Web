@@ -40,6 +40,7 @@ import { pyRound } from "../../../lib/py_builtins";
 import { COLOR_RGB2LAB, type OpenCV, loadOpenCV } from "../../../wasm/opencv";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { dynamicMaterialResultFromCache } from "../../dynamic_material_response";
+import { lutPathExists } from "../../lut_path";
 import { EDITOR_PROJECT_MAX_BYTES, buildEditorProject, decodeEditorProject } from "../../editor_project";
 import {
   EditorCommitReplayError, advanceEditorContentRevision, beginEditorCommit, failEditorCommit,
@@ -2018,7 +2019,7 @@ async function resolveRecipeSourceMetadata(
     } as never), null, null];
   }
   const lutPath: unknown = sessionData.lut_path;
-  if (typeof lutPath !== "string" || !lutPath || !(await fileExists(lutPath))) {
+  if (typeof lutPath !== "string" || !lutPath || !(await lutPathExists(lutPath))) {
     throw new HTTPException(409, "LUT/source file missing. Preview again first.");
   }
   const { rgb, stacks, metadata } = await LUTManager.loadLutWithMetadata(lutPath);
