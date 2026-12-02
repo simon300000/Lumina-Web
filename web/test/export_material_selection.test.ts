@@ -286,5 +286,6 @@ describe("presenter", () => {
       const { name, selection: _, device_profile_id: __, devices: ___, ...result } = item;
       expect({ name, ...actual }).toEqual({ name, ...result });
     }
-  });
+    // About 1.5 s alone, but over 5 s when the full suite loads the machine.
+  }, 60_000);
 });
