@@ -31,6 +31,8 @@ import { Cv2Error } from "../../wasm/opencv.ts";
 import { normalizeNozzleSize } from "../../config/printers.ts";
 import { parseHexColor } from "../color_similarity.ts";
 import { CachedPreviewAnalysisError } from "../errors.ts";
+import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../material_dynamic_errors.ts";
+import { recordDynamicMaterialError } from "./material_dynamic_layers.ts";
 import { generateModelFilename } from "../naming.ts";
 import { previewAnalysisReuseIsRequired } from "../preview_analysis_cache.ts";
 import { buildMesh, concatenateMeshesFast } from "../vector_engine/mesh.ts";
@@ -622,6 +624,9 @@ export async function runVectorPreviewBranch(ctx: PipelineContext, env: Pipeline
     return ctx;
   } catch (error) {
     if (error instanceof MemoryError) throw error;
+    if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
+      return recordDynamicMaterialError(ctx, error);
+    }
     // Upstream records every other exception, including steps that are not implemented.
     const message = error instanceof Error ? error.message : String(error);
     ctx.error = `[VECTOR_PREVIEW] ${message}`;
