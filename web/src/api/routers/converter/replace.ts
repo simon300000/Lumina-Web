@@ -17,6 +17,8 @@ import { colorsWithinDeltaE, parseHexColor } from "../../../core/color_similarit
 import { DEFAULT_GRID_RESOLUTION, loadMaterialSolverCacheWithFallback } from "../../../core/material_cache";
 import { MITM_MAX_LAYER_COUNT, predictMaterialRecipeSrgb, solveImageColorsOptimal } from "../../../core/material_color_solver";
 import { DynamicMaterialCandidateError } from "../../../core/material_dynamic_errors";
+import { rebuildDynamicMaterialAfterReplacement } from "../../../core/material_dynamic_replacement";
+import { recomputeDynamicMaterialBenefitCurve } from "../../../core/pipeline/material_dynamic_layers";
 import { loadSolverRuntime } from "../../../core/material_lut_provider";
 import { inferMaterialArchiveBaseChannelIdx, loadMultipleMaterials } from "../../../core/material_lut_synthesis";
 import { extractColorPalette } from "../../../core/pipeline/pipeline_utils";
@@ -28,7 +30,7 @@ import { requantizeGradientRegions } from "../../../core/gradient_region_requant
 import { REGION_ID_ENCODING_MULTIPLIER } from "../../../core/gradient_group_analyzer";
 import type { NdArray } from "../../../core/ndarray";
 import {
-  EOFError, IndexError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError,
+  EOFError, IndexError, KeyError, OSError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
 import { HTTPException, HttpResponse } from "../../../engine/http";
 import * as t from "../../../engine/schema";
@@ -49,7 +51,7 @@ import {
 import type { FileRegistry } from "../../file_registry";
 import {
   PreviewCacheRevisionConflict, getPreviewCacheMetadata, hydratePreviewCache, isPreviewCacheArtifactRef,
-  persistPreviewCache, previewCacheTransaction,
+  deepCopy, persistPreviewCache, previewCacheTransaction,
 } from "../../preview_cache_artifacts";
 import {
   REPLACEMENT_CACHE_METADATA_FIELDS, type Checkpoint, canRedo, canUndo, pushReplacementCheckpoint, replacementHistoryLock, restoreFromHistory,
@@ -1083,9 +1085,41 @@ async function syncMaterialArchiveMatrixForDiff(
   const substrate = String(cache.material_substrate || sessionData.material_substrate || "white");
   const targets = uniqueMaskedColors(updated, diff);
   if (dynamicEnabled) {
-    throw new NotImplementedError(
-      "rebuild_dynamic_material_after_replacement (core/material_dynamic_replacement.py) is not ported yet",
-    );
+    const targetMap = view(cache.quantized_image ?? null);
+    if (targetMap === null || !sameShapes(targetMap.shape, updated.shape)) {
+      throw new DynamicMaterialCandidateError("dynamic target RGB map is unavailable or inconsistent", {
+        layer_count: maxLayers, phase: "target_map",
+      });
+    }
+    const backing = resolveMaterialBackingIndex(selected as unknown[], sessionData.material_backing_material_index);
+    const minLayers = Math.trunc(Number(sessionData.material_min_layer_count || 5));
+    const tolerance = Number(sessionData.material_delta_e00_tolerance ?? 0.5);
+    let regionMasks: Map<string, NdArray>;
+    try {
+      regionMasks = resolveRecipeOverrideMasks(sessionData, sessionData.recipe_overrides ?? null,
+        [updated.shape[0]!, updated.shape[1]!]);
+    } catch (error) {
+      if (!(error instanceof ValueError)) throw error;
+      throw new DynamicMaterialCandidateError("Committed recipe override masks are missing or invalid", {
+        layer_count: maxLayers, phase: "manual_mask",
+      });
+    }
+    const solidView = view(cache.mask_solid ?? null);
+    const result = await rebuildDynamicMaterialAfterReplacement(await sharedOpenCV(), {
+      updatedRgb: updated, diffMask: { dtype: "bool", shape: [updated.shape[0]!, updated.shape[1]!], data: diff },
+      targetRgbMap: targetMap, solidMask: solidView ? { dtype: "bool", shape: [...solidView.shape], data: boolMask(solidView) } : null,
+      materialMatrix: matrix, materials, backingMaterialIndex: backing, layerHeightMm, substrate,
+      minLayerCount: minLayers, maxLayerCount: maxLayers, deltaE00Tolerance: tolerance, regionMasks,
+      recipeOverrides: sessionData.recipe_overrides ?? null, existingSolverInfo: cache.material_solver_info ?? null,
+    });
+    updated.data.set(result.matched_rgb.data);
+    cache.material_matrix = result.material_matrix;
+    cache.quantized_image = result.target_rgb_map;
+    cache.color_layers = maxLayers;
+    cache.layer_height_mm = layerHeightMm;
+    cache.material_dynamic_layer_info = result.dynamic_layer_info;
+    cache.material_solver_info = result.solver_info;
+    return;
   }
   const gridResolution = Math.trunc(Number(sessionData.material_grid_resolution || DEFAULT_GRID_RESOLUTION));
   const cv = await sharedOpenCV();
@@ -2534,9 +2568,41 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
         }
       }
       if (dynamicRecipe !== null) {
-        throw new NotImplementedError(
-          "recompute_dynamic_material_benefit_curve (core/pipeline/material_dynamic_layers.py) is not ported yet",
-        );
+        const targetView = view(cache.quantized_image ?? null);
+        if (targetView === null || !sameShapes(targetView.shape, updated.shape)) {
+          throw new HTTPException(409, "Dynamic target RGB map is unavailable. Re-run preview.");
+        }
+        const targetMap = { dtype: "uint8" as const, shape: [...updated.shape], data: Uint8Array.from(targetView.data as ArrayLike<number>) };
+        for (let p = 0; p < combined.length; p++) if (combined[p]) targetMap.data.set(predicted, 3 * p);
+        cache.quantized_image = targetMap;
+        const info = cache.material_dynamic_layer_info;
+        if (info !== null && typeof info === "object" && !Array.isArray(info)) {
+          const nextInfo = deepCopy(info) as Record<string, any>;
+          const solidView = view(cache.mask_solid ?? null);
+          if (solidView === null || !sameShape2(solidView.shape, updated.shape[0]!, updated.shape[1]!)) {
+            throw new HTTPException(409, "Dynamic printable mask is inconsistent. Re-run preview.");
+          }
+          const solidMask = boolMask(solidView);
+          const manual = new Uint8Array(solidMask.length);
+          const resolver: SessionData = { ...data, [RECIPE_OVERRIDE_APPLIED_MASKS_KEY]: applied };
+          let existingMasks: Map<string, NdArray>;
+          try {
+            existingMasks = resolveRecipeOverrideMasks(resolver, existing, [updated.shape[0]!, updated.shape[1]!]);
+          } catch (error) {
+            if (!(error instanceof ValueError)) throw error;
+            throw new HTTPException(422,
+              "Committed recipe override mask is missing or invalid. Re-apply the color replacement, then try again.");
+          }
+          for (const mask of existingMasks.values()) for (let p = 0; p < manual.length; p++) if (Number(mask.data[p])) manual[p] = 1;
+          for (let p = 0; p < manual.length; p++) if (combined[p] && solidMask[p]) manual[p] = 1;
+          const automatic = Uint8Array.from(solidMask, (v, p) => (v && !manual[p] ? 1 : 0));
+          const colors = Array.isArray(nextInfo.colors) ? nextInfo.colors : [];
+          nextInfo.benefit_curve = recomputeDynamicMaterialBenefitCurve(await sharedOpenCV(), colors, targetMap,
+            { dtype: "bool", shape: [...solidView.shape], data: automatic });
+          nextInfo.benefit_curve_scope = "automatic_pixels";
+          nextInfo.benefit_curve_pixel_count = automatic.reduce((a, v) => a + v, 0);
+          cache.material_dynamic_layer_info = nextInfo;
+        }
       }
       cache.matched_rgb = updated;
       cache.material_matrix = matrix;
@@ -2548,7 +2614,14 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
       for (const [regionId] of items) {
         existing.push({
           region_id: regionId, recipe: [...body.recipe], layer_order: body.layer_order,
-          color_layers: matrix.shape[2], layer_height_mm: Number(body.layer_height_mm),
+          color_layers: dynamicRecipe !== null ? dynamicRecipe.actual_layer_count : matrix.shape[2],
+          layer_height_mm: Number(body.layer_height_mm),
+          ...(dynamicRecipe !== null ? {
+            actual_recipe_top_to_bottom: [...dynamicRecipe.actual_recipe_top_to_bottom],
+            print_recipe_top_to_bottom: [...dynamicRecipe.print_recipe_top_to_bottom],
+            actual_layer_count: dynamicRecipe.actual_layer_count,
+            padding_layer_count: dynamicRecipe.padding_layer_count,
+          } : {}),
           ...(virtualPayload ? { virtual_materials: virtualPayload } : {}),
         });
       }
