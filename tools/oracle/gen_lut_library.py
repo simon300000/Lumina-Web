@@ -155,6 +155,14 @@ def array(value: np.ndarray | None) -> Any:
     return {"dtype": a.dtype.str, "shape": list(a.shape), "sha256": array_digest(a)}
 
 
+def local(text: str) -> str:
+    """Upstream stores resolved absolute paths. Keep them relative to the library, like the paths of the Web
+    library ("lut-preset/..."), so that no local folder ends up in the fixture."""
+    prefix = json.dumps(str(OUT) + "/", ensure_ascii=False)[1:-1]
+    assert "/Users/" not in text.replace(prefix, ""), "an absolute path is left"
+    return text.replace(prefix, "")
+
+
 def attempt(function: Callable[[], Any]) -> Any:
     try:
         return {"value": function()}
@@ -168,7 +176,7 @@ for path in sorted(str(p) for p in ROOT.rglob("*") if p.is_file()):
     display = Path(path).stem
     loads[relative(path)] = {
         "mode": attempt(lambda: LUTManager.infer_color_mode(display, path)),
-        "load": attempt(lambda: (lambda r, s, m: {"rgb": array(r), "stacks": array(s), "metadata": json.dumps(m.to_dict(), ensure_ascii=False)})(
+        "load": attempt(lambda: (lambda r, s, m: {"rgb": array(r), "stacks": array(s), "metadata": local(json.dumps(m.to_dict(), ensure_ascii=False))})(
             *LUTManager.load_lut_with_metadata(path))),
     }
 

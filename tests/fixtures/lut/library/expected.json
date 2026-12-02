@@ -687,7 +687,7 @@
       ],
       "sha256": "ee2f84e051f2953528917ab11fd8c5dee16ee89874bd1ebc9657800fa7542d31"
      },
-     "metadata": "{\"source_kind\": \"colordb_backed\", \"supported_modes\": [{\"color_layers\": 0, \"layer_height_mm\": 0.08, \"mode_key\": \"0.08x0\", \"layer_order\": \"Top2Bottom\"}], \"custom_recipe_supported\": false, \"native_db_paths\": [\"<worktrees>/lutcore/tests/fixtures/lut/library/lut-preset/Custom/keyed_count.json\"], \"native_channel_keys\": [\"Red|P\", \"Blue|PLA Basic\"], \"palette\": {\"Red\": {\"material\": \"P\"}, \"Blue\": {\"material\": \"\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\", \"capabilities\": [\"legacy_lookup\"]}"
+     "metadata": "{\"source_kind\": \"colordb_backed\", \"supported_modes\": [{\"color_layers\": 0, \"layer_height_mm\": 0.08, \"mode_key\": \"0.08x0\", \"layer_order\": \"Top2Bottom\"}], \"custom_recipe_supported\": false, \"native_db_paths\": [\"lut-preset/Custom/keyed_count.json\"], \"native_channel_keys\": [\"Red|P\", \"Blue|PLA Basic\"], \"palette\": {\"Red\": {\"material\": \"P\"}, \"Blue\": {\"material\": \"\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 0, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW (Black & White)\", \"capabilities\": [\"legacy_lookup\"]}"
     }
    }
   },
