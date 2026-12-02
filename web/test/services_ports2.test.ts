@@ -59,7 +59,7 @@ beforeAll(async () => {
 afterAll(() => setLogSink(() => undefined));
 
 describe("wirePorts()", () => {
-  it("connects everything main implements; preview_resources and the registry functions still fail clearly", () => {
+  it("connects everything main implements; preview_resources and measuredGradientPreview still fail clearly", () => {
     for (const name of ["listPrinterProfiles", "supportedSlicers", "defaultSlicerId", "loadMachineRegistry",
       "machineRegistryAssetExists", "resolveInstalledBedModel", "templates", "heightmapLoadAndValidate",
       "prepareBrowserPreview"] as const) {
@@ -69,12 +69,13 @@ describe("wirePorts()", () => {
       expect(() => systemPorts()[name], name).toThrow(NotImplementedError);
     }
     expect(typeof contributionDeps.getLutPath).toBe("function");
-    for (const name of ["getAllLutFiles", "parseLut", "filamentDisplay", "lutBoardPreview"] as const) {
+    for (const name of ["getAllLutFiles", "parseLut", "filamentDisplay", "lutBoardPreview", "resolveSavedMaterialDir",
+      "resolveStageAParamsPath", "displayPayloadFromMaterialArchive", "pickerMetadataFromArchive",
+      "materialContentHashFromFileRecords", "localMaterialContentHash", "installedMaterials", "catalogMaterialSource",
+      "readInstalledLutIndex", "safeIndexInstalledPath", "registryUrl", "isStaticCatalog", "snapshotActivity"] as const) {
       expect(typeof contributionDeps[name], name).toBe("function");
     }
-    for (const name of ["resolveSavedMaterialDir", "measuredGradientPreview", "readInstalledLutIndex"] as const) {
-      expect(() => contributionDeps[name], name).toThrow(NotImplementedError);
-    }
+    expect(() => contributionDeps.measuredGradientPreview).toThrow(NotImplementedError);
   });
 
   it("injects the published registry.json and FatCat's PrusaSlicer picker asset index", () => {
