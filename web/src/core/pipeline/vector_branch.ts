@@ -489,7 +489,7 @@ export async function runVectorPreviewBranch(ctx: PipelineContext, env: Pipeline
   try {
     const { cv, native } = await loadEngines(env);
     let t0 = performance.now();
-    const processor = await buildVectorProcessor(cv, ctx, colorMode);
+    const processor = await buildVectorProcessor(cv, ctx, colorMode, env.context);
     previewTiming.processor_init_s = (performance.now() - t0) / 1000;
     t0 = performance.now();
     const svg = await readFileBytes(imagePath);
@@ -746,7 +746,7 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
 
   try {
     const { cv, native } = await loadEngines(env);
-    const processor = await buildVectorProcessor(cv, ctx, colorMode);
+    const processor = await buildVectorProcessor(cv, ctx, colorMode, env.context);
     processor.enable_fridge_magnet = Boolean(enableFridgeMagnet);
     processor.fridge_magnets = [...fridgeMagnets];
     processor.enable_coating = coatingHeightMm > 0;
