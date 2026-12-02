@@ -13,9 +13,10 @@ import { handleRequest, startApp } from "../../src/api/app";
 import { workerPool } from "../../src/api/dependencies";
 import { VectorizeParams } from "../../src/api/schemas/vectorizer";
 import { vectorizeFile, workerVectorize } from "../../src/api/workers/vectorizer_workers";
-import { KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../src/engine/errors";
+import { KeyError, MemoryError, OSError, PyTypeError, RuntimeError, ValueError } from "../../src/engine/errors";
 import type { HttpResponse } from "../../src/engine/http";
 import { fileExists, readFileBytes, writeFile } from "../../src/engine/storage";
+import { VectorizerJob } from "../../src/wasm/vectorizer";
 import { DEFAULTS } from "./helpers";
 import { type Difference, LIMITS, type VectorizerOutput, compare, initRenderer } from "./metrics";
 
@@ -30,15 +31,19 @@ const api = JSON.parse(text(read("api.json"))) as {
   worker_errors: Record<string, ApiResult>;
 };
 
-async function request(method: string, path: string, entries?: [string, string | File][]): Promise<HttpResponse> {
+async function request(
+  method: string, path: string, entries?: [string, string | File][], headers = new Headers(),
+): Promise<HttpResponse> {
   return handleRequest({
-    method, path, query: new URLSearchParams(), headers: new Headers(),
+    method, path, query: new URLSearchParams(), headers,
     body: entries ? { kind: "form", entries } : null, signal: new AbortController().signal,
   });
 }
 
-function post(params: string | null, file: File): Promise<HttpResponse> {
-  return request("POST", "/api/vectorize", [["image", file], ...(params === null ? [] : [["params", params] as [string, string]])]);
+function post(params: string | null, file: File, headers?: Headers): Promise<HttpResponse> {
+  return request(
+    "POST", "/api/vectorize", [["image", file], ...(params === null ? [] : [["params", params] as [string, string]])], headers,
+  );
 }
 
 const json = (response: HttpResponse) => JSON.parse(response.body as string) as unknown;
@@ -108,6 +113,28 @@ describe("routes", () => {
     vi.spyOn(workerPool, "submit").mockRejectedValue(error);
     const response = await post("{}", new File(["x"], "a.png"));
     expect([response.status, json(response)]).toEqual([500, { detail: "Vectorization failed. Check server logs for details." }]);
+  });
+
+  // check_vectorizer_memory_error.py shows both responses of the original app. Real failed allocations in C++ are
+  // tested in vectorizer.test.ts.
+  test.each([
+    [new MemoryError("std::bad_alloc"), MemoryError, "Internal server error"],
+    [new RuntimeError("cv::Mat"), RuntimeError, "Vectorization failed. Check server logs for details."],
+    [new WebAssembly.RuntimeError("unreachable"), RuntimeError, "Vectorization failed. Check server logs for details."],
+    [new RangeError("Array buffer allocation failed"), RuntimeError, "Vectorization failed. Check server logs for details."],
+  ])("%s in the module goes through the worker and the route", async (thrown, type, detail) => {
+    vi.spyOn(VectorizerJob.prototype, "run").mockImplementation(() => { throw thrown; });
+    const dispose = vi.spyOn(VectorizerJob.prototype, "dispose");
+    const error = await vectorizeFile(read("files/rgb.png"), VectorizeParams.create({})).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(type);
+    expect((error as Error).message).toBe(thrown.message);
+    expect(dispose).toHaveBeenCalledTimes(1);
+
+    vi.spyOn(workerPool, "submit").mockRejectedValue(error);
+    for (const headers of [new Headers(), new Headers({ "X-Lumina-Async": "1" })]) {
+      const response = await post("{}", new File(["x"], "a.png"), headers);
+      expect([response.status, json(response)]).toEqual([500, { detail }]);
+    }
   });
 });
 
