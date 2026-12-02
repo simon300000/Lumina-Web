@@ -47,6 +47,17 @@ import {
   VectorNotPortedError, VectorProcessor, lutMatcher, peekParseClipCacheEntry, vectorParseClipCacheKey,
 } from "../vector_engine/processor.ts";
 import { buildPreviewCache } from "../vector_engine/preview_cache.ts";
+import { type Bounds as Bounds3, Scene, Trimesh } from "../../lib/trimesh.ts";
+import { applyTransform } from "../../lib/trimesh_ops.ts";
+import { type Geometry, scale as scaleGeometry } from "../../wasm/geos.ts";
+import * as svgCore from "../../wasm/svg_core.ts";
+import { createKeychainLoop } from "../geometry_utils.ts";
+import { LoopProfile, solveVectorLoop, validateKeychainExport } from "../keychain_attachment.ts";
+import type { LayeredCoordinateDomain } from "../layered_coordinate_domain.ts";
+import { type PrintSlab, SvgCoordinateDomain, preparePrintSlabs, shouldMirrorVectorExport } from "../svg_coordinate_domain.ts";
+import {
+  type VectorLayerGeometryPolicy, type VectorSlab, buildVectorLayeredVolume, resolveVectorWriterGridMm,
+} from "../vector_layer_geometry.ts";
 import { resolveStructurePlan } from "../vector_structure.ts";
 import { type PipelineContext, type PipelineEnvironment, setVectorBranches } from "./coordinator.ts";
 import { run as runP06 } from "./p06_bed_rendering.ts";
@@ -79,6 +90,255 @@ async function loadEngines(env: PipelineEnvironment): Promise<Engines> {
 
 /** `_resolve_vector_layer_height_mm` */
 export const resolveVectorLayerHeightMm = (ctx: PipelineContext): number => resolveLayerHeightMm(ctx);
+
+// ---------------------------------------------------------------- keychain loop and outline
+
+/** `float(value)`, or null where Python raises. */
+function pyFloatOrNull(value: unknown): number | null {
+  if (typeof value === "number") return value;
+  if (typeof value === "boolean") return Number(value);
+  if (typeof value === "bigint") return Number(value);
+  if (typeof value === "string") {
+    const text = value.trim().toLowerCase().replace(/_/g, "");
+    if (/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/.test(text)) return Number(text);
+    if (/^[+-]?(inf|infinity)$/.test(text)) return text.startsWith("-") ? -Infinity : Infinity;
+    if (/^[+-]?nan$/.test(text)) return NaN;
+  }
+  return null;
+}
+
+/** `int(value or 0)`, or null where Python raises. */
+function pyIntOrNull(value: unknown): number | null {
+  const v = value || 0;
+  if (typeof v === "number") return Number.isFinite(v) ? Math.trunc(v) : null;
+  if (typeof v === "boolean") return Number(v);
+  if (typeof v === "string" && /^\s*[+-]?\d+\s*$/.test(v)) return Number.parseInt(v, 10);
+  return null;
+}
+
+/** `_coerce_finite_float` */
+function coerceFiniteFloat(value: unknown, fallback: number): number {
+  const result = pyFloatOrNull(value);
+  return result === null || !Number.isFinite(result) ? fallback : result;
+}
+
+/** `_coerce_positive_float` */
+function coercePositiveFloat(value: unknown, fallback: number): number {
+  const result = coerceFiniteFloat(value, fallback);
+  return result > 0 ? result : fallback;
+}
+
+/** `_finite_scene_bounds`: [min, max] of the scene, or null when not finite or flat on an axis. */
+function finiteSceneBounds(scene: Scene): [number[], number[]] | null {
+  const bounds = scene.bounds;
+  if (bounds === null || !bounds.every(Number.isFinite)) return null;
+  const [low, high] = [bounds.slice(0, 3), bounds.slice(3, 6)];
+  if (high.some((value, axis) => value <= low[axis]!)) return null;
+  return [low, high];
+}
+
+/** `_geometry_xy_distance` */
+function geometryXyDistance(bounds: Bounds3, x: number, y: number): [number, number] {
+  const [minX, minY, , maxX, maxY] = bounds;
+  const dx = minX <= x && x <= maxX ? 0.0 : Math.min(Math.abs(x - minX), Math.abs(x - maxX));
+  const dy = minY <= y && y <= maxY ? 0.0 : Math.min(Math.abs(y - minY), Math.abs(y - maxY));
+  return [dx, dy];
+}
+
+/** Python's `<` on (dx, dy, order, name) tuples. */
+function tupleLess(a: [number, number, number, string], b: [number, number, number, string]): boolean {
+  for (let i = 0; i < 3; i += 1) if (a[i] !== b[i]) return (a[i] as number) < (b[i] as number);
+  return a[3] < b[3];
+}
+
+/** `_resolve_vector_loop_style`: the material of the nearest slot mesh, else the backing slot. */
+function resolveVectorLoopStyle(
+  ctx: PipelineContext, scene: Scene, attachX: number, attachY: number,
+  previewColors: Map<number | string, unknown>, slotNames: readonly string[],
+): [number, number[], string | null] {
+  let fallbackIdx = 0;
+  const candidate = pyIntOrNull(ctx.backing_color_id ?? 0) ?? 0;
+  if (candidate >= 0 && candidate < slotNames.length) fallbackIdx = candidate;
+  let best: [number, number, number, string] | null = null;
+  let order = 0;
+  for (const [name, geometry] of scene.geometry) {
+    const geomOrder = order++;
+    if (!slotNames.includes(name)) continue;
+    const bounds = geometry.bounds;
+    if (bounds === null || !bounds.every(Number.isFinite)) continue;
+    const [dx, dy] = geometryXyDistance(bounds, attachX, attachY);
+    const entry: [number, number, number, string] = [dx, dy, geomOrder, name];
+    if (best === null || tupleLess(entry, best)) best = entry;
+  }
+  let materialName: string | null = null;
+  let colorIdx = fallbackIdx;
+  if (best !== null) {
+    materialName = best[3];
+    colorIdx = slotNames.indexOf(materialName);
+  } else if (fallbackIdx >= 0 && fallbackIdx < slotNames.length) {
+    materialName = String(slotNames[fallbackIdx]);
+  }
+  let color = materialName ? previewColors.get(materialName) : undefined;
+  color ??= previewColors.get(colorIdx);
+  color ??= previewColors.get(String(colorIdx));
+  return [colorIdx, coercePreviewRgba(color ?? null), materialName];
+}
+
+/** `vector_keychain_body`: the print body in millimetres, Y up. */
+function vectorKeychainBody(analysis: VectorAnalysis): Geometry {
+  const structure = resolveStructurePlan(analysis);
+  return scaleGeometry(structure.body, structure.mmPerUnit, -structure.mmPerUnit, [0, 0]);
+}
+
+/** Replace a scene geometry by name (`del scene.geometry[name]`, then `add_geometry(node_name=name, geom_name=name)`). */
+function setSceneGeometry(scene: Scene, name: string, mesh: Trimesh): void {
+  if (scene.geometry.has(name)) {
+    scene.geometry.delete(name);
+    for (const [node, geometryName] of [...scene.nodes]) if (geometryName === name) scene.nodes.delete(node);
+  }
+  scene.addGeometry(mesh, name, name);
+}
+
+/** `_inject_vector_keychain_loop`: adds the keychain loop to the export scene when requested. */
+function injectVectorKeychainLoop(
+  ctx: PipelineContext, scene: Scene, previewColors: Map<number | string, unknown>, slotNames: readonly string[],
+  body: Geometry, { xMirrored = false }: { xMirrored?: boolean } = {},
+): boolean {
+  if (!truthy(ctx.add_loop)) return false;
+  const bounds = finiteSceneBounds(scene);
+  if (bounds === null) return false;
+  const profile = new LoopProfile(
+    coercePositiveFloat(ctx.loop_width, 4.0), coercePositiveFloat(ctx.loop_length, 8.0),
+    coercePositiveFloat(ctx.loop_hole, 2.5), coerceFiniteFloat(ctx.loop_angle, 0.0),
+  );
+  const pos = ctx.loop_pos;
+  let [anchorX, anchorY] = solveVectorLoop(body, profile, String(ctx.loop_position_preset || "top-center"));
+  if (Array.isArray(pos) && pos.length >= 2) {
+    anchorX = coerceFiniteFloat(pos[0], anchorX);
+    anchorY = coerceFiniteFloat(pos[1], anchorY);
+  }
+  const attachX = anchorX + coerceFiniteFloat(ctx.loop_offset_x, 0.0);
+  const attachY = anchorY + coerceFiniteFloat(ctx.loop_offset_y, 0.0);
+  const [, rgba, materialName] = resolveVectorLoopStyle(
+    ctx, scene, xMirrored ? -attachX : attachX, attachY, previewColors, slotNames,
+  );
+  const thicknessMm = Math.max(resolveLayerHeightMm(ctx), bounds[1][2]! - bounds[0][2]!);
+  let loopMesh: Trimesh | null = createKeychainLoop(
+    profile.width, profile.length, profile.hole, thicknessMm, attachX, attachY, profile.angle,
+  );
+  if (loopMesh === null || loopMesh.vertexCount === 0 || loopMesh.faceCount === 0) return false;
+  // The body is already in print space: mirror the loop built in artwork space with the same transform.
+  if (xMirrored) loopMesh = applyTransform(loopMesh, [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const zOffset = bounds[0][2]!;
+  if (zOffset !== 0.0) {
+    const vertices = Float64Array.from(loopMesh.vertices);
+    for (let i = 2; i < vertices.length; i += 3) vertices[i] = vertices[i]! + zOffset;
+    loopMesh = new Trimesh(vertices, loopMesh.faces, loopMesh.metadata);
+  }
+  loopMesh.visual.faceColors = rgba;
+  loopMesh.metadata.name = "Keychain_Loop";
+  if (materialName) loopMesh.metadata.bambu_material_name = materialName;
+  setSceneGeometry(scene, "Keychain_Loop", loopMesh);
+  previewColors.set("Keychain_Loop", rgba);
+  ctx.loop_added = true;
+  return true;
+}
+
+/** `_resolve_vector_outline_base_aux_style`: the outline colour and material of the backing slot. */
+function resolveVectorOutlineBaseAuxStyle(
+  ctx: PipelineContext, previewColors: Map<number | string, unknown>, slotNames: readonly string[],
+): [number[], string | null] {
+  let baseIdx: number;
+  if (String(ctx.material_source || "lut") === "material_archive") {
+    baseIdx = pyIntOrNull(ctx.material_base_channel_idx ?? 0) ?? 0;
+  } else {
+    baseIdx = pyIntOrNull(ctx.backing_color_id ?? 0) ?? 0;
+    // separate_backing sets backing_color_id to -2; use the explicit separate backing slot.
+    if (baseIdx < 0) baseIdx = pyIntOrNull(ctx.separate_backing_color_id ?? 0) ?? 0;
+  }
+  const clampedIdx = slotNames.length === 0 ? 0 : Math.max(0, Math.min(baseIdx, slotNames.length - 1));
+  let color = previewColors.get(clampedIdx);
+  color ??= previewColors.get(String(clampedIdx));
+  if (color === undefined && slotNames.length) color = previewColors.get(slotNames[clampedIdx]!);
+  const rgba = coercePreviewRgba(color ?? null);
+  const materialName = clampedIdx >= 0 && clampedIdx < slotNames.length ? String(slotNames[clampedIdx]) : null;
+  return [rgba, materialName];
+}
+
+/** `_resolve_vector_outline_z_span`: the Z range of the body that the outline covers (build_mesh's layout). */
+function resolveVectorOutlineZSpan(
+  ctx: PipelineContext, analysis: VectorAnalysis, exportColorMode: unknown, layerHeightMm: number,
+): [number, number] {
+  const spacerThick = pyFloatOrNull(ctx.spacer_thick || 1.6) ?? 1.6;
+  const backingLayers = Math.max(1, rint(spacerThick / layerHeightMm));
+  const backingHeightMm = backingLayers * layerHeightMm;
+  const numLayers = Math.max(0, pyIntOrNull(analysis.num_layers ?? 0) ?? 0);
+  const colorHeightMm = numLayers * layerHeightMm;
+  const structureModeText = String(ctx.structure_mode || "");
+  const colorModeText = String(exportColorMode ?? ctx.color_mode ?? "");
+  const isDouble = structureModeText.includes("双面") || structureModeText.includes("Double");
+  const is5Color = colorModeText.includes("5-Color Extended");
+  const colorPasses = is5Color ? 1 : isDouble ? 2 : 1;
+  const zMin = 0.0;
+  let zMax = backingHeightMm + colorPasses * colorHeightMm;
+  if (!Number.isFinite(zMax) || zMax <= zMin) zMax = zMin + backingHeightMm;
+  return [zMin, zMax];
+}
+
+/** `_resolve_vector_outline_export_size_mm` */
+function vectorOutlineExportSizeOk(analysis: VectorAnalysis, scaleFactor: number): boolean {
+  const bbox = analysis.bbox as unknown;
+  if (!(Array.isArray(bbox) || ArrayBuffer.isView(bbox)) || (bbox as ArrayLike<number>).length < 4) return false;
+  const widthMm = Number((bbox as ArrayLike<number>)[2]) * scaleFactor;
+  const heightMm = Number((bbox as ArrayLike<number>)[3]) * scaleFactor;
+  return Number.isFinite(widthMm) && Number.isFinite(heightMm) && widthMm > 0 && heightMm > 0;
+}
+
+/** `_generate_vector_outline_mesh`: the structural ring extruded over the body's Z range, in print orientation. */
+function generateVectorOutlineMesh(
+  analysis: VectorAnalysis, outlineWidthMm: number, baseAuxColor: number[], baseAuxMaterialName: string | null,
+  ctx: PipelineContext, exportColorMode: unknown,
+): Trimesh | null {
+  const structure = resolveStructurePlan(analysis, outlineWidthMm);
+  const ring = structure.outline;
+  if (ring.isEmpty) {
+    log.warning("Vector outline rejected: structural ring is empty", {
+      event: "vector_outline_rejected_unsupported", error_type: "unsupported_subset",
+      unsupported_reason: "D6_ring_empty", outline_width_mm: outlineWidthMm,
+    });
+    return null;
+  }
+  const scaleFactor = Number(analysis.scale_factor ?? 1.0);
+  const layerH = resolveVectorLayerHeightMm(ctx);
+  const [zMinMm, zMaxMm] = resolveVectorOutlineZSpan(ctx, analysis, exportColorMode, layerH);
+  const thicknessMm = Math.max(layerH, zMaxMm - zMinMm);
+  const outlineLayers = Math.max(1, rint(thicknessMm / layerH));
+  const outlineHeightMm = outlineLayers * layerH;
+  const slabs: PrintSlab[] = [{ geometry: ring, height: outlineHeightMm, z_offset: zMinMm }];
+  let policy: VectorLayerGeometryPolicy | null = null;
+  if (analysis.svg_coordinate_domain instanceof SvgCoordinateDomain) {
+    const domain = analysis.coordinate_domain as LayeredCoordinateDomain | null | undefined;
+    const gridMm = domain !== null && domain !== undefined ? domain.xyGridMm
+      : resolveVectorWriterGridMm(Math.max(...structure.envelope.bounds.map(Math.abs)) * structure.mmPerUnit);
+    policy = { gridMm };
+    preparePrintSlabs(slabs, { kernel: svgCore, mmPerUnit: structure.mmPerUnit, gridMm });
+  }
+  let mesh = buildVectorLayeredVolume(slabs as VectorSlab[], { scaleMmPerSvgUnit: structure.mmPerUnit, policy });
+  if (mesh === null) return null;
+  // _apply_vector_outline_export_transform: the Y flip of build_mesh, and its X mirror for face-down artwork.
+  if (vectorOutlineExportSizeOk(analysis, scaleFactor)) {
+    mesh = applyTransform(mesh, [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    if (shouldMirrorVectorExport(String(ctx.structure_mode || ""), String(exportColorMode ?? ctx.color_mode ?? "") || "",
+      { enableRelief: Boolean(ctx.enable_relief ?? false) })) {
+      mesh = applyTransform(mesh, [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    }
+  }
+  const rgba = baseAuxColor.length < 4 ? [baseAuxColor[0]!, baseAuxColor[1]!, baseAuxColor[2]!, 255] : baseAuxColor.slice(0, 4);
+  mesh.visual.faceColors = rgba;
+  mesh.metadata.name = "Outline";
+  if (baseAuxMaterialName) mesh.metadata.bambu_material_name = baseAuxMaterialName;
+  return mesh;
+}
 
 /** `_configure_svg_hole_compensation` */
 function configureSvgHoleCompensation(processor: VectorProcessor, ctx: PipelineContext): void {
@@ -461,8 +721,6 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       throw new VectorNotPortedError("apply_recipe_overrides_to_analysis (recipe edits) is not ported yet");
     }
     analysis = prepareVectorFreeColors(analysis, ctx.free_color_set);
-    if (truthy(ctx.add_loop)) throw new VectorNotPortedError("the keychain loop of the vector branch is not ported yet");
-    if (enableOutline) throw new VectorNotPortedError("the outline of the vector branch is not ported yet");
 
     processor._merge_backing_into_material = !truthy(separateBacking) && ctx.stop_after_step !== "S08";
     const buildStarted = performance.now();
@@ -537,6 +795,35 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       if (targetSlot) board.metadata.bambu_material_name = targetSlot;
     }
 
+    if (truthy(ctx.add_loop)) {
+      injectVectorKeychainLoop(ctx, scene, previewColors, [...slotList], vectorKeychainBody(analysis), {
+        xMirrored: shouldMirrorVectorExport(structureMode, vecColorMode, { enableRelief: Boolean(ctx.enable_relief ?? false) }),
+      });
+    }
+
+    // 1.6 The outline, from the shared structure plan (never the post-match colour partition).
+    if (enableOutline) {
+      const [outlineColor, outlineMaterialName] = resolveVectorOutlineBaseAuxStyle(ctx, previewColors, [...slotList]);
+      log.info("Vector outline generation started", {
+        event: "vector_outline_init", outline_width_mm: outlineWidthMm, shape_count: analysis.matched_shapes?.length ?? 0,
+        material_name: String(outlineMaterialName ?? ""), color_mode: String(vecColorMode),
+      });
+      const outlineMesh = generateVectorOutlineMesh(
+        analysis, outlineWidthMm, outlineColor, outlineMaterialName, ctx, processor.color_mode,
+      );
+      if (outlineMesh !== null) {
+        setSceneGeometry(scene, "Outline", outlineMesh);
+        previewColors.set("Outline", outlineColor);
+        // "Outline" is not added to slotList: it sizes the project's filament arrays.
+        log.info("Vector outline generation completed", {
+          event: "vector_outline_done", outline_width_mm: outlineWidthMm, vertex_count: outlineMesh.vertexCount,
+          face_count: outlineMesh.faceCount, material_name: String(outlineMaterialName ?? ""),
+        });
+      } else {
+        ctx.enable_outline = false;
+      }
+    }
+
     // need_2d_preview: the converter always sets it to false (the API makes its own GLB preview).
     const need2dPreview = Boolean(ctx.need_2d_preview ?? true);
 
@@ -575,7 +862,7 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
         });
       }
     }
-    if (truthy(ctx.add_loop)) throw new VectorNotPortedError("validate_keychain_export of the vector branch is not ported yet");
+    if (truthy(ctx.add_loop)) validateKeychainExport(scene, { separateBacking: ctx.backing_output === "separate_project" });
 
     const exportStarted = performance.now();
     const coverSource = truthy(ctx.svg_raster_preview_bytes) ? ctx.svg_raster_preview_bytes
