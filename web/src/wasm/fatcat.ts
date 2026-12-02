@@ -210,7 +210,9 @@ export class Fatcat {
 async function readDataPack(): Promise<Uint8Array> {
   if (typeof location === "undefined") {
     const { readFile } = await import("node:fs/promises");
-    return new Uint8Array(await readFile(new URL("../../../build/wasm/fatcat/fatcat-data.bin", import.meta.url)));
+    // A variable, so that Vite does not put a second copy into assets/.
+    const path = "../../../build/wasm/fatcat/fatcat-data.bin";
+    return new Uint8Array(await readFile(new URL(/* @vite-ignore */ path, import.meta.url)));
   }
   // The site publishes it next to fatcat.wasm, in the same versioned folder. A file that cannot be
   // loaded is a ResourceLoadError.
