@@ -356,6 +356,19 @@ registerError("DecompressionBombError", DecompressionBombError);
 export class DecompressionBombWarning extends BuiltinError {}
 registerError("DecompressionBombWarning", DecompressionBombWarning);
 
+/**
+ * A file of the site (code, WASM or data) could not be loaded: offline before its first use, missing, or with
+ * another version on the server. It is not a Python error, so code that handles Python errors does not treat
+ * it as a problem with the user's input. The API answers 503 with the code `resource_load_failed`, and the
+ * Worker that saw it is replaced, so the next request can load the file again.
+ */
+export class ResourceLoadError extends Error {
+  constructor(readonly resource: string, options?: ErrorOptions) {
+    super(`Could not load ${resource}`, options);
+  }
+}
+registerError("ResourceLoadError", ResourceLoadError);
+
 /** Recognise browser errors for failed ArrayBuffer and WebAssembly memory allocation. */
 export function isMemoryError(error: unknown): boolean {
   if (error instanceof MemoryError) return true;

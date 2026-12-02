@@ -2,7 +2,11 @@
 
 /**
  * Load Emscripten modules from `build/wasm/<name>/<name>.js` (built with `-sMODULARIZE -sEXPORT_ES6` and
- * `-sENVIRONMENT=web,worker,node`). The site serves these files from `/wasm/<name>/`.
+ * `-sENVIRONMENT=web,worker,node`). The site serves the files of each module from one folder with a version (see
+ * `site_files.ts`). Modules in `ON_DEMAND_WASM` (`web/vite-plugins.ts`) are only downloaded when they are used.
+ *
+ * A module that cannot be loaded, for example offline before its first use, is a `ResourceLoadError`. It is not
+ * a Python error, so upstream code does not treat it as a damaged input file.
  *
  * Write one wrapper for each module in `web/src/wasm/<name>.ts`:
  *
@@ -18,6 +22,9 @@ export interface EmscriptenModule {
   _free(pointer: number): void;
 }
 
+import { ResourceLoadError } from "../engine/errors";
+import { fetchSiteFile, moduleFiles, siteFileUrl } from "../engine/site_files";
+
 type ModuleFactory = (options: Record<string, unknown>) => Promise<EmscriptenModule>;
 
 const modules = new Map<string, Promise<EmscriptenModule>>();
@@ -26,13 +33,32 @@ const loaded = new Set<EmscriptenModule>();
 async function instantiate(name: string, options: Record<string, unknown>): Promise<EmscriptenModule> {
   let url: string;
   if (typeof location === "undefined") {
-    // Tests in Node use the build output directly.
-    url = new URL(`../../../build/wasm/${name}/${name}.js`, import.meta.url).href;
+    // Tests in Node use the build output directly. A variable, so that Vite does not bundle a copy of every module.
+    const path = `../../../build/wasm/${name}/${name}.js`;
+    url = new URL(/* @vite-ignore */ path, import.meta.url).href;
   } else {
-    url = new URL(`/wasm/${name}/${name}.js`, location.origin).href;
+    url = siteFileUrl(`wasm/${name}/${name}.js`);
   }
-  const factory = ((await import(/* @vite-ignore */ url)) as { default: ModuleFactory }).default;
-  const module = await factory({ locateFile: (file: string) => localPath(new URL(file, url)), ...options });
+  let factory: ModuleFactory;
+  try {
+    factory = ((await import(/* @vite-ignore */ url)) as { default: ModuleFactory }).default;
+  } catch (error) {
+    // Browsers report a module that cannot be fetched as a TypeError.
+    if (error instanceof TypeError && typeof location !== "undefined") {
+      throw new ResourceLoadError(`wasm/${name}/${name}.js`, { cause: error });
+    }
+    throw error;
+  }
+  let module: EmscriptenModule;
+  try {
+    module = await factory({ locateFile: (file: string) => localPath(new URL(file, url)), ...options });
+  } catch (error) {
+    // Emscripten reports a WASM file that cannot be fetched as a failed start. Report it as a resource.
+    if (typeof location !== "undefined") {
+      for (const path of moduleFiles(name)) if (!path.endsWith(".js")) await (await fetchSiteFile(path)).arrayBuffer();
+    }
+    throw error;
+  }
   loaded.add(module);
   return module;
 }

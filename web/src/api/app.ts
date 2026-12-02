@@ -5,7 +5,7 @@
 // Differences from the server version: `AsyncJobMiddleware` is not needed because requests have no proxy
 // timeout, CORS and serving the frontend do not apply, and cleanup only runs while a page is open.
 import { PreviewCacheStorageError } from "../core/errors";
-import { isMemoryError } from "../engine/errors";
+import { ResourceLoadError, isMemoryError } from "../engine/errors";
 import { type EngineRequest, HTTPException, HttpResponse, jsonResponse } from "../engine/http";
 import { STORAGE_PATH_HEADER } from "../engine/protocol";
 import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
@@ -13,7 +13,7 @@ import * as t from "../engine/schema";
 import { cleanupAbandonedFiles } from "../engine/storage";
 import { tryLock } from "../engine/db";
 import { fileRegistry, sessionStore, workerPool } from "./dependencies";
-import { toHttpException } from "./errors";
+import { resourceLoadException, toHttpException } from "./errors";
 import { serveFile } from "./file_response";
 import { createE2eRouter } from "./routers/e2e";
 import { router as healthRouter } from "./routers/health";
@@ -143,6 +143,7 @@ async function respond(request: EngineRequest, context: LogExtra): Promise<HttpR
     return await dispatch(ROUTERS.flatMap((router) => router.routes), request);
   } catch (error) {
     if (error instanceof HTTPException) return httpExceptionResponse(error, context);
+    if (error instanceof ResourceLoadError) return httpExceptionResponse(resourceLoadException(), context);
     if (error instanceof PreviewCacheStorageError) {
       return httpExceptionResponse(toHttpException(error, "preview cache"), context);
     }
