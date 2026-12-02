@@ -1,0 +1,466 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) core/native_reference.py @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// Native ChromaPrint3D sources: ColorDB JSON, stage model JSON, representative recipe JSON and ModelPackage v2
+// msgpack. The functions that find related files are added separately. synthesize_rgb_and_stacks_from_model_package
+// is not ported, because nothing calls it.
+import { OverflowError, PyTypeError, ValueError } from "../engine/errors";
+import { mean } from "../lib/np_reduce";
+import { formatFixed, pyBool, pyInt, pyIterate, pyLower, pySplit, pyStr, pyStrip, pyTypeName } from "../lib/py_builtins";
+import { PyFloat, pyFloat } from "../lib/python_json";
+import {
+  COLOR_BGR2Lab, COLOR_BGR2RGB, COLOR_Lab2BGR, COLOR_RGB2BGR, type OpenCV,
+} from "../wasm/opencv";
+import { type LutDict, dictGet, isDict, toPyFloat, toPyInt } from "./lut_payload";
+
+export const SOURCE_KIND_COLORD_DB = "colordb_backed";
+export const SOURCE_KIND_STAGE_MODEL = "predictive_stage_model";
+export const SOURCE_KIND_PACKAGE = "predictive_package";
+
+const INT32_MIN = -(2 ** 31);
+const INT32_MAX = 2 ** 31 - 1;
+const INVALID_RECIPES = "Invalid reference recipe payload";
+
+// ---- channel keys and colour modes ----
+
+export function buildChannelKey(color: unknown, material: unknown): string {
+  return `${pyStrip(pyStr(color))}|${pyStrip(pyStr(material))}`;
+}
+
+export function splitChannelKey(key: string): [color: string, material: string] {
+  const at = key.indexOf("|");
+  return at < 0 ? [key, "PLA Basic"] : [key.slice(0, at), key.slice(at + 1)];
+}
+
+function normalizeChannelToken(value: unknown): string {
+  return pySplit(pyLower(pyStrip(pyStr(value)))).join("");
+}
+
+export function normalizeChannelKey(key: unknown): string {
+  const [color, material] = splitChannelKey(pyStr(key));
+  return `${normalizeChannelToken(color)}|${normalizeChannelToken(material)}`;
+}
+
+/** `_normalize_channel_keys`: normalized, without empty or repeated keys. */
+export function normalizeChannelKeys(keys: Iterable<unknown>): string[] {
+  const normalized: string[] = [];
+  for (const key of keys) {
+    const value = normalizeChannelKey(pyStr(key));
+    if (value !== "" && !normalized.includes(value)) normalized.push(value);
+  }
+  return normalized;
+}
+
+/** A dict with `color_layers`, `layer_height_mm`, `mode_key` and, if given, `layer_order`. */
+export function supportedModeDict(colorLayers: unknown, layerHeightMm: unknown, layerOrder: unknown = null): LutDict {
+  const layers = toPyInt(colorLayers);
+  const height = toPyFloat(layerHeightMm);
+  const result: LutDict = new Map<string, unknown>([
+    ["color_layers", layers],
+    ["layer_height_mm", pyFloat(height)],
+    ["mode_key", `${formatFixed(height, 2)}x${toPyInt(colorLayers)}`],
+  ]);
+  if (pyBool(layerOrder)) result.set("layer_order", pyStr(layerOrder));
+  return result;
+}
+
+export function deriveColorModeFromPaletteSize(size: number, fallback = "Merged"): string {
+  if (size <= 0) return fallback;
+  if (size === 2) return "BW (Black & White)";
+  if (size === 4) return "4-Color (RYBW)";
+  if (size === 5) return "5-Color Extended";
+  if (size === 6) return "6-Color (CMYWGK 1296)";
+  if (size >= 8) return "8-Color Max";
+  return fallback;
+}
+
+/** The colour mode from palette entries: strings (channel keys), dicts or palette entries. */
+export function deriveColorModeFromPaletteEntries(entries: unknown, fallback = "Merged"): string {
+  const colors = new Set<string>();
+  let count = 0;
+  for (const entry of pyIterate(entries)) {
+    count += 1;
+    let name: unknown;
+    if (typeof entry === "string") name = splitChannelKey(entry)[0];
+    else if (isDict(entry)) name = firstTruthy(dictGet(entry, "color"), dictGet(entry, "color_name"));
+    else if (entry !== null && typeof entry === "object" && !Array.isArray(entry)) {
+      const object = entry as { color?: unknown; color_name?: unknown };
+      name = firstTruthy(object.color ?? "", object.color_name ?? "");
+    } else name = "";
+    const token = normalizeChannelToken(name);
+    if (token !== "") colors.add(token);
+  }
+  const has = (...names: string[]) => names.some((item) => colors.has(item));
+  if (count === 2) return "BW (Black & White)";
+  if (count === 4) {
+    if (has("cyan", "magenta")) return "4-Color (CMYW)";
+    if (has("red", "blue")) return "4-Color (RYBW)";
+  }
+  if (count === 5) return "5-Color Extended";
+  if (count === 6) {
+    if (has("cyan", "magenta")) return "6-Color (CMYWGK 1296)";
+    if (has("red", "blue")) return "6-Color (RYBWGK 1296)";
+  }
+  if (count >= 8) return "8-Color Max";
+  return deriveColorModeFromPaletteSize(count, fallback);
+}
+
+/** `str(a or b or "")`. */
+function firstTruthy(a: unknown, b: unknown): string {
+  return pyStr(pyBool(a) ? a : pyBool(b) ? b : "");
+}
+
+// ---- payload checks ----
+
+export function looksLikeReferenceColordb(data: unknown): boolean {
+  if (!isDict(data)) return false;
+  const entries = dictGet(data, "entries");
+  return Array.isArray(entries) && Array.isArray(dictGet(data, "palette")) && entries.some((entry) => {
+    if (!isDict(entry)) return false;
+    const recipe = dictGet(entry, "recipe");
+    return Array.isArray(recipe) && recipe.every((value) => typeof value !== "string");
+  });
+}
+
+export function looksLikeReferenceStageModel(data: unknown): boolean {
+  if (!isDict(data)) return false;
+  const params = dictGet(data, "parameters", new Map());
+  const channels = isDict(params) ? dictGet(params, "channels") : null;
+  return Array.isArray(channels) && channels.length > 0;
+}
+
+export function looksLikeReferenceRecipeSet(data: unknown): boolean {
+  if (!isDict(data)) return false;
+  const recipes = dictGet(data, "recipes");
+  return Array.isArray(recipes) && Array.isArray(dictGet(data, "predicted_lab_opencv")) && recipes.length > 0;
+}
+
+// ---- representative recipe JSON ----
+
+/** An int32 recipe channel, or null. Strings need decimal digits only, after an optional sign. */
+export function parseReferenceRecipeInteger(value: unknown): number | null {
+  if (typeof value === "boolean") return null;
+  let integer: bigint;
+  if (typeof value === "string") {
+    const stripped = pyStrip(value);
+    const digits = stripped.startsWith("+") || stripped.startsWith("-") ? stripped.slice(1) : stripped;
+    // str.isdigit() also accepts digits such as "²", but int() rejects them. Both give None.
+    if (!/^\p{Nd}+$/u.test(digits)) return null;
+    integer = pyInt(stripped);
+  } else if (typeof value === "bigint" || (typeof value === "number" && Number.isInteger(value))) {
+    integer = BigInt(value);
+  } else {
+    return null;
+  }
+  return integer >= INT32_MIN && integer <= INT32_MAX ? Number(integer) : null;
+}
+
+function recipeColorLayers(rawRecipes: unknown, meta: LutDict): number {
+  let colorLayers: number | bigint;
+  try {
+    colorLayers = toPyInt(dictGet(meta, "color_layers", 0));
+  } catch (error) {
+    if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+    colorLayers = 0;
+  }
+  if (colorLayers > 0) return Number(colorLayers);
+  const validCounts = new Map<number, number>();
+  const lengths: number[] = [];
+  if (Array.isArray(rawRecipes)) {
+    for (const row of rawRecipes as unknown[]) {
+      if (!Array.isArray(row) || row.length === 0) continue;
+      lengths.push(row.length);
+      if (row.some((value) => parseReferenceRecipeInteger(value) === null)) continue;
+      validCounts.set(row.length, (validCounts.get(row.length) ?? 0) + 1);
+    }
+  }
+  if (lengths.includes(5)) return 5;
+  if (validCounts.size > 0) {
+    const most = Math.max(...validCounts.values());
+    return Math.max(...[...validCounts].filter(([, count]) => count === most).map(([length]) => length));
+  }
+  if (lengths.length > 0) return Math.max(...lengths);
+  return Array.isArray(rawRecipes) && rawRecipes.length > 0 ? 5 : 0;
+}
+
+/** int32 rows of `colorLayers`. Rows with another length or an invalid channel are all -1. */
+function normalizeReferenceRecipeRows(rawRecipes: unknown, colorLayers: number): number[][] {
+  if (colorLayers <= 0 || !Array.isArray(rawRecipes)) throw new ValueError(INVALID_RECIPES);
+  const rows = (rawRecipes as unknown[]).map((row) => {
+    if (!Array.isArray(row) || row.length !== colorLayers) return new Array<number>(colorLayers).fill(-1);
+    const parsed = row.map(parseReferenceRecipeInteger);
+    return parsed.includes(null) ? new Array<number>(colorLayers).fill(-1) : (parsed as number[]);
+  });
+  if (rows.length === 0) throw new ValueError(INVALID_RECIPES);
+  return rows;
+}
+
+/** `np.asarray(value, dtype=np.float32)` for JSON values: the values and the shape. */
+export function asFloat32Array(value: unknown): { data: Float32Array; shape: number[] } {
+  const shape: number[] = [];
+  let level: unknown[] = [value];
+  for (;;) {
+    const lists = level.filter(Array.isArray);
+    if (lists.length === 0) break;
+    const length = (lists[0] as unknown[]).length;
+    if (lists.length !== level.length || lists.some((item) => (item as unknown[]).length !== length)) {
+      throw new ValueError(
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after " +
+        `${shape.length} dimensions. The detected shape was (${shape.join(", ")}${shape.length === 1 ? "," : ""}) ` +
+        "+ inhomogeneous part.",
+      );
+    }
+    shape.push(length);
+    level = (level as unknown[][]).flat();
+    if (length === 0) break;
+  }
+  return { data: Float32Array.from(level, toFloat32), shape };
+}
+
+function toFloat32(value: unknown): number {
+  if (value === null) return NaN;
+  if (typeof value === "string" || typeof value === "number" || typeof value === "bigint" || typeof value === "boolean" ||
+    value instanceof PyFloat) {
+    return Math.fround(toPyFloat(value));
+  }
+  throw new PyTypeError(`float() argument must be a string or a real number, not '${pyTypeName(value)}'`);
+}
+
+/** Rows of a flat float32 array as Python floats. */
+function floatRows(data: Float32Array, columns: number): (number | PyFloat)[][] {
+  const rows: (number | PyFloat)[][] = [];
+  for (let i = 0; i < data.length; i += columns) rows.push(Array.from(data.subarray(i, i + columns), pyFloat));
+  return rows;
+}
+
+/** A Lumina runtime package for a representative recipe JSON. */
+export function buildRecipeRuntimePayload(data: unknown): LutDict {
+  const rawMeta = dictGet(data, "meta");
+  const meta: LutDict = isDict(rawMeta) ? rawMeta : new Map();
+  const rawRecipes = dictGet(data, "recipes", []);
+  const recipes = normalizeReferenceRecipeRows(rawRecipes, recipeColorLayers(rawRecipes, meta));
+  const predLab = asFloat32Array(dictGet(data, "predicted_lab_opencv", []));
+  if (predLab.shape.length !== 2 || predLab.shape[0] !== recipes.length || predLab.shape[1] !== 3) {
+    throw new ValueError(INVALID_RECIPES);
+  }
+  const mode = supportedModeDict(
+    recipes[0]!.length,
+    dictGet(meta, "layer_height_mm", 0.08),
+    pyStr(dictGet(meta, "layer_order", "Top2Bottom")),
+  );
+  return new Map<string, unknown>([
+    ["defaults", new Map<string, unknown>([["threshold", pyFloat(5.0)], ["margin", 0.7]])],
+    ["modes", new Map([[mode.get("mode_key") as string, new Map<string, unknown>([
+      ["layer_height_mm", mode.get("layer_height_mm")],
+      ["color_layers", mode.get("color_layers")],
+      ["layer_order", mode.has("layer_order") ? mode.get("layer_order") : "Top2Bottom"],
+      ["candidate_recipes", recipes],
+      ["pred_lab", floatRows(predLab.data, 3)],
+      ["threshold", pyFloat(5.0)],
+      ["margin", 0.7],
+    ])]])],
+  ]);
+}
+
+// ---- ModelPackage v2 ----
+
+/**
+ * The bytes of a msgpack bin value, for `np.frombuffer`. Like NumPy, other values are a TypeError, and float32
+ * data must have a length that is a multiple of 4.
+ */
+function frombuffer(value: unknown, itemSize: 1 | 4): Uint8Array {
+  if (!(value instanceof Uint8Array)) {
+    throw new PyTypeError(`a bytes-like object is required, not '${pyTypeName(value)}'`);
+  }
+  if (value.length % itemSize !== 0) throw new ValueError("buffer size must be a multiple of element size");
+  return value;
+}
+
+/** Little-endian float32 values. */
+function float32Values(bytes: Uint8Array): Float32Array {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return Float32Array.from({ length: bytes.length / 4 }, (_, i) => view.getFloat32(i * 4, true));
+}
+
+/**
+ * Converts a parsed ModelPackage v2 into the Lumina runtime package. Reading the file when `payload` is not given
+ * needs msgpack, which is not in main yet.
+ */
+export function buildModelPackageRuntimePayload(path: string, payload: unknown = null): LutDict {
+  if (payload === null) {
+    // Not connected yet: a plain Error, so that no handler of upstream's errors can take it for a file error.
+    throw new Error(`Reading model packages needs lib/msgpack.ts, which is not in main yet: ${path}`);
+  }
+  if (!isDict(payload)) throw new ValueError("Invalid model package payload");
+  const modesRaw = dictGet(payload, "modes", []);
+  if (!Array.isArray(modesRaw) || modesRaw.length === 0) throw new ValueError("Model package contains no modes");
+  const rawDefaults = dictGet(payload, "defaults");
+  const defaults: LutDict = isDict(rawDefaults) ? rawDefaults : new Map();
+
+  const runtimeModes: LutDict = new Map();
+  for (const item of modesRaw as unknown[]) {
+    if (!isDict(item)) continue;
+    let colorLayers: number | bigint;
+    let layerHeight: number;
+    let layerOrder: string;
+    let candidates: number | bigint;
+    try {
+      colorLayers = toPyInt(dictGet(item, "color_layers", 0));
+      layerHeight = toPyFloat(dictGet(item, "layer_height_mm", 0.0));
+      layerOrder = pyStr(dictGet(item, "layer_order", "Top2Bottom"));
+      candidates = toPyInt(dictGet(item, "num_candidates", 0));
+    } catch (error) {
+      if (error instanceof PyTypeError || error instanceof ValueError) continue;
+      throw error;
+    }
+    if (colorLayers <= 0 || layerHeight <= 0 || candidates <= 0) continue;
+
+    let recipeBytes: Uint8Array;
+    let labBytes: Uint8Array;
+    try {
+      recipeBytes = frombuffer(dictGet(item, "candidate_recipes", new Uint8Array()), 1);
+      labBytes = frombuffer(dictGet(item, "pred_lab", new Uint8Array()), 4);
+    } catch (error) {
+      if (error instanceof PyTypeError || error instanceof ValueError) continue;
+      throw error;
+    }
+    const count = Number(candidates);
+    const layers = Number(colorLayers);
+    if (recipeBytes.length !== count * layers || labBytes.length / 4 !== count * 3) continue;
+
+    const recipes = Array.from({ length: count }, (_, row) => Array.from(recipeBytes.subarray(row * layers, (row + 1) * layers)));
+    const mode = supportedModeDict(colorLayers, layerHeight, layerOrder);
+    const fallbackThreshold = dictGet(defaults, "threshold", 5.0);
+    const fallbackMargin = dictGet(defaults, "margin", 0.7);
+    runtimeModes.set(mode.get("mode_key") as string, new Map<string, unknown>([
+      ["layer_height_mm", mode.get("layer_height_mm")],
+      ["color_layers", mode.get("color_layers")],
+      ["layer_order", mode.has("layer_order") ? mode.get("layer_order") : "Top2Bottom"],
+      ["candidate_recipes", recipes],
+      ["pred_lab", floatRows(float32Values(labBytes), 3)],
+      ["threshold", pyFloat(floatOr(dictGet(item, "threshold", fallbackThreshold), fallbackThreshold))],
+      ["margin", pyFloat(floatOr(dictGet(item, "margin", fallbackMargin), fallbackMargin))],
+    ]));
+  }
+  if (runtimeModes.size === 0) throw new ValueError("Model package contains no usable runtime modes");
+  return new Map<string, unknown>([
+    ["defaults", new Map<string, unknown>([
+      ["threshold", pyFloat(toPyFloat(dictGet(defaults, "threshold", 5.0)))],
+      ["margin", pyFloat(toPyFloat(dictGet(defaults, "margin", 0.7)))],
+    ])],
+    ["modes", runtimeModes],
+  ]);
+}
+
+/** `float(value)`, or `float(fallback)` after a TypeError or ValueError. Errors of the fallback are not caught. */
+function floatOr(value: unknown, fallback: unknown): number {
+  try {
+    return toPyFloat(value);
+  } catch (error) {
+    if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+    return toPyFloat(fallback);
+  }
+}
+
+// ---- OpenCV Lab ----
+
+/** `astype(np.uint8)` of values that were clipped to 0–255; NaN becomes 0, as on arm64. */
+const toUint8 = (value: number) => (Number.isNaN(value) ? 0 : value);
+
+/** `np.clip(np.rint(x), 0, 255)` for float32 values (NaN stays NaN). */
+const rintClip = (value: number) => Math.min(Math.max(roundHalfEven(value), 0), 255);
+
+function roundHalfEven(value: number): number {
+  const floor = Math.floor(value);
+  const difference = value - floor;
+  if (difference > 0.5) return floor + 1;
+  if (difference < 0.5) return floor;
+  return floor % 2 === 0 ? floor : floor + 1;
+}
+
+const image = <T extends Float32Array | Uint8Array>(data: T) => ({ data, height: 1, width: data.length / 3, channels: 3 });
+
+/** `np.asarray(lab, dtype=np.float32).reshape(-1, 3)`. */
+const asFloat32 = (lab: ArrayLike<number>) => (lab instanceof Float32Array ? lab : Float32Array.from(lab));
+
+function legacyLabToUint8(lab: Float32Array): Uint8Array {
+  return Uint8Array.from(lab, (value) => toUint8(rintClip(value)));
+}
+
+/** OpenCV Lab, in float or in uint8 encoding, to RGB uint8. */
+export function opencvLabToRgbUint8(cv: OpenCV, labArray: ArrayLike<number>): Uint8Array {
+  if (labArray.length === 0) return new Uint8Array(0);
+  const lab = asFloat32(labArray);
+  if (detectOpencvLabEncoding(cv, lab) === "float") {
+    const bgr = cv.cvtColor(image(lab), COLOR_Lab2BGR).data;
+    const scaled = Uint8Array.from(bgr, (value) => toUint8(rintClip(Math.fround(value * 255))));
+    return cv.cvtColor(image(scaled), COLOR_BGR2RGB).data;
+  }
+  const bgr = cv.cvtColor(image(legacyLabToUint8(lab)), COLOR_Lab2BGR);
+  return cv.cvtColor(bgr, COLOR_BGR2RGB).data;
+}
+
+/** RGB uint8 to float32 OpenCV Lab of the native runtimes (L 0–100, a and b about −127 to 127). */
+export function rgbToOpencvLabFloatSpace(cv: OpenCV, rgb: Uint8Array): Float32Array {
+  if (rgb.length === 0) return new Float32Array(0);
+  const bgr = cv.cvtColor(image(rgb), COLOR_RGB2BGR).data;
+  const scaled = Float32Array.from(bgr, (value) => Math.fround(value / 255));
+  return cv.cvtColor(image(scaled), COLOR_BGR2Lab).data;
+}
+
+function rgbToOpencvLabUint8Space(cv: OpenCV, rgb: Uint8Array): Float32Array {
+  const bgr = cv.cvtColor(image(rgb), COLOR_RGB2BGR);
+  return Float32Array.from(cv.cvtColor(bgr, COLOR_BGR2Lab).data);
+}
+
+function opencvLabToRgbUint8FloatSpace(cv: OpenCV, lab: Float32Array): Uint8Array {
+  const bgr = cv.cvtColor(image(lab), COLOR_Lab2BGR);
+  const rgb = cv.cvtColor(bgr, COLOR_BGR2RGB).data;
+  return Uint8Array.from(rgb, (value) => toUint8(rintClip(Math.fround(value * 255))));
+}
+
+function opencvLabToRgbUint8Legacy(cv: OpenCV, lab: Float32Array): Uint8Array {
+  const bgr = cv.cvtColor(image(legacyLabToUint8(lab)), COLOR_Lab2BGR);
+  return cv.cvtColor(bgr, COLOR_BGR2RGB).data;
+}
+
+/** float32 `np.mean((a - b) ** 2)`. */
+function meanSquaredError(a: Float32Array, b: Float32Array): number {
+  return mean(Float32Array.from(a, (value, i) => {
+    const difference = Math.fround(value - b[i]!);
+    return Math.fround(difference * difference);
+  }));
+}
+
+/**
+ * Whether OpenCV Lab values use the float encoding or the older uint8 encoding. The limits are float32, like the
+ * Python floats that NumPy 2 compares with a float32 array. When both are possible, the encoding that converts
+ * back with the smaller mean squared error wins, and float wins ties.
+ */
+export function detectOpencvLabEncoding(cv: OpenCV, labArray: ArrayLike<number>): "float" | "uint8" {
+  if (labArray.length === 0) return "uint8";
+  const lab = asFloat32(labArray);
+  const below = Math.fround(-1e-3);
+  if (lab.some((value) => value < below)) return "float";
+  if (lab.some((value, i) => value > (i % 3 === 0 ? 100.5 : 127.5))) return "uint8";
+  const step = Math.fround(1e-3);
+  if (lab.some((value) => Math.abs(Math.fround(value - roundHalfEven(value))) > step)) return "float";
+
+  const floatScore = meanSquaredError(rgbToOpencvLabFloatSpace(cv, opencvLabToRgbUint8FloatSpace(cv, lab)), lab);
+  const uint8Score = meanSquaredError(rgbToOpencvLabUint8Space(cv, opencvLabToRgbUint8Legacy(cv, lab)), lab);
+  return floatScore <= uint8Score ? "float" : "uint8";
+}
+
+/** Standard L*a*b* (L 0–100) to RGB uint8 through OpenCV's uint8 Lab encoding. */
+export function standardLabToRgbUint8(cv: OpenCV, labArray: ArrayLike<number>): Uint8Array {
+  if (labArray.length === 0) return new Uint8Array(0);
+  const lab = Float32Array.from(asFloat32(labArray));
+  const clip = (value: number) => Math.min(Math.max(value, 0), 255);
+  for (let i = 0; i < lab.length; i += 3) {
+    lab[i] = clip(Math.fround(Math.fround(lab[i]! * 255) / 100));
+    lab[i + 1] = clip(Math.fround(lab[i + 1]! + 128));
+    lab[i + 2] = clip(Math.fround(lab[i + 2]! + 128));
+  }
+  return opencvLabToRgbUint8(cv, lab);
+}
