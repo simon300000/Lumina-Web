@@ -30,7 +30,7 @@ import {
   getNumCoordinates, getPrecision, intersection, makeValidIfNeeded, unionAll,
 } from "../../wasm/geos.ts";
 import * as svgCore from "../../wasm/svg_core.ts";
-import { LayeredCoordinateDomain } from "../layered_coordinate_domain.ts";
+import { LayeredCoordinateDomain, attachLayeredCoordinateDomain } from "../layered_coordinate_domain.ts";
 import type { ExportMaterial } from "../export_materials.ts";
 import { loadAndProcess } from "../heightmap_loader.ts";
 import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
@@ -864,8 +864,7 @@ export async function buildMesh(
     scene.addGeometry(combined, name);
   }
   stageTimings.assemble_s = seconds(start);
-  // scene.metadata[LAYERED_COORDINATE_DOMAIN_KEY]: lib/trimesh.ts Scene has no metadata yet (threemf).
-  // Only model-surface embedding reads it; until then it is analysis.coordinate_domain.
+  attachLayeredCoordinateDomain(scene, coordinateDomain);
   stageTimings.vector_mesh_rss_after_assemble_bytes = 0;
   stageTimings.total_s = seconds(totalStart);
   processor.last_stage_timings = stageTimings;

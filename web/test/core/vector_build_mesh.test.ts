@@ -224,6 +224,7 @@ async function check(c: Case, directory: string, replayPlan = true): Promise<voi
     expect(used()).toBe(c.calls.length);
     if (replayPlan) expect(structure.used()).toBe(c.structure_plans.length);
     expect((analysis.coordinate_domain as { toMetadata(): unknown }).toMetadata()).toEqual(c.scene_domain);
+    expect(scene.metadata.layered_coordinate_domain).toEqual(c.scene_domain);
     if (c.preview_colors_after) {
       expect(Object.fromEntries([...analysis.preview_colors].map(([key, value]) => [String(key), [...value]])))
         .toEqual(c.preview_colors_after);
