@@ -12,6 +12,7 @@ import { decompressBzip2 } from './bz2.ts';
 import { crc32 } from './crc32.ts';
 import { inflateRaw } from './inflate.ts';
 import { decompressZipLzma } from './lzma.ts';
+import { decodeUtf8 } from './utf8.ts';
 
 export interface ZipEntry {
   /** `ZipInfo.filename`. It ends before the first NUL and may come from the Unicode Path field (0x7075). */
@@ -53,37 +54,6 @@ function reprBytes(bytes: Uint8Array): string {
 // Code points of bytes 0x80..0xFF in cp437, which zipfile uses without the UTF-8 flag.
 const CP437 =
   'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ';
-
-/** `bytes.decode('utf-8')`, with Python's error for the first invalid sequence. */
-function decodeUtf8(bytes: Uint8Array): string {
-  try {
-    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
-  } catch {
-    let i = 0;
-    for (;;) {
-      const first = bytes[i];
-      if (first < 0x80) {
-        i += 1;
-        continue;
-      }
-      const length = first >= 0xc2 && first <= 0xdf ? 2 : first >= 0xe0 && first <= 0xef ? 3
-        : first >= 0xf0 && first <= 0xf4 ? 4 : 0;
-      if (length === 0) throw new UnicodeDecodeError('utf-8', bytes, i, i + 1, 'invalid start byte');
-      let valid = 1;
-      while (valid < length && i + valid < bytes.length) {
-        const next = bytes[i + valid];
-        const low = valid > 1 ? 0x80 : first === 0xe0 ? 0xa0 : first === 0xf0 ? 0x90 : 0x80;
-        const high = valid > 1 ? 0xbf : first === 0xed ? 0x9f : first === 0xf4 ? 0x8f : 0xbf;
-        if (next < low || next > high) {
-          throw new UnicodeDecodeError('utf-8', bytes, i, i + valid, 'invalid continuation byte');
-        }
-        valid += 1;
-      }
-      if (valid < length) throw new UnicodeDecodeError('utf-8', bytes, i, bytes.length, 'unexpected end of data');
-      i += length;
-    }
-  }
-}
 
 function decodeName(raw: Uint8Array, flags: number): string {
   if (flags & 0x800) return decodeUtf8(raw);
