@@ -52,6 +52,17 @@ import * as pca from "../src/api/preview_cache_artifacts";
 import * as pcm from "../src/api/preview_cache_memory";
 import * as pr from "../src/api/preview_resources";
 
+/** Every record of the file registry. (FileRegistry.listClearable was removed from main.) */
+type RegistryEntry = NonNullable<Awaited<ReturnType<FileRegistry["getEntry"]>>>;
+async function registryEntries(): Promise<RegistryEntry[]> {
+  return transaction("files", "readonly", async (tx) => {
+    const keys = await tx.getAllKeys("files");
+    const entries: RegistryEntry[] = [];
+    for (const key of keys) entries.push((await tx.get<RegistryEntry>("files", key as string))!);
+    return entries;
+  });
+}
+
 const hooks = vi.hoisted(() => ({
   paths: new Set<string>(),
   fail: null as null | { at: number; stage: string; error: string; count: number },
@@ -623,7 +634,7 @@ class Run {
     }
     const listing = [...files].map(([path, sha]) => [d.tokens.file(path), sha] as [string, string])
       .sort((a, b) => Number(a[0].slice(6, -1)) - Number(b[0].slice(6, -1)));
-    const entries = (await this.registry.listClearable()).sort((a, b) => a.created_at - b.created_at);
+    const entries = (await registryEntries()).sort((a, b) => a.created_at - b.created_at);
     const registry = entries.map((entry, i) => [d.tokens.text(entry.file_id), d.describe({
       path: entry.path, filename: entry.filename, session_id: entry.session_id, ttl_seconds: entry.ttl_seconds,
       lifecycle: entry.lifecycle, is_public: entry.is_public, purpose: entry.purpose, expires: entry.expires_at !== null,
@@ -895,7 +906,7 @@ describe("preview_resources", () => {
     expect(error).toBeInstanceOf(HTTPException);
     expect([(error as HTTPException).status_code, (error as HTTPException).detail])
       .toEqual([404, "Preview resource not found or expired"]);
-    expect(await registry.listClearable()).toEqual([]);
+    expect(await registryEntries()).toEqual([]);
   });
 
   test("without connected ColorChecker modules, decoding throws NotImplementedError", async () => {
@@ -904,7 +915,7 @@ describe("preview_resources", () => {
     const error = await pr.registerPreviewResourceUpload(registry, new File([new Uint8Array([1])], "a.png",
       { type: "image/png" }), { context: "colorchecker" }).then(() => null, (e: unknown) => e);
     expect((error as Error).name).toBe("NotImplementedError");
-    expect(await registry.listClearable()).toEqual([]);
+    expect(await registryEntries()).toEqual([]);
   });
 });
 

@@ -60,37 +60,6 @@ export const MAX_RELIEF_TOTAL_HEIGHT_MM = MAX_BACKING_THICKNESS_MM + MAX_RELIEF_
 /** Minimum accepted by API handoff workflows; the ordinary converter UI keeps its 10 mm limit. */
 export const MIN_TARGET_WIDTH_MM = 0.5;
 
-// ========== Set ==========
-
-type Context = Parameters<t.Schema<unknown>["run"]>[2];
-type Outcome<T> = ReturnType<t.Schema<T>["run"]>;
-// `run` returns this (unexported) marker for an invalid value; asking an int to parse null gives it.
-const INVALID = t.int().run(null, [], { strict: false, stripStrings: false, allowNonFinite: true, issues: [] }) as
-  unknown as Outcome<Set<string>>;
-
-/**
- * `Set[str]`. engine/schema.ts has no set type: this is the same rule written here (a list-like input, an error
- * at the index of an item, the duplicates removed). Use `t.set` when the engine has it.
- */
-class StringSetSchema extends t.Schema<Set<string>> {
-  readonly tag = "set[str]";
-
-  protected check(value: unknown, loc: t.Loc, context: Context): Outcome<Set<string>> {
-    if (!Array.isArray(value)) {
-      context.issues.push({ type: "set_type", loc: [...loc], msg: "Input should be a valid set" });
-      return INVALID;
-    }
-    const result = new Set<string>();
-    let valid = true;
-    value.forEach((raw: unknown, index) => {
-      const item = t.str().run(raw, [...loc, index], context);
-      if (item === INVALID) valid = false;
-      else result.add(item as string);
-    });
-    return valid ? result : INVALID;
-  }
-}
-
 // ========== Enums ==========
 
 /** Color system mode for the converter. */
@@ -360,7 +329,7 @@ export const convertGenerateFields = {
   coating_height_mm: t.float().ge(0.04).le(0.12).default(0.08),
   coating_material: CoatingMaterialReference.nullable().default(null),
   replacement_regions: t.list(ColorReplacementItem).nullable().default(null),
-  free_color_set: new StringSetSchema().nullable().default(null),
+  free_color_set: t.set(t.str()).nullable().default(null),
   printer_id: t.str().default("bambu-h2d"),
   slicer: t.str().default("BambuStudio"),
   custom_3mf_template_id: t.str().nullable().default(null),
