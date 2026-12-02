@@ -896,7 +896,72 @@ def gen_codec() -> list[dict]:
             for name, value in values.items()]
 
 
+def gen_dump() -> list[dict]:
+    """`_dump_bug_report_request` with and without `include_existing_defaults`, for payloads of old and new clients.
+
+    `_resolve_reply_contact` assigns with `self.x = …`, which adds the field to `model_fields_set` even when the
+    value does not change, so `exclude_unset=True` writes it. Everything must be equal: the JSON texts of both
+    dumps, the sorted `model_fields_set` and, for invalid payloads, the errors of `model_validate`.
+    """
+    from pydantic import ValidationError
+
+    context = {"url": "http://localhost/", "user_agent": "test", "screen_width": 1, "screen_height": 1,
+               "device_pixel_ratio": 1, "app_version": "1", "language": "en", "theme": "light",
+               "active_tab": "converter", "active_session_ids": {}}
+    # Nested models, an extra field and only some of the dynamic material fields.
+    rich = {**context, "active_session_ids": {"converter": "s1"}, "material_min_layer_count": 6,
+            "material_layer_height_mm": 1, "extra_key": [1, 2.5], "active_original_image_ref": {"file_id": "f1"}}
+    email = "a@example.com"
+    payloads = {
+        "legacy_nothing": {},
+        "legacy_email": {"user_email": email},
+        "legacy_empty_email": {"user_email": ""},
+        "legacy_null_email": {"user_email": None},
+        "legacy_email_screenshot": {"user_email": email, "screenshot_data_url": None},
+        "reply_contact_email": {"needs_reply": True, "user_contact": email},
+        "reply_contact_qq": {"needs_reply": True, "user_contact": "12345678"},
+        "reply_contact_spaces": {"needs_reply": True, "user_contact": "  wx_id  "},
+        "reply_contact_blank_email": {"needs_reply": True, "user_contact": "   ", "user_email": email},
+        "reply_contact_empty_email": {"needs_reply": True, "user_contact": "", "user_email": email},
+        "reply_email_only": {"needs_reply": True, "user_email": email},
+        "reply_both_same": {"needs_reply": True, "user_contact": email, "user_email": email},
+        "reply_qq_and_email": {"needs_reply": True, "user_contact": "12345678", "user_email": "b@example.com"},
+        "reply_nothing": {"needs_reply": True},
+        "reply_blank_contact": {"needs_reply": True, "user_contact": "  "},
+        "no_reply": {"needs_reply": False},
+        "no_reply_contact": {"needs_reply": False, "user_contact": "12345678"},
+        "no_reply_email": {"needs_reply": False, "user_contact": email, "user_email": email},
+        "no_reply_number": {"needs_reply": 0, "user_email": email},
+        "missing_reply_qq": {"user_contact": "12345678"},
+        "missing_reply_contact_email": {"user_contact": email},
+        "missing_reply_empty_contact": {"user_contact": ""},
+        "missing_reply_empty_contact_email": {"user_contact": "", "user_email": email},
+        "missing_reply_null_contact_email": {"user_contact": None, "user_email": email},
+        "missing_reply_blank_contact_email": {"user_contact": " \t ", "user_email": email},
+    }
+    cases = []
+    for name, fields in payloads.items():
+        for context_name, value in (("plain", context), ("rich", rich)):
+            if context_name == "rich" and name not in {"legacy_email", "legacy_nothing", "reply_contact_qq",
+                                                       "no_reply", "missing_reply_contact_email"}:
+                continue
+            payload = {"description": "text", "context": copy.deepcopy(value), **fields}
+            case = {"name": f"{name}/{context_name}", "input": json.dumps(payload)}
+            try:
+                request = router_module.BugReportRequest.model_validate(payload)
+            except ValidationError as error:
+                case["errors"] = error.errors(include_url=False, include_context=False, include_input=False)
+            else:
+                case["fields_set"] = sorted(request.model_fields_set)
+                case["exclude_unset"] = json.dumps(router_module._dump_bug_report_request(
+                    request, include_existing_defaults=False))
+                case["existing_defaults"] = json.dumps(router_module._dump_bug_report_request(request))
+            cases.append(case)
+    return cases
+
+
 def main() -> None:
+    save_json(OUT / "dump.json", gen_dump())
     save_json(OUT / "basics.json", gen_basics())
     save_json(OUT / "index.json", gen_index())
     save_json(OUT / "hosted.json", gen_hosted())
