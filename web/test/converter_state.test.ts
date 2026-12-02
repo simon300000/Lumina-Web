@@ -265,64 +265,70 @@ function pyJson(value: Json): string {
 const base64 = (view: ArrayBufferView) =>
   Buffer.from(view.buffer, view.byteOffset, view.byteLength).toString("base64");
 
+type Path = (string | number)[];
+const byPyJson = (a: Json, b: Json) => (pyJson(a) < pyJson(b) ? -1 : pyJson(a) > pyJson(b) ? 1 : 0);
+
+/** `at` is the path of a value from the root of its description. An object seen again is {"ref": first path}. */
 class Describer {
-  private readonly seen = new Map<unknown, number>();
+  private readonly seen = new Map<unknown, Path>();
 
   constructor(readonly tokens: Tokens) {}
 
-  private track(value: unknown): Json | null {
+  private track(value: unknown, at: Path): Json | null {
     if (this.seen.has(value)) return { ref: this.seen.get(value)! };
-    this.seen.set(value, this.seen.size);
+    this.seen.set(value, [...at]);
     return null;
   }
 
-  describe(value: unknown, key?: string): Json {
+  describe(value: unknown, at: Path, key?: string): Json {
     if (value === null || value === undefined || typeof value === "boolean") return value ?? null;
     if (typeof value === "number") return key !== undefined && TIME_KEYS.has(key) ? this.tokens.time(value) : value;
     if (typeof value === "bigint") return Number(value);
     if (typeof value === "string") return this.tokens.text(value);
-    if (value instanceof pca.PreviewCacheTransaction) return this.describe(value.cache);
+    if (value instanceof pca.PreviewCacheTransaction) return this.describe(value.cache, at);
     if (value instanceof Uint8Array) return { bytes: base64(value) };
     if (isNdArray(value)) {
-      const ref = this.track(value.data);
+      const ref = this.track(value.data, at);
       return ref ?? { a: [value.dtype, [...value.shape], base64(value.data as ArrayBufferView)] };
     }
     if (Array.isArray(value)) {
-      const ref = this.track(value);
+      const ref = this.track(value, at);
       if (ref) return ref;
-      const items = value.map((item) => this.describe(item));
-      if (key === "artifact_paths") items.sort((a, b) => (pyJson(a) < pyJson(b) ? -1 : pyJson(a) > pyJson(b) ? 1 : 0));
+      const items = value.map((item, i) => this.describe(item, [...at, i]));
+      if (key === "artifact_paths") items.sort(byPyJson);
       return { l: items };
     }
     if (value instanceof Set) {
-      const ref = this.track(value);
+      const ref = this.track(value, at);
       if (ref) return ref;
-      const items = [...value].map((item) => this.describe(item));
-      return { s: items.sort((a, b) => (pyJson(a) < pyJson(b) ? -1 : pyJson(a) > pyJson(b) ? 1 : 0)) };
+      return { s: [...value].map((item, i) => this.describe(item, [...at, i])).sort(byPyJson) };
     }
     if (value instanceof Map) {
-      return this.track(value) ?? { m: [...value].map(([k, v]) => [this.describe(k), this.describe(v)]) };
+      return this.track(value, at) ??
+        { m: [...value].map(([k, v], i) => [this.describe(k, [...at, i, 0]), this.describe(v, [...at, i, 1])]) };
     }
     if (typeof value === "object") {
-      const ref = this.track(value);
+      const ref = this.track(value, at);
       if (ref) return ref;
-      return { d: Object.keys(value).map((k) => [k, this.describe((value as Record<string, unknown>)[k], k)]) };
+      return {
+        d: Object.keys(value).map((k) => [k, this.describe((value as Record<string, unknown>)[k], [...at, k], k)]),
+      };
     }
     throw new Error(`cannot describe ${typeof value}`);
   }
 
   error(error: unknown): Json {
-    if (error instanceof HTTPException) return { http: [error.status_code, this.describe(error.detail)] };
+    if (error instanceof HTTPException) return { http: [error.status_code, this.describe(error.detail, ["http"])] };
     if (!(error instanceof BuiltinError) && !(error instanceof CoreError)) {
       throw error; // an error of JavaScript itself is a bug, not a result
     }
     const out: Record<string, Json> = { error: [error.name, this.tokens.text(error.message)] };
     if (error instanceof PreviewCacheStorageError) {
-      const e = error as Error & Record<string, unknown>;
+      const e = error as unknown as Record<string, unknown>;
       out.fields = this.describe({
         detail: e.detail, error_type: e.error_type, field: e.field, requested_bytes: e.requested_bytes,
         free_bytes: e.free_bytes,
-      });
+      }, ["fields"]);
     }
     return out;
   }
@@ -605,7 +611,7 @@ class Run {
   }
 
   async state(d: Describer): Promise<Json> {
-    const sessions = this.sids.map((id) => [id, d.describe(this.store.get(id))]);
+    const sessions = this.sids.map((id) => [id, d.describe(this.store.get(id), ["sessions", id])]);
     const temp = this.sids.map((id) => [id, this.store.getTempFilePaths(id).map((p) => d.tokens.text(p))]);
     const files = new Map<string, string>();
     for (const path of hooks.paths) {
@@ -618,16 +624,16 @@ class Run {
     const listing = [...files].map(([path, sha]) => [d.tokens.file(path), sha] as [string, string])
       .sort((a, b) => Number(a[0].slice(6, -1)) - Number(b[0].slice(6, -1)));
     const entries = (await this.registry.listClearable()).sort((a, b) => a.created_at - b.created_at);
-    const registry = entries.map((entry) => [d.tokens.text(entry.file_id), d.describe({
+    const registry = entries.map((entry, i) => [d.tokens.text(entry.file_id), d.describe({
       path: entry.path, filename: entry.filename, session_id: entry.session_id, ttl_seconds: entry.ttl_seconds,
       lifecycle: entry.lifecycle, is_public: entry.is_public, purpose: entry.purpose, expires: entry.expires_at !== null,
-    })]);
+    }, ["registry", i])]);
     return { sessions, temp, files: listing, registry } as Json;
   }
 
   logs(d: Describer): Json[] {
     const lines = logLines.splice(0).filter((line) => LOG_MODULES.includes(line.module as string));
-    return lines.map((line) => {
+    return lines.map((line, i) => {
       const out: Record<string, Json> = {
         level: line.level as string, module: line.module as string, message: line.message as string,
         event: (line.event as string | undefined) ?? null,
@@ -637,7 +643,7 @@ class Run {
         if (value === undefined || value === null) continue;
         if (key === "artifact_dir" && value === getEngineId()) value = "<dir>";
         if (key === "error_type" && value === "StorageQuotaError") value = "OSError";
-        out[key] = d.describe(value);
+        out[key] = d.describe(value, ["logs", i, key]);
       }
       return out;
     });
@@ -685,7 +691,7 @@ async function runCase(name: string, options: Options = {}): Promise<Run> {
   const check = async (index: number, outcome: { value?: unknown; error?: unknown }) => {
     const step = reference.steps[index];
     const d = new Describer(tokens);
-    const out = "error" in outcome ? d.error(outcome.error) : { ok: d.describe(outcome.value) };
+    const out = "error" in outcome ? d.error(outcome.error) : { ok: d.describe(outcome.value, ["out"]) };
     if (step.as !== undefined && "value" in outcome) run.env.set(step.as as string, outcome.value);
     const where = `${name} step ${index} (${step.op})`;
     expect(out, where).toEqual(step.out);
@@ -825,7 +831,7 @@ describe("replacement_history", () => {
     const run = await runCase("history_content_artifact", { order: range(0, 11) });
     const live = run.store.get("s")!;
     const tokens = new Tokens();
-    const before = new Describer(tokens).describe(live);
+    const before = new Describer(tokens).describe(live, ["session"]);
     const undo = live.replacement_undo_stack as Record<string, unknown>[];
     const fields = undo.at(-1)!.session_fields as Record<string, unknown>;
     // The last field that a restore copies cannot be read.
@@ -838,7 +844,7 @@ describe("replacement_history", () => {
       value: saved, enumerable: true, configurable: true, writable: true,
     });
     expect(run.store.get("s")).toBe(live);
-    expect(new Describer(tokens).describe(live)).toEqual(before);
+    expect(new Describer(tokens).describe(live, ["session"])).toEqual(before);
   });
 
   test("a push waits for the history lock, and nested use passes the token", async () => {
@@ -912,7 +918,8 @@ async function expectSessionsSurviveStructuredClone(name: string): Promise<void>
     const session = run.store.get(sid);
     if (session === null) continue;
     const tokens = new Tokens();
-    expect(new Describer(tokens).describe(structuredClone(session))).toEqual(new Describer(tokens).describe(session));
+    expect(new Describer(tokens).describe(structuredClone(session), ["session"]))
+      .toEqual(new Describer(tokens).describe(session, ["session"]));
     compared += 1;
   }
   expect(compared).toBeGreaterThan(0);

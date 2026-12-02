@@ -9,8 +9,9 @@ runs the same operations and compares. All inputs are written below; nothing is 
 Operation arguments are values in a small language (see `build`). Results and states are described in a form that
 both languages can produce (see `Describer`):
 - Arrays: dtype, shape and the base64 of their C-order bytes. Arrays, dicts, lists and sets that occur again
-  in the same description are written as {"ref": n}, so shared objects must stay shared and copies must stay
-  copies. Tuples are not tracked (Python shares immutable tuples on deepcopy; JavaScript has no tuples).
+  in the same description are written as {"ref": path of the first occurrence}, so shared objects must stay
+  shared and copies must stay copies. Tuples are not tracked (Python shares immutable tuples on deepcopy;
+  JavaScript has no tuples); a path does not depend on which objects are tracked.
 - Random values (32-digit hex revisions, UUIDs), file paths and times are replaced by tokens in the order in which
   they first appear in a case, so equal values must stay equal and new values must be new.
 - Dict keys are written in JavaScript's order: keys that are array indices ("0", "12") first, in numeric order.
@@ -188,20 +189,23 @@ class Tokens:
 
 
 class Describer:
+    """`at` is the path of a value from the root of its description (root name, then keys and indices).
+    An object seen again is written as {"ref": path of its first occurrence}."""
+
     def __init__(self, tokens: Tokens):
         self.tokens = tokens
-        self.seen: dict[int, int] = {}
+        self.seen: dict[int, list] = {}
         self.keep: list[object] = []  # keep described objects alive, so that ids are not reused
 
-    def track(self, value):
+    def track(self, value, at):
         key = id(value)
         if key in self.seen:
             return {"ref": self.seen[key]}
-        self.seen[key] = len(self.seen)
+        self.seen[key] = list(at)
         self.keep.append(value)
         return None
 
-    def __call__(self, value, key=None):
+    def __call__(self, value, key=None, *, at):
         if value is None or isinstance(value, bool):
             return value
         if isinstance(value, (int, float)) and not isinstance(value, bool):
@@ -209,54 +213,55 @@ class Describer:
                 return self.tokens.time(value)
             return value
         if isinstance(value, pca._PreviewCacheTransaction):
-            return self(value._cache)  # the working cache (`transaction.cache` in TypeScript)
+            return self(value._cache, at=at)  # the working cache (`transaction.cache` in TypeScript)
         if isinstance(value, np.generic):
-            return self(value.item(), key)
+            return self(value.item(), key, at=at)
         if isinstance(value, str):
             return self.tokens.text(value)
         if isinstance(value, bytes):
             return {"bytes": base64.b64encode(value).decode()}
         if isinstance(value, np.ndarray):
-            ref = self.track(value)
+            ref = self.track(value, at)
             if ref:
                 return ref
             array = np.ascontiguousarray(value)
             return {"a": [str(array.dtype), list(array.shape), base64.b64encode(array.tobytes()).decode()]}
         if isinstance(value, tuple):
-            return {"l": [self(v) for v in value]}
+            return {"l": [self(v, at=(*at, i)) for i, v in enumerate(value)]}
         if isinstance(value, list):
-            ref = self.track(value)
+            ref = self.track(value, at)
             if ref:
                 return ref
-            items = [self(v) for v in value]
+            items = [self(v, at=(*at, i)) for i, v in enumerate(value)]
             if key == "artifact_paths":
                 # Sorted by the random file names, which differ between Python and the browser.
                 items.sort(key=lambda d: json.dumps(d, sort_keys=True))
             return {"l": items}
         if isinstance(value, (set, frozenset)):
-            ref = self.track(value)
+            ref = self.track(value, at)
             if ref:
                 return ref
-            return {"s": sorted((self(v) for v in value), key=lambda d: json.dumps(d, sort_keys=True))}
+            items = [self(v, at=(*at, i)) for i, v in enumerate(value)]
+            return {"s": sorted(items, key=lambda d: json.dumps(d, sort_keys=True))}
         if isinstance(value, dict):
-            ref = self.track(value)
+            ref = self.track(value, at)
             if ref:
                 return ref
             if all(isinstance(k, str) for k in value):
-                return {"d": [[k, self(value[k], k)] for k in js_key_order(list(value))]}
-            return {"m": [[self(k), self(v)] for k, v in value.items()]}
+                return {"d": [[k, self(value[k], k, at=(*at, k))] for k in js_key_order(list(value))]}
+            return {"m": [[self(k, at=(*at, i, 0)), self(v, at=(*at, i, 1))] for i, (k, v) in enumerate(value.items())]}
         raise TypeError(f"cannot describe {type(value).__name__}")
 
 
 def describe_error(exc: BaseException, d: Describer):
     if isinstance(exc, HTTPException):
-        return {"http": [exc.status_code, d(exc.detail)]}
+        return {"http": [exc.status_code, d(exc.detail, at=("http",))]}
     out = {"error": [type(exc).__name__, d.tokens.text(str(exc))]}
     if isinstance(exc, pca.PreviewCacheStorageError):
         out["fields"] = d({
             "detail": exc.detail, "error_type": exc.error_type, "field": exc.field,
             "requested_bytes": exc.requested_bytes, "free_bytes": exc.free_bytes,
-        })
+        }, at=("fields",))
     return out
 
 
@@ -285,7 +290,7 @@ for name in ("lumina.api.preview_cache_artifacts", "lumina.api.preview_resources
 
 def take_logs(d: Describer, root: Path):
     out = []
-    for record in capture.records:
+    for i, record in enumerate(capture.records):
         line = {"level": record.levelname, "module": record.name, "message": record.getMessage(),
                 "event": getattr(record, "event", None)}
         for key in Capture.KEYS:
@@ -294,7 +299,7 @@ def take_logs(d: Describer, root: Path):
                 continue
             if key == "artifact_dir":
                 value = "<dir>" if value == str(root) else value
-            line[key] = d(value)
+            line[key] = d(value, at=("logs", i, key))
         out.append(line)
     capture.records.clear()
     return out
@@ -661,7 +666,7 @@ class Run:
         raise ValueError(f"unknown op {o}")
 
     def state(self, d: Describer):
-        sessions = [[sid, d(self.store.get(sid))] for sid in self.sids]
+        sessions = [[sid, d(self.store.get(sid), at=("sessions", sid))] for sid in self.sids]
         temp = [[sid, [d.tokens.text(p) for p in self.store.get_temp_file_paths(sid)]] for sid in self.sids]
         files = {}
         for path in sorted(self.root.iterdir()):
@@ -678,8 +683,8 @@ class Run:
                 "ttl_seconds": entry["ttl_seconds"], "lifecycle": entry["lifecycle"],
                 "is_public": entry["is_public"], "purpose": entry["purpose"],
                 "expires": entry["expires_at"] is not None,
-            })]
-            for file_id, entry in entries
+            }, at=("registry", i))]
+            for i, (file_id, entry) in enumerate(entries)
         ]
         return {"sessions": sessions, "temp": temp, "files": listing, "registry": registry}
 
@@ -702,7 +707,7 @@ def run_case(name: str, steps: list[dict], *, sorted_out: bool = False) -> dict:
         d = Describer(tokens)
         try:
             value = run.op(step)
-            out = {"ok": d(value)}
+            out = {"ok": d(value, at=("out",))}
         except Exception as exc:  # noqa: BLE001
             out = describe_error(exc, d)
         if "as" in step and "ok" in out:
