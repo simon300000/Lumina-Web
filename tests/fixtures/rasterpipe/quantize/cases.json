@@ -1,0 +1,663 @@
+{
+ "cases": [
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 1,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 1,
+   "cached": 1,
+   "sha256": "8f76cb1a414f7765f49c757f1701e7ac303954b214cf7557f09986a224aba57e"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 2,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 2,
+   "cached": 1,
+   "sha256": "eb10e6b75fc05bd591500e51f9dfe2e8bb8fc0ed5c9d0cd5b62ded189760f177"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 8,
+   "cached": 1,
+   "sha256": "35923c4cc6a74a52ae90bb8bd858dc9af7f31834f155c66c7dc8a498a6f794b5"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 48,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 48,
+   "cached": 1,
+   "sha256": "3b014dfedf9c33b6751bc2370d6284d3af9866306cefc827ea225a3b77e19540"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 0,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 1,
+   "cached": 1,
+   "sha256": "8f76cb1a414f7765f49c757f1701e7ac303954b214cf7557f09986a224aba57e"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": -3,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 1,
+   "cached": 1,
+   "sha256": "8f76cb1a414f7765f49c757f1701e7ac303954b214cf7557f09986a224aba57e"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 7,
+   "mask": null,
+   "clear": true,
+   "unique": 8,
+   "cached": 1,
+   "sha256": "e5861256daca1cfd68b289e3145a3a2d7b7e3e6d944c79a9d61defe2073f0508"
+  },
+  {
+   "size": [
+    3,
+    2
+   ],
+   "levels": 256,
+   "colors": 48,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 6,
+   "cached": 0,
+   "sha256": "45fb8509ebfff0314e63098079e8ee7581993455ac06548f257d00ba1693d628"
+  },
+  {
+   "size": [
+    1,
+    1
+   ],
+   "levels": 256,
+   "colors": 4,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 1,
+   "cached": 0,
+   "sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 2,
+   "colors": 8,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 8,
+   "cached": 0,
+   "sha256": "6109f34b544934d5fd55b69713bb5cd3309c8fcad59957766c79657bbc42b937"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 2,
+   "colors": 7,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 7,
+   "cached": 1,
+   "sha256": "6a205a22ca9b94dfa4b7ac046dd634f5207c520f36362a198b1d147b13b0fb5c"
+  },
+  {
+   "size": [
+    0,
+    5
+   ],
+   "levels": 256,
+   "colors": 4,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 0,
+   "cached": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 42,
+   "mask": "none",
+   "clear": true,
+   "unique": 0,
+   "cached": 0,
+   "sha256": "9c25b38e93e74adbe30551b4cc4f0a6b2b0c576e4f2abeb056eeb51162729084"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 2,
+   "colors": 4,
+   "seed": 42,
+   "mask": "none",
+   "clear": true,
+   "unique": 0,
+   "cached": 0,
+   "sha256": "6109f34b544934d5fd55b69713bb5cd3309c8fcad59957766c79657bbc42b937"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 42,
+   "mask": "all",
+   "clear": true,
+   "unique": 8,
+   "cached": 1,
+   "sha256": "35923c4cc6a74a52ae90bb8bd858dc9af7f31834f155c66c7dc8a498a6f794b5"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 2,
+   "colors": 4,
+   "seed": 42,
+   "mask": "all",
+   "clear": true,
+   "unique": 4,
+   "cached": 1,
+   "sha256": "17d2b8c98a81247aa343eba3f0dc82efdd8833d614b925d666990b52ba419970"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 42,
+   "mask": "stripes",
+   "clear": true,
+   "unique": 8,
+   "cached": 1,
+   "sha256": "e56f814460b710959db54f0a00914e236d9a5039d711b48abe6fe47bb5f89592"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 2,
+   "colors": 4,
+   "seed": 42,
+   "mask": "stripes",
+   "clear": true,
+   "unique": 4,
+   "cached": 1,
+   "sha256": "9a696d08b9cb3921af768f3df750831eb3263b6714d34a2f6c0708f17d1500da"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 42,
+   "mask": "two",
+   "clear": true,
+   "unique": 2,
+   "cached": 0,
+   "sha256": "9c25b38e93e74adbe30551b4cc4f0a6b2b0c576e4f2abeb056eeb51162729084"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 2,
+   "colors": 4,
+   "seed": 42,
+   "mask": "two",
+   "clear": true,
+   "unique": 1,
+   "cached": 0,
+   "sha256": "6109f34b544934d5fd55b69713bb5cd3309c8fcad59957766c79657bbc42b937"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "levels": 2,
+   "colors": 8,
+   "seed": 42,
+   "mask": "stripes",
+   "clear": true,
+   "unique": 8,
+   "cached": 0,
+   "sha256": "6109f34b544934d5fd55b69713bb5cd3309c8fcad59957766c79657bbc42b937"
+  },
+  {
+   "size": [
+    707,
+    707
+   ],
+   "levels": 256,
+   "colors": 16,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 16,
+   "cached": 1,
+   "sha256": "56cee2a2f757f4445d2a43d8a82f81bd91f176af3a8dfa3a4b232fd601333256"
+  },
+  {
+   "size": [
+    720,
+    720
+   ],
+   "levels": 256,
+   "colors": 16,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 16,
+   "cached": 1,
+   "sha256": "976779cead3b87d9ba76a59cab80f2cde31e5cc64be8a1951ff8313ec3cbd02c"
+  },
+  {
+   "size": [
+    900,
+    900
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 42,
+   "mask": "stripes",
+   "clear": true,
+   "unique": 8,
+   "cached": 1,
+   "sha256": "4bb82652b44775a4cf8fdf46477aaa43a50211891eaaafdeeae7f6a7696f8e1f"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 3,
+   "seed": 42,
+   "mask": null,
+   "clear": true,
+   "unique": 3,
+   "cached": 1,
+   "sha256": "e162762ceee747977d91222f79698bf1330de84a0115771733125850a98dd996"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 4,
+   "seed": 42,
+   "mask": null,
+   "clear": false,
+   "unique": 4,
+   "cached": 2,
+   "sha256": "5e3d1e8a0b695dd46d5da0fcfed0a4e38ce478e87e2f8e24f6f7d0ee405208bb"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 5,
+   "seed": 42,
+   "mask": null,
+   "clear": false,
+   "unique": 5,
+   "cached": 3,
+   "sha256": "a8e6a9ee1c2c1bdea7668be2367ee4d467ac8112eb94fec56751dff3eef5ddf6"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 6,
+   "seed": 42,
+   "mask": null,
+   "clear": false,
+   "unique": 6,
+   "cached": 4,
+   "sha256": "c525fd079cdaf46c730a625095c2344a71c4348a12f2d2dc37f9f7854fe1f83d"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 3,
+   "seed": 42,
+   "mask": null,
+   "clear": false,
+   "unique": 3,
+   "cached": 4,
+   "sha256": "e162762ceee747977d91222f79698bf1330de84a0115771733125850a98dd996"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 7,
+   "seed": 42,
+   "mask": null,
+   "clear": false,
+   "unique": 7,
+   "cached": 4,
+   "sha256": "b9fbadaad24bf20bcc55189f10fccdbfb92d13901995dd8959f57681625ff1e1"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 3,
+   "seed": 42,
+   "mask": null,
+   "clear": false,
+   "unique": 3,
+   "cached": 4,
+   "sha256": "e162762ceee747977d91222f79698bf1330de84a0115771733125850a98dd996"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 3,
+   "seed": 42,
+   "mask": "stripes",
+   "clear": false,
+   "unique": 3,
+   "cached": 4,
+   "sha256": "707e49767830d7b0d65913749a3cd4d84f4960805262a37700fd570b55f4a98c"
+  },
+  {
+   "size": [
+    20,
+    24
+   ],
+   "levels": 256,
+   "colors": 3,
+   "seed": 42,
+   "mask": "stripes",
+   "clear": false,
+   "unique": 3,
+   "cached": 4,
+   "sha256": "707e49767830d7b0d65913749a3cd4d84f4960805262a37700fd570b55f4a98c"
+  },
+  {
+   "size": [
+    1000,
+    900
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 42,
+   "mask": "stripes",
+   "clear": true,
+   "unique": 8,
+   "cached": 1,
+   "sha256": "6d0ff07cebec8241d022e54c7510676d938b1b8265ed71b95d9c5865ed8db5a2"
+  },
+  {
+   "size": [
+    1000,
+    900
+   ],
+   "levels": 256,
+   "colors": 8,
+   "seed": 7,
+   "mask": "stripes",
+   "clear": true,
+   "unique": 8,
+   "cached": 1,
+   "sha256": "d980fc219f42513f8e88fe5721f07daacc54e7ccf2f5b071e2801e3edf0bd783"
+  }
+ ],
+ "mask_errors": [
+  {
+   "shape": [
+    3,
+    4
+   ],
+   "message": "mask shape (3, 4) does not match RGB shape (4, 3)"
+  },
+  {
+   "shape": [
+    4,
+    3,
+    1
+   ],
+   "message": "mask shape (4, 3, 1) does not match RGB shape (4, 3)"
+  },
+  {
+   "shape": [
+    4
+   ],
+   "message": "mask shape (4,) does not match RGB shape (4, 3)"
+  }
+ ],
+ "lut_mask_error": "mask is not supported with LUT-constrained K-Means",
+ "constrained": [
+  {
+   "size": [
+    40,
+    56
+   ],
+   "entries": 60,
+   "colors": 8,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 8,
+   "cached": 1,
+   "sha256": "e952d5be352dede1a068ba4db9975a8188acc332461d867d22af51e955f67b07"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "entries": 60,
+   "colors": 8,
+   "seed": 7,
+   "lab": "<f8",
+   "unique": 8,
+   "cached": 1,
+   "sha256": "67319778932efd9b2d29545cabe720bffa6e9ecf09d0e46fb2c75a36729ad4c7"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "entries": 60,
+   "colors": 1,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 1,
+   "cached": 1,
+   "sha256": "1f2129894a4dbe18d6f4963f135f1e7477996f62d8d0a4ed87f353cd81d93965"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "entries": 60,
+   "colors": 60,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 37,
+   "cached": 1,
+   "sha256": "2f4688e91c02b445fd689564a2452d9083c4f1ac3ac4a5615a36b2dae7be9bab"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "entries": 60,
+   "colors": 99,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 37,
+   "cached": 1,
+   "sha256": "2f4688e91c02b445fd689564a2452d9083c4f1ac3ac4a5615a36b2dae7be9bab"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "entries": 60,
+   "colors": 0,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 2239,
+   "cached": 0,
+   "sha256": "9c25b38e93e74adbe30551b4cc4f0a6b2b0c576e4f2abeb056eeb51162729084"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "entries": 300,
+   "colors": 48,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 48,
+   "cached": 1,
+   "sha256": "28218676973df61187e91d5867aef7554b0d27dc064155e1b2d8fde75a778de2"
+  },
+  {
+   "size": [
+    3,
+    2
+   ],
+   "entries": 60,
+   "colors": 8,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 6,
+   "cached": 1,
+   "sha256": "6521309dbbebb4795614c2f8d72f85432169405dbce1d355692cb2129e112a02"
+  },
+  {
+   "size": [
+    40,
+    56
+   ],
+   "entries": 1,
+   "colors": 4,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 1,
+   "cached": 1,
+   "sha256": "53192a12b178687771e5a607727c1a7102e095fc05515a6e827a4eeff529a280"
+  },
+  {
+   "size": [
+    720,
+    720
+   ],
+   "entries": 60,
+   "colors": 8,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 8,
+   "cached": 1,
+   "sha256": "c552856236524df4ce063273357e64385f50345160c79d0eee461d3ba5835de2"
+  },
+  {
+   "size": [
+    0,
+    5
+   ],
+   "entries": 60,
+   "colors": 4,
+   "seed": 42,
+   "lab": "<f8",
+   "unique": 0,
+   "cached": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ]
+}

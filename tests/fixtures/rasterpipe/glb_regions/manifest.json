@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_glb_regions.py",
+ "source": "Upstream ec3df716 results for synthetic masks and shapes",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 3392,
+   "sha256": "dca2a8b2812e4b8e81dde215097cd877245378a6e8057cd350c488d4eb7d4a36"
+  },
+  "cases.json": {
+   "bytes": 1081049,
+   "sha256": "f8116f6bff3ca96f132865371328e119197ce908f87f52cb9622f3ddebe479ac"
+  }
+ }
+}
