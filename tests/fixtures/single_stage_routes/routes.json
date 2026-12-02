@@ -1,0 +1,243 @@
+{
+ "records": [
+  {
+   "label": "not_a_zip_name",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "dataset.txt"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Single-stage dataset must be uploaded as a ZIP file"
+   }
+  },
+  {
+   "label": "missing_file",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {}
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "dataset_zip"
+      ],
+      "msg": "Field required",
+      "type": "missing"
+     }
+    ]
+   }
+  },
+  {
+   "label": "malformed_zip",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "bad.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Malformed ZIP archive"
+   }
+  },
+  {
+   "label": "unsafe_entry",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "unsafe.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset ZIP contains an unsafe file path."
+   }
+  },
+  {
+   "label": "no_directories",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "flat.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset zip must contain {substrate_id}/{color_name}/ directories."
+   }
+  },
+  {
+   "label": "missing_labelme",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "nolabel.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset zip must contain {substrate_id}/{color_name}/ directories."
+   }
+  },
+  {
+   "label": "missing_labelme_wrapped",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "wrapped_nolabel.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Missing LabelMe JSON files in dataset directory: white/red"
+   }
+  },
+  {
+   "label": "valid_dataset",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "valid.zip"
+    }
+   },
+   "status": 500,
+   "body": {
+    "detail": "Single-stage dataset extraction failed. Check the server log for details."
+   }
+  },
+  {
+   "label": "valid_dataset_wrapped",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "wrapped.zip"
+    }
+   },
+   "status": 500,
+   "body": {
+    "detail": "Single-stage dataset extraction failed. Check the server log for details."
+   }
+  },
+  {
+   "label": "empty_zip",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "empty.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset zip must contain {substrate_id}/{color_name}/ directories."
+   }
+  },
+  {
+   "label": "nothing",
+   "request": {
+    "route": "fit-stage-a",
+    "form": {},
+    "files": {}
+   },
+   "status": 422,
+   "body": {
+    "detail": "Provide either session_id or a stage_json upload"
+   }
+  },
+  {
+   "label": "missing_session",
+   "request": {
+    "route": "fit-stage-a",
+    "form": {
+     "session_id": "missing"
+    },
+    "files": {}
+   },
+   "status": 404,
+   "body": {
+    "detail": "Session missing not found"
+   }
+  },
+  {
+   "label": "gradient_card_session",
+   "request": {
+    "route": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity",
+     "image_source": "raw"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "a_white.png",
+     "black_image": "a_black.png"
+    }
+   },
+   "status": 200,
+   "body": {
+    "session_id": "<varies:session:1>"
+   }
+  },
+  {
+   "label": "session_without_dataset",
+   "request": {
+    "route": "fit-stage-a",
+    "form": {
+     "session_id": "<varies:session:1>"
+    },
+    "files": {}
+   },
+   "status": 400,
+   "body": {
+    "detail": "Session does not contain an extracted single-stage dataset"
+   }
+  },
+  {
+   "label": "stage_json_upload",
+   "request": {
+    "route": "fit-stage-a",
+    "form": {},
+    "files": {
+     "stage_json": "stage.json"
+    }
+   },
+   "status": 500,
+   "body": {
+    "detail": "Stage A fitting failed. Check the server log for details."
+   }
+  },
+  {
+   "label": "empty_session_id_and_upload",
+   "request": {
+    "route": "fit-stage-a",
+    "form": {
+     "session_id": ""
+    },
+    "files": {
+     "stage_json": "stage.json"
+    }
+   },
+   "status": 500,
+   "body": {
+    "detail": "Stage A fitting failed. Check the server log for details."
+   }
+  }
+ ]
+}
