@@ -22,6 +22,7 @@ import { type AuxiliaryContext, run as runS08 } from "./s08_auxiliary_meshes";
 import { run as runS09 } from "./s09_export_3mf";
 import { generateModelFilename } from "../naming";
 import { run as runS12 } from "./s12_result_assembly";
+import { run as runS04 } from "./s04_debug_preview";
 import { run as runS05 } from "./s05_preview_generation";
 import { run as runS10 } from "./s10_color_recipe";
 import { run as runP06 } from "./p06_bed_rendering";
@@ -97,7 +98,7 @@ export const P01: Step = notPorted("P01", "LUTManager and ColorSystem (lutcore)"
 export const RASTER_STEPS: StepDefinition[] = [
   step("S02", notPorted("S02", "load_lut (lutcore) and the preview analysis cache (converterapi)"), 0.05, 0.2),
   step("S03", notPorted("S03", "edit_projection and color_replay_scope (converterapi)"), 0.2, 0.25),
-  step("S04", notPorted("S04", "its own port"), 0.25, 0.28, true),
+  step("S04", runS04, 0.25, 0.28, true),
   step("S05", s05, 0.28, 0.35),
   step("S06", s06, 0.35, 0.45),
   step("S07", s07, 0.45, 0.6),

@@ -5,9 +5,8 @@
 /**
  * S08 — Auxiliary meshes: backing, cloisonné wire, free colors, keychain loop, coating and outline.
  *
- * Unfinished: the scene is the plain list of S07 until the shared `Trimesh` and `Scene` are in main, and
- * keychain loops need `create_keychain_loop` and `resolve_material_preview`, which are not in main yet. A
- * loop fails explicitly.
+ * Unfinished: keychain loops need `create_keychain_loop` and `resolve_material_preview`, which are not in
+ * main yet. A loop fails explicitly.
  */
 
 import { getLogger } from "../../api/structured_logging.ts";
@@ -20,14 +19,16 @@ import { union1d, unique } from "../../lib/np_sort.ts";
 import { pyInt, pyIntNumber, pyLower, pyRoundInt, pyStr } from "../../lib/py_builtins.ts";
 import { compareCodePoints } from "../../lib/python_json.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
+import { Trimesh } from "../../lib/trimesh.ts";
 import type { ImageArray } from "../../lib/types.ts";
 import { Cv2Error } from "../../wasm/opencv.ts";
 import { type Geometry, translate } from "../../wasm/geos.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh, buildLabeledSurfaceMesh } from "../layered_meshing.ts";
+import { copyMeshExportPartRanges, setConcatenatedMeshExportPartRanges } from "../mesh_export_parts.ts";
 import { type BaseMesher, VoxelMesher, rasterizeBoundaryGeometry } from "../mesh_generators.ts";
 import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
 import type { BackingMetadata, Mask } from "./s06_voxel_building.ts";
-import { type MeshContext, type SceneMesh, applyDiagonalTransform } from "./s07_mesh_generation.ts";
+import { type MeshContext, applyDiagonalTransform, toTrimesh } from "./s07_mesh_generation.ts";
 
 const log = getLogger("core.pipeline.s08_auxiliary_meshes");
 
@@ -68,7 +69,7 @@ export interface AuxiliaryContext extends Omit<MeshContext, "preview_colors"> {
   // Results
   loop_added?: boolean;
   outline_added?: boolean;
-  preview_outline_mesh?: SurfaceMesh;
+  preview_outline_mesh?: Trimesh;
 }
 
 export interface AuxiliaryOptions {
@@ -322,47 +323,35 @@ export function resolveMaterialArchiveBaseAuxStyle(
 /** `copy.deepcopy()` of mesh metadata, which only holds plain values. */
 const copyMetadata = (metadata: Record<string, unknown>): Record<string, unknown> => structuredClone(metadata);
 
-/** `mesh.copy()`, which drops the export parts, or with `copy_mesh_export_part_ranges()`. */
-function copyMesh(mesh: SurfaceMesh, withParts = false): SurfaceMesh {
-  return {
-    vertices: mesh.vertices.slice(), faces: mesh.faces.slice(), metadata: copyMetadata(mesh.metadata),
-    exportPartRanges: withParts ? mesh.exportPartRanges.slice() : new Float64Array(0),
-    exportPartsOnlyWhenUnsafe: withParts && mesh.exportPartsOnlyWhenUnsafe,
-  };
+/** `mesh.copy()`, with its face colours but without export parts. */
+function copyMesh(mesh: Trimesh): Trimesh {
+  const copy = new Trimesh(
+    Float64Array.from(mesh.vertices), Uint32Array.from(mesh.faces), copyMetadata(mesh.metadata),
+  );
+  copy.visual.copyFrom(mesh.visual);
+  return copy;
 }
 
-/** `trimesh.util.concatenate()` with `set_concatenated_mesh_export_part_ranges()`. */
-function concatenateMeshes(meshes: readonly SurfaceMesh[]): SurfaceMesh {
-  const vertexCount = meshes.reduce((total, mesh) => total + mesh.vertices.length, 0);
-  const faceCount = meshes.reduce((total, mesh) => total + mesh.faces.length, 0);
-  const vertices = new Float64Array(vertexCount);
-  const faces = new Uint32Array(faceCount);
-  const ranges = new Float64Array(meshes.reduce((total, mesh) => total + mesh.exportPartRanges.length, 0));
+/** `trimesh.util.concatenate()` of meshes with float64 vertices. The face colours are replaced later. */
+function concatenateMeshes(meshes: readonly Trimesh[]): Trimesh {
+  const vertices = new Float64Array(meshes.reduce((total, mesh) => total + mesh.vertices.length, 0));
+  const faces = new Uint32Array(meshes.reduce((total, mesh) => total + mesh.faces.length, 0));
   const metadata: Record<string, unknown> = {};
   let vertexAt = 0;
   let faceAt = 0;
-  let rangeAt = 0;
   for (const mesh of meshes) {
     vertices.set(mesh.vertices, vertexAt);
     const offset = vertexAt / 3;
     for (let index = 0; index < mesh.faces.length; index++) faces[faceAt + index] = mesh.faces[index] + offset;
-    for (let index = 0; index < mesh.exportPartRanges.length; index++) {
-      ranges[rangeAt + index] = mesh.exportPartRanges[index] + (index % 4 < 2 ? vertexAt / 3 : faceAt / 3);
-    }
     Object.assign(metadata, copyMetadata(mesh.metadata));
     vertexAt += mesh.vertices.length;
     faceAt += mesh.faces.length;
-    rangeAt += mesh.exportPartRanges.length;
   }
-  return {
-    vertices, faces, metadata, exportPartRanges: ranges,
-    exportPartsOnlyWhenUnsafe: meshes.every((mesh) => mesh.exportPartsOnlyWhenUnsafe),
-  };
+  return new Trimesh(vertices, faces, metadata);
 }
 
-/** The reserved bytes of a mesh from the builder. */
-const meshBytes = (mesh: SurfaceMesh): number =>
-  mesh.vertices.byteLength + mesh.faces.byteLength + mesh.exportPartRanges.byteLength;
+/** The reserved bytes of a mesh in the scene: its vertices and faces. */
+const meshBytes = (mesh: Trimesh): number => mesh.vertices.byteLength + mesh.faces.byteLength;
 
 // ---------------------------------------------------------------- stage
 
@@ -409,27 +398,32 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
 
   const [scales, offsets] = diagonalOf(transform);
   const meshOptions = { zEdges, reserve };
-  const added: SurfaceMesh[] = [];
-  /** Run one part. Its mesh stays registered only if it is added. */
-  const part = (name: string, build: () => SurfaceMesh | null, add: (mesh: SurfaceMesh) => void): void => {
-    let mesh: SurfaceMesh | null = null;
+  const added: Trimesh[] = [];
+  /** Run one part. Only meshes that are added to the scene stay registered. */
+  const part = (name: string, build: () => SurfaceMesh | null, add: (mesh: Trimesh) => void): void => {
+    let surface: SurfaceMesh | null = null;
+    let mesh: Trimesh | null = null;
     try {
-      mesh = build();
-      if (mesh !== null && mesh.vertices.length > 0) {
+      surface = build();
+      if (surface !== null && surface.vertices.length > 0) {
+        mesh = toTrimesh(surface);
+        reserve?.(-surface.exportPartRanges.byteLength); // the contract of the mesh keeps the ranges
+        surface = null;
         add(mesh);
-        added.push(mesh);
-        mesh = null;
       }
     } catch (error) {
       if (!isHandled(error)) throw error;
       log.error(`${name} generation failed: ${error.message}`, { error });
     } finally {
-      if (mesh !== null) reserve?.(-meshBytes(mesh));
+      if (surface !== null) reserve?.(-(surface.vertices.byteLength + surface.faces.byteLength + surface.exportPartRanges.byteLength));
+      if (mesh !== null && !added.includes(mesh)) reserve?.(-meshBytes(mesh));
     }
   };
-  const addToScene = (mesh: SurfaceMesh, name: string, color: Rgba): void => {
+  const addToScene = (mesh: Trimesh, name: string, color: Rgba): void => {
+    mesh.visual.faceColors = color;
     mesh.metadata.name = name;
-    scene.push({ name, mesh, faceColor: toFaceColor(color) });
+    scene.addGeometry(mesh, name, name);
+    added.push(mesh);
     validSlotNames.push(name);
   };
 
@@ -498,6 +492,8 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
     }
 
     if (ctx.enable_coating) {
+      let coatingOrientation = "";
+      let coatingHeight = 0;
       part("Coating", () => {
         const coatingHeightMm = resolveCoatingHeightMm(ctx.coating_height_mm);
         const orientation = ctx.bambu_face_orientation || (isDoubleSided ? "double" : "down");
@@ -526,19 +522,24 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
           const offset = -coatingPad * pixelScale;
           applyDiagonalTransform(mesh.vertices, [pixelScale, pixelScale, coatingHeightMm], [offset, offset, -coatingHeightMm]);
         }
-        if (orientation === "double") {
-          const top = copyMesh(mesh, true);
-          applyDiagonalTransform(top.vertices, [1, 1, 1], [0, 0, totalLayers * layerHeightMm + coatingHeightMm]);
-          const combined = concatenateMeshes([mesh, top]);
-          reserve?.(meshBytes(combined) - meshBytes(mesh));
-          mesh = combined;
-        }
-        if (ctx.resolved_coating_material === undefined) throw new KeyError("resolved_coating_material");
+        coatingOrientation = orientation;
+        coatingHeight = coatingHeightMm;
         return mesh;
       }, (mesh) => {
-        const material = ctx.resolved_coating_material!;
-        mesh.metadata.bambu_material_name = material.name;
-        addToScene(mesh, "Coating", [...material.rgb, 255]);
+        // Upstream reads it after the concatenation, which has no other effect.
+        const material = ctx.resolved_coating_material;
+        if (material === undefined) throw new KeyError("resolved_coating_material");
+        let coating = mesh;
+        if (coatingOrientation === "double") {
+          const top = copyMesh(mesh);
+          copyMeshExportPartRanges(mesh, top);
+          applyDiagonalTransform(top.vertices as Float64Array, [1, 1, 1], [0, 0, totalLayers * layerHeightMm + coatingHeight]);
+          coating = concatenateMeshes([mesh, top]);
+          setConcatenatedMeshExportPartRanges(coating, [mesh, top]);
+          reserve?.(meshBytes(coating)); // the first mesh is released when the part ends
+        }
+        coating.metadata.bambu_material_name = material.name;
+        addToScene(coating, "Coating", [...material.rgb, 255]);
       });
     }
 
@@ -556,9 +557,9 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
       }, (mesh) => {
         if (baseMaterialName) mesh.metadata.bambu_material_name = baseMaterialName;
         setColor(colors, "Outline", baseColor);
-        mesh.metadata.name = "Outline";
-        if (ctx.batch_preview) ctx.preview_outline_mesh = copyMesh(mesh);
         addToScene(mesh, "Outline", baseColor);
+        // A copy in image space before S09 moves the scene. It is not registered.
+        if (ctx.batch_preview) ctx.preview_outline_mesh = copyMesh(mesh);
         outlineAdded = true;
       });
     }
@@ -583,8 +584,3 @@ function diagonalOf(matrix: Float64Array): [[number, number, number], [number, n
   return [[matrix[0], matrix[5], matrix[10]], [matrix[3], matrix[7], matrix[11]]];
 }
 
-/** One RGBA color, wrapped like NumPy's astype(uint8). */
-function toFaceColor(color: Rgba): number[] {
-  const rgba = color.length === 3 ? [...color, 255] : [...color];
-  return rgba.map((value) => ((Math.trunc(value) % 256) + 256) % 256);
-}

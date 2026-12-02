@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // S08 against upstream. The rules are in rastermesh.test.ts. These tests need build/wasm/geos.
 import { describe, expect, it } from "vitest";
-import type { NdArray, SurfaceMesh } from "../../src/core/layered_meshing.ts";
+import type { NdArray } from "../../src/core/layered_meshing.ts";
 import {
   type AuxiliaryContext, coercePreviewRgba, dilateMaskWithOutlinePadding, generateOutlineMesh, parseOutlineSlot, run,
 } from "../../src/core/pipeline/s08_auxiliary_meshes.ts";
@@ -9,7 +9,7 @@ import { run as runMeshes } from "../../src/core/pipeline/s07_mesh_generation.ts
 import { openFileWriter } from "../../src/engine/storage.ts";
 import type { NumberArray } from "../../src/lib/types.ts";
 import { initGeos } from "../../src/wasm/geos.ts";
-import { Fixture, type Json, MemoryTracker, digest } from "./rastermesh_support.ts";
+import { Fixture, type Json, MemoryTracker, sceneBytes } from "./rastermesh_support.ts";
 
 const s08 = new Fixture("s08");
 const s06 = new Fixture("s06");
@@ -37,9 +37,6 @@ const OPTIONS: Record<string, Json> = {
   boundary_outline: { boundary: true, enable_outline: true, outline_width: 0.3, enable_coating: true },
   boundary_up: { boundary: true, enable_outline: true, enable_coating: true, bambu_face_orientation: "up" },
 };
-
-const meshBytes = ({ vertices, faces, exportPartRanges }: SurfaceMesh): number =>
-  vertices.byteLength + faces.byteLength + exportPartRanges.byteLength;
 
 describe("S08 helpers", () => {
   it("parses outline slots and colors", () => {
@@ -108,7 +105,8 @@ describe("S08", () => {
   const rows = s08.index.runs.map((entry: Json) => [`${entry.source} ${entry.option}`, entry]) as [string, Json][];
   it.each(rows)("adds the meshes of %s", async (_, entry) => {
     const ctx = await context(entry.source, entry.option, entry);
-    const before = ctx.scene!.length;
+    const before = ctx.scene!.geometry.size;
+    const bytesBefore = sceneBytes(ctx.scene!);
     const tracker = new MemoryTracker();
     if (entry.option === "loop") {
       await expect(run(ctx, { reserve: tracker.reserve })).rejects.toThrow("not in main yet");
@@ -117,26 +115,18 @@ describe("S08", () => {
     }
     await run(ctx, { reserve: tracker.reserve });
     const expected = entry.result;
-    const added = ctx.scene!.slice(before);
-    expect(added.map(({ name }) => name)).toEqual(expected.added.map(({ name }: Json) => name));
-    added.forEach(({ mesh, faceColor }, index) => {
-      s08.expectMesh(mesh, expected.added[index].mesh);
-      expect(faceColor).toEqual(expected.added[index].face_color);
+    const added = [...ctx.scene!.geometry].slice(before);
+    expect(added.map(([name]) => name)).toEqual(expected.added.map(({ name }: Json) => name));
+    added.forEach(([, mesh], index) => {
+      s08.expectTrimesh(mesh, expected.added[index].mesh, expected.added[index].face_color);
     });
     expect(ctx.valid_slot_names).toEqual(expected.valid_slot_names);
     expect(Object.fromEntries(Object.entries(ctx.preview_colors).map(([key, value]) => [key, [...value as NumberArray]])))
       .toEqual(expected.preview_colors);
     expect([ctx.loop_added, ctx.outline_added]).toEqual([expected.loop_added, expected.outline_added]);
     if (expected.preview_outline === null) expect(ctx.preview_outline_mesh).toBeUndefined();
-    else {
-      // mesh.copy() has no export parts. Upstream records that as shape (0,), the tests as (0, 4).
-      const { ranges } = expected.preview_outline;
-      expect([ranges.shape, ctx.preview_outline_mesh!.exportPartRanges.length]).toEqual([[0], 0]);
-      s08.expectMesh(ctx.preview_outline_mesh!, {
-        ...expected.preview_outline, ranges: { dtype: "int64", shape: [0, 4], sha256: digest([], [0, 4], "int64") },
-      });
-    }
-    expect(tracker.used).toBe(added.reduce((total, { mesh }) => total + meshBytes(mesh), 0));
+    else s08.expectTrimesh(ctx.preview_outline_mesh!, expected.preview_outline);
+    expect(tracker.used).toBe(sceneBytes(ctx.scene!) - bytesBefore);
   });
   it.todo("adds keychain loops (needs create_keychain_loop, resolve_material_preview and Trimesh in main)");
 });

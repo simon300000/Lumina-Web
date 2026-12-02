@@ -12,7 +12,7 @@ import {
 import { type VoxelContext, run as runVoxels } from "../../src/core/pipeline/s06_voxel_building.ts";
 import {
   type MaterialPayload, type MeshContext, buildMaterialMesh, estimateMaterialMeshWorkingBytes,
-  loadBoundaryGeometry, meshSurfaceRunUpperBound, planWorkers, run, uniqueName,
+  loadBoundaryGeometry, meshSurfaceRunUpperBound, planWorkers, run,
 } from "../../src/core/pipeline/s07_mesh_generation.ts";
 import { TaskCancelled, taskCancellationScope } from "../../src/core/task_cancellation.ts";
 import { BrokenProcessPool } from "../../src/engine/compute_client.ts";
@@ -22,7 +22,9 @@ import type { TaskContext } from "../../src/engine/tasks.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import type { NumberArray } from "../../src/lib/types.ts";
 import { initGeos, shape as toGeometry } from "../../src/wasm/geos.ts";
-import { Fixture, type Json, MemoryTracker, digest, expectResult } from "./rastermesh_support.ts";
+import { getMeshExportPartRanges } from "../../src/core/mesh_export_parts.ts";
+import { uniqueName } from "../../src/lib/trimesh.ts";
+import { Fixture, type Json, MemoryTracker, digest, expectResult, sceneBytes } from "./rastermesh_support.ts";
 
 const s07 = new Fixture("s07");
 const bounds = new Fixture("boundary");
@@ -72,9 +74,9 @@ function workers(
 function checkScene(ctx: MeshContext, entry: Json, fixture = s07): void {
   expect(ctx.valid_slot_names).toEqual(entry.valid_slot_names);
   fixture.expectArray(ctx.transform!, [4, 4], entry.transform);
-  expect(ctx.scene!.map(({ name, faceColor }) => [name, faceColor]))
-    .toEqual(entry.scene.map((item: Json) => [item.name, item.face_color]));
-  ctx.scene!.forEach(({ mesh }, index) => fixture.expectMesh(mesh, entry.scene[index].mesh));
+  expect([...ctx.scene!.geometry.keys()]).toEqual(entry.scene.map((item: Json) => item.name));
+  [...ctx.scene!.geometry.values()].forEach((mesh, index) =>
+    fixture.expectTrimesh(mesh, entry.scene[index].mesh, entry.scene[index].face_color));
 }
 
 describe("mesh generators", () => {
@@ -191,7 +193,7 @@ describe("S07", () => {
       const mask = ctx.mesher instanceof HighFidelityMesher ? ctx.mesher.boundaryMask : null;
       expect([mask !== null, ctx.boundary_geometry !== null]).toEqual([hasMask, entry.boundary !== null]);
       expect(tracker.used).toBe(
-        ctx.scene!.reduce((total, { mesh }) => total + meshBytes(mesh), 0) + (mask?.data.byteLength ?? 0),
+        sceneBytes(ctx.scene!) + (mask?.data.byteLength ?? 0),
       );
       count++;
     }
@@ -353,13 +355,13 @@ describe("S06 -> S07 of the recorded images", () => {
       const { scene } = options === undefined || !("context" in options) ? result : await run({ ...input }, options);
       expect(result.valid_slot_names).toEqual(meshes.valid_slot_names);
       expectSame(result.transform!, [4, 4], meshes.transform);
-      expect(scene!.map((item) => item.name)).toEqual(meshes.scene.scene.map((item: Json) => item.name));
-      scene!.forEach(({ mesh, faceColor }, index) => {
+      expect([...scene!.geometry.keys()]).toEqual(meshes.scene.scene.map((item: Json) => item.name));
+      [...scene!.geometry.values()].forEach((mesh, index) => {
         const expected = meshes.scene.scene[index].mesh;
         expectSame(mesh.vertices, [mesh.vertices.length / 3, 3], expected.vertices);
         expectSame(mesh.faces, [mesh.faces.length / 3, 3], expected.faces);
         expect(mesh.metadata).toEqual(expected.metadata);
-        expect([faceColor]).toEqual(expected.face_color);
+        expect([[...mesh.visual.faceColors.subarray(0, 4)]]).toEqual(expected.face_color);
       });
     }
     expect(parallel.used.length).toBe(volume.data.length >= 100_000 ? 1 : 0);
@@ -385,8 +387,8 @@ describe("S07 in Workers", () => {
   }
   const summary = (ctx: MeshContext): string => {
     const hash = createHash("sha256");
-    for (const { name, mesh } of ctx.scene!) {
-      hash.update(name).update(mesh.vertices).update(mesh.faces).update(mesh.exportPartRanges)
+    for (const [name, mesh] of ctx.scene!.geometry) {
+      hash.update(name).update(mesh.vertices).update(mesh.faces).update(JSON.stringify(getMeshExportPartRanges(mesh)))
         .update(JSON.stringify(mesh.metadata));
     }
     return hash.digest("hex");
@@ -404,7 +406,7 @@ describe("S07 in Workers", () => {
       expect(context.used).toEqual(count === null ? [] : [count]);
       expect(ctx._hifi_timings!.mesh_parallelism_workers).toBe(count ?? 1);
       // The shared copy is released, and the returned arrays are registered only once.
-      expect(tracker.used).toBe(ctx.scene!.reduce((total, { mesh }) => total + meshBytes(mesh), 0));
+      expect(tracker.used).toBe(sceneBytes(ctx.scene!));
       expect(tracker.peak).toBeGreaterThan(tracker.used);
     }
   });
@@ -428,7 +430,7 @@ describe("S07 in Workers", () => {
       const ctx = await run(input(), { context });
       expect(context.used).toEqual([4]);
       expect(summary(ctx)).toBe(summary(alone));
-      expect(tracker.used).toBe(ctx.scene!.reduce((total, { mesh }) => total + meshBytes(mesh), 0) + 100 * 140);
+      expect(tracker.used).toBe(sceneBytes(ctx.scene!) + 100 * 140);
 
       const failing = new MemoryTracker();
       const failure = new BrokenProcessPool();
