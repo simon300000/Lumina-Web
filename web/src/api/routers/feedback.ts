@@ -131,7 +131,7 @@ const BugReportContext = t.model("BugReportContext", {
 }, { extra: "allow" });
 type BugReportContext = t.Infer<typeof BugReportContext>;
 
-const BugReportRequest = t.model("BugReportRequest", {
+export const BugReportRequest = t.model("BugReportRequest", {
   description: t.str().minLength(1).after((value) => {
     if (pyStrip(value) === "") throw new ValueError("Description must not be blank");
     return value;
@@ -178,7 +178,7 @@ const BugReportRequest = t.model("BugReportRequest", {
   if (EMAIL.test(contact)) value.user_email = contact;
   return value;
 });
-type BugReportRequest = t.Infer<typeof BugReportRequest>;
+export type BugReportRequest = t.Infer<typeof BugReportRequest>;
 
 const DYNAMIC_MATERIAL_CONTEXT_FIELDS = [
   "material_dynamic_layer_count_enabled",
@@ -193,6 +193,18 @@ function dumpContext(context: BugReportContext): PyDict {
   const dump = deepcopyJson<PyDict>(context);
   for (const name of DYNAMIC_MATERIAL_CONTEXT_FIELDS) if (!fields.has(name)) delete dump[name];
   return dump;
+}
+
+/**
+ * `_dump_bug_report_request`: serialize a report without inventing absent dynamic material fields.
+ * `includeExistingDefaults` keeps the historical shape of local tickets; without it, only the fields that are set.
+ */
+export function dumpBugReportRequest(
+  request: BugReportRequest,
+  { includeExistingDefaults = true }: { includeExistingDefaults?: boolean } = {},
+): PyDict {
+  if (!includeExistingDefaults) return deepcopyJson<PyDict>(t.excludeUnset(request));
+  return { ...deepcopyJson<PyDict>(request), context: dumpContext(request.context) };
 }
 
 /** Class names in Pydantic's message for a value that is not an object. */
@@ -512,7 +524,8 @@ async function saveReport(
   const { report } = submission;
   const ticketId = ticketDir.name;
   const sessionId = preferredSessionId(report.context);
-  const attachmentContext = dumpContext(report.context);
+  const requestDump = dumpBugReportRequest(report);
+  const attachmentContext = deepcopyJson((requestDump.context as PyDict | undefined) ?? {});
   const context = deepcopyJson(attachmentContext);
   if (pyBool(context.custom_3mf_template_id)) {
     context.custom_3mf_template_snapshot = await captureCustom3mfTemplate(context.custom_3mf_template_id as string);
