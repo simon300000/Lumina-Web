@@ -1,0 +1,410 @@
+{
+ "file_name": "slicing-test.3mf",
+ "scene": [
+  {
+   "name": "White",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     40,
+     30,
+     1.2
+    ]
+   ]
+  },
+  {
+   "name": "Cyan",
+   "boxes": [
+    [
+     0,
+     0,
+     1.2,
+     20,
+     30,
+     1.6
+    ]
+   ]
+  },
+  {
+   "name": "Magenta",
+   "boxes": [
+    [
+     20,
+     0,
+     1.2,
+     40,
+     30,
+     1.6
+    ]
+   ]
+  }
+ ],
+ "options": {
+  "slot_names": [
+   "White",
+   "Cyan",
+   "Magenta"
+  ],
+  "preview_colors": [
+   [
+    "White",
+    [
+     255,
+     255,
+     255,
+     255
+    ]
+   ],
+   [
+    "Cyan",
+    [
+     0,
+     134,
+     214,
+     255
+    ]
+   ],
+   [
+    "Magenta",
+    [
+     236,
+     0,
+     140,
+     255
+    ]
+   ]
+  ],
+  "material_types": {
+   "White": "PLA",
+   "Cyan": "PLA",
+   "Magenta": "PLA"
+  },
+  "printer_id": "bambu-x1c",
+  "slicer": "BambuStudio",
+  "nozzle_size": "0.4",
+  "device_profile_id": "BambuStudio:bbl:bambu-lab-x1-carbon:0.4",
+  "build_plate_id": "textured-pei-plate",
+  "base_height_mm": 1.2,
+  "color_height_mm": 0.4,
+  "face_orientation": "up",
+  "settings": {
+   "layer_height": "0.08",
+   "initial_layer_height": "0.08"
+  }
+ },
+ "uuid_count": 9,
+ "expected": {
+  "entries": [
+   {
+    "name": "Metadata/model_settings.config",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 3063,
+    "sha256": "8a79c618b53e3c0e511e2bdf49ae9c878dcded7628850a231667808718d86e92"
+   },
+   {
+    "name": "Metadata/project_settings.config",
+    "method": 8,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 51798,
+    "sha256": "2bb01be30c401910d16ec0301e13e819c0c39925256a67b3a70a259f8c734b67"
+   },
+   {
+    "name": "Metadata/slice_info.config",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 217,
+    "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+   },
+   {
+    "name": "Metadata/lumina_wipe_tower_placement.json",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 666,
+    "sha256": "849ba6bc4a4c3b6726235a2f926dd051be8a640e83e20626c22d8386726867e6"
+   },
+   {
+    "name": "Metadata/filament_sequence.json",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 27,
+    "sha256": "8ce4379badaaa5aed9da0c30f865dff46957f2ad297da4f41d442b1742e94449"
+   },
+   {
+    "name": "Metadata/cut_information.xml",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 152,
+    "sha256": "70f38e40aa640a1b4205ecb59d2e6021a69ead96569940dc421097a247ec0dd8"
+   },
+   {
+    "name": "Metadata/layer_config_ranges.xml",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 256,
+    "sha256": "83dcc5aea2eb1f74fe690cc08cfcd6f1aed277609a9c190d3ddf9143985c5f3c"
+   },
+   {
+    "name": "Metadata/plate_1.png",
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "png": [
+     "RGB",
+     512,
+     512,
+     "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+    ]
+   },
+   {
+    "name": "Metadata/plate_no_light_1.png",
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "png": [
+     "RGB",
+     512,
+     512,
+     "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+    ]
+   },
+   {
+    "name": "Metadata/top_1.png",
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "png": [
+     "RGBA",
+     2,
+     2,
+     "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+    ]
+   },
+   {
+    "name": "Metadata/pick_1.png",
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "png": [
+     "RGBA",
+     2,
+     2,
+     "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+    ]
+   },
+   {
+    "name": "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "png": [
+     "RGB",
+     240,
+     180,
+     "daf09c8aabb6c5e21639c69da6ec54c3b632c0dbed1d8c9017c03f9ef03a75e2"
+    ]
+   },
+   {
+    "name": "Auxiliaries/.thumbnails/thumbnail_middle.png",
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "png": [
+     "RGB",
+     680,
+     510,
+     "c4c2797bdaa5bfb015ae4b92ea42ce319af905f1566abc1f7c1cb36699b33460"
+    ]
+   },
+   {
+    "name": "Auxiliaries/.thumbnails/thumbnail_small.png",
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "png": [
+     "RGB",
+     251,
+     188,
+     "dbe4001971ad973be4e2a7aa90f8d7b5e0a82e70cf249ee579762307d484757a"
+    ]
+   },
+   {
+    "name": "3D/3dmodel.model",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 1138,
+    "sha256": "dc0e76930cd935b6e742bb2b1f4a09527987a2d9a22b4c9c71457f70f49692db"
+   },
+   {
+    "name": "_rels/.rels",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 758,
+    "sha256": "8829d00e2caba0bbee3c7425399bb3205c983d2694db8c8d2116af4a7ef260ae"
+   },
+   {
+    "name": "3D/_rels/3dmodel.model.rels",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 1205,
+    "sha256": "601694dcd39d43958f0af9c74a29e5bbb9d1e5cb3faa477cdbb11359dd85187c"
+   },
+   {
+    "name": "[Content_Types].xml",
+    "method": 0,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "size": 1937,
+    "sha256": "1f5f42852549b939d1332e4a7a4dda4b464f2174e1891d2cb81f32db7df0b5a5"
+   },
+   {
+    "name": "3D/Objects/object_1.model",
+    "method": 8,
+    "time": [
+     1980,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "flags": 8,
+    "size": 3161,
+    "sha256": "573980aed1e156f373b66ff916cc541c40d93711d005309065f7adb221dda6e8"
+   }
+  ],
+  "l1": "",
+  "l2": true
+ }
+}

@@ -65,6 +65,11 @@
 // np.isclose() in validate_output gets Python floats, but `atol` is an np.float64 for large volumes
 //   (boundary.json, "isclose"). The Web call must use the same type: number or Float64Array.
 //
+// S08 (s08.json), written before its port. Meshes, face colors, names, the order of the scene, preview
+//   colors, loop data and flags are E, like S07. Its helpers are compared on their own. S08 runs on
+//   upstream's S07 input, so S07 is tested again. Errors that S08 logs and skips must be skipped the same way.
+//   Parts that need modules that are not in main fail explicitly and are reported as unfinished.
+//
 // Not covered until other modules are in main, and to be reported as unfinished: Trimesh/Scene and
 // export parts (threemf), source_kind (config.ts), HEIC/HEIF height maps (a Pillow plugin), and the
 // error for boundary files that are not UTF-8 (the shared decoder is not exported). hifi_large has references, but its arrays are not in Git.

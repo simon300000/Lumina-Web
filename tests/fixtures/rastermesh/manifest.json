@@ -263,6 +263,14 @@
    "bytes": 38572,
    "sha256": "d062e83b4a117a17d8b7c862dc395c43eb9d523c8da6d7c429d8515e4e08ef89"
   },
+  "s08.json": {
+   "bytes": 195231,
+   "sha256": "6f079e0bbcc5f0ab4221cafb8b5b8b98209e4755d43e9b957d752002895c47ec"
+  },
+  "s08.npz": {
+   "bytes": 39715,
+   "sha256": "4fb1b2c30bd7d79ac18a99f1fb777f21f8224b421632b48b7e7016c7e44bfd86"
+  },
   "text.json": {
    "bytes": 198546,
    "sha256": "8f104d4b89da3be8fff4ab05adb1941b0082f357502c379771bdbc79faff1e21"
