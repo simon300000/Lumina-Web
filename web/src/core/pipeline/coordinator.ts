@@ -101,6 +101,31 @@ export interface StepDefinition {
 const step = (label: string, run: Step, progressBefore: number, progressAfter: number, optional = false) =>
   ({ label, run, optional, progressBefore, progressAfter });
 
+/**
+ * core/pipeline/vector_branch.py: _run_vector_branch (generation, instead of S02-S12) and
+ * _run_vector_preview_branch (preview, instead of P02-P06). vector_branch.ts registers them with
+ * {@link setVectorBranches}; until then they throw NotPortedError.
+ */
+export interface VectorBranches {
+  runVectorBranch: Step;
+  runVectorPreviewBranch: Step;
+}
+
+const VECTOR_NOT_PORTED: VectorBranches = {
+  runVectorBranch: () => {
+    throw new NotPortedError("The vector branch is not ported yet");
+  },
+  runVectorPreviewBranch: () => {
+    throw new NotPortedError("The vector preview branch is not ported yet");
+  },
+};
+let vectorBranches: VectorBranches = VECTOR_NOT_PORTED;
+
+/** Registers the vector branches (null restores the NotPortedError defaults). */
+export function setVectorBranches(branches: VectorBranches | null): void {
+  vectorBranches = branches ?? VECTOR_NOT_PORTED;
+}
+
 export const S01: Step = (ctx) => runS01(ctx);
 export const P01: Step = (ctx) => runP01(ctx);
 
@@ -179,7 +204,8 @@ export async function runRasterPipeline(
     return ctx;
   }
   if (stopAfterStep(ctx, "S01", started, timings)) return ctx;
-  if (ctx.is_svg_vector) throw new NotPortedError("The vector branch is not ported yet");
+  // The vector branch replaces S02-S12; its errors are not turned into ctx.error here.
+  if (ctx.is_svg_vector) return vectorBranches.runVectorBranch(ctx, env);
 
   for (const { label, run, optional, progressBefore, progressAfter } of steps) {
     // S05 also computes the keychain loop that S08 needs.
@@ -250,7 +276,22 @@ export async function runPreviewPipeline(
   if (ctx.error) return ctx;
 
   if (ctx.modeling_mode === "vector" && String(ctx.image_path ?? "").toLowerCase().endsWith(".svg")) {
-    throw new NotPortedError("The vector preview branch is not ported yet");
+    reportProgress(ctx, 0.10, "SVG 矢量预览分析中... | Building vector preview...");
+    t0 = performance.now();
+    ctx = await vectorBranches.runVectorPreviewBranch(ctx, env);
+    timings.P_VECTOR = seconds(t0);
+    if (ctx.error) return ctx;
+    const total = seconds(started);
+    log.debug(`P01 + VectorPreview completed in ${total.toFixed(2)}s`, {
+      event: "preview_pipeline_completed",
+      duration_ms: durationMs(total),
+      mode: "vector",
+      step_timings_ms: Object.fromEntries(Object.entries(timings).map(([k, v]) => [k, durationMs(v)])),
+      count: Object.keys(timings).length,
+    });
+    ctx._preview_total_s = total;
+    ctx._preview_step_timings = timings;
+    return ctx;
   }
 
   for (const { label, run, progressBefore, progressAfter, optional } of steps) {
