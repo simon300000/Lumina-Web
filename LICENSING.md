@@ -27,6 +27,9 @@ Changes to subtree code are recorded in Git after each import commit:
 
 - 2026-12-02: `native/neroued_vectorizer` — removed the nested `3rdparty/clipper2` and `3rdparty/spdlog`
   gitlinks; the top-level submodules are used instead.
+- 2026-12-02: `native/lumina-svg-core` — moved the projection and hole-compensation algorithms out of the
+  pybind11 bindings (`src/coordinate_projection*`, `src/hole_compensation*`, `CMakeLists.txt`) so that the
+  WebAssembly binding can share them. The algorithms are unchanged.
 - 2026-12-02: `native/neroued_vectorizer/src` — lower memory use of the V1 pipeline, with unchanged output
   (checked by `web/test/vectorizer/vectorizer.test.ts`):
   - `pipeline.cpp`, `pipeline.h`: take the images by value and free them early; make label masks one at a time;
