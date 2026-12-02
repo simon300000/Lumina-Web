@@ -7,31 +7,36 @@
 // LUMINA_CLOUD_LUT_DIR, so the default folders are always used. Paths are library paths such as
 // `lut-preset/Custom/a.json`. Upstream resolves paths to absolute ones; here they stay library paths.
 //
-// Not connected yet, with a clear error instead of a result: native stage models, which look for related files.
+// Saving, uploading and deleting LUTs are added separately.
 import { getLogger } from "../api/structured_logging";
+import { decodeUtf8 } from "../lib/utf8";
 import { ColorSystem } from "../config/color_system";
 import { LUTMetadata, type PaletteEntry, paletteEntry } from "../config/lut_metadata";
 import { PrinterConfig } from "../config/printer_config";
-import { type LutDict, dictGet, isDict, lutJsonLoads, lutMsgpackLoads, toPyFloat, toPyInt } from "../core/lut_payload";
+import {
+  type LutDict, dictGet, isDict, lutJsonLoads, lutMsgpackDumps, lutMsgpackLoads, toPyFloat, toPyInt,
+} from "../core/lut_payload";
 import {
   type NativeReferenceContext, SOURCE_KIND_COLORD_DB, SOURCE_KIND_PACKAGE, SOURCE_KIND_STAGE_MODEL, buildChannelKey,
-  buildModelPackageRuntimePayload, buildRecipeRuntimePayload, deriveColorModeFromPaletteEntries,
+  buildModelPackageRuntimePayload, buildModelPackageRuntimePayloadFromFile, buildRecipeRuntimePayload, deriveColorModeFromPaletteEntries,
   discoverNativeReferenceContext, looksLikeReferenceColordb, looksLikeReferenceRecipeSet, looksLikeReferenceStageModel,
   nativeOpenCV, normalizeChannelKey, parseModelPackageFile, parseModelPackagePayload, readModelPackage, readNativeFile,
-  rethrowSiteErrors, selectNativeDbPathsForMode,
-  resolveRelativePath,
-  splitChannelKey, standardLabToRgbUint8,
+  BUNDLED_NATIVE_FILES, REFERENCE_DB_ROOT, REFERENCE_FORWARD_MODEL_ROOT, REFERENCE_MODEL_PACK_ROOT, nativeFileExists,
+  resolveNativePath, resolveRelativePath, rethrowSiteErrors, selectNativeDbPathsForMode, splitChannelKey,
+  standardLabToRgbUint8,
 } from "../core/native_reference";
 import { AttributeError, KeyError, OSError, PyTypeError, ValueError } from "../engine/errors";
 import { readStaticData } from "../engine/static_data";
 import { type UserFile, getUserFile, listUserFiles, readUserFileBytes } from "../engine/user_files";
-import { type NpyArray, NpzFile, npLoad } from "../lib/npy";
+import { writeFile } from "../engine/storage";
+import { getTop1296Colors, selectExtended1444Colors } from "../core/calibration";
+import { type NpyArray, NpzFile, npLoad, saveNpz } from "../lib/npy";
 import {
-  formatFixed, pyBool, pyCasefold, pyFloatFromString, pyInt, pyIterate, pyLower, pyRoundInt, pyStr, pyStrip,
+  formatFixed, pyBool, pyCasefold, pyFloatFromString, pyInt, pyIterate, pyLower, pyRound, pyRoundInt, pyStr, pyStrip,
   pyTypeName,
 } from "../lib/py_builtins";
 import { clampRgb, labToSrgb } from "../lib/color_diff";
-import { compareCodePoints, pyFloat } from "../lib/python_json";
+import { compareCodePoints, pyFloat, pyJsonDumps } from "../lib/python_json";
 import { convertRecipeBetweenOrders, expandRecipeByLayerHeight, padRecipeToLayerCount } from "../core/recipe_order";
 
 const log = getLogger("utils.lut_manager");
@@ -53,11 +58,6 @@ export interface LoadedLut {
 }
 
 let presetCache: { at: number; value: Map<string, string> } | null = null;
-
-function notConnected(what: string, path: string): Error {
-  // A plain Error, so that no handler of upstream's errors takes it for a damaged file.
-  return new Error(`${what} is not available in Lumina-Web yet: ${path}`);
-}
 
 // ---- paths ----
 
@@ -89,7 +89,7 @@ async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
 /** `json.load(open(path, encoding="utf-8"))`, with every object as a Map. */
 async function readJsonFile(path: string): Promise<unknown> {
   const bytes = await readNativeFile(path);
-  return lutJsonLoads(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes));
+  return lutJsonLoads(decodeUtf8(bytes));
 }
 
 function errorFields(error: unknown): { error_type: string; error_message: string } {
@@ -392,6 +392,7 @@ export class LUTManager {
 
   static invalidatePresetCache(): void {
     presetCache = null;
+    this.invalidateSourceCatalogCache();
   }
 
   static async getLutChoices(): Promise<string[]> {
@@ -704,7 +705,7 @@ export class LUTManager {
     const nativeContext = await discoverNativeReferenceContext(filePath, data);
     if (nativeContext !== null) {
       if (looksLikeReferenceColordb(data)) return this.loadNativeColordbJson(filePath, displayName, data as LutDict, nativeContext);
-      if (looksLikeReferenceStageModel(data)) throw notConnected("Native stage models", filePath);
+      if (looksLikeReferenceStageModel(data)) return this.loadNativeStageModelJson(displayName, data as LutDict, nativeContext);
       if (looksLikeReferenceRecipeSet(data)) return this.loadNativeRecipeJson(displayName, data as LutDict, nativeContext);
     }
     if (Array.isArray(data)) return this.loadKeyedJsonFlatList(data, displayName, filePath);
@@ -992,6 +993,91 @@ export class LUTManager {
     return { rgb, stacks, metadata: this.applyNativeContextToMetadata(metadata, context, custom) };
   }
 
+  /**
+   * A stage model has no lookup table of its own: rgb is the E colour of each channel, unless a ColorDB of the
+   * bundle gives a lookup table for its default mode (5 colour layers, or its first mode).
+   */
+  private static async loadNativeStageModelJson(
+    displayName: string, data: LutDict, context: NativeReferenceContext,
+  ): Promise<LoadedLut> {
+    let palette = context.channel_keys.map((key) => {
+      const [color, material] = splitChannelKey(key);
+      return paletteEntry({ color, material });
+    });
+    const channels = dictGet(dictGet(data, "parameters", new Map()), "channels", []);
+    const rgbRows: number[][] = [];
+    for (const item of pyIterate(channels)) {
+      if (!isDict(item)) continue;
+      const e = asFloat32Rows([dictGet(item, "E", [0.5, 0.5, 0.5])]).data;
+      rgbRows.push(Array.from(e, (value) => Math.min(Math.max(pyRoundInt(value * 255.0), 0), 255)));
+    }
+    if (rgbRows.some((row) => row.length !== rgbRows[0]!.length)) {
+      throw new ValueError("setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions.");
+    }
+    let rgb = rgbRows.length > 0 ? uint8Rows(rgbRows) : emptyRgb();
+    let stacks: NpyArray | null = null;
+    const modes = context.supported_modes;
+    const defaultMode = modes.find((mode) => Number(toPyInt(dictGet(mode, "color_layers", 0))) === 5) ?? modes[0] ?? null;
+    const baseChannelIdx = async () => context.package_path
+      ? resolveModelPackageBaseChannelIdx(
+        (await readModelPackage(context.package_path)) as LutDict, context.channel_keys, defaultMode)
+      : resolveNativeBaseChannelIdx(context.channel_keys);
+    const subsetExplicit = pyBool(dictGet(data, "selected_db_paths"));
+
+    if (context.db_paths.length > 0) {
+      try {
+        let selectedDbPaths: string[] = [];
+        if (defaultMode !== null) {
+          const layers = Number(toPyInt(dictGet(defaultMode, "color_layers", 5)));
+          const height = toPyFloat(dictGet(defaultMode, "layer_height_mm", 0.08));
+          const order = pyStr(dictGet(defaultMode, "layer_order", "Top2Bottom"));
+          selectedDbPaths = await selectNativeDbPathsForMode(context.db_paths, layers, height, context.channel_keys, order);
+          const lookup = await this.loadNativeBundleExactLookup(
+            new LUTMetadata({
+              layer_order: order,
+              base_channel_idx: await baseChannelIdx(),
+              extensions: new Map<string, unknown>([
+                ["native_db_paths", [...context.db_paths]],
+                ["native_channel_keys", [...context.channel_keys]],
+                ["native_db_subset_explicit", subsetExplicit],
+              ]),
+            }),
+            layers, height, order,
+          );
+          if (lookup !== null) ({ rgb, stacks } = lookup);
+        }
+        const sample = selectedDbPaths[0] ?? context.db_paths[0]!;
+        const db = await this.loadKeyedJson(sample, stemOf(sample));
+        if (stacks === null) {
+          rgb = db.rgb;
+          stacks = db.stacks;
+        }
+        if (palette.length === 0) palette = db.metadata.palette.length > 0 ? db.metadata.palette : palette;
+      } catch (error) {
+        // `except Exception: pass`.
+        rethrowSiteErrors(error);
+      }
+    }
+
+    const first = modes[0];
+    const metadata = new LUTMetadata({
+      palette,
+      color_mode: deriveColorModeFromPaletteEntries(palette, displayName),
+      max_color_layers: stacks !== null && stacks.shape.length === 2 && sizeOf(stacks) > 0 ? stacks.shape[1]! : 5,
+      layer_height_mm: first ? toPyFloat(first.get("layer_height_mm")) : 0.08,
+      line_width_mm: 0.42,
+      base_layers: 0,
+      base_channel_idx: await baseChannelIdx(),
+      layer_order: first ? pyStr(dictGet(first, "layer_order", "Top2Bottom")) : "Top2Bottom",
+    });
+    if (context.package_path) {
+      metadata.extensions.set("runtime_package", await buildModelPackageRuntimePayloadFromFile(context.package_path));
+      metadata.capabilities = [...new Set([...metadata.capabilities, "predictive_match"])].sort(compareCodePoints);
+    }
+    metadata.extensions.set("native_db_subset_explicit", subsetExplicit);
+    return { rgb, stacks, metadata: this.applyNativeContextToMetadata(metadata, context, true) };
+  }
+
   private static async loadNativeRecipeJson(
     displayName: string, data: LutDict, context: NativeReferenceContext,
   ): Promise<LoadedLut> {
@@ -1140,6 +1226,541 @@ export class LUTManager {
     const rgb = standardLabToRgbUint8(await nativeOpenCV(), data);
     return { dtype: "uint8", shape: [shape[0]!, 3], data: rgb };
   }
+
+  // ---- source catalog and selection ----
+
+  static readonly NATIVE_SOURCE_INDEX_TTL_SECONDS = 30.0;
+  static readonly SOURCE_CATALOG_SIGNATURE_TTL_SECONDS = 5.0;
+
+  static invalidateNativeSourceIndexCache(): void {
+    nativeIndexCache = null;
+    this.invalidateSourceCatalogCache();
+  }
+
+  static invalidateSourceCatalogCache(): void {
+    sourceCatalogCache = null;
+  }
+
+  /**
+   * `_iter_scanned_lut_files` for the bundled reference roots (dbs, model_packs, models/forward), which are the
+   * only roots the native index reads: it skips the preset root.
+   */
+  private static referenceFiles(): string[] {
+    const files: string[] = [];
+    for (const root of [REFERENCE_DB_ROOT, REFERENCE_MODEL_PACK_ROOT, REFERENCE_FORWARD_MODEL_ROOT]) {
+      for (const extension of EXTENSIONS) {
+        files.push(...BUNDLED_NATIVE_FILES.filter((path) => path.startsWith(`${root}/`) && path.endsWith(extension)).sort());
+      }
+    }
+    return files;
+  }
+
+  private static async buildNativeSourceIndex(): Promise<NativeBrandIndexItem[]> {
+    const groups = new Map<string, NativeGroup>();
+    for (const filePath of this.referenceFiles()) {
+      const extension = extensionOf(filePath).toLowerCase();
+      let context: NativeReferenceContext | null;
+      try {
+        if (extension === ".json") context = await discoverNativeReferenceContext(filePath, await readJsonFile(filePath));
+        else if (extension === ".msgpack") context = await discoverNativeReferenceContext(filePath);
+        else continue;
+      } catch (error) {
+        rethrowSiteErrors(error);
+        log.warning("Native source discovery failed", {
+          event: "lut_native_source_discovery_failed", path: filePath, ...errorFields(error),
+        });
+        continue;
+      }
+      if (context === null || !context.vendor || !context.material_type) continue;
+
+      const { vendor, material_type: materialType } = context;
+      const groupKey = JSON.stringify([vendor, materialType]);
+      let group = groups.get(groupKey);
+      if (group === undefined) {
+        group = {
+          brand_key: `${pyLower(vendor).replaceAll(" ", "")}_${pyLower(materialType)}`,
+          material_type: materialType,
+          vendor,
+          display_name: `${vendor} ${materialType}`,
+          db_options: new Map(),
+          default_db_names: new Set(),
+          package_name: null,
+          model_name: null,
+          supported_modes: [],
+          mode_keys: new Set(),
+          package_path: context.package_path,
+          model_path: context.stage_model_path,
+        };
+        groups.set(groupKey, group);
+      }
+      if (context.package_path && group.package_path === null) group.package_path = context.package_path;
+      if (context.stage_model_path && group.model_path === null) group.model_path = context.stage_model_path;
+
+      const name = baseName(filePath);
+      if (context.source_kind === SOURCE_KIND_COLORD_DB) {
+        group.db_options.set(name, { name, path: filePath, color_mode: await this.inferColorMode(name, filePath) });
+      } else if (context.source_kind === SOURCE_KIND_PACKAGE) group.package_name = name;
+      else if (context.source_kind === SOURCE_KIND_STAGE_MODEL) group.model_name = name;
+
+      for (const dbPath of context.db_paths) group.default_db_names.add(baseName(dbPath));
+      for (const mode of context.supported_modes) {
+        const modeKey = isDict(mode) && pyBool(dictGet(mode, "mode_key"))
+          ? pyStr(dictGet(mode, "mode_key"))
+          : `${formatFixed(toPyFloat(dictGet(mode, "layer_height_mm", 0.0)), 2)}x${toPyInt(dictGet(mode, "color_layers", 0))}`;
+        if (group.mode_keys.has(modeKey)) continue;
+        group.mode_keys.add(modeKey);
+        group.supported_modes.push(new Map(mode));
+      }
+    }
+
+    const byLower = (group: NativeGroup) => [pyLower(group.vendor), pyLower(group.material_type)];
+    const ordered = [...groups.values()].sort((a, b) => {
+      const [left, right] = [byLower(a), byLower(b)];
+      return compareCodePoints(left[0]!, right[0]!) || compareCodePoints(left[1]!, right[1]!);
+    });
+    return ordered.map((group) => {
+      const dbOptions = [...group.db_options.values()].sort((a, b) => compareCodePoints(a.name, b.name));
+      const defaults = [...group.default_db_names].sort(compareCodePoints);
+      return {
+        brand_key: group.brand_key,
+        material_type: group.material_type,
+        vendor: group.vendor,
+        display_name: group.display_name,
+        db_options: dbOptions,
+        default_db_names: defaults.length > 0 ? defaults : dbOptions.map((item) => item.name),
+        package_name: group.package_name,
+        model_name: group.model_name,
+        supported_modes: group.supported_modes,
+        package_path: group.package_path,
+        model_path: group.model_path,
+      };
+    });
+  }
+
+  /** The native brand index, cached for 30 seconds. */
+  private static async getNativeSourceIndex(): Promise<NativeBrandIndexItem[]> {
+    const now = performance.now() / 1000;
+    if (nativeIndexCache && now - nativeIndexCache.at < this.NATIVE_SOURCE_INDEX_TTL_SECONDS) {
+      return nativeIndexCache.value;
+    }
+    const value = await this.buildNativeSourceIndex();
+    nativeIndexCache = { at: now, value };
+    return value;
+  }
+
+  /**
+   * `_build_legacy_catalog_groups`: every LUT file of the library (outside `_sync`), grouped by root and sorted by
+   * name. In the browser, Custom and Cloud are inside the preset folder, so "Preset" is the only group.
+   */
+  private static async buildLegacyCatalogGroups(): Promise<LutDict[]> {
+    const items: LutDict[] = [];
+    for (const relative of await this.scanPreset()) {
+      if (relative.split("/")[0] === "_sync") continue;
+      const name = this.displayName(relative);
+      const path = `${this.LUT_PRESET_DIR}/${relative}`;
+      items.push(new Map<string, unknown>([["name", name], ["color_mode", await this.inferColorMode(name, path)], ["path", path]]));
+    }
+    if (items.length === 0) return [];
+    items.sort((a, b) => compareCodePoints(a.get("name") as string, b.get("name") as string));
+    return [new Map<string, unknown>([["group_name", "Preset"], ["items", items]])];
+  }
+
+  private static nativeCatalogGroups(index: NativeBrandIndexItem[]): LutDict[] {
+    return index.map((item) => new Map<string, unknown>([
+      ["brand_key", item.brand_key],
+      ["material_type", item.material_type],
+      ["vendor", item.vendor],
+      ["display_name", item.display_name],
+      ["db_options", item.db_options.map((option) => new Map<string, unknown>([
+        ["name", option.name], ["path", option.path], ["color_mode", option.color_mode],
+      ]))],
+      ["default_db_names", [...item.default_db_names]],
+      ["package_name", item.package_name],
+      ["model_name", item.model_name],
+      ["supported_modes", item.supported_modes.map((mode) => new Map(mode))],
+    ]));
+  }
+
+  /** Legacy and native source groups: `{legacy_groups, native_brand_groups}`. Cached for 5 seconds. */
+  static async getSourceCatalog(): Promise<LutDict> {
+    const now = performance.now() / 1000;
+    if (sourceCatalogCache && now - sourceCatalogCache.at <= this.SOURCE_CATALOG_SIGNATURE_TTL_SECONDS) {
+      return deepCopy(sourceCatalogCache.value) as LutDict;
+    }
+    const nativeIndex = await this.getNativeSourceIndex();
+    const catalog: LutDict = new Map<string, unknown>([
+      ["legacy_groups", await this.buildLegacyCatalogGroups()],
+      ["native_brand_groups", this.nativeCatalogGroups(nativeIndex)],
+    ]);
+    sourceCatalogCache = { at: now, value: deepCopy(catalog) as LutDict };
+    return catalog;
+  }
+
+  /**
+   * The file to load for a source selection, and its display name. A multi-LUT selection and a native bundle
+   * give a new temporary file.
+   */
+  static async resolveSourceSelection(selection: SourceSelection): Promise<[path: string, displayName: string]> {
+    const { source_kind: sourceKind, lut_name: lutName = null, lut_names: lutNames = null } = selection;
+    const { material_type: materialType = null, vendor = null, db_names: dbNames = null } = selection;
+    const kind = pyStr(pyBool(sourceKind) ? sourceKind : "legacy_single");
+    if (kind === "legacy_single") {
+      if (!pyBool(lutName)) throw new ValueError("legacy_single requires lut_name");
+      const path = await this.getLutPath(lutName as string);
+      if (path === null) throw new ValueError(`LUT not found: ${pyStr(lutName)}`);
+      return [path, lutName as string];
+    }
+
+    if (kind === "legacy_multi") {
+      const names = normalizeLegacyMultiNames(lutName, lutNames);
+      const paths: string[] = [];
+      for (const name of names) {
+        const path = await this.getLutPath(name);
+        if (path === null) throw new ValueError(`LUT not found: ${name}`);
+        paths.push(path);
+      }
+      return [await this.legacyMultiRuntimePath(names, paths), names[0]!];
+    }
+
+    if (kind !== "native_bundle") throw new ValueError(`Unsupported source_kind: ${pyStr(sourceKind)}`);
+    if (!pyBool(materialType) || !pyBool(vendor)) throw new ValueError("native_bundle requires material_type and vendor");
+
+    const selected = (await this.getNativeSourceIndex())
+      .find((group) => group.vendor === vendor && group.material_type === materialType);
+    if (selected === undefined) throw new ValueError(`Native brand not found: ${pyStr(vendor)}/${pyStr(materialType)}`);
+
+    const allowed = new Set(selected.db_options.map((item) => item.name));
+    const unique = [...new Set(pyBool(dbNames) ? pyIterate(dbNames) : [])];
+    const requested: unknown[] = unique.length > 0 ? unique : [...selected.default_db_names];
+    const invalid = requested.filter((name) => !allowed.has(name as string));
+    if (invalid.length > 0) {
+      throw new ValueError(`Selected db_names do not belong to the requested native brand: ${invalid.join(", ")}`);
+    }
+    const selectedDbPaths = selected.db_options.filter((option) => requested.includes(option.name)).map((option) => option.path);
+    const bundlePath = selected.package_path || selected.model_path;
+    if (bundlePath && await nativeFileExists(bundlePath)) {
+      return [await this.bundleSelectionTempPath(bundlePath, selectedDbPaths), selected.display_name];
+    }
+    if (requested.length > 0) {
+      const option = selected.db_options.find((item) => item.name === requested[0]);
+      if (option) return [option.path, option.name];
+    }
+    throw new ValueError(`No loadable source found for native brand: ${pyStr(vendor)}/${pyStr(materialType)}`);
+  }
+
+  /** A temporary copy of a native bundle with an explicit ColorDB subset. */
+  private static async bundleSelectionTempPath(bundlePath: string, selectedDbPaths: string[]): Promise<string> {
+    const suffix = extensionOf(bundlePath).toLowerCase();
+    const resolved = selectedDbPaths.filter((path) => path !== "").map(resolveNativePath);
+    const withSelection = (payload: LutDict) => {
+      payload.set("selected_db_paths", resolved);
+      payload.set("selected_db_names", resolved.map(baseName));
+      return payload;
+    };
+    if (suffix === ".msgpack") {
+      const payload = lutMsgpackLoads(await readNativeFile(bundlePath));
+      if (!isDict(payload)) throw new ValueError("Invalid model package payload");
+      return writeFile(lutMsgpackDumps(withSelection(payload)), suffix);
+    }
+    if (suffix === ".json") {
+      const data = await readJsonFile(bundlePath);
+      if (!isDict(data)) throw new ValueError("Invalid stage model payload");
+      return writeFile(pyJsonDumps(withSelection(data), { ensureAscii: false, indent: 2 }), suffix);
+    }
+    throw new ValueError(`Unsupported native bundle format: ${bundlePath}`);
+  }
+
+  /** `json.dumps` of the print settings that every LUT of a multi-LUT selection must share. */
+  static legacyMultiCompatibilityKey(metadata: LUTMetadata): string {
+    return pyJsonDumps(legacyPrintSettingsSignature(metadata), { ensureAscii: true, sortKeys: true, separators: [",", ":"] });
+  }
+
+  /**
+   * Joins several legacy LUTs into one: their palettes are merged (the 8 standard colours first), recipes are
+   * renumbered for the merged palette, and repeated recipes are kept once. Saved as a temporary .npz.
+   */
+  private static async legacyMultiRuntimePath(names: string[], paths: string[]): Promise<string> {
+    let baselineSignature: string | null = null;
+    let baseline: LUTMetadata | null = null;
+    let stackWidth: number | null = null;
+    const paletteByKey = new Map<string, PaletteEntry>();
+    const sources: { name: string; path: string; rgb: Uint8Array; stacks: Int32Array; metadata: LUTMetadata }[] = [];
+
+    for (let i = 0; i < names.length; i++) {
+      const [name, path] = [names[i]!, paths[i]!];
+      const { rgb, stacks, metadata } = await this.loadLutWithMetadata(path);
+      const size = sizeOf(rgb);
+      if (size % 3 !== 0) throw new ValueError(`cannot reshape array of size ${size} into shape (3)`);
+      if (size === 0) throw new ValueError(`Legacy LUT has no lookup entries: ${name}`);
+      const signature = pyJsonDumps(legacyPrintSettingsSignature(metadata));
+      if (baselineSignature === null) {
+        baselineSignature = signature;
+        baseline = metadata;
+      } else if (signature !== baselineSignature) {
+        throw new ValueError(`Incompatible legacy LUT print settings: ${name}`);
+      }
+      const runtimeStacks = await ensureLegacyRuntimeStacks(size / 3, stacks, name);
+      if (stackWidth === null) stackWidth = runtimeStacks.shape[1]!;
+      else if (runtimeStacks.shape[1] !== stackWidth) throw new ValueError(`Incompatible legacy LUT recipe layer count: ${name}`);
+      for (const entry of metadata.palette) {
+        const key = legacyPaletteEntryKey(entry);
+        if (key && !paletteByKey.has(key)) paletteByKey.set(key, canonicalizeLegacyMultiPaletteEntry(entry));
+      }
+      sources.push({ name, path, rgb: toUint8Values(rgb), stacks: runtimeStacks.data as Int32Array, metadata });
+    }
+    if (baseline === null || sources.length === 0 || stackWidth === null) {
+      throw new ValueError("legacy_multi requires at least one usable LUT");
+    }
+
+    const globalPalette = orderedLegacyMultiPalette(paletteByKey);
+    const globalIndex = new Map(globalPalette.map((entry, index) => [legacyPaletteEntryKey(entry), index]));
+    const seen = new Set<string>();
+    const rgbRows: number[] = [];
+    const stackRows: number[] = [];
+    const references: LutDict[] = [];
+    for (const source of sources) {
+      const remapped = remapLegacyStacksToPalette(source.stacks, source.metadata.palette, globalIndex, source.name);
+      for (let row = 0; row * 3 < source.rgb.length; row++) {
+        const recipe = remapped.subarray(row * stackWidth, (row + 1) * stackWidth);
+        const key = recipe.join(",");
+        if (seen.has(key)) continue;
+        seen.add(key);
+        rgbRows.push(...source.rgb.subarray(row * 3, row * 3 + 3));
+        stackRows.push(...recipe);
+      }
+      references.push(new Map([["name", source.name], ["path", resolveNativePath(source.path)]]));
+    }
+    if (rgbRows.length === 0) throw new ValueError("legacy_multi requires at least one usable LUT");
+
+    const metadata = baseline;
+    const baseIndex = Number(metadata.base_channel_idx);
+    if (!(baseIndex >= 0 && baseIndex < metadata.palette.length)) {
+      throw new ValueError(`Legacy LUT base channel is outside its palette: ${names[0]}`);
+    }
+    const baseKey = legacyPaletteEntryKey(metadata.palette[baseIndex]!);
+    if (!globalIndex.has(baseKey)) throw new KeyError(baseKey);
+    metadata.base_channel_idx = globalIndex.get(baseKey)!;
+    metadata.palette = globalPalette;
+    metadata.color_mode = "Merged";
+    metadata.max_color_layers = stackWidth;
+    metadata.schema_version = metadata.schema_version || "1.0";
+    metadata.capabilities = [...new Set([...metadata.capabilities, "legacy_lookup"])]
+      .filter((name) => name !== "predictive_match" && name !== "predictive_model")
+      .sort(compareCodePoints);
+    for (const key of ["runtime_package", "stage_model", "native_model_package_path", "native_stage_model_path"]) {
+      metadata.extensions.delete(key);
+    }
+    metadata.extensions.set("source_kind", "legacy_multi");
+    metadata.extensions.set("selected_lut_names", [...names]);
+    metadata.extensions.delete("source_fingerprints");
+    metadata.extensions.set("source_references", references);
+
+    const rows = rgbRows.length / 3;
+    return writeFile(saveNpz({
+      rgb: { dtype: "uint8", shape: [rows, 3], data: Uint8Array.from(rgbRows) },
+      stacks: { dtype: "int32", shape: [rows, stackWidth], data: Int32Array.from(stackRows) },
+      metadata_json: { dtype: "str", shape: [], data: [pyJsonDumps(metadata.toDict(), { ensureAscii: false })] },
+    }), ".npz");
+  }
+}
+
+// ---- source catalog helpers ----
+
+interface NativeDbIndexItem {
+  name: string;
+  path: string;
+  color_mode: string;
+}
+
+interface NativeBrandIndexItem {
+  brand_key: string;
+  material_type: string;
+  vendor: string;
+  display_name: string;
+  db_options: NativeDbIndexItem[];
+  default_db_names: string[];
+  package_name: string | null;
+  model_name: string | null;
+  supported_modes: LutDict[];
+  package_path: string | null;
+  model_path: string | null;
+}
+
+interface NativeGroup extends Omit<NativeBrandIndexItem, "db_options" | "default_db_names"> {
+  db_options: Map<string, NativeDbIndexItem>;
+  default_db_names: Set<string>;
+  mode_keys: Set<string>;
+}
+
+/** The keyword arguments of `resolve_source_selection`. */
+export interface SourceSelection {
+  source_kind?: unknown;
+  lut_name?: unknown;
+  lut_names?: unknown;
+  material_type?: unknown;
+  vendor?: unknown;
+  db_names?: unknown;
+}
+
+let nativeIndexCache: { at: number; value: NativeBrandIndexItem[] } | null = null;
+let sourceCatalogCache: { at: number; value: LutDict } | null = null;
+
+/** `copy.deepcopy` of parsed values: Maps and lists are copied; strings, numbers and PyFloat are immutable. */
+function deepCopy(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(deepCopy);
+  if (value instanceof Map) return new Map([...value].map(([key, item]) => [key, deepCopy(item)]));
+  return value;
+}
+
+const LEGACY_MULTI_STANDARD_SLOT_ORDER = ["White", "Cyan", "Magenta", "Yellow", "Black", "Red", "Deep Blue", "Green"];
+const LEGACY_MULTI_COLOR_ALIASES = new Map([
+  ["white", "White"], ["cyan", "Cyan"], ["magenta", "Magenta"], ["yellow", "Yellow"], ["black", "Black"],
+  ["red", "Red"], ["blue", "Deep Blue"], ["deepblue", "Deep Blue"], ["green", "Green"],
+]);
+/** Python's `\s` for str patterns: the characters of `str.isspace()`. */
+const PY_SPACE = "\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
+const SLOT_PREFIX = new RegExp(`^[${PY_SPACE}]*slot[${PY_SPACE}]*\\p{Nd}+[${PY_SPACE}]*[:：\\-_${PY_SPACE}]*`, "iu");
+
+function normalizeLegacyMultiNames(lutName: unknown, lutNames: unknown): string[] {
+  const normalized: string[] = [];
+  const names = [...(pyBool(lutName) ? [lutName] : []), ...(pyBool(lutNames) ? pyIterate(lutNames) : [])];
+  for (const name of names) {
+    const clean = pyStrip(pyStr(name));
+    if (clean && !normalized.includes(clean)) normalized.push(clean);
+  }
+  if (normalized.length === 0) throw new ValueError("legacy_multi requires lut_names or lut_name");
+  return normalized;
+}
+
+/** `_legacy_print_settings_signature` (and `_legacy_multi_compatibility_signature`, which is the same). */
+function legacyPrintSettingsSignature(metadata: LUTMetadata): LutDict {
+  return new Map<string, unknown>([
+    ["max_color_layers", toPyInt(metadata.max_color_layers)],
+    ["layer_height_mm", pyFloat(pyRound(toPyFloat(metadata.layer_height_mm), 6))],
+    ["line_width_mm", pyFloat(pyRound(toPyFloat(metadata.line_width_mm), 6))],
+    ["base_layers", toPyInt(metadata.base_layers)],
+    ["base_channel_idx", toPyInt(metadata.base_channel_idx)],
+    ["layer_order", pyStr(metadata.layer_order)],
+  ]);
+}
+
+function canonicalizeLegacyMultiColorName(color: unknown): string {
+  let text = pyStrip(pyStr(pyBool(color) ? color : ""));
+  const parenthetical = [...text.matchAll(/\(([^()]*)\)/g)];
+  if (parenthetical.length > 0) text = pyStrip(parenthetical[parenthetical.length - 1]![1]!);
+  else text = pyStrip(text.replace(SLOT_PREFIX, ""));
+  const normalized = pyLower(text).replace(/[^a-z]+/g, "");
+  return LEGACY_MULTI_COLOR_ALIASES.get(normalized) ?? text;
+}
+
+function legacyPaletteEntryKey(entry: PaletteEntry): string {
+  return normalizeChannelKey(buildChannelKey(canonicalizeLegacyMultiColorName(entry.color), entry.material));
+}
+
+function canonicalizeLegacyMultiPaletteEntry(entry: PaletteEntry): PaletteEntry {
+  const cloned = { ...entry };
+  const color = canonicalizeLegacyMultiColorName(cloned.color);
+  const slot = LEGACY_MULTI_STANDARD_SLOT_ORDER.indexOf(color);
+  if (slot >= 0) {
+    cloned.color = `Slot ${slot + 1} (${color})`;
+    cloned.color_name = color;
+  }
+  return cloned;
+}
+
+function orderedLegacyMultiPalette(entriesByKey: Map<string, PaletteEntry>): PaletteEntry[] {
+  const sortKey = ([key, entry]: [string, PaletteEntry]): [number, number, string] => {
+    const slot = LEGACY_MULTI_STANDARD_SLOT_ORDER.indexOf(canonicalizeLegacyMultiColorName(entry.color));
+    return slot >= 0 ? [0, slot, normalizeChannelKey(pyStr(entry.material))] : [1, LEGACY_MULTI_STANDARD_SLOT_ORDER.length, key];
+  };
+  const palette = [...entriesByKey].map((item) => [sortKey(item), item[1]] as const)
+    .sort(([a], [b]) => a[0] - b[0] || a[1] - b[1] || compareCodePoints(a[2], b[2]))
+    .map(([, entry]) => entry);
+  // Metadata stores the palette by display name, so equal labels from different materials are made unique.
+  const counts = new Map<string, number>();
+  for (const entry of palette) counts.set(entry.color, (counts.get(entry.color) ?? 0) + 1);
+  const used = new Set(counts.keys());
+  for (const entry of palette) {
+    if (counts.get(entry.color) === 1) continue;
+    const label = `${entry.material} (${canonicalizeLegacyMultiColorName(entry.color)})`;
+    let unique = label;
+    for (let suffix = 2; used.has(unique); suffix++) unique = `${label} [${suffix}]`;
+    entry.color = unique;
+    used.add(unique);
+  }
+  return palette;
+}
+
+function remapLegacyStacksToPalette(
+  stacks: Int32Array, sourcePalette: PaletteEntry[], globalIndex: Map<string, number>, lutName: string,
+): Int32Array {
+  const localToGlobal = new Map<number, number>();
+  sourcePalette.forEach((entry, local) => {
+    const global = globalIndex.get(legacyPaletteEntryKey(entry));
+    if (global !== undefined) localToGlobal.set(local, global);
+  });
+  const missing = [...new Set(stacks)].filter((value) => value >= 0 && !localToGlobal.has(value)).sort((a, b) => a - b);
+  if (missing.length > 0) {
+    throw new ValueError(`Legacy LUT palette cannot map recipe channels for ${lutName}: ${missing.join(", ")}`);
+  }
+  return stacks.map((value) => localToGlobal.get(value) ?? -1);
+}
+
+/** `array.astype(np.int32)` for integer, bool and float arrays. */
+function toInt32Values(array: NpyArray): Int32Array {
+  if (array.dtype === "str" || array.dtype === "bytes") {
+    throw new ValueError(`invalid literal for int() with base 10: ${pyStr(array.data[0] ?? "")}`);
+  }
+  return Int32Array.from(array.data as ArrayLike<number | bigint>, (value) =>
+    typeof value === "bigint" ? Number(BigInt.asIntN(32, value)) : Math.trunc(value) | 0);
+}
+
+/** `np.asarray(rows, dtype=np.uint8)` of the RGB rows. */
+function toUint8Values(array: NpyArray): Uint8Array {
+  if (array.dtype === "uint8") return array.data;
+  if (array.dtype === "str" || array.dtype === "bytes") throw new ValueError("could not convert string to uint8");
+  return Uint8Array.from(array.data as ArrayLike<number | bigint>, (value) =>
+    typeof value === "bigint" ? Number(BigInt.asUintN(8, value)) : Math.trunc(value) & 0xff);
+}
+
+/** The recipes of a legacy LUT, or the standard recipes for its colour count when it has none. */
+async function ensureLegacyRuntimeStacks(
+  colorCount: number, stacks: NpyArray | null, lutName: string,
+): Promise<{ shape: number[]; data: Int32Array }> {
+  if (stacks !== null && stacks.shape.length === 2 && stacks.shape[0] === colorCount && stacks.shape[1]! > 0) {
+    const values = toInt32Values(stacks);
+    if (!values.every((value) => value < 0)) return { shape: [...stacks.shape], data: values };
+  }
+  const rows = await legacyStandardStacksForCount(colorCount);
+  if (rows !== null && rows.length === colorCount) {
+    const width = rows[0]!.length;
+    return { shape: [rows.length, width], data: Int32Array.from(rows.flat()) };
+  }
+  throw new ValueError(`Legacy LUT missing recipe stacks: ${lutName}`);
+}
+
+/** `_legacy_standard_stacks_for_count`: the recipes of the standard calibration boards, top layer first. */
+async function legacyStandardStacksForCount(colorCount: number): Promise<number[][] | null> {
+  const toTop = (row: ArrayLike<number>) => convertRecipeBetweenOrders(row, "Bottom2Top", "Top2Bottom");
+  const digits = (index: number, base: number) => [0, 1, 2, 3, 4].map((position) => Math.floor(index / base ** position) % base);
+  if (colorCount >= 30 && colorCount <= 36) {
+    return Array.from({ length: colorCount }, (_, index) => toTop(digits(index % 32, 2)));
+  }
+  if (colorCount === 1024) return Array.from({ length: colorCount }, (_, index) => toTop(digits(index, 4)));
+  if (colorCount === 1296) return (await getTop1296Colors()).map(toTop).slice(0, colorCount);
+  if (colorCount === 2468) {
+    const base = Array.from({ length: 1024 }, (_, index) => toTop(digits(index, 4)));
+    return [...base.map((row) => [-1, ...row]), ...selectExtended1444Colors(base)].slice(0, colorCount);
+  }
+  if (colorCount === 2738) {
+    const stacks = npLoad(await readStaticData("assets/smart_8color_stacks.npy"));
+    if (stacks instanceof NpzFile) throw new AttributeError("'NpzFile' object has no attribute 'tolist'");
+    const width = stacks.shape[1]!;
+    const values = Array.from(stacks.data as ArrayLike<number | bigint>, Number);
+    return Array.from({ length: stacks.shape[0]! }, (_, row) => toTop(values.slice(row * width, (row + 1) * width)))
+      .slice(0, colorCount);
+  }
+  return null;
 }
 
 function castsToInt(member: unknown): boolean {
