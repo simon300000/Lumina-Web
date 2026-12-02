@@ -4,6 +4,7 @@
 //
 // `_delta_hue()` and `_weighted_distance()` are not ported, because nothing calls them.
 import { getLogger } from "../api/structured_logging";
+import { fma } from "../lib/fma";
 import { KDTree } from "../lib/kdtree";
 import { pyRound } from "../lib/py_builtins";
 import { COLOR_BGR2Lab, COLOR_RGB2BGR, type OpenCV } from "../wasm/opencv";
@@ -28,6 +29,18 @@ export interface HueMatcherOptions {
   wH?: number | null;
   /** Dark colours with a higher chroma do not use the dark subset. 0 disables this check. */
   chromaGate?: number;
+}
+
+/**
+ * `x ** 3`, rounded once from the nearly exact cube. `**` and `x * x * x` give different results in different
+ * browsers. fma() gives the exact errors of x² and of x² · x, so only the tiny `ep * x` is rounded before the last
+ * addition. Its error is far below half a unit in the last place, but exact ties are not proven to be impossible.
+ */
+function cube(x: number): number {
+  const square = x * x;
+  const squareError = fma(x, x, -square);
+  const product = square * x;
+  return product + (fma(square, x, -product) + squareError * x);
 }
 
 /** The limits for the hue difference. Colours with less chroma have wider limits. */
@@ -102,9 +115,9 @@ export class HueAwareColorMatcher {
     } else if (preset && Object.hasOwn(HueAwareColorMatcher.PRESETS, preset)) {
       Object.assign(this, HueAwareColorMatcher.PRESETS[preset]);
     } else {
-      // The protection already becomes strong at low values. `x * x * x` gives other results than NumPy.
+      // The protection already becomes strong at low values.
       const rest = 1.0 - Math.min(Math.max(hueWeight, 0.0), 1.0);
-      this.wH = 0.15 + 0.85 * rest ** 3;
+      this.wH = 0.15 + 0.85 * cube(rest);
     }
   }
 
