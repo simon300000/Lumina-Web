@@ -1187,6 +1187,40 @@ def boundary() -> Group:
     return g
 
 
+# ---------------------------------------------------------------- negative and zero scales
+
+def scales() -> Group:
+    """S07 and S08 with a negative or zero pixel scale: trimesh reverses the faces for a negative determinant."""
+    g = Group("negative_scale")
+    coat = SimpleNamespace(rgb=(12, 34, 56), name="Clear Coat")
+    runs = []
+    for case in ("structure_双面", "backing_separate_flat"):
+        for pixel_scale in (-0.1, 0.0, -0.42):
+            entry = {"case": case, "pixel_scale": pixel_scale}
+            try:
+                ctx = run_s06({**s06_cases()[case], "pixel_scale": pixel_scale})
+                ctx |= {"slot_names": ["White", "Red", "Yellow", "Blue"], "modeling_mode": ModelingMode.HIGH_FIDELITY,
+                        "preview_colors": {i: [10 * i, 20, 30, 255] for i in range(4)}, "target_h": 20, "target_w": 24,
+                        "resolved_coating_material": coat, "color_conf": {}}
+                ctx = s07.run(ctx)
+                entry["input"] = g.put({"full_matrix": ctx["full_matrix"], "voxel_z_edges": ctx.get("voxel_z_edges"),
+                                        "backing_metadata": dict(ctx["backing_metadata"]), "total_layers": ctx["total_layers"],
+                                        "layer_height_mm": ctx["layer_height_mm"], "structure_mode": ctx.get("structure_mode"),
+                                        "bambu_face_orientation": ctx.get("bambu_face_orientation")})
+                entry["s07"] = scene_entry(g, ctx)
+                before = list(ctx["scene"].geometry)
+                ctx |= {"separate_backing": True, "enable_coating": True, "bambu_face_orientation": "double",
+                        "enable_outline": True, "outline_width": 0.3}
+                ctx = s08.run(ctx)
+                entry["s08"] = [{"name": n, "mesh": mesh_entry(g, ctx["scene"].geometry[n])}
+                                for n in ctx["scene"].geometry if n not in before]
+            except Exception as error:  # noqa: BLE001
+                entry |= {"error": type(error).__name__, "message": str(error)}
+            runs.append(entry)
+    g.index["runs"] = runs
+    return g
+
+
 # ---------------------------------------------------------------- large images
 
 def large_inputs(size: int = 1600, layers: int = 5) -> dict:
@@ -1312,7 +1346,7 @@ def main() -> None:
     parser.add_argument("--only", action="append")
     args = parser.parse_args()
     different = []
-    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats, boundary, auxiliary, large)}
+    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats, boundary, auxiliary, large, scales)}
     for name in args.only or makers:
         deterministic()
         g = makers[name]()
