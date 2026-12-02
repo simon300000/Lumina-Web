@@ -84,7 +84,7 @@ describe("wirePorts()", () => {
     expect(typeof contributionDeps.getLutPath).toBe("function");
     expect(typeof contributionDeps.parseLut).toBe("function");
     expect(typeof contributionDeps.resolveSavedMaterialDir).toBe("function");
-    expect(() => contributionDeps.measuredGradientPreview).toThrow(NotImplementedError);
+    expect(typeof contributionDeps.measuredGradientPreview).toBe("function");
   });
 });
 

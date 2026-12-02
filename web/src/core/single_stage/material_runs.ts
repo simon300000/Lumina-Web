@@ -4,10 +4,11 @@
 
 // Selection, diagnostics and aggregation of material verification runs.
 //
-// - `material_calibration._fit_component` (scipy least_squares) is connected with `setFitComponent`. The joint
-//   refit of combined samples and the cross-validation of runs need it; without it they throw NotPortedError.
-//   The refit also converts colours to Lab with OpenCV, which loads asynchronously, so whoever connects
-//   `_fit_component` also passes the loaded OpenCV (`aggregateStageARuns` is synchronous).
+// - `material_calibration._fit_component` is `fitComponent` of material_calibration.ts; tests can replace it with
+//   `setFitComponent`. The refit of combined samples also converts colours to Lab with OpenCV, which loads
+//   asynchronously while `aggregateStageARuns` is synchronous: `computeSessionWhiteC0Reference`, which the save flow
+//   awaits just before it, loads it (`prepareMaterialRuns`). Without a loaded OpenCV the refit throws
+//   NotPortedError, before anything is written.
 // - Paths are strings in a `MaterialTree`. A stage A file name that is absolute, or that leaves the tree with
 //   "..", does not exist here (upstream would read it from the file system).
 // - Python's list sort is emulated with its binary insertion sort, which is what CPython uses for fewer than 64
@@ -21,6 +22,8 @@ import { PyFloat, pyFloat } from "../../lib/python_json";
 import type { OpenCV } from "../../wasm/opencv";
 import { previewStepIndices } from "../filament_display";
 import { linearToSrgbUint8, rgbToLab } from "../material_color_solver";
+import { nativeOpenCV } from "../native_reference";
+import { fitComponent as calibrationFitComponent } from "./material_calibration";
 import { NotPortedError } from "../pipeline/not_ported";
 import * as materialFiles from "./material_files";
 import type { MaterialRunsPort } from "./material_ports";
@@ -51,13 +54,18 @@ export type FitComponent = (
   blackObs: Float64Array,
 ) => [number, number, number, number, number];
 
-let fitComponent: FitComponent | null = null;
+let fitComponent: FitComponent | null = calibrationFitComponent;
 let fitOpenCV: OpenCV | null = null;
 
 /** Connect `_fit_component`, with a loaded OpenCV for the Lab conversion of the refit. `null` disconnects it. */
 export function setFitComponent(fn: FitComponent | null, opencv: OpenCV | null = null): void {
   fitComponent = fn;
   fitOpenCV = opencv;
+}
+
+/** Loads the OpenCV of the refit's Lab conversion, unless one is connected. */
+export async function prepareMaterialRuns(): Promise<void> {
+  fitOpenCV ??= await nativeOpenCV();
 }
 
 function requireFit(): FitComponent {
@@ -1152,6 +1160,7 @@ export async function computeSessionWhiteC0Reference(
   materialsRoot: string,
   options: { imageSource: string | null; capturedAtIso: string | null; excludeDirectory: string },
 ): Promise<Dict | null> {
+  await prepareMaterialRuns();
   const capturedAt = parseIsoDatetime(options.capturedAtIso);
   const samples = await collectSessionWhiteC0Samples(
     tree,
