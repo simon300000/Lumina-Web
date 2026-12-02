@@ -2,17 +2,38 @@
 // Ported from Lumina-Layers (Lumina Studio) core/pipeline/s11_glb_preview.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Only the parts that do not need trimesh. Meshes, generate_segmented_glb, generate_realtime_glb and run
-// are not ported yet, so S11 is not complete.
+// The segmented GLB, as a standard installation builds it: without rasterio, every mesh uses the Shapely v1
+// kernel. The GLB is written to temporary storage; `glb_path` is its storage path.
+// Not ported: the material-archive branch of generate_segmented_glb (material_matrix: run() never uses it;
+// it throws NotPortedError), generate_realtime_glb with _create_preview_mesh, generate_empty_bed_glb, the v2
+// kernel (rasterio and manifold3d), and the timings that upstream writes to the cache.
 
+import { getLogger } from "../../api/structured_logging";
 import { PrinterConfig } from "../../config/printer_config";
-import { PyTypeError, ValueError } from "../../engine/errors";
-import { pyFloatValue } from "../../lib/py_builtins";
+import { AttributeError, KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
+import { pyFloatValue, pyIntNumber } from "../../lib/py_builtins";
 import { argsort, negative, unique } from "../../lib/np_sort";
+import { writeFile, fileExists } from "../../engine/storage";
+import { basenameWithoutExtension } from "../../lib/python_path";
+import { PBRMaterial, Scene, TextureVisuals, Trimesh } from "../../lib/trimesh";
+import { type GltfBufferItems, type GltfTree, exportSceneGlb } from "../../lib/trimesh_gltf";
+import { applyTransform, concatenate, extrudePolygon } from "../../lib/trimesh_ops";
 import type { ImageArray } from "../../lib/types";
-import { type Geometry, MultiPolygon, Polygon, box, unionAll } from "../../wasm/geos";
-import { CHAIN_APPROX_SIMPLE, INTER_NEAREST, RETR_EXTERNAL, type OpenCV } from "../../wasm/opencv";
+import { initEarcut } from "../../wasm/earcut";
+import { type Geometry, MultiPolygon, Polygon, box, initGeos, unionAll } from "../../wasm/geos";
+import {
+  CHAIN_APPROX_SIMPLE, INTER_NEAREST, RETR_EXTERNAL, type OpenCV, loadOpenCV,
+} from "../../wasm/opencv";
+import { generatePreviewFilename } from "../naming";
+import { resolveLayerHeightMm } from "../print_layers";
 import { checkTaskCancelled } from "../task_cancellation";
+import { NotPortedError } from "./not_ported";
+
+const log = getLogger("core.pipeline.s11_glb_preview");
+
+export { NotPortedError };
+
+export const PREVIEW_CANVAS_BOUNDS_NODE_NAME = "preview_canvas_bounds";
 
 const GLB_SIMPLIFY_THRESHOLD_PIXELS = 500_000;
 const GLB_TARGET_PIXELS = 300_000;
@@ -178,4 +199,494 @@ export function mergeLowFrequencyColors(
  */
 export function resolveKernelChoice(): "rasterio_manifold3d" {
   return "rasterio_manifold3d";
+}
+
+// ---------------------------------------------------------------- meshes
+
+/** Upstream logs these once per process, at the first mesh, when rasterio cannot be imported. */
+let kernelWarningsLogged = false;
+
+function logKernelFallback(): void {
+  if (kernelWarningsLogged) return;
+  kernelWarningsLogged = true;
+  log.warning("GLB kernel v2 unavailable, will fall back to shapely_v1", {
+    event: "glb_kernel_v2_unavailable",
+    error_type: "ModuleNotFoundError",
+    error_message: "No module named 'rasterio'",
+  });
+  log.warning("LUMINA_GLB_KERNEL=v2 requested but unavailable, using shapely_v1", {
+    event: "glb_kernel_v2_requested_unavailable",
+    import_error: "ModuleNotFoundError: No module named 'rasterio'",
+    error_type: "ImportError",
+    fallback_kernel: "shapely_v1",
+  });
+}
+
+const isExtrusionError = (error: unknown): boolean =>
+  !(error instanceof NotPortedError) && [ValueError, PyTypeError, RuntimeError, AttributeError].some((type) => error instanceof type);
+
+/**
+ * `_build_color_extruded_mesh` of a standard installation (the Shapely v1 kernel): the pixel polygons of the
+ * nonzero pixels, extruded from 0 to `totalLayers`, with one colour on every face. Null for an empty mask.
+ * `height` is the image height; Y points up. Call initGeos() and initEarcut() first.
+ */
+export function buildColorExtrudedMesh(
+  mask: ImageArray, height: number, totalLayers: number, rgba: readonly number[],
+): Trimesh | null {
+  logKernelFallback();
+  if (!mask.data.some((value) => value !== 0)) return null;
+  const polygons = colorRegionPolygons(mask, height);
+  if (polygons.length === 0) return null;
+  const meshes: Trimesh[] = [];
+  let failures = 0;
+  for (const polygon of polygons) {
+    try {
+      meshes.push(extrudePolygon(polygon, totalLayers));
+    } catch (error) {
+      if (!isExtrusionError(error)) throw error;
+      failures += 1;
+    }
+  }
+  if (meshes.length === 0) {
+    log.warning(
+      `Color mesh extrusion failed for all components: components=${polygons.length}, extrude_fail=${failures}`,
+    );
+    return null;
+  }
+  const result = meshes.length > 1 ? concatenate(meshes) : meshes[0];
+  result.visual.faceColors = [...rgba];
+  return result;
+}
+
+/** The scene before the GLB export. */
+export interface SegmentedGlbScene {
+  scene: Scene;
+  /** The same as `cache.color_contours`. */
+  colorContours: Map<string, Contours>;
+}
+
+/** The errors that generate_segmented_glb logs before it returns None. A step that is not ported is not one. */
+const isSegmentedGlbError = (error: unknown): error is Error =>
+  !(error instanceof NotPortedError) &&
+  [OSError, ValueError, PyTypeError, RuntimeError].some((type) => error instanceof type);
+
+function logSegmentedGlbFailure(
+  error: Error, details: { width: number; height: number; geometryCount: number; maxMeshes: number },
+): void {
+  log.error("Segmented GLB export failed", {
+    event: "segmented_glb_export_failed",
+    error_type: error.name,
+    error_message: error.message,
+    width: details.width,
+    height: details.height,
+    geometry_count: details.geometryCount,
+    max_meshes: details.maxMeshes,
+    kernel: resolveKernelChoice(),
+    error,
+  });
+}
+
+// ---------------------------------------------------------------- export
+
+const GLTF_UINT16_COMPONENT_TYPE = 5123;
+const GLTF_UINT32_COMPONENT_TYPE = 5125;
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === "object" && !Array.isArray(value) && !ArrayBuffer.isView(value) &&
+  !(value instanceof Map);
+
+/** `int(value)`, or null where Python raises TypeError or ValueError. */
+function intOrNull(value: unknown): number | null {
+  try {
+    return pyIntNumber(value);
+  } catch (error) {
+    if (error instanceof PyTypeError || error instanceof ValueError) return null;
+    throw error;
+  }
+}
+
+/** `_ordered_key_at`: the key at a position of a dict, counting from the end for a negative index. */
+function orderedKeyAt<K>(keys: readonly K[], index: unknown): K | null {
+  let at = intOrNull(index);
+  if (at === null) return null;
+  if (at < 0) at += keys.length;
+  return at >= 0 && at < keys.length ? keys[at]! : null;
+}
+
+/**
+ * `_sort_triangle_index_buffers_for_gzip`, the buffer postprocessor of the GLB export: sorts the triangles
+ * of each triangle index buffer (uint16 or uint32) by their first, then their second index, so that the
+ * file compresses better. Each view is sorted once; anything unexpected is left as it is.
+ */
+export function sortTriangleIndexBuffersForGzip(bufferItems: GltfBufferItems, tree: GltfTree): void {
+  const accessors = tree.accessors;
+  if (!(accessors instanceof Map)) return;
+  const accessorKeys = [...accessors.keys()];
+  const sortedViews = new Set<string>();
+  const meshes = tree.meshes;
+  for (const mesh of Array.isArray(meshes) ? meshes : []) {
+    if (!isObject(mesh)) continue;
+    const primitives = mesh.primitives;
+    for (const primitive of Array.isArray(primitives) ? primitives : []) {
+      if (!isObject(primitive)) continue;
+      if (pyIntNumber(primitive.mode || 4) !== 4) continue;
+      const accessorIndex = primitive.indices;
+      if (accessorIndex === undefined || accessorIndex === null) continue;
+      const accessorKey = orderedKeyAt(accessorKeys, accessorIndex);
+      if (accessorKey === null) continue;
+      const accessor = accessors.get(accessorKey);
+      if (!isObject(accessor) || accessor.type !== "SCALAR") continue;
+      const itemSize = accessor.componentType === GLTF_UINT16_COMPONENT_TYPE ? 2
+        : accessor.componentType === GLTF_UINT32_COMPONENT_TYPE ? 4 : 0;
+      if (itemSize === 0) continue;
+      if (!("bufferView" in accessor)) continue;
+      const count = intOrNull(accessor.count || 0);
+      const bufferView = intOrNull(accessor.bufferView);
+      const byteOffset = intOrNull(accessor.byteOffset || 0);
+      if (count === null || bufferView === null || byteOffset === null) continue;
+      if (count <= 0 || count % 3 !== 0) continue;
+      const bufferKey = orderedKeyAt([...bufferItems.keys()], bufferView);
+      if (bufferKey === null) continue;
+      const raw = bufferItems.get(bufferKey);
+      if (!(raw instanceof Uint8Array)) continue;
+      const viewKey = JSON.stringify([bufferKey, byteOffset, count, itemSize]);
+      if (sortedViews.has(viewKey)) continue;
+      const byteLength = count * itemSize;
+      if (byteOffset < 0 || byteOffset + byteLength > raw.length) continue;
+      const rows = count / 3;
+      if (rows <= 1) continue;
+      const view = new DataView(raw.buffer, raw.byteOffset + byteOffset, byteLength);
+      const read = (at: number): number => (itemSize === 2 ? view.getUint16(at * 2, true) : view.getUint32(at * 4, true));
+      const triangles = Array.from({ length: rows }, (_, row) => [read(3 * row), read(3 * row + 1), read(3 * row + 2)]);
+      // np.lexsort is stable.
+      const order = triangles.map((_, row) => row).sort((a, b) =>
+        triangles[a]![0]! - triangles[b]![0]! || triangles[a]![1]! - triangles[b]![1]! || a - b);
+      const updated = raw.slice();
+      const out = new DataView(updated.buffer, byteOffset, byteLength);
+      order.forEach((row, index) => {
+        for (let column = 0; column < 3; column += 1) {
+          const value = triangles[row]![column]!;
+          if (itemSize === 2) out.setUint16((3 * index + column) * 2, value, true);
+          else out.setUint32((3 * index + column) * 4, value, true);
+        }
+      });
+      bufferItems.set(bufferKey, updated);
+      sortedViews.add(viewKey);
+    }
+  }
+}
+
+/** The keys of the preview cache that generate_segmented_glb reads. */
+export interface SegmentedGlbCache {
+  matched_rgb?: ImageArray | null;
+  mask_solid?: ImageArray | null;
+  backing_mask?: ImageArray | null;
+  target_width_mm?: unknown;
+  layer_height_mm?: unknown;
+  material_source?: unknown;
+  material_layer_height_mm?: unknown;
+  material_matrix?: unknown;
+  glb_max_meshes?: unknown;
+  /** Written: the contours of each colour ("rrggbb"), in the order of the colours. */
+  color_contours?: Map<string, Contours>;
+}
+
+const scaleMatrix = (x: number, y: number, z: number): number[] =>
+  [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1];
+
+function minimumZ(mesh: Trimesh): number {
+  let minimum = Infinity;
+  for (let i = 2; i < mesh.vertices.length; i += 3) minimum = Math.min(minimum, mesh.vertices[i]);
+  return minimum;
+}
+
+const hex2 = (value: number): string => value.toString(16).padStart(2, "0");
+
+/** Unique sorted codes, the index of each value's code, and the counts. */
+function uniqueCodes(values: Uint32Array): { codes: number[]; inverse: Uint32Array; counts: Float64Array } {
+  const codes = unique(values).values as Uint32Array;
+  const position = new Map<number, number>();
+  codes.forEach((code, index) => position.set(code, index));
+  const inverse = new Uint32Array(values.length);
+  const counts = new Float64Array(codes.length);
+  values.forEach((code, index) => {
+    const at = position.get(code)!;
+    inverse[index] = at;
+    counts[at] += 1;
+  });
+  return { codes: [...codes], inverse, counts };
+}
+
+/**
+ * `generate_segmented_glb` up to the export: one mesh per colour (rare colours merged first), the backing
+ * plate, the outline of a batch preview, and an invisible rectangle of the canvas. Writes
+ * `cache.color_contours`. Null where upstream returns None without exporting. Only the raster LUT branch,
+ * which run() uses. Call initGeos() and initEarcut() first.
+ */
+export function buildSegmentedGlbScene(
+  cv: OpenCV,
+  cache: SegmentedGlbCache,
+  { maxMeshes = 128, outlineMesh = null, totalLayers = 25 }: {
+    maxMeshes?: number; outlineMesh?: Trimesh | null; totalLayers?: number;
+  } = {},
+): SegmentedGlbScene | null {
+  checkTaskCancelled();
+  let rgb = cache.matched_rgb ?? null;
+  let solid = cache.mask_solid ?? null;
+  if (rgb === null || solid === null) return null;
+  if (cache.material_source === "material_archive" && cache.material_matrix != null) {
+    throw new NotPortedError("The material-archive branch of generate_segmented_glb is not ported yet");
+  }
+  let backing = cache.backing_mask ?? null;
+  if (backing !== null && (backing.height !== solid.height || backing.width !== solid.width)) {
+    log.warning("Backing mask shape mismatch; falling back to mask_solid", {
+      event: "segmented_glb_backing_mask_mismatch",
+      backing_mask_shape: [backing.height, backing.width],
+      mask_solid_shape: [solid.height, solid.width],
+    });
+    backing = null;
+  }
+  const override = cache.glb_max_meshes;
+  if (typeof override === "number" && Number.isInteger(override) && override > maxMeshes) maxMeshes = override;
+
+  let { height, width } = rgb;
+  let scene: Scene | null = null;
+  try {
+    // 1. Downsample large images.
+    checkTaskCancelled();
+    const factor = resolveGlbDownsampleFactor(width * height);
+    if (factor > 1) {
+      log.debug(`Downsampling by ${factor}x`);
+      const size = [Math.floor(width / factor), Math.floor(height / factor)] as const;
+      rgb = cv.resize(rgb, size, INTER_NEAREST);
+      solid = cv.resize(solid, size, INTER_NEAREST);
+      if (backing !== null) backing = cv.resize(backing, size, INTER_NEAREST);
+      [width, height] = size;
+    }
+
+    // 2. The colours of the solid pixels.
+    checkTaskCancelled();
+    const solidIndices: number[] = [];
+    for (let i = 0; i < width * height; i++) if (solid.data[i]) solidIndices.push(i);
+    if (solidIndices.length === 0) {
+      log.warning("No solid pixels, returning None");
+      return null;
+    }
+    const solidCodes = Uint32Array.from(solidIndices, (i) => {
+      const p = i * rgb!.channels;
+      return ((rgb!.data[p] << 16) | (rgb!.data[p + 1] << 8) | rgb!.data[p + 2]) >>> 0;
+    });
+    let { codes, inverse, counts } = uniqueCodes(solidCodes);
+
+    // 3. Merge rare colours.
+    checkTaskCancelled();
+    if (codes.length > maxMeshes) {
+      const colors = new Uint8Array(codes.length * 3);
+      codes.forEach((code, i) => colors.set([(code >> 16) & 0xff, (code >> 8) & 0xff, code & 0xff], i * 3));
+      const merged = mergeLowFrequencyColors(colors, counts, maxMeshes);
+      const mergedCodes = Array.from({ length: codes.length }, (_, i) =>
+        ((merged[i * 3] << 16) | (merged[i * 3 + 1] << 8) | merged[i * 3 + 2]) >>> 0);
+      ({ codes, inverse, counts } = uniqueCodes(Uint32Array.from(inverse, (index) => mergedCodes[index])));
+      log.debug(`After merge: ${codes.length} colors`);
+    }
+    const colorIndices: number[][] = codes.map(() => []);
+    inverse.forEach((index, i) => colorIndices[index].push(solidIndices[i]));
+
+    // 4. A mesh and the contours of each colour.
+    checkTaskCancelled();
+    scene = new Scene();
+    const contours = new Map<string, Contours>();
+    const pixelScale = resolveGlbPixelScale(cache.target_width_mm, width);
+    const layerHeightMm = resolveLayerHeightMm(cache);
+    const scale = scaleMatrix(pixelScale, pixelScale, layerHeightMm);
+    const match = new Uint8Array(width * height);
+    const matchImage: ImageArray = { data: match, height, width, channels: 1 };
+    codes.forEach((code, index) => {
+      checkTaskCancelled();
+      const rgba = [(code >> 16) & 0xff, (code >> 8) & 0xff, code & 0xff, 255];
+      const hex = rgba.slice(0, 3).map(hex2).join("");
+      const indices = colorIndices[index];
+      if (indices.length === 0) return;
+      for (const i of indices) match[i] = 255;
+      const extruded = buildColorExtrudedMesh(matchImage, height, totalLayers, rgba);
+      if (extruded !== null) {
+        // `_assign_mesh_material_rgba`: the face colours become a material. Then upstream scales.
+        const mesh = applyTransform(extruded, scale);
+        mesh.visual = new TextureVisuals(new PBRMaterial({ name: `color_${hex}_material`, baseColorFactor: rgba }));
+        const minZ = minimumZ(mesh);
+        if (minZ !== 0) for (let i = 2; i < mesh.vertices.length; i += 3) mesh.vertices[i] -= minZ;
+        scene!.addGeometry(mesh, null, `color_${hex}`);
+      }
+      const found = extractMaskContours(cv, matchImage, pixelScale);
+      if (found.length) contours.set(hex, found);
+      for (const i of indices) match[i] = 0;
+    });
+    if (scene.geometry.size === 0) {
+      log.warning("No meshes generated");
+      return null;
+    }
+
+    // 4.5 The backing plate.
+    checkTaskCancelled();
+    const backingSource = backing ?? solid;
+    const plate = buildColorExtrudedMesh(backingSource, height, 1, [245, 245, 245, 255]);
+    if (plate === null) {
+      log.warning("Backing plate skipped: mask extrusion returned no mesh");
+    } else {
+      const mesh = applyTransform(plate, scale);
+      mesh.visual.faceColors = [245, 245, 245, 255];
+      scene.addGeometry(mesh, null, "backing_plate");
+    }
+    if (outlineMesh !== null) scene.addGeometry(outlineMesh, "Outline", "Outline");
+
+    checkTaskCancelled();
+    if (width > 0 && height > 0 && pixelScale > 0) {
+      const canvasWidth = width * pixelScale;
+      const canvasHeight = height * pixelScale;
+      const canvas = new Trimesh(
+        Float64Array.of(0, 0, 0, canvasWidth, 0, 0, canvasWidth, canvasHeight, 0, 0, canvasHeight, 0),
+        Uint32Array.of(0, 1, 2, 0, 2, 3),
+      );
+      canvas.visual.faceColors = [0, 0, 0, 0];
+      scene.addGeometry(canvas, null, PREVIEW_CANVAS_BOUNDS_NODE_NAME);
+    }
+    cache.color_contours = contours;
+    log.debug(`Extracted contours for ${contours.size} colors`);
+    return { scene, colorContours: contours };
+  } catch (error) {
+    if (!isSegmentedGlbError(error)) throw error;
+    logSegmentedGlbFailure(error, { width, height, geometryCount: scene?.geometry.size ?? 0, maxMeshes });
+    return null;
+  }
+}
+
+/**
+ * `generate_segmented_glb`: {@link buildSegmentedGlbScene}, then the GLB export with the index-buffer sorting
+ * of the default kernel request. Writes the GLB to temporary storage and returns its path, or null where
+ * upstream returns None.
+ */
+export async function generateSegmentedGlb(
+  cv: OpenCV,
+  cache: SegmentedGlbCache,
+  options: { maxMeshes?: number; outlineMesh?: Trimesh | null; totalLayers?: number } = {},
+): Promise<string | null> {
+  const built = buildSegmentedGlbScene(cv, cache, options);
+  if (built === null) return null;
+  const { scene } = built;
+  try {
+    checkTaskCancelled();
+    // Upstream passes the postprocessor for the requested kernels "rasterio_manifold3d" and "auto", which
+    // is always the case here (see resolveKernelChoice).
+    const data = exportSceneGlb(scene, { bufferPostprocessor: sortTriangleIndexBuffersForGzip });
+    checkTaskCancelled();
+    const path = await writeFile(data, ".glb");
+    log.debug(`Exported ${scene.geometry.size} meshes -> ${path}`);
+    return path;
+  } catch (error) {
+    if (!isSegmentedGlbError(error)) throw error;
+    const rgb = cache.matched_rgb!;
+    const factor = resolveGlbDownsampleFactor(rgb.width * rgb.height);
+    logSegmentedGlbFailure(error, {
+      width: factor > 1 ? Math.floor(rgb.width / factor) : rgb.width,
+      height: factor > 1 ? Math.floor(rgb.height / factor) : rgb.height,
+      geometryCount: scene.geometry.size,
+      maxMeshes: Math.max(options.maxMeshes ?? 128, typeof cache.glb_max_meshes === "number" ? cache.glb_max_meshes : 0),
+    });
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------- stage
+
+/** The S11 keys of the pipeline context. */
+export interface GlbPreviewContext extends Record<string, unknown> {
+  matched_rgb: ImageArray;
+  mask_solid: ImageArray;
+  pixel_scale: number;
+  image_path: string;
+  total_layers?: number;
+  layer_height_mm?: unknown;
+  material_source?: unknown;
+  material_layer_height_mm?: unknown;
+  preview_glb_path?: string | null;
+  high_precision_3d_preview?: boolean;
+  quantize_colors?: unknown;
+  batch_preview?: boolean;
+  preview_outline_mesh?: Trimesh | null;
+  progress?: ((fraction: number, message: string) => void) | null;
+  // Results
+  /** The storage path of the GLB, or null. */
+  glb_path?: string | null;
+  /** Web only: the name that upstream gives the file of `glb_path`, `{image name}_Preview_{time}.glb`. */
+  glb_filename?: string;
+  _hifi_timings?: Record<string, unknown>;
+}
+
+/**
+ * S11: the segmented GLB preview. An existing `preview_glb_path` in temporary storage is reused. Otherwise
+ * the GLB is built and written to temporary storage, and `glb_path` is its path; it is null where upstream
+ * returns None (no solid pixels, no meshes, or a handled error).
+ */
+export async function run(ctx: GlbPreviewContext, { cv }: { cv?: OpenCV } = {}): Promise<GlbPreviewContext> {
+  const start = performance.now();
+  const timings = (): Record<string, unknown> => (ctx._hifi_timings ??= {});
+  const reusable = ctx.preview_glb_path;
+  if (typeof reusable === "string" && await fileExists(reusable)) {
+    ctx.progress?.(0.90, "复用 3D 预览中... | Reusing 3D preview...");
+    ctx.glb_path = reusable;
+    const seconds = (performance.now() - start) / 1000;
+    timings().glb_preview_s = seconds;
+    log.debug(`glb_preview reused: ${seconds.toFixed(3)}s`);
+    return ctx;
+  }
+  const { cache, options } = await previewCache(ctx);
+  const filename = generatePreviewFilename(basenameWithoutExtension(ctx.image_path));
+  const path = await generateSegmentedGlb(cv ?? await loadOpenCV(), cache, options);
+  ctx.glb_path = path;
+  if (path !== null) ctx.glb_filename = filename;
+  const seconds = (performance.now() - start) / 1000;
+  log.debug(`glb_preview done: ${seconds.toFixed(3)}s`);
+  timings().glb_preview_s = seconds;
+  return ctx;
+}
+
+/** What run() does before the export: the preview cache of the context, and its scene. */
+export async function buildGlbPreviewScene(ctx: GlbPreviewContext, cv?: OpenCV): Promise<SegmentedGlbScene | null> {
+  const { cache, options } = await previewCache(ctx);
+  return buildSegmentedGlbScene(cv ?? await loadOpenCV(), cache, options);
+}
+
+/** The cache and options that run() passes to generate_segmented_glb. Loads GEOS and earcut. */
+async function previewCache(ctx: GlbPreviewContext): Promise<{
+  cache: SegmentedGlbCache & Record<string, unknown>; options: { outlineMesh?: Trimesh | null; totalLayers?: number };
+}> {
+  for (const key of ["matched_rgb", "mask_solid", "pixel_scale", "image_path"]) {
+    if (!(key in ctx)) throw new KeyError(key);
+  }
+  ctx.progress?.(0.90, "生成 3D 预览中... | Generating 3D preview...");
+  const { matched_rgb: rgb, mask_solid: mask, pixel_scale: pixelScale } = ctx;
+  const cache: SegmentedGlbCache & Record<string, unknown> = {
+    matched_rgb: rgb,
+    mask_solid: mask,
+    target_w: rgb.width,
+    target_h: rgb.height,
+    target_width_mm: pixelScale * rgb.width,
+    layer_height_mm: resolveLayerHeightMm(ctx),
+  };
+  if (ctx.high_precision_3d_preview) {
+    let budget = 0;
+    try {
+      budget = pyIntNumber(ctx.quantize_colors || 0);
+    } catch (error) {
+      if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+    }
+    if (budget > 128) cache.glb_max_meshes = budget;
+  }
+  let options: { outlineMesh?: Trimesh | null; totalLayers?: number } = {};
+  if (ctx.batch_preview) {
+    if (!("total_layers" in ctx)) throw new KeyError("total_layers");
+    options = { outlineMesh: ctx.preview_outline_mesh ?? null, totalLayers: ctx.total_layers };
+  }
+  await Promise.all([initGeos(), initEarcut()]);
+  return { cache, options };
 }

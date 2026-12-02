@@ -2,10 +2,11 @@
 // Ported from Lumina-Layers (Lumina Studio) core/keychain_attachment.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Places keychain loops in artwork millimetres. Call initGeos() first.
-// Not ported yet: vector_keychain_body (it needs vector_structure) and validate_keychain_export (it needs
-// trimesh).
+// Places keychain loops in artwork millimetres and checks the joint of the final scene. Call initGeos() first.
+// Not ported yet: vector_keychain_body (it needs vector_structure).
 
+import { ValueError } from "../engine/errors";
+import type { Scene, Trimesh } from "../lib/trimesh";
 import type { ImageArray } from "../lib/types";
 import {
   type Geometry,
@@ -13,9 +14,11 @@ import {
   MultiPoint,
   Point,
   Polygon,
+  area,
   box,
   convexHull,
   getParts,
+  intersection,
   nearestPoints,
   scale,
   translate,
@@ -25,8 +28,10 @@ import { KeychainPlacementError } from "./errors";
 import { KEYCHAIN_JOINT_INSET_MM, keychainLoopFootprint } from "./geometry_utils";
 import { checkTaskCancelled } from "./task_cancellation";
 
+const AREA_EPSILON_MM2 = 1e-6;
 const CLEARANCE_EPSILON_MM = 1e-5;
 const EDGES_PER_BATCH = 2048;
+const FACES_PER_BATCH = 65536;
 
 type Bounds = readonly [number, number, number, number];
 type XY = [x: number, y: number];
@@ -207,4 +212,81 @@ export function solveRasterLoop(
   }
   const center: XY = [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2];
   return [seatLoop(body, profile, target), center];
+}
+
+/**
+ * The union of the triangles of a mesh, seen from above, in batches. Triangles without area are left out.
+ * With a window, only triangles whose bounds overlap it are used, clipped to it. The scene has identity
+ * transforms, which upstream's matrix product does not change.
+ */
+function projectMesh(mesh: Trimesh, window: Polygon | null = null): Geometry {
+  const bounds = window?.bounds ?? null;
+  const { vertices: v, faces } = mesh;
+  const parts: Geometry[] = [];
+  for (let start = 0; start < faces.length; start += 3 * FACES_PER_BATCH) {
+    checkTaskCancelled();
+    let projected: Polygon[] = [];
+    for (let i = start; i < Math.min(faces.length, start + 3 * FACES_PER_BATCH); i += 3) {
+      const xy = Float64Array.of(
+        v[faces[i] * 3], v[faces[i] * 3 + 1],
+        v[faces[i + 1] * 3], v[faces[i + 1] * 3 + 1],
+        v[faces[i + 2] * 3], v[faces[i + 2] * 3 + 1],
+      );
+      if (bounds !== null) {
+        const overlaps = [0, 1].every((axis) => {
+          const values = [xy[axis], xy[axis + 2], xy[axis + 4]];
+          return Math.max(...values) > bounds[axis] && Math.min(...values) < bounds[axis + 2];
+        });
+        if (!overlaps) continue;
+      }
+      projected.push(new Polygon(xy));
+    }
+    const areas = area(projected);
+    projected = projected.filter((_, index) => areas[index] > 0);
+    if (projected.length > 0) {
+      parts.push(unionAll(window !== null ? intersection(projected, window) : projected));
+    }
+  }
+  return unionAll(parts);
+}
+
+/** `trimesh.bounds.corners(mesh.bounds)` reduced to its range: [minX, minY, minZ, maxX, maxY, maxZ]. */
+function meshBounds(mesh: Trimesh): readonly number[] {
+  const bounds = mesh.bounds;
+  if (bounds === null) throw new ValueError("bounds must be (2,2) or (2,3)!");
+  return bounds;
+}
+
+/**
+ * `validate_keychain_export`: the loop "Keychain_Loop" must overlap another mesh of the final print scene in
+ * XY and Z, and its hole must stay open. With `separateBacking`, the backing does not count. Throws
+ * KeychainPlacementError. Call initGeos() first.
+ */
+export function validateKeychainExport(scene: Scene, { separateBacking = false } = {}): void {
+  const ringName = scene.nodes.get("Keychain_Loop");
+  if (ringName === undefined) throw KeychainPlacementError.detached();
+  const ringMesh = scene.geometry.get(ringName)!;
+  const ring = projectMesh(ringMesh);
+  if (!(ring instanceof Polygon) || ring.rings.length < 2) throw KeychainPlacementError.blocked();
+  let bore: Geometry = new Polygon(ring.interiors[0]);
+  const window = box(...ring.bounds);
+  const ringBounds = meshBounds(ringMesh);
+  const [zMin, zMax] = [ringBounds[2], ringBounds[5]];
+  let joined = false;
+  for (const name of scene.nodes.values()) {
+    if (name === ringName) continue;
+    const mesh = scene.geometry.get(name)!;
+    // `mesh.is_empty`: no vertices and no faces.
+    if (mesh.vertices.length === 0 && mesh.faces.length === 0) continue;
+    if (separateBacking && mesh.metadata.lumina_print_role === "backing") continue;
+    const bounds = meshBounds(mesh);
+    if (!window.intersects(box(bounds[0], bounds[1], bounds[3], bounds[4]))) continue;
+    const body = projectMesh(mesh, window);
+    if (Math.min(zMax, bounds[5]) > Math.max(zMin, bounds[2])) {
+      joined ||= ring.intersection(body).area > AREA_EPSILON_MM2;
+    }
+    bore = bore.difference(body);
+  }
+  if (!joined) throw KeychainPlacementError.detached();
+  if (bore.area <= AREA_EPSILON_MM2) throw KeychainPlacementError.blocked();
 }

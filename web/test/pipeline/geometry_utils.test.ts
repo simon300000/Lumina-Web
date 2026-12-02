@@ -9,8 +9,8 @@
 //   coordinates use sin, cos and a matrix product (Apple's Accelerate in upstream), whose last digits
 //   can differ. The sign of a zero coordinate is not compared, because it is a known open difference
 //   of matmul: these tests do not show that it is the same.
-// - Not tested here: create_keychain_loop (it needs trimesh, which is not in main) and keychain_attachment.
-//   The steps that use this polygon test their own decisions.
+// - Not tested here: create_keychain_loop (in loop_mesh.test.ts) and keychain_attachment. The steps that use
+//   this polygon test their own decisions.
 // Reference data: tools/oracle/gen_rasterpipe_keychain.py (macOS arm64). It must not be changed to make a
 // test pass.
 import { readFileSync } from "node:fs";
