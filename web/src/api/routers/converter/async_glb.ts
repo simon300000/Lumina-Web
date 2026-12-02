@@ -60,7 +60,7 @@ const sameGuard = (a: Guard, b: Guard | null) =>
 
 function withCacheMetadata(cache: Cache, metadata: Record<string, unknown>): Cache {
   if (isPreviewCacheArtifactRef(cache)) return mergePreviewCacheMetadata(cache, metadata);
-  return { ...cache, ...metadata, [PREVIEW_CACHE_REVISION_KEY]: crypto.randomUUID().replaceAll("-", "") };
+  return { ...(cache as Cache), ...metadata, [PREVIEW_CACHE_REVISION_KEY]: crypto.randomUUID().replaceAll("-", "") };
 }
 
 function glbStatusErrorText(error: unknown): string {

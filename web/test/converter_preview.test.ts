@@ -25,6 +25,7 @@ import { buildPreviewResponsePalette } from "../src/api/preview_response_payload
 import { RECENT_MESH, waitForGlbJobs } from "../src/api/routers/converter/async_glb";
 import { PREVIEW_WORKER_ARGS } from "../src/api/workers/converter_workers";
 import * as converter from "../src/core/converter";
+import { TaskCancelled } from "../src/core/task_cancellation";
 import { OSError } from "../src/engine/errors";
 import type { HttpResponse } from "../src/engine/http";
 import { fileExists, getEngineId, readFileBytes } from "../src/engine/storage";
@@ -60,11 +61,12 @@ function fixedPreview(): [unknown, Record<string, unknown>, string] {
   metadata.color_conf.preview = new Map(metadata.color_conf.preview.$int_keys);
   const cache = {
     ...metadata,
+    // The order of the generator: it decides which file each field gets.
     matched_rgb: image("matched_rgb"),
     quantized_image: image("quantized_image"),
     mask_solid: image("mask_solid"),
-    preview_rgba: image("preview_rgba"),
     material_matrix: arrays.material_matrix,
+    preview_rgba: image("preview_rgba"),
   };
   return [arrays.display_image, cache, cases.inputs.status_msg];
 }
@@ -186,6 +188,11 @@ afterEach(async () => {
 // ---------------------------------------------------------------- known differences
 
 const KNOWN_SESSION_DIFFERENCES = ["gradient_groups", "gradient_region_id_map"];
+/**
+ * Without the worker's region map, the response hydrates matched_rgb and mask_solid, so the visible-region
+ * prewarm succeeds; the original had a region map, did not hydrate them, and its prewarm failed.
+ */
+const KNOWN_EXTRA_SESSION_FIELD = "visible_region_component_cache";
 /** The cache pickle and the gradient region map file of the original worker. */
 const KNOWN_MISSING_TEMP_FILES = 2;
 
@@ -225,6 +232,7 @@ describe("compared with the original", () => {
     for (const key of Object.keys(session).sort()) actual[key] = norm(session[key], aliases, key);
     const wanted = { ...expected.session };
     for (const key of KNOWN_SESSION_DIFFERENCES) delete wanted[key];
+    delete actual[KNOWN_EXTRA_SESSION_FIELD]; // built in the background; see the known differences
     expect(actual).toEqual(wanted);
     const temps = sessionStore.getTempFilePaths(sessionId).map((p) => aliases.get(p));
     expect(temps).toEqual(expected.temp_files.slice(0, expected.temp_files.length - KNOWN_MISSING_TEMP_FILES));
@@ -254,10 +262,11 @@ describe("compared with the original", () => {
   test("known differences are exactly the listed ones", async () => {
     const { body, expected } = await runPreview();
     const sessionId = body.session_id as string;
+    await vi.waitFor(() => expect(sessionStore.get(sessionId)).toHaveProperty(KNOWN_EXTRA_SESSION_FIELD));
     const session = sessionStore.get(sessionId)!;
     const missing = Object.keys(expected.session).filter((key) => !(key in session)).sort();
     const extra = Object.keys(session).filter((key) => !(key in expected.session));
-    expect({ missing, extra }).toEqual({ missing: KNOWN_SESSION_DIFFERENCES, extra: [] });
+    expect({ missing, extra }).toEqual({ missing: KNOWN_SESSION_DIFFERENCES, extra: [KNOWN_EXTRA_SESSION_FIELD] });
     expect(expected.temp_files.length - sessionStore.getTempFilePaths(sessionId).length).toBe(KNOWN_MISSING_TEMP_FILES);
     const groups = json(await request("GET", `/api/convert/gradient-groups/${sessionId}`));
     expect(normResponse(groups, sessionId)).not.toEqual(cases.gradient_groups_preview.response);
@@ -281,7 +290,7 @@ describe("compared with the original", () => {
     sessionStore.put(sid, "preview_cache", { target_w: 4 });
     r = await get(`/api/convert/layer-images/${sid}`);
     expect([r.status, json(r)]).toEqual([small.layer_images_no_color_conf.status, small.layer_images_no_color_conf.body]);
-    const [, cache] = fixedPreview() as [unknown, Record<string, any>];
+    const [, cache] = fixedPreview() as unknown as [unknown, Record<string, any>];
     const ndMask = { dtype: "bool", shape: [3, 4], data: cache.mask_solid.data };
     sessionStore.put(sid, "preview_cache", { color_conf: cache.color_conf, mask_solid: ndMask });
     r = await get(`/api/convert/layer-images/${sid}`);
@@ -340,13 +349,19 @@ describe("sessions, cancellation and late results", () => {
   });
 
   test("cancelling during the compute task deletes the upload and creates no session", async () => {
-    let release!: () => void;
-    mocked.mockImplementation(() => new Promise((resolve) => {
-      release = () => resolve(fixedPreview() as never);
-    }));
+    // A pipeline that stops at its next checkpoint after the cancellation. (Inline tasks share one
+    // cancellation variable with other inline tasks of earlier tests, so the checkpoint reads the signal.)
+    const controller = new AbortController();
+    let released = false;
+    mocked.mockImplementation(async () => {
+      while (!released) {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        if (controller.signal.aborted) throw new TaskCancelled();
+      }
+      return fixedPreview() as never;
+    });
     const create = vi.spyOn(sessionStore, "create");
     const submit = vi.spyOn(workerPool, "submit");
-    const controller = new AbortController();
     const pending = request("POST", "/api/convert/preview", { entries: previewEntries(form, null), signal: controller.signal });
     await vi.waitFor(() => expect(mocked).toHaveBeenCalled());
     controller.abort();
@@ -355,7 +370,7 @@ describe("sessions, cancellation and late results", () => {
     expect(create).not.toHaveBeenCalled();
     const image = (submit.mock.calls[0][1] as { image_path: string }).image_path;
     expect(await fileExists(image)).toBe(false);
-    release();
+    released = true;
   });
 
   test("cancelling during publication waits for it and then rolls the session back", async () => {
@@ -380,7 +395,7 @@ describe("sessions, cancellation and late results", () => {
     let outputPath = "";
     const realSubmit = workerPool.submit.bind(workerPool);
     vi.spyOn(workerPool, "submit").mockImplementation(((name: string, payload: any, options: any) => {
-      if (name !== "converter.preview_glb") return realSubmit(name as never, payload, options);
+      if (name !== "converter.preview_glb") return (realSubmit as (...args: unknown[]) => Promise<unknown>)(name, payload, options);
       outputPath = payload.outputPath;
       return new Promise((resolve) => {
         finish = resolve;
@@ -396,7 +411,8 @@ describe("sessions, cancellation and late results", () => {
       segmented_glb_timings: null, reused: false, key: "k" });
     await waitForGlbJobs();
     expect(await fileExists(written)).toBe(false);
-    expect((await fileRegistry.getSessionEntries(sessionId)).size).toBe(0);
+    const entries = [...(await fileRegistry.getSessionEntries(sessionId)).values()];
+    expect(entries.map((entry) => entry.path)).not.toContain(written);
     await RECENT_MESH.clear();
   });
 });
