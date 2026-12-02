@@ -49,7 +49,10 @@ function expectEntry(value: Json, entry: Json, path: string): void {
   }
 }
 
-describe("a 1600 x 1600 image", () => {
+// It needs about 2 GB, so it only runs on request.
+const isEnabled = process.env.LUMINA_LARGE_TESTS === "1";
+
+describe.skipIf(!isEnabled)("large: run with LUMINA_LARGE_TESTS=1 — a 1600 x 1600 image", () => {
   it.each(Object.keys(large.index.cases))("builds the voxels and meshes of %s", async (name) => {
     const entry = large.index.cases[name];
     const ctx = await runVoxels({ ...largeInputs(), ...(name === "relief" ? RELIEF : {}) });
