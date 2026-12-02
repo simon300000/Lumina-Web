@@ -13,6 +13,7 @@ import { router as exportMaterialsRouter } from "./export_materials";
 import { router as generateRouter } from "./generate";
 import { router as gradientGroupsRouter } from "./gradient_groups";
 import { router as previewRouter } from "./preview";
+import { router as replaceRouter } from "./replace";
 
 export const router = new APIRouter("/api/convert");
 router.include(previewRouter);
@@ -21,3 +22,4 @@ router.include(gradientGroupsRouter);
 router.include(cleanupRouter);
 router.include(colorCardRouter);
 router.include(exportMaterialsRouter);
+router.include(replaceRouter);

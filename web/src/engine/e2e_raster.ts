@@ -35,6 +35,8 @@ export interface RasterPayload {
 export interface RasterResult {
   availableBytes: number | null;
   workers: number | null;
+  /** `mesh_parallelism_limit` of S07. */
+  limit: string | null;
   volume: string | null;
   mask: number[] | null;
   heightmap: (Omit<HeightmapResult, "height_matrix"> & { heights: number[] | null }) | null;
@@ -60,7 +62,8 @@ function noiseVolume([layers, height, width]: [number, number, number]): MeshCon
 export async function runRaster(payload: RasterPayload, context: TaskContext): Promise<RasterResult> {
   const availableBytes = payload.availableBytes ?? context.availableBytes;
   const result: RasterResult = {
-    availableBytes: context.availableBytes ?? null, workers: null, volume: null, mask: null, heightmap: null, scene: null,
+    availableBytes: context.availableBytes ?? null, workers: null, limit: null, volume: null, mask: null,
+    heightmap: null, scene: null,
   };
   let volume: MeshContext["full_matrix"] | undefined = payload.noise && noiseVolume(payload.noise);
   let zEdges: BigInt64Array | null = null;
@@ -128,6 +131,7 @@ export async function runRaster(payload: RasterPayload, context: TaskContext): P
     voxel_z_edges: zEdges,
   } as MeshContext, { context: taskContext });
   result.workers = ctx._hifi_timings!.mesh_parallelism_workers as number;
+  result.limit = ctx._hifi_timings!.mesh_parallelism_limit as string;
   result.scene = [];
   for (const [name, mesh] of ctx.scene!.geometry) {
     result.scene.push({

@@ -16,7 +16,8 @@
  * through `core/resource_contribution_registry_wiring.ts`; `measuredGradientPreview` from lutcore `material_runs`); and the
  * contribution connection for registry's download records (`setResourceContribution`); and the material solver's
  * archive loading and verification runs for the material library (`setMaterialLutSynthesis`, `setMaterialRuns`, lutcore
- * `core/material_lut_synthesis` and `core/single_stage/material_runs`).
+ * `core/material_lut_synthesis` and `core/single_stage/material_runs`); and `pack_lut_source` of
+ * `core/projects/dependencies` for the LUT router (`setProjectDependencies`).
  */
 import { DEFAULT_SLICER_ID, SUPPORTED_SLICERS, listPrinterProfiles } from "../config/printers";
 import {
@@ -33,6 +34,7 @@ import type { Image } from "../lib/pillow_image";
 import { loadFatcat } from "../wasm/fatcat";
 import { workerPool } from "./dependencies";
 import { setFeedbackLutPathResolver, setFeedbackTemplateLoader } from "./feedback_ports";
+import { setProjectDependencies } from "./lut_ports";
 import { wireLutRegistry } from "./lut_registry_wiring";
 import { MachineRegistryFileError, ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
 import { type PrintPhoto, type PrintPhotoCodec, setPrintPhotoCodec } from "./print_photo_codec";
@@ -109,6 +111,10 @@ export async function lutPath(displayName: string): Promise<string | null> {
 
 export function wirePorts(): void {
   setTemplateStore(new BrowserTemplateStore());
+  // core/projects/dependencies.ts for the LUT router's project-source route.
+  setProjectDependencies({
+    packLutSource: async (path) => (await import("../core/projects/dependencies")).packLutSource(path),
+  });
   setSystemPorts({
     listPrinterProfiles,
     supportedSlicers: SUPPORTED_SLICERS,

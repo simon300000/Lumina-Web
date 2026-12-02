@@ -5,8 +5,7 @@
 // Explicit revision attachment at the final artifact boundary. Differences: the revision is returned as a
 // Blob that is read on demand, and embedding writes a new file (see core/projects/export.ts), so
 // `embedGeneratedProject` returns the path of the result and deletes the input when they differ.
-// core/projects/export is imported when a revision is embedded: its ProjectValidationError and the one of
-// wasm/fatcat.ts are both registered as "ProjectValidationError" in main, so loading both modules throws.
+// core/projects/export is imported when a revision is embedded.
 import { FileNotFoundError } from "../engine/errors";
 import { HTTPException } from "../engine/http";
 import { readFile, removeFile } from "../engine/storage";

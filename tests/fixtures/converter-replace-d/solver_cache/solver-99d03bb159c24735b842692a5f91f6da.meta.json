@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.0",
+  "color_precision": "continuous_lab",
+  "mode": "exact",
+  "cache_id": "99d03bb159c24735b842692a5f91f6da",
+  "solver_version": "continuous-lab-v2",
+  "canonical_materials": [
+    {
+      "directory_name": "PLA Red",
+      "name": "PLA Red",
+      "E": [
+        0.8,
+        0.2,
+        0.1
+      ],
+      "k": [
+        2.0,
+        4.0,
+        6.0
+      ],
+      "C0_white": [
+        0.9,
+        0.85,
+        0.8
+      ]
+    },
+    {
+      "directory_name": "PLA White",
+      "name": "PLA 白",
+      "E": [
+        0.95,
+        0.94,
+        0.93
+      ],
+      "k": [
+        2.0,
+        4.0,
+        6.0
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    }
+  ],
+  "layer_count": 5,
+  "layer_height_mm": 0.08,
+  "substrate": "white",
+  "grid_resolution": 0,
+  "total_combinations": 32,
+  "valid_cell_count": 32,
+  "total_cell_count": 32,
+  "mean_delta_e": 0.0,
+  "max_delta_e": 0.0,
+  "build_time_seconds": 0.00023484230041503906,
+  "built_at": "2026-12-02T05:05:48Z",
+  "uniform_recipe_count": 2
+}

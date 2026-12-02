@@ -1,0 +1,11 @@
+{
+ "generator": "gen_image_preprocessor.py",
+ "source": "Upstream ec3df716 outputs for inputs made by gen_image_preprocessor.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 43268,
+   "sha256": "a4fec545cb7ba2543ea8cbfc0ace652bb5d766262c42a1e9528c8c82603a5496"
+  }
+ }
+}

@@ -56,6 +56,7 @@ export const LICENSE_GROUPS: LicenseGroup[] = [
       "native/wasm/libraw/licenses/",
       "native/wasm/resvg/licenses/",
       "native/wasm/geos/LICENSE.shapely",
+      "native/wasm/manifold/licenses/",
       "native/wasm/expat/LICENSE.cpython",
       "native/wasm/expat/licenses/",
       "native/wasm/opencv/hal/LICENSE.KleidiCV.txt",

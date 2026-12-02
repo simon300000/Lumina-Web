@@ -1,0 +1,11 @@
+{
+ "generator": "gen_rasterpipe_archive_backing.py",
+ "source": "Upstream ec3df716 results",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 24412,
+   "sha256": "a530d2b9fb4f6556cd38a1aaa163c9eaf753fca89824bf9d40dda70d1470dfca"
+  }
+ }
+}

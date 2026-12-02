@@ -8,6 +8,7 @@ import { randomBytes } from "node:crypto";
 import { CommunityServer } from "../../web/test/mocks/community_server";
 import { encodedForms, findSecret } from "../../web/test/mocks/token_search";
 import { type Page, apiJson, engineOf, expect, openApp, test as base } from "./services_fixtures";
+import { useLocalCatalog } from "./local_catalog";
 
 const API = "/api/contributions";
 const KEY = "Brand/Red";
@@ -122,10 +123,19 @@ function readStorage(page: Page): Promise<string> {
   });
 }
 
-test.beforeEach(async ({ page, site, community, consoleText }) => {
+let stopCatalog: (() => Promise<void>) | null = null;
+
+test.beforeEach(async ({ page, site, community, consoleText, localProxy }) => {
   expect(consoleText).toEqual([]);
   await openApp(page, site);
+  // Saved materials make the app look up the public material catalog: use an empty one on this machine.
+  stopCatalog = await useLocalCatalog(page, localProxy);
   await connectMock(page, community);
+});
+
+test.afterEach(async () => {
+  await stopCatalog?.();
+  stopCatalog = null;
 });
 
 test("connects in the settings with the code shown to the user", async ({ page, context, community }) => {

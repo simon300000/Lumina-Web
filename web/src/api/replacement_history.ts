@@ -322,10 +322,23 @@ function prepareRestore(sessionData: SessionData, checkpoint: Checkpoint, preser
   // projects keep applied masks under their original tokens, so go past the saved revision as well.
   const restoredRevision = Math.max(currentSelectionRevision, getSelectionRevision(restoredFields)) + 1;
   updates.push(["editor_selection_revision", restoredRevision]);
+  // The dict of region ID → mask is a Map when selection_state.ts or the converter routes wrote it, and a plain
+  // object in older sessions: keep whichever the session has.
   const current: unknown = pyGet(sessionData, "selected_region_masks");
+  const masked = isNdArray(restoredMask) && restoredRevision > 0 && anyNonzero(restoredMask);
+  if (current instanceof Map) {
+    const stale = [...current.keys()].filter((key) => typeof key === "string" && key.startsWith(SELECTION_REGION_PREFIX));
+    return {
+      updates,
+      selection: () => {
+        for (const key of stale) current.delete(key);
+        if (masked) current.set(selectionRegionId(restoredRevision), restoredMask);
+        return current;
+      },
+    };
+  }
   const regionMasks = (isDict(current) ? current : {}) as Record<string, unknown>;
   const stale = Object.keys(regionMasks).filter((key) => key.startsWith(SELECTION_REGION_PREFIX));
-  const masked = isNdArray(restoredMask) && restoredRevision > 0 && anyNonzero(restoredMask);
   return {
     updates,
     selection: () => {

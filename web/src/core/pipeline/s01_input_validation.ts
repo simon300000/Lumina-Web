@@ -98,7 +98,9 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
   if (ctx.error) return ctx;
 
   if (materialSource === "material_archive") {
-    applyMaterialArchiveBranch();
+    const outcome = await applyMaterialArchiveBranch(ctx, { log, eventPrefix: "s01" });
+    if (outcome === "error") return ctx;
+    // Fall through to the common backing and vector checks below.
   } else {
     const [actualLutPath, lutError] = resolveLutPathOrError(
       ctx, "[WARNING] Please select or upload a .npy calibration file!",
@@ -115,6 +117,9 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
   const rawSeparate = ctx.separate_backing ?? false;
   const separateBacking = rawSeparate === null ? false : pyBool(rawSeparate);
   let backingColorId = ctx.backing_color_id ?? 0;
+  if (materialSource === "material_archive" && (ctx.material_backing_material_index ?? null) === null) {
+    backingColorId = "material_base_channel_idx" in ctx ? ctx.material_base_channel_idx : backingColorId;
+  }
   let separateBackingColorId = "separate_backing_color_id" in ctx ? ctx.separate_backing_color_id : backingColorId;
   if (separateBackingColorId === null || separateBackingColorId === undefined) separateBackingColorId = backingColorId;
   if (separateBacking) {
@@ -139,13 +144,16 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
     smooth_sigma: Math.trunc(ctx.smooth_sigma ?? 10),
   });
 
-  const actualLutPath = String(ctx.actual_lut_path);
-  log.debug(`LUT: ${actualLutPath}`, { event: "s01_lut_path_resolved", path: actualLutPath });
-  const { colorConf, slotNames, previewColors, metadata } = await resolveLutPalette(ctx, actualLutPath, colorMode, "s01");
-  ctx.color_conf = colorConf;
-  ctx.slot_names = slotNames;
-  ctx.preview_colors = previewColors;
-  ctx.material_types = buildLutMaterialTypes(metadata, slotNames);
+  // Colour system (LUT branch only).
+  if (materialSource !== "material_archive") {
+    const actualLutPath = String(ctx.actual_lut_path);
+    log.debug(`LUT: ${actualLutPath}`, { event: "s01_lut_path_resolved", path: actualLutPath });
+    const { colorConf, slotNames, previewColors, metadata } = await resolveLutPalette(ctx, actualLutPath, colorMode, "s01");
+    ctx.color_conf = colorConf;
+    ctx.slot_names = slotNames;
+    ctx.preview_colors = previewColors;
+    ctx.material_types = buildLutMaterialTypes(metadata, slotNames);
+  }
 
   configureCoatingMaterial(ctx);
   const finalSlots = ctx.slot_names as string[];

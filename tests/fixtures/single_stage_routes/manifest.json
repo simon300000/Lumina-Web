@@ -1,0 +1,51 @@
+{
+ "generator": "gen_single_stage_routes.py",
+ "source": "Synthetic requests; results from the original server (upstream ec3df716)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "inputs/bad.zip": {
+   "bytes": 9,
+   "sha256": "a3989126344744ef800dbc88bf7e744853f3f2eac75c9ab3301f4e845ef22078"
+  },
+  "inputs/dataset.txt": {
+   "bytes": 1,
+   "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+  },
+  "inputs/empty.zip": {
+   "bytes": 22,
+   "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "inputs/flat.zip": {
+   "bytes": 185,
+   "sha256": "55e3bfa41c457127fda886fca57c07a3740011dae77f61770a781dfb0ca67a97"
+  },
+  "inputs/nolabel.zip": {
+   "bytes": 247,
+   "sha256": "d632ffc1ddaa129782785b06c1e26f5a1cd0a3a20010f9fe07701701b6f31d43"
+  },
+  "inputs/stage.json": {
+   "bytes": 16,
+   "sha256": "4351e73ac2502dde220882f5346529735759766fa2687c217d452a1df9fa4e62"
+  },
+  "inputs/unsafe.zip": {
+   "bytes": 128,
+   "sha256": "2e5a4fdaa2b7b3221c0ad0111e2fced9508001350ede2d4f6f1bdcde192bb103"
+  },
+  "inputs/valid.zip": {
+   "bytes": 498,
+   "sha256": "6870eeba3e06ac5cceb80a7c19eb9b3d1e3bc93dcbc32ec2239bcabe591533f0"
+  },
+  "inputs/wrapped.zip": {
+   "bytes": 213,
+   "sha256": "a3f4c85e36bd458c9158b1a95cbc9eac8434e18d1be961e78916b3b92b0d786b"
+  },
+  "inputs/wrapped_nolabel.zip": {
+   "bytes": 140,
+   "sha256": "5ecb550db309835539d1baf73cf71b9a2034acb76093683732f7ac4092014850"
+  },
+  "routes.json": {
+   "bytes": 4762,
+   "sha256": "e46a9ef6a3902c62c625f16e7d37d6cfb5c004073a1200369742f6e90ae60c93"
+  }
+ }
+}

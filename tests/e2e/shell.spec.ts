@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { E2E_DIST, api, apiJson, createNextVersion, expect, openApp, registryPath, test } from "./fixtures";
+import { useLocalCatalog } from "./local_catalog";
 
 test("first visit reloads once, isolates the page and shows the main interface", async ({ page, site }) => {
   let navigations = 0;
@@ -49,22 +50,28 @@ test("explains why it cannot start without cross-origin isolation", async ({ pag
   });
 });
 
-test("opens again offline with saved data and cached static files", async ({ page, site }) => {
+test("opens again offline with saved data and cached static files", async ({ page, site, localProxy }) => {
   await openApp(page, site);
-  await apiJson(page, "POST", "/api/e2e/library", { "materials/a/material.json": "saved" });
-  await apiJson(page, "PUT", "/api/e2e/large/cache?text=large");
-  const image = "/api/system/machine-registry/assets/build_plates/bed_cool.png";
-  expect(await api(page, "GET", image)).toMatchObject({ status: 200, headers: { "content-type": "image/png" } });
-  await page.waitForTimeout(500);
+  // The saved material makes the app look up the public material catalog: use an empty one on this machine.
+  const stopCatalog = await useLocalCatalog(page, localProxy);
+  try {
+    await apiJson(page, "POST", "/api/e2e/library", { "materials/a/material.json": "saved" });
+    await apiJson(page, "PUT", "/api/e2e/large/cache?text=large");
+    const image = "/api/system/machine-registry/assets/build_plates/bed_cool.png";
+    expect(await api(page, "GET", image)).toMatchObject({ status: 200, headers: { "content-type": "image/png" } });
+    await page.waitForTimeout(500);
 
-  await site.stop();
-  await page.reload();
-  await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
-  expect((await api(page, "GET", image)).status).toBe(200);
-  expect((await api(page, "GET", registryPath(E2E_DIST))).status).toBe(200);
-  expect(await apiJson(page, "GET", "/api/e2e/library?path=materials/a/material.json")).toEqual({ text: "saved" });
-  expect(await apiJson(page, "GET", "/api/e2e/large/cache")).toEqual({ text: "large" });
-  await site.start();
+    await site.stop();
+    await page.reload();
+    await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+    expect((await api(page, "GET", image)).status).toBe(200);
+    expect((await api(page, "GET", registryPath(E2E_DIST))).status).toBe(200);
+    expect(await apiJson(page, "GET", "/api/e2e/library?path=materials/a/material.json")).toEqual({ text: "saved" });
+    expect(await apiJson(page, "GET", "/api/e2e/large/cache")).toEqual({ text: "large" });
+    await site.start();
+  } finally {
+    await stopCatalog();
+  }
 });
 
 test("unknown API, data and image paths never return the page", async ({ page, site }) => {

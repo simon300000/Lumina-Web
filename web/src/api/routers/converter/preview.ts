@@ -3,14 +3,22 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // All endpoints of preview.py. Differences:
-// - Steps that need modules not in main answer 501 with the missing module: ImagePreprocessor
-//   (auto-detect-colors, crop), HeightmapLoader, editor_project_preview_params, the model-surface overlay, the
-//   keychain anchor worker, the material catalog worker and project resources.
+// - Steps that need modules not in main answer 501 with the missing module: HeightmapLoader,
+//   editor_project_preview_params, the model-surface overlay, the keychain anchor worker, the material catalog
+//   worker and project resources.
 // - Publication is async (file writes); a request cancelled while it publishes waits for it and then rolls
 //   the session back, as the original does. Cancelling during the compute task deletes the inputs.
 // - Layer images are encoded in a compute task instead of a thread pool.
 // - The preview cache memory profile log, bind_session_id and the pickle cache path are not used.
 import { MaterialArchiveUnavailableError } from "../../../core/errors";
+// Imports of /keychain-anchor and /upload-heightmap (legacysvg), kept apart to ease merges.
+import { KeychainPlacementError } from "../../../core/errors";
+import * as heightmapLoader from "../../../core/heightmap_loader";
+import { FileNotFoundError } from "../../../engine/errors";
+import { mean } from "../../../lib/np_reduce";
+import { pyFloatValue, pyInt, pyRound } from "../../../lib/py_builtins";
+import { loadOpenCV } from "../../../wasm/opencv";
+import { HeightmapUploadResponse } from "../../schemas/responses";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { sanitize, stripTempPrefix } from "../../../core/naming";
 import type { NdArray } from "../../../core/ndarray";
@@ -19,9 +27,10 @@ import { BedManager } from "../../../config/bed_manager";
 import { PrinterConfig } from "../../../config/printer_config";
 import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
 import { inspectSvgLargeFormatSupport } from "../../../core/vector_large_format";
+import { ImagePreprocessor } from "../../../core/image_preprocessor";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
-  EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, ValueError,
+  EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
 import { HTTPException } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
@@ -69,6 +78,7 @@ export const router = new APIRouter();
 const log = getLogger("api.routers.converter.preview");
 
 const PREVIEW_GENERATION_FAILED_DETAIL = "Preview generation failed. Re-run preview and try again.";
+const CROP_FAILED_DETAIL = "Image crop failed. Please retry or choose a different image.";
 export const AUTO_DETECT_COLORS_FAILED_DETAIL = "颜色分析失败，请重新上传图片，或手动设置颜色数后继续。";
 export const LARGE_FORMAT_SVG_PREVIEW_CACHE_MAX_BYTES_ENV = "LUMINA_LARGE_FORMAT_SVG_PREVIEW_CACHE_MAX_BYTES";
 const LAYER_IMAGES_PREVIEW_CACHE_UNAVAILABLE_DETAIL =
@@ -520,8 +530,24 @@ router.post("/auto-detect-colors", {
   response: AutoDetectColorsResponse,
 }, async ({ form }) => {
   const tempPath = await ensurePngTempfile(form.image);
+  let result: Awaited<ReturnType<typeof ImagePreprocessor.analyzeRecommendedColors>>;
   try {
-    throw notPorted("ImagePreprocessor.analyze_recommended_colors (core/image_preprocessor.py)");
+    result = await ImagePreprocessor.analyzeRecommendedColors(tempPath, form.target_width_mm);
+  } catch (error) {
+    if (
+      error instanceof ValueError || error instanceof PyTypeError || error instanceof OSError ||
+      error instanceof RuntimeError
+    ) {
+      log.warning("Auto-detect color count failed", {
+        event: "converter_auto_detect_colors_failed",
+        image_filename: form.image.name || "",
+        target_width_mm: form.target_width_mm,
+        error_type: error.name,
+        error_message: error.message,
+      });
+      throw new HTTPException(422, AUTO_DETECT_COLORS_FAILED_DETAIL);
+    }
+    throw error;
   } finally {
     await removeFile(tempPath).catch((error: unknown) => {
       log.warning("Failed to clean auto-detect temp file", {
@@ -532,6 +558,18 @@ router.post("/auto-detect-colors", {
       });
     });
   }
+  const { recommended = 48, max_safe: maxSafe = 64, unique_colors: uniqueColors = 0, complexity_score: score = 0 } =
+    result;
+  log.info("Auto-detected color count", {
+    event: "converter_auto_detect_colors_done",
+    image_filename: form.image.name || "",
+    target_width_mm: form.target_width_mm,
+    recommended,
+    max_safe: maxSafe,
+    unique_colors: uniqueColors,
+    complexity_score: score,
+  });
+  return { recommended, max_safe: maxSafe, unique_colors: uniqueColors, complexity_score: score };
 });
 
 router.post("/crop", {
@@ -545,11 +583,48 @@ router.post("/crop", {
   response: CropResponse,
 }, async ({ form }) => {
   let tempPath: string | null = null;
+  let croppedPath: string | null = null;
+  let registeredResult = false;
   try {
     tempPath = await ensurePngTempfile(form.image);
-    throw notPorted("ImagePreprocessor.get_image_dimensions and crop_image (core/image_preprocessor.py)");
+    try {
+      await ImagePreprocessor.getImageDimensions(tempPath);
+    } catch (error) {
+      if (error instanceof ValueError) throw new HTTPException(422, "Invalid image file");
+      throw error;
+    }
+    try {
+      croppedPath = await ImagePreprocessor.cropImage(tempPath, form.x, form.y, form.width, form.height);
+    } catch (error) {
+      if (error instanceof ValueError) throw new HTTPException(422, error.message);
+      throw error;
+    }
+    const [w, h] = await ImagePreprocessor.getImageDimensions(croppedPath);
+    let fileId: string;
+    try {
+      fileId = await fileRegistry.registerPath(crypto.randomUUID(), croppedPath, undefined, {
+        ttlSeconds: EPHEMERAL_PREVIEW_TTL_SECONDS,
+      });
+    } catch (error) {
+      if (
+        error instanceof OSError || error instanceof RuntimeError || error instanceof PyTypeError ||
+        error instanceof ValueError
+      ) {
+        log.error("Crop result registration failed", {
+          event: "converter_crop_registration_failed", error_type: error.name, error_message: error.message,
+        });
+        throw new HTTPException(500, CROP_FAILED_DETAIL);
+      }
+      throw error;
+    }
+    registeredResult = true;
+    return { status: "ok", message: "Image cropped successfully", cropped_url: `/api/files/${fileId}`, width: w, height: h };
   } finally {
-    await cleanupPreSessionTempPaths(tempPath);
+    if (registeredResult) {
+      if (tempPath !== croppedPath) await cleanupPreSessionTempPaths(tempPath);
+    } else {
+      await cleanupPreSessionTempPaths(tempPath, croppedPath);
+    }
   }
 });
 
@@ -1293,7 +1368,7 @@ router.get("/glb-status/{session_id}", {}, ({ path }) => {
   };
 });
 
-router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: KeychainAnchorResponse }, ({ body }) => {
+router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: KeychainAnchorResponse }, async ({ body }) => {
   const session = requireSession(sessionStore, body.session_id);
   const cache = session.preview_cache ?? null;
   if (cache === null || typeof cache !== "object" || Array.isArray(cache)) {
@@ -1302,8 +1377,34 @@ router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: Keychai
   const metadata = getPreviewCacheMetadata(cache);
   const isVector = metadata.modeling_mode === "vector";
   const field = isVector ? "keychain_vector_body" : "mask_solid";
-  if (getPreviewCacheFieldPath(cache, field) === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
-  throw notPorted("worker_keychain_anchor (api/workers/keychain.py)");
+  const path = getPreviewCacheFieldPath(cache, field);
+  if (path === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  let pixelScale = metadata.pixel_scale;
+  if (!pixelScale) {
+    if (!("target_width_mm" in metadata)) throw new KeyError("target_width_mm");
+    if (!("target_w" in metadata)) throw new KeyError("target_w");
+    pixelScale = pyFloatValue(metadata.target_width_mm) / Number(pyInt(metadata.target_w));
+  }
+  let vectorMmPerUnit: number | null = null;
+  if (isVector) {
+    if (!("keychain_vector_mm_per_unit" in metadata)) throw new KeyError("keychain_vector_mm_per_unit");
+    vectorMmPerUnit = pyFloatValue(metadata.keychain_vector_mm_per_unit);
+  }
+  try {
+    const [x, y] = await workerPool.submit("converter.keychain_anchor", {
+      path,
+      backingPath: getPreviewCacheFieldPath(cache, "backing_mask"),
+      pixelScale: pyFloatValue(pixelScale),
+      vectorMmPerUnit,
+      profile: { width: body.width, length: body.length, hole: body.hole, angle: body.angle },
+      preset: body.preset,
+    });
+    return { x, y };
+  } catch (error) {
+    if (error instanceof FileNotFoundError) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+    if (error instanceof KeychainPlacementError) throw toHttpException(error, "Keychain attachment");
+    throw error;
+  }
 });
 
 router.post("/vector-preview-renderer", {
@@ -1341,11 +1442,77 @@ router.post("/vector-preview-renderer", {
 
 router.post("/upload-heightmap", {
   form: { heightmap: t.file(), session_id: t.str(), max_relief_height: t.float().default(2.0) },
+  response: HeightmapUploadResponse,
 }, async ({ form }) => {
-  const sessionData = requireSession(sessionStore, form.session_id);
-  await requirePreviewCacheForHeightmap(sessionData);
+  const sessionId = form.session_id;
+  const maxReliefHeight = form.max_relief_height;
+  const sessionData = requireSession(sessionStore, sessionId);
+  const cache = await requirePreviewCacheForHeightmap(sessionData);
   const tempPath = await ensurePngTempfile(form.heightmap);
-  sessionStore.registerTempFile(form.session_id, tempPath);
-  throw notPorted("HeightmapLoader (core/heightmap_loader.py)");
+  sessionStore.registerTempFile(sessionId, tempPath);
+
+  // 4. Load and validate the heightmap.
+  const result = await heightmapLoader.loadAndValidate(tempPath);
+  if (!result.success) throw new HTTPException(422, result.error || "Invalid heightmap file");
+  const grayscale = result.grayscale!;
+  const originalSize = result.original_size!;
+  const thumbnail = result.thumbnail;
+  const warnings = [...result.warnings];
+
+  // 5. Aspect ratio against the matched image.
+  if (!("matched_rgb" in cache)) throw new KeyError("matched_rgb");
+  const matchedRgb = cache.matched_rgb as NdArray;
+  const [targetH, targetW] = matchedRgb.shape as [number, number];
+  const [hmW, hmH] = originalSize;
+  const arWarning = heightmapLoader.checkAspectRatio(hmW, hmH, targetW, targetH);
+  if (arWarning) warnings.push(arWarning);
+
+  // 6. Resize to the target size, 7. average height per palette colour.
+  const grayscaleResized = heightmapLoader.resizeToTarget(await loadOpenCV(), grayscale, targetW, targetH);
+  const baseThickness = PrinterConfig.LAYER_HEIGHT;
+  const maskSolid = (cache.mask_solid ?? null) as NdArray | null;
+  const heightMatrix = heightmapLoader.mapGrayscaleToHeight(grayscaleResized.data, maxReliefHeight, baseThickness);
+  const colorHeightMap: Record<string, number> = {};
+  const paletteData = ("color_palette" in cache ? cache.color_palette : []) as Record<string, any>[];
+  const rgb = matchedRgb.data as ArrayLike<number>;
+  const pixels = targetH * targetW;
+  for (const entry of paletteData) {
+    const [r, g, b] = Uint8Array.from(entry.color as number[]);
+    const hexKey = (entry.hex as string).replace(/^#+/, "").toLowerCase();
+    const selected: number[] = [];
+    for (let i = 0; i < pixels; i++) {
+      if (rgb[3 * i] !== r || rgb[3 * i + 1] !== g || rgb[3 * i + 2] !== b) continue;
+      if (maskSolid !== null && !maskSolid.data[i]) continue;
+      selected.push(heightMatrix[i]!);
+    }
+    if (selected.length === 0) {
+      colorHeightMap[hexKey] = baseThickness;
+      continue;
+    }
+    const height = mean(Float32Array.from(selected)) as number;
+    colorHeightMap[hexKey] = pyRound(height, 4);
+  }
+
+  // 8. Store the heightmap in the session.
+  sessionStore.put(sessionId, "heightmap_grayscale", grayscaleResized);
+  sessionStore.put(sessionId, "heightmap_original_size", originalSize);
+  sessionStore.put(sessionId, "heightmap_max_relief_height", maxReliefHeight);
+  sessionStore.put(sessionId, "heightmap_color_height_map", colorHeightMap);
+
+  // 9. Register the thumbnail.
+  let thumbnailUrl = "";
+  if (thumbnail !== null) {
+    const thumbBytes = await imageToPngBytes(thumbnail);
+    const thumbId = await fileRegistry.registerBytes(sessionId, thumbBytes, "heightmap_thumb.png");
+    thumbnailUrl = `/api/files/${thumbId}`;
+  }
+  return {
+    status: "ok",
+    message: "Heightmap uploaded and processed",
+    thumbnail_url: thumbnailUrl,
+    original_size: originalSize,
+    color_height_map: colorHeightMap,
+    warnings,
+  };
 });
 
