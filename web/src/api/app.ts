@@ -16,6 +16,7 @@ import { tryLock } from "../engine/db";
 import { fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { resourceLoadException, toHttpException } from "./errors";
 import { serveFile } from "./file_response";
+import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
 import { router as healthRouter } from "./routers/health";
 import { router as sessionRouter } from "./routers/session";
@@ -120,6 +121,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 
 /** Routers in upstream's order. Routes are matched from top to bottom. */
 const ROUTERS: APIRouter[] = [
+  converterRouter,
   healthRouter,
   sessionRouter,
   vectorizerRouter,
