@@ -3,17 +3,16 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The LUT data comes from load_lut (lut_loader), which is passed in because LUT files are read
-// asynchronously. Not ported yet, and these throw NotImplementedError: SVG input (svg_rasterizer) and
-// predictive matching (it needs predictive_lut of lutcore).
+// asynchronously. SVG input is rasterized from the bytes of the file (svg_rasterizer).
 
 import { getLogger } from "../api/structured_logging";
 import { PrinterConfig } from "../config/printer_config";
 import { HueAwareColorMatcher } from "./color_matching_hue_aware";
-import { NotImplementedError, ValueError } from "../engine/errors";
+import { ValueError } from "../engine/errors";
 import type { KDTree } from "../lib/kdtree";
 import type { NpyArray } from "../lib/npy";
 import { openImageAsync } from "../lib/pillow_open";
-import type { Image } from "../lib/pillow_image";
+import { Image } from "../lib/pillow_image";
 import { unique } from "../lib/np_sort";
 import type { ImageArray } from "../lib/types";
 import type { OpenCV } from "../wasm/opencv";
@@ -23,6 +22,7 @@ import { applyAutoDynamicRange, computeTargetLRange } from "./pipeline/processin
 import { quantizeColors } from "./pipeline/processing_ops/kmeans_quantizer";
 import { type LutColors, mapPixelsToLut, matchColorsToDb } from "./pipeline/processing_ops/lut_color_matcher";
 import { applyMedianFilter } from "./pipeline/processing_ops/median_filter";
+import { rasterizeSvg } from "./pipeline/processing_ops/svg_rasterizer";
 import { type LoadLutOptions, loadLut } from "./pipeline/processing_ops/lut_loader";
 import { SOURCE_KIND_PACKAGE, SOURCE_KIND_STAGE_MODEL } from "./native_reference";
 import {
@@ -230,7 +230,19 @@ export class LuminaImageProcessor {
     smoothSigma: number,
   ): Promise<{ image: Image; targetW: number; targetH: number; pixelScale: number; blurKernel: number; smoothSigma: number }> {
     if (file.filename.toLowerCase().endsWith(".svg")) {
-      throw new NotImplementedError("SVG input needs svg_rasterizer, which is not ported yet");
+      const svgPixelsPerMm = modelingMode === "high-fidelity" ? this.svg_pixels_per_mm : SVG_PIXELS_PER_MM_DEFAULT;
+      log.debug("SVG input detected", { event: "svg_input_detected", pixels_per_mm: svgPixelsPerMm, mode: modelingMode });
+      const image = Image.fromArray(
+        await rasterizeSvg(file.filename, targetWidthMm, svgPixelsPerMm, { svgBytes: file.bytes }),
+      );
+      log.debug("SVG filters disabled", { event: "svg_filters_disabled", blur_kernel: 0, smooth_sigma: 0 });
+      const targetW = image.width;
+      const targetH = image.height;
+      // The rasterizer alpha-crops canvas margins; the cropped width maps to the requested width.
+      const pixelScale = targetWidthMm / Math.max(1, targetW);
+      return {
+        image: image.resize(targetW, targetH, "NEAREST"), targetW, targetH, pixelScale, blurKernel: 0, smoothSigma: 0,
+      };
     }
     // Upstream opens a temporary file whose suffix is os.path.splitext(filename)[1] or ".tmp"
     // (api/file_bridge.py:200), so Pillow tries the plugin of that extension first. Its process registers HEIF.

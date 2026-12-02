@@ -44,6 +44,8 @@ Each component keeps its own license files. Notices for the original application
 | [libde265](https://github.com/strukturag/libde265) | 1.1.3 (release archive, SHA-256 in build.sh; not changed) | HEVC decoding in `heif.wasm` | LGPL-3.0 for the library ([text](native/wasm/heif/licenses/libde265-COPYING.txt)); rebuilt and relinked in the same way |
 | [pillow-heif](https://github.com/bigcat88/pillow_heif) | 1.9.0 (PyPI source archive, SHA-256 `8a13d151…da803ea4c`) | File reading steps and metadata, rewritten in `native/wasm/heif/binding.cpp` and `web/src/wasm/heif.ts`. Its wheel also has the GPL-2.0 x265 encoder, which is not used here. | BSD-3-Clause ([text](native/wasm/heif/licenses/pillow-heif-BSD-3-Clause.txt)) |
 | [colormath](https://github.com/gtaylor/python-colormath) | 3.0.0 (reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | sRGB/Lab conversion and CIEDE2000 ported to TypeScript in `web/src/lib/color_diff.ts` | BSD-3-Clause ([text](web/src/lib/licenses/colormath.txt), copied from `colormath-3.0.0.dist-info/licenses/LICENSE.txt` of that wheel) |
+| [GDAL](https://github.com/OSGeo/gdal) | 3.12.2 (source files read from the release tag; they are listed in the header of `web/src/lib/rasterio_features.ts`) | `GDALPolygonize` (the edge tracing of `polygonize_polygonizer`), `GDALRasterizeGeometries` with ALL_TOUCHED (`llrasterize`), the affine part of `GDALGenImgProjTransform` and `OGRLineString::isClockwise`, ported to TypeScript in `web/src/lib/rasterio_features.ts` | MIT ([text](web/src/lib/licenses/gdal.txt), the project's own LICENSE.TXT). Copyright (c) 2000-2020 Frank Warmerdam and others, 2009-2020 Even Rouault |
+| [rasterio](https://github.com/rasterio/rasterio) | 1.5.2 (the behaviour of `rasterio.features.shapes` and `rasterize`; reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | the two functions as called by `vector_glb_preview.py` and `s11_glb_preview.py`, ported to TypeScript in `web/src/lib/rasterio_features.ts` | BSD-3-Clause ([text](web/src/lib/licenses/rasterio.txt)). Copyright (c) 2013-2021 Mapbox |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 23.1.3, the copy in Emscripten 7.0.1 | Insertion and rehashing of `__hash_table`, adapted in [this patch](native/wasm/geos/patches/0001-64-bit-node-order.patch) to `geos.wasm` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
 | [FreeType](https://freetype.org) | 2.14.3 (release archive, SHA-256 in build.sh; module list reduced by [this patch](native/wasm/imagecodec/patches/freetype-modules.patch)) | Text drawing in `imagecodec.wasm`. Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved. | FTL ([text](native/wasm/imagecodec/licenses/freetype-FTL.txt)) |
 | [Little CMS](https://github.com/mm2/Little-CMS) | 2.19.1 (release archive, SHA-256 in build.sh) | LAB to sRGB conversion in `imagecodec.wasm` | MIT ([text](native/wasm/imagecodec/licenses/lcms2.txt)) |
@@ -98,6 +100,29 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
   `web/licenses/third_party/earcut.hpp/LICENSE`).
 - **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
   code. License text: `web/src/lib/LICENSE.trimesh`.
+- **svgelements 1.9.6** (https://github.com/meerk40t/svgelements) — MIT, Copyright (c) 2019 meerk40t. The files in
+  `web/src/lib/svgelements/`, except `scipy.ts`, are a TypeScript port of the parts that Lumina uses. License text:
+  `web/src/lib/svgelements/LICENSE.svgelements`.
+- **SciPy 1.18.1** (https://github.com/scipy/scipy) and **xsf** (commit `f7b85f505a94fd398024478d2e747b01dd2d7a6d`,
+  https://github.com/scipy/xsf) — BSD-3-Clause. `web/src/lib/svgelements/scipy.ts` is a TypeScript port of
+  `quad` (the C translation of QUADPACK) and `ellipeinc` (from the Cephes Math Library). License texts:
+  `web/src/lib/svgelements/LICENSE.scipy`.
+
+### XML
+
+- **libexpat 2.9.0** (`third_party/expat`, tag `R_2_9_0`, commit `a76b1174c1ea52abb639a4c69d52b630a8a106a2`,
+  https://github.com/libexpat/libexpat) — MIT, see `third_party/expat/COPYING` (copied unchanged to
+  `native/wasm/expat/licenses/expat-COPYING.txt` for the license page). Built without changes into `expat.wasm` by
+  `native/wasm/expat/build.sh`.
+- **CPython 3.12.16** (https://github.com/python/cpython, tag `v3.12.16`) — PSF-2.0, Copyright (c) 2001 Python
+  Software Foundation; All Rights Reserved. `_elementtree.c`: Copyright (c) 1999-2009 by Secret Labs AB and
+  Fredrik Lundh. `ElementTree.py` and `ElementPath.py`: Copyright (c) 1999-2009 by Fredrik Lundh. License text:
+  `native/wasm/expat/LICENSE.cpython`, with the notices of the two Python files. `native/wasm/expat/binding.c` and
+  `web/src/lib/element_tree.ts` are ported from `Modules/_elementtree.c`, `Modules/pyexpat.c`,
+  `Lib/xml/etree/ElementTree.py` and `Lib/xml/etree/ElementPath.py`. Changes: the handlers write operations for
+  JavaScript instead of creating Python objects, and the tree code is rewritten in TypeScript without recursion,
+  only for the functions that upstream uses. `native/wasm/expat/python_codecs.h` is a table generated from
+  Python's codecs.
 
 ## License page
 

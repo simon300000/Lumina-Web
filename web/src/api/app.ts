@@ -23,6 +23,7 @@ import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
 import { router as feedbackRouter } from "./routers/feedback";
 import { router as healthRouter } from "./routers/health";
+import { router as lutRouter } from "./routers/lut";
 import { router as lutRegistryRouter } from "./routers/lut_registry";
 import { router as materialSyncRouter } from "./routers/material_sync";
 import { router as resourceActivityRouter } from "./routers/resource_activity";
@@ -140,6 +141,7 @@ const ROUTERS: APIRouter[] = [
   converterRouter,
   feedbackRouter,
   healthRouter,
+  lutRouter,
   lutRegistryRouter,
   resourcesRouter,
   contributionsRouter,

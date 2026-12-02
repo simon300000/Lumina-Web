@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_s03_overrides.py",
+ "source": "Upstream ec3df716 results for synthetic input (fixed seed) and fixture LUTs",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 6350,
+   "sha256": "07dbd593bcfcaba6d25705e83fee1ad8c6765e7388a80a584b21225815e0ff0c"
+  },
+  "cases.json": {
+   "bytes": 44706,
+   "sha256": "1eb17a426dbc9ba2a63e57111e4e2d6426a2255a9a08430161a441fec61f0a3e"
+  }
+ }
+}

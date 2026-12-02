@@ -12,8 +12,8 @@
 //   settings.
 // - hifi_max8_hue (hue matching) was moved to the compared cases once lutcore's hue matcher was in main.
 // - Not tested here: hifi_model_package needs the real predictive runtime, which the saved LUT data does not
-//   hold; s02_run.test.ts and p03_run.test.ts compare it with the LUT file. hifi_svg_shapes needs
-//   svg_rasterizer and must throw NotImplementedError until it is ported; hifi_large is not in Git.
+//   hold; s02_run.test.ts and p03_run.test.ts compare it with the LUT file. hifi_large is not in Git.
+// - hifi_svg_shapes (SVG input, svg_rasterizer) was moved to the compared cases once svg_rasterizer was ported.
 // Reference data must not be changed to make a test pass.
 import { readFileSync } from "node:fs";
 import { describe, expect, test, vi } from "vitest";
@@ -32,7 +32,6 @@ vi.mock("../../src/core/pipeline/processing_ops/bilateral_filter.ts", async (imp
     },
   };
 });
-import { NotImplementedError } from "../../src/engine/errors.ts";
 import { KDTree } from "../../src/lib/kdtree.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import { initImageCodec } from "../../src/lib/pillow_open.ts";
@@ -49,9 +48,8 @@ const PORTED = [
   "hifi_bw_outline_loop", "hifi_cmyw4_alpha_single", "hifi_cmyw6_photo", "hifi_ext5_alpha",
   "hifi_fully_transparent", "hifi_keyed_no_cleanup", "hifi_max8_hue", "hifi_merged_constrained",
   "hifi_rybw4_photo", "hifi_rybw6_dynamic_range", "pixel_bw_single", "pixel_cmyw4_remap", "pixel_ext5_one_pixel",
-  "pixel_max8_coating", "pixel_rybw4", "pixel_rybw6_photo",
+  "pixel_max8_coating", "pixel_rybw4", "pixel_rybw6_photo", "hifi_svg_shapes",
 ];
-const NOT_PORTED = ["hifi_svg_shapes"];
 
 function processor(name: string): LuminaImageProcessor {
   const c = lutData[name];
@@ -132,11 +130,4 @@ describe("the saved steps of the raster cases", () => {
     }
   });
 
-  test.each(NOT_PORTED)("%s is not ported yet", async (name) => {
-    const args = lutData[name].process_image;
-    const image = { bytes: new Uint8Array(readFileSync(new URL(args.image_path, fixtures))), filename: args.image_path };
-    const call = async () => processor(name).processImage(image, args.target_width_mm, args.modeling_mode,
-      args.quantize_colors, args.blur_kernel, args.smooth_sigma);
-    await expect(call()).rejects.toThrow(NotImplementedError);
-  });
 });

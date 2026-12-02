@@ -7,7 +7,7 @@
 // debug_data, quantized_image, lut_match_info). The aliases are the same arrays, as np.asarray gives them.
 // preview_rgba of P04 run after this P03 is compared too.
 // - The processor is made with LuminaImageProcessor.create from the LUT files of tests/fixtures/common/luts.
-// - hifi_large is not in Git. Known difference: hifi_svg_shapes (svg_rasterizer is not ported).
+// - hifi_large is not in Git. No known differences.
 // Reference data must not be changed to make a test pass.
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
@@ -32,7 +32,7 @@ const CASES = [
   "pixel_bw_single", "pixel_cmyw4_remap", "pixel_ext5_one_pixel", "pixel_max8_coating", "pixel_rybw4",
   "pixel_rybw6_photo",
 ];
-const KNOWN = ["hifi_svg_shapes"];
+const KNOWN: string[] = [];
 
 // Storage paths have two parts: common/luts/x is stored as luts/x.
 const dir = new URL("common/luts/", fixtures);
@@ -118,7 +118,7 @@ describe("P03 against the saved preview steps", () => {
   test("only the known cases differ, because those parts are not ported", { timeout: 600_000 }, async () => {
     const errors = await Promise.all(CASES.map(outcome));
     expect(CASES.filter((_, i) => errors[i] !== null)).toEqual(KNOWN);
-    expect(errors[CASES.indexOf("hifi_svg_shapes")]).toBeInstanceOf(NotPortedError);  });
+  });
 });
 
 describe("branches that are not ported", () => {

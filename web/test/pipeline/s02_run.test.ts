@@ -16,13 +16,11 @@ import { PyFloat } from "../../src/lib/python_json.ts";
 const fixtures = new URL("../../../tests/fixtures/", import.meta.url);
 const names = readdirSync(new URL("raster/", fixtures)).filter((f) => f.endsWith(".npz")).map((f) => f.slice(0, -4));
 /** Cases that need ports outside S02: they must fail as listed, and every other case must pass. */
-const KNOWN_DIFFERENCES: Record<string, RegExp> = {
-  hifi_svg_shapes: /^\[ERROR\] Image processing failed: .*(SVG|svg)/,
-};
+const KNOWN_DIFFERENCES: Record<string, RegExp> = {};
 
 beforeAll(async () => {
   await initImageCodec();
-  for (const [from, to] of [["common/luts/", "luts"], ["common/images/", "images"]]) {
+  for (const [from, to] of [["common/luts/", "luts"], ["common/images/", "images"], ["common/svg/", "svg"]]) {
     const dir = new URL(from, fixtures);
     for (const file of readdirSync(dir)) {
       const writer = await openFileWriter(`${to}/${file}`);

@@ -15,10 +15,10 @@ import { resetEnv, setEnv } from "../src/api/environ";
 import {
   ConnectError, type HttpxRequest, type HttpxResponse, ResponseTooLarge, TimeoutException, request,
 } from "../src/api/httpx";
-import { materialContentHashFromFileRecords } from "../src/api/routers/e2e_community";
 import { ContributionConnection, ContributionError, connection } from "../src/api/services/resource_contribution";
 import { type Bytes, PreparedContribution } from "../src/core/resource_contribution";
 import { setResourceContributionDeps } from "../src/core/resource_contribution_deps";
+import { materialContentHashFromFileRecords } from "../src/core/single_stage/material_package";
 import type { EngineRequest } from "../src/engine/http";
 import { COMMUNITY_PATH, CommunityServer } from "./mocks/community_server";
 
