@@ -13,7 +13,6 @@ import { REPO_DIR, expect, openApp, test, type Page } from "./fixtures";
 
 /** Routes whose error prompt is expected for now, and who ports them. */
 const NOT_PORTED = [
-  "/api/extractor/gradient-card-materials", // extractor, scheduled by main
   "core/projects/dependencies is not connected", // POST /api/lut/project-source
 ];
 
@@ -47,7 +46,6 @@ test("an image goes from upload to a downloaded 3MF by clicking", async ({ page,
     .setInputFiles(join(REPO_DIR, "tests/fixtures/common/images/pixel_art.png"));
   const crop = page.getByRole("dialog", { name: "裁切与旋转" });
   await expect(crop.getByText("原图: 16 × 16 像素")).toBeVisible();
-  await dismissErrors(page);
   await crop.getByRole("button", { name: "应用更改" }).click();
   await expect(crop).toBeHidden();
   await expect(page.getByRole("img", { name: "预览图片" })).toBeVisible();
