@@ -1031,3 +1031,31 @@ export async function workerLayerImages(payload: LayerImagesPayload): Promise<{ 
   }
   return { paths, missing: false };
 }
+
+// ---------------------------------------------------------------- worker_prepare_material_catalog
+
+export interface PrepareMaterialCatalogPayload {
+  names: string[];
+  backing_index: number;
+  layer_height_mm: number;
+  min_layers: number;
+  max_layers: number;
+  materials_dir: string | null;
+}
+
+/**
+ * `worker_prepare_material_catalog()`: build or load the image-independent dynamic candidate catalog that preview
+ * consumes. Returns whether it was already cached. The context lets the candidate runtimes use helper Workers.
+ */
+export async function workerPrepareMaterialCatalog(
+  payload: PrepareMaterialCatalogPayload, context?: TaskContext,
+): Promise<boolean> {
+  const { DynamicMaterialSolveConfig, prepareDynamicMaterialCatalog } = await import("../../core/material_dynamic_solver");
+  const { loadMultipleMaterials } = await import("../../core/material_lut_synthesis");
+  const materials = await loadMultipleMaterials(payload.names, { materialsDir: payload.materials_dir });
+  const catalog = await prepareDynamicMaterialCatalog(
+    await loadOpenCV(), materials, payload.backing_index, payload.layer_height_mm, "white",
+    new DynamicMaterialSolveConfig(payload.min_layers, payload.max_layers, 0.0), { context },
+  );
+  return catalog.cache_hit;
+}

@@ -3,12 +3,11 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // All endpoints of preview.py. Differences:
-// - Steps that need modules not in main answer 501 with the missing module: the material catalog worker.
 // - Publication is async (file writes); a request cancelled while it publishes waits for it and then rolls
 //   the session back, as the original does. Cancelling during the compute task deletes the inputs.
 // - Layer images are encoded in a compute task instead of a thread pool.
 // - The preview cache memory profile log, bind_session_id and the pickle cache path are not used.
-import { MaterialArchiveUnavailableError } from "../../../core/errors";
+import { CoreError, MaterialArchiveUnavailableError } from "../../../core/errors";
 // Imports of /keychain-anchor and /upload-heightmap (legacysvg), kept apart to ease merges.
 import { KeychainPlacementError } from "../../../core/errors";
 import * as heightmapLoader from "../../../core/heightmap_loader";
@@ -460,10 +459,25 @@ router.post("/prepare-material-catalog", {
     throw new HTTPException(422, "Select materials and an ordered dynamic layer range.");
   }
   validateUniqueDynamicMaterialSelection(names);
-  resolveMaterialBackingIndex(names, form.material_backing_material_index);
+  const backing = resolveMaterialBackingIndex(names, form.material_backing_material_index);
   const resources = await stageProjectResources(null, form.project_materials, names);
   try {
-    throw notPorted("The dynamic material catalog (core/material_dynamic_solver.prepare_dynamic_material_catalog)");
+    // No abort signal: upstream shields the job and waits for it when the request is cancelled, because the
+    // worker may still be reading the staged material archive.
+    return {
+      cached: await workerPool.submit("converter.prepare_material_catalog", {
+        names, backing_index: backing, layer_height_mm: form.material_layer_height_mm,
+        min_layers: form.material_min_layer_count, max_layers: form.material_max_layer_count,
+        materials_dir: resources ? resources.materials_dir : null,
+      }),
+    };
+  } catch (error) {
+    if (error instanceof FileNotFoundError) throw new HTTPException(404, "Selected material archive was not found.");
+    if (error instanceof ValueError) throw new HTTPException(422, error.message);
+    if (error instanceof CoreError || error instanceof OSError || error instanceof RuntimeError) {
+      handleCoreError(error, "Material catalog preparation");
+    }
+    throw error;
   } finally {
     await discardProjectResources(resources);
   }
