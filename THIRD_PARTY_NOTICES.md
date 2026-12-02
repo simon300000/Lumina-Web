@@ -83,6 +83,8 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
   `web/src/wasm/geos.ts` follow its code. License text: `native/wasm/geos/LICENSE.shapely`.
 - **earcut.hpp 3.2.3** (`third_party/earcut.hpp`, commit `c68c8835ccff2b7532d31d8fa8dfcf398f629498`,
   https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
+- **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
+  code. License text: `web/src/lib/LICENSE.trimesh`.
 
 ## NumPy licenses
 
