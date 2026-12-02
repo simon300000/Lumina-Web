@@ -42,6 +42,11 @@
 // tests/fixtures/vector_analysis_palette/ (tools/oracle/gen_vector_analysis_palette.py) use the same rules, with
 // a .json or .npz LUT whose palette replaces slot_names, preview_colors and the slots and preview of color_conf.
 //
+// Colour replacements (added 2026-12-02, before their reference and implementation): the cases of
+// tests/fixtures/vector_analysis_replacements/ (tools/oracle/gen_vector_analysis_replacements.py) use the same
+// rules, with the recorded replacement input (a {hex: hex} map or API records). The static LUT palette only;
+// dynamic material projection stays not ported.
+//
 // Features that are not on the default path (hue_weight > 0, hole compensation, colour replacements,
 // material archives) are not covered here; until they are ported they must raise, not be skipped.
 import { existsSync, readFileSync } from "node:fs";
