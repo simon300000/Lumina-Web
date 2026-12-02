@@ -134,7 +134,8 @@ describe("memory", () => {
     if (process.env.VECTORIZER_REPORT) report({ width, height, channels, params, peak, estimate });
     expect(estimate).toBeGreaterThanOrEqual(peak);
     expect(estimate).toBeLessThanOrEqual(peak * 1.25 + 2 ** 24);
-  }, TIMEOUT);
+    // 4000 x 3000 at full size with 256 colors took 98 s with a load average of 62, and longer on a busier computer.
+  }, 4 * TIMEOUT);
 
   test("the largest settings fit in 4 GiB, and the number of colors does not matter", () => {
     const image = { width: 10000, height: 10000, channels: 4 };
