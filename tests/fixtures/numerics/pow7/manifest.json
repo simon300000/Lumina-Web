@@ -1,0 +1,15 @@
+{
+ "generator": "gen_numerics_pow7.py",
+ "source": "synthetic, and the rows of tests/fixtures/numerics/{color,color_branches}",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 688,
+   "sha256": "b435a6636d3e1a90b5ba58c3b3bc4b4f3b840c23df949f04e2cc966f63ded785"
+  },
+  "cases.npz": {
+   "bytes": 1290701,
+   "sha256": "ab27a3ad798035d84ee0b15a9111d3271ed2f226ab4be2dde0f19981cae24f77"
+  }
+ }
+}
