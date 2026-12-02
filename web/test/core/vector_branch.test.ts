@@ -31,7 +31,9 @@
 //   Not compared: the bytes of thumbnails (the cover is rendered by resvg in the Web), the GLB, and times. The time
 //   in generated file names (`_YYYYMMDD_HHMMSS`, for example in source_file of model_settings.config) is replaced
 //   by `_<timestamp>` on both sides. (Added after the first generation, whose summary had no mesh objects because
-//   of a bug in the generator, and before any Web result existed.)
+//   of a bug in the generator, and before any Web result existed.) `UUID` attributes of build items and
+//   components are random for each file and are not compared (added after the second generation, also before any
+//   Web result).
 import { describe, it } from "vitest";
 
 describe("vector branch", () => {
