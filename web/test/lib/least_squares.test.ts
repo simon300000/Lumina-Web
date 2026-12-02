@@ -88,13 +88,16 @@ const UB: Pair = [1, 200];
 const SIX = ['card_e0.2_k60.0_n0.02', 'card_e0.5_k60.0_n0.002', 'card_e0.5_k60.0_n0.02', 'card_e0.9_k60.0_n0.02',
   'same_thickness', 'transparent'];
 
-// Added after the first run (main's decision, following the project's convention for differences that
-// wait for the user). Limits, references and the lists of stable and unstable cases are unchanged. The
-// rows and cases below did not meet the rules in the first run (build/lsq_first of the author) and still
-// do not. They are skipped as "unresolved:", which is neither accepted nor passed: only the user can accept
-// them. Separate tests require that exactly these rows and cases differ.
-const UNRESOLVED_ROWS: Record<string, number[]> = { select_step: [418, 505, 664, 763] };
-const UNRESOLVED_CASES: Record<string, string> = {
+// Known differences, accepted by the user (2026-12-02). Limits, references and the lists of stable and
+// unstable cases are unchanged. The rows and cases below did not meet the rules in the first run
+// (build/lsq_first of the author) and still do not. They are skipped as "known differences:", which is not
+// a pass. Separate tests require that exactly these rows and cases differ, and that x stays within the
+// largest differences seen in the gradient card fits (E 0.00343, k 2.6e-4).
+// Cause: the last bits of exp differ from the macOS math library, and the original SVD and dot products
+// come from Apple's closed-source Accelerate. Effect on the product: see "known differences: effect" in
+// web/test/core/single_stage/gradient_fit.test.ts.
+const KNOWN_ROWS: Record<string, number[]> = { select_step: [418, 505, 664, 763] };
+const KNOWN_CASES: Record<string, string> = {
   'card_e0.2_k0.2_n0.02': 'x',
   'card_e0.2_k1.0_n0.002': 'status, message',
   'card_e0.2_k4.0_n0.02': 'status, message (a stable case)',
@@ -178,7 +181,7 @@ class Comparison {
 
 /** Runs every row of a table, also after failures. */
 function everyRow(name: string, call: (row: Row, c: Comparison, at: string, index: number) => void): void {
-  const listed = UNRESOLVED_ROWS[name] ?? [];
+  const listed = KNOWN_ROWS[name] ?? [];
   it(name, () => {
     const rows = table(name);
     const c = new Comparison(name);
@@ -198,12 +201,12 @@ function everyRow(name: string, call: (row: Row, c: Comparison, at: string, inde
       }
       c.rows++;
     });
-    if (unresolved.length) report.steps[`${name} unresolved`] = unresolved;
+    if (unresolved.length) report.steps[`${name} known differences`] = unresolved;
     c.done(rows.length);
   });
   if (listed.length) {
-    it.skip.each(listed)(`unresolved: ${name} row %i`, () => {});
-    it(`${name}: the rows that differ are exactly the unresolved ones`, () => expect(differingRows[name]).toEqual(listed));
+    it.skip.each(listed)(`known differences: ${name} row %i`, () => {});
+    it(`${name}: the rows that differ are exactly the known differences`, () => expect(differingRows[name]).toEqual(listed));
   }
 }
 
@@ -434,15 +437,20 @@ describe('complete fits', () => {
   });
 
   const all = saved.cases.map((c: any) => [stable.includes(c.name) ? 'stable' : 'unstable', c.name, c] as const) as [string, string, any][];
-  it.each(all.filter(([, name]) => !(name in UNRESOLVED_CASES)))('%s: %s', (group, name, reference) => {
+  it.each(all.filter(([, name]) => !(name in KNOWN_CASES)))('%s: %s', (group, name, reference) => {
     expect(completeFit(group, name, reference)).toEqual([]);
   });
-  it.skip.each(all.filter(([, name]) => name in UNRESOLVED_CASES).map(([g, n]) => [g, n, UNRESOLVED_CASES[n]]))(
-    'unresolved: %s: %s (%s)', () => {});
-  it('the cases that differ are exactly the unresolved ones (the others are checked above)', () => {
-    const listed = all.filter(([, name]) => name in UNRESOLVED_CASES);
-    expect(listed.length).toBe(Object.keys(UNRESOLVED_CASES).length);
+  it.skip.each(all.filter(([, name]) => name in KNOWN_CASES).map(([g, n]) => [g, n, KNOWN_CASES[n]]))(
+    'known differences: %s: %s (%s)', () => {});
+  it('the cases that differ are exactly the known differences (the others are checked above)', () => {
+    const listed = all.filter(([, name]) => name in KNOWN_CASES);
+    expect(listed.length).toBe(Object.keys(KNOWN_CASES).length);
     expect(listed.filter(([group, name, reference]) => completeFit(group, name, reference).length === 0).map(([, n]) => n)).toEqual([]);
+    const beyond = listed.map(([, name]) => name).filter((name) => {
+      const { port, reference } = report.cases[name].x;
+      return !(Math.abs(port[0] - reference[0]) <= 0.00343 && Math.abs(port[1] - reference[1]) <= 2.6e-4);
+    });
+    expect(beyond).toEqual([]);
   });
 });
 
