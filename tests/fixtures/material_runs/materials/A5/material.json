@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.1",
+  "kind": "lumina_stage_a_material",
+  "verification_runs": [
+    {
+      "captured_at": "not a date",
+      "params": {
+        "white_C0": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "image_source": "raw"
+      }
+    },
+    {
+      "params": {
+        "white_C0": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "image_source": "raw"
+      }
+    },
+    {
+      "captured_at": "2026-03-04T05:00:00+00:00",
+      "params": {
+        "white_C0": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "image_source": "raw"
+      }
+    },
+    {
+      "captured_at": "2026-03-04T05:00:00+00:00",
+      "params": {
+        "white_C0": [
+          "0.83",
+          0.85,
+          true
+        ]
+      },
+      "source": {
+        "image_source": "raw"
+      }
+    },
+    {
+      "captured_at": "2026-03-04T05:00:00+00:00",
+      "params": {
+        "white_C0": [
+          null,
+          0.85,
+          0.8
+        ]
+      },
+      "source": {
+        "image_source": "raw"
+      }
+    },
+    {
+      "captured_at": "2026-03-04T05:00:00+00:00",
+      "params": {
+        "white_C0": [
+          "x",
+          0.85,
+          0.8
+        ]
+      },
+      "source": {
+        "image_source": "raw"
+      }
+    },
+    {
+      "captured_at": "2026-03-04T05:00:00+00:00",
+      "params": [
+        0.5
+      ],
+      "source": {
+        "image_source": "raw"
+      }
+    },
+    {
+      "captured_at": "2026-03-04T05:00:00+00:00",
+      "params": {
+        "white_C0": [
+          0.81,
+          0.82,
+          0.83
+        ]
+      },
+      "source": {
+        "image_source": 5
+      }
+    },
+    {
+      "captured_at": "2026-W10-3T05:00",
+      "params": {
+        "white_C0": [
+          0.79,
+          0.8,
+          0.81
+        ]
+      },
+      "source": [
+        "raw"
+      ]
+    },
+    "not a run",
+    {
+      "captured_at": "  2026-03-04T05:00:00Z  ",
+      "params": {
+        "white_C0": [
+          0.88,
+          0.8,
+          0.81
+        ]
+      },
+      "source": {
+        "image_source": "raw"
+      }
+    }
+  ]
+}

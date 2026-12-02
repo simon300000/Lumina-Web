@@ -21,7 +21,6 @@ import { type SystemPorts, setSystemPorts, systemPorts } from "../src/api/system
 import { setLogSink } from "../src/api/structured_logging";
 import { contributionDeps } from "../src/core/resource_contribution_deps";
 import { resolveMachineRegistryRoot, setMachineRegistrySource } from "../src/core/machine_registry";
-import { NotImplementedError } from "../src/engine/errors";
 import type { EngineRequest, FormEntry } from "../src/engine/http";
 import { changeUserFiles, listUserFiles } from "../src/engine/user_files";
 import { pyJsonDumps, pyJsonLoads } from "../src/lib/python_json";
@@ -59,14 +58,16 @@ beforeAll(async () => {
 afterAll(() => setLogSink(() => undefined));
 
 describe("wirePorts()", () => {
-  it("connects everything main implements; preview_resources and measuredGradientPreview still fail clearly", () => {
+  it("connects everything main implements, including the real preview_resources", async () => {
     for (const name of ["listPrinterProfiles", "supportedSlicers", "defaultSlicerId", "loadMachineRegistry",
       "machineRegistryAssetExists", "resolveInstalledBedModel", "templates", "heightmapLoadAndValidate",
       "prepareBrowserPreview"] as const) {
       expect(systemPorts()[name], name).toBeDefined();
     }
+    // converterapi connects the three functions of `api/preview_resources` directly: the port members are the real ones.
+    const preview = await import("../src/api/preview_resources");
     for (const name of ["validatePreviewContext", "registerPreviewResourceUpload", "registerPreviewForArtifact"] as const) {
-      expect(() => systemPorts()[name], name).toThrow(NotImplementedError);
+      expect(systemPorts()[name], name).toBe(preview[name]);
     }
     expect(typeof contributionDeps.getLutPath).toBe("function");
     for (const name of ["getAllLutFiles", "parseLut", "filamentDisplay", "lutBoardPreview", "resolveSavedMaterialDir",
@@ -75,7 +76,7 @@ describe("wirePorts()", () => {
       "readInstalledLutIndex", "safeIndexInstalledPath", "registryUrl", "isStaticCatalog", "snapshotActivity"] as const) {
       expect(typeof contributionDeps[name], name).toBe("function");
     }
-    expect(() => contributionDeps.measuredGradientPreview).toThrow(NotImplementedError);
+    expect(typeof contributionDeps.measuredGradientPreview).toBe("function");
   });
 
   it("injects the published registry.json and FatCat's PrusaSlicer picker asset index", () => {
