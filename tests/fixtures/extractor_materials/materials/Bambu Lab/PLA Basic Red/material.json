@@ -1,0 +1,19 @@
+{
+  "material_name": "PLA Basic Red",
+  "brand": " bambu lab ",
+  "material_type": "PLA",
+  "created_at": "2026-01-02T03:04:05+00:00",
+  "updated_at": "2026-01-03T03:04:05+00:00",
+  "material_summary": {
+    "estimated_rgb": [
+      200,
+      30,
+      40
+    ],
+    "layer_height_mm": 0.04,
+    "mean_delta_e": 1.25
+  },
+  "display": {
+    "name": "Red"
+  }
+}
