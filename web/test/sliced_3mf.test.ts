@@ -136,6 +136,21 @@ describe("saved projects", () => {
     expect(compareSlicedProjects(a, await settings((text) => text.replace("<plate>", "<plate> ")))).not.toEqual([]);
   });
 
+  it("allows only a relationship file of the G-code to go when a project is saved again", async () => {
+    const relationships = (...targets: string[]) => encode(`<Relationships>${targets.map((target, index) =>
+      `<Relationship Target="${target}" Id="rel-${index}" Type="x"/>`).join("")}</Relationships>`);
+    const path = "Metadata/_rels/model_settings.config.rels";
+    const withFile = (data: Uint8Array) => open((p) => p.files.set(path, data));
+    const reopened = await open();
+    expect(compareReopened(await withFile(relationships("/Metadata/plate_1.gcode")), reopened)).toEqual([]);
+    for (const targets of [["/Metadata/plate_1.gcode", "/Metadata/plate_1.png"], ["/Metadata/plate_1.png"], []]) {
+      expect(compareReopened(await withFile(relationships(...targets)), reopened), String(targets))
+        .toContain(`lost file: ${path}`);
+    }
+    expect(compareReopened(await open(), await open((p) => p.files.delete("3D/_rels/3dmodel.model.rels"))))
+      .toContain("lost file: 3D/_rels/3dmodel.model.rels");
+  });
+
   it("only ignores the run times and memory in result.json", () => {
     const result = (text: string): string => normalizeResult(text);
     const first = '{"return_code":0,"times":{"export_time":1},"peak_rss_mb":4.5,"sliced_plates":[{"id":1,"times":{"sliced_time":9},"filament_change_times":10}]}';

@@ -191,7 +191,15 @@ export function compareSlicedProjects(a: SavedProject, b: SavedProject): string[
 
 /** Opened and saved again: nothing may be lost, and no file or setting may be added. */
 export function compareReopened(sliced: SavedProject, reopened: SavedProject): string[] {
-  const needed = [...sliced.files.keys()].filter((name) => /\.(config|xml|model|rels)$/.test(name));
+  // Saving without slicing has no G-code, so a relationship file that only points to G-code goes too.
+  const onlyGcode = (name: string): boolean => {
+    if (!name.endsWith(".rels")) return false;
+    const targets = [...Buffer.from(sliced.files.get(name)!).toString("utf8").matchAll(/\bTarget="([^"]*)"/g)]
+      .map((match) => match[1]!);
+    return targets.length > 0 && targets.every((target) => /^\/Metadata\/plate_\d+\.gcode$/.test(target));
+  };
+  const needed = [...sliced.files.keys()]
+    .filter((name) => /\.(config|xml|model|rels)$/.test(name) && !onlyGcode(name));
   return [
     ...needed.filter((name) => !reopened.files.has(name)).map((name) => `lost file: ${name}`),
     ...[...reopened.files.keys()].filter((name) => !sliced.files.has(name)).map((name) => `added file: ${name}`),
