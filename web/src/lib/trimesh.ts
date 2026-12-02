@@ -2,7 +2,7 @@
 // Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio)
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-import { PyTypeError, ValueError } from "../engine/errors.ts";
+import { AttributeError, PyTypeError, ValueError } from "../engine/errors.ts";
 import { pyInt, pyRoundInt } from "./py_builtins.ts";
 import { PyFloat } from "./python_json.ts";
 
@@ -48,7 +48,10 @@ function toRgba(values: ColorInput): Uint8Array {
   return result;
 }
 
-/** `trimesh.visual.ColorVisuals`, only with face colours. */
+/**
+ * `trimesh.visual.ColorVisuals`, only with face colours. {@link TextureVisuals} extends it, so that
+ * `mesh.visual.faceColors` type-checks for the many callers that only use colours.
+ */
 export class ColorVisuals {
   private colors: Uint8Array | null = null;
   // A private field, so that JSON and structured copies do not follow the cycle back to the mesh.
@@ -58,8 +61,8 @@ export class ColorVisuals {
     this.#mesh = mesh;
   }
 
-  /** "face" after colours were set, otherwise null. */
-  get kind(): "face" | null {
+  /** "face" after colours were set, otherwise null; "texture" for a {@link TextureVisuals}. */
+  get kind(): "face" | "texture" | null {
     return this.colors === null ? null : "face";
   }
 
@@ -87,8 +90,53 @@ export class ColorVisuals {
     this.colors = colors;
   }
 
-  /** Takes a copy of the face colours of another mesh with the same faces, like `mesh.copy()`. */
+  /**
+   * RGBA for each vertex. Face colours become the mean colour of the faces that use the vertex,
+   * truncated to integers; a vertex no face uses is [0, 0, 0, 0] (`face_to_vertex_color`). A face that
+   * uses a vertex twice counts twice.
+   */
+  get vertexColors(): Uint8Array {
+    const mesh = this.#mesh;
+    const count = mesh.vertexCount;
+    if (this.colors === null) {
+      const result = new Uint8Array(count * 4);
+      for (let index = 0; index < result.length; index += 4) result.set(DEFAULT_COLOR, index);
+      return result;
+    }
+    const colors = this.colors;
+    const faces = mesh.faces;
+    const sums = new Float64Array(count * 4);
+    const degree = new Float64Array(count);
+    for (let face = 0; face < faces.length / 3; face += 1) {
+      for (let corner = 0; corner < 3; corner += 1) {
+        const vertex = faces[face * 3 + corner]!;
+        degree[vertex]! += 1;
+        for (let channel = 0; channel < 4; channel += 1) sums[vertex * 4 + channel]! += colors[face * 4 + channel]!;
+      }
+    }
+    const result = new Uint8Array(count * 4);
+    for (let vertex = 0; vertex < count; vertex += 1) {
+      const divisor = degree[vertex]! > 0 ? degree[vertex]! : 1;
+      for (let channel = 0; channel < 4; channel += 1) {
+        result[vertex * 4 + channel] = Math.trunc(sums[vertex * 4 + channel]! / divisor);
+      }
+    }
+    return result;
+  }
+
+  /**
+   * A copy for `mesh`, which has the same faces, like the visual of `mesh.copy()`. Use it as
+   * `copy.visual = mesh.visual.copy(copy)`; unlike {@link copyFrom}, it also copies a material.
+   */
+  copy(mesh: Trimesh): ColorVisuals {
+    const result = new ColorVisuals(mesh);
+    result.colors = this.colors === null ? null : this.colors.slice();
+    return result;
+  }
+
+  /** Takes a copy of the face colours of another mesh with the same faces. */
   copyFrom(other: ColorVisuals): void {
+    if (other instanceof TextureVisuals) throw new PyTypeError("copyFrom cannot copy a material; use copy()");
     this.colors = other.colors === null ? null : other.colors.slice();
   }
 
@@ -114,13 +162,85 @@ export class ColorVisuals {
   }
 }
 
+/**
+ * `trimesh.visual.material.PBRMaterial` with the fields the preview steps set: a name and a base
+ * colour. `doubleSided` is false by default, as in trimesh.
+ */
+export class PBRMaterial {
+  readonly name: string | null;
+  /** RGBA, from `to_rgba`. */
+  readonly baseColorFactor: Uint8Array | null;
+  readonly doubleSided: boolean | null;
+
+  constructor(options: { name?: string | null; baseColorFactor?: ColorInput | null; doubleSided?: boolean | null } = {}) {
+    this.name = options.name ?? null;
+    this.baseColorFactor = options.baseColorFactor == null ? null : toRgba(options.baseColorFactor).slice(0, 4);
+    this.doubleSided = options.doubleSided === undefined ? false : options.doubleSided;
+  }
+
+  /** Equal for materials that `hash(material)` treats as the same. */
+  get key(): string {
+    return JSON.stringify([this.baseColorFactor && Array.from(this.baseColorFactor), this.doubleSided, this.name]);
+  }
+}
+
+const noColors = (name: string): never => {
+  throw new AttributeError(`'TextureVisuals' object has no attribute '${name}'`);
+};
+
+/**
+ * `trimesh.visual.TextureVisuals` with a material and no UV coordinates or images, as set by
+ * `mesh.visual = TextureVisuals(material=PBRMaterial(...))`. It has no face or vertex colours.
+ */
+export class TextureVisuals extends ColorVisuals {
+  readonly material: PBRMaterial;
+
+  constructor(material: PBRMaterial) {
+    // Not bound to a mesh: nothing here needs one.
+    super(null as unknown as Trimesh);
+    this.material = material;
+  }
+
+  override get kind(): "texture" {
+    return "texture";
+  }
+
+  override get faceColors(): Uint8Array {
+    return noColors("face_colors");
+  }
+
+  override set faceColors(_values: ColorInput | null) {
+    noColors("face_colors");
+  }
+
+  override get vertexColors(): Uint8Array {
+    return noColors("vertex_colors");
+  }
+
+  /** `material.main_color`: the base colour of a PBRMaterial. */
+  override get mainColor(): Uint8Array {
+    return this.material.baseColorFactor?.slice() ?? Uint8Array.from(DEFAULT_COLOR);
+  }
+
+  override copy(_mesh: Trimesh): TextureVisuals {
+    return new TextureVisuals(this.material);
+  }
+
+  override copyFrom(_other: ColorVisuals): void {
+    throw new PyTypeError("a TextureVisuals has no colours to replace");
+  }
+}
+
 /** The part of `trimesh.Trimesh` shared by the mesh pipeline (no processing, no merging). */
 export class Trimesh {
   readonly vertices: VertexArray;
   readonly faces: FaceArray;
   readonly metadata: Record<string, unknown>;
-  /** `mesh.visual` for face colours. */
-  readonly visual: ColorVisuals = new ColorVisuals(this);
+  /**
+   * `mesh.visual`: face colours, or a material (`mesh.visual = new TextureVisuals(material)`). Copies
+   * use `copy.visual = mesh.visual.copy(copy)`.
+   */
+  visual: ColorVisuals = new ColorVisuals(this);
   private cachedBounds: Bounds | null | undefined;
 
   constructor(vertices: VertexArray, faces: FaceArray, metadata: Record<string, unknown> = {}) {
