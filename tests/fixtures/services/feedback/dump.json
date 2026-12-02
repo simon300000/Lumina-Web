@@ -1,0 +1,378 @@
+[
+ {
+  "name": "legacy_nothing/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "legacy_nothing/rich",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1, \"extra_key\": [1, 2.5], \"active_original_image_ref\": {\"file_id\": \"f1\"}}}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"active_original_image_ref\": {\"file_id\": \"f1\"}, \"extra_key\": [1, 2.5]}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\", \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": {\"session_id\": null, \"filename\": null, \"source\": null, \"file_id\": \"f1\"}, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null, \"extra_key\": [1, 2.5]}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "legacy_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "legacy_email/rich",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1, \"extra_key\": [1, 2.5], \"active_original_image_ref\": {\"file_id\": \"f1\"}}, \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"active_original_image_ref\": {\"file_id\": \"f1\"}, \"extra_key\": [1, 2.5]}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\", \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": {\"session_id\": null, \"filename\": null, \"source\": null, \"file_id\": \"f1\"}, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null, \"extra_key\": [1, 2.5]}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "legacy_empty_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_email\": \"\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "legacy_null_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_email\": null}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "legacy_email_screenshot/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_email\": \"a@example.com\", \"screenshot_data_url\": null}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "screenshot_data_url",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"screenshot_data_url\": null}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_contact_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_contact\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_contact_qq/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_contact\": \"12345678\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_contact\": \"12345678\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": \"12345678\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_contact_qq/rich",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1, \"extra_key\": [1, 2.5], \"active_original_image_ref\": {\"file_id\": \"f1\"}}, \"needs_reply\": true, \"user_contact\": \"12345678\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_contact\": \"12345678\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"active_original_image_ref\": {\"file_id\": \"f1\"}, \"extra_key\": [1, 2.5]}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": \"12345678\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\", \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": {\"session_id\": null, \"filename\": null, \"source\": null, \"file_id\": \"f1\"}, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null, \"extra_key\": [1, 2.5]}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_contact_spaces/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_contact\": \"  wx_id  \"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_contact\": \"wx_id\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": \"wx_id\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_contact_blank_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_contact\": \"   \", \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_contact_empty_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_contact\": \"\", \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_email_only/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_both_same/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_contact\": \"a@example.com\", \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_qq_and_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_contact\": \"12345678\", \"user_email\": \"b@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"b@example.com\", \"user_contact\": \"12345678\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"b@example.com\", \"user_contact\": \"12345678\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "reply_nothing/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true}",
+  "errors": [
+   {
+    "type": "value_error",
+    "loc": [],
+    "msg": "Value error, Enter an email address, QQ number, or WeChat ID to request a reply. / 需要回复时，请填写邮箱、QQ 号或微信号。"
+   }
+  ]
+ },
+ {
+  "name": "reply_blank_contact/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": true, \"user_contact\": \"  \"}",
+  "errors": [
+   {
+    "type": "value_error",
+    "loc": [],
+    "msg": "Value error, Enter an email address, QQ number, or WeChat ID to request a reply. / 需要回复时，请填写邮箱、QQ 号或微信号。"
+   }
+  ]
+ },
+ {
+  "name": "no_reply/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": false}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "no_reply/rich",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1, \"extra_key\": [1, 2.5], \"active_original_image_ref\": {\"file_id\": \"f1\"}}, \"needs_reply\": false}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"active_original_image_ref\": {\"file_id\": \"f1\"}, \"extra_key\": [1, 2.5]}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\", \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": {\"session_id\": null, \"filename\": null, \"source\": null, \"file_id\": \"f1\"}, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null, \"extra_key\": [1, 2.5]}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "no_reply_contact/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": false, \"user_contact\": \"12345678\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "no_reply_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": false, \"user_contact\": \"a@example.com\", \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "no_reply_number/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"needs_reply\": 0, \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "needs_reply",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": null, \"needs_reply\": false, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "missing_reply_qq/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_contact\": \"12345678\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "user_contact"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_contact\": \"12345678\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": null, \"user_contact\": \"12345678\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "missing_reply_contact_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_contact\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "missing_reply_contact_email/rich",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1, \"extra_key\": [1, 2.5], \"active_original_image_ref\": {\"file_id\": \"f1\"}}, \"user_contact\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\"}, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"active_original_image_ref\": {\"file_id\": \"f1\"}, \"extra_key\": [1, 2.5]}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": \"s1\", \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_min_layer_count\": 6, \"material_layer_height_mm\": 1.0, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": {\"session_id\": null, \"filename\": null, \"source\": null, \"file_id\": \"f1\"}, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null, \"extra_key\": [1, 2.5]}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "missing_reply_empty_contact/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_contact\": \"\"}",
+  "errors": [
+   {
+    "type": "value_error",
+    "loc": [],
+    "msg": "Value error, Enter an email address, QQ number, or WeChat ID to request a reply. / 需要回复时，请填写邮箱、QQ 号或微信号。"
+   }
+  ]
+ },
+ {
+  "name": "missing_reply_empty_contact_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_contact\": \"\", \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "missing_reply_null_contact_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_contact\": null, \"user_email\": \"a@example.com\"}",
+  "fields_set": [
+   "context",
+   "description",
+   "user_contact",
+   "user_email"
+  ],
+  "exclude_unset": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}}",
+  "existing_defaults": "{\"description\": \"text\", \"user_email\": \"a@example.com\", \"user_contact\": \"a@example.com\", \"needs_reply\": true, \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1.0, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {\"converter\": null, \"single_stage\": null}, \"printer_id\": null, \"slicer\": null, \"custom_3mf_template_id\": null, \"nozzle_size\": null, \"device_profile_id\": null, \"build_plate_id\": null, \"external_spool_material\": null, \"color_mode\": null, \"lut_name\": null, \"lut_names\": [], \"source_version\": null, \"selected_native_brand_key\": null, \"selected_native_db_names\": [], \"selected_material_dir_names\": [], \"material_layer_count\": null, \"material_layer_height_mm\": null, \"material_backing_material_dir_name\": null, \"preserve_upload_filename_for_3mf\": null, \"enable_wipe_tower_auto_placement\": null, \"enable_smooth_vector_preview\": null, \"vector_preview_renderer\": null, \"vector_preview_fallback_reason\": null, \"recent_client_logs\": [], \"action_history\": [], \"session_history\": [], \"active_original_image_ref\": null, \"active_final_artifact_ref\": null, \"workshop\": null, \"advanced_params\": null}, \"screenshot_data_url\": null}"
+ },
+ {
+  "name": "missing_reply_blank_contact_email/plain",
+  "input": "{\"description\": \"text\", \"context\": {\"url\": \"http://localhost/\", \"user_agent\": \"test\", \"screen_width\": 1, \"screen_height\": 1, \"device_pixel_ratio\": 1, \"app_version\": \"1\", \"language\": \"en\", \"theme\": \"light\", \"active_tab\": \"converter\", \"active_session_ids\": {}}, \"user_contact\": \" \\t \", \"user_email\": \"a@example.com\"}",
+  "errors": [
+   {
+    "type": "value_error",
+    "loc": [
+     "user_contact"
+    ],
+    "msg": "Value error, Enter an email address, QQ number, or WeChat ID on one line with 3 to 320 characters. / 请填写 3 至 320 个字符的邮箱、QQ 号或微信号。"
+   }
+  ]
+ }
+]

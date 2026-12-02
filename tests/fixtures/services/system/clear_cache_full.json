@@ -1,0 +1,418 @@
+{
+ "cases": [
+  {
+   "name": "plain",
+   "files": {
+    "a.3mf": 10,
+    "b.png": 20,
+    "c.txt": 30,
+    "d.bin": 40
+   },
+   "registry": [
+    "a.3mf"
+   ],
+   "sessions": [
+    [
+     "b.png"
+    ],
+    []
+   ],
+   "fail": [],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 4 files deleted",
+    "deleted_files": 4,
+    "freed_bytes": 30,
+    "details": {
+     "registry_cleaned": 1,
+     "sessions_cleaned": 2,
+     "output_files_cleaned": 1
+    }
+   },
+   "remaining": [
+    "d.bin"
+   ],
+   "gone_files": 3,
+   "gone_bytes": 60
+  },
+  {
+   "name": "registered twice",
+   "files": {
+    "a.3mf": 10
+   },
+   "registry": [
+    "a.3mf",
+    "a.3mf"
+   ],
+   "sessions": [],
+   "fail": [],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 2 files deleted",
+    "deleted_files": 2,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 2,
+     "sessions_cleaned": 0,
+     "output_files_cleaned": 0
+    }
+   },
+   "remaining": [],
+   "gone_files": 1,
+   "gone_bytes": 10
+  },
+  {
+   "name": "registry and session",
+   "files": {
+    "a.3mf": 10,
+    "b.png": 7
+   },
+   "registry": [
+    "a.3mf",
+    "b.png"
+   ],
+   "sessions": [
+    [
+     "a.3mf"
+    ]
+   ],
+   "fail": [],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 3 files deleted",
+    "deleted_files": 3,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 2,
+     "sessions_cleaned": 1,
+     "output_files_cleaned": 0
+    }
+   },
+   "remaining": [],
+   "gone_files": 2,
+   "gone_bytes": 17
+  },
+  {
+   "name": "two sessions",
+   "files": {
+    "a.3mf": 10
+   },
+   "registry": [],
+   "sessions": [
+    [
+     "a.3mf",
+     "a.3mf"
+    ],
+    [
+     "a.3mf"
+    ]
+   ],
+   "fail": [],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 2 files deleted",
+    "deleted_files": 2,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 0,
+     "sessions_cleaned": 2,
+     "output_files_cleaned": 0
+    }
+   },
+   "remaining": [],
+   "gone_files": 1,
+   "gone_bytes": 10
+  },
+  {
+   "name": "every source",
+   "files": {
+    "a.3mf": 10
+   },
+   "registry": [
+    "a.3mf",
+    "a.3mf"
+   ],
+   "sessions": [
+    [
+     "a.3mf"
+    ],
+    [
+     "a.3mf"
+    ]
+   ],
+   "fail": [],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 4 files deleted",
+    "deleted_files": 4,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 2,
+     "sessions_cleaned": 2,
+     "output_files_cleaned": 0
+    }
+   },
+   "remaining": [],
+   "gone_files": 1,
+   "gone_bytes": 10
+  },
+  {
+   "name": "registered file fails",
+   "files": {
+    "a.3mf": 10,
+    "b.3mf": 20
+   },
+   "registry": [
+    "a.3mf",
+    "b.3mf"
+   ],
+   "sessions": [],
+   "fail": [
+    "a.3mf"
+   ],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 1 files deleted",
+    "deleted_files": 1,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 1,
+     "sessions_cleaned": 0,
+     "output_files_cleaned": 0
+    }
+   },
+   "remaining": [
+    "a.3mf"
+   ],
+   "gone_files": 1,
+   "gone_bytes": 20
+  },
+  {
+   "name": "session file fails",
+   "files": {
+    "a.png": 10,
+    "b.png": 20,
+    "c.png": 40
+   },
+   "registry": [],
+   "sessions": [
+    [
+     "a.png",
+     "b.png"
+    ],
+    [
+     "c.png"
+    ]
+   ],
+   "fail": [
+    "a.png"
+   ],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 1 files deleted",
+    "deleted_files": 1,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 0,
+     "sessions_cleaned": 1,
+     "output_files_cleaned": 0
+    }
+   },
+   "remaining": [
+    "a.png"
+   ],
+   "gone_files": 2,
+   "gone_bytes": 60
+  },
+  {
+   "name": "output file fails",
+   "files": {
+    "a.png": 10,
+    "b.png": 20
+   },
+   "registry": [],
+   "sessions": [],
+   "fail": [
+    "a.png"
+   ],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 1 files deleted",
+    "deleted_files": 1,
+    "freed_bytes": 20,
+    "details": {
+     "registry_cleaned": 0,
+     "sessions_cleaned": 0,
+     "output_files_cleaned": 1
+    }
+   },
+   "remaining": [
+    "a.png"
+   ],
+   "gone_files": 1,
+   "gone_bytes": 20
+  },
+  {
+   "name": "shared file fails",
+   "files": {
+    "a.3mf": 10,
+    "b.3mf": 5
+   },
+   "registry": [
+    "a.3mf",
+    "a.3mf",
+    "b.3mf"
+   ],
+   "sessions": [
+    [
+     "a.3mf"
+    ],
+    [
+     "b.3mf"
+    ]
+   ],
+   "fail": [
+    "a.3mf"
+   ],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 2 files deleted",
+    "deleted_files": 2,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 1,
+     "sessions_cleaned": 1,
+     "output_files_cleaned": 0
+    }
+   },
+   "remaining": [
+    "a.3mf"
+   ],
+   "gone_files": 1,
+   "gone_bytes": 5
+  },
+  {
+   "name": "everything fails",
+   "files": {
+    "a.3mf": 10,
+    "b.png": 20,
+    "c.txt": 30
+   },
+   "registry": [
+    "a.3mf"
+   ],
+   "sessions": [
+    [
+     "b.png"
+    ]
+   ],
+   "fail": [
+    "a.3mf",
+    "b.png",
+    "c.txt"
+   ],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 0 files deleted",
+    "deleted_files": 0,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 0,
+     "sessions_cleaned": 0,
+     "output_files_cleaned": 0
+    }
+   },
+   "remaining": [
+    "a.3mf",
+    "b.png",
+    "c.txt"
+   ],
+   "gone_files": 0,
+   "gone_bytes": 0
+  },
+  {
+   "name": "missing files",
+   "files": {
+    "a.3mf": 10,
+    "b.png": 20,
+    "c.png": 5
+   },
+   "registry": [
+    "a.3mf"
+   ],
+   "sessions": [
+    [
+     "b.png"
+    ]
+   ],
+   "fail": [],
+   "missing": [
+    "a.3mf",
+    "b.png"
+   ],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 3 files deleted",
+    "deleted_files": 3,
+    "freed_bytes": 5,
+    "details": {
+     "registry_cleaned": 1,
+     "sessions_cleaned": 1,
+     "output_files_cleaned": 1
+    }
+   },
+   "remaining": [],
+   "gone_files": 1,
+   "gone_bytes": 5
+  },
+  {
+   "name": "empty file",
+   "files": {
+    "a.3mf": 0,
+    "b.png": 0
+   },
+   "registry": [
+    "a.3mf"
+   ],
+   "sessions": [],
+   "fail": [],
+   "missing": [],
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Cache cleared: 2 files deleted",
+    "deleted_files": 2,
+    "freed_bytes": 0,
+    "details": {
+     "registry_cleaned": 1,
+     "sessions_cleaned": 0,
+     "output_files_cleaned": 1
+    }
+   },
+   "remaining": [],
+   "gone_files": 2,
+   "gone_bytes": 0
+  }
+ ]
+}

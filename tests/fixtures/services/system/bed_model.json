@@ -1,0 +1,54 @@
+{
+ "cases": [
+  {
+   "name": "no_registry",
+   "query": "device_profile_id=BambuStudio:bbl:bambu-lab-h2d:0.4",
+   "registry": "empty",
+   "status": 404,
+   "body": {
+    "detail": "Machine registry not found"
+   }
+  },
+  {
+   "name": "missing_param",
+   "query": "",
+   "registry": "default",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "query",
+       "device_profile_id"
+      ],
+      "msg": "Field required",
+      "type": "missing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown_profile",
+   "query": "device_profile_id=nope",
+   "registry": "default",
+   "status": 404,
+   "body": {
+    "detail": "Device profile not found"
+   }
+  },
+  {
+   "name": "known_profile",
+   "query": "device_profile_id=BambuStudio:bbl:bambu-lab-h2d:0.4",
+   "registry": "default",
+   "status": 404,
+   "body": {
+    "detail": "Bed model not found"
+   }
+  }
+ ],
+ "known_ids": [
+  "BambuStudio:bbl:bambu-lab-a1:0.2",
+  "BambuStudio:bbl:bambu-lab-a1:0.4",
+  "BambuStudio:bbl:bambu-lab-a1:0.6"
+ ]
+}
