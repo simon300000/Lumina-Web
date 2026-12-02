@@ -136,7 +136,7 @@ export const P01: Step = (ctx) => runP01(ctx);
 
 /** S01 runs on its own, before the check for the vector branch. */
 export const RASTER_STEPS: StepDefinition[] = [
-  step("S02", (ctx) => runS02(ctx), 0.05, 0.2),
+  step("S02", (ctx, env) => runS02(ctx, { context: env.context }), 0.05, 0.2),
   step("S03", (ctx) => runS03(ctx), 0.2, 0.25),
   step("S04", runS04, 0.25, 0.28, true),
   step("S05", s05, 0.28, 0.35),
@@ -152,7 +152,7 @@ export const RASTER_STEPS: StepDefinition[] = [
 /** P01 runs on its own, for an early error check. */
 export const PREVIEW_STEPS: StepDefinition[] = [
   step("P02", (ctx) => runP02(ctx), 0.1, 0.2),
-  step("P03", (ctx) => runP03(ctx), 0.2, 0.55),
+  step("P03", (ctx, env) => runP03(ctx, { context: env.context }), 0.2, 0.55),
   step("P04", runP04, 0.55, 0.7),
   step("P05", runP05, 0.7, 0.8),
   step("P06", runP06, 0.8, 1.0),
