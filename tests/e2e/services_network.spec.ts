@@ -1,10 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /**
- * Checks that the browsers of the tests cannot go around `LocalProxy`. Every browser here starts with
- * the same settings as in `fixtures.ts`, and the last test uses them directly. The other hosts are reserved for tests and belong to nobody:
- * `.invalid` names, 192.0.2.1 and 2001:db8::1.
+ * Checks how the browsers of the tests use `LocalProxy`. Every browser here starts with the same settings as in
+ * `fixtures.ts`, and the last test uses its fixtures. All pages and servers are part of this file. The other
+ * hosts are reserved for tests and belong to nobody: `.invalid` names, 192.0.2.1 and 2001:db8::1.
  *
- * Not checked: WebRTC in Chromium and WebKit, and DNS lookups, link hints and WebTransport in WebKit.
+ * WebKit on macOS connects directly to this machine (see `withLocalProxy`). So not all connections use the
+ * proxy, and it cannot refuse ports in WebKit.
+ *
+ * Not checked:
+ * - WebKit: DNS lookups, link hints (such as preconnect), WebTransport, WebRTC, what happens when the proxy has
+ *   stopped, and CORS preflights: Playwright's WebKit does not send any.
+ * - Chromium: WebRTC. Firefox: WebRTC is turned off, but this is not checked.
+ * - Link hints that Chromium and Firefox send to a server on this machine.
+ * - Direct connections are only looked for at intervals (with lsof). There is no packet capture.
+ * - Other operating systems, and Safari itself.
  */
 import { execFile } from "node:child_process";
 import { createSocket } from "node:dgram";
@@ -12,7 +21,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { connect, type AddressInfo } from "node:net";
 import { test as base, expect, type BrowserContext, type LaunchOptions, type Page } from "@playwright/test";
-import { openApp, test as sharedTest } from "./fixtures";
+import { test as sharedTest } from "./fixtures";
 import { LocalProxy, localTarget, withLocalProxy } from "./local_proxy";
 
 const PROBES = `
@@ -114,7 +123,8 @@ class Target {
 
 const test = base.extend<{
   localProxy: LocalProxy;
-  targets: { v4: Target; v6: Target };
+  /** The proxy may connect to `v4` and `v6`, but not to `other`. */
+  targets: { v4: Target; v6: Target; other: Target };
   open: (options: LaunchOptions) => Promise<BrowserContext>;
 }>({
   // eslint-disable-next-line no-empty-pattern
@@ -124,11 +134,14 @@ const test = base.extend<{
     await use(proxy);
     await proxy.stop();
   },
-  // eslint-disable-next-line no-empty-pattern
-  targets: async ({}, use) => {
-    const targets = { v4: await new Target("127.0.0.1").start(), v6: await new Target("::1").start() };
+  targets: async ({ localProxy }, use) => {
+    const targets = {
+      v4: await new Target("127.0.0.1").start(), v6: await new Target("::1").start(),
+      other: await new Target("127.0.0.1").start(),
+    };
+    localProxy.allowedPorts.add(targets.v4.port).add(targets.v6.port);
     await use(targets);
-    await Promise.all([targets.v4.stop(), targets.v6.stop()]);
+    await Promise.all(Object.values(targets).map((target) => target.stop()));
   },
   // Start a new browser, like in `fixtures.ts`: WebKit needs a profile directory.
   open: async ({ playwright, browserName }, use, info) => {
@@ -332,6 +345,37 @@ test("requests to this machine use the proxy, except in WebKit", async ({ browse
   expect(proxy.takeRefused()).toEqual([]);
 });
 
+test("other ports on this machine are refused, except in WebKit", async ({ browserName, launchOptions, open, localProxy: proxy, targets }) => {
+  const context = await open(withLocalProxy(browserName, launchOptions, proxy.url));
+  const { start } = await openProbes(context, targets.v4.port);
+  const { other } = targets;
+  const waiting = new Set<string>();
+  for (const place of Object.keys(PLACES) as Place[]) {
+    for (const name of ["fetch", "redirect", "websocket"]) {
+      for (const host of ["localhost", "127.0.0.1"]) {
+        const path = `/${place}-${name}-${host}`;
+        // A refused WebSocket is a tunnel request, which only contains the host and the port.
+        if (browserName === "webkit") waiting.add(path);
+        else waiting.add(name === "websocket" ? `CONNECT ${host}:${other.port}` : `GET http://${host}:${other.port}${path}`);
+        await start(place, name, `http://${host}:${other.port}${path}`);
+      }
+    }
+  }
+  const refused: string[] = [];
+  await expect.poll(() => {
+    refused.push(...proxy.takeRefused());
+    for (const item of browserName === "webkit" ? other.requests.map(({ url }) => url) : refused) waiting.delete(item);
+    return [...waiting];
+  }, { timeout: 30_000 }).toEqual([]);
+  if (browserName === "webkit") {
+    // The proxy did not see any of these requests.
+    expect(refused).toEqual([]);
+  } else {
+    expect(other.ports).toEqual([]);
+    expect(refused.filter((request) => !request.includes(`:${other.port}`))).toEqual([]);
+  }
+});
+
 /** Chromium and Firefox with the default settings for this machine. All other hosts still use the proxy. */
 function withDefaultLocalSettings(options: LaunchOptions): LaunchOptions {
   const prefs = options.firefoxUserPrefs;
@@ -412,19 +456,35 @@ test("the proxy only accepts exact local names", async ({ localProxy: proxy, tar
     expect(await send(head), head).toBe("HTTP/1.1 403");
     expect(proxy.takeRefused(), head).toEqual([head]);
   }
+  for (const host of ["localhost", "127.0.0.1", "[::1]"]) {
+    for (const head of [`GET http://${host}:${targets.other.port}/`, `CONNECT ${host}:${targets.other.port}`, `GET http://${host}/`]) {
+      expect(await send(head), head).toBe("HTTP/1.1 403");
+      expect(proxy.takeRefused(), head).toEqual([head]);
+    }
+  }
+  expect(targets.other.ports).toEqual([]);
   expect(proxy.forwarded).toEqual([]);
   expect(await send(`GET http://localhost:${port}/`)).toBe("HTTP/1.1 200");
   expect(await send(`CONNECT 127.0.0.1:${port}`)).toBe("HTTP/1.1 200");
 });
 
-sharedTest("the shared fixtures send requests for other hosts to the proxy", async ({ page, site, localProxy, externalRequests }) => {
-  await openApp(page, site);
-  const urls = ["http://shared-fixtures.invalid/", "http://192.0.2.1/"];
+sharedTest("the shared fixtures find requests to other hosts and ports", async ({ page, browserName, localProxy, externalRequests }) => {
+  const allowed = await new Target("127.0.0.1").start();
+  const other = await new Target("127.0.0.1").start();
+  localProxy.allowedPorts.add(allowed.port);
+  await page.goto(`http://localhost:${allowed.port}/`);
   expect(localProxy.takeRefused()).toEqual([]);
   expect(externalRequests).toEqual([]);
+
+  const hosts = ["http://shared-fixtures.invalid/", "http://192.0.2.1/"];
+  const ports = [`http://localhost:${other.port}/`, `http://127.0.0.1:${other.port}/`];
   // Wait for each answer, so that the requests have ended when they are taken from the lists.
   await page.evaluate((list) => Promise.all(list.map((url) =>
-    fetch(url, { mode: "no-cors" }).then(() => undefined, () => undefined))), urls);
-  expect([...new Set(localProxy.takeRefused())].sort()).toEqual(urls.map((url) => `GET ${url}`).sort());
-  expect([...new Set(externalRequests.splice(0))].sort()).toEqual([...urls].sort());
+    fetch(url, { mode: "no-cors" }).then(() => undefined, () => undefined))), [...hosts, ...ports]);
+  const seenByProxy = browserName === "webkit" ? hosts : [...hosts, ...ports];
+  expect([...new Set(localProxy.takeRefused())].sort()).toEqual(seenByProxy.map((url) => `GET ${url}`).sort());
+  expect([...new Set(externalRequests.splice(0))].sort()).toEqual([...hosts, ...ports].sort());
+  expect(other.ports.length > 0).toBe(browserName === "webkit");
+  await allowed.stop();
+  await other.stop();
 });

@@ -11,6 +11,7 @@
 #include <opencv2/core/utility.hpp>
 
 #include <cstdint>
+#include <new>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -28,8 +29,8 @@ namespace nv = neroued::vectorizer;
 namespace {
 
 // The Python exception each failure becomes in the desktop binding. cv::Mat reports a failed
-// allocation as cv::Exception (RuntimeError); std::bad_alloc is treated the same way here.
-enum Status : int { kOk = 0, kValueError = 1, kOSError = 2, kRuntimeError = 3 };
+// allocation as cv::Exception (RuntimeError), but pybind11 turns std::bad_alloc into MemoryError.
+enum Status : int { kOk = 0, kValueError = 1, kOSError = 2, kRuntimeError = 3, kMemoryError = 4 };
 
 struct Job {
     int width    = 0;
@@ -56,6 +57,9 @@ int Guard(F&& f) {
     } catch (const nv::IOError& e) {
         g_error = e.what();
         return kOSError;
+    } catch (const std::bad_alloc& e) {
+        g_error = e.what();
+        return kMemoryError;
     } catch (const std::exception& e) {
         g_error = e.what();
         return kRuntimeError;
@@ -113,8 +117,8 @@ NV_EXPORT const char* nv_error() { return g_error.c_str(); }
 
 // channels: 1 = gray, 3 = BGR, 4 = BGRA (not premultiplied), as returned by IMREAD_UNCHANGED.
 // depth: an OpenCV depth (CV_8U, CV_16U, ...).
-NV_EXPORT Job* nv_create(int width, int height, int channels, int depth) {
-    Job* job = nullptr;
+NV_EXPORT int nv_create(int width, int height, int channels, int depth, Job** out) {
+    Job* job         = nullptr;
     const int status = Guard([&] {
         InitOpenCv();
         job           = new Job();
@@ -128,9 +132,10 @@ NV_EXPORT Job* nv_create(int width, int height, int channels, int depth) {
     });
     if (status != kOk) {
         delete job;
-        return nullptr;
+        job = nullptr;
     }
-    return job;
+    *out = job;
+    return status;
 }
 
 NV_EXPORT void nv_destroy(Job* job) { delete job; }
@@ -162,23 +167,22 @@ NV_EXPORT int nv_jpeg_icc_action(const uint8_t* data, size_t size) {
     return status == kOk ? static_cast<int>(action) : -status;
 }
 
-NV_EXPORT Job* nv_create_from_cmyk_jpeg(const uint8_t* data, size_t size) {
-    Job* job         = nullptr;
-    const int status = Guard([&] {
+// Sets *out to null when the file cannot be converted. Errors are returned, as LoadImageIcc throws them.
+NV_EXPORT int nv_create_from_cmyk_jpeg(const uint8_t* data, size_t size, Job** out) {
+    *out = nullptr;
+    return Guard([&] {
         InitOpenCv();
         lumina::IccAction action;
         const std::vector<uint8_t> icc = lumina::ReadJpegIcc(data, size, action);
         cv::Mat bgr                    = lumina::ConvertCmykJpeg(data, size, icc);
         if (bgr.empty()) return;
-        job           = new Job();
+        Job* job      = new Job();
         job->width    = bgr.cols;
         job->height   = bgr.rows;
         job->channels = 3;
         job->bgr      = std::move(bgr);
+        *out          = job;
     });
-    if (status == kOk) return job;
-    delete job;
-    return nullptr;
 }
 
 NV_EXPORT int nv_apply_rgb_profile(Job* job, const uint8_t* data, size_t size, int* applied) {

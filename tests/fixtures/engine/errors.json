@@ -217,6 +217,12 @@
   "_lzma.LZMAError": {
    "name": "LZMAError",
    "bases": []
+  },
+  "gzip.BadGzipFile": {
+   "name": "BadGzipFile",
+   "bases": [
+    "OSError"
+   ]
   }
  },
  "messages": [

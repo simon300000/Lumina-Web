@@ -1,0 +1,5254 @@
+[
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 102.02761029576868,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    144.30800646815652,
+    45.75244425409053
+   ]
+  },
+  "expected": 9541.875
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": -1.0,
+   "material_count": 8,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 204.37757552461932
+  },
+  "expected": 6993.75
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 100.0,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0
+  },
+  "expected": 240.25
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 0.24,
+   "material_count": 2,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 221.65973142886182,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    169.23948368566255,
+    101.05676411592009,
+    117.80045159651034
+   ]
+  },
+  "expected": 89.875
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 6,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    5.914992793381413,
+    8.697458071305487,
+    140.6764177207672,
+    196.6375434619348,
+    118.63674607601152
+   ]
+  },
+  "expected": 148.04
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 100.0,
+   "material_count": 0,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    109.59926189324977,
+    191.42325629204538,
+    1.141825890078585,
+    156.73104652307796,
+    164.09718238509637
+   ]
+  },
+  "expected": 5870.5
+ },
+ {
+  "options": {
+   "width": 265.96769466697646,
+   "model_height": 5.0,
+   "material_count": 8,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 284.6643759840548
+  },
+  "expected": 105.75
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 7,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    172.20177217066498
+   ]
+  },
+  "expected": 138.63
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 0.24,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    31.9251049387695
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 250.0,
+   "material_count": 7,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    179.96370007120404,
+    102.02319618573527
+   ]
+  },
+  "expected": 25216.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": -1.0,
+   "material_count": 3,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    6.140055350807305,
+    134.9805155036538,
+    160.67710268683106,
+    131.96477835021594,
+    85.2598757427709
+   ]
+  },
+  "expected": 2116.875
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": -1.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0
+  },
+  "expected": 24000.875
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": -1.0,
+   "material_count": 3,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    118.28186242896115,
+    98.47015008989604,
+    187.59078035646309
+   ]
+  },
+  "expected": 109.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 350.0,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0
+  },
+  "expected": 203.25
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 100.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0
+  },
+  "expected": 56005.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 250.0,
+   "material_count": 5,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0
+  },
+  "expected": 90.5
+ },
+ {
+  "options": {
+   "width": 181.59077613862166,
+   "model_height": 5.0,
+   "material_count": 8,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    156.38072032655094,
+    75.60792576767747,
+    114.15630511980466,
+    44.74281454975384
+   ]
+  },
+  "expected": 704.5
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 250.0,
+   "material_count": 8,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": -1.0,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    48.284057019568614,
+    148.8012833074017,
+    20.56682919726196,
+    182.15288365586667,
+    75.65545410884522
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 220.08363382044473,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    12.592958009529065,
+    182.6784034331881,
+    193.9626553676231
+   ]
+  },
+  "expected": 15399.625
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 100.02512995956319,
+   "material_count": 5,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    89.5804481066591,
+    130.40210690253411,
+    128.69321605396834,
+    188.1469044498,
+    78.09571022778464,
+    61.35685897030272
+   ]
+  },
+  "expected": 6154.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    173.51121018963508,
+    145.83385299910574,
+    4.302815549644956,
+    1.983392671974804
+   ]
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 5.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    102.87165021104985,
+    183.87138784213758,
+    58.69789887413355,
+    178.75175953915797,
+    28.336129405338983
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 100.0,
+   "material_count": 2,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 311.11061294202267,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 129.01663679364518,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    129.28776880001936,
+    83.33677645968199,
+    114.1207263155445,
+    12.464326160704209,
+    70.98868873725917,
+    27.656822791019575
+   ]
+  },
+  "expected": 352.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 250.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    146.28438983221437,
+    47.67493503240476,
+    99.01445014320218,
+    95.76537751635867,
+    45.0124170077534
+   ]
+  },
+  "expected": 586.75
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    110.46356763186205,
+    33.03574279141821,
+    140.2551930195363,
+    92.95567213681014,
+    16.99464150708487,
+    24.6487794765895
+   ]
+  },
+  "expected": 1077.75
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 5.0,
+   "material_count": 2,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    108.84457786365769
+   ]
+  },
+  "expected": 367.04999999999995
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 185.45389181924853,
+   "model_height": 0.24,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 281.6991171227918,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    191.88481600882875,
+    23.83734648117497,
+    120.1358162374117
+   ]
+  },
+  "expected": 189.75
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    34.57045001504064
+   ]
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 250.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 103.87140542042873
+  },
+  "expected": 7807.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    87.43383661364388,
+    135.45258247378283
+   ]
+  },
+  "expected": 1170.5
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 0.33788717955580694,
+   "material_count": 7,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 408.5
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 400.0,
+   "material_count": 6,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    197.51833824453632,
+    61.067318473595236,
+    34.06256504265686,
+    124.00674174553217,
+    106.19123607480691
+   ]
+  },
+  "expected": 838.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    31.216999342638996,
+    155.77145507502252,
+    79.4635054207946,
+    54.051740238469925,
+    35.63021684810488
+   ]
+  },
+  "expected": 9361.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    118.12724534064205,
+    13.950858049358894,
+    13.399780775373472,
+    88.49670442900268,
+    32.82775209421453
+   ]
+  },
+  "expected": 133.075
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 4,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 901.75
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 350.0,
+   "material_count": 7,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    51.90436820196786,
+    122.08031614071659,
+    143.21045908677362,
+    51.753507500571615,
+    121.99004695816384,
+    48.845490580488175
+   ]
+  },
+  "expected": 235914.25
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 5.0,
+   "material_count": 4,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0
+  },
+  "expected": 28.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    119.50271431100879,
+    177.77522467438322,
+    43.31155819192436,
+    6.9426871753639485,
+    140.78471888383658,
+    162.98211175793702
+   ]
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    92.51516095849797,
+    115.98654894470198
+   ]
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 64.36019826723168,
+   "model_height": 103.14997234975473,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0
+  },
+  "expected": 20.419996313300633
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": -1.0,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0
+  },
+  "expected": 240.25
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 5.0,
+   "material_count": 0,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    65.9609967933044,
+    53.59463389157475,
+    51.968547167782965
+   ]
+  },
+  "expected": 377.375
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 5,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    85.62036581659956,
+    8.981138546483592,
+    127.42456211331199,
+    182.47092189350099,
+    102.56791631753268,
+    100.22556091882764
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": -1.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 227.83766616756063,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 1269.75
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 100.0,
+   "material_count": 5,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 234.00453261496963,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    74.07037375753897
+   ]
+  },
+  "expected": 568.6
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 5.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    104.02052179136403,
+    1.722271034312839,
+    24.37279693597032,
+    63.4221552527219,
+    145.36114532585879
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 277.9232589617325
+  },
+  "expected": 252.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 5.0,
+   "material_count": 0,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 211.17194877983167,
+   "model_height": 350.0,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    112.5551061830037
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": -1.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    102.29524800454686
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 147.24191695455667,
+   "material_count": 4,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    168.16040873253337,
+    195.26053407275853,
+    81.46207660639826,
+    1.6559716266137503,
+    106.3976642047353,
+    76.14331024033396
+   ]
+  },
+  "expected": 258.25
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 0,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    63.11040367304044,
+    155.31375340078583,
+    129.00956656332048,
+    198.75833474304795,
+    56.50137145165684
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 7,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    132.30966711924748,
+    7.2499578719781965,
+    84.17361289581488,
+    56.310996318642914,
+    131.7984087695635
+   ]
+  },
+  "expected": 273.25
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 0.24,
+   "material_count": 0,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": -1.0,
+   "material_count": 2,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 1401.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 4,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 231.98429613382396,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    41.227924773864146
+   ]
+  },
+  "expected": 492.2
+ },
+ {
+  "options": {
+   "width": 45.73139828845322,
+   "model_height": 250.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": -1.0,
+   "material_count": 8,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 0.24,
+   "material_count": 7,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 146.8782205585308,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    40.24001235831294,
+    104.14852538348664,
+    83.32080653783238,
+    177.5894566404063,
+    198.41293921577275
+   ]
+  },
+  "expected": 22950.85
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 100.0,
+   "material_count": 5,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0
+  },
+  "expected": 95.625
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 22.575511159109986,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0
+  },
+  "expected": 1955.5
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 8,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0
+  },
+  "expected": 31515.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 107.1437415681559,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 293.25
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 5,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0
+  },
+  "expected": 33.75
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": -1.0,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    16.91308728315033
+   ]
+  },
+  "expected": 11.5325
+ },
+ {
+  "options": {
+   "width": 68.12859284707602,
+   "model_height": 350.0,
+   "material_count": 4,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 63.875
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 100.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0
+  },
+  "expected": 13503.5
+ },
+ {
+  "options": {
+   "width": 112.24510249628133,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 34.551418426307976,
+   "model_height": 5.0,
+   "material_count": 4,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 202.09582094756084,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    26.624785444049603,
+    120.0182832904579,
+    21.973695121924152,
+    48.11629834029556
+   ]
+  },
+  "expected": 54.36875
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 250.0,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    72.62848994844065,
+    111.09740710827425,
+    160.89215386385177,
+    101.47097212760036
+   ]
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 5.0,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    159.0231498803713,
+    166.62603831249118,
+    81.12801330962742,
+    195.34098446518965,
+    29.028711124890762,
+    59.05848542880907
+   ]
+  },
+  "expected": 1754.5
+ },
+ {
+  "options": {
+   "width": 206.39953488869213,
+   "model_height": -1.0,
+   "material_count": 8,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    81.2267610516833,
+    92.39754088710887,
+    19.837332473343405
+   ]
+  },
+  "expected": 583.525
+ },
+ {
+  "options": {
+   "width": 233.9627830176566,
+   "model_height": -1.0,
+   "material_count": 0,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    47.962324478537475,
+    112.47131221289708,
+    71.54340128898149,
+    31.731839651470196
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 233.27947559306753,
+   "model_height": 350.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 127.63616361882731,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    28.87469538454892,
+    68.29943608199842,
+    22.700308101450027,
+    102.6086809816948
+   ]
+  },
+  "expected": 142.0
+ },
+ {
+  "options": {
+   "width": 163.36714135244918,
+   "model_height": 350.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 268.6782563016587,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    194.97494246052008,
+    65.80969789119884
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 74.30651259848925,
+   "model_height": 184.52217204268595,
+   "material_count": 5,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 126.7573161377336,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    82.92340652491524,
+    159.8018289003131,
+    130.480323843041
+   ]
+  },
+  "expected": 95.125
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 2,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    160.77264882545822,
+    196.4315852865133,
+    181.44928836659324,
+    132.45370116688716
+   ]
+  },
+  "expected": 149.5
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    92.98938828571653,
+    113.40252554996037,
+    9.669493715446166,
+    17.937067985478848,
+    18.918185891861228,
+    163.00064843732645
+   ]
+  },
+  "expected": 14.88
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": -1.0,
+   "material_count": 0,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 79.81213648241688,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    83.52163963589052,
+    33.52357253265667,
+    79.0968130507246,
+    77.81781972702768,
+    40.14388396649664,
+    163.38373464112092
+   ]
+  },
+  "expected": 128.25
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 250.0,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    2.6936354473714896,
+    190.77112247088817,
+    191.76261611688713
+   ]
+  },
+  "expected": 129690.5
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 100.0,
+   "material_count": 8,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 171.1717050705391,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    11.50497053602435,
+    149.26946223584935,
+    76.52582886405898,
+    136.4822866580705,
+    118.20108085409413
+   ]
+  },
+  "expected": 4570.25
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 6,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 56.73558024195284,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    98.42447420263784,
+    58.353804183875546
+   ]
+  },
+  "expected": 188.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 83.53405507022136,
+   "material_count": 0,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0
+  },
+  "expected": 17.400113958456004
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 350.0,
+   "material_count": 2,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 29.317904863253787,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    42.43497076523628,
+    189.4438987729259,
+    132.17066216944352,
+    103.48906835012848,
+    162.77858125604695
+   ]
+  },
+  "expected": 2516.625
+ },
+ {
+  "options": {
+   "width": 173.92620727514176,
+   "model_height": 0.24,
+   "material_count": 3,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    132.3264009076235,
+    79.70923225876658,
+    98.79518463869672,
+    133.85704730604112,
+    166.75813217401506,
+    37.33044946121111
+   ]
+  },
+  "expected": 13.5
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 100.0,
+   "material_count": 8,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    122.1219214451013,
+    178.2555001194546,
+    170.7592664758299,
+    187.70625037777936,
+    93.83122480370912,
+    116.6645132020834
+   ]
+  },
+  "expected": 76.28
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    149.78932636575468,
+    159.04405884354952,
+    119.225578888256,
+    111.14928849184946
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 350.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    150.05722873044488,
+    6.892306562459494
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 0.24,
+   "material_count": 8,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 5.0,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 259.37233176183275
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": -1.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 225.15231013753856,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    82.75960994257485,
+    25.255194727225504
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 165.69973745284756,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 0.24,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    149.95591813893918,
+    177.37403445988997,
+    8.125268976209332
+   ]
+  },
+  "expected": 18638.0
+ },
+ {
+  "options": {
+   "width": 176.91767571804422,
+   "model_height": 400.0,
+   "material_count": 2,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 152.36590145982584,
+   "model_height": 100.0,
+   "material_count": 0,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    179.73703228228865,
+    7.973530902233361
+   ]
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 5.0,
+   "material_count": 0,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 5233.75
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 250.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 5,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 225.4457553041977,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    151.47463835157168,
+    156.383093383277,
+    91.50741829262205,
+    71.10743855259388
+   ]
+  },
+  "expected": 291.8875
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 350.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": -1.0,
+   "material_count": 3,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    140.1106755281074,
+    36.59685068656222,
+    153.24358605856585,
+    100.83492808020156,
+    114.80859762544648
+   ]
+  },
+  "expected": 3151.25
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 151.20628005396296,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    30.39664733422809,
+    197.90245339163332,
+    148.762821732134,
+    175.82745009675364
+   ]
+  },
+  "expected": 26.82750400719506
+ },
+ {
+  "options": {
+   "width": 1.4375064528552266,
+   "model_height": 274.9724516488971,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 11671.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 250.0,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 224.43748665125224,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    10.842058215270644
+   ]
+  },
+  "expected": 13656.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 5.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    67.82597501979973,
+    157.02983888795657,
+    122.30365873694306,
+    111.80581034922506
+   ]
+  },
+  "expected": 13.345
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 0.24,
+   "material_count": 2,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    46.18762588963949
+   ]
+  },
+  "expected": 578.5
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 0.24,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    148.4899017510363,
+    187.67922563271432,
+    142.8096983613445,
+    105.4415828329981,
+    174.2282886037821,
+    144.5181519273862
+   ]
+  },
+  "expected": 5.5425
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 350.0,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0
+  },
+  "expected": 1809.75
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 0.24,
+   "material_count": 3,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0
+  },
+  "expected": 1370.25
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 350.0,
+   "material_count": 5,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    109.70582322984308,
+    145.36738566979045,
+    33.386192407733084,
+    128.97893879905968,
+    30.44744750140762,
+    32.2229550476206
+   ]
+  },
+  "expected": 316.875
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 350.0,
+   "material_count": 2,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 89.4707977292324,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    63.168537719827555,
+    137.02148673950052,
+    95.91624220402018,
+    6.994618453275447,
+    9.374631533245005
+   ]
+  },
+  "expected": 104.25
+ },
+ {
+  "options": {
+   "width": 286.550419943835,
+   "model_height": 350.0,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    177.050417086327,
+    142.3206552340563
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 250.0,
+   "material_count": 5,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    44.5518767370086
+   ]
+  },
+  "expected": 1119.625
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 150.76179299745777
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 350.0,
+   "material_count": 3,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 8.479789386968584,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    120.32305500272675
+   ]
+  },
+  "expected": 3439.125
+ },
+ {
+  "options": {
+   "width": 50.33582749935742,
+   "model_height": -1.0,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 0.24,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 7.24
+ },
+ {
+  "options": {
+   "width": 79.35939133030482,
+   "model_height": 350.0,
+   "material_count": 0,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 400.0,
+   "material_count": 0,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    143.7997573100648,
+    98.83021798138549,
+    56.260916007388694,
+    51.180973165313205,
+    34.474765245115634
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 100.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    94.3348833471219,
+    96.85157045661119,
+    65.45203613792442,
+    104.08055602773321
+   ]
+  },
+  "expected": 2085.25
+ },
+ {
+  "options": {
+   "width": 51.96103649110387,
+   "model_height": -1.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    132.46211043991576,
+    60.719710366909396,
+    17.6490238932695,
+    151.59953813502352,
+    71.41534417157136
+   ]
+  },
+  "expected": 371.5
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": -1.0,
+   "material_count": 5,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 168.47296692116046,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    41.673783939446494,
+    80.0641313099806,
+    93.18390059968993,
+    62.96278724383346
+   ]
+  },
+  "expected": 97.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 164.08791713798226,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    41.345933500730744,
+    134.69560467391574,
+    136.4441305494882,
+    162.68585470515322,
+    68.09323149779762,
+    85.08815971019095
+   ]
+  },
+  "expected": 11492.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 293.83982175264055,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    36.39741908763592,
+    89.78967446381483,
+    170.57887851233605
+   ]
+  },
+  "expected": 48.76796435052811
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 378.74197952632755,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0
+  },
+  "expected": 1356.5
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 0.24,
+   "material_count": 8,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 254.18332135152133,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    186.09366030898627,
+    93.0627857614694
+   ]
+  },
+  "expected": 297.4275
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    20.68054184192729
+   ]
+  },
+  "expected": 3381.5
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 350.0,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 116.39866537838905,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    62.629219664950185,
+    150.59892727377635,
+    34.82911303687164
+   ]
+  },
+  "expected": 21252.5
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 0.24,
+   "material_count": 8,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 92.16928725306727
+  },
+  "expected": 2325.0
+ },
+ {
+  "options": {
+   "width": 168.14325441804027,
+   "model_height": 350.0,
+   "material_count": 8,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 142.75187198638227
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 100.0,
+   "material_count": 3,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    176.17897042732972,
+    174.56756593113934,
+    41.821597198644135,
+    180.45889862407054
+   ]
+  },
+  "expected": 561.83
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    76.93832099998377,
+    142.15049873478802
+   ]
+  },
+  "expected": 18956.25
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 350.0,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 5.0,
+   "material_count": 6,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    99.39006208247865,
+    97.74466013053636,
+    184.52244051006832,
+    17.951902946189534,
+    106.57824198735415
+   ]
+  },
+  "expected": 5.36
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 4,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    1.0115559733933077,
+    139.43875626329904,
+    8.43155721868769,
+    163.93703597631307,
+    37.87961761933134,
+    159.45696250481916
+   ]
+  },
+  "expected": 2645.875
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 350.0,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 154.43238129130884,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    76.74126239327508,
+    87.23975027806571,
+    193.156864567098,
+    184.57374603441573,
+    39.1277880449475,
+    28.96507417857903
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 267.78471885195944,
+   "material_count": 7,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    154.32348200772662,
+    74.87154737974213,
+    82.94598874294346,
+    68.36703953887009,
+    149.49728108540364
+   ]
+  },
+  "expected": 79368.875
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 350.0,
+   "material_count": 0,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    25.983940289109064,
+    57.643039561440986
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    75.97250115512433,
+    166.50618573095616,
+    63.44530051628483,
+    23.3577371645757
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 350.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    18.29210714604399
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 250.0,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 3.8390625224544497,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 111817.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 298.0640372817105,
+   "material_count": 7,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    44.13684652203567,
+    3.4215197908390005,
+    198.62963430260956,
+    98.71175434100579,
+    164.27012218938592
+   ]
+  },
+  "expected": 37018.75
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 250.0,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 150.75
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 350.0,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    53.18000573645409,
+    192.30717346354348,
+    138.2921487415657,
+    113.13835740304053,
+    22.408723977027933
+   ]
+  },
+  "expected": 789.25
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 247.90371846396536,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    61.021795500801844,
+    156.9293367870432,
+    32.37991561488851,
+    30.036512356895596
+   ]
+  },
+  "expected": 39.720495795195376
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 4,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    168.6916298785993,
+    84.38268815952088
+   ]
+  },
+  "expected": 12660.5
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": -1.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0
+  },
+  "expected": 1130.5
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": -1.0,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    179.7112746979819,
+    156.30390288224493,
+    0.3674245956048816,
+    62.43718156592237,
+    155.305321206191
+   ]
+  },
+  "expected": 73893.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 0,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    40.180722647936996,
+    66.79000124090493,
+    49.76694172991169
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 350.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    123.2509991974369,
+    127.70559801962804,
+    40.31330287190429
+   ]
+  },
+  "expected": 3847.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 0.24,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0
+  },
+  "expected": 225.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 0.24,
+   "material_count": 5,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    143.75579227499108,
+    155.0283845754546,
+    112.01629187241531,
+    78.27286197537715
+   ]
+  },
+  "expected": 102.175
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 0,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": -1.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    177.62723062582174
+   ]
+  },
+  "expected": 892.3625
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 3,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 105.5
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 235.1238429689364,
+   "material_count": 4,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    192.996908596527,
+    159.05126907618043,
+    167.61249992449495,
+    14.803843671373995
+   ]
+  },
+  "expected": 516.6999999999999
+ },
+ {
+  "options": {
+   "width": 116.43609211292585,
+   "model_height": -1.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0
+  },
+  "expected": 104.25
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 204.6073108423513,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    91.63221334323235
+   ]
+  },
+  "expected": 2782.85
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    195.5040297527619,
+    8.477898249453265,
+    15.382451289401633,
+    90.43091485169201,
+    60.84553020346468,
+    49.326681603483436
+   ]
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 0,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 165.64148354797845,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    27.424805343625856,
+    182.75087412695282,
+    16.941014703296187,
+    107.83245751405475,
+    38.968442974081995,
+    1.5824504849105914
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 400.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 21.9948298102833,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    63.43113056534375,
+    43.77285736598922,
+    79.37950796016267,
+    176.05272145335022,
+    145.63380157160424,
+    118.67852877790854
+   ]
+  },
+  "expected": 145.5
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": -1.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    181.91391753837814,
+    4.5756309219905145
+   ]
+  },
+  "expected": 913.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 3,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 350.0,
+   "material_count": 8,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    77.25343107164552,
+    160.4539790247728
+   ]
+  },
+  "expected": 7744.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 5.0,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 122.94302781647089,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    18.26246364145092,
+    67.04067241663464,
+    7.415002996762454,
+    168.5179346642083
+   ]
+  },
+  "expected": 4003.4375
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 5.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    4.960604854671469,
+    16.892262286861627
+   ]
+  },
+  "expected": 9.575
+ },
+ {
+  "options": {
+   "width": 187.95453310631703,
+   "model_height": 250.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 108.45120248687722
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 203.75419481205486,
+   "model_height": 0.24,
+   "material_count": 7,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    67.478297676204,
+    90.94458203596503,
+    68.3717299066974,
+    169.53259552631442,
+    45.27859292303435
+   ]
+  },
+  "expected": 752.75
+ },
+ {
+  "options": {
+   "width": 220.7709029435341,
+   "model_height": 23.146483370403725,
+   "material_count": 8,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    107.67941149526933,
+    124.01612330465579,
+    32.51160835950402
+   ]
+  },
+  "expected": 119.55
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 250.0,
+   "material_count": 8,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 250.70896832182368,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 28403.35
+ },
+ {
+  "options": {
+   "width": 24.411482507561935,
+   "model_height": 5.0,
+   "material_count": 6,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    91.33613686281075,
+    79.51246582194922,
+    75.31264019959427,
+    48.027812479187794,
+    108.43658379421413
+   ]
+  },
+  "expected": 458.04999999999995
+ },
+ {
+  "options": {
+   "width": 243.78153904538334,
+   "model_height": 100.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 75.30713611278888,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    22.103101342333463,
+    30.41269945044578,
+    76.8724099647782
+   ]
+  },
+  "expected": 191.375
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 187.37442061068413,
+   "material_count": 0,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 10.644514087082324
+  },
+  "expected": 31.649922748091218
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 0.24,
+   "material_count": 5,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 280.5881249114743,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    141.83641061936808,
+    145.61355374070547,
+    87.16626552804321
+   ]
+  },
+  "expected": 579.75
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 350.0,
+   "material_count": 5,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    189.33314189981078,
+    46.629065809352795,
+    123.30494899662894
+   ]
+  },
+  "expected": 2165.125
+ },
+ {
+  "options": {
+   "width": 273.6165250261169,
+   "model_height": 100.0,
+   "material_count": 4,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 192.255761340159,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    42.69520775924149
+   ]
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 5,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 5.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    184.07008600433775,
+    52.80385100364677,
+    76.85978095088977,
+    21.07718841404691,
+    79.05830809974516,
+    48.282392429081014
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": -1.0,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    183.93291068579006,
+    145.81082133453134
+   ]
+  },
+  "expected": 8682.8
+ },
+ {
+  "options": {
+   "width": 118.21847992097528,
+   "model_height": 20.476483058264527,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 7.4436552197259775
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 400.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 400.0,
+   "material_count": 2,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    6.704225843815892,
+    125.25302132863622,
+    58.1338929527806,
+    168.45652406450677,
+    187.20775435691291
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": -1.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 283.7428388458491,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    186.3375709899012,
+    145.56692844248374,
+    115.80697247022782,
+    22.808465426893786,
+    50.45029731831263,
+    29.30843504539382
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 3,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 1865.5
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 250.0,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    18.880695094522903,
+    86.18366243181266,
+    134.4347196151609
+   ]
+  },
+  "expected": 117.875
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 100.0,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    85.48751905566338,
+    124.78117412327263
+   ]
+  },
+  "expected": 661.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 350.0,
+   "material_count": 3,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    85.54493749841046
+   ]
+  },
+  "expected": 2140.75
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    167.47960106032835,
+    65.30521861812903
+   ]
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": -1.0,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    14.612878003933027
+   ]
+  },
+  "expected": 12.75
+ },
+ {
+  "options": {
+   "width": 206.72130632657345,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    122.9190070567414,
+    154.63911049553823,
+    122.65883993362958,
+    185.81337750602182,
+    184.66540998919928,
+    87.4563384399356
+   ]
+  },
+  "expected": 162.86249999999998
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": -1.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": -1.0,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 400.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 250.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    31.936295762333057,
+    52.62556642192286
+   ]
+  },
+  "expected": 170.22
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 103.55921801109402,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0
+  },
+  "expected": 4509.75
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": -1.0,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    86.9103117846798,
+    142.47349387532,
+    104.06385225604691,
+    6.534949444116389
+   ]
+  },
+  "expected": 27.04
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 167.71345909796173,
+   "material_count": 3,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 237.82929154837345
+  },
+  "expected": 2268.5
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 206.85651584768672,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    89.76775660262012,
+    86.94116518717287,
+    20.069206203969415,
+    157.80707009720794,
+    95.44393446377453,
+    163.3203331446959
+   ]
+  },
+  "expected": 34.24753544635823
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 400.0,
+   "material_count": 8,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    123.3762142032183,
+    193.09665228793978,
+    167.78119828667354,
+    10.67632248914756,
+    183.4761884505493,
+    79.15987916758642
+   ]
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 88.83180347554611,
+   "material_count": 8,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 9807.5
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 5.0,
+   "material_count": 4,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0
+  },
+  "expected": 76.0
+ },
+ {
+  "options": {
+   "width": 57.592543472294125,
+   "model_height": 100.0,
+   "material_count": 4,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    75.10334408549018,
+    153.59549080284103
+   ]
+  },
+  "expected": 251.29999999999998
+ },
+ {
+  "options": {
+   "width": 259.32162486015227,
+   "model_height": 400.0,
+   "material_count": 4,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    157.0300095976798
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 1,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    174.32915554609946,
+    86.27338472550889,
+    150.84555501733627,
+    186.55115605676647,
+    144.04126478128728,
+    152.03001826044485
+   ]
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 0.24,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 273.7599739911526
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    153.96505574342982,
+    33.34371056915448,
+    126.15988991062892,
+    96.8454533267739,
+    192.11394963298878,
+    7.475581025547973
+   ]
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 0.24,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    117.88543823068576
+   ]
+  },
+  "expected": 40419.875
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 100.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 233.35999276292924,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    30.327606565543096,
+    179.99401567769843,
+    122.02642502455465,
+    140.23007297457437,
+    29.466863793614117
+   ]
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 350.0,
+   "material_count": 1,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 80.02590246262834,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    148.31483576986224,
+    73.5449242948167,
+    88.75182967674309
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 5.0,
+   "material_count": 0,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 258.20898569233543,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    109.26531028335795
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 195.12830193510055,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    139.7267074189035,
+    61.79683617792755,
+    59.87939778171205,
+    42.15144429901798,
+    2.497424183972319
+   ]
+  },
+  "expected": 1312.25
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 0.24,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    118.78621975494936,
+    87.18655316411102,
+    192.55132859574,
+    103.57738882064038,
+    1.6240575310382477
+   ]
+  },
+  "expected": 6700.575
+ },
+ {
+  "options": {
+   "width": 188.48495972836582,
+   "model_height": 350.0,
+   "material_count": 0,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    24.686896906733892,
+    139.28338728411387,
+    76.69801986004212,
+    96.78680653367155
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 163.74096340105274,
+   "material_count": 3,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    56.31774086246468
+   ]
+  },
+  "expected": 154.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": -1.0,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 193.39998468348782,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    181.97081705955767,
+    63.931842053437805,
+    133.48704268333347,
+    149.17166882559658,
+    90.39851274756943
+   ]
+  },
+  "expected": 2792.7999999999997
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 0.24,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    81.06248126431304,
+    140.03869320942482,
+    59.835932753778366,
+    193.17358126874367,
+    130.34774842746592,
+    148.87253542239992
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": -1.0,
+   "material_count": 0,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    2.3726778179834485,
+    197.58907072504675,
+    82.66115091356423,
+    53.99429620564644,
+    176.6021920017894,
+    99.69307041024538
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 100.0,
+   "material_count": 3,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 5.0,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    146.38316625378005,
+    66.03620230304405,
+    25.897379423457334,
+    121.59712148516743,
+    137.68180292571802
+   ]
+  },
+  "expected": 1790.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 250.0,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    78.34022853685153
+   ]
+  },
+  "expected": 242362.5625
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 139.9267771612852,
+   "material_count": 2,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    127.50610149718975,
+    26.494748460808548,
+    78.4118202398925,
+    199.36762710585214,
+    123.34891550960204,
+    77.6869419552219
+   ]
+  },
+  "expected": 25.32357028817136
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    89.5951953421158,
+    155.2280213026028,
+    16.563966022954535,
+    114.32541214878971
+   ]
+  },
+  "expected": 458.5
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 0.24,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 181.24936457108276,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    73.67388394709549,
+    65.273947164928,
+    103.32520547602253,
+    119.72709693208195,
+    14.139482662392954,
+    178.64760072774737
+   ]
+  },
+  "expected": 90.9525
+ },
+ {
+  "options": {
+   "width": 104.94346571338657,
+   "model_height": 0.24,
+   "material_count": 7,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    9.252906087497848,
+    168.73297330746078,
+    62.01038220070101,
+    199.11229112835767
+   ]
+  },
+  "expected": 116.375
+ },
+ {
+  "options": {
+   "width": 34.26525822620332,
+   "model_height": 5.0,
+   "material_count": 8,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 272.04467304485104,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    75.08447900819466,
+    17.803289839518797,
+    87.42178399836587,
+    137.00110761839093,
+    139.31484894291032
+   ]
+  },
+  "expected": 330.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 350.0,
+   "material_count": 8,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    157.02151989151295
+   ]
+  },
+  "expected": 463.875
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": -1.0,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    71.11993520530513,
+    173.97570169336458,
+    109.70041612109434
+   ]
+  },
+  "expected": 1225.625
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 350.0,
+   "material_count": 4,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 88.5764379565558,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    24.612894104118112
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 100.0,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 82.14312659967013,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 733.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 288.8295948305596,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 298.13736465876946,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 485.84999999999997
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 350.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 205.18010639536882,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    28.343508839336163,
+    13.594190620139045,
+    102.34984265566965,
+    31.9502264931109
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 303.84921581371725,
+   "material_count": 4,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 36.10122052142812,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    198.26649467684229,
+    40.66342215022074,
+    92.22642269309134,
+    178.4777991083415,
+    163.25882713708185,
+    196.53268856857747
+   ]
+  },
+  "expected": 11784.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 110.7747223020759,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    141.61862863610503,
+    164.8349363329247
+   ]
+  },
+  "expected": 21.436629640276788
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 400.0,
+   "material_count": 3,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 20.87195083795577,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    1.5852038321160666,
+    198.9270495620492
+   ]
+  },
+  "expected": 2364.36875
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    61.44952630400906,
+    196.9954833289794
+   ]
+  },
+  "expected": 6618.4
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 250.0,
+   "material_count": 8,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 738.5
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 350.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 289.1
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 1,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 168.6977179723028,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    173.6258842681276,
+    63.84061454132173,
+    195.96175850686362
+   ]
+  },
+  "expected": 597.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 0.24,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    185.09662031856158,
+    16.554928506020072,
+    72.35171215355467,
+    118.49055827554788,
+    66.24450355757648,
+    132.05257371191627
+   ]
+  },
+  "expected": 190.75
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 2,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    77.22686583411478,
+    104.67178787239588,
+    127.49033350516994
+   ]
+  },
+  "expected": 24.95375
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 0,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 6,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    121.99917552265522,
+    28.095769047960182
+   ]
+  },
+  "expected": 102.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": -1.0,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 82.13941056869216
+  },
+  "expected": 142.25
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 0.24,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    86.14766201036794,
+    136.38939302941978,
+    132.46580794899586,
+    71.08338505061833,
+    165.1382978054158,
+    193.39542859567527
+   ]
+  },
+  "expected": 22.7225
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 46.112616129948506,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    91.08511951684766
+   ]
+  },
+  "expected": 1676.625
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 250.0,
+   "material_count": 4,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    21.334906270358633,
+    51.30237755873257
+   ]
+  },
+  "expected": 94.17
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 86.60684232239264
+  },
+  "expected": 14847.875
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 5.0,
+   "material_count": 4,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    1.5382496656610956,
+    58.773992499798425,
+    93.86941413398193,
+    73.80907264373677,
+    41.864014383004914
+   ]
+  },
+  "expected": 268.86
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 100.0,
+   "material_count": 8,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 119.25
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 0.24,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0
+  },
+  "expected": 32001.125
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 352.0602841887234,
+   "material_count": 5,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    1.0463518934834326,
+    147.5665325551264,
+    44.653821287271334,
+    188.19913861913298,
+    143.66596311168067,
+    166.87685606509743
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 350.0,
+   "material_count": 3,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    138.96685475976793
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 0.24,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 209.625
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 350.0,
+   "material_count": 4,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 128.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 250.0,
+   "material_count": 0,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 100.0,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    121.41094762862986,
+    25.826996703147543
+   ]
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 78.14201429247225,
+   "model_height": 5.0,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    191.60401631243047,
+    8.939438144751865,
+    21.2009887237814,
+    162.09562231985743
+   ]
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 400.0,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    19.431688135719117,
+    60.37157139747216,
+    82.57547992406029,
+    156.15591401281569,
+    28.66284114020392
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 0.24,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 233.4128609334027,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 598.375
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 350.0,
+   "material_count": 7,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    159.91976009606645,
+    136.9372028875046,
+    144.6659317022603,
+    74.00119890600534,
+    62.017331133391764
+   ]
+  },
+  "expected": 80.245
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 400.0,
+   "material_count": 2,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    68.93098875147167,
+    26.279362211918823,
+    28.993864191396888
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 5.0,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    2.0086241597542687,
+    131.0974798795683,
+    71.4960561409641,
+    166.23883882567415
+   ]
+  },
+  "expected": 224.9375
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": -1.0,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 0,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    28.740050597515477,
+    125.65402466201974
+   ]
+  },
+  "expected": 421.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 61.763787092294024,
+   "material_count": 2,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 1309.75
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 3,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 101.74315559726153
+  },
+  "expected": 65.25
+ },
+ {
+  "options": {
+   "width": 247.35564040906604,
+   "model_height": 350.0,
+   "material_count": 0,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 0,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    22.081553039789338,
+    179.95403924699772
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 149.09584565291377,
+   "material_count": 0,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0
+  },
+  "expected": 26.546112753721836
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 5.0,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 45.0
+  },
+  "expected": 79.25
+ },
+ {
+  "options": {
+   "width": 104.0016926494001,
+   "model_height": 100.0,
+   "material_count": 0,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 199.70194195612748,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    68.90224507560887
+   ]
+  },
+  "expected": 20.0
+ },
+ {
+  "options": {
+   "width": 0.0,
+   "model_height": 267.4454998479759,
+   "material_count": 5,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 10698.4375
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 0.24,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 221.45627378735156,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    22.497281335467846,
+    165.82360580775776,
+    16.38873762697002,
+    66.06752890997501
+   ]
+  },
+  "expected": 38.5
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 257.0396747133937,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    26.6777328509497,
+    120.88282030539064,
+    77.42083201072802,
+    21.20259900695629
+   ]
+  },
+  "expected": 12561.375
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": -1.0,
+   "material_count": 1,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 4,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": []
+  },
+  "expected": 5.0
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 400.0,
+   "material_count": 0,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 68.24556499551962,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 1,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    113.2203874814973,
+    27.9932417780411,
+    28.26361471299088,
+    29.15481416649928
+   ]
+  },
+  "expected": 60.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 100.0,
+   "material_count": 7,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.4,
+   "purge_volume": 138.25578624967017,
+   "tower_infill_spacing_ratio": 1.65,
+   "extruder_count": 1,
+   "filament_change_volume": 240.5,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    123.79529764680403,
+    188.46658174216168
+   ]
+  },
+  "expected": 9341.15
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 100.0,
+   "material_count": 6,
+   "layer_height": 0.1,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 264.48608807422914,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": false,
+   "tool_purge_volumes": [
+    194.19136456347218,
+    186.341723784367,
+    185.86120321025496,
+    142.33739428200658,
+    80.9931776551891
+   ]
+  },
+  "expected": 1114.0
+ },
+ {
+  "options": {
+   "width": 110.05489930614723,
+   "model_height": 202.60419976460074,
+   "material_count": 6,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 140.0
+  },
+  "expected": 638.875
+ },
+ {
+  "options": {
+   "width": 22.0,
+   "model_height": 5.0,
+   "material_count": 7,
+   "layer_height": 0.0,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 1.5,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": []
+  },
+  "expected": 504.0
+ },
+ {
+  "options": {
+   "width": 30.0,
+   "model_height": 217.50781403189663,
+   "material_count": 4,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.0,
+   "purge_volume": 45.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 2,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    78.32250390506385
+   ]
+  },
+  "expected": 133.125
+ },
+ {
+  "options": {
+   "width": 35.0,
+   "model_height": 250.0,
+   "material_count": 2,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.6,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 1.0,
+   "extruder_count": 0,
+   "filament_change_volume": 1e-08,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    188.57618612385366
+   ]
+  },
+  "expected": 60.75
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 250.0,
+   "material_count": 0,
+   "layer_height": 0.08,
+   "nozzle_diameter": 0.2,
+   "purge_volume": 0.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 4,
+   "filament_change_volume": 10.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    182.7931070955517,
+    21.954144163296373,
+    15.597102945445783,
+    29.92672153275553,
+    40.59874705367559,
+    35.63713563727422
+   ]
+  },
+  "expected": 40.0
+ },
+ {
+  "options": {
+   "width": 2.0,
+   "model_height": 350.0,
+   "material_count": 0,
+   "layer_height": 0.2,
+   "nozzle_diameter": 0.8,
+   "purge_volume": 140.0,
+   "tower_infill_spacing_ratio": 0.0,
+   "extruder_count": 1,
+   "filament_change_volume": 0.0,
+   "cyclic_toolchanges": true,
+   "tool_purge_volumes": [
+    45.95585393006027,
+    63.31773093296147,
+    22.317483530066372
+   ]
+  },
+  "expected": 60.0
+ }
+]

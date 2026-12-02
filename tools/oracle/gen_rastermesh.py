@@ -33,7 +33,7 @@ from core import layered_meshing as lm
 from core import layered_z, mesh_generators as mg, print_layers
 from core.heightmap_loader import HeightmapLoader
 from core.mesh_export_parts import get_mesh_export_part_ranges, mesh_export_parts_are_conditional
-from core.pipeline import s06_voxel_building as s06, s07_mesh_generation as s07
+from core.pipeline import s06_voxel_building as s06, s07_mesh_generation as s07, s08_auxiliary_meshes as s08
 from core.pipeline.processing_ops.wireframe_extractor import extract_wireframe_mask
 
 OUT = FIXTURES / "rastermesh"
@@ -1187,13 +1187,166 @@ def boundary() -> Group:
     return g
 
 
+# ---------------------------------------------------------------- negative and zero scales
+
+def scales() -> Group:
+    """S07 and S08 with a negative or zero pixel scale: trimesh reverses the faces for a negative determinant."""
+    g = Group("negative_scale")
+    coat = SimpleNamespace(rgb=(12, 34, 56), name="Clear Coat")
+    runs = []
+    for case in ("structure_双面", "backing_separate_flat"):
+        for pixel_scale in (-0.1, 0.0, -0.42):
+            entry = {"case": case, "pixel_scale": pixel_scale}
+            try:
+                ctx = run_s06({**s06_cases()[case], "pixel_scale": pixel_scale})
+                ctx |= {"slot_names": ["White", "Red", "Yellow", "Blue"], "modeling_mode": ModelingMode.HIGH_FIDELITY,
+                        "preview_colors": {i: [10 * i, 20, 30, 255] for i in range(4)}, "target_h": 20, "target_w": 24,
+                        "resolved_coating_material": coat, "color_conf": {}}
+                ctx = s07.run(ctx)
+                entry["input"] = g.put({"full_matrix": ctx["full_matrix"], "voxel_z_edges": ctx.get("voxel_z_edges"),
+                                        "backing_metadata": dict(ctx["backing_metadata"]), "total_layers": ctx["total_layers"],
+                                        "layer_height_mm": ctx["layer_height_mm"], "structure_mode": ctx.get("structure_mode"),
+                                        "bambu_face_orientation": ctx.get("bambu_face_orientation")})
+                entry["s07"] = scene_entry(g, ctx)
+                before = list(ctx["scene"].geometry)
+                ctx |= {"separate_backing": True, "enable_coating": True, "bambu_face_orientation": "double",
+                        "enable_outline": True, "outline_width": 0.3}
+                ctx = s08.run(ctx)
+                entry["s08"] = [{"name": n, "mesh": mesh_entry(g, ctx["scene"].geometry[n])}
+                                for n in ctx["scene"].geometry if n not in before]
+            except Exception as error:  # noqa: BLE001
+                entry |= {"error": type(error).__name__, "message": str(error)}
+            runs.append(entry)
+    g.index["runs"] = runs
+    return g
+
+
+# ---------------------------------------------------------------- large images
+
+def large_inputs(size: int = 1600, layers: int = 5) -> dict:
+    """An image that rastermesh.test.ts makes with the same integer formulas, so that no input is in Git."""
+    y, x, z = np.indices((size, size, layers))
+    material = ((x // 37) * 3 + (y // 29) * 5 + z + ((x // 37) * (y // 29)) % 7) % 4
+    yy, xx = np.indices((size, size))
+    half = size / 2
+    solid = (xx - half + 0.5) ** 2 / half**2 + (yy - half + 0.5) ** 2 / half**2 <= 1
+    solid[size // 3: size // 2, size // 3: size // 2] = False
+    material[~solid] = -1
+    palette = np.array([[255, 0, 0], [17, 34, 51], [0, 0, 255], [250, 251, 252]], np.uint8)
+    return {"material_matrix": material.astype(np.int64), "mask_solid": solid,
+            "matched_rgb": palette[((xx // 53) + (yy // 41)) % 4], "pixel_scale": 0.1, "spacer_thick": 1.2,
+            "structure_mode": "双面", "backing_color_id": 0, "color_mode": "4-Color (RYBW)"}
+
+
+def large() -> Group:
+    """S06 -> S07 of a 1600 x 1600 image. Only digests of the outputs are kept."""
+    g = Group("large")
+    g.index["cases"] = {}
+    for name, extra in {"double": {}, "relief": RELIEF}.items():
+        ctx = run_s06({**large_inputs(), **extra})
+        entry = {"s06": g.out({k: ctx[k] for k in S06_KEYS if k in ctx})}
+        ctx |= {"slot_names": ["White", "Red", "Yellow", "Blue"], "modeling_mode": ModelingMode.HIGH_FIDELITY,
+                "preview_colors": {i: [10 * i, 20, 30, 255] for i in range(4)}, "target_h": 1600}
+        with mock.patch.dict(os.environ, {"LUMINA_DISABLE_PARALLEL_MESH": "1"}):
+            entry["s07"] = scene_entry(g, s07.run(ctx))
+        g.index["cases"][name] = entry
+    return g
+
+
+# ---------------------------------------------------------------- S08
+
+def auxiliary() -> Group:
+    """S08: its helpers, and S06 -> S07 -> S08 with every kind of auxiliary mesh."""
+    g = Group("s08")
+    g.index["outline_slots"] = [{"value": v, **g.call(s08._parse_outline_slot, v, 4)}
+                                for v in ("Slot 1", "Slot 3", "Slot 9", "Slot 0", "Slot -1", " Slot 2", "x", None, 3, "Slot ٣")]
+    g.index["rgba"] = [{"value": g.put(v), **g.call(s08._coerce_preview_rgba, v)}
+                       for v in ([1, 2, 3], [1, 2, 3, 4], (5, 6, 7, 8, 9), np.array([9, 8, 7], np.uint8), [1.7, 2.2, 3.9],
+                                 [1, 2], None, "abc", [1, "x", 3], [300, -1, 2])]
+    base = s06_inputs()
+    masks = [base["mask_solid"], np.ones((3, 4), bool), np.zeros((5, 6), bool), np.eye(6, dtype=bool)]
+    g.index["dilate"] = [{"mask": g.put(m), "width": w, **g.call(s08._dilate_mask_with_outline_padding, m, w)}
+                         for m in masks for w in (1, 2, 5)]
+    g.index["outline"] = []
+    for mask in masks:
+        for scale, width, thickness, layer in ((0.1, 0.35, 1.0, 0.08), (0.42, 2.0, 0.12, 0.12), (0.1, 0.01, 0.0, 0.08)):
+            def make(mask=mask, scale=scale, width=width, thickness=thickness, layer=layer):
+                return mesh_entry(g, s08._generate_outline_mesh(mask, scale, width, thickness, mask.shape[0],
+                                                                layer_height_mm=layer))
+            g.index["outline"].append({"mask": g.put(mask), "args": [scale, width, thickness, layer], **g.call(make)})
+
+    sources = {"double": "structure_双面", "single": "structure_单面", "relief": "layers_5_relief",
+               "separate": "backing_separate_flat", "wire": "cloisonne_bool", "archive": "archive_height"}
+    loop = {"width_mm": 2.0, "length_mm": 3.0, "hole_dia_mm": 0.8, "attach_x_mm": 1.2, "attach_y_mm": 0.4, "angle_deg": 30.0,
+            "color_id": 1}
+    coat = SimpleNamespace(rgb=(12, 34, 56), name="Clear Coat")
+    options = {
+        "plain": {}, "backing": {"separate_backing": True}, "backing_color": {"separate_backing": True, "separate_backing_color_id": 2},
+        "archive": {"material_source": "material_archive", "material_base_channel_idx": 3, "separate_backing": True},
+        "wire": {"enable_cloisonne": True}, "free": {"free_color_set": {"#112233", "#FF0000", "#abcdef", "", "#zz0000"}},
+        "coating": {"enable_coating": True, "coating_height_mm": 0.09},
+        "coating_up": {"enable_coating": True, "bambu_face_orientation": "up"},
+        "coating_double": {"enable_coating": True, "bambu_face_orientation": "double", "enable_outline": True},
+        "coating_outline": {"enable_coating": True, "enable_outline": True, "outline_width": 0.35},
+        "coating_up_outline": {"enable_coating": True, "bambu_face_orientation": "up", "enable_outline": True},
+        "outline": {"enable_outline": True}, "outline_batch": {"enable_outline": True, "outline_width": 0.25, "batch_preview": True},
+        "loop": {"add_loop": True, "loop_info": loop},
+        "boundary_outline": {"boundary": True, "enable_outline": True, "outline_width": 0.3, "enable_coating": True},
+        "boundary_up": {"boundary": True, "enable_outline": True, "enable_coating": True, "bambu_face_orientation": "up"},
+    }
+    runs = []
+    for source_name, case in sources.items():
+        cases = s06_cases()
+        s06_ctx = run_s06(cases[case])
+        for option_name, extra in options.items():
+            if source_name not in ("double", "single") and option_name not in ("plain", "backing", "wire", "coating_up", "outline"):
+                continue
+            extra = json.loads(json.dumps(extra, default=list))
+            if "free_color_set" in extra:
+                extra["free_color_set"] = set(extra["free_color_set"])
+            boundary = extra.pop("boundary", False)
+            ctx = {k: v for k, v in s06_ctx.items()}
+            ctx |= {"slot_names": ["White", "Red", "Yellow", "Blue"], "modeling_mode": ModelingMode.HIGH_FIDELITY,
+                    "preview_colors": {i: [10 * i, 20, 30, 255] for i in range(4)}, "target_h": 20, "target_w": 24,
+                    "resolved_coating_material": coat, "color_conf": {}}
+            if boundary:
+                path = DATA / "s08_boundary.json"
+                path.write_text(json.dumps(polygon_cases()["hole"]), encoding="utf-8")
+                ctx["piece_boundary_geometry_path"] = str(path)
+            entry = {"source": source_name, "option": option_name}
+            try:
+                ctx = s07.run(ctx)
+                before = list(ctx["scene"].geometry)
+                inputs = {"full_matrix": ctx["full_matrix"], "voxel_z_edges": ctx.get("voxel_z_edges"),
+                          "backing_metadata": {k: v for k, v in ctx["backing_metadata"].items()},
+                          "total_layers": ctx["total_layers"], "layer_height_mm": ctx["layer_height_mm"],
+                          "bambu_face_orientation": ctx.get("bambu_face_orientation"), "structure_mode": ctx.get("structure_mode")}
+                entry["input"] = g.put(inputs)
+                ctx |= extra
+                ctx = s08.run(ctx)
+                added = [name for name in ctx["scene"].geometry if name not in before]
+                entry["result"] = {
+                    "added": [{"name": n, "mesh": mesh_entry(g, ctx["scene"].geometry[n]),
+                               "face_color": np.asarray(ctx["scene"].geometry[n].visual.face_colors)[0].tolist()} for n in added],
+                    "valid_slot_names": ctx["valid_slot_names"],
+                    "preview_colors": {str(k): g.out(v) for k, v in ctx["preview_colors"].items()},
+                    "loop_added": ctx["loop_added"], "outline_added": ctx["outline_added"],
+                    "loop_info": g.out(ctx.get("loop_info")),
+                    "preview_outline": mesh_entry(g, ctx.get("preview_outline_mesh"))}
+            except Exception as error:  # noqa: BLE001
+                entry |= {"error": type(error).__name__, "message": str(error)}
+            runs.append(entry)
+    g.index["runs"] = runs
+    return g
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--only", action="append")
     args = parser.parse_args()
     different = []
-    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats, boundary)}
+    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats, boundary, auxiliary, large, scales)}
     for name in args.only or makers:
         deterministic()
         g = makers[name]()
