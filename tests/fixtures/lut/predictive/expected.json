@@ -1,0 +1,13799 @@
+{
+ "params": [
+  [
+   0.08,
+   5,
+   "Top2Bottom"
+  ],
+  [
+   0.08,
+   5,
+   "Bottom2Top"
+  ],
+  [
+   0.0809,
+   5,
+   "Top2Bottom"
+  ],
+  [
+   0.08,
+   6,
+   "Top2Bottom"
+  ],
+  [
+   0.04,
+   10,
+   "Top2Bottom"
+  ],
+  [
+   0.12,
+   3,
+   "Top2Bottom"
+  ],
+  [
+   0.08,
+   2,
+   "Top2Bottom"
+  ],
+  [
+   0.04,
+   2,
+   "Top2Bottom"
+  ],
+  [
+   0.1,
+   5,
+   "Top2Bottom"
+  ],
+  [
+   0.08,
+   5,
+   "other"
+  ]
+ ],
+ "sources": [
+  "loaded:pkg.msgpack",
+  "loaded:pkg_bambu_other.msgpack",
+  "loaded:recipes.msgpack",
+  "loaded:keyed.json",
+  "loaded:colordb.msgpack",
+  "package_path",
+  "broken_package_path",
+  "recipe_path",
+  "recipe_path_bad",
+  "both_paths",
+  "stage_only",
+  "stage_and_package",
+  "supported_modes",
+  "empty",
+  "missing_package",
+  "runtime_not_dict",
+  "runtime_bad_modes"
+ ],
+ "resolved": {
+  "loaded:pkg.msgpack": {
+   "modes": {
+    "value": {
+     "0.08x6": {
+      "mode_key": "0.08x6",
+      "layer_height_mm": 0.08,
+      "color_layers": 6,
+      "layer_order": "Bottom2Top",
+      "threshold": 4.0,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "fa10887aaa1f256ce0c16c93fcf4b10043ae3d7f90b7b335b63bc984db35b4c6",
+      "pred_lab": "d9355c5ea01217b4875ace808d5282b8bf8dc4de47af604d88f06396cfa5093e"
+     },
+     "0.08x5": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 2.5,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "39e315e99128b285ab77f14a5c44c5fbd5526b3656983d921a14f2c5307a62bf",
+      "pred_lab": "7b87ba0507f3062f4de4f01af0f3f5708abe89e6218b5c0d3c036c9c498474fa"
+     },
+     "0.04x10": {
+      "mode_key": "0.04x10",
+      "layer_height_mm": 0.04,
+      "color_layers": 10,
+      "layer_order": "Top2Bottom",
+      "threshold": 4.0,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "54dc6d83ec7395138e8c63e49f10875d55c9a33a53870aa3e354923fd0624567",
+      "pred_lab": "4f9656f1c699f2de1e2c94e4990ebba181412e48f8872649f994c7fc4fda0fbb"
+     }
+    }
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "0.08x6",
+      "color_layers": 6,
+      "layer_height_mm": 0.08,
+      "layer_order": "Bottom2Top"
+     },
+     {
+      "mode_key": "0.08x5",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     },
+     {
+      "mode_key": "0.04x10",
+      "color_layers": 10,
+      "layer_height_mm": 0.04,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 2.5,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "39e315e99128b285ab77f14a5c44c5fbd5526b3656983d921a14f2c5307a62bf",
+      "pred_lab": "7b87ba0507f3062f4de4f01af0f3f5708abe89e6218b5c0d3c036c9c498474fa"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Bottom2Top",
+      "threshold": 2.5,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "16cc8a8484da5b103d52646bb71a1e1e0d96bc9d38fc026ce528595ac32860e6",
+      "pred_lab": "7b87ba0507f3062f4de4f01af0f3f5708abe89e6218b5c0d3c036c9c498474fa"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 2.5,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "39e315e99128b285ab77f14a5c44c5fbd5526b3656983d921a14f2c5307a62bf",
+      "pred_lab": "7b87ba0507f3062f4de4f01af0f3f5708abe89e6218b5c0d3c036c9c498474fa"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x6",
+      "layer_height_mm": 0.08,
+      "color_layers": 6,
+      "layer_order": "Top2Bottom",
+      "threshold": 4.0,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "2dab12d74742601e07f5dc705b1e664933d0b76ba1caaf62c3f10eb3bf94abb4",
+      "pred_lab": "d9355c5ea01217b4875ace808d5282b8bf8dc4de47af604d88f06396cfa5093e"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.04x10",
+      "layer_height_mm": 0.04,
+      "color_layers": 10,
+      "layer_order": "Top2Bottom",
+      "threshold": 4.0,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "54dc6d83ec7395138e8c63e49f10875d55c9a33a53870aa3e354923fd0624567",
+      "pred_lab": "4f9656f1c699f2de1e2c94e4990ebba181412e48f8872649f994c7fc4fda0fbb"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "other",
+      "threshold": 2.5,
+      "margin": 0.5,
+      "substrate_idx": null,
+      "recipes": "39e315e99128b285ab77f14a5c44c5fbd5526b3656983d921a14f2c5307a62bf",
+      "pred_lab": "7b87ba0507f3062f4de4f01af0f3f5708abe89e6218b5c0d3c036c9c498474fa"
+     }
+    }
+   ]
+  },
+  "loaded:pkg_bambu_other.msgpack": {
+   "modes": {
+    "value": {
+     "0.08x5": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    }
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "0.08x5",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Bottom2Top",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "a0a49a06ba67590e6123817667259115be1b0319c8cadd2c94d91e989416e4c8",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "other",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    }
+   ]
+  },
+  "loaded:recipes.msgpack": {
+   "modes": {
+    "value": {
+     "0.12x3": {
+      "mode_key": "0.12x3",
+      "layer_height_mm": 0.12,
+      "color_layers": 3,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "a15217e26b997b6b7e7c36aeb0d5c282926cd525c10575adaa5fdbbe243f3fd4",
+      "pred_lab": "44f47422f4f9c3d4338517b2c1efd7d64338729c89092cfd1338b8ee51ddb2f3"
+     }
+    }
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "0.12x3",
+      "color_layers": 3,
+      "layer_height_mm": 0.12,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "0.12x3",
+      "layer_height_mm": 0.12,
+      "color_layers": 3,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "a15217e26b997b6b7e7c36aeb0d5c282926cd525c10575adaa5fdbbe243f3fd4",
+      "pred_lab": "44f47422f4f9c3d4338517b2c1efd7d64338729c89092cfd1338b8ee51ddb2f3"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    }
+   ]
+  },
+  "loaded:keyed.json": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": []
+   },
+   "runtimes": [
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    }
+   ]
+  },
+  "loaded:colordb.msgpack": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": []
+   },
+   "runtimes": [
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    }
+   ]
+  },
+  "package_path": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "0.08x5",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Bottom2Top",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "a0a49a06ba67590e6123817667259115be1b0319c8cadd2c94d91e989416e4c8",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "other",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    }
+   ]
+  },
+  "broken_package_path": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'x'"
+    ]
+   },
+   "runtimes": [
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    },
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ]
+  },
+  "recipe_path": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "0.08x5",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "layer_order": "Bottom2Top"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "43bd67b37c05c3fa57a7a329a188ffd3209dd2867f8af399afc5cc049e89fb7f",
+      "pred_lab": "bf4a2a4286180968dada95367e1d72e350314881938a35487e7c034954b81898"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Bottom2Top",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "0a16a3abdb213d0c93b29e1abf5ea43a6b30a30e264a6efe84c4a706a66720ed",
+      "pred_lab": "bf4a2a4286180968dada95367e1d72e350314881938a35487e7c034954b81898"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "43bd67b37c05c3fa57a7a329a188ffd3209dd2867f8af399afc5cc049e89fb7f",
+      "pred_lab": "bf4a2a4286180968dada95367e1d72e350314881938a35487e7c034954b81898"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "other",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "43bd67b37c05c3fa57a7a329a188ffd3209dd2867f8af399afc5cc049e89fb7f",
+      "pred_lab": "bf4a2a4286180968dada95367e1d72e350314881938a35487e7c034954b81898"
+     }
+    }
+   ]
+  },
+  "recipe_path_bad": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "error": [
+     "UnicodeDecodeError",
+     "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+    ]
+   },
+   "runtimes": [
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    },
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ]
+  },
+  "both_paths": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "0.08x5",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Bottom2Top",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "a0a49a06ba67590e6123817667259115be1b0319c8cadd2c94d91e989416e4c8",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "other",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    }
+   ]
+  },
+  "stage_only": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": []
+   },
+   "runtimes": [
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    }
+   ]
+  },
+  "stage_and_package": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "0.08x5",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Bottom2Top",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "a0a49a06ba67590e6123817667259115be1b0319c8cadd2c94d91e989416e4c8",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "other",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    }
+   ]
+  },
+  "supported_modes": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "0.10x7",
+      "color_layers": 7,
+      "layer_height_mm": 0.1,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Bottom2Top",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "a0a49a06ba67590e6123817667259115be1b0319c8cadd2c94d91e989416e4c8",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "Top2Bottom",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "0.08x5",
+      "layer_height_mm": 0.08,
+      "color_layers": 5,
+      "layer_order": "other",
+      "threshold": 5.0,
+      "margin": 0.7,
+      "substrate_idx": null,
+      "recipes": "07d9651b78972a31d41d4eab9a08d1810decb9070c6f9ddd73ffaf3e05bcbe96",
+      "pred_lab": "052c6e3f534ad21eb1c4007a5c2ad412e626bd88ee8f8ff3168d62b31bf759e9"
+     }
+    }
+   ]
+  },
+  "empty": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": []
+   },
+   "runtimes": [
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    }
+   ]
+  },
+  "missing_package": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "error": [
+     "FileNotFoundError",
+     "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+    ]
+   },
+   "runtimes": [
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    },
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ]
+  },
+  "runtime_not_dict": {
+   "modes": {
+    "value": {}
+   },
+   "supported": {
+    "value": []
+   },
+   "runtimes": [
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    }
+   ]
+  },
+  "runtime_bad_modes": {
+   "modes": {
+    "value": {
+     "a": {
+      "mode_key": "a",
+      "layer_height_mm": 0.08,
+      "color_layers": 2,
+      "layer_order": "Top2Bottom",
+      "threshold": 2.0,
+      "margin": 0.25,
+      "substrate_idx": null,
+      "recipes": "26e8a3d7f34e54d00e2a2b4b97b33f0d02ef16c198b2315964c285ff79e8a633",
+      "pred_lab": "ddccc9aa82dc314590d93c04e7d78b5defae12ab3ba6ef25c8b8057b5db02fde"
+     },
+     "d": {
+      "mode_key": "d",
+      "layer_height_mm": 0.04,
+      "color_layers": 2,
+      "layer_order": "Bottom2Top",
+      "threshold": 1.0,
+      "margin": 0.25,
+      "substrate_idx": 2,
+      "recipes": "496f3f93c72b7e3ecb7266f4388dc3130e081b2769a770912962402027879150",
+      "pred_lab": "7617b3743827ad744c7fed565a875721e947b8f9fdb3f9101b700f65d0470fae"
+     }
+    }
+   },
+   "supported": {
+    "value": [
+     {
+      "mode_key": "a",
+      "color_layers": 2,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     },
+     {
+      "mode_key": "d",
+      "color_layers": 2,
+      "layer_height_mm": 0.04,
+      "layer_order": "Bottom2Top"
+     }
+    ]
+   },
+   "runtimes": [
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    },
+    {
+     "value": {
+      "mode_key": "a",
+      "layer_height_mm": 0.08,
+      "color_layers": 2,
+      "layer_order": "Top2Bottom",
+      "threshold": 2.0,
+      "margin": 0.25,
+      "substrate_idx": null,
+      "recipes": "26e8a3d7f34e54d00e2a2b4b97b33f0d02ef16c198b2315964c285ff79e8a633",
+      "pred_lab": "ddccc9aa82dc314590d93c04e7d78b5defae12ab3ba6ef25c8b8057b5db02fde"
+     }
+    },
+    {
+     "value": {
+      "mode_key": "d",
+      "layer_height_mm": 0.04,
+      "color_layers": 2,
+      "layer_order": "Top2Bottom",
+      "threshold": 1.0,
+      "margin": 0.25,
+      "substrate_idx": 2,
+      "recipes": "496f3f93c72b7e3ecb7266f4388dc3130e081b2769a770912962402027879150",
+      "pred_lab": "7617b3743827ad744c7fed565a875721e947b8f9fdb3f9101b700f65d0470fae"
+     }
+    },
+    {
+     "value": null
+    },
+    {
+     "value": null
+    }
+   ]
+  }
+ },
+ "predictions": {
+  "loaded:pkg.msgpack": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     0,
+     3,
+     2
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       43,
+       126
+      ],
+      "lab": [
+       5.454929828643799,
+       -41.25881576538086,
+       -76.77889251708984
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     2,
+     2,
+     2,
+     3,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       255,
+       214,
+       108
+      ],
+      "lab": [
+       94.35298919677734,
+       29.943395614624023,
+       66.71000671386719
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (7,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     2,
+     3,
+     0,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       43,
+       126
+      ],
+      "lab": [
+       5.454929828643799,
+       -41.25881576538086,
+       -76.77889251708984
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     1,
+     3,
+     2,
+     2,
+     2
+    ],
+    {
+     "value": {
+      "rgb": [
+       255,
+       214,
+       108
+      ],
+      "lab": [
+       94.35298919677734,
+       29.943395614624023,
+       66.71000671386719
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (7,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     0,
+     3,
+     2
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       43,
+       126
+      ],
+      "lab": [
+       5.454929828643799,
+       -41.25881576538086,
+       -76.77889251708984
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     2,
+     2,
+     2,
+     3,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       255,
+       214,
+       108
+      ],
+      "lab": [
+       94.35298919677734,
+       29.943395614624023,
+       66.71000671386719
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (7,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     3,
+     3,
+     1,
+     0,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       208,
+       128,
+       139
+      ],
+      "lab": [
+       62.20297622680664,
+       32.10340118408203,
+       7.081149578094482
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x6"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     2,
+     3,
+     1,
+     1,
+     3,
+     2
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       234,
+       253
+      ],
+      "lab": [
+       82.53414154052734,
+       -56.25387191772461,
+       -26.24494171142578
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x6"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (5,6) (7,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     3,
+     1,
+     2,
+     1,
+     3,
+     3,
+     0,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       177,
+       255
+      ],
+      "lab": [
+       66.0794906616211,
+       -19.28474998474121,
+       -64.4473876953125
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.04x10"
+     }
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     3,
+     3,
+     3,
+     1,
+     0,
+     3,
+     2,
+     2
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       84,
+       0
+      ],
+      "lab": [
+       28.25968360900879,
+       -59.964962005615234,
+       40.68461990356445
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.04x10"
+     }
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,10) (11,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     1,
+     0,
+     3,
+     2
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       43,
+       126
+      ],
+      "lab": [
+       5.454929828643799,
+       -41.25881576538086,
+       -76.77889251708984
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     2,
+     2,
+     2,
+     3,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       255,
+       214,
+       108
+      ],
+      "lab": [
+       94.35298919677734,
+       29.943395614624023,
+       66.71000671386719
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (7,5) (6,) "
+     ]
+    }
+   ]
+  ],
+  "loaded:pkg_bambu_other.msgpack": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ]
+  ],
+  "loaded:recipes.msgpack": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       174,
+       137,
+       110
+      ],
+      "lab": [
+       60.0,
+       10.0,
+       20.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.12x3"
+     }
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       65,
+       74,
+       72
+      ],
+      "lab": [
+       30.5,
+       -4.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.12x3"
+     }
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (2,3) (4,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ]
+  ],
+  "loaded:keyed.json": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ]
+  ],
+  "loaded:colordb.msgpack": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ]
+  ],
+  "package_path": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ]
+  ],
+  "broken_package_path": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "invalid literal for int() with base 10: 'x'"
+     ]
+    }
+   ]
+  ],
+  "recipe_path": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       174,
+       137,
+       110
+      ],
+      "lab": [
+       60.0,
+       10.0,
+       20.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       65,
+       74,
+       72
+      ],
+      "lab": [
+       30.5,
+       -4.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       226,
+       226,
+       226
+      ],
+      "lab": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       174,
+       137,
+       110
+      ],
+      "lab": [
+       60.0,
+       10.0,
+       20.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       65,
+       74,
+       72
+      ],
+      "lab": [
+       30.5,
+       -4.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       226,
+       226,
+       226
+      ],
+      "lab": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       174,
+       137,
+       110
+      ],
+      "lab": [
+       60.0,
+       10.0,
+       20.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       65,
+       74,
+       72
+      ],
+      "lab": [
+       30.5,
+       -4.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       226,
+       226,
+       226
+      ],
+      "lab": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       174,
+       137,
+       110
+      ],
+      "lab": [
+       60.0,
+       10.0,
+       20.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       65,
+       74,
+       72
+      ],
+      "lab": [
+       30.5,
+       -4.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       226,
+       226,
+       226
+      ],
+      "lab": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,5) (6,) "
+     ]
+    }
+   ]
+  ],
+  "recipe_path_bad": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "UnicodeDecodeError",
+      "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+     ]
+    }
+   ]
+  ],
+  "both_paths": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ]
+  ],
+  "stage_only": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ]
+  ],
+  "stage_and_package": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ]
+  ],
+  "supported_modes": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       167,
+       100,
+       255
+      ],
+      "lab": [
+       57.29518508911133,
+       59.18986892700195,
+       -71.31488037109375
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       0,
+       33,
+       125
+      ],
+      "lab": [
+       8.898981094360352,
+       8.380102157592773,
+       -69.5923080444336
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "0.08x5"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (4,5) (6,) "
+     ]
+    }
+   ]
+  ],
+  "empty": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ]
+  ],
+  "missing_package": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "FileNotFoundError",
+      "[Errno 2] No such file or directory: 'lut-preset/Custom/none.msgpack'"
+     ]
+    }
+   ]
+  ],
+  "runtime_not_dict": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ]
+  ],
+  "runtime_bad_modes": [
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "Bottom2Top"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.0809,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     6,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     10,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.12,
+     3,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     1
+    ],
+    {
+     "value": {
+      "rgb": [
+       12,
+       2,
+       0
+      ],
+      "lab": [
+       1.0,
+       2.0,
+       3.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "a"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     1,
+     0
+    ],
+    {
+     "value": {
+      "rgb": [
+       26,
+       10,
+       0
+      ],
+      "lab": [
+       4.0,
+       5.0,
+       6.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "a"
+     }
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (2,2) (3,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     3,
+     3
+    ],
+    {
+     "value": {
+      "rgb": [
+       40,
+       20,
+       11
+      ],
+      "lab": [
+       9.0,
+       9.0,
+       9.0
+      ],
+      "source": "runtime_package",
+      "runtime_mode_key": "d"
+     }
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "Recipe is not present in the runtime package; exact prediction unavailable for package-only source"
+     ]
+    }
+   ],
+   [
+    [
+     0.04,
+     2,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,2) (3,) "
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.1,
+     5,
+     "Top2Bottom"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ],
+   [
+    [
+     0.08,
+     5,
+     "other"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    {
+     "error": [
+      "ValueError",
+      "No predictive runtime available for this source"
+     ]
+    }
+   ]
+  ]
+ },
+ "matches": {
+  "float": {
+   "match_mode": "predictive",
+   "runtime_mode_key": "0.08x5",
+   "matched_rgb": "287a5400a67350ce8c59de3a354ac20a280c42b7f73205050c05d185b703d07b",
+   "recipes": "fe206c4b41c773553fd681ceff2745c98ac64d024197ca5bdca829bb7effc4f7",
+   "distances": "67963516a6512ddc465402002cc966725553a39e8ef8c91d590272b097b7a927",
+   "threshold": 5.0,
+   "margin": 0.7,
+   "within_threshold": "865c0c7f485c79d3e982fe99b1d7ce8b296b294f029a18cd816ab38531b73839"
+  },
+  "uint8": {
+   "match_mode": "predictive",
+   "runtime_mode_key": "0.04x6",
+   "matched_rgb": "cc2e3bffdadcdd8f4983fc5f45917fec226069fd0c8b5c83d3adcecf427a9a84",
+   "recipes": "5307a83b4026238b14554666c0c09a3ed0c5524a63af72193d6ebd9fc9b18ec2",
+   "distances": "c8a03f4f5667d4f5f7bfe85161ef9e5b7f4086e7aa52b8697169f9637fb9feb1",
+   "threshold": 3.0,
+   "margin": 0.5,
+   "within_threshold": "699d82984a37a8dbc9f310a78fc998d1dfe3cad9012082b23c281f1159c384a5"
+  },
+  "small": {
+   "match_mode": "predictive",
+   "runtime_mode_key": "0.08x2",
+   "matched_rgb": "65a61d44ab4ede018b073b7e61652cb17bf3f2582a8555d171b41e4481a2099c",
+   "recipes": "f230f7685563c3c61189bcfb21baaa5a86c8eeb288cb7933c97ac041cdd48860",
+   "distances": "cf663a308318cc43b15e0dacf8de2548a8dd3f71b1bfa7e7680e96688aa5f9ac",
+   "threshold": 0.0,
+   "margin": 0.7,
+   "within_threshold": "48ecfc05f5eb41e207ba9304b6676fd46f3fb23b213ecb7a0096f0d984333594"
+  },
+  "empty": {
+   "error": [
+    "ValueError",
+    "Predictive runtime has no candidate recipes"
+   ]
+  }
+ },
+ "select": [
+  [
+   [
+    0.08,
+    5,
+    "Top2Bottom"
+   ],
+   {
+    "value": null
+   }
+  ],
+  [
+   [
+    0.08,
+    5,
+    "Bottom2Top"
+   ],
+   {
+    "value": null
+   }
+  ],
+  [
+   [
+    0.0809,
+    5,
+    "Top2Bottom"
+   ],
+   {
+    "value": null
+   }
+  ],
+  [
+   [
+    0.08,
+    6,
+    "Top2Bottom"
+   ],
+   {
+    "value": null
+   }
+  ],
+  [
+   [
+    0.04,
+    10,
+    "Top2Bottom"
+   ],
+   {
+    "value": null
+   }
+  ],
+  [
+   [
+    0.12,
+    3,
+    "Top2Bottom"
+   ],
+   {
+    "value": null
+   }
+  ],
+  [
+   [
+    0.08,
+    2,
+    "Top2Bottom"
+   ],
+   {
+    "value": {
+     "mode_key": "a",
+     "layer_height_mm": 0.08,
+     "color_layers": 2,
+     "layer_order": "Top2Bottom",
+     "threshold": 2.0,
+     "margin": 0.25,
+     "substrate_idx": null,
+     "recipes": "26e8a3d7f34e54d00e2a2b4b97b33f0d02ef16c198b2315964c285ff79e8a633",
+     "pred_lab": "ddccc9aa82dc314590d93c04e7d78b5defae12ab3ba6ef25c8b8057b5db02fde"
+    }
+   }
+  ],
+  [
+   [
+    0.04,
+    2,
+    "Top2Bottom"
+   ],
+   {
+    "value": {
+     "mode_key": "d",
+     "layer_height_mm": 0.04,
+     "color_layers": 2,
+     "layer_order": "Top2Bottom",
+     "threshold": 1.0,
+     "margin": 0.25,
+     "substrate_idx": 2,
+     "recipes": "496f3f93c72b7e3ecb7266f4388dc3130e081b2769a770912962402027879150",
+     "pred_lab": "7617b3743827ad744c7fed565a875721e947b8f9fdb3f9101b700f65d0470fae"
+    }
+   }
+  ],
+  [
+   [
+    0.1,
+    5,
+    "Top2Bottom"
+   ],
+   {
+    "value": null
+   }
+  ],
+  [
+   [
+    0.08,
+    5,
+    "other"
+   ],
+   {
+    "value": null
+   }
+  ]
+ ]
+}
