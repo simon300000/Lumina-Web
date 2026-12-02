@@ -7,7 +7,7 @@
 // LUMINA_CLOUD_LUT_DIR, so the default folders are always used. Paths are library paths such as
 // `lut-preset/Custom/a.json`. Upstream resolves paths to absolute ones; here they stay library paths.
 //
-// Saving, uploading and deleting LUTs are added separately.
+// Saving, uploading and deleting are at the end of LUTManager.
 import { getLogger } from "../api/structured_logging";
 import { decodeUtf8 } from "../lib/utf8";
 import { ColorSystem } from "../config/color_system";
@@ -25,9 +25,10 @@ import {
   resolveNativePath, resolveRelativePath, rethrowSiteErrors, selectNativeDbPathsForMode, splitChannelKey,
   standardLabToRgbUint8,
 } from "../core/native_reference";
-import { AttributeError, KeyError, OSError, PyTypeError, ValueError } from "../engine/errors";
+import { AttributeError, IndexError, KeyError, OSError, PyTypeError, ValueError } from "../engine/errors";
+import { withLock } from "../engine/db";
 import { readStaticData } from "../engine/static_data";
-import { type UserFile, getUserFile, listUserFiles, readUserFileBytes } from "../engine/user_files";
+import { type UserFile, changeUserFiles, getUserFile, listUserFiles, readUserFileBytes } from "../engine/user_files";
 import { writeFile } from "../engine/storage";
 import { getTop1296Colors, selectExtended1444Colors } from "../core/calibration";
 import { type NpyArray, NpzFile, npLoad, saveNpz } from "../lib/npy";
@@ -38,6 +39,8 @@ import {
 import { clampRgb, labToSrgb } from "../lib/color_diff";
 import { compareCodePoints, pyFloat, pyJsonDumps } from "../lib/python_json";
 import { convertRecipeBetweenOrders, expandRecipeByLayerHeight, padRecipeToLayerCount } from "../core/recipe_order";
+import { pathName, pathStem } from "../lib/python_path";
+import { COLOR_RGB2Lab } from "../wasm/opencv";
 
 const log = getLogger("utils.lut_manager");
 
@@ -1556,12 +1559,255 @@ export class LUTManager {
     metadata.extensions.set("source_references", references);
 
     const rows = rgbRows.length / 3;
-    return writeFile(saveNpz({
-      rgb: { dtype: "uint8", shape: [rows, 3], data: Uint8Array.from(rgbRows) },
-      stacks: { dtype: "int32", shape: [rows, stackWidth], data: Int32Array.from(stackRows) },
-      metadata_json: { dtype: "str", shape: [], data: [pyJsonDumps(metadata.toDict(), { ensureAscii: false })] },
-    }), ".npz");
+    return this.saveNpzWithMetadata(
+      "runtime.npz",
+      { dtype: "uint8", shape: [rows, 3], data: Uint8Array.from(rgbRows) },
+      { dtype: "int32", shape: [rows, stackWidth], data: Int32Array.from(stackRows) },
+      metadata,
+    );
   }
+
+  // ---- saving ----
+  //
+  // Destinations: a library path ("lut-preset/...") is written in one transaction. Any other path only gives the
+  // file name: the data goes to a new temporary file with that suffix. Both return the path that was written.
+  // Library writes that first check what exists must hold `withLock("luts", ...)`; the functions that only write
+  // (saveKeyedJson, saveNpzWithMetadata) do not take the lock themselves, so callers can hold it around them.
+
+  /**
+   * `save_keyed_json()`: Keyed JSON with indent 4, the name taken from the file name, and Lab from OpenCV
+   * (uint8 Lab, scaled) when `lab` is not given.
+   */
+  static async saveKeyedJson(
+    path: string, rgb: NpyArray, stacks: NpyArray | null, metadata: LUTMetadata, options: SaveKeyedJsonOptions = {},
+  ): Promise<string> {
+    const { lab = null, sources = null, preserveExtensions = true, legacySave = false } = options;
+    const meta = metadata.toDict();
+    if (stacks !== null && stacks.shape.length === 2 && stacks.shape[1]! > 0) {
+      meta.set("max_color_layers", stacks.shape[1]!);
+    }
+    if (legacySave || !preserveExtensions) {
+      for (const key of [...metadata.extensions.keys()]) meta.delete(key);
+      if (metadata.schema_version !== null) meta.delete("schema_version");
+      if (metadata.capabilities.length > 0) meta.delete("capabilities");
+    }
+    meta.set("name", pathStem(path));
+
+    const paletteNames = metadata.palette.map((entry) => entry.color);
+    const n = lengthOf(rgb);
+    const labValues = lab === null ? await opencvLabOf(rgb, n) : labRows(lab, n);
+    const columns = rgb.shape.length >= 2 ? rgb.shape.slice(1).reduce((a, b) => a * b, 1) : 1;
+    if (rgb.shape.length !== 2) throw new PyTypeError("Keyed JSON rows must be RGB rows");
+    const stackRows = stacks === null ? 0 : lengthOf(stacks);
+    if (stacks !== null && stacks.shape.length !== 2) throw new PyTypeError("Keyed JSON recipes must be rows");
+    const stackWidth = stacks?.shape[1] ?? 0;
+    const entries: LutDict[] = [];
+    for (let i = 0; i < n; i++) {
+      const [r, g, b] = [0, 1, 2].map((j) => {
+        if (j >= columns) throw new IndexError(`index ${j} is out of bounds for axis 0 with size ${columns}`);
+        return pyIntOf(rgb.data[i * columns + j] as number | bigint);
+      }) as [number, number, number];
+      const entry: LutDict = new Map();
+      entry.set("rgb", [r, g, b]);
+      entry.set("hex", `#${hex02(r)}${hex02(g)}${hex02(b)}`);
+      entry.set("lab", [0, 1, 2].map((j) => pyFloat(pyRound(labValues(i, j), 6))));
+      if (stacks !== null && i < stackRows) {
+        const recipe: string[] = [];
+        for (let j = 0; j < stackWidth; j++) {
+          const index = pyIntOf(stacks.data[i * stackWidth + j] as number | bigint);
+          if (index === -1) recipe.push("Air");
+          else if (index >= 0 && index < paletteNames.length) recipe.push(paletteNames[index]!);
+          else recipe.push(`Unknown(${index})`);
+        }
+        entry.set("recipe", recipe);
+      } else {
+        entry.set("recipe", []);
+      }
+      if (sources && sources.length > 0 && i < sources.length) entry.set("source", sources[i]);
+      entries.push(entry);
+    }
+    meta.set("entries", entries);
+    return writeLutFile(path, pyJsonDumps(meta, { ensureAscii: false, indent: 4 }));
+  }
+
+  /** `save_npz_with_metadata()`: rgb, stacks and metadata_json; ".npz" is added when missing, as np.savez does. */
+  static async saveNpzWithMetadata(path: string, rgb: NpyArray, stacks: NpyArray, metadata: LUTMetadata): Promise<string> {
+    const text = pyJsonDumps(metadata.toDict(), { ensureAscii: false });
+    const bytes = saveNpz({ rgb, stacks, metadata_json: { dtype: "str", shape: [], data: [text] } });
+    return writeLutFile(path.endsWith(".npz") ? path : `${path}.npz`, bytes);
+  }
+
+  /**
+   * `save_uploaded_lut()`: saves an uploaded file into Custom. `uploadedFile.name` is the file's name and `path` the
+   * file to read (a temporary file or a library file). `.npy` becomes Keyed JSON; other files are copied. A taken
+   * name gets `_1`, `_2`, …. Returns (success, message, LUT choices). Holds the "luts" lock.
+   */
+  static async saveUploadedLut(
+    uploadedFile: UploadedLut | null, customName: string | null = null,
+  ): Promise<[success: boolean, message: string, choices: string[]]> {
+    if (uploadedFile === null) return [false, "[ERROR] No file selected", await this.getLutChoices()];
+    return withLock("luts", async () => {
+      let destPath: string | null = null;
+      try {
+        const customDir = this.customLutDir();
+        const originalName = pathStem(uploadedFile.name);
+        const extension = pathSuffix(uploadedFile.name);
+        if (![".npy", ".json", ".npz", ".msgpack"].includes(extension)) {
+          return [false, `[ERROR] Invalid file type: ${extension}. Only .npy, .json, .npz and .msgpack are supported.`,
+            await this.getLutChoices()];
+        }
+        let finalName = customName && pyStrip(customName) ? pyStrip(customName) : originalName;
+        finalName = pyStrip([...finalName].filter((char) => isPyAlnum(char) || " -_中文".includes(char)).join(""));
+        if (!finalName) finalName = "custom_lut";
+
+        const destExtension = extension === ".npy" ? ".json" : extension;
+        destPath = `${customDir}/${finalName}${destExtension}`;
+        for (let counter = 1; await libraryPathExists(destPath); counter++) {
+          destPath = `${customDir}/${finalName}_${counter}${destExtension}`;
+        }
+
+        if (extension === ".npy") {
+          try {
+            const loaded = npLoad(await readNativeFile(uploadedFile.path));
+            if (loaded instanceof NpzFile) throw new AttributeError("'NpzFile' object has no attribute 'ndim'");
+            let rgb = loaded;
+            if (rgb.shape.length === 3 || rgb.shape.length === 1) {
+              const size = sizeOf(rgb);
+              if (size % 3 !== 0) throw new ValueError(`cannot reshape array of size ${size} into shape (3)`);
+              rgb = { ...rgb, shape: [size / 3, 3] } as NpyArray;
+            }
+            const count = lengthOf(rgb);
+            const metadata = this.inferDefaultMetadata(finalName, uploadedFile.name, count);
+            const stacks: NpyArray = { dtype: "int32", shape: [count, 0], data: new Int32Array(0) };
+            await this.saveKeyedJson(destPath, rgb, stacks, metadata);
+          } catch (error) {
+            rethrowSiteErrors(error);
+            return [false, `[ERROR] Failed to convert .npy to JSON: ${messageOf(error)}`, await this.getLutChoices()];
+          }
+        } else {
+          const bytes = await readNativeFile(uploadedFile.path);
+          await writeLutFile(destPath, bytes);
+        }
+
+        const displayName = `Custom - ${pathStem(destPath)}`;
+        log.info("Saved uploaded LUT", { event: "lut_saved", path: destPath, display_name: displayName });
+        return [true, `[OK] LUT saved: ${displayName}\nPlease select from dropdown to use`, await this.getLutChoices()];
+      } catch (error) {
+        rethrowSiteErrors(error);
+        log.warning("Error saving LUT", {
+          event: "lut_save_failed", path: destPath ?? uploadedFile.name, ...errorFields(error),
+        });
+        return [false, `[ERROR] Save failed: ${messageOf(error)}`, await this.getLutChoices()];
+      }
+    });
+  }
+
+  /**
+   * `delete_lut()`: deletes a LUT by display name, only inside Custom. Returns (success, message, LUT choices).
+   * Holds the "luts" lock. Like upstream, the LUT list cache is not cleared, so the choices can still list it.
+   */
+  static async deleteLut(displayName: string): Promise<[success: boolean, message: string, choices: string[]]> {
+    return withLock("luts", async () => {
+      const filePath = await this.getLutPath(displayName);
+      if (!filePath) return [false, "[ERROR] File not found", await this.getLutChoices()];
+      if (!filePath.startsWith(`${this.customLutDir()}/`)) {
+        return [false, "[ERROR] Can only delete custom LUTs", await this.getLutChoices()];
+      }
+      try {
+        await changeUserFiles((files) => files.remove(filePath));
+        log.info("Deleted LUT", { event: "lut_deleted", path: filePath, display_name: displayName });
+        return [true, `[OK] Deleted: ${displayName}`, await this.getLutChoices()];
+      } catch (error) {
+        rethrowSiteErrors(error);
+        log.warning("Error deleting LUT", {
+          event: "lut_delete_failed", path: filePath, display_name: displayName, ...errorFields(error),
+        });
+        return [false, `[ERROR] Delete failed: ${messageOf(error)}`, await this.getLutChoices()];
+      }
+    });
+  }
+}
+
+export interface SaveKeyedJsonOptions {
+  /** (N, 3) Lab rows; computed from RGB with OpenCV when null. */
+  lab?: NpyArray | null;
+  /** A source label for each entry (merged LUTs). */
+  sources?: readonly string[] | null;
+  preserveExtensions?: boolean;
+  legacySave?: boolean;
+}
+
+/** An uploaded file: its original name and where its bytes are. */
+export interface UploadedLut {
+  name: string;
+  path: string;
+}
+
+// ---- saving helpers ----
+
+/** Writes a LUT file; see "saving" in LUTManager. */
+async function writeLutFile(path: string, data: string | Uint8Array): Promise<string> {
+  if (path.startsWith(`${LUTManager.LUT_PRESET_DIR}/`)) {
+    await changeUserFiles((files) => files.write(path, data as string | Uint8Array<ArrayBuffer>));
+    return path;
+  }
+  return writeFile(data as string | Uint8Array<ArrayBuffer>, pathSuffix(path));
+}
+
+/** `os.path.exists()` for a library path: a file, or a folder that holds files. */
+async function libraryPathExists(path: string): Promise<boolean> {
+  return (await getUserFile(path)) !== undefined || (await listUserFiles(path)).length > 0;
+}
+
+/** `PurePosixPath(path).suffix` (Python 3.12): no suffix for a leading or trailing dot. */
+function pathSuffix(path: string): string {
+  const name = pathName(path);
+  const dot = name.lastIndexOf(".");
+  return dot > 0 && dot < name.length - 1 ? name.slice(dot) : "";
+}
+
+/** Python `str.isalnum()` for one character. */
+const isPyAlnum = (char: string) => /^[\p{L}\p{N}]$/u.test(char);
+
+/** `str(exception)`. */
+const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+/** Python `int()` of a NumPy scalar: integers stay, floats are truncated. */
+function pyIntOf(value: number | bigint): number {
+  return typeof value === "bigint" ? Number(value) : Math.trunc(value);
+}
+
+/** `f"{value:02X}"`. */
+function hex02(value: number): string {
+  const digits = Math.abs(value).toString(16).toUpperCase();
+  return value < 0 ? `-${digits}` : digits.padStart(2, "0");
+}
+
+/**
+ * Lab of the first `n` rows from `cv2.cvtColor(np.array(rgb[:n], uint8).reshape(1, n, 3), COLOR_RGB2Lab)`, scaled to
+ * L 0–100 and a, b −128–127, as float64.
+ */
+async function opencvLabOf(rgb: NpyArray, n: number): Promise<(row: number, column: number) => number> {
+  const size = sizeOf(rgb);
+  if (size !== n * 3) throw new ValueError(`cannot reshape array of size ${size} into shape (1,${n},3)`);
+  const cv = await nativeOpenCV();
+  const lab = cv.cvtColor({ data: toUint8Values(rgb), height: 1, width: n, channels: 3 }, COLOR_RGB2Lab).data;
+  return (row, column) => {
+    const value = lab[row * 3 + column]!;
+    return column === 0 ? (value * 100.0) / 255.0 : value - 128.0;
+  };
+}
+
+/** `np.array(lab[:n], dtype=float)`, read as `lab_arr[i][j]`. */
+function labRows(lab: NpyArray, n: number): (row: number, column: number) => number {
+  const rows = Math.min(lengthOf(lab), n);
+  const columns = lab.shape.slice(1).reduce((a, b) => a * b, 1);
+  const values = Float64Array.from(lab.data as ArrayLike<number | bigint>, Number);
+  return (row, column) => {
+    if (row >= rows) throw new IndexError(`index ${row} is out of bounds for axis 0 with size ${rows}`);
+    if (column >= columns) throw new IndexError(`index ${column} is out of bounds for axis 0 with size ${columns}`);
+    return values[row * columns + column]!;
+  };
 }
 
 // ---- source catalog helpers ----
