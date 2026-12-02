@@ -28,7 +28,7 @@ const UNDECODABLE =
 
 let openCV: Promise<OpenCV> | null = null;
 /** One OpenCV instance for this Worker. A failed load is not kept, so the next call tries again. */
-function sharedOpenCV(): Promise<OpenCV> {
+export function sharedOpenCV(): Promise<OpenCV> {
   openCV ??= loadOpenCV().catch((error: unknown) => {
     openCV = null;
     throw error;

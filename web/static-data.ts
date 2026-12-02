@@ -31,6 +31,9 @@ export const STATIC_DATA: StaticDataEntry[] = [
   { from: "assets/smart_6color_stacks.npy", to: "/data/assets/smart_6color_stacks.npy" },
   { from: "assets/legacy-lut-migration.json", to: "/data/assets/legacy-lut-migration.json" },
   { from: "assets/smart_8color_stacks.npy", to: "/data/assets/smart_8color_stacks.npy" },
+  // ColorChecker references (core/colorchecker/reference.py): the files of data/references/ and the desc.txt fallback.
+  { from: "core/colorchecker/data/references/dafan.json", to: "/data/core/colorchecker/data/references/dafan.json" },
+  { from: "core/colorchecker/data/desc.txt", to: "/data/core/colorchecker/data/desc.txt" },
   // Manufacturer and material aliases of the LUT details catalog (core/lut_details).
   { from: "assets/lut_details_aliases.json", to: "/data/assets/lut_details_aliases.json" },
   // The bundled ChromaPrint3D data (Apache-2.0, unchanged), used without reference/ChromaPrint3D

@@ -2,8 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) api/colorchecker_artifacts.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// What api/preview_resources.ts, api/routers/projects.ts and the gradient card extraction use. The calibration
-// module ports the rest of this file.
+// Everything except cleanup_colorchecker_full_file and touch_colorchecker_full_file (no caller in the routes).
 import { OSError, ValueError } from "../engine/errors";
 import { HTTPException } from "../engine/http";
 import { readFileBytes } from "../engine/storage";
@@ -62,6 +61,40 @@ export async function loadColorcheckerFullRgb(registry: FileRegistry, fileId: st
     }
     throw error;
   }
+}
+
+const COLORCHECKER_FULL_PURPOSES = new Set([COLORCHECKER_FULL_PENDING_PURPOSE, COLORCHECKER_FULL_PURPOSE]);
+const COLORCHECKER_PRIVATE_PURPOSES = new Set([...COLORCHECKER_FULL_PURPOSES, COLORCHECKER_SOURCE_PURPOSE]);
+
+/** `cleanup_colorchecker_private_file`: delete one private source or calibrated artifact. */
+export async function cleanupColorcheckerPrivateFile(registry: FileRegistry, fileId: string): Promise<boolean> {
+  const entry = await registry.getEntry(fileId);
+  if (entry === null) return false;
+  if (!COLORCHECKER_PRIVATE_PURPOSES.has(entry.purpose ?? "") || entry.is_public !== false) {
+    throw new HTTPException(403, "Only ColorChecker private artifacts can be released");
+  }
+  return (await registry.cleanupFile(fileId)) > 0;
+}
+
+/** `confirm_colorchecker_full_file`: mark a pending calibrated image as confirmed. */
+export async function confirmColorcheckerFullFile(registry: FileRegistry, fileId: string): Promise<boolean> {
+  const entry = await registry.getEntry(fileId);
+  if (entry === null || !COLORCHECKER_FULL_PURPOSES.has(entry.purpose ?? "") || entry.is_public !== false) {
+    throw new HTTPException(404, "ColorChecker calibrated image not found or expired");
+  }
+  if ((await registry.resolve(fileId)) === null) throw new HTTPException(404, "ColorChecker calibrated image not found or expired");
+  if (entry.purpose === COLORCHECKER_FULL_PURPOSE) return true;
+  return registry.setPurpose(fileId, COLORCHECKER_FULL_PURPOSE);
+}
+
+/** `touch_colorchecker_private_file`: check that one private source or calibrated artifact still exists. */
+export async function touchColorcheckerPrivateFile(registry: FileRegistry, fileId: string): Promise<boolean> {
+  const entry = await registry.getEntry(fileId);
+  if (entry === null || !COLORCHECKER_PRIVATE_PURPOSES.has(entry.purpose ?? "") || entry.is_public !== false) {
+    throw new HTTPException(404, "ColorChecker private artifact not found or expired");
+  }
+  if ((await registry.resolve(fileId)) === null) throw new HTTPException(404, "ColorChecker private artifact not found or expired");
+  return true;
 }
 
 /** `int(round(x))` of a float */

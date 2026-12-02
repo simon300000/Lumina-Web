@@ -31,15 +31,33 @@ import {
 import { HTTPException } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
-import { getEngineId, openFileWriter, readFileBytes, removeFile } from "../../engine/storage";
+import { getEngineId, openFileWriter, readFileBytes, removeFile, writeFile } from "../../engine/storage";
 import { listUserFiles, readUserFileBytes } from "../../engine/user_files";
 import type { NpyArray } from "../../lib/npy";
-import { pyFloatValue, pyLower, pyRepr, pyRoundInt, pyStrip, pyTypeName } from "../../lib/py_builtins";
-import { pyJsonLoads } from "../../lib/python_json";
+import { pyFloatValue, pyLower, pyRepr, pyRound, pyRoundInt, pyStr, pyStrip, pyTypeName } from "../../lib/py_builtins";
+import { PyFloat, pyJsonLoads } from "../../lib/python_json";
 import type { ImageArray } from "../../lib/types";
 import { LUTManager } from "../../utils/lut_manager";
 import { fileRegistry, sessionStore } from "../dependencies";
-import { loadColorcheckerFullRgb, scaleCornerPoints } from "../colorchecker_artifacts";
+import {
+  COLORCHECKER_FULL_PENDING_PURPOSE, cleanupColorcheckerPrivateFile, confirmColorcheckerFullFile, loadColorcheckerFullRgb,
+  resolveColorcheckerSourceFile, scaleCornerPoints, touchColorcheckerPrivateFile,
+} from "../colorchecker_artifacts";
+import {
+  cleanupPreviewsForOwner, encodePreviewJpeg, previewDimensions, registerPreviewBytes, snapshotPublicPreviewFile,
+  validatePublicPreviewFile,
+} from "../preview_resources";
+import {
+  ColorCheckerCalibrationError, ColorCheckerUnavailableError, applyColorcheckerCalibration, chartDetectionResponse,
+  decodeColorcheckerFile, detectColorcheckerChart, warpColorcheckerPreview,
+} from "../../core/colorchecker_adapter";
+import { encodePngBytes } from "../../core/colorchecker/api";
+import { sharedOpenCV } from "../../core/colorchecker/image_io";
+import {
+  DEFAULT_REFERENCE_ID, ReferenceValidationError, listBrandSummaries, normalizeReference,
+} from "../../core/colorchecker/reference";
+import type { NdArray } from "../../core/ndarray";
+import { COLOR_RGB2BGR, Cv2Error } from "../../wasm/opencv";
 import { toHttpException } from "../errors";
 import { uploadToNdarray } from "../file_bridge";
 import type { FileRegistry } from "../file_registry";
@@ -371,7 +389,468 @@ router.post("/preview-wb", { form: { image: t.file() } }, async ({ form: { image
   return { preview_url: `/api/files/${fileId}`, width: w, height: h };
 });
 
-// The colorchecker-* routes go here (upstream order).
+// ---------------------------------------------------------------- ColorChecker (upstream order)
+// /colorchecker-source is not ported: the frontend registers the source with POST /api/system/preview-resources.
+
+export const COLORCHECKER_PROCESSING_FAILED_DETAIL =
+  "ColorChecker processing failed. Recheck the source image or chart corners and try again.";
+export const COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL =
+  "ColorChecker processing service is unavailable. Check the server ColorChecker dependencies and try again.";
+/** config.COLORCHECKER_TEMP_TTL_SECONDS */
+const COLORCHECKER_TEMP_TTL_SECONDS = 600;
+
+/** `except ColorCheckerUnavailableError` (500) and `except ColorCheckerCalibrationError` (422) around a step. */
+async function colorcheckerStep<T>(body: () => Promise<T>): Promise<T> {
+  try {
+    return await body();
+  } catch (error) {
+    if (error instanceof ColorCheckerUnavailableError) throw new HTTPException(500, COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL);
+    if (error instanceof ColorCheckerCalibrationError) throw new HTTPException(422, COLORCHECKER_PROCESSING_FAILED_DETAIL);
+    throw error;
+  }
+}
+
+/** `_scale_colorchecker_points`: point dictionaries between coordinate spaces; items without x and y are dropped. */
+function scaleColorcheckerPoints(
+  points: unknown[], sourceWidth: number, sourceHeight: number, targetWidth: number, targetHeight: number,
+): Record<string, unknown>[] {
+  if (sourceWidth <= 0 || sourceHeight <= 0) return points as Record<string, unknown>[];
+  const scaleX = targetWidth / sourceWidth;
+  const scaleY = targetHeight / sourceHeight;
+  const scaled: Record<string, unknown>[] = [];
+  for (const point of points) {
+    const p = point as Record<string, unknown>;
+    if (!Object.hasOwn(p, "x") || !Object.hasOwn(p, "y")) continue;
+    scaled.push({ ...p, x: pyFloatValue(p.x) * scaleX, y: pyFloatValue(p.y) * scaleY });
+  }
+  return scaled;
+}
+
+function colorcheckerReferenceSourceResponse(source: unknown): Record<string, unknown> {
+  const raw = (source !== null && typeof source === "object" && !Array.isArray(source) ? source : {}) as Record<string, unknown>;
+  return {
+    sourceType: raw.source_type ?? null,
+    sourceName: raw.source_name ?? null,
+    serialNumber: raw.serial_number ?? null,
+    patchCount: raw.patch_count ?? null,
+    labWhitePoint: raw.lab_white_point ?? null,
+  };
+}
+
+function colorcheckerReferenceSummaryResponse(summary: Record<string, unknown>): Record<string, unknown> {
+  const sourcePayload = colorcheckerReferenceSourceResponse(summary.source);
+  return {
+    id: summary.id ?? null,
+    name: summary.name ?? null,
+    description: summary.description ?? null,
+    source: sourcePayload,
+    patchCount: summary.patchCount ?? null,
+    labWhitePoint: summary.labWhitePoint || sourcePayload.labWhitePoint,
+    serialNumber: summary.serialNumber || sourcePayload.serialNumber,
+  };
+}
+
+/** `_parse_colorchecker_reference_form` */
+function parseColorcheckerReferenceForm(
+  referenceId: string | null, referencePatches: string | null, referenceSource: string | null,
+): { referenceId: string | null; referencePatches: unknown[] | null; referenceSource: Record<string, unknown> | null } {
+  const hasReferenceId = Boolean(referenceId && pyStrip(referenceId));
+  const hasReferencePatches = Boolean(referencePatches && pyStrip(referencePatches));
+  if (hasReferenceId && hasReferencePatches) {
+    throw new HTTPException(422, "reference_id and reference_patches are mutually exclusive.");
+  }
+  if (!hasReferencePatches) {
+    return { referenceId: hasReferenceId ? pyStrip(referenceId!) : "dafan", referencePatches: null, referenceSource: null };
+  }
+  const patches = parseJsonFormValue(referencePatches || "[]", "reference_patches");
+  if (!Array.isArray(patches)) throw new HTTPException(422, "reference_patches must be a JSON list.");
+  let source: Record<string, unknown> | null = null;
+  if (referenceSource && pyStrip(referenceSource)) {
+    const rawSource = parseJsonFormValue(referenceSource, "reference_source");
+    if (rawSource === null || typeof rawSource !== "object" || Array.isArray(rawSource) || rawSource instanceof PyFloat) {
+      throw new HTTPException(422, "reference_source must be a JSON object.");
+    }
+    source = rawSource as Record<string, unknown>;
+  }
+  return { referenceId: null, referencePatches: patches, referenceSource: source };
+}
+
+/** `_parse_colorchecker_patch_points`: null, or exactly 24 points with finite x and y. */
+function parseColorcheckerPatchPoints(rawPatchPoints: string | null): unknown[] | null {
+  if (rawPatchPoints === null) return null;
+  const parsed = parseJsonFormValue(rawPatchPoints, "patch_points");
+  if (parsed === null) return null;
+  if (!Array.isArray(parsed)) throw new HTTPException(422, "patch_points must be a JSON array.");
+  if (parsed.length === 0) return null;
+  if (parsed.length !== 24) throw new HTTPException(422, `patch_points must contain exactly 24 points, got ${parsed.length}.`);
+  for (const point of parsed) {
+    let x: unknown;
+    let y: unknown;
+    if (point !== null && typeof point === "object" && !Array.isArray(point) && !(point instanceof PyFloat)) {
+      x = (point as Record<string, unknown>).x ?? null;
+      y = (point as Record<string, unknown>).y ?? null;
+    } else if (Array.isArray(point) && point.length >= 2) {
+      [x, y] = point;
+    } else {
+      throw new HTTPException(422, "patch_points items must contain x and y coordinates.");
+    }
+    let xValue: number;
+    let yValue: number;
+    try {
+      xValue = pyFloatValue(x);
+      yValue = pyFloatValue(y);
+    } catch (error) {
+      if (error instanceof PyTypeError || error instanceof ValueError) {
+        throw new HTTPException(422, "patch_points items must contain finite numeric x and y values.");
+      }
+      throw error;
+    }
+    if (!Number.isFinite(xValue) || !Number.isFinite(yValue)) {
+      throw new HTTPException(422, "patch_points items must contain finite numeric x and y values.");
+    }
+  }
+  return parsed;
+}
+
+interface DecodedColorCheckerSource { image_bgr: NdArray; source_type: string; path: string; filename: string; mime_type: string }
+
+/** `_decode_colorchecker_source`: the private source file, decoded as BGR. */
+async function decodeColorcheckerSource(registry: FileRegistry, sourceFileId: string): Promise<DecodedColorCheckerSource> {
+  const { path, filename } = await resolveColorcheckerSourceFile(registry, sourceFileId);
+  const mimeType = "application/octet-stream";
+  const decoded = await decodeColorcheckerFile(path, { file_name: filename, mime_type: mimeType });
+  return { image_bgr: decoded.image_bgr, source_type: pyStr(decoded.source_type || "standard"), path, filename, mime_type: mimeType };
+}
+
+/** `_write_colorchecker_full_png`: the full calibrated image as a PNG file. */
+async function writeColorcheckerFullPng(image: ImageArray): Promise<string> {
+  return writeFile(await encodePngBytes(image), ".png");
+}
+
+const ndShape = (image: NdArray) => [image.shape[0]!, image.shape[1]!] as const;
+const imageAsNd = (image: ImageArray): NdArray => ({ dtype: "uint8", shape: [image.height, image.width, image.channels], data: image.data });
+
+/** Return available server-side ColorChecker reference summaries. */
+router.get("/colorchecker-references", {}, async () => ({
+  defaultReferenceId: DEFAULT_REFERENCE_ID,
+  references: (await listBrandSummaries()).map(colorcheckerReferenceSummaryResponse),
+}));
+
+/** Normalize browser-parsed ColorChecker reference color patches. */
+router.post("/colorchecker-reference-normalize", { body: t.dict(t.any()) }, ({ body }) => {
+  const patches = body.patches;
+  const source = body.source;
+  if (!Array.isArray(patches)) throw new HTTPException(422, "patches must be a list.");
+  if (source !== undefined && source !== null && (typeof source !== "object" || Array.isArray(source))) {
+    throw new HTTPException(422, "source must be an object.");
+  }
+  let normalized;
+  try {
+    normalized = normalizeReference(patches, source ?? null, { sourceType: "user_upload", sourceName: "自定义校色基准" });
+  } catch (error) {
+    if (error instanceof ReferenceValidationError) throw new HTTPException(422, error.message);
+    throw error;
+  }
+  return {
+    patches: normalized.patches,
+    source: colorcheckerReferenceSourceResponse(normalized.source),
+    warnings: normalized.warnings,
+  };
+});
+
+/** Warp the ColorChecker region and return preview + auto 24 patch points (step 1 of the calibration). */
+router.post("/colorchecker-warp-preview", {
+  form: {
+    colorchecker_source_file_id: t.str(),
+    corner_points: t.str(),
+    corner_points_width: t.float().nullable().default(null),
+    corner_points_height: t.float().nullable().default(null),
+    patch_layout: t.str().default("4x6"),
+    patch_orientation: t.str().default("normal"),
+  },
+}, async ({ form }) => {
+  const registry = fileRegistry;
+  const points = parseJsonFormValue(form.corner_points, "corner_points");
+  if (!Array.isArray(points) || points.length !== 4) {
+    throw new HTTPException(422,
+      `corner_points must contain exactly 4 points, got ${Array.isArray(points) ? points.length : "non-list"}`);
+  }
+  let h = 0;
+  let w = 0;
+  const result = await colorcheckerStep(async () => {
+    const decoded = await decodeColorcheckerSource(registry, form.colorchecker_source_file_id);
+    [h, w] = ndShape(decoded.image_bgr);
+    const scaled = scaleCornerPoints(points as number[][], {
+      sourceWidth: form.corner_points_width, sourceHeight: form.corner_points_height, targetWidth: w, targetHeight: h,
+    });
+    return warpColorcheckerPreview(decoded.image_bgr, scaled, form.patch_layout, form.patch_orientation);
+  });
+  const fileId = await registerPreviewBytes(registry, result.preview_png, "colorchecker_warp_preview.png", {
+    ttlSeconds: COLORCHECKER_TEMP_TTL_SECONDS, ownerFileId: form.colorchecker_source_file_id, previewRole: "warp",
+  });
+  log.info("ColorChecker warp preview endpoint completed", {
+    event: "extractor_colorchecker_warp_preview_done", preview_width: result.preview_width,
+    preview_height: result.preview_height, source_width: w, source_height: h, patch_orientation: form.patch_orientation,
+  });
+  return {
+    preview_url: `/api/files/${fileId}`,
+    preview_width: result.preview_width,
+    preview_height: result.preview_height,
+    auto_patch_points: result.auto_patch_points,
+  };
+});
+
+/** Automatically detect ColorChecker chart corners; on failure the reason is returned for manual adjustment. */
+router.post("/colorchecker-detect-chart", {
+  form: {
+    colorchecker_source_file_id: t.str(),
+    patch_layout: t.str().default("4x6"),
+    assist_point: t.str().nullable().default(null),
+    reference_id: t.str().nullable().default(null),
+    reference_patches: t.str().nullable().default(null),
+    reference_source: t.str().nullable().default(null),
+  },
+}, async ({ form }) => {
+  const registry = fileRegistry;
+  let assist: unknown = null;
+  if (form.assist_point) assist = parseJsonFormValue(form.assist_point, "assist_point");
+  const reference = parseColorcheckerReferenceForm(form.reference_id, form.reference_patches, form.reference_source);
+  let h = 0;
+  let w = 0;
+  let previewW = 0;
+  let previewH = 0;
+  const result = await colorcheckerStep(async () => {
+    const decoded = await decodeColorcheckerSource(registry, form.colorchecker_source_file_id);
+    [h, w] = ndShape(decoded.image_bgr);
+    [previewW, previewH] = previewDimensions(w, h);
+    let scaledAssist: Record<string, unknown> | null = null;
+    if (assist !== null) {
+      const scaledPoints = scaleColorcheckerPoints([assist], previewW, previewH, w, h);
+      scaledAssist = scaledPoints.length ? scaledPoints[0]! : null;
+    }
+    return detectColorcheckerChart(decoded.image_bgr, {
+      patchLayout: form.patch_layout, assistPoint: scaledAssist, ...reference,
+    });
+  });
+  log.info("ColorChecker chart detection completed", {
+    event: "extractor_colorchecker_detect_chart_done", detected: result.detected,
+    confidence: pyRound(result.confidence, 4), candidate_count: result.candidate_count, source_width: w,
+    source_height: h, preview_width: previewW, preview_height: previewH,
+  });
+  const response = chartDetectionResponse(result);
+  response.corners = scaleColorcheckerPoints(response.corners as unknown[], w, h, previewW, previewH);
+  response.full_width = w;
+  response.full_height = h;
+  response.preview_width = previewW;
+  response.preview_height = previewH;
+  return response;
+});
+
+/** Compute the calibration; return the private full image id and bounded previews (step 2). */
+router.post("/colorchecker-calibrate", {
+  form: {
+    colorchecker_source_file_id: t.str(),
+    corner_points: t.str(),
+    corner_points_width: t.float().nullable().default(null),
+    corner_points_height: t.float().nullable().default(null),
+    patch_points: t.str().nullable().default(null),
+    patch_layout: t.str().default("4x6"),
+    patch_orientation: t.str().default("normal"),
+    sample_radius: t.int().default(12),
+    method: t.str().default("mean"),
+    calibration_mode: t.str().default("matrix_3x3"),
+    gray_affine_mode: t.str().default("auto"),
+    blur_radius: t.float().default(0.0),
+    reference_id: t.str().nullable().default(null),
+    reference_patches: t.str().nullable().default(null),
+    reference_source: t.str().nullable().default(null),
+  },
+}, async ({ form }) => {
+  const registry = fileRegistry;
+  const corners = parseJsonFormValue(form.corner_points, "corner_points");
+  if (!Array.isArray(corners) || corners.length !== 4) {
+    throw new HTTPException(422,
+      `corner_points must contain exactly 4 points, got ${Array.isArray(corners) ? corners.length : "non-list"}`);
+  }
+  const pp = parseColorcheckerPatchPoints(form.patch_points);
+  const reference = parseColorcheckerReferenceForm(form.reference_id, form.reference_patches, form.reference_source);
+
+  const calStart = performance.now();
+  let fullPngPath: string | null = null;
+  let fullFileId: string | null = null;
+  let result;
+  let previewBytes: Uint8Array;
+  let overlayBytes: Uint8Array;
+  let previewW: number;
+  let previewH: number;
+  let w: number;
+  let h: number;
+  try {
+    result = await (async () => {
+      const decoded = await decodeColorcheckerSource(registry, form.colorchecker_source_file_id);
+      const [sourceH, sourceW] = ndShape(decoded.image_bgr);
+      const scaledCorners = scaleCornerPoints(corners as number[][], {
+        sourceWidth: form.corner_points_width, sourceHeight: form.corner_points_height,
+        targetWidth: sourceW, targetHeight: sourceH,
+      });
+      const raw = decoded.source_type === "raw";
+      return applyColorcheckerCalibration(raw ? decoded.path : decoded.image_bgr, scaledCorners, {
+        patchPoints: pp as never, fileName: raw ? decoded.filename : "",
+        mimeType: raw ? decoded.mime_type : "application/octet-stream", patchLayout: form.patch_layout,
+        patchOrientation: form.patch_orientation, sampleRadius: form.sample_radius, method: form.method,
+        calibrationMode: form.calibration_mode, grayAffineMode: form.gray_affine_mode, blurRadius: form.blur_radius,
+        ...reference,
+      });
+    })();
+    ({ height: h, width: w } = result.calibrated_image);
+    fullPngPath = await writeColorcheckerFullPng(result.calibrated_image);
+    fullFileId = await registry.registerPath(`colorchecker:${crypto.randomUUID()}`, fullPngPath, "colorchecker_calibrated.png", {
+      ttlSeconds: COLORCHECKER_TEMP_TTL_SECONDS, isPublic: false, purpose: COLORCHECKER_FULL_PENDING_PURPOSE,
+    });
+    fullPngPath = null;
+    [previewBytes, previewW, previewH] = await encodePreviewJpeg(imageAsNd(result.calibrated_image));
+    [overlayBytes] = await encodePreviewJpeg(imageAsNd(result.overlay_image));
+  } catch (error) {
+    if (fullPngPath !== null) await removeFile(fullPngPath).catch(() => false);
+    const unavailable = error instanceof ColorCheckerUnavailableError;
+    if (unavailable || error instanceof ColorCheckerCalibrationError) {
+      log.warning(unavailable ? "ColorChecker calibration failed because the service is unavailable"
+        : "ColorChecker calibration failed", {
+        event: "extractor_colorchecker_calibrate_failed", status_code: unavailable ? 500 : 422,
+        error_type: error.name, error_message: error.message,
+      });
+      throw unavailable
+        ? new HTTPException(500, COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL)
+        : new HTTPException(422, COLORCHECKER_PROCESSING_FAILED_DETAIL);
+    }
+    if (fullFileId && (error instanceof Cv2Error || error instanceof OSError || error instanceof RuntimeError ||
+      error instanceof PyTypeError || error instanceof ValueError)) {
+      await registry.cleanupFile(fullFileId);
+    }
+    throw error;
+  }
+
+  let previewId: string | null = null;
+  let overlayId: string;
+  try {
+    previewId = await registerPreviewBytes(registry, previewBytes, "colorchecker_calibrated_preview.jpg", {
+      ttlSeconds: COLORCHECKER_TEMP_TTL_SECONDS, ownerFileId: fullFileId, previewRole: "calibrated",
+    });
+    overlayId = await registerPreviewBytes(registry, overlayBytes, "colorchecker_overlay_preview.jpg", {
+      ttlSeconds: COLORCHECKER_TEMP_TTL_SECONDS, ownerFileId: fullFileId, previewRole: "overlay",
+    });
+  } catch (error) {
+    if (error instanceof Cv2Error || error instanceof OSError || error instanceof RuntimeError ||
+      error instanceof PyTypeError || error instanceof ValueError) {
+      if (fullFileId) await registry.cleanupFile(fullFileId);
+      if (previewId) await registry.cleanupFile(previewId);
+    }
+    throw error;
+  }
+  log.info("ColorChecker calibration completed", {
+    event: "extractor_colorchecker_calibrate_done", output_width: w, output_height: h,
+    calibrate_ms: Math.round((performance.now() - calStart) * 100) / 100,
+  });
+  return {
+    calibrated_preview_url: `/api/files/${previewId}`,
+    calibrated_preview_file_id: previewId,
+    calibrated_full_file_id: fullFileId,
+    overlay_url: `/api/files/${overlayId}`,
+    overlay_preview_file_id: overlayId,
+    full_width: w,
+    full_height: h,
+    preview_width: previewW,
+    preview_height: previewH,
+    patch_points: result.patch_points,
+    display_summary: result.display_summary,
+  };
+});
+
+/** Release one private ColorChecker source or full-image artifact. */
+router.post("/colorchecker-release", { form: { file_id: t.str() } }, async ({ form }) => {
+  const released = await cleanupColorcheckerPrivateFile(fileRegistry, form.file_id);
+  const releasedPreviews = released ? await cleanupPreviewsForOwner(fileRegistry, form.file_id) : 0;
+  log.info("ColorChecker artifact released", {
+    event: "extractor_colorchecker_release_done", released, released_previews: releasedPreviews,
+  });
+  return { status: "ok", released };
+});
+
+/** Mark one private ColorChecker full-image artifact as user-confirmed. */
+router.post("/colorchecker-confirm", {
+  form: {
+    file_id: t.str(),
+    preview_file_id: t.str().nullable().default(null),
+    source_file_id: t.str().nullable().default(null),
+    source_preview_file_id: t.str().nullable().default(null),
+  },
+}, async ({ form }) => {
+  const registry = fileRegistry;
+  const fileId = form.file_id;
+  let existingPreview: [string, number | null, number | null] | null = null;
+  if (form.preview_file_id) {
+    existingPreview = await validatePublicPreviewFile(registry, form.preview_file_id, {
+      ownerFileId: fileId, previewRole: "calibrated",
+    });
+    if (existingPreview === null) throw new HTTPException(422, "ColorChecker preview does not match calibrated image");
+  }
+  let sourcePreviewSnapshot = null;
+  if (form.source_file_id || form.source_preview_file_id) {
+    if (!form.source_file_id || !form.source_preview_file_id) {
+      throw new HTTPException(422, "Both source_file_id and source_preview_file_id are required");
+    }
+    sourcePreviewSnapshot = await snapshotPublicPreviewFile(registry, form.source_preview_file_id, {
+      ownerFileId: form.source_file_id, previewRole: "source",
+    });
+    if (sourcePreviewSnapshot === null) throw new HTTPException(422, "ColorChecker source preview does not match source image");
+  }
+  const confirmed = await confirmColorcheckerFullFile(registry, fileId);
+  let sourcePreviewUrl: string | null = null;
+  let sourcePreviewW: number | null = null;
+  let sourcePreviewH: number | null = null;
+  let sourcePreviewId: string | null = null;
+  if (sourcePreviewSnapshot !== null) {
+    sourcePreviewId = await registerPreviewBytes(registry, sourcePreviewSnapshot.data, "colorchecker_source_preview.jpg", {
+      ttlSeconds: COLORCHECKER_TEMP_TTL_SECONDS,
+    });
+    sourcePreviewUrl = `/api/files/${sourcePreviewId}`;
+    sourcePreviewW = sourcePreviewSnapshot.preview_width;
+    sourcePreviewH = sourcePreviewSnapshot.preview_height;
+  }
+  if (existingPreview !== null) {
+    const [previewUrl, previewW, previewH] = existingPreview;
+    log.info("ColorChecker artifact confirmed", {
+      event: "extractor_colorchecker_confirm_done", confirmed, preview_width: previewW, preview_height: previewH,
+      preview_reused: true, source_preview_preserved: sourcePreviewId !== null,
+    });
+    return {
+      status: "ok", confirmed, calibrated_preview_url: previewUrl, preview_width: previewW, preview_height: previewH,
+      source_preview_url: sourcePreviewUrl, source_preview_width: sourcePreviewW, source_preview_height: sourcePreviewH,
+    };
+  }
+  const fullRgb = await loadColorcheckerFullRgb(registry, fileId);
+  const fullBgr = (await sharedOpenCV()).cvtColor(fullRgb, COLOR_RGB2BGR);
+  const [previewBytes, previewW, previewH] = await encodePreviewJpeg(imageAsNd(fullBgr));
+  const previewId = await registerPreviewBytes(registry, previewBytes, "colorchecker_confirmed_preview.jpg", {
+    ttlSeconds: COLORCHECKER_TEMP_TTL_SECONDS, ownerFileId: fileId, previewRole: "calibrated",
+  });
+  log.info("ColorChecker artifact confirmed", {
+    event: "extractor_colorchecker_confirm_done", confirmed, preview_width: previewW, preview_height: previewH,
+    source_preview_preserved: sourcePreviewId !== null,
+  });
+  return {
+    status: "ok", confirmed, calibrated_preview_url: `/api/files/${previewId}`, preview_width: previewW,
+    preview_height: previewH, source_preview_url: sourcePreviewUrl, source_preview_width: sourcePreviewW,
+    source_preview_height: sourcePreviewH,
+  };
+});
+
+/** Renew one private ColorChecker source or full-image artifact without loading it. */
+router.post("/colorchecker-touch", { form: { file_id: t.str() } }, async ({ form }) => {
+  const renewed = await touchColorcheckerPrivateFile(fileRegistry, form.file_id);
+  log.info("ColorChecker artifact renewed", { event: "extractor_colorchecker_touch_done", renewed });
+  return { status: "ok", renewed };
+});
 
 /** `value[index]` of a JSON value, with Python's errors. */
 function pyIndex(value: unknown, index: number): unknown {
