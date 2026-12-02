@@ -1,0 +1,11 @@
+{
+ "generator": "gen_heightmap_keychain_routes.py",
+ "source": "tools/oracle/gen_heightmap_keychain_routes.py: original routes under TestClient",
+ "license": "AGPL-3.0-only (generated)",
+ "files": {
+  "cases.json": {
+   "bytes": 143946,
+   "sha256": "f681e345ce5badb43e64786d07ce5c26edb742b9c0bef172c011240425324f27"
+  }
+ }
+}
