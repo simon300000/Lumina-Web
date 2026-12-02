@@ -27,5 +27,7 @@ export const STATIC_DATA: StaticDataEntry[] = [
   { from: "machine_registry/registry.json", to: "/data/machine_registry/registry.json" },
   // LUTs: the selected 6-colour stacks (core/calibration.py) and the old preset names (utils/lut_manager.py).
   { from: "assets/smart_6color_stacks.npy", to: "/data/assets/smart_6color_stacks.npy" },
+  // The 8-colour stacks of old .npy LUTs (core/pipeline/processing_ops/lut_loader.py).
+  { from: "assets/smart_8color_stacks.npy", to: "/data/assets/smart_8color_stacks.npy" },
   { from: "assets/legacy-lut-migration.json", to: "/data/assets/legacy-lut-migration.json" },
 ];
