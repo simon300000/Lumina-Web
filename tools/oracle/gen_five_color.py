@@ -71,7 +71,11 @@ from core import five_color_combination as fcc  # noqa: E402
 from core import recipe_swatch  # noqa: E402
 from utils.lut_manager import LUTManager  # noqa: E402
 
-OUT = FIXTURES / "five_color"
+# The 3MF name ("RecipeSwatch_<n>x_<timestamp>") is written into the package (model_settings.config), so the
+# time is fixed: the Web test sets its clock to 2026-01-02 03:04:05 local time.
+recipe_swatch.time = type("FixedTime", (), {"strftime": staticmethod(lambda _format: "20260102_030405")})
+
+OUT =FIXTURES / "five_color"
 LIB = OUT / "library" / "lut-preset" / "Custom"
 WORK = DATA / "five_color"
 shutil.rmtree(WORK, ignore_errors=True)
