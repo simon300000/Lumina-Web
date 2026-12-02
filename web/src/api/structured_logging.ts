@@ -5,13 +5,19 @@
 // Python writes JSON Lines to a log file. The engine keeps the same lines in the `logs` store, and a compute
 // Worker sends its lines to the engine. Python also adds the request and session ID from context variables.
 // Browsers have no equivalent, so pass `request_id` and `session_id` in `extra` where they matter.
-import { transaction } from "../engine/db";
+import { type Transaction, transaction } from "../engine/db";
 
 export type LogLevel = "DEBUG" | "INFO" | "WARNING" | "ERROR";
 export type LogExtra = { event?: string; error?: unknown } & Record<string, unknown>;
 
-/** The most recent log lines that are kept. */
-export const MAX_LOG_LINES = 20_000;
+/**
+ * Size limits of the `logs` store. The oldest lines are deleted when it holds more than `maxBytes` (UTF-8, with
+ * a newline per line). It is checked after every `trimEveryBytes` of new lines, and in the first flush.
+ *
+ * Known difference: Python writes one file per start and never deletes logs, and a ticket contains all of them.
+ * The browser has a storage quota, so only the newest lines are kept, in one log for all tabs.
+ */
+export const logLimits = { maxBytes: 50 * 1024 * 1024, trimEveryBytes: 1024 * 1024 };
 
 const LEVELS: Record<LogLevel, number> = { DEBUG: 10, INFO: 20, WARNING: 30, ERROR: 40 };
 const MINIMUM_LEVEL = LEVELS.INFO;
@@ -91,6 +97,22 @@ export interface LogRecord {
 
 let pending: Omit<LogRecord, "id">[] = [];
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
+/** Bytes written since the last size check. */
+let writtenSinceTrim = Number.POSITIVE_INFINITY;
+const encoder = new TextEncoder();
+
+/** Delete the oldest lines until the store holds at most `logLimits.maxBytes`. */
+async function trimLogs(tx: Transaction): Promise<void> {
+  const records = await tx.getAll<LogRecord>("logs");
+  let total = 0;
+  for (let index = records.length - 1; index >= 0; index--) {
+    total += encoder.encode(records[index].text).byteLength + 1;
+    if (total > logLimits.maxBytes) {
+      await tx.delete("logs", IDBKeyRange.upperBound(records[index].id));
+      return;
+    }
+  }
+}
 
 /** Write pending lines to the database. Call it before reading `logs`. */
 export async function flushLogs(): Promise<void> {
@@ -101,9 +123,14 @@ export async function flushLogs(): Promise<void> {
   if (lines.length === 0) return;
   try {
     await transaction("logs", "readwrite", async (tx) => {
-      let newest = 0;
-      for (const line of lines) newest = Number(await tx.put("logs", line));
-      if (newest > MAX_LOG_LINES) await tx.delete("logs", IDBKeyRange.upperBound(newest - MAX_LOG_LINES));
+      for (const line of lines) {
+        await tx.put("logs", line);
+        writtenSinceTrim += encoder.encode(line.text).byteLength + 1;
+      }
+      if (writtenSinceTrim >= logLimits.trimEveryBytes) {
+        await trimLogs(tx);
+        writtenSinceTrim = 0;
+      }
     });
   } catch (error) {
     console.warn("Could not save the log", error);

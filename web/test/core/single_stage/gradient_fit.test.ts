@@ -152,6 +152,7 @@ import { fitComponent } from '../../../src/core/single_stage/material_calibratio
 import { mean } from '../../../src/lib/np_reduce.ts';
 import { pyRound } from '../../../src/lib/py_builtins.ts';
 import { fixtureJson, fixtureNpz } from '../../lib/fixtures.ts';
+import { CASES, E, N, POINTERS, VARIES, walk } from './gradient_fit_classes.ts';
 
 // Known differences, accepted by the user (2026-12-02). Limits and references are unchanged. The saved
 // fits whose results do not meet the limits above, with the fields that fail. They are skipped as
@@ -269,54 +270,6 @@ const KNOWN_DIFFERENCES: Record<string, string> = {
   "import_merge fit4": "E, stored E",
 };
 
-const CASES = ['normal_auto', 'history', 'k60', 'uniform', 'mean', 'none_selected', 'close_scores', 'import_merge', 'errors'];
-
-const N: Record<string, RegExp> = {
-  samples: /\.(fit_samples|samples)\.(white|black)_linear$/,
-  // [anchor (E for a stage), mean dE, rmse_linear, max dE]
-  score: /\.trace\.sorted\.score$/,
-  // E when calculated from the port's own run values: best_run_mean_delta_e, and all of the "mean" case
-  delta_e: /\.(overall_validation|validation\.overall)\.(best_run_mean|mean|max)_delta_e$/,
-  rmse: /\.((overall_validation|validation\.overall)\.(rmse_linear|channel_rmse)|cross_val_rmse)$/,
-};
-const VARIES = ['aggregated_at', 'captured_at', 'created_at', 'generated_at', 'updated_at', 'material_profile_id',
-  'session_id', 'black_warp_preview_url', 'white_warp_preview_url', 'material_file_url', 'stage_a_params_url'];
-const POINTERS = ['cross_validation_fits', 'fit_calls', 'refit', 'samples_sha256'];
-// mean_delta_e, max_delta_e and rmse_linear are E in top_candidates, where they are rounded.
-const E = `
-  C0 E abs_threshold aggregation_method aggregation_selection anchor_penalty archives base_mm bias_flag_count bias_flags
-  black black_C0 black_corner_points black_detected_corner_order black_detected_orientation black_image
-  black_orientation black_signal_strength black_zero_rgb block_mm brand call channel_count channel_index col color_name
-  color_source colors contribution dataset_layout dataset_zip delta_e_gap detail directory_name display_name
-  estimated_k estimated_rgb excluded_runs flat fresh_index gap_mm grid_cols grid_rows height image_source
-  imported_count index is_fresh jobs k kind layer_height_mm locked_to manual_black_orientation manual_override
-  manual_white_orientation margin_mm material_default material_name max_abs_diff max_delta_e max_rel_diff
-  max_step_layers mean_delta_e median message method orientation orientation_reliable param_type
-  per_substrate_sample_count pixel_mm reason rel_threshold required_labels rmse_linear row run_white_c0 sample_boxes
-  sample_count save_mode schema_version selected_indices selected_run_count selection selection_strategy
-  server_files session_median session_white_c0_reference shared_model_filename shrink_xy_mm signal_strength source
-  stage_a_params_file status step_layers structural_flag_count structural_flags substrate_count
-  substrate_display_name substrate_id substrate_idx substrates target_directory_name thickness_layers thickness_mm
-  verification_count warnings warp_height_px warp_sha256 warp_width_px white white_C0 white_c0_avg
-  white_corner_points white_detected_corner_order white_detected_orientation white_image white_orientation
-  white_signal_strength white_zero_rgb width window_hours workflow x y
-`.trim().split(/\s+/);
-
-/** Calls leaf(path, name) for every value. Array indices and names of saved files are left out. */
-function walk(value: any, shared: any, path: string, name: string, leaf: (path: string, name: string) => void): void {
-  if (value !== null && typeof value === 'object') {
-    if ('$shared' in value) return walk(shared[value.$shared], shared, path, name, leaf);
-    const entries = Array.isArray(value) ? value.map((v) => ['', v]) : Object.entries(value);
-    if (entries.length) {
-      for (const [key, v] of entries as [string, any][]) {
-        const step = key && !key.endsWith('.json');
-        walk(v, shared, step ? `${path}.${key}` : path, step ? key : name, leaf);
-      }
-      return;
-    }
-  }
-  leaf(path, name);
-}
 
 describe('gradient card references', () => {
   it('have exactly one class for every field', () => {

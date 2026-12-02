@@ -1,0 +1,2654 @@
+{
+ "inputs": {
+  "rgb_png": {
+   "suffix": ".png",
+   "data": "iVBORw0KGgoAAAANSUhEUgAAABcAAAARCAIAAAC5EaDqAAAAI0lEQVR4nGNkMM1SpRgwcVMDMI2aghWMhgt2MBou2MHwCxcA/ig5uxS3DKAAAAAASUVORK5CYII="
+  },
+  "rgba_png": {
+   "suffix": ".png",
+   "data": "iVBORw0KGgoAAAANSUhEUgAAABcAAAARCAYAAAA2cze9AAAAK0lEQVR4nGNkMM2ar0ojwMRNQ8A0ajg2MBosWMFosGAFo8GCFYwGCzc2AAAcHE1YVnsZ6QAAAABJRU5ErkJggg=="
+  },
+  "l_png": {
+   "suffix": ".png",
+   "data": "iVBORw0KGgoAAAANSUhEUgAAABcAAAARCAAAAAATGGhhAAAAF0lEQVR4nGNkUMUKmLixg1FxCKB1OAAA4zETILODSpwAAAAASUVORK5CYII="
+  },
+  "la_png": {
+   "suffix": ".png",
+   "data": "iVBORw0KGgoAAAANSUhEUgAAABcAAAARCAQAAACcev82AAAAHklEQVR4nGNkMFUlATBxkwSYRpXjAKMhgwsMqpABAJFjJlMf+aysAAAAAElFTkSuQmCC"
+  },
+  "p_png": {
+   "suffix": ".png",
+   "data": "iVBORw0KGgoAAAANSUhEUgAAABcAAAARBAMAAADEXSqOAAAAMFBMVEXC9yyy5xyZzqGd0geDuO1zqN1lms9Vir/2K2BHfLHjGE3TCD03bKEnXJEXTIEHPHEBuu1YAAAAlElEQVR4nD3OsQ2DMBCF4acTVabJCpkhg0CTUbIGsAluU9llJAvf61z5LjKINH/1FT/a+7F8nrf2ui9BPCkKoY5IoeboNjdmBNkB31CpOiax3lNCyPkvZTNckuJaTXU6pEQ4adolBub0tbUBHiD00bUW1SlSnH5JDGXmJZMAe5dei1K0Wpd0EoKop3RbJSOgP4wb+AN3v5Za8W8RXgAAAABJRU5ErkJggg=="
+  },
+  "p_transparent_png": {
+   "suffix": ".png",
+   "data": "iVBORw0KGgoAAAANSUhEUgAAABcAAAARBAMAAADEXSqOAAAAMFBMVEXC9yyy5xyZzqGd0geDuO1zqN1lms9Vir/2K2BHfLHjGE3TCD03bKEnXJEXTIEHPHEBuu1YAAAABHRSTlP///8AQCqp9AAAAJRJREFUeJw9zrENgzAQheGnE1WmyQqZIYNAk1GyBrAJblPZZSQL3+tc+S4yiDR/9RU/2vuxfJ639rovQTwpCqGOSKHm6DY3ZgTZAd9QqTomsd5TQsj5L2UzXJLiWk11OqREOGnaJQbm9LW1AR4g9NG1FtUpUpx+SQxl5iWTAHuXXotStFqXdBKCqKd0WyUjoD+MG/gDd7+WWvFvEV4AAAAASUVORK5CYII="
+  },
+  "one_bit_png": {
+   "suffix": ".png",
+   "data": "iVBORw0KGgoAAAANSUhEUgAAABcAAAARAQAAAAAeCAoQAAAAT0lEQVR4nAFEALv/ARYWLAQYLlwE6P4MBEj7CgEsjPgBXP0ZAtBg8AF5+DMC30E+AhHACABS4sQCX4MGAsF9/AHy2ckCc/r2AeLpywClyx4vlhuqx3oi0wAAAABJRU5ErkJggg=="
+  },
+  "rgb_bmp": {
+   "suffix": ".bmp",
+   "data": "Qk3+BAAAAAAAADYAAAAoAAAAFwAAABEAAAABABgAAAAAAMgEAADEDgAAxA4AAAAAAAAAAAAAGuWwPwrVZC/6iVQfrnlE055p+MOOHeizQg3YZzL9jFcisXxH1qFs+8aRIOu2RRDbajUAj1oltH9K2aRv/smUI+65SBPeAAAAD9qlNP/KWSTvfkkUo245yJNe7biDEt2oNwLNXCfygUwXpnE8y5Zh8LuGFeCrOgXQXyr1hE8aqXQ/zplk876JGOOuPQjTAAAABM+aKfS/Thnkcz4JmGMuvYhT4q14B9KdLPfCURzndkEMm2YxwItW5bB7CtWgL/rFVB/qeUQPnmk0w45Z6LN+DdijMv3IAAAA+cSPHum0Qw7ZaDP+jVgjsn1I16Jt/MeSIey3RhHcazYBkFsmtYBL2qVw/8qVJO+6SRTfbjkEk14puINO3ahzAs2YJ/K9AAAA7rmEE96pOAPOXSjzgk0Yp3I9zJdi8byHFuGsOwbRYCv2hVAbqnVAz5pl9L+KGeSvPgnUYy75iFMerXhD0p1o98KNHOeyAAAA4655CNOeLfjDUh3od0INnGcywYxX5rF8C9ahMPvGVSDrekUQn2o1xI9a6bR/DtmkM/7JWCPufUgTom04x5Jd7LeCEdynAAAA2KNu/ciTIu24RxLdbDcCkVwntoFM26ZxAMuWJfC7ShXgbzoFlF8quYRP3ql0A86ZKPO+TRjjcj0Il2ItvIdS4ax3BtGcAAAAzZhj8r2IF+KtPAfSYSz3hlEcq3ZB0Jtm9cCLGuWwPwrVZC/6iVQfrnlE055p+MOOHeizQg3YZzL9jFcisXxH1qFs+8aRAAAAwo1Y57J9DNeiMfzHViHse0YRoGs2xZBb6rWAD9qlNP/KWSTvfkkUo245yJNe7biDEt2oNwLNXCfygUwXpnE8y5Zh8LuGAAAAt4JN3KdyAcyXJvG8SxbhcDsGlWAruoVQ36p1BM+aKfS/Thnkcz4JmGMuvYhT4q14B9KdLPfCURzndkEMm2YxwItW5bB7AAAArHdC0Zxn9sGMG+axQAvWZTD7ilUgr3pF1J9q+cSPHum0Qw7ZaDP+jVgjsn1I16Jt/MeSIey3RhHcazYBkFsmtYBL2qVwAAAAoWw3xpFc67aBENumNQDLWiXwf0oVpG86yZRf7rmEE96pOAPOXSjzgk0Yp3I9zJdi8byHFuGsOwbRYCv2hVAbqnVAz5plAAAAlmEsu4ZR4Kt2BdCbKvXATxrldD8KmWQvvolU4655CNOeLfjDUh3od0INnGcywYxX5rF8C9ahMPvGVSDrekUQn2o1xI9aAAAAi1YhsHtG1aBr+sWQH+q1RA/aaTT/jlkks35J2KNu/ciTIu24RxLdbDcCkVwntoFM26ZxAMuWJfC7ShXgbzoFlF8quYRPAAAAgEsWpXA7ypVg77qFFN+qOQTPXin0g04ZqHM+zZhj8r2IF+KtPAfSYSz3hlEcq3ZB0Jtm9cCLGuWwPwrVZC/6iVQfrnlEAAAAdUALmmUwv4pV5K96CdSfLvnEUx7peEMOnWgzwo1Y57J9DNeiMfzHViHse0YRoGs2xZBb6rWAD9qlNP/KWSTvfkkUo245AAAAajUAj1oltH9K2aRv/smUI+65SBPebTgDkl0ot4JN3KdyAcyXJvG8SxbhcDsGlWAruoVQ36p1BM+aKfS/Thnkcz4JmGMuAAAA"
+  },
+  "rgb_gif": {
+   "suffix": ".gif",
+   "data": "R0lGODdhFwARAIcAAMr/NMn+M8j9Msf8Mcb7MMX6L8T5LsP4LcL3LMD1Kr/0Kb7zKL3yJ7zxJrvwJbrvJLnuI7jtIrfsIbbrILXqH7TpHrPoHbLnHLHmG7DlGq/kGa7jGK3iF6zhFqvgFZXK/5TJ/pPI/ZLH/JHG+5DF+o/E+Y7D+I3C94zB9qrfFKneE6jdEqfcEabbEKXaD6TZDqPYDaLXDKHWC6DVCp/UCZ7TCJ3SB5zRBpvQBZrPBJnOA5jNApfMAZbLAIvA9Yq/9Im+84i98oe88Ya78IW674S57oO47YK37IG264C16n+06X6z6H2y53yx5nuw5Xqv5Hmu43it4nes4Xar4HWq33Sp3nOo3XKn3HGm23Cl2m+k2W6j2G2i12yh1mug1Wqf1Gme02id0mec0Wab0GWaz2SZzmOYzWKXzGGWy2CVyl+UyV6TyF2Sx1yRxluQxVqPxFmOw1iNwleMwVaLwFWKv1SJvlOIvVKHvFGGu1CFuk+EuU6DuP80af4zaP0yZ/swZfovZPkuY/csYfYrYPUqX/QpXvMoXfInXPAlWu8kWe4jWOwhVk2Ct0yBtkuAtUp/tEl+s0h9skd8sUZ7sEV6r0R5rkN4rUJ3rEF2q0B1qusgVeofVOkeU+gdUuccUeUaT+QZTuMYTeEWS+AVSt8USd4TSN0SR9wRRtsQRdoPRNkOQ9gNQtYLQNUKP9QJPtMIPdIHPNEGO9AFOs8EOc4DOM0CN8sANT90qT5zqD1ypzxxpjtwpTpvpDluozhtojdsoTZroDVqnzRpnjNonTJnnDFmmzBlmi9kmS5jmC1ilyxhlitglSpflClekyhdkidckSZbkCVajyRZjiNYjSJXjCFWiyBVih9UiR5TiBxRhhtQhRpPhBlOgxhNghdMgRZLgBVKfxRJfhNIfRFGexBFeg9EeQ5DeA1CdwxBdgtAdQo/dAk+cwg9cgY7cAU6bwQ5bgM4bQI3bAE2awA1agAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwAAAAAFwARAEAI/wDnRXukBQSEUvCcMbrCo4GodsvyUMmhANQ6ZHGYxBiwaBwwN0lcAEgUrtcaIytqHfKmC82QDK0AXasExoSFVX6oSeoyYgIqgQQNllKGZwqOBJ/UHasDpcaBTueIyWkig4AmcsHeFFFBy1C3XGeEdIg1SFsmMj80uAqEzVKYExe+7UpDJMWsQtxwmQnCAZagbJjG+IAps9IlMSgwsPpjjdKXEhVU9ZkWiYsICafkQXOUZUuICKbiPWuEpYeDUe6Y6amiY0EodsnuSLlB0SIyO1FsIPCErtgcJzMKbConDM4SGALSGaPzhIYBTuaGZdzY8WPIkSWrTfJCgkIqPtIgeXQGLZq0adSqf7VB0sIWInC81Gzt+jXs2LJnFzZ8GHFixYu46cabb07s1ddfgQ0W00w13ZTTTiM09VRUU1V1VVZKvBCAIuL4wsYRLEAmGWWWYaYZZx88QMo7zexhxQ4MiESSSSipxJJLHshCyDa3lAHEBq8EBAA7"
+  },
+  "not_image": {
+   "suffix": ".png",
+   "data": "dGhpcyBpcyBub3QgYW4gaW1hZ2U="
+  },
+  "empty": {
+   "suffix": ".png",
+   "data": ""
+  },
+  "truncated_png": {
+   "suffix": ".png",
+   "data": "iVBORw0KGgoAAAANSUhEUgAAABcAAAARCAIAAAC5EaDqAAAAI0lEQVR4nGNkMM1SpRgwcVMDMI2aghWM"
+  }
+ },
+ "crop": [
+  {
+   "input": "rgb_png",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "288ca46cfbff1ef8aa1c9281cc0632be593fb0512a5d0e8338fbe48c3f758c91"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "rgb_png",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "5062f1fb4be26100e4e4b21888a3126023a84e912c03b1859981cbaf4363d731"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "rgb_png",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "414b65568dfa6a3bd23743aa6a7c6ca99ae9434cff315e54f547ba33b7a820b3"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_png",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "414b65568dfa6a3bd23743aa6a7c6ca99ae9434cff315e54f547ba33b7a820b3"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_png",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "61be21f21d772dff9ffbf6e476008f58281a284df5339790741cac18dde952f3"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "rgb_png",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "288ca46cfbff1ef8aa1c9281cc0632be593fb0512a5d0e8338fbe48c3f758c91"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "rgb_png",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "29d8c12f4e6424e8d10ead33ca17e1726a1149565e59092bec2088846dfe696b"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_png",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "78ef1d7dacdf247494b6a14dca2884ae8bb40b2c36dbb4c3c22f99c31e4dd4c2"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "rgba_png",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "4bd20f6dd744fb2cdcb0d1443a79142ce03bf923dff577178935198439702a4b"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "rgba_png",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "d486c333ff1fea08add13497d224bc37375fd17349473f285312cd87977ffaec"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "rgba_png",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "d0e2468c5c9d2f914007d91d6bee94d64cb6144ad2216b244f1240ed42a81abe"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgba_png",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "d0e2468c5c9d2f914007d91d6bee94d64cb6144ad2216b244f1240ed42a81abe"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgba_png",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "ad06935543d68df2406c40223eb2d369d0b879e5f00144319b306176c0f30488"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "rgba_png",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "4bd20f6dd744fb2cdcb0d1443a79142ce03bf923dff577178935198439702a4b"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "rgba_png",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "5a4078bb15f87b0fd2c4b41cc920c20cbecf00995e14cdd42dad67b5ebed3907"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgba_png",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "800d3d68c5bcdc0576f4bc3a138cd7d5bd7d9db4f31226dd17fd2afc168172e4"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "l_png",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "7b9ee9439d4f5eee44bb30fbe234944d6a7f1fcd4c01a3768252b3ef19c78366"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "l_png",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "6bbda563ed150bae78e6d79e36e9f8d25638d9f46f6096e3e5a284bc2c6dac0c"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "l_png",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "ca69c71b2481627c36bf796df7f551607e3a5f18c9bdd117adaf5b9ce6c5ff19"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "l_png",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "ca69c71b2481627c36bf796df7f551607e3a5f18c9bdd117adaf5b9ce6c5ff19"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "l_png",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "3c1e307de360ea19a4447ede474800a9bb6bc11df9a7d0a358a89fef29c2a8bd"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "l_png",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "7b9ee9439d4f5eee44bb30fbe234944d6a7f1fcd4c01a3768252b3ef19c78366"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "l_png",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "cdee803982b8fd696e66cf4a1c253f81de8aa72d67daaaf38318592cb7a7ee3f"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "l_png",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "36620c66af258f968640734e24ce4b9a7d910736a2bd8507c1a468ff60ff8a64"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "la_png",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "05d2fe3242eb8f8587811f71fcf7d64c20fe25fe0c40d7308e8f606999722de8"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "la_png",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "6f6a18f4e1e399ec7bd20c76b9f0c4adedab3abb4b8248f0d38c8b466a72a969"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "la_png",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "0679168aa062598cad69eb2722cca44fdb1fac52b18ec70633725640f79fb5e6"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "la_png",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "0679168aa062598cad69eb2722cca44fdb1fac52b18ec70633725640f79fb5e6"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "la_png",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "45531faf6568601db6f0e3d86f73d9617f0e0d4b8ab1847d2073d7fdc6577349"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "la_png",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "05d2fe3242eb8f8587811f71fcf7d64c20fe25fe0c40d7308e8f606999722de8"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "la_png",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "8ec46af84e8ceb1da73f07d642bb2220034c39a304eb4328e7e5dfb7b87280b1"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "la_png",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "7d884f38f63ac44fce350aa4f46f17c778e264415fdec330767b56faede6f85a"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "p_png",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "964563a08f883e40b0ffb30ab5c0e4d5dbe73ff30c10cfdc1085353c8303d768"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "p_png",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "8c579d60a5f8c800592ee260692095f4bfb969db6897fd1a3cafb0747dd80a8b"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "p_png",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "7c6e88836a26a35ae4128bc92b2b5b66ceedccf0757b1ac14334ff0633f19592"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "p_png",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "7c6e88836a26a35ae4128bc92b2b5b66ceedccf0757b1ac14334ff0633f19592"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "p_png",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "62eae0e53224b08c287fba2fc6821bef6858918d56c84acef082c28952c58ec9"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "p_png",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "964563a08f883e40b0ffb30ab5c0e4d5dbe73ff30c10cfdc1085353c8303d768"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "p_png",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "7fccd6f8bf888ec2a393865878e03d4b9b964aa08eb1906e0de03ad1638aca7a"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "p_png",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "c7bf6ed12f88a549251ed1248df41030b0e45754d290348af7f69fe5bc347ca6"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "p_transparent_png",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "0b771ccc9d36ff380b96da16313962b1c458d47831e22a3c0611f44a641d1067"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "p_transparent_png",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "33cdcfd2f74799cd43a11dd0ef0999f09228d6083509a9da920b4a6ddd193829"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "p_transparent_png",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "cea99923cd09c662088034f1bcd96d170b8b705aa93174d6be4e6a8b67c31b17"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "p_transparent_png",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "cea99923cd09c662088034f1bcd96d170b8b705aa93174d6be4e6a8b67c31b17"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "p_transparent_png",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "60dec5ea97c6fe3c10bcbd7e64c7dc0fe6128cc45d40a46705f5f7ecaa40ac81"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "p_transparent_png",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "0b771ccc9d36ff380b96da16313962b1c458d47831e22a3c0611f44a641d1067"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "p_transparent_png",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "e07844b0d66fa29a0f14cc7f3f49c54803103d99825b38251b89767297b1bab0"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "p_transparent_png",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "f48f2481a46b676d7395f5f0b413fcc5f5e3db0860416650149a1eaec6f31d72"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "one_bit_png",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "b3e7c756d968793dfbf097ab53ab94fdc726ee921d4823b2b1d9435e83b0bb3d"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "one_bit_png",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "fb485bc2fd52663cfd11a0f8f00af94a73f1066eafa162e413238d1868c60503"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "one_bit_png",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "5ae7e6a42304dc6e4176210b83c43024f99a0bce9a870c3b6d2c95fc8ebfb74c"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "one_bit_png",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "5ae7e6a42304dc6e4176210b83c43024f99a0bce9a870c3b6d2c95fc8ebfb74c"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "one_bit_png",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "f5a3d51b9a8333961c289f83d7eb3c1d32ef42c5aa63dd64d021378b5b296a43"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "one_bit_png",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "b3e7c756d968793dfbf097ab53ab94fdc726ee921d4823b2b1d9435e83b0bb3d"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "one_bit_png",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "one_bit_png",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "63fb71fceb509674db2b3f2927f26f6aef915a70eac9449f21d87b1357d8735e"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "rgb_bmp",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "288ca46cfbff1ef8aa1c9281cc0632be593fb0512a5d0e8338fbe48c3f758c91"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "rgb_bmp",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "5062f1fb4be26100e4e4b21888a3126023a84e912c03b1859981cbaf4363d731"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "rgb_bmp",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "414b65568dfa6a3bd23743aa6a7c6ca99ae9434cff315e54f547ba33b7a820b3"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_bmp",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "414b65568dfa6a3bd23743aa6a7c6ca99ae9434cff315e54f547ba33b7a820b3"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_bmp",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "61be21f21d772dff9ffbf6e476008f58281a284df5339790741cac18dde952f3"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "rgb_bmp",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "288ca46cfbff1ef8aa1c9281cc0632be593fb0512a5d0e8338fbe48c3f758c91"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "rgb_bmp",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "29d8c12f4e6424e8d10ead33ca17e1726a1149565e59092bec2088846dfe696b"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_bmp",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "78ef1d7dacdf247494b6a14dca2884ae8bb40b2c36dbb4c3c22f99c31e4dd4c2"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "rgb_gif",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "288ca46cfbff1ef8aa1c9281cc0632be593fb0512a5d0e8338fbe48c3f758c91"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "rgb_gif",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     5,
+     4
+    ],
+    "pixels_sha256": "5062f1fb4be26100e4e4b21888a3126023a84e912c03b1859981cbaf4363d731"
+   },
+   "cropped_dimensions": [
+    5,
+    4
+   ]
+  },
+  {
+   "input": "rgb_gif",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "414b65568dfa6a3bd23743aa6a7c6ca99ae9434cff315e54f547ba33b7a820b3"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_gif",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "414b65568dfa6a3bd23743aa6a7c6ca99ae9434cff315e54f547ba33b7a820b3"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_gif",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     10,
+     10
+    ],
+    "pixels_sha256": "61be21f21d772dff9ffbf6e476008f58281a284df5339790741cac18dde952f3"
+   },
+   "cropped_dimensions": [
+    10,
+    10
+   ]
+  },
+  {
+   "input": "rgb_gif",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     17
+    ],
+    "pixels_sha256": "288ca46cfbff1ef8aa1c9281cc0632be593fb0512a5d0e8338fbe48c3f758c91"
+   },
+   "cropped_dimensions": [
+    23,
+    17
+   ]
+  },
+  {
+   "input": "rgb_gif",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     1,
+     1
+    ],
+    "pixels_sha256": "29d8c12f4e6424e8d10ead33ca17e1726a1149565e59092bec2088846dfe696b"
+   },
+   "cropped_dimensions": [
+    1,
+    1
+   ]
+  },
+  {
+   "input": "rgb_gif",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "cropped": {
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+     23,
+     3
+    ],
+    "pixels_sha256": "78ef1d7dacdf247494b6a14dca2884ae8bb40b2c36dbb4c3c22f99c31e4dd4c2"
+   },
+   "cropped_dimensions": [
+    23,
+    3
+   ]
+  },
+  {
+   "input": "not_image",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/not_image.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/not_image.png'"
+   }
+  },
+  {
+   "input": "not_image",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/not_image.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/not_image.png'"
+   }
+  },
+  {
+   "input": "not_image",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/not_image.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/not_image.png'"
+   }
+  },
+  {
+   "input": "not_image",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/not_image.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/not_image.png'"
+   }
+  },
+  {
+   "input": "not_image",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/not_image.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/not_image.png'"
+   }
+  },
+  {
+   "input": "not_image",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/not_image.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/not_image.png'"
+   }
+  },
+  {
+   "input": "not_image",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/not_image.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/not_image.png'"
+   }
+  },
+  {
+   "input": "not_image",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/not_image.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/not_image.png'"
+   }
+  },
+  {
+   "input": "empty",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/empty.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/empty.png'"
+   }
+  },
+  {
+   "input": "empty",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/empty.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/empty.png'"
+   }
+  },
+  {
+   "input": "empty",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/empty.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/empty.png'"
+   }
+  },
+  {
+   "input": "empty",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/empty.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/empty.png'"
+   }
+  },
+  {
+   "input": "empty",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/empty.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/empty.png'"
+   }
+  },
+  {
+   "input": "empty",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/empty.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/empty.png'"
+   }
+  },
+  {
+   "input": "empty",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/empty.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/empty.png'"
+   }
+  },
+  {
+   "input": "empty",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "error": {
+     "type": "ValueError",
+     "message": "Cannot read image dimensions: cannot identify image file '<dir>/empty.png'"
+    }
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: cannot identify image file '<dir>/empty.png'"
+   }
+  },
+  {
+   "input": "truncated_png",
+   "region": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: image file is truncated"
+   }
+  },
+  {
+   "input": "truncated_png",
+   "region": [
+    2,
+    3,
+    5,
+    4
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: image file is truncated"
+   }
+  },
+  {
+   "input": "truncated_png",
+   "region": [
+    22,
+    16,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: image file is truncated"
+   }
+  },
+  {
+   "input": "truncated_png",
+   "region": [
+    30,
+    40,
+    5,
+    5
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: image file is truncated"
+   }
+  },
+  {
+   "input": "truncated_png",
+   "region": [
+    -5,
+    -7,
+    10,
+    10
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: image file is truncated"
+   }
+  },
+  {
+   "input": "truncated_png",
+   "region": [
+    0,
+    0,
+    23,
+    17
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: image file is truncated"
+   }
+  },
+  {
+   "input": "truncated_png",
+   "region": [
+    10,
+    5,
+    1,
+    1
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: image file is truncated"
+   }
+  },
+  {
+   "input": "truncated_png",
+   "region": [
+    0,
+    0,
+    1000000,
+    3
+   ],
+   "dimensions": {
+    "result": [
+     23,
+     17
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Cannot crop image: image file is truncated"
+   }
+  }
+ ],
+ "colors": [
+  {
+   "input": "rgb_png",
+   "target_width_mm": 60.0,
+   "result": {
+    "recommended": 48,
+    "max_safe": 64,
+    "unique_colors": 255,
+    "complexity_score": 53
+   }
+  },
+  {
+   "input": "rgb_png",
+   "target_width_mm": 10.0,
+   "result": {
+    "recommended": 64,
+    "max_safe": 96,
+    "unique_colors": 408,
+    "complexity_score": 62
+   }
+  },
+  {
+   "input": "rgb_png",
+   "target_width_mm": 200.0,
+   "result": {
+    "recommended": 160,
+    "max_safe": 256,
+    "unique_colors": 415,
+    "complexity_score": 55
+   }
+  },
+  {
+   "input": "rgba_png",
+   "target_width_mm": 60.0,
+   "result": {
+    "recommended": 48,
+    "max_safe": 64,
+    "unique_colors": 255,
+    "complexity_score": 53
+   }
+  },
+  {
+   "input": "rgba_png",
+   "target_width_mm": 10.0,
+   "result": {
+    "recommended": 64,
+    "max_safe": 96,
+    "unique_colors": 408,
+    "complexity_score": 62
+   }
+  },
+  {
+   "input": "rgba_png",
+   "target_width_mm": 200.0,
+   "result": {
+    "recommended": 160,
+    "max_safe": 256,
+    "unique_colors": 415,
+    "complexity_score": 55
+   }
+  },
+  {
+   "input": "p_png",
+   "target_width_mm": 60.0,
+   "result": {
+    "recommended": 24,
+    "max_safe": 32,
+    "unique_colors": 196,
+    "complexity_score": 39
+   }
+  },
+  {
+   "input": "p_png",
+   "target_width_mm": 10.0,
+   "result": {
+    "recommended": 64,
+    "max_safe": 96,
+    "unique_colors": 311,
+    "complexity_score": 62
+   }
+  },
+  {
+   "input": "p_png",
+   "target_width_mm": 200.0,
+   "result": {
+    "recommended": 96,
+    "max_safe": 128,
+    "unique_colors": 315,
+    "complexity_score": 41
+   }
+  },
+  {
+   "input": "not_image",
+   "target_width_mm": 60.0,
+   "result": {
+    "recommended": 64,
+    "max_safe": 128,
+    "unique_colors": 0,
+    "complexity_score": 50
+   }
+  },
+  {
+   "input": "not_image",
+   "target_width_mm": 10.0,
+   "result": {
+    "recommended": 64,
+    "max_safe": 128,
+    "unique_colors": 0,
+    "complexity_score": 50
+   }
+  },
+  {
+   "input": "not_image",
+   "target_width_mm": 200.0,
+   "result": {
+    "recommended": 64,
+    "max_safe": 128,
+    "unique_colors": 0,
+    "complexity_score": 50
+   }
+  }
+ ],
+ "missing": {
+  "error": {
+   "type": "ValueError",
+   "message": "Image file not found: <dir>/missing.png"
+  }
+ }
+}

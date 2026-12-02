@@ -1,0 +1,113 @@
+{
+  "mode": "candidate_hybrid",
+  "cache_id": "5165b6970a9d4da19e4e36fcf83595bf",
+  "layer_count": 11,
+  "layer_height_mm": 0.08,
+  "substrate": "white",
+  "lab_grid_resolution": 64,
+  "candidate_budget": 1500,
+  "build_worker_count": 16,
+  "build_mode": "streaming_parallel",
+  "recipe_dtype": "uint8",
+  "grid_resolution": 64,
+  "candidate_pool_multiplier": 8,
+  "batch_recipe_count": 512,
+  "seed": 0,
+  "inverse_refinement": {
+    "enabled": true,
+    "max_refine_materials": 12,
+    "max_refine_top_suffixes": 4096,
+    "max_refine_bottom_prefixes": 64,
+    "refine_bottom_neighbors": 2
+  },
+  "canonical_material_directory_names": [
+    "Brand/PLA White",
+    "Brand/PLA Red",
+    "Brand/PLA Blue"
+  ],
+  "canonical_materials": [
+    {
+      "directory_name": "Brand/PLA White",
+      "name": "PLA White",
+      "E": [
+        0.92,
+        0.91,
+        0.9
+      ],
+      "k": [
+        9.0,
+        9.2,
+        9.4
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "directory_name": "Brand/PLA Red",
+      "name": "PLA Red",
+      "E": [
+        0.7,
+        0.04,
+        0.03
+      ],
+      "k": [
+        6.0,
+        14.0,
+        15.0
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "directory_name": "Brand/PLA Blue",
+      "name": "PLA Blue",
+      "E": [
+        0.03,
+        0.1,
+        0.65
+      ],
+      "k": [
+        12.0,
+        9.0,
+        5.0
+      ],
+      "C0_white": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    }
+  ],
+  "layer_dp": {
+    "state_cell_lab": 0.5
+  },
+  "layer_dp_build": {
+    "algorithm": "layer_dp",
+    "state_cell_lab": 1.2602368800000001,
+    "state_count": 1157,
+    "states_per_layer": [
+      3,
+      9,
+      27,
+      81,
+      243,
+      714,
+      1227,
+      1164,
+      1163,
+      1163,
+      1157
+    ],
+    "elapsed_seconds": 0.006021416978910565
+  },
+  "schema_version": "3.0",
+  "algorithm_version": "hybrid-v3",
+  "candidate_count": 1500,
+  "built_at": "2026-12-02T04:03:06Z"
+}
