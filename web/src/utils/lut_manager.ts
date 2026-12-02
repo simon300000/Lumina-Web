@@ -7,29 +7,30 @@
 // LUMINA_CLOUD_LUT_DIR, so the default folders are always used. Paths are library paths such as
 // `lut-preset/Custom/a.json`. Upstream resolves paths to absolute ones; here they stay library paths.
 //
-// Not connected yet, with a clear error instead of a result: msgpack files (lib/msgpack.ts is not in main) and
-// native stage models, which look for related files.
+// Not connected yet, with a clear error instead of a result: native stage models, which look for related files.
 import { getLogger } from "../api/structured_logging";
 import { ColorSystem } from "../config/color_system";
 import { LUTMetadata, type PaletteEntry, paletteEntry } from "../config/lut_metadata";
 import { PrinterConfig } from "../config/printer_config";
+import { type LutDict, dictGet, isDict, lutJsonLoads, lutMsgpackLoads, toPyFloat, toPyInt } from "../core/lut_payload";
 import {
-  type LutDict, dictGet, isDict, lutJsonLoads, toPyFloat, toPyInt,
-} from "../core/lut_payload";
-import {
-  SOURCE_KIND_COLORD_DB, SOURCE_KIND_PACKAGE, SOURCE_KIND_STAGE_MODEL, buildChannelKey, buildRecipeRuntimePayload,
-  deriveColorModeFromPaletteEntries, looksLikeReferenceColordb, looksLikeReferenceRecipeSet, recipeColorLayers,
-  looksLikeReferenceStageModel, standardLabToRgbUint8, supportedModeDict,
+  type NativeReferenceContext, SOURCE_KIND_COLORD_DB, SOURCE_KIND_PACKAGE, SOURCE_KIND_STAGE_MODEL,
+  buildModelPackageRuntimePayload, buildRecipeRuntimePayload, deriveColorModeFromPaletteEntries,
+  discoverNativeReferenceContext, looksLikeReferenceColordb, looksLikeReferenceRecipeSet, looksLikeReferenceStageModel,
+  normalizeChannelKey, parseModelPackageFile, parseModelPackagePayload, readModelPackage, readNativeFile,
+  resolveRelativePath,
+  splitChannelKey, standardLabToRgbUint8,
 } from "../core/native_reference";
 import { AttributeError, KeyError, OSError, PyTypeError, ValueError } from "../engine/errors";
 import { readStaticData } from "../engine/static_data";
 import { type UserFile, getUserFile, listUserFiles, readUserFileBytes } from "../engine/user_files";
 import { type NpyArray, NpzFile, npLoad } from "../lib/npy";
 import {
-  pyBool, pyCasefold, pyFloatFromString, pyInt, pyIterate, pyLower, pyRoundInt, pyStr, pyStrip, pyTypeName,
+  formatFixed, pyBool, pyCasefold, pyFloatFromString, pyInt, pyIterate, pyLower, pyRoundInt, pyStr, pyStrip,
+  pyTypeName,
 } from "../lib/py_builtins";
 import { clampRgb, labToSrgb } from "../lib/color_diff";
-import { compareCodePoints } from "../lib/python_json";
+import { compareCodePoints, pyFloat } from "../lib/python_json";
 import { type OpenCV, loadOpenCV } from "../wasm/opencv";
 
 const log = getLogger("utils.lut_manager");
@@ -83,19 +84,6 @@ export function stemOf(path: string): string {
   return extension ? name.slice(0, name.length - extension.length) : name;
 }
 
-/** `/`-joined parts without "." and with ".." applied, like `Path.resolve()` for a library path. */
-function resolveLibraryPath(path: string): string | null {
-  const parts: string[] = [];
-  for (const part of path.split("/")) {
-    if (part === "" || part === ".") continue;
-    if (part === "..") {
-      if (parts.length === 0) return null;
-      parts.pop();
-    } else parts.push(part);
-  }
-  return parts.join("/");
-}
-
 /** Python `str.upper()` for the ASCII keywords that are searched here. */
 const pyUpper = (text: string) => text.toUpperCase();
 
@@ -106,7 +94,7 @@ async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
 
 /** `json.load(open(path, encoding="utf-8"))`, with every object as a Map. */
 async function readJsonFile(path: string): Promise<unknown> {
-  const bytes = await readUserFileBytes(path);
+  const bytes = await readNativeFile(path);
   return lutJsonLoads(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes));
 }
 
@@ -264,6 +252,81 @@ function lengthOf(array: NpyArray): number {
   return array.shape[0]!;
 }
 
+// ---- native packages ----
+
+/** The base channel: an explicit key, otherwise white PLA Basic, otherwise 0. */
+function resolveNativeBaseChannelIdx(channelKeys: readonly string[], preferredKey: unknown = null): number {
+  const normalized = channelKeys.map(pyStr).filter((key) => key !== "").map(normalizeChannelKey);
+  if (pyBool(preferredKey)) {
+    const index = normalized.indexOf(normalizeChannelKey(preferredKey));
+    if (index >= 0) return index;
+  }
+  for (const fallback of ["white|plabasic", "white|pla basic"]) {
+    const index = normalized.indexOf(fallback);
+    if (index >= 0) return index;
+  }
+  return 0;
+}
+
+/** The base channel from the `base_channel_key` of the package mode that matches `defaultMode`, or of any mode. */
+function resolveModelPackageBaseChannelIdx(
+  payload: LutDict, channelKeys: readonly string[], defaultMode: LutDict | null,
+): number {
+  let preferred: unknown = null;
+  const modesRaw = dictGet(payload, "modes", []);
+  if (Array.isArray(modesRaw)) {
+    if (defaultMode !== null) {
+      for (const item of modesRaw as unknown[]) {
+        if (!isDict(item)) continue;
+        try {
+          if (
+            toPyInt(dictGet(item, "color_layers", 0)) === toPyInt(dictGet(defaultMode, "color_layers", 0)) &&
+            Math.abs(toPyFloat(dictGet(item, "layer_height_mm", 0.0)) - toPyFloat(dictGet(defaultMode, "layer_height_mm", 0.0))) <= 1e-3 &&
+            pyStr(dictGet(item, "layer_order", "Top2Bottom")) === pyStr(dictGet(defaultMode, "layer_order", "Top2Bottom"))
+          ) {
+            preferred = dictGet(item, "base_channel_key");
+            break;
+          }
+        } catch (error) {
+          if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+        }
+      }
+    }
+    if (preferred === null) {
+      for (const item of modesRaw as unknown[]) {
+        if (isDict(item) && pyBool(dictGet(item, "base_channel_key"))) {
+          preferred = pyStr(dictGet(item, "base_channel_key"));
+          break;
+        }
+      }
+    }
+  }
+  return resolveNativeBaseChannelIdx(channelKeys, preferred);
+}
+
+/** The supported modes of a runtime package, as dicts with mode_key, color_layers, layer_height_mm, layer_order. */
+function supportedModesFromRuntimePackage(runtimePackage: LutDict): LutDict[] {
+  const modesRaw = dictGet(runtimePackage, "modes", new Map());
+  if (!isDict(modesRaw)) return [];
+  const modes: LutDict[] = [];
+  for (const [modeKey, item] of modesRaw) {
+    if (!isDict(item)) continue;
+    try {
+      const layers = () => toPyInt(dictGet(item, "color_layers", 0));
+      const height = () => toPyFloat(dictGet(item, "layer_height_mm", 0.08));
+      modes.push(new Map<string, unknown>([
+        ["mode_key", pyStr(pyBool(modeKey) ? modeKey : `${formatFixed(height(), 2)}x${layers()}`)],
+        ["color_layers", layers()],
+        ["layer_height_mm", pyFloat(height())],
+        ["layer_order", pyStr(dictGet(item, "layer_order", "Top2Bottom"))],
+      ]));
+    } catch (error) {
+      if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+    }
+  }
+  return modes;
+}
+
 // ---- the manager ----
 
 export class LUTManager {
@@ -372,7 +435,7 @@ export class LUTManager {
         }
       }
       for (const candidate of candidates) {
-        const resolved = resolveLibraryPath(candidate);
+        const resolved = resolveRelativePath(candidate);
         if (resolved === null || !resolved.startsWith(`${root}/`) || !(await getUserFile(resolved))) continue;
         if (await sha256Hex(await readUserFileBytes(resolved)) === dictGet(entry, "sha256")) return resolved;
       }
@@ -386,7 +449,7 @@ export class LUTManager {
   /** Remembered names → visible names, only for the exact migrated bytes. */
   static async migratedPresetAliases(lutFiles: Map<string, string> | null = null): Promise<Map<string, string>> {
     const files = lutFiles ?? (await this.getAllLutFiles());
-    const byPath = new Map([...files].map(([name, path]) => [resolveLibraryPath(path), name]));
+    const byPath = new Map([...files].map(([name, path]) => [resolveRelativePath(path), name]));
     let names: string[];
     try {
       const migration = lutJsonLoads(new TextDecoder().decode(await readStaticData(LEGACY_LUT_MIGRATION_PATH)));
@@ -464,7 +527,15 @@ export class LUTManager {
   static async inferColorMode(displayName: string, filePath: string): Promise<string> {
     const extension = extensionOf(filePath).toLowerCase();
     if (extension === ".npz") return "Merged";
-    if (extension === ".msgpack") throw notConnected("Reading msgpack LUT files", filePath);
+    if (extension === ".msgpack") {
+      try {
+        const context = await parseModelPackageFile(filePath);
+        return deriveColorModeFromPaletteEntries(context.channel_keys, "Merged");
+      } catch {
+        // `except Exception`
+        return "Merged";
+      }
+    }
     if (extension === ".json") return this.inferColorModeFromJson(filePath);
     return this.inferColorModeByName(displayName, filePath);
   }
@@ -575,7 +646,7 @@ export class LUTManager {
     if (extension === ".npy") {
       let rgb: NpyArray;
       try {
-        const loaded = npLoad(await readUserFileBytes(filePath));
+        const loaded = npLoad(await readNativeFile(filePath));
         if (loaded instanceof NpzFile) throw new AttributeError("'NpzFile' object has no attribute 'size'");
         rgb = loaded;
       } catch (error) {
@@ -592,7 +663,22 @@ export class LUTManager {
     }
     if (extension === ".json") return this.loadKeyedJson(filePath, displayName);
     if (extension === ".npz") return this.loadNpz(filePath, displayName);
-    if (extension === ".msgpack") throw notConnected("Reading msgpack LUT files", filePath);
+    if (extension === ".msgpack") {
+      let payload: unknown;
+      try {
+        payload = lutMsgpackLoads(await readNativeFile(filePath));
+      } catch (error) {
+        log.warning("Failed to parse msgpack LUT file", {
+          event: "lut_msgpack_parse_failed", path: filePath, ...errorFields(error),
+        });
+        return { rgb: emptyRgb(), stacks: null, metadata: await this.inferDefaultMetadataAsync(displayName, filePath, 0) };
+      }
+      if (this.isModelPackagePayload(payload)) {
+        // Upstream reads the file again, without catching errors.
+        return this.loadModelPackageFromPayload(filePath, displayName, await readModelPackage(filePath));
+      }
+      return this.loadKeyedPayload(payload, displayName, filePath);
+    }
 
     log.warning("Unsupported LUT format", { event: "lut_unsupported_format", path: filePath, extension });
     return { rgb: emptyRgb(), stacks: null, metadata: await this.inferDefaultMetadataAsync(displayName, filePath, 0) };
@@ -616,7 +702,7 @@ export class LUTManager {
   static async loadKeyedPayload(
     data: unknown, displayName: string, filePath: string, { skipMalformedRecipes = false } = {},
   ): Promise<LoadedLut> {
-    const nativeContext = discoverNativeReferenceContext(filePath, data);
+    const nativeContext = await discoverNativeReferenceContext(filePath, data);
     if (nativeContext !== null) {
       if (looksLikeReferenceColordb(data)) return this.loadNativeColordbJson(filePath, displayName, data as LutDict, nativeContext);
       if (looksLikeReferenceStageModel(data)) throw notConnected("Native stage models", filePath);
@@ -776,7 +862,7 @@ export class LUTManager {
   private static async loadNpz(filePath: string, displayName: string): Promise<LoadedLut> {
     let npz: NpyArray | NpzFile;
     try {
-      npz = npLoad(await readUserFileBytes(filePath));
+      npz = npLoad(await readNativeFile(filePath));
     } catch (error) {
       log.warning("Failed to load NPZ LUT file", { event: "lut_npz_load_failed", path: filePath, ...errorFields(error) });
       return { rgb: emptyRgb(), stacks: null, metadata: await this.inferDefaultMetadataAsync(displayName, filePath, 0) };
@@ -932,6 +1018,46 @@ export class LUTManager {
     return { rgb, stacks, metadata: this.applyNativeContextToMetadata(metadata, context, true) };
   }
 
+  // ---- model packages ----
+
+  /** Whether a parsed msgpack is a ModelPackage v2: a mode with candidates and recipe or Lab data. */
+  static isModelPackagePayload(payload: unknown): boolean {
+    if (!isDict(payload)) return false;
+    const modes = dictGet(payload, "modes");
+    if (!Array.isArray(modes) || modes.length === 0) return false;
+    return (modes as unknown[]).some((mode) => isDict(mode) && pyBool(dictGet(mode, "num_candidates")) &&
+      (mode.has("candidate_recipes") || mode.has("pred_lab")));
+  }
+
+  /** A model package has no lookup table: rgb is empty, and the candidates are in `runtime_package`. */
+  static async loadModelPackageFromPayload(filePath: string, displayName: string, payload: unknown): Promise<LoadedLut> {
+    const context = await parseModelPackagePayload(payload, filePath);
+    const runtimePackage = buildModelPackageRuntimePayload(filePath, payload);
+    const runtimeModes = supportedModesFromRuntimePackage(runtimePackage);
+    const mode = runtimeModes.find((item) => Number(item.get("color_layers")) === 5) ?? runtimeModes[0] ?? null;
+    const palette = context.channel_keys.map((key) => {
+      const [color, material] = splitChannelKey(key);
+      return paletteEntry({ color, material });
+    });
+    const metadata = new LUTMetadata({
+      palette,
+      color_mode: deriveColorModeFromPaletteEntries(palette, displayName),
+      max_color_layers: mode ? toPyInt(mode.get("color_layers")) : 5,
+      layer_height_mm: mode ? toPyFloat(mode.get("layer_height_mm")) : 0.08,
+      line_width_mm: 0.42,
+      base_layers: 0,
+      base_channel_idx: resolveModelPackageBaseChannelIdx(payload as LutDict, context.channel_keys, mode),
+      layer_order: mode ? pyStr(dictGet(mode, "layer_order", "Top2Bottom")) : "Top2Bottom",
+      schema_version: "2.0",
+      capabilities: ["predictive_match", "dynamic_layer_count", "custom_recipe"],
+    });
+    metadata.extensions.set("runtime_package", runtimePackage);
+    metadata.extensions.set("native_db_subset_explicit", pyBool(dictGet(payload, "selected_db_paths")));
+    this.applyNativeContextToMetadata(metadata, context, true);
+    if (runtimeModes.length > 0) metadata.extensions.set("supported_modes", runtimeModes);
+    return { rgb: emptyRgb(), stacks: null, metadata };
+  }
+
   /** `standard_lab_to_rgb_uint8(np.asarray(rows, dtype=np.float32))` for (N, 3) rows. */
   private static async standardLabRows(rows: unknown[]): Promise<NpyArray> {
     if (rows.length === 0) return emptyRgb();
@@ -961,82 +1087,4 @@ function asFloat32Rows(rows: unknown[]): { data: Float32Array; shape: number[] }
     data: Float32Array.from(rows.flat() as unknown[], (value) => Math.fround(value === null ? NaN : toPyFloat(value))),
     shape: [rows.length, 3],
   };
-}
-
-// ---- native reference context ----
-
-/** `NativeReferenceContext` of core/native_reference.py. Paths are library paths. */
-export interface NativeReferenceContext {
-  source_kind: string;
-  primary_path: string;
-  package_path: string | null;
-  stage_model_path: string | null;
-  recipe_path: string | null;
-  db_paths: string[];
-  supported_modes: LutDict[];
-  channel_keys: string[];
-  vendor: string | null;
-  material_type: string | null;
-}
-
-function context(fields: Partial<NativeReferenceContext> & Pick<NativeReferenceContext, "source_kind" | "primary_path">): NativeReferenceContext {
-  return {
-    package_path: null, stage_model_path: null, recipe_path: null, db_paths: [], supported_modes: [], channel_keys: [],
-    vendor: null, material_type: null, ...fields,
-  };
-}
-
-function channelKeysOfPalette(palette: unknown): string[] {
-  return pyIterate(palette).filter(isDict).map((item) =>
-    buildChannelKey(pyStr(dictGet(item, "color", "")), pyStr(dictGet(item, "material", "PLA Basic"))));
-}
-
-/** `data.get("entries", [])[0].get("recipe", [])`, evaluated even when it is not used, as upstream does. */
-function firstRecipeLength(data: LutDict): number {
-  const entries = dictGet(data, "entries", []);
-  if (!pyBool(entries)) return 0;
-  const first = Array.isArray(entries) ? entries[0] : pyIterate(entries)[0];
-  return pyLen(dictGet(first, "recipe", []));
-}
-
-/**
- * `discover_native_reference_context()` for the parsed content of a library file. A user's file is never inside
- * the bundled reference folders, so a ColorDB has no vendor or material type. Stage models look for related
- * files, which is not connected yet.
- */
-export function discoverNativeReferenceContext(path: string, data: unknown): NativeReferenceContext | null {
-  const resolved = resolveLibraryPath(path) ?? path;
-  if (extensionOf(resolved).toLowerCase() === ".msgpack") throw notConnected("Reading msgpack LUT files", path);
-  if (looksLikeReferenceRecipeSet(data)) {
-    const map = data as LutDict;
-    const rawMeta = dictGet(map, "meta");
-    const meta: LutDict = isDict(rawMeta) ? rawMeta : new Map();
-    const palette = dictGet(map, "palette", []);
-    return context({
-      source_kind: SOURCE_KIND_PACKAGE,
-      primary_path: resolved,
-      recipe_path: resolved,
-      supported_modes: [supportedModeDict(
-        recipeColorLayers(dictGet(map, "recipes", []), meta),
-        dictGet(meta, "layer_height_mm", 0.08),
-        pyStr(dictGet(meta, "layer_order", "Top2Bottom")),
-      )],
-      channel_keys: Array.isArray(palette) ? channelKeysOfPalette(palette) : [],
-    });
-  }
-  if (looksLikeReferenceColordb(data)) {
-    const map = data as LutDict;
-    const layers = dictGet(map, "max_color_layers", firstRecipeLength(map));
-    return context({
-      source_kind: SOURCE_KIND_COLORD_DB,
-      primary_path: resolved,
-      db_paths: [resolved],
-      supported_modes: [supportedModeDict(
-        toPyInt(layers), dictGet(map, "layer_height_mm", 0.08), pyStr(dictGet(map, "layer_order", "Top2Bottom")),
-      )],
-      channel_keys: channelKeysOfPalette(dictGet(map, "palette", [])),
-    });
-  }
-  if (looksLikeReferenceStageModel(data)) throw notConnected("Native stage models", path);
-  return null;
 }
