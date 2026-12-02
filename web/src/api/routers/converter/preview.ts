@@ -16,7 +16,9 @@ import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../..
 import { sanitize, stripTempPrefix } from "../../../core/naming";
 import type { NdArray } from "../../../core/ndarray";
 import { TaskCancelled } from "../../../core/task_cancellation";
+import { BedManager } from "../../../config/bed_manager";
 import { PrinterConfig } from "../../../config/printer_config";
+import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   EOFError, KeyError, NotImplementedError, OSError, PyTypeError, ValueError,
@@ -24,7 +26,8 @@ import {
 import { HTTPException } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
-import { fileExists, readFile, readFileBytes, removeFile } from "../../../engine/storage";
+import { fileExists, getEngineId, readFile, readFileBytes, removeFile } from "../../../engine/storage";
+import { LUTManager, type SourceSelection } from "../../../utils/lut_manager";
 import { loadNpy } from "../../../lib/npy";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
 import { pyStrip } from "../../../lib/py_builtins";
@@ -41,8 +44,10 @@ import { meshInputDigest } from "../../preview_mesh_cache";
 import { buildPreviewResponsePalette } from "../../preview_response_payload";
 import { type ProjectResources, discardProjectResources, stageProjectResources } from "../../project_resources";
 import { clearReplacementHistory } from "../../replacement_history";
-import { ColorReplacementItem, KeychainAnchorRequest, KeychainAnchorResponse, VectorPreviewRendererRequest,
-  VectorPreviewRendererResponse } from "../../schemas/converter";
+import {
+  BedSizeListResponse, ColorReplacementItem, KeychainAnchorRequest, KeychainAnchorResponse,
+  VectorPreviewRendererRequest, VectorPreviewRendererResponse,
+} from "../../schemas/converter";
 import { LutSourceSelection } from "../../schemas/lut";
 import { AutoDetectColorsResponse, CropResponse, PreviewResponse } from "../../schemas/responses";
 import type { SessionStore } from "../../session_store";
@@ -51,7 +56,8 @@ import { scheduleVisibleRegionCachePrewarm, visibleRegionInput } from "../../vis
 import type { PreviewWorkerParams, PreviewWorkerResult } from "../../workers/converter_workers";
 import { getGlbStatus, scheduleGlbBuild } from "./async_glb";
 import {
-  LUT_SOURCE_SELECTION_INVALID_DETAIL, PREVIEW_CACHE_UNAVAILABLE_DETAIL, handleCoreError, imageToPngBytes,
+  EPHEMERAL_PREVIEW_TTL_SECONDS, LUT_SOURCE_SELECTION_INVALID_DETAIL, PREVIEW_CACHE_UNAVAILABLE_DETAIL,
+  handleCoreError, imageToPngBytes,
   isNonFatalGlbError, isRouterHandledError, publicPipelineValidationDetail, recomputeGradientGroupsIntoSession,
   requireSession, resolveMaterialBackingIndex, validateDynamicMaterialSettings, validateMaterialSource,
   validateSvgHoleCompensation, validateUniqueDynamicMaterialSelection,
@@ -407,12 +413,43 @@ function parsePreviewReplacementRegions(value: string | null): Record<string, un
   }
 }
 
-router.get("/bed-sizes", {}, () => {
-  throw notPorted("BedManager (config.py)");
+router.get("/bed-sizes", { response: BedSizeListResponse }, () => {
+  const beds = BedManager.getAllBedOptions().map(([label, w, h, printerId]) => ({
+    label, width_mm: w, height_mm: h, is_default: label === BedManager.DEFAULT_BED, printer_id: printerId,
+  }));
+  return { beds };
 });
 
-router.get("/bed-preview", { query: { bed_label: t.str().nullable().default(null) } }, () => {
-  throw notPorted("BedManager and generate_empty_bed_glb");
+router.get("/bed-preview", { query: { bed_label: t.str().default(BedManager.DEFAULT_BED) } }, async ({ query }) => {
+  const [bedW, bedH] = BedManager.getBedSize(query.bed_label);
+  let glbPath: string | null = null;
+  try {
+    glbPath = await generateEmptyBedGlb(bedW, bedH);
+  } catch (error) {
+    if (isRouterHandledError(error)) handleCoreError(error, "Bed preview generation");
+    throw error;
+  }
+  if (glbPath === null) throw new HTTPException(500, "Failed to generate bed preview");
+  let glbId: string;
+  try {
+    glbId = await fileRegistry.registerPath(crypto.randomUUID(), glbPath, undefined, {
+      ttlSeconds: EPHEMERAL_PREVIEW_TTL_SECONDS,
+    });
+  } catch (error) {
+    try {
+      await removeFile(glbPath);
+    } catch (cleanupError) {
+      if (!(cleanupError instanceof OSError)) throw cleanupError;
+      log.warning("Failed to clean unregistered bed preview GLB", {
+        event: "converter_bed_preview_cleanup_failed",
+        path: glbPath,
+        error_type: cleanupError.name,
+        error_message: cleanupError.message,
+      });
+    }
+    throw error;
+  }
+  return { preview_3d_url: `/api/files/${glbId}` };
 });
 
 router.post("/auto-detect-colors", {
@@ -521,7 +558,7 @@ router.post("/preview", {
   let tempPath: string | null = null;
   const surfaceOriginalImagePath: string | null = null;
   const surfaceConfig: Record<string, unknown> | null = null;
-  const tempNativeBundlePath: string | null = null;
+  let tempNativeBundlePath: string | null = null;
   let projectResources: ProjectResources | null = null;
   const svgLargeFormatPolicy: Record<string, unknown> | null = null;
   const materialSource = validateMaterialSource(form.material_source);
@@ -577,12 +614,33 @@ router.post("/preview", {
       if (error instanceof t.ValidationError) throw new HTTPException(422, LUT_SOURCE_SELECTION_INVALID_DETAIL);
       throw error;
     }
-    if (form.project_lut !== null) {
-      lutPath = "";
-      resolvedLutName = lutSelection.lut_name || "Project source";
-    } else {
-      throw notPorted("LUTManager.resolve_source_selection (utils/lut_manager.py)");
+    try {
+      const sourceKwargs: SourceSelection = {
+        source_kind: lutSelection.source_kind,
+        lut_name: lutSelection.lut_name,
+        material_type: lutSelection.material_type,
+        vendor: lutSelection.vendor,
+        db_names: lutSelection.db_names,
+      };
+      if (lutSelection.source_kind === "legacy_multi") sourceKwargs.lut_names = lutSelection.lut_names;
+      if (form.project_lut !== null) {
+        lutPath = "";
+        resolvedLutName = lutSelection.lut_name || "Project source";
+      } else {
+        [lutPath, resolvedLutName] = await LUTManager.resolveSourceSelection(sourceKwargs);
+      }
+    } catch (error) {
+      if (!(error instanceof ValueError)) throw error;
+      const detail = error.message;
+      throw new HTTPException(detail.startsWith("LUT not found:") ? 404 : 422, detail);
     }
+  }
+  // A native bundle or legacy_multi selection written to a temporary file belongs to this request.
+  if (
+    form.project_lut === null && (lutSelection.source_kind === "native_bundle" ||
+      lutSelection.source_kind === "legacy_multi") && lutPath.startsWith(`${getEngineId()}/`)
+  ) {
+    tempNativeBundlePath = lutPath;
   }
 
   const previewSessionId = crypto.randomUUID();
@@ -902,6 +960,7 @@ router.post("/preview", {
       store.put(sessionId, "free_color_set", new Set());
       if (svgLargeFormatPolicy !== null) store.put(sessionId, "svg_large_format_policy", svgLargeFormatPolicy);
       store.registerTempFile(sessionId, tempPath!);
+      if (tempNativeBundlePath !== null) store.registerTempFile(sessionId, tempNativeBundlePath);
       store.registerTempFile(sessionId, workerPreviewPngPath);
       if (workerRawPreviewPngPath !== null) store.registerTempFile(sessionId, workerRawPreviewPngPath);
       if (workerCacheDataPath !== null) store.registerTempFile(sessionId, workerCacheDataPath);

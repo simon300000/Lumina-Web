@@ -7,17 +7,25 @@
 // engine/storage, and np.load is loadNpy. As upstream does, global replacements and the matched_rgb_path
 // override write the recipes into the material matrix that was given (in place).
 // Not ported yet (they throw NotPortedError): edit_projection (needs core/edit_projection of converterapi),
-// replacements in a material archive (and its dynamic layers), recipe_overrides with
-// recipe_override_masks_path (upstream reads that file with pickle, which has no reader here), and
-// replacement records with a source_scope (needs core/color_replay_scope).
+// replacements in a material archive (and its dynamic layers, also for recipe overrides), and replacement
+// records with a source_scope (needs core/color_replay_scope).
+// recipe_override_masks_path: upstream unpickles {region_id: mask}; here it is converterapi's .npz
+// (core/recipe_override_masks.ts). A file that cannot be read gives no masks, as a failed unpickle does.
 
 import { getLogger } from "../../api/structured_logging";
-import { AttributeError, OSError, PyTypeError, ValueError } from "../../engine/errors";
+import { AttributeError, BadZipFile, ImportError, OSError, PyTypeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
 import { loadNpy, type NpyArray } from "../../lib/npy";
-import { pyBool, pyGet, pyGetItem, pyIterate, pyLower, pyStrip, pyTypeName } from "../../lib/py_builtins";
+import {
+  pyBool, pyFloatValue, pyGet, pyGetItem, pyIntNumber, pyIterate, pyLower, pyStr, pyStrip, pyTypeName,
+} from "../../lib/py_builtins";
 import type { ImageArray, TypedArray } from "../../lib/types";
-import { Cv2Error, type OpenCV } from "../../wasm/opencv";
+import { Cv2Error, loadOpenCV, type OpenCV } from "../../wasm/opencv";
+import type { LUTMetadata } from "../../config/lut_metadata";
+import { predictRecipeColor } from "../predictive_lut";
+import { loadRecipeOverrideMasks } from "../recipe_override_masks";
+import { convertRecipeBetweenOrders, type MaterialMatrix, padMaterialMatrixLayers, padRecipeToLayerCount } from "../recipe_order";
+import { buildVirtualMaterialRegistry, type VirtualMaterial } from "../recipe_virtual_materials";
 import type { LuminaImageProcessor } from "../image_processing";
 import { checkTaskCancelled } from "../task_cancellation";
 import { NotPortedError } from "./not_ported";
@@ -432,6 +440,178 @@ async function prepareAuthoritativeMaterialOverride(
  * S03 run(): global and region replacements, and the matched_rgb, height identity and material matrix
  * overrides of a cached analysis. The ctx is changed and returned.
  */
+/** _resolve_recipe_native_palette_length: the real source channels before virtual materials. */
+function resolveRecipeNativePaletteLength(ctx: Record<string, any>, lutMetadata: LUTMetadata | null): number {
+  const palette = lutMetadata?.palette;
+  if (pyBool(palette)) return palette!.length;
+  for (const key of ["_material_params", "selected_materials"]) {
+    const value = pyGet(ctx, key);
+    if (Array.isArray(value) && value.length > 0) return value.length;
+  }
+  const slotNames = pyGet(ctx, "slot_names");
+  return Array.isArray(slotNames) ? slotNames.length : 0;
+}
+
+/** `dict(src) if isinstance(src, dict) else {}` for a dict with int keys (a Map or a plain object). */
+const copyIntDict = (value: unknown): Map<number, unknown> | Record<number, unknown> =>
+  value instanceof Map ? new Map(value) : isDict(value) ? { ...value } : {};
+const setIntKey = (dict: Map<number, unknown> | Record<number, unknown>, key: number, value: unknown): void => {
+  if (dict instanceof Map) dict.set(key, value);
+  else dict[key] = value;
+};
+
+/**
+ * _extend_ctx_palette_with_virtuals: appends the virtual materials to slot_names, preview_colors and
+ * color_conf (copies, so that ColorSystem's shared objects are not changed).
+ */
+function extendCtxPaletteWithVirtuals(
+  ctx: Record<string, any>, lutPaletteLength: number, virtualRegistry: readonly VirtualMaterial[],
+): void {
+  if (virtualRegistry.length === 0) return;
+  const slotSource = pyGet(ctx, "slot_names");
+  const slotNames: string[] = Array.isArray(slotSource) ? [...slotSource] : [];
+  ctx.slot_names = slotNames;
+  const previewColors = copyIntDict(pyGet(ctx, "preview_colors"));
+  ctx.preview_colors = previewColors;
+  const colorConf: Record<string, any> = isDict(pyGet(ctx, "color_conf")) ? { ...pyGet(ctx, "color_conf") } : {};
+  ctx.color_conf = colorConf;
+  const confPreview = copyIntDict(colorConf.preview);
+  colorConf.preview = confPreview;
+  const confSlots: string[] = Array.isArray(colorConf.slots) ? [...colorConf.slots] : [];
+  colorConf.slots = confSlots;
+
+  virtualRegistry.forEach((material, offset) => {
+    const cacheIndex = lutPaletteLength + offset;
+    let rgb: [number, number, number];
+    try {
+      rgb = hexToRgbTuple(material.hex);
+    } catch (error) {
+      if (error instanceof ValueError || error instanceof PyTypeError) return;
+      throw error;
+    }
+    const rgba = [...rgb, 255];
+    setIntKey(previewColors, cacheIndex, rgba);
+    setIntKey(confPreview, cacheIndex, rgba);
+    const name = material.name || `Virtual_${offset}`;
+    for (const slots of [slotNames, confSlots]) {
+      while (slots.length < cacheIndex) slots.push(`Slot_${slots.length}`);
+      if (slots.length === cacheIndex) slots.push(name);
+      else slots[cacheIndex] = name;
+    }
+  });
+}
+
+const INTEGER_MAX: Record<string, bigint> = {
+  uint8: 255n, int8: 127n, uint16: 65535n, int16: 32767n, uint32: 4294967295n, int32: 2147483647n,
+  uint64: 18446744073709551615n, int64: 9223372036854775807n,
+};
+
+/** `matrix.astype(np.int32)`. */
+function asInt32(matrix: Matrix): Matrix {
+  const data = Int32Array.from(matrix.data as ArrayLike<number | bigint>, (v) =>
+    typeof v === "bigint" ? Number(BigInt.asIntN(32, v)) : v | 0);
+  return { dtype: "int32", shape: [...matrix.shape], data } as Matrix;
+}
+
+/** The recipe overrides by region_id (the LUT path; dynamic material layers are not ported). */
+async function applyRecipeOverrides(
+  ctx: Record<string, any>, recipeOverrides: unknown, masksPath: unknown, matchedRgb: ImageArray,
+  materialMatrix: Matrix, solid: Uint8Array, maskSolid: ImageArray,
+): Promise<Matrix> {
+  let regionMasks: Map<string, NpyArray>;
+  try {
+    regionMasks = loadRecipeOverrideMasks(await readFileBytes(pyStr(masksPath)));
+  } catch (error) {
+    // Upstream catches OSError, ValueError, TypeError and pickle.PickleError; a file that is not an npz
+    // (BadZipFile) takes the place of the last.
+    if (!(error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError ||
+      error instanceof BadZipFile)) throw error;
+    log.warning(`Failed to load recipe override masks: ${error.message}`);
+    regionMasks = new Map();
+  }
+  const lutMetadata: LUTMetadata | null = pyGet(ctx, "lut_metadata") ?? null;
+  const targetOrder = lutMetadata !== null ? (lutMetadata.layer_order ?? "Top2Bottom") : "Top2Bottom";
+  const baseChannelIdx = lutMetadata !== null
+    ? pyIntNumber(or(lutMetadata.base_channel_idx, 0))
+    : pyIntNumber(or(pyGet(ctx, "material_base_channel_idx", 0), 0));
+  if (pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false))) {
+    throw new NotPortedError("Recipe overrides with dynamic material layers are not ported yet");
+  }
+  const overrides = pyIterate(recipeOverrides) as unknown[];
+  let targetLayers = Math.max(
+    materialMatrix.shape[2]!,
+    ...overrides.filter(isDict).map((item) => pyIterate(pyGet(item, "recipe", [])).length),
+    0,
+  );
+  const requestedColorLayers = pyGet(ctx, "color_layers");
+  if (requestedColorLayers != null) targetLayers = Math.max(targetLayers, pyIntNumber(requestedColorLayers));
+  materialMatrix = padMaterialMatrixLayers(
+    materialMatrix as unknown as MaterialMatrix, targetLayers, baseChannelIdx, targetOrder,
+    { dtype: "uint8", shape: [maskSolid.height, maskSolid.width], data: solid },
+  ) as unknown as Matrix;
+
+  const lutPaletteLength = resolveRecipeNativePaletteLength(ctx, lutMetadata);
+  const [virtualRegistry, perRegionVirtualMaps] = buildVirtualMaterialRegistry(overrides, lutPaletteLength);
+  if (virtualRegistry.length > 0) extendCtxPaletteWithVirtuals(ctx, lutPaletteLength, virtualRegistry);
+  const requestedLayerHeight = pyGet(ctx, "layer_height_mm");
+
+  for (const item of overrides) {
+    if (!isDict(item)) continue;
+    const regionId = pyStrip(pyStr(pyGet(item, "region_id", "")));
+    const regionMask = regionMasks.get(regionId);
+    if (regionMask === undefined) continue;
+    const effective = maskPixels(regionMask);
+    for (let p = 0; p < effective.length; p++) effective[p] &= solid[p]!;
+    if (!anyOf(effective)) continue;
+
+    let recipeRaw = pyIterate(pyGet(item, "recipe", [])).map((v: unknown) => pyIntNumber(v));
+    const localMap = perRegionVirtualMaps.get(regionId);
+    if (localMap !== undefined && localMap.size > 0) recipeRaw = recipeRaw.map((v) => localMap.get(v) ?? v);
+    const recipeOrder = pyStr(pyGet(item, "layer_order", targetOrder));
+    const normalized = padRecipeToLayerCount(
+      convertRecipeBetweenOrders(recipeRaw, recipeOrder, targetOrder), materialMatrix.shape[2]!, baseChannelIdx,
+      targetOrder === "Bottom2Top" ? "Bottom2Top" : "Top2Bottom",
+    );
+    const maxIndex = normalized.length ? Math.max(...normalized) : 0;
+    const limit = INTEGER_MAX[materialMatrix.dtype];
+    if (limit !== undefined && BigInt(maxIndex) > limit) materialMatrix = asInt32(materialMatrix);
+    assignRow(materialMatrix, effective, normalized);
+
+    // The forward model only knows real LUT channels.
+    const recipeHasVirtual = recipeRaw.some((ch) => ch >= lutPaletteLength);
+    if (lutMetadata !== null && !recipeHasVirtual) {
+      try {
+        const layerHeight = pyFloatValue(or(requestedLayerHeight, lutMetadata.layer_height_mm ?? 0.08));
+        const predicted = await predictRecipeColor(
+          await loadOpenCV(), lutMetadata, recipeRaw, layerHeight, materialMatrix.shape[2]!, recipeOrder,
+        );
+        const rgb = predicted.rgb ?? [];
+        if (rgb.length === 3) paint(matchedRgb, effective, rgb.map((v) => v & 255));
+      } catch (error) {
+        if (!(error instanceof AttributeError || error instanceof ImportError ||
+          error instanceof PyTypeError || error instanceof ValueError)) throw error;
+        log.warning(`Recipe color prediction failed for ${regionId}: ${error.message}`);
+      }
+    } else if (recipeHasVirtual) {
+      // Paint the region with the topmost virtual material, so that the preview shows the user's intent.
+      const topChannel = targetOrder === "Top2Bottom" ? recipeRaw[0]! : recipeRaw[recipeRaw.length - 1]!;
+      if (topChannel >= lutPaletteLength && virtualRegistry.length > 0) {
+        const offset = topChannel - lutPaletteLength;
+        if (offset >= 0 && offset < virtualRegistry.length) {
+          const intentHex = virtualRegistry[offset]!.hex;
+          try {
+            paint(matchedRgb, effective, hexToRgbTuple(intentHex));
+          } catch (error) {
+            if (!(error instanceof ValueError || error instanceof PyTypeError)) throw error;
+            log.warning(`Virtual material hex ${intentHex} unreadable for ${regionId}: ${error.message}`);
+          }
+        }
+      }
+    }
+  }
+  return materialMatrix;
+}
+
 export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
   const t0 = performance.now();
   let matchedRgb: ImageArray = asUint8Image(pyGetItem(ctx, "matched_rgb"));
@@ -586,8 +766,8 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
 
   // ---- Recipe overrides by region_id ----
   if (pyBool(recipeOverrides) && pyBool(recipeOverrideMasksPath)) {
-    throw new NotPortedError(
-      "recipe_overrides are not ported yet: upstream reads recipe_override_masks_path with pickle",
+    materialMatrix = await applyRecipeOverrides(
+      ctx, recipeOverrides, recipeOverrideMasksPath, matchedRgb, materialMatrix, solid, maskSolid,
     );
   }
 

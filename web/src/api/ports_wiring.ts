@@ -14,7 +14,8 @@
  * LUT functions of `setResourceContributionDeps` (lutcore `utils/lut_manager`, and the parser and display functions
  * through `core/resource_contribution_wiring.ts`), and its material, LUT-sync and public-catalog functions (registry,
  * through `core/resource_contribution_registry_wiring.ts`; `measuredGradientPreview` is not ported yet); and the
- * contribution connection for registry's download records (`setResourceContribution`).
+ * contribution connection for registry's download records (`setResourceContribution`); and the material solver's
+ * archive loading for the material library (`setMaterialLutSynthesis`, lutcore `core/material_lut_synthesis`).
  */
 import { DEFAULT_SLICER_ID, SUPPORTED_SLICERS, listPrinterProfiles } from "../config/printers";
 import {
@@ -23,15 +24,18 @@ import {
 import { type DeviceProfile, loadMachineRegistry, resolveInstalledBedModel, resolveMachineRegistryRoot } from "../core/machine_registry";
 import { setResourceContributionDeps } from "../core/resource_contribution_deps";
 import { registryContributionDeps } from "../core/resource_contribution_registry_wiring";
-import { setResourceContribution } from "../core/single_stage/material_ports";
+import { loadMaterialParams, validateStageASolverParameters } from "../core/material_lut_synthesis";
+import { setMaterialLutSynthesis, setResourceContribution } from "../core/single_stage/material_ports";
 import { OSError } from "../engine/errors";
 import type { Image } from "../lib/pillow_image";
 import { loadFatcat } from "../wasm/fatcat";
 import { workerPool } from "./dependencies";
 import { setFeedbackLutPathResolver, setFeedbackTemplateLoader } from "./feedback_ports";
+import { wireLutRegistry } from "./lut_registry_wiring";
 import { MachineRegistryFileError, ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
 import { type PrintPhoto, type PrintPhotoCodec, setPrintPhotoCodec } from "./print_photo_codec";
 import { connection } from "./services/resource_contribution";
+import { registerPreviewForArtifact, registerPreviewResourceUpload, validatePreviewContext } from "./preview_resources";
 import { type SystemPorts, setSystemPorts } from "./system_ports";
 import { BrowserTemplateStore } from "../core/custom_3mf_template_store";
 
@@ -120,11 +124,19 @@ export function wirePorts(): void {
     },
     heightmapLoadAndValidate: (path) => workerPool.submit("system.validate_heightmap", { path }),
     prepareBrowserPreview: (path) => workerPool.submit("system.prepare_browser_preview", { path }),
+    validatePreviewContext,
+    registerPreviewResourceUpload,
+    registerPreviewForArtifact,
   });
   setPrintPhotoCodec(pillowPrintPhotoCodec);
   setFeedbackLutPathResolver(lutPath);
   setFeedbackTemplateLoader(loadSavedTemplate);
   setResourceContribution(connection);
+  setMaterialLutSynthesis({
+    loadMaterialParams: (directoryName, { tree, materialsDir }) => loadMaterialParams(directoryName, { tree, materialsDir }),
+    validateStageASolverParameters,
+  });
+  wireLutRegistry();
   setResourceContributionDeps({
     ...registryContributionDeps,
     getLutPath: lutPath,

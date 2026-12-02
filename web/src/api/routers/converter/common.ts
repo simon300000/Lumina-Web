@@ -7,6 +7,7 @@
 // lookup are async because files and OpenCV are. Parts that need modules not in main throw
 // NotImplementedError: `load_lut` (rasterpipe's lut_loader) and `infer_material_archive_base_channel_idx`
 // (material_lut_synthesis).
+import { inferMaterialArchiveBaseChannelIdx } from "../../../core/material_lut_synthesis";
 import type { NdArray } from "../../../core/ndarray";
 import { PrinterConfig } from "../../../config/printer_config";
 import {
@@ -601,13 +602,12 @@ export function resolveMaterialBackingIndex(selectedMaterials: unknown, requeste
   const materials = Array.isArray(selectedMaterials) ? [...selectedMaterials] : [];
   let index: bigint;
   if (requestedIndex === null || requestedIndex === undefined) {
-    throw new NotImplementedError(
-      "infer_material_archive_base_channel_idx (core/material_lut_synthesis.py) is not ported yet",
-    );
+    index = BigInt(inferMaterialArchiveBaseChannelIdx(materials, [], {}));
+  } else {
+    const parsed = tryInt(requestedIndex);
+    if (parsed === null) throw new HTTPException(422, "material_backing_material_index must be an integer.");
+    index = parsed;
   }
-  const parsed = tryInt(requestedIndex);
-  if (parsed === null) throw new HTTPException(422, "material_backing_material_index must be an integer.");
-  index = parsed;
   if (index < 0n) {
     throw new HTTPException(422, "material_backing_material_index must be greater than or equal to 0.");
   }

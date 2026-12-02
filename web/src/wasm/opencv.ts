@@ -606,7 +606,12 @@ export class OpenCV {
 
   // ---- imgcodecs ----
 
-  /** Returns null where cv2 returns None. Also use it for cv2.imread, with the bytes of the file. */
+  /**
+   * Returns null where cv2 returns None. For cv2.imread, pass the bytes of the file; but a truncated JPEG
+   * differs: imread reads files through libjpeg's stdio source, which adds an EOI marker at the end and returns
+   * the part that was read, while imdecode returns null. To get imread's result, decode again with FF D9
+   * appended (see core/colorchecker/image_io.ts).
+   */
   imdecode(buf: Uint8Array, flags: number): ImageArray<NumberArray> | null {
     const image = this.transform<NumberArray>((s, m, dst) =>
       m._lcv_imdecode!(s.input({ data: buf, height: buf.length, width: 1, channels: 1 }), dst, flags));

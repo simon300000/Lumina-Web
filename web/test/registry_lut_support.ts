@@ -2,6 +2,7 @@
 // Small working versions of the modules that other parts of the port own, for the LUT registry tests.
 // They are not used by the app. They follow upstream for the data in these tests.
 import { readFileSync } from "node:fs";
+import { wireLutRegistry } from "../src/api/lut_registry_wiring";
 import { setResourceContribution } from "../src/core/single_stage/material_ports";
 import {
   type Dict, get, isDict, pyJsonLoads, toPlainJson,
@@ -106,6 +107,19 @@ function buildModelPackageRuntimePayload(_path: string, payload: unknown): unkno
 export const calls = { invalidations: 0, downloads: [] as unknown[][] };
 
 export function connectPorts(): void {
+  if (process.env.REGISTRY_SMALL_LUT_PORTS !== "1") {
+    // The ports of the normal site (`api/lut_registry_wiring.ts`): the real LUTManager, native reference and msgpack.
+    // `REGISTRY_SMALL_LUT_PORTS=1` uses the small test versions below, which check the same files.
+    wireLutRegistry();
+    setResourceContribution({
+      recordDownload: async (...args) => {
+        calls.downloads.push(args);
+        return true;
+      },
+    });
+    setLutRouter({ invalidateLutDetailsServiceCache: () => (calls.invalidations += 1) });
+    return;
+  }
   setLutManager({
     getAllLutFiles,
     invalidatePresetCache: () => undefined,

@@ -1,0 +1,15 @@
+{
+ "generator": "gen_material_sampling.py",
+ "source": "Upstream ec3df716 outputs for inputs made by gen_material_sampling.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 111539,
+   "sha256": "e66fa1e43e9aa9fdd0e9a703ce63841a3afe56524595e11fc71c5e4504aa7f03"
+  },
+  "cases.json": {
+   "bytes": 7931,
+   "sha256": "1c9eef2cbacf3f6aef9e6b4b26a2e82bfacce268754f8aebec56ed6a1ec91d3b"
+  }
+ }
+}

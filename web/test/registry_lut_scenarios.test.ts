@@ -15,6 +15,7 @@ import * as sync from "../src/api/services/lut_registry_sync";
 import { saveSourcePreferences } from "../src/core/resource_sources";
 import type { Dict } from "../src/core/single_stage/python_support";
 import { changeUserFiles } from "../src/engine/user_files";
+import { LUTManager } from "../src/utils/lut_manager";
 import { pyJsonDumps } from "../src/lib/python_json";
 import { clearStorage, connectPorts, expected, fixture, fromBase64, libraryFiles, outcome } from "./registry_lut_support";
 
@@ -57,8 +58,11 @@ async function runStep(op: string, args: any): Promise<unknown> {
       vi.setSystemTime(Date.now() + args.ms);
       return null;
     case "write":
+      // Files that the test writes directly bypass the code that forgets the scan of the LUT folder.
+      LUTManager.invalidatePresetCache();
       return changeUserFiles((files) => files.write(args.path, fromBase64(args.data)));
     case "remove":
+      LUTManager.invalidatePresetCache();
       return changeUserFiles((files) => files.remove(args.path));
     case "install_archive":
       return sync.installLutArchiveBytes(args.entry, fromBase64(args.package), "offline:test");

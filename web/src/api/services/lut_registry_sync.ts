@@ -58,6 +58,7 @@ import {
   registerError,
   IsADirectoryError,
 } from "../../engine/errors";
+import { removeFile, writeFile } from "../../engine/storage";
 import { changeUserFiles, getUserFile, listUserFiles } from "../../engine/user_files";
 import { NpzFile, ZipReader, type ZipEntry, decodeUtf8, loadNpy, npLoad, pyRepr, toFloat } from "./lut_registry_libs";
 import { type ArrayView, lutManagerPort, msgpackPort, nativeReferencePort } from "./lut_registry_ports";
@@ -908,9 +909,21 @@ function npzMember(payload: NpzFile, name: string): ArrayView {
 
 /**
  * Check the contents of a LUT file. `path` does not exist in the library; upstream passes a temporary
- * file. Only the LUT loaders use it, to look for companion files and in log messages.
+ * file. The LUT loaders read a model package from that file and look for companion files next to it, so JSON and
+ * msgpack data are written to an engine temporary file for the check and the file is removed afterwards.
  */
 export async function validateLutPayload(data: Uint8Array<ArrayBuffer>, path: string): Promise<void> {
+  const extension = pathSuffix(path).toLowerCase();
+  if (extension !== ".json" && extension !== ".msgpack") return validateLutPayloadAt(data, path, path);
+  const temporary = await writeFile(data, extension);
+  try {
+    await validateLutPayloadAt(data, path, temporary);
+  } finally {
+    await removeFile(temporary);
+  }
+}
+
+async function validateLutPayloadAt(data: Uint8Array<ArrayBuffer>, path: string, filePath: string): Promise<void> {
   const extension = pathSuffix(path).toLowerCase();
   const displayName = pathStem(path);
   if (extension === ".npy") {
@@ -943,7 +956,7 @@ export async function validateLutPayload(data: Uint8Array<ArrayBuffer>, path: st
       }
       throw error;
     }
-    await validateKeyedLutPayload(payload, displayName, path, "JSON LUT");
+    await validateKeyedLutPayload(payload, displayName, filePath, "JSON LUT");
   } else if (extension === ".msgpack") {
     let payload: unknown;
     try {
@@ -959,7 +972,7 @@ export async function validateLutPayload(data: Uint8Array<ArrayBuffer>, path: st
     }
     if (lutManagerPort().isModelPackagePayload(payload)) {
       try {
-        nativeReferencePort().buildModelPackageRuntimePayload(path, payload);
+        nativeReferencePort().buildModelPackageRuntimePayload(filePath, payload);
       } catch (error) {
         if (
           error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError ||
@@ -974,7 +987,7 @@ export async function validateLutPayload(data: Uint8Array<ArrayBuffer>, path: st
       }
       return;
     }
-    await validateKeyedLutPayload(payload, displayName, path, "msgpack LUT");
+    await validateKeyedLutPayload(payload, displayName, filePath, "msgpack LUT");
   } else {
     throw new LutRegistryPackageError(`unsupported LUT extension: ${extension}`);
   }
