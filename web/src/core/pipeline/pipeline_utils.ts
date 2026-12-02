@@ -2,9 +2,8 @@
 // Ported from Lumina-Layers (Lumina Studio) core/pipeline/pipeline_utils.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Not ported yet: extract_lut_available_colors, get_lut_color_choices, detect_lut_color_mode and
-// _resolve_color_mode_from_size (they need the LUT loader and ColorMode), and detect_image_type (it needs
-// config.ModelingMode, and the only caller is a re-export in core/converter.py).
+// Not ported yet: detect_lut_color_mode and _resolve_color_mode_from_size (they need ColorMode), and
+// detect_image_type (it needs config.ModelingMode, and the only caller is a re-export in core/converter.py).
 //
 // Floats are plain numbers (a PyFloat does not survive structuredClone); whoever writes JSON text decides
 // between 1 and 1.0 from the field. Tuples are arrays. Dicts are plain objects, except where the order of
@@ -13,7 +12,7 @@
 
 import { getLogger } from "../../api/structured_logging";
 import {
-  AttributeError, NotImplementedError, PyTypeError, ValueError,
+  AttributeError, KeyError, NotImplementedError, OSError, OverflowError, PyTypeError, ValueError,
 } from "../../engine/errors";
 import { argsort, argsortStable, negative } from "../../lib/np_sort";
 import { sum } from "../../lib/np_reduce";
@@ -24,6 +23,7 @@ import { PyFloat } from "../../lib/python_json";
 import type { ImageArray } from "../../lib/types";
 import { asUint8Image, copyValue, indexMismatch, isDict, iterate, setItem } from "./pipeline_context";
 import { countVisibleRgb } from "./processing_ops/color_histogram";
+import { LUTManager } from "../../utils/lut_manager";
 
 const log = getLogger("core.pipeline.pipeline_utils");
 
@@ -405,4 +405,88 @@ export function resolveClickSelectionHexes(cache: unknown, defaultHex: unknown):
   const q = typeof cachedQ === "string" ? cachedQ : fallback;
   const m = typeof cachedM === "string" ? cachedM : q;
   return [m, q];
+}
+
+/** An entry of extract_lut_available_colors: the colour as Python ints, and "#rrggbb". */
+export interface LutAvailableColor {
+  color: [number, number, number];
+  hex: string;
+}
+
+/** int(x) of a NumPy scalar, as a bigint. */
+function pyIntOf(value: number | bigint): bigint {
+  if (typeof value === "bigint") return value;
+  if (Number.isNaN(value)) throw new ValueError("cannot convert float NaN to integer");
+  if (!Number.isFinite(value)) throw new OverflowError("cannot convert float infinity to integer");
+  return BigInt(Math.trunc(value));
+}
+
+/**
+ * extract_lut_available_colors: the unique colours of a LUT (LUTManager.loadLutWithMetadata, any format),
+ * as np.unique(rows, axis=0), then stably sorted by r + g + b (dark to light). [] for an empty path or a
+ * LUT that cannot be read (OSError, ValueError, TypeError, KeyError).
+ */
+export async function extractLutAvailableColors(lutPath: string): Promise<LutAvailableColor[]> {
+  if (!lutPath) return [];
+  try {
+    const { rgb } = await LUTManager.loadLutWithMetadata(lutPath);
+    const data = rgb.data as ArrayLike<number | bigint>;
+    if (!ArrayBuffer.isView(data) || rgb.dtype === "bool") {
+      throw new PyTypeError(`unique rows are not supported for dtype ${rgb.dtype}`);
+    }
+    if (data.length % 3 !== 0) throw new ValueError(`cannot reshape array of size ${data.length} into shape (3)`);
+    const count = data.length / 3;
+    log.debug("Loading LUT colors", { event: "lut_colors_loading", lut_path: lutPath, color_count: count });
+
+    // np.unique(axis=0): rows sorted lexicographically, NaN last, duplicates removed.
+    const cmp = (a: number | bigint, b: number | bigint): number => {
+      const an = typeof a === "number" && Number.isNaN(a);
+      const bn = typeof b === "number" && Number.isNaN(b);
+      if (an || bn) return an === bn ? 0 : an ? 1 : -1;
+      return a < b ? -1 : a > b ? 1 : 0;
+    };
+    const rows = Array.from({ length: count }, (_, i) => i).sort((i, j) =>
+      cmp(data[i * 3]!, data[j * 3]!) || cmp(data[i * 3 + 1]!, data[j * 3 + 1]!) || cmp(data[i * 3 + 2]!, data[j * 3 + 2]!));
+    const unique: number[] = [];
+    for (const row of rows) {
+      const last = unique[unique.length - 1];
+      const same = last !== undefined && [0, 1, 2].every((c) => {
+        const a = data[last * 3 + c]!;
+        const b = data[row * 3 + c]!;
+        // np.unique compares rows bytewise, so NaN rows with the same bits are equal.
+        return a === b || (typeof a === "number" && Number.isNaN(a) && Number.isNaN(b as number));
+      });
+      if (!same) unique.push(row);
+    }
+
+    const colors = unique.map((row) => {
+      const [r, g, b] = [0, 1, 2].map((c) => pyIntOf(data[row * 3 + c]!));
+      return { r, g, b };
+    });
+    const entries = colors
+      .map(({ r, g, b }) => ({ sum: r + g + b, entry: {
+        color: [Number(r), Number(g), Number(b)] as [number, number, number],
+        hex: `#${hex02(r)}${hex02(g)}${hex02(b)}`,
+      } }))
+      .sort((a, b) => (a.sum < b.sum ? -1 : a.sum > b.sum ? 1 : 0))
+      .map(({ entry }) => entry);
+
+    const extra: Record<string, unknown> = { event: "lut_colors_loaded", lut_path: lutPath, color_count: count };
+    if (unique.length !== count) extra.unique_count = unique.length;
+    log.info("LUT colors loaded", extra);
+    return entries;
+  } catch (error) {
+    if (![OSError, ValueError, PyTypeError, KeyError].some((type) => error instanceof type)) throw error;
+    log.warning("Failed to extract LUT colors", {
+      event: "lut_colors_extraction_failed", lut_path: lutPath,
+      error_type: (error as Error).name, error_message: (error as Error).message,
+    });
+    return [];
+  }
+}
+
+/** get_lut_color_choices: (label, hex) pairs for a dropdown. */
+export async function getLutColorChoices(lutPath: string): Promise<[string, string][]> {
+  const colors = await extractLutAvailableColors(lutPath);
+  return colors.map(({ hex, color: [r, g, b] }) => [`■ ${hex} (R:${r} G:${g} B:${b})`, hex]);
 }
