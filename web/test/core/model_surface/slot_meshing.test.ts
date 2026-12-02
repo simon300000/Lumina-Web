@@ -220,7 +220,7 @@ function polygonsOf(geometry: Geometry): Polygon[] {
   if (geometry.isEmpty) return [];
   if (geometry instanceof Polygon) return [geometry];
   if (geometry instanceof MultiPolygon) return [...geometry.geoms];
-  return (geometry as { geoms: Geometry[] }).geoms.flatMap(polygonsOf);
+  return (geometry as unknown as { geoms: Geometry[] }).geoms.flatMap(polygonsOf);
 }
 
 describe("build_printable_footprint_from_voxels", () => {
