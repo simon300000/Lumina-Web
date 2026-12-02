@@ -1,0 +1,3536 @@
+{
+ "cases": [
+  {
+   "kind": "svg",
+   "colors": [
+    "#112233"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#112233\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#112233</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#112233"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#112233\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    188,
+    1700,
+    4
+   ],
+   "sha256": "c6128226106185ffb664f47e10fe1998ffd370de0886efb3832efed80c6fe7f8"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    94,
+    850,
+    4
+   ],
+   "sha256": "64e3966fddddadde8191de3fafe5a40e3420f15bbca481e4a8925c01d111f663"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    141,
+    1275,
+    4
+   ],
+   "sha256": "ed2b6292a138670008534574354e19514db8f139c32953539175c63aaf26b330"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    47,
+    425,
+    4
+   ],
+   "sha256": "ca5b658116826b50682d3db9022d6d115683b8565fea81dd54bc5e16d64ac35f",
+   "array": "one_0.5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    347,
+    3145,
+    4
+   ],
+   "sha256": "8100472fcfe74edf76bd9680e90339033f0e67c4f2f975f6622709d697840bd7"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "one_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#112233"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#000000\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#000000</text>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#3779B1\"/>\n  <text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#3779B1</text>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#6EF362\"/>\n  <text x=\"180\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#6EF362</text>\n  <rect x=\"220\" y=\"10\" width=\"60\" height=\"60\" fill=\"#A66D13\"/>\n  <text x=\"250\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#A66D13</text>\n  <rect x=\"290\" y=\"10\" width=\"60\" height=\"60\" fill=\"#DDE6C4\"/>\n  <text x=\"320\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#DDE6C4</text>\n  <rect x=\"360\" y=\"10\" width=\"60\" height=\"60\" fill=\"#156075\"/>\n  <text x=\"390\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#156075</text>\n  <rect x=\"430\" y=\"10\" width=\"60\" height=\"60\" fill=\"#4CDA26\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#4CDA26</text>\n  <rect x=\"500\" y=\"10\" width=\"60\" height=\"60\" fill=\"#8453D7\"/>\n  <text x=\"530\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8453D7</text>\n  <rect x=\"570\" y=\"10\" width=\"60\" height=\"60\" fill=\"#BBCD88\"/>\n  <text x=\"600\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#BBCD88</text>\n  <rect x=\"640\" y=\"10\" width=\"60\" height=\"60\" fill=\"#F34739\"/>\n  <text x=\"670\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#F34739</text>\n  <rect x=\"710\" y=\"10\" width=\"60\" height=\"60\" fill=\"#2AC0EA\"/>\n  <text x=\"740\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#2AC0EA</text>\n  <rect x=\"780\" y=\"10\" width=\"60\" height=\"60\" fill=\"#623A9B\"/>\n  <text x=\"810\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#623A9B</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#000000\"/>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#3779B1\"/>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#6EF362\"/>\n  <rect x=\"220\" y=\"10\" width=\"60\" height=\"60\" fill=\"#A66D13\"/>\n  <rect x=\"290\" y=\"10\" width=\"60\" height=\"60\" fill=\"#DDE6C4\"/>\n  <rect x=\"360\" y=\"10\" width=\"60\" height=\"60\" fill=\"#156075\"/>\n  <rect x=\"430\" y=\"10\" width=\"60\" height=\"60\" fill=\"#4CDA26\"/>\n  <rect x=\"500\" y=\"10\" width=\"60\" height=\"60\" fill=\"#8453D7\"/>\n  <rect x=\"570\" y=\"10\" width=\"60\" height=\"60\" fill=\"#BBCD88\"/>\n  <rect x=\"640\" y=\"10\" width=\"60\" height=\"60\" fill=\"#F34739\"/>\n  <rect x=\"710\" y=\"10\" width=\"60\" height=\"60\" fill=\"#2AC0EA\"/>\n  <rect x=\"780\" y=\"10\" width=\"60\" height=\"60\" fill=\"#623A9B\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    188,
+    1700,
+    4
+   ],
+   "sha256": "c2ade868dd8b840349407122d9ab1c59d0e7967ed3c54169b087ef812f75b31e"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    94,
+    850,
+    4
+   ],
+   "sha256": "dcf2a03270748edbfbab70badab78bfd4564a51737e1d412d0f5eb0cd92f41a2"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    141,
+    1275,
+    4
+   ],
+   "sha256": "210568c53277e052b967deaf9415031e8b4ace4140e7ffdeb6b9fbeb27e55252"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    47,
+    425,
+    4
+   ],
+   "sha256": "6257050fba99da6cc52ded523c4faa68ec580e6f38e1bc453aaef238e02f6abf",
+   "array": "twelve_0.5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    347,
+    3145,
+    4
+   ],
+   "sha256": "46089dae4f4fd1fa151e59b366c627e876840bbd1faa4ea0f8a9ae1745727a79"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "twelve_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 178\"\n     width=\"850\" height=\"178\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"178\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#000000\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#000000</text>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#3779B1\"/>\n  <text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#3779B1</text>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#6EF362\"/>\n  <text x=\"180\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#6EF362</text>\n  <rect x=\"220\" y=\"10\" width=\"60\" height=\"60\" fill=\"#A66D13\"/>\n  <text x=\"250\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#A66D13</text>\n  <rect x=\"290\" y=\"10\" width=\"60\" height=\"60\" fill=\"#DDE6C4\"/>\n  <text x=\"320\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#DDE6C4</text>\n  <rect x=\"360\" y=\"10\" width=\"60\" height=\"60\" fill=\"#156075\"/>\n  <text x=\"390\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#156075</text>\n  <rect x=\"430\" y=\"10\" width=\"60\" height=\"60\" fill=\"#4CDA26\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#4CDA26</text>\n  <rect x=\"500\" y=\"10\" width=\"60\" height=\"60\" fill=\"#8453D7\"/>\n  <text x=\"530\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8453D7</text>\n  <rect x=\"570\" y=\"10\" width=\"60\" height=\"60\" fill=\"#BBCD88\"/>\n  <text x=\"600\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#BBCD88</text>\n  <rect x=\"640\" y=\"10\" width=\"60\" height=\"60\" fill=\"#F34739\"/>\n  <text x=\"670\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#F34739</text>\n  <rect x=\"710\" y=\"10\" width=\"60\" height=\"60\" fill=\"#2AC0EA\"/>\n  <text x=\"740\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#2AC0EA</text>\n  <rect x=\"780\" y=\"10\" width=\"60\" height=\"60\" fill=\"#623A9B\"/>\n  <text x=\"810\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#623A9B</text>\n  <rect x=\"10\" y=\"94\" width=\"60\" height=\"60\" fill=\"#99B44C\"/>\n  <text x=\"40\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#99B44C</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 150\"\n     width=\"850\" height=\"150\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"150\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#000000\"/>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#3779B1\"/>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#6EF362\"/>\n  <rect x=\"220\" y=\"10\" width=\"60\" height=\"60\" fill=\"#A66D13\"/>\n  <rect x=\"290\" y=\"10\" width=\"60\" height=\"60\" fill=\"#DDE6C4\"/>\n  <rect x=\"360\" y=\"10\" width=\"60\" height=\"60\" fill=\"#156075\"/>\n  <rect x=\"430\" y=\"10\" width=\"60\" height=\"60\" fill=\"#4CDA26\"/>\n  <rect x=\"500\" y=\"10\" width=\"60\" height=\"60\" fill=\"#8453D7\"/>\n  <rect x=\"570\" y=\"10\" width=\"60\" height=\"60\" fill=\"#BBCD88\"/>\n  <rect x=\"640\" y=\"10\" width=\"60\" height=\"60\" fill=\"#F34739\"/>\n  <rect x=\"710\" y=\"10\" width=\"60\" height=\"60\" fill=\"#2AC0EA\"/>\n  <rect x=\"780\" y=\"10\" width=\"60\" height=\"60\" fill=\"#623A9B\"/>\n  <rect x=\"10\" y=\"80\" width=\"60\" height=\"60\" fill=\"#99B44C\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    356,
+    1700,
+    4
+   ],
+   "sha256": "1dc981777da2b4047de51854a6aced8999419b75eca2edc18546f1e0c7d6d665"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    178,
+    850,
+    4
+   ],
+   "sha256": "2917f9d1368ba6230260321b50f39ce3ac5b02e89bc2680fc4983354ed5867eb"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    267,
+    1275,
+    4
+   ],
+   "sha256": "f3e76b1ed5aa0e77ff60d779723510259608dd225b6b13bf9157ea20e60c9575"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    89,
+    425,
+    4
+   ],
+   "sha256": "758bd4551888d1322303f09c21584c47c5a41b0b72aeb70e83c088e306f0ec72",
+   "array": "thirteen_0.5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    657,
+    3145,
+    4
+   ],
+   "sha256": "47195727cba013fc615dbe2925bae5bbffdb82d8f15429bee04359d60c3cd5a6"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "thirteen_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 262\"\n     width=\"850\" height=\"262\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"262\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#000000\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#000000</text>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#3779B1\"/>\n  <text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#3779B1</text>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#6EF362\"/>\n  <text x=\"180\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#6EF362</text>\n  <rect x=\"220\" y=\"10\" width=\"60\" height=\"60\" fill=\"#A66D13\"/>\n  <text x=\"250\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#A66D13</text>\n  <rect x=\"290\" y=\"10\" width=\"60\" height=\"60\" fill=\"#DDE6C4\"/>\n  <text x=\"320\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#DDE6C4</text>\n  <rect x=\"360\" y=\"10\" width=\"60\" height=\"60\" fill=\"#156075\"/>\n  <text x=\"390\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#156075</text>\n  <rect x=\"430\" y=\"10\" width=\"60\" height=\"60\" fill=\"#4CDA26\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#4CDA26</text>\n  <rect x=\"500\" y=\"10\" width=\"60\" height=\"60\" fill=\"#8453D7\"/>\n  <text x=\"530\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8453D7</text>\n  <rect x=\"570\" y=\"10\" width=\"60\" height=\"60\" fill=\"#BBCD88\"/>\n  <text x=\"600\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#BBCD88</text>\n  <rect x=\"640\" y=\"10\" width=\"60\" height=\"60\" fill=\"#F34739\"/>\n  <text x=\"670\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#F34739</text>\n  <rect x=\"710\" y=\"10\" width=\"60\" height=\"60\" fill=\"#2AC0EA\"/>\n  <text x=\"740\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#2AC0EA</text>\n  <rect x=\"780\" y=\"10\" width=\"60\" height=\"60\" fill=\"#623A9B\"/>\n  <text x=\"810\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#623A9B</text>\n  <rect x=\"10\" y=\"94\" width=\"60\" height=\"60\" fill=\"#99B44C\"/>\n  <text x=\"40\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#99B44C</text>\n  <rect x=\"80\" y=\"94\" width=\"60\" height=\"60\" fill=\"#D12DFD\"/>\n  <text x=\"110\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#D12DFD</text>\n  <rect x=\"150\" y=\"94\" width=\"60\" height=\"60\" fill=\"#08A7AE\"/>\n  <text x=\"180\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#08A7AE</text>\n  <rect x=\"220\" y=\"94\" width=\"60\" height=\"60\" fill=\"#40215F\"/>\n  <text x=\"250\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#40215F</text>\n  <rect x=\"290\" y=\"94\" width=\"60\" height=\"60\" fill=\"#779B10\"/>\n  <text x=\"320\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#779B10</text>\n  <rect x=\"360\" y=\"94\" width=\"60\" height=\"60\" fill=\"#AF14C1\"/>\n  <text x=\"390\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#AF14C1</text>\n  <rect x=\"430\" y=\"94\" width=\"60\" height=\"60\" fill=\"#E68E72\"/>\n  <text x=\"460\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#E68E72</text>\n  <rect x=\"500\" y=\"94\" width=\"60\" height=\"60\" fill=\"#1E0823\"/>\n  <text x=\"530\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#1E0823</text>\n  <rect x=\"570\" y=\"94\" width=\"60\" height=\"60\" fill=\"#5581D4\"/>\n  <text x=\"600\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#5581D4</text>\n  <rect x=\"640\" y=\"94\" width=\"60\" height=\"60\" fill=\"#8CFB85\"/>\n  <text x=\"670\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8CFB85</text>\n  <rect x=\"710\" y=\"94\" width=\"60\" height=\"60\" fill=\"#C47536\"/>\n  <text x=\"740\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#C47536</text>\n  <rect x=\"780\" y=\"94\" width=\"60\" height=\"60\" fill=\"#FBEEE7\"/>\n  <text x=\"810\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#FBEEE7</text>\n  <rect x=\"10\" y=\"178\" width=\"60\" height=\"60\" fill=\"#336898\"/>\n  <text x=\"40\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#336898</text>\n  <rect x=\"80\" y=\"178\" width=\"60\" height=\"60\" fill=\"#6AE249\"/>\n  <text x=\"110\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#6AE249</text>\n  <rect x=\"150\" y=\"178\" width=\"60\" height=\"60\" fill=\"#A25BFA\"/>\n  <text x=\"180\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#A25BFA</text>\n  <rect x=\"220\" y=\"178\" width=\"60\" height=\"60\" fill=\"#D9D5AB\"/>\n  <text x=\"250\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#D9D5AB</text>\n  <rect x=\"290\" y=\"178\" width=\"60\" height=\"60\" fill=\"#114F5C\"/>\n  <text x=\"320\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#114F5C</text>\n  <rect x=\"360\" y=\"178\" width=\"60\" height=\"60\" fill=\"#48C90D\"/>\n  <text x=\"390\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#48C90D</text>\n  <rect x=\"430\" y=\"178\" width=\"60\" height=\"60\" fill=\"#8042BE\"/>\n  <text x=\"460\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8042BE</text>\n  <rect x=\"500\" y=\"178\" width=\"60\" height=\"60\" fill=\"#B7BC6F\"/>\n  <text x=\"530\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#B7BC6F</text>\n  <rect x=\"570\" y=\"178\" width=\"60\" height=\"60\" fill=\"#EF3620\"/>\n  <text x=\"600\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#EF3620</text>\n  <rect x=\"640\" y=\"178\" width=\"60\" height=\"60\" fill=\"#26AFD1\"/>\n  <text x=\"670\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#26AFD1</text>\n  <rect x=\"710\" y=\"178\" width=\"60\" height=\"60\" fill=\"#5E2982\"/>\n  <text x=\"740\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#5E2982</text>\n  <rect x=\"780\" y=\"178\" width=\"60\" height=\"60\" fill=\"#95A333\"/>\n  <text x=\"810\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#95A333</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 220\"\n     width=\"850\" height=\"220\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"220\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#000000\"/>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#3779B1\"/>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#6EF362\"/>\n  <rect x=\"220\" y=\"10\" width=\"60\" height=\"60\" fill=\"#A66D13\"/>\n  <rect x=\"290\" y=\"10\" width=\"60\" height=\"60\" fill=\"#DDE6C4\"/>\n  <rect x=\"360\" y=\"10\" width=\"60\" height=\"60\" fill=\"#156075\"/>\n  <rect x=\"430\" y=\"10\" width=\"60\" height=\"60\" fill=\"#4CDA26\"/>\n  <rect x=\"500\" y=\"10\" width=\"60\" height=\"60\" fill=\"#8453D7\"/>\n  <rect x=\"570\" y=\"10\" width=\"60\" height=\"60\" fill=\"#BBCD88\"/>\n  <rect x=\"640\" y=\"10\" width=\"60\" height=\"60\" fill=\"#F34739\"/>\n  <rect x=\"710\" y=\"10\" width=\"60\" height=\"60\" fill=\"#2AC0EA\"/>\n  <rect x=\"780\" y=\"10\" width=\"60\" height=\"60\" fill=\"#623A9B\"/>\n  <rect x=\"10\" y=\"80\" width=\"60\" height=\"60\" fill=\"#99B44C\"/>\n  <rect x=\"80\" y=\"80\" width=\"60\" height=\"60\" fill=\"#D12DFD\"/>\n  <rect x=\"150\" y=\"80\" width=\"60\" height=\"60\" fill=\"#08A7AE\"/>\n  <rect x=\"220\" y=\"80\" width=\"60\" height=\"60\" fill=\"#40215F\"/>\n  <rect x=\"290\" y=\"80\" width=\"60\" height=\"60\" fill=\"#779B10\"/>\n  <rect x=\"360\" y=\"80\" width=\"60\" height=\"60\" fill=\"#AF14C1\"/>\n  <rect x=\"430\" y=\"80\" width=\"60\" height=\"60\" fill=\"#E68E72\"/>\n  <rect x=\"500\" y=\"80\" width=\"60\" height=\"60\" fill=\"#1E0823\"/>\n  <rect x=\"570\" y=\"80\" width=\"60\" height=\"60\" fill=\"#5581D4\"/>\n  <rect x=\"640\" y=\"80\" width=\"60\" height=\"60\" fill=\"#8CFB85\"/>\n  <rect x=\"710\" y=\"80\" width=\"60\" height=\"60\" fill=\"#C47536\"/>\n  <rect x=\"780\" y=\"80\" width=\"60\" height=\"60\" fill=\"#FBEEE7\"/>\n  <rect x=\"10\" y=\"150\" width=\"60\" height=\"60\" fill=\"#336898\"/>\n  <rect x=\"80\" y=\"150\" width=\"60\" height=\"60\" fill=\"#6AE249\"/>\n  <rect x=\"150\" y=\"150\" width=\"60\" height=\"60\" fill=\"#A25BFA\"/>\n  <rect x=\"220\" y=\"150\" width=\"60\" height=\"60\" fill=\"#D9D5AB\"/>\n  <rect x=\"290\" y=\"150\" width=\"60\" height=\"60\" fill=\"#114F5C\"/>\n  <rect x=\"360\" y=\"150\" width=\"60\" height=\"60\" fill=\"#48C90D\"/>\n  <rect x=\"430\" y=\"150\" width=\"60\" height=\"60\" fill=\"#8042BE\"/>\n  <rect x=\"500\" y=\"150\" width=\"60\" height=\"60\" fill=\"#B7BC6F\"/>\n  <rect x=\"570\" y=\"150\" width=\"60\" height=\"60\" fill=\"#EF3620\"/>\n  <rect x=\"640\" y=\"150\" width=\"60\" height=\"60\" fill=\"#26AFD1\"/>\n  <rect x=\"710\" y=\"150\" width=\"60\" height=\"60\" fill=\"#5E2982\"/>\n  <rect x=\"780\" y=\"150\" width=\"60\" height=\"60\" fill=\"#95A333\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    524,
+    1700,
+    4
+   ],
+   "sha256": "9cac391bab9c2e93372a5222870cb4c1ae7542a58cf213eecc2ac441ef39e69b"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    262,
+    850,
+    4
+   ],
+   "sha256": "a7574b9fee136e48391b71c51f12fe42becb60b1913de1a216cab8172f77fb5b"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    393,
+    1275,
+    4
+   ],
+   "sha256": "c9b5c94cbfc0b8a6d179cec3b971b8b1b02b5e8934d1a2714aa5a3bbd83b3ee8"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    131,
+    425,
+    4
+   ],
+   "sha256": "5c2bf34a216ecf8bd7a221364bb4f855e654d8458572b660c5dd63c43f21222e"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    967,
+    3145,
+    4
+   ],
+   "sha256": "a24dfc5a0c28bb3987c8cf4a9bac64e76f3331cac77881d0f1ba17d7f57a69a5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "thirty_six_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 766\"\n     width=\"850\" height=\"766\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"766\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#000000\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#000000</text>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#3779B1\"/>\n  <text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#3779B1</text>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#6EF362\"/>\n  <text x=\"180\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#6EF362</text>\n  <rect x=\"220\" y=\"10\" width=\"60\" height=\"60\" fill=\"#A66D13\"/>\n  <text x=\"250\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#A66D13</text>\n  <rect x=\"290\" y=\"10\" width=\"60\" height=\"60\" fill=\"#DDE6C4\"/>\n  <text x=\"320\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#DDE6C4</text>\n  <rect x=\"360\" y=\"10\" width=\"60\" height=\"60\" fill=\"#156075\"/>\n  <text x=\"390\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#156075</text>\n  <rect x=\"430\" y=\"10\" width=\"60\" height=\"60\" fill=\"#4CDA26\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#4CDA26</text>\n  <rect x=\"500\" y=\"10\" width=\"60\" height=\"60\" fill=\"#8453D7\"/>\n  <text x=\"530\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8453D7</text>\n  <rect x=\"570\" y=\"10\" width=\"60\" height=\"60\" fill=\"#BBCD88\"/>\n  <text x=\"600\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#BBCD88</text>\n  <rect x=\"640\" y=\"10\" width=\"60\" height=\"60\" fill=\"#F34739\"/>\n  <text x=\"670\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#F34739</text>\n  <rect x=\"710\" y=\"10\" width=\"60\" height=\"60\" fill=\"#2AC0EA\"/>\n  <text x=\"740\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#2AC0EA</text>\n  <rect x=\"780\" y=\"10\" width=\"60\" height=\"60\" fill=\"#623A9B\"/>\n  <text x=\"810\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#623A9B</text>\n  <rect x=\"10\" y=\"94\" width=\"60\" height=\"60\" fill=\"#99B44C\"/>\n  <text x=\"40\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#99B44C</text>\n  <rect x=\"80\" y=\"94\" width=\"60\" height=\"60\" fill=\"#D12DFD\"/>\n  <text x=\"110\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#D12DFD</text>\n  <rect x=\"150\" y=\"94\" width=\"60\" height=\"60\" fill=\"#08A7AE\"/>\n  <text x=\"180\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#08A7AE</text>\n  <rect x=\"220\" y=\"94\" width=\"60\" height=\"60\" fill=\"#40215F\"/>\n  <text x=\"250\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#40215F</text>\n  <rect x=\"290\" y=\"94\" width=\"60\" height=\"60\" fill=\"#779B10\"/>\n  <text x=\"320\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#779B10</text>\n  <rect x=\"360\" y=\"94\" width=\"60\" height=\"60\" fill=\"#AF14C1\"/>\n  <text x=\"390\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#AF14C1</text>\n  <rect x=\"430\" y=\"94\" width=\"60\" height=\"60\" fill=\"#E68E72\"/>\n  <text x=\"460\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#E68E72</text>\n  <rect x=\"500\" y=\"94\" width=\"60\" height=\"60\" fill=\"#1E0823\"/>\n  <text x=\"530\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#1E0823</text>\n  <rect x=\"570\" y=\"94\" width=\"60\" height=\"60\" fill=\"#5581D4\"/>\n  <text x=\"600\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#5581D4</text>\n  <rect x=\"640\" y=\"94\" width=\"60\" height=\"60\" fill=\"#8CFB85\"/>\n  <text x=\"670\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8CFB85</text>\n  <rect x=\"710\" y=\"94\" width=\"60\" height=\"60\" fill=\"#C47536\"/>\n  <text x=\"740\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#C47536</text>\n  <rect x=\"780\" y=\"94\" width=\"60\" height=\"60\" fill=\"#FBEEE7\"/>\n  <text x=\"810\" y=\"166\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#FBEEE7</text>\n  <rect x=\"10\" y=\"178\" width=\"60\" height=\"60\" fill=\"#336898\"/>\n  <text x=\"40\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#336898</text>\n  <rect x=\"80\" y=\"178\" width=\"60\" height=\"60\" fill=\"#6AE249\"/>\n  <text x=\"110\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#6AE249</text>\n  <rect x=\"150\" y=\"178\" width=\"60\" height=\"60\" fill=\"#A25BFA\"/>\n  <text x=\"180\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#A25BFA</text>\n  <rect x=\"220\" y=\"178\" width=\"60\" height=\"60\" fill=\"#D9D5AB\"/>\n  <text x=\"250\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#D9D5AB</text>\n  <rect x=\"290\" y=\"178\" width=\"60\" height=\"60\" fill=\"#114F5C\"/>\n  <text x=\"320\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#114F5C</text>\n  <rect x=\"360\" y=\"178\" width=\"60\" height=\"60\" fill=\"#48C90D\"/>\n  <text x=\"390\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#48C90D</text>\n  <rect x=\"430\" y=\"178\" width=\"60\" height=\"60\" fill=\"#8042BE\"/>\n  <text x=\"460\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8042BE</text>\n  <rect x=\"500\" y=\"178\" width=\"60\" height=\"60\" fill=\"#B7BC6F\"/>\n  <text x=\"530\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#B7BC6F</text>\n  <rect x=\"570\" y=\"178\" width=\"60\" height=\"60\" fill=\"#EF3620\"/>\n  <text x=\"600\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#EF3620</text>\n  <rect x=\"640\" y=\"178\" width=\"60\" height=\"60\" fill=\"#26AFD1\"/>\n  <text x=\"670\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#26AFD1</text>\n  <rect x=\"710\" y=\"178\" width=\"60\" height=\"60\" fill=\"#5E2982\"/>\n  <text x=\"740\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#5E2982</text>\n  <rect x=\"780\" y=\"178\" width=\"60\" height=\"60\" fill=\"#95A333\"/>\n  <text x=\"810\" y=\"250\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#95A333</text>\n  <rect x=\"10\" y=\"262\" width=\"60\" height=\"60\" fill=\"#CD1CE4\"/>\n  <text x=\"40\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#CD1CE4</text>\n  <rect x=\"80\" y=\"262\" width=\"60\" height=\"60\" fill=\"#049695\"/>\n  <text x=\"110\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#049695</text>\n  <rect x=\"150\" y=\"262\" width=\"60\" height=\"60\" fill=\"#3C1046\"/>\n  <text x=\"180\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#3C1046</text>\n  <rect x=\"220\" y=\"262\" width=\"60\" height=\"60\" fill=\"#7389F7\"/>\n  <text x=\"250\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#7389F7</text>\n  <rect x=\"290\" y=\"262\" width=\"60\" height=\"60\" fill=\"#AB03A8\"/>\n  <text x=\"320\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#AB03A8</text>\n  <rect x=\"360\" y=\"262\" width=\"60\" height=\"60\" fill=\"#E27D59\"/>\n  <text x=\"390\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#E27D59</text>\n  <rect x=\"430\" y=\"262\" width=\"60\" height=\"60\" fill=\"#19F70A\"/>\n  <text x=\"460\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#19F70A</text>\n  <rect x=\"500\" y=\"262\" width=\"60\" height=\"60\" fill=\"#5170BB\"/>\n  <text x=\"530\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#5170BB</text>\n  <rect x=\"570\" y=\"262\" width=\"60\" height=\"60\" fill=\"#88EA6C\"/>\n  <text x=\"600\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#88EA6C</text>\n  <rect x=\"640\" y=\"262\" width=\"60\" height=\"60\" fill=\"#C0641D\"/>\n  <text x=\"670\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#C0641D</text>\n  <rect x=\"710\" y=\"262\" width=\"60\" height=\"60\" fill=\"#F7DDCE\"/>\n  <text x=\"740\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#F7DDCE</text>\n  <rect x=\"780\" y=\"262\" width=\"60\" height=\"60\" fill=\"#2F577F\"/>\n  <text x=\"810\" y=\"334\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#2F577F</text>\n  <rect x=\"10\" y=\"346\" width=\"60\" height=\"60\" fill=\"#66D130\"/>\n  <text x=\"40\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#66D130</text>\n  <rect x=\"80\" y=\"346\" width=\"60\" height=\"60\" fill=\"#9E4AE1\"/>\n  <text x=\"110\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#9E4AE1</text>\n  <rect x=\"150\" y=\"346\" width=\"60\" height=\"60\" fill=\"#D5C492\"/>\n  <text x=\"180\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#D5C492</text>\n  <rect x=\"220\" y=\"346\" width=\"60\" height=\"60\" fill=\"#0D3E43\"/>\n  <text x=\"250\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#0D3E43</text>\n  <rect x=\"290\" y=\"346\" width=\"60\" height=\"60\" fill=\"#44B7F4\"/>\n  <text x=\"320\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#44B7F4</text>\n  <rect x=\"360\" y=\"346\" width=\"60\" height=\"60\" fill=\"#7C31A5\"/>\n  <text x=\"390\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#7C31A5</text>\n  <rect x=\"430\" y=\"346\" width=\"60\" height=\"60\" fill=\"#B3AB56\"/>\n  <text x=\"460\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#B3AB56</text>\n  <rect x=\"500\" y=\"346\" width=\"60\" height=\"60\" fill=\"#EB2507\"/>\n  <text x=\"530\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#EB2507</text>\n  <rect x=\"570\" y=\"346\" width=\"60\" height=\"60\" fill=\"#229EB8\"/>\n  <text x=\"600\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#229EB8</text>\n  <rect x=\"640\" y=\"346\" width=\"60\" height=\"60\" fill=\"#5A1869\"/>\n  <text x=\"670\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#5A1869</text>\n  <rect x=\"710\" y=\"346\" width=\"60\" height=\"60\" fill=\"#91921A\"/>\n  <text x=\"740\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#91921A</text>\n  <rect x=\"780\" y=\"346\" width=\"60\" height=\"60\" fill=\"#C90BCB\"/>\n  <text x=\"810\" y=\"418\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#C90BCB</text>\n  <rect x=\"10\" y=\"430\" width=\"60\" height=\"60\" fill=\"#00857C\"/>\n  <text x=\"40\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#00857C</text>\n  <rect x=\"80\" y=\"430\" width=\"60\" height=\"60\" fill=\"#37FF2D\"/>\n  <text x=\"110\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#37FF2D</text>\n  <rect x=\"150\" y=\"430\" width=\"60\" height=\"60\" fill=\"#6F78DE\"/>\n  <text x=\"180\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#6F78DE</text>\n  <rect x=\"220\" y=\"430\" width=\"60\" height=\"60\" fill=\"#A6F28F\"/>\n  <text x=\"250\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#A6F28F</text>\n  <rect x=\"290\" y=\"430\" width=\"60\" height=\"60\" fill=\"#DE6C40\"/>\n  <text x=\"320\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#DE6C40</text>\n  <rect x=\"360\" y=\"430\" width=\"60\" height=\"60\" fill=\"#15E5F1\"/>\n  <text x=\"390\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#15E5F1</text>\n  <rect x=\"430\" y=\"430\" width=\"60\" height=\"60\" fill=\"#4D5FA2\"/>\n  <text x=\"460\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#4D5FA2</text>\n  <rect x=\"500\" y=\"430\" width=\"60\" height=\"60\" fill=\"#84D953\"/>\n  <text x=\"530\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#84D953</text>\n  <rect x=\"570\" y=\"430\" width=\"60\" height=\"60\" fill=\"#BC5304\"/>\n  <text x=\"600\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#BC5304</text>\n  <rect x=\"640\" y=\"430\" width=\"60\" height=\"60\" fill=\"#F3CCB5\"/>\n  <text x=\"670\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#F3CCB5</text>\n  <rect x=\"710\" y=\"430\" width=\"60\" height=\"60\" fill=\"#2B4666\"/>\n  <text x=\"740\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#2B4666</text>\n  <rect x=\"780\" y=\"430\" width=\"60\" height=\"60\" fill=\"#62C017\"/>\n  <text x=\"810\" y=\"502\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#62C017</text>\n  <rect x=\"10\" y=\"514\" width=\"60\" height=\"60\" fill=\"#9A39C8\"/>\n  <text x=\"40\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#9A39C8</text>\n  <rect x=\"80\" y=\"514\" width=\"60\" height=\"60\" fill=\"#D1B379\"/>\n  <text x=\"110\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#D1B379</text>\n  <rect x=\"150\" y=\"514\" width=\"60\" height=\"60\" fill=\"#092D2A\"/>\n  <text x=\"180\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#092D2A</text>\n  <rect x=\"220\" y=\"514\" width=\"60\" height=\"60\" fill=\"#40A6DB\"/>\n  <text x=\"250\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#40A6DB</text>\n  <rect x=\"290\" y=\"514\" width=\"60\" height=\"60\" fill=\"#78208C\"/>\n  <text x=\"320\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#78208C</text>\n  <rect x=\"360\" y=\"514\" width=\"60\" height=\"60\" fill=\"#AF9A3D\"/>\n  <text x=\"390\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#AF9A3D</text>\n  <rect x=\"430\" y=\"514\" width=\"60\" height=\"60\" fill=\"#E713EE\"/>\n  <text x=\"460\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#E713EE</text>\n  <rect x=\"500\" y=\"514\" width=\"60\" height=\"60\" fill=\"#1E8D9F\"/>\n  <text x=\"530\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#1E8D9F</text>\n  <rect x=\"570\" y=\"514\" width=\"60\" height=\"60\" fill=\"#560750\"/>\n  <text x=\"600\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#560750</text>\n  <rect x=\"640\" y=\"514\" width=\"60\" height=\"60\" fill=\"#8D8101\"/>\n  <text x=\"670\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#8D8101</text>\n  <rect x=\"710\" y=\"514\" width=\"60\" height=\"60\" fill=\"#C4FAB2\"/>\n  <text x=\"740\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#C4FAB2</text>\n  <rect x=\"780\" y=\"514\" width=\"60\" height=\"60\" fill=\"#FC7463\"/>\n  <text x=\"810\" y=\"586\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#FC7463</text>\n  <rect x=\"10\" y=\"598\" width=\"60\" height=\"60\" fill=\"#33EE14\"/>\n  <text x=\"40\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#33EE14</text>\n  <rect x=\"80\" y=\"598\" width=\"60\" height=\"60\" fill=\"#6B67C5\"/>\n  <text x=\"110\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#6B67C5</text>\n  <rect x=\"150\" y=\"598\" width=\"60\" height=\"60\" fill=\"#A2E176\"/>\n  <text x=\"180\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#A2E176</text>\n  <rect x=\"220\" y=\"598\" width=\"60\" height=\"60\" fill=\"#DA5B27\"/>\n  <text x=\"250\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#DA5B27</text>\n  <rect x=\"290\" y=\"598\" width=\"60\" height=\"60\" fill=\"#11D4D8\"/>\n  <text x=\"320\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#11D4D8</text>\n  <rect x=\"360\" y=\"598\" width=\"60\" height=\"60\" fill=\"#494E89\"/>\n  <text x=\"390\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#494E89</text>\n  <rect x=\"430\" y=\"598\" width=\"60\" height=\"60\" fill=\"#80C83A\"/>\n  <text x=\"460\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#80C83A</text>\n  <rect x=\"500\" y=\"598\" width=\"60\" height=\"60\" fill=\"#B841EB\"/>\n  <text x=\"530\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#B841EB</text>\n  <rect x=\"570\" y=\"598\" width=\"60\" height=\"60\" fill=\"#EFBB9C\"/>\n  <text x=\"600\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#EFBB9C</text>\n  <rect x=\"640\" y=\"598\" width=\"60\" height=\"60\" fill=\"#27354D\"/>\n  <text x=\"670\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#27354D</text>\n  <rect x=\"710\" y=\"598\" width=\"60\" height=\"60\" fill=\"#5EAEFE\"/>\n  <text x=\"740\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#5EAEFE</text>\n  <rect x=\"780\" y=\"598\" width=\"60\" height=\"60\" fill=\"#9628AF\"/>\n  <text x=\"810\" y=\"670\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#9628AF</text>\n  <rect x=\"10\" y=\"682\" width=\"60\" height=\"60\" fill=\"#CDA260\"/>\n  <text x=\"40\" y=\"754\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#CDA260</text>\n  <rect x=\"80\" y=\"682\" width=\"60\" height=\"60\" fill=\"#051C11\"/>\n  <text x=\"110\" y=\"754\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#051C11</text>\n  <rect x=\"150\" y=\"682\" width=\"60\" height=\"60\" fill=\"#3C95C2\"/>\n  <text x=\"180\" y=\"754\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#3C95C2</text>\n  <rect x=\"220\" y=\"682\" width=\"60\" height=\"60\" fill=\"#740F73\"/>\n  <text x=\"250\" y=\"754\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#740F73</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 640\"\n     width=\"850\" height=\"640\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"640\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#000000\"/>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#3779B1\"/>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#6EF362\"/>\n  <rect x=\"220\" y=\"10\" width=\"60\" height=\"60\" fill=\"#A66D13\"/>\n  <rect x=\"290\" y=\"10\" width=\"60\" height=\"60\" fill=\"#DDE6C4\"/>\n  <rect x=\"360\" y=\"10\" width=\"60\" height=\"60\" fill=\"#156075\"/>\n  <rect x=\"430\" y=\"10\" width=\"60\" height=\"60\" fill=\"#4CDA26\"/>\n  <rect x=\"500\" y=\"10\" width=\"60\" height=\"60\" fill=\"#8453D7\"/>\n  <rect x=\"570\" y=\"10\" width=\"60\" height=\"60\" fill=\"#BBCD88\"/>\n  <rect x=\"640\" y=\"10\" width=\"60\" height=\"60\" fill=\"#F34739\"/>\n  <rect x=\"710\" y=\"10\" width=\"60\" height=\"60\" fill=\"#2AC0EA\"/>\n  <rect x=\"780\" y=\"10\" width=\"60\" height=\"60\" fill=\"#623A9B\"/>\n  <rect x=\"10\" y=\"80\" width=\"60\" height=\"60\" fill=\"#99B44C\"/>\n  <rect x=\"80\" y=\"80\" width=\"60\" height=\"60\" fill=\"#D12DFD\"/>\n  <rect x=\"150\" y=\"80\" width=\"60\" height=\"60\" fill=\"#08A7AE\"/>\n  <rect x=\"220\" y=\"80\" width=\"60\" height=\"60\" fill=\"#40215F\"/>\n  <rect x=\"290\" y=\"80\" width=\"60\" height=\"60\" fill=\"#779B10\"/>\n  <rect x=\"360\" y=\"80\" width=\"60\" height=\"60\" fill=\"#AF14C1\"/>\n  <rect x=\"430\" y=\"80\" width=\"60\" height=\"60\" fill=\"#E68E72\"/>\n  <rect x=\"500\" y=\"80\" width=\"60\" height=\"60\" fill=\"#1E0823\"/>\n  <rect x=\"570\" y=\"80\" width=\"60\" height=\"60\" fill=\"#5581D4\"/>\n  <rect x=\"640\" y=\"80\" width=\"60\" height=\"60\" fill=\"#8CFB85\"/>\n  <rect x=\"710\" y=\"80\" width=\"60\" height=\"60\" fill=\"#C47536\"/>\n  <rect x=\"780\" y=\"80\" width=\"60\" height=\"60\" fill=\"#FBEEE7\"/>\n  <rect x=\"10\" y=\"150\" width=\"60\" height=\"60\" fill=\"#336898\"/>\n  <rect x=\"80\" y=\"150\" width=\"60\" height=\"60\" fill=\"#6AE249\"/>\n  <rect x=\"150\" y=\"150\" width=\"60\" height=\"60\" fill=\"#A25BFA\"/>\n  <rect x=\"220\" y=\"150\" width=\"60\" height=\"60\" fill=\"#D9D5AB\"/>\n  <rect x=\"290\" y=\"150\" width=\"60\" height=\"60\" fill=\"#114F5C\"/>\n  <rect x=\"360\" y=\"150\" width=\"60\" height=\"60\" fill=\"#48C90D\"/>\n  <rect x=\"430\" y=\"150\" width=\"60\" height=\"60\" fill=\"#8042BE\"/>\n  <rect x=\"500\" y=\"150\" width=\"60\" height=\"60\" fill=\"#B7BC6F\"/>\n  <rect x=\"570\" y=\"150\" width=\"60\" height=\"60\" fill=\"#EF3620\"/>\n  <rect x=\"640\" y=\"150\" width=\"60\" height=\"60\" fill=\"#26AFD1\"/>\n  <rect x=\"710\" y=\"150\" width=\"60\" height=\"60\" fill=\"#5E2982\"/>\n  <rect x=\"780\" y=\"150\" width=\"60\" height=\"60\" fill=\"#95A333\"/>\n  <rect x=\"10\" y=\"220\" width=\"60\" height=\"60\" fill=\"#CD1CE4\"/>\n  <rect x=\"80\" y=\"220\" width=\"60\" height=\"60\" fill=\"#049695\"/>\n  <rect x=\"150\" y=\"220\" width=\"60\" height=\"60\" fill=\"#3C1046\"/>\n  <rect x=\"220\" y=\"220\" width=\"60\" height=\"60\" fill=\"#7389F7\"/>\n  <rect x=\"290\" y=\"220\" width=\"60\" height=\"60\" fill=\"#AB03A8\"/>\n  <rect x=\"360\" y=\"220\" width=\"60\" height=\"60\" fill=\"#E27D59\"/>\n  <rect x=\"430\" y=\"220\" width=\"60\" height=\"60\" fill=\"#19F70A\"/>\n  <rect x=\"500\" y=\"220\" width=\"60\" height=\"60\" fill=\"#5170BB\"/>\n  <rect x=\"570\" y=\"220\" width=\"60\" height=\"60\" fill=\"#88EA6C\"/>\n  <rect x=\"640\" y=\"220\" width=\"60\" height=\"60\" fill=\"#C0641D\"/>\n  <rect x=\"710\" y=\"220\" width=\"60\" height=\"60\" fill=\"#F7DDCE\"/>\n  <rect x=\"780\" y=\"220\" width=\"60\" height=\"60\" fill=\"#2F577F\"/>\n  <rect x=\"10\" y=\"290\" width=\"60\" height=\"60\" fill=\"#66D130\"/>\n  <rect x=\"80\" y=\"290\" width=\"60\" height=\"60\" fill=\"#9E4AE1\"/>\n  <rect x=\"150\" y=\"290\" width=\"60\" height=\"60\" fill=\"#D5C492\"/>\n  <rect x=\"220\" y=\"290\" width=\"60\" height=\"60\" fill=\"#0D3E43\"/>\n  <rect x=\"290\" y=\"290\" width=\"60\" height=\"60\" fill=\"#44B7F4\"/>\n  <rect x=\"360\" y=\"290\" width=\"60\" height=\"60\" fill=\"#7C31A5\"/>\n  <rect x=\"430\" y=\"290\" width=\"60\" height=\"60\" fill=\"#B3AB56\"/>\n  <rect x=\"500\" y=\"290\" width=\"60\" height=\"60\" fill=\"#EB2507\"/>\n  <rect x=\"570\" y=\"290\" width=\"60\" height=\"60\" fill=\"#229EB8\"/>\n  <rect x=\"640\" y=\"290\" width=\"60\" height=\"60\" fill=\"#5A1869\"/>\n  <rect x=\"710\" y=\"290\" width=\"60\" height=\"60\" fill=\"#91921A\"/>\n  <rect x=\"780\" y=\"290\" width=\"60\" height=\"60\" fill=\"#C90BCB\"/>\n  <rect x=\"10\" y=\"360\" width=\"60\" height=\"60\" fill=\"#00857C\"/>\n  <rect x=\"80\" y=\"360\" width=\"60\" height=\"60\" fill=\"#37FF2D\"/>\n  <rect x=\"150\" y=\"360\" width=\"60\" height=\"60\" fill=\"#6F78DE\"/>\n  <rect x=\"220\" y=\"360\" width=\"60\" height=\"60\" fill=\"#A6F28F\"/>\n  <rect x=\"290\" y=\"360\" width=\"60\" height=\"60\" fill=\"#DE6C40\"/>\n  <rect x=\"360\" y=\"360\" width=\"60\" height=\"60\" fill=\"#15E5F1\"/>\n  <rect x=\"430\" y=\"360\" width=\"60\" height=\"60\" fill=\"#4D5FA2\"/>\n  <rect x=\"500\" y=\"360\" width=\"60\" height=\"60\" fill=\"#84D953\"/>\n  <rect x=\"570\" y=\"360\" width=\"60\" height=\"60\" fill=\"#BC5304\"/>\n  <rect x=\"640\" y=\"360\" width=\"60\" height=\"60\" fill=\"#F3CCB5\"/>\n  <rect x=\"710\" y=\"360\" width=\"60\" height=\"60\" fill=\"#2B4666\"/>\n  <rect x=\"780\" y=\"360\" width=\"60\" height=\"60\" fill=\"#62C017\"/>\n  <rect x=\"10\" y=\"430\" width=\"60\" height=\"60\" fill=\"#9A39C8\"/>\n  <rect x=\"80\" y=\"430\" width=\"60\" height=\"60\" fill=\"#D1B379\"/>\n  <rect x=\"150\" y=\"430\" width=\"60\" height=\"60\" fill=\"#092D2A\"/>\n  <rect x=\"220\" y=\"430\" width=\"60\" height=\"60\" fill=\"#40A6DB\"/>\n  <rect x=\"290\" y=\"430\" width=\"60\" height=\"60\" fill=\"#78208C\"/>\n  <rect x=\"360\" y=\"430\" width=\"60\" height=\"60\" fill=\"#AF9A3D\"/>\n  <rect x=\"430\" y=\"430\" width=\"60\" height=\"60\" fill=\"#E713EE\"/>\n  <rect x=\"500\" y=\"430\" width=\"60\" height=\"60\" fill=\"#1E8D9F\"/>\n  <rect x=\"570\" y=\"430\" width=\"60\" height=\"60\" fill=\"#560750\"/>\n  <rect x=\"640\" y=\"430\" width=\"60\" height=\"60\" fill=\"#8D8101\"/>\n  <rect x=\"710\" y=\"430\" width=\"60\" height=\"60\" fill=\"#C4FAB2\"/>\n  <rect x=\"780\" y=\"430\" width=\"60\" height=\"60\" fill=\"#FC7463\"/>\n  <rect x=\"10\" y=\"500\" width=\"60\" height=\"60\" fill=\"#33EE14\"/>\n  <rect x=\"80\" y=\"500\" width=\"60\" height=\"60\" fill=\"#6B67C5\"/>\n  <rect x=\"150\" y=\"500\" width=\"60\" height=\"60\" fill=\"#A2E176\"/>\n  <rect x=\"220\" y=\"500\" width=\"60\" height=\"60\" fill=\"#DA5B27\"/>\n  <rect x=\"290\" y=\"500\" width=\"60\" height=\"60\" fill=\"#11D4D8\"/>\n  <rect x=\"360\" y=\"500\" width=\"60\" height=\"60\" fill=\"#494E89\"/>\n  <rect x=\"430\" y=\"500\" width=\"60\" height=\"60\" fill=\"#80C83A\"/>\n  <rect x=\"500\" y=\"500\" width=\"60\" height=\"60\" fill=\"#B841EB\"/>\n  <rect x=\"570\" y=\"500\" width=\"60\" height=\"60\" fill=\"#EFBB9C\"/>\n  <rect x=\"640\" y=\"500\" width=\"60\" height=\"60\" fill=\"#27354D\"/>\n  <rect x=\"710\" y=\"500\" width=\"60\" height=\"60\" fill=\"#5EAEFE\"/>\n  <rect x=\"780\" y=\"500\" width=\"60\" height=\"60\" fill=\"#9628AF\"/>\n  <rect x=\"10\" y=\"570\" width=\"60\" height=\"60\" fill=\"#CDA260\"/>\n  <rect x=\"80\" y=\"570\" width=\"60\" height=\"60\" fill=\"#051C11\"/>\n  <rect x=\"150\" y=\"570\" width=\"60\" height=\"60\" fill=\"#3C95C2\"/>\n  <rect x=\"220\" y=\"570\" width=\"60\" height=\"60\" fill=\"#740F73\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    1532,
+    1700,
+    4
+   ],
+   "sha256": "c5e5d91eef3ce3a0723493a02516f21514ca471118c25a9d6184a598c67d1c55"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    766,
+    850,
+    4
+   ],
+   "sha256": "fbf70e18267f680218041bb69ba3dd017d601259995070a06c50f660a30eaa95"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    1149,
+    1275,
+    4
+   ],
+   "sha256": "73ffcfd5feada51c447cfdc03ba6f3f48669bd00ae19c11e7a8b4498eb4fe85f"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    383,
+    425,
+    4
+   ],
+   "sha256": "eb34278cb61846c6a238270880117da8586e9a9c63cb3cd5521c49906036a867"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    2827,
+    3145,
+    4
+   ],
+   "sha256": "e6b8a42befbfe5db7775ae525a1af88fc438bea6876fd0f3f7209d221ad32775"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "hundred_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#000000",
+    "#3779b1",
+    "#6ef362",
+    "#a66d13",
+    "#dde6c4",
+    "#156075",
+    "#4cda26",
+    "#8453d7",
+    "#bbcd88",
+    "#f34739",
+    "#2ac0ea",
+    "#623a9b",
+    "#99b44c",
+    "#d12dfd",
+    "#08a7ae",
+    "#40215f",
+    "#779b10",
+    "#af14c1",
+    "#e68e72",
+    "#1e0823",
+    "#5581d4",
+    "#8cfb85",
+    "#c47536",
+    "#fbeee7",
+    "#336898",
+    "#6ae249",
+    "#a25bfa",
+    "#d9d5ab",
+    "#114f5c",
+    "#48c90d",
+    "#8042be",
+    "#b7bc6f",
+    "#ef3620",
+    "#26afd1",
+    "#5e2982",
+    "#95a333",
+    "#cd1ce4",
+    "#049695",
+    "#3c1046",
+    "#7389f7",
+    "#ab03a8",
+    "#e27d59",
+    "#19f70a",
+    "#5170bb",
+    "#88ea6c",
+    "#c0641d",
+    "#f7ddce",
+    "#2f577f",
+    "#66d130",
+    "#9e4ae1",
+    "#d5c492",
+    "#0d3e43",
+    "#44b7f4",
+    "#7c31a5",
+    "#b3ab56",
+    "#eb2507",
+    "#229eb8",
+    "#5a1869",
+    "#91921a",
+    "#c90bcb",
+    "#00857c",
+    "#37ff2d",
+    "#6f78de",
+    "#a6f28f",
+    "#de6c40",
+    "#15e5f1",
+    "#4d5fa2",
+    "#84d953",
+    "#bc5304",
+    "#f3ccb5",
+    "#2b4666",
+    "#62c017",
+    "#9a39c8",
+    "#d1b379",
+    "#092d2a",
+    "#40a6db",
+    "#78208c",
+    "#af9a3d",
+    "#e713ee",
+    "#1e8d9f",
+    "#560750",
+    "#8d8101",
+    "#c4fab2",
+    "#fc7463",
+    "#33ee14",
+    "#6b67c5",
+    "#a2e176",
+    "#da5b27",
+    "#11d4d8",
+    "#494e89",
+    "#80c83a",
+    "#b841eb",
+    "#efbb9c",
+    "#27354d",
+    "#5eaefe",
+    "#9628af",
+    "#cda260",
+    "#051c11",
+    "#3c95c2",
+    "#740f73"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#ABCDEF\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#ABCDEF</text>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#ABCDEF\"/>\n  <text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#ABCDEF</text>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#00FF7F\"/>\n  <text x=\"180\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#00FF7F</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#ABCDEF\"/>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#ABCDEF\"/>\n  <rect x=\"150\" y=\"10\" width=\"60\" height=\"60\" fill=\"#00FF7F\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    188,
+    1700,
+    4
+   ],
+   "sha256": "93ca84d1bd72591883252067c41ef124d5a486091dd484242589e4d05eb85f28"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    94,
+    850,
+    4
+   ],
+   "sha256": "2806763be9186a32363ce883e73b7e1bb4edbb983b13f75e51358398bcf50e1c"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    141,
+    1275,
+    4
+   ],
+   "sha256": "4b9ee7eab85be1fba5585ef7494f0a72c86053cef3bf3d9dcb57ef10c68b83b0"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    47,
+    425,
+    4
+   ],
+   "sha256": "1fb7a12cdb6d162cfb41cdd8cca2c17d734b0a752da13d87b7677144954441f3",
+   "array": "no_hash_0.5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    347,
+    3145,
+    4
+   ],
+   "sha256": "5d260b6dd8a9d097f84d67b7182a1edcf33c55575a9f0cb692987a612f7a2931"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "no_hash_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "abcdef",
+    "#ABCDEF",
+    "00ff7f"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#abc"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#ABC\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#ABC</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#abc"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#ABC\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "2.0",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ''"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ''"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "1.5",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ''"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "0.5",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ''"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "3.7",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ''"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "0.01",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ''"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#abc"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#12345678"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#12345678\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#12345678</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#12345678"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#12345678\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    188,
+    1700,
+    4
+   ],
+   "sha256": "6b613d019e29fbde8a38abb0826810813798d75010f39701475441dd56a62fdb"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    94,
+    850,
+    4
+   ],
+   "sha256": "aaa626a70fe5c835b1a25a4374fb116161362be6ba38cb18a64109a0dc9cd233"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    141,
+    1275,
+    4
+   ],
+   "sha256": "1a8a623c525ea3533e59fa31e5337a3e6ad8fd6e5269ba917667287ff278b4ac"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    47,
+    425,
+    4
+   ],
+   "sha256": "3e9b908ca1fb1905e47a48a7d801b8b869bdddeb5e7a05d7028f0a0b09970c41",
+   "array": "long_0.5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    347,
+    3145,
+    4
+   ],
+   "sha256": "8bf962dfafb062d417a7a87a332f52732430c19249ada066128041e5b583a57e"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "long_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#12345678"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#zz00ff"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#ZZ00FF\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#ZZ00FF</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#zz00ff"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#ZZ00FF\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "2.0",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'zz'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'zz'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "1.5",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'zz'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "0.5",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'zz'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "3.7",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'zz'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "0.01",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'zz'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#zz00ff"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    " #123456"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"# #123456\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\"># #123456</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    " #123456"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"# #123456\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "2.0",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ' #'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ' #'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "1.5",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ' #'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "0.5",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ' #'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "3.7",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ' #'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "0.01",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: ' #'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    " #123456"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#١٢٣٤٥٦\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#١٢٣٤٥٦</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#١٢٣٤٥٦\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    188,
+    1700,
+    4
+   ],
+   "sha256": "6b613d019e29fbde8a38abb0826810813798d75010f39701475441dd56a62fdb"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    94,
+    850,
+    4
+   ],
+   "sha256": "aaa626a70fe5c835b1a25a4374fb116161362be6ba38cb18a64109a0dc9cd233"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    141,
+    1275,
+    4
+   ],
+   "sha256": "1a8a623c525ea3533e59fa31e5337a3e6ad8fd6e5269ba917667287ff278b4ac"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    47,
+    425,
+    4
+   ],
+   "sha256": "3e9b908ca1fb1905e47a48a7d801b8b869bdddeb5e7a05d7028f0a0b09970c41",
+   "array": "unicode_digits_0.5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    347,
+    3145,
+    4
+   ],
+   "sha256": "8bf962dfafb062d417a7a87a332f52732430c19249ada066128041e5b583a57e"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "unicode_digits_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#١٢٣٤٥٦"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#SS12345\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#SS12345</text>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#FI0000\"/>\n  <text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#FI0000</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#SS12345\"/>\n  <rect x=\"80\" y=\"10\" width=\"60\" height=\"60\" fill=\"#FI0000\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "2.0",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'ß1'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'ß1'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "1.5",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'ß1'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "0.5",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'ß1'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "3.7",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'ß1'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "0.01",
+   "error": {
+    "type": "ValueError",
+    "message": "invalid literal for int() with base 16: 'ß1'"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#ß12345",
+    "ﬁ0000"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "show_labels": true,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 94\"\n     width=\"850\" height=\"94\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"94\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#+1+2+3\"/>\n  <text x=\"40\" y=\"82\" text-anchor=\"middle\" font-size=\"8\" font-family=\"monospace\" fill=\"#333333\">#+1+2+3</text>\n</svg>"
+  },
+  {
+   "kind": "svg",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "show_labels": false,
+   "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 850 80\"\n     width=\"850\" height=\"80\"\n     shape-rendering=\"crispEdges\">\n  <rect x=\"0\" y=\"0\" width=\"850\" height=\"80\" fill=\"#FFFFFF\"/>\n  <rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"#+1+2+3\"/>\n</svg>"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "2.0",
+   "dtype": "uint8",
+   "shape": [
+    188,
+    1700,
+    4
+   ],
+   "sha256": "df23876932a8ef8dc4ee3c5a6e1ee7065ef95fd21ecc42d76a37f812ff6989f5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "1.0",
+   "dtype": "uint8",
+   "shape": [
+    94,
+    850,
+    4
+   ],
+   "sha256": "8803eb1878249ea65941c66fa02ac467eb43f6ed9d3b8d4bc62016156a7c2627"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "1.5",
+   "dtype": "uint8",
+   "shape": [
+    141,
+    1275,
+    4
+   ],
+   "sha256": "56c61345cf57154fd167dc8c905fb0e80bf166869b4efaf4b89113731b29734a"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "0.5",
+   "dtype": "uint8",
+   "shape": [
+    47,
+    425,
+    4
+   ],
+   "sha256": "12cec43299fee14c8c7980e27ba1432f0a141630db01b6eff5e81cc0d4f73732",
+   "array": "plus_0.5"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "3.7",
+   "dtype": "uint8",
+   "shape": [
+    347,
+    3145,
+    4
+   ],
+   "sha256": "c033dd37857ff18b144e39a447274199dafef7b649f6f4918e1760b5f9aa2a57"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "0.01",
+   "dtype": "uint8",
+   "shape": [
+    0,
+    0,
+    4
+   ],
+   "sha256": "5584b5b2c05cdb011ce02e1d2e8a7d0752a0f9a02e1456cd4bc154c6caa33a1e",
+   "array": "plus_0.01"
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "negative dimensions are not allowed"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "inf",
+   "error": {
+    "type": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [
+    "#+1+2+3"
+   ],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "cannot convert float NaN to integer"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [],
+   "show_labels": true,
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "svg",
+   "colors": [],
+   "show_labels": false,
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "2.0",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "1.5",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "0.5",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "3.7",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "0.01",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "-1.0",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "inf",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  },
+  {
+   "kind": "image",
+   "colors": [],
+   "scale": "nan",
+   "error": {
+    "type": "ValueError",
+    "message": "hex_colors must not be empty"
+   }
+  }
+ ]
+}
