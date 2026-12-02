@@ -75,14 +75,14 @@ const reference = JSON.parse(
   readFileSync(new URL("../../tests/fixtures/engine/schema_unions.json", import.meta.url), "utf8"),
 ) as { pydantic: string; schemas: Record<string, { group: "plain" | "string" | "number"; cases: Case[] }> };
 
-/** The results that differ from Pydantic, after `change` was applied to the reference. */
-function differences(name: string, change = (text: string) => text): string[] {
+/** The results that differ from Pydantic. */
+function differences(name: string): string[] {
   return reference.schemas[name]!.cases.flatMap(({ input, output, errors }) => {
     const result = SCHEMAS[name]!.safeParse(input);
     const actual = result.issues === null ? { output: result.value as unknown }
       : { errors: result.issues.map(({ loc, msg, type }) => ({ loc, msg, type })) };
     const expected = errors ? { errors } : { output };
-    return JSON.stringify(actual) === change(JSON.stringify(expected)) ? []
+    return JSON.stringify(actual) === JSON.stringify(expected) ? []
       : [JSON.stringify({ input, expected, actual })];
   });
 }
@@ -92,31 +92,8 @@ test("the reference covers every schema", () => {
   expect(Object.keys(SCHEMAS)).toEqual(Object.keys(reference.schemas));
 });
 
-/**
- * Differences that were there before union members were named `constrained-str`. Upstream has no union with
- * number limits, so the names of those members are not implemented. Pydantic also stops at a tuple that is
- * too long and does not check its items.
- */
-const NUMBER_NAMES = ["short_positive", "positive_str", "str_positive", "ratio_list", "positive_ratio", "list_positive_int"];
-const LONG_TUPLES = ["tuple_int", "tuple_short_int"];
-const KNOWN = [...NUMBER_NAMES, ...LONG_TUPLES];
-
-test.each(Object.keys(SCHEMAS).filter((name) => !KNOWN.includes(name)))("%s matches Pydantic", (name) => {
+test.each(Object.keys(SCHEMAS))("%s matches Pydantic", (name) => {
   expect(differences(name)).toEqual([]);
-});
-
-// These start to fail when the differences are fixed. Then remove the names above.
-test.fails.each(KNOWN)("%s does not match Pydantic yet", (name) => {
-  expect(differences(name)).toEqual([]);
-});
-
-test.each(NUMBER_NAMES)("%s only differs in the names of numbers", (name) => {
-  expect(differences(name, (text) => text.replaceAll("constrained-int", "int").replaceAll("constrained-float", "float")))
-    .toEqual([]);
-});
-
-test.each(LONG_TUPLES)("%s only differs for a long tuple with a wrong item", (name) => {
-  expect(differences(name).map((text) => (JSON.parse(text) as Case).input)).toEqual([["ab", "ab", "ab"]]);
 });
 
 test("only unions with a limited string use the name constrained-str", () => {
