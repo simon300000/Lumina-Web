@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /** Read upstream data files that are listed in `web/static-data.ts` with a `/data/…` URL. */
-import { OSError } from "./errors";
+import { fetchSiteFile } from "./site_files";
 
 /** `path` is relative to the upstream repository, such as `machine_registry/registry.json`. */
 export async function readStaticData(path: string): Promise<Uint8Array<ArrayBuffer>> {
@@ -10,9 +10,8 @@ export async function readStaticData(path: string): Promise<Uint8Array<ArrayBuff
     const fs = await import(/* @vite-ignore */ "node:fs/promises" as string) as typeof import("node:fs/promises");
     return new Uint8Array(await fs.readFile(new URL(`../../../upstream/${path}`, import.meta.url)));
   }
-  const response = await fetch(`/data/${path}`);
-  if (!response.ok) throw new OSError(`Static data is missing: ${path}`);
-  return new Uint8Array(await response.arrayBuffer());
+  // A file that cannot be loaded is a ResourceLoadError. The site always publishes these files.
+  return new Uint8Array(await (await fetchSiteFile(`data/${path}`)).arrayBuffer());
 }
 
 export async function readStaticJson<T>(path: string): Promise<T> {
