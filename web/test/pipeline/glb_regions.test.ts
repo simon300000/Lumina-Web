@@ -7,8 +7,8 @@
 // numbers, and upstream joins the meshes in the order of the polygons. A polygon whose area equals the
 // minimum is kept.
 // The reference data has the polygons that the unchanged upstream function gives to extrude_polygon.
-// Not tested here: the extrusion and its height, colours, and warnings. They need trimesh, which is not in
-// main. Their rules are in glb_helpers.test.ts. Until they are ported and tested, S11 is not complete.
+// Not tested here: the extrusion and its height, colours, and warnings. Their rules are in
+// glb_helpers.test.ts, and they are tested in glb_scene.test.ts.
 // Reference data: tools/oracle/gen_rasterpipe_glb_regions.py (macOS arm64). It must not be changed to make a
 // test pass.
 import { readFileSync } from "node:fs";

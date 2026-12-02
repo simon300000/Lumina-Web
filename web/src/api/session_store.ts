@@ -34,7 +34,13 @@ function snapshotContainers<T>(value: T, memo: Map<unknown, unknown>): T {
   if (prototype === Object.prototype || prototype === null) {
     const snapshot = Object.create(prototype as object | null) as Record<string, unknown>;
     memo.set(value, snapshot);
-    for (const [key, item] of Object.entries(value)) snapshot[key] = snapshotContainers(item, memo);
+    for (const [key, item] of Object.entries(value)) {
+      // Define the key, so that an own `__proto__` key (project files can have one) is copied as a key and does
+      // not change the prototype of the snapshot.
+      Object.defineProperty(snapshot, key, {
+        value: snapshotContainers(item, memo), enumerable: true, writable: true, configurable: true,
+      });
+    }
     return snapshot as T;
   }
   // Typed arrays and class instances keep their original references.

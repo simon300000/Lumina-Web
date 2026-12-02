@@ -8,8 +8,8 @@
 //   tests/fixtures/tolerances.json. This is much stricter than geometry_defaults. Two points can be almost
 //   equally near to the target, so a small difference could move the anchor to another place. That is a
 //   failure, and such cases must not be excluded.
-// - Not tested here: vector_keychain_body (it needs vector_structure) and validate_keychain_export (it
-//   needs trimesh). Until they are ported, the final check of an export does not work.
+// - Not tested here: vector_keychain_body (it needs vector_structure; not ported yet) and
+//   validate_keychain_export (in loop_mesh.test.ts).
 // Reference data: tools/oracle/gen_rasterpipe_attachment.py (macOS arm64). It must not be changed to make a
 // test pass.
 import { readFileSync } from "node:fs";

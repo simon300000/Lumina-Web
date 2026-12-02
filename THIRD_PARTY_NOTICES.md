@@ -29,10 +29,20 @@ Each component keeps its own license files. Notices for the original application
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4 (release archive, SHA-256 in build.sh) | TIFF LZMA decoding in `imagecodec.wasm` | 0BSD ([text](native/wasm/imagecodec/licenses/xz-0BSD.txt)) |
 | [libtiff](https://libtiff.gitlab.io/libtiff/) | 4.7.2, from `third_party/opencv5/3rdparty/libtiff` | TIFF decoding in `imagecodec.wasm` | libtiff (`third_party/opencv5/3rdparty/libtiff/LICENSE.md`) |
 | [libwebp](https://chromium.googlesource.com/webm/libwebp) | 1.6.0, from `third_party/opencv5/3rdparty/libwebp` | WebP decoding in `imagecodec.wasm` | BSD-3-Clause (`third_party/opencv5/3rdparty/libwebp/COPYING`) |
+| [LibRaw](https://github.com/LibRaw/LibRaw) | 0.22.2, revision `b93f6e45` (archive SHA-256 in [build.sh](native/wasm/libraw/build.sh); changed by [this patch](native/wasm/libraw/patches/0001-macos-math.patch), 2026-12-02) | RAW decoding in `libraw.wasm` | LGPL-2.1, chosen instead of CDDL-1.0 ([text](native/wasm/libraw/licenses/LibRaw-LGPL-2.1.txt), [copyright](native/wasm/libraw/licenses/LibRaw-COPYRIGHT.txt)). Change the source or patch and run `native/wasm/libraw/build.sh` to build and relink it. |
+| [rawpy](https://github.com/letmaik/rawpy) | 0.28.0 | Decoding steps and black level calculation, rewritten in `native/wasm/libraw/binding.cpp` and `web/src/wasm/libraw.ts` | MIT ([text](native/wasm/libraw/licenses/rawpy-MIT.txt)) |
+| [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) | 3.1.3 (release archive, SHA-256 in build.sh) | Lossy DNG files in `libraw.wasm`. This software is based in part on the work of the Independent JPEG Group. | IJG, BSD-3-Clause ([text](native/wasm/libraw/licenses/libjpeg-turbo.md), [IJG](native/wasm/libraw/licenses/libjpeg-turbo-README.ijg)) |
+| [zlib](https://zlib.net/) | 1.3.1 (release archive, SHA-256 in build.sh) | Deflate-compressed DNG files in `libraw.wasm` | Zlib ([text](native/wasm/libraw/licenses/zlib.txt)) |
+| [resvg](https://github.com/linebender/resvg) and the 57 other crates in `resvg.wasm` | 0.48.1; every version and SHA-256 is in [Cargo.lock](native/wasm/resvg/Cargo.lock), which matches resvg-py 0.5.0. Not changed. | High-fidelity SVG | resvg: Apache-2.0 or MIT. License and full texts of every crate: [crates.txt](native/wasm/resvg/licenses/crates.txt), written by [gen_licenses.py](native/wasm/resvg/gen_licenses.py) |
+| [resvg-py](https://github.com/baseplate-admin/resvg-py) | 0.5.0 (PyPI source archive, SHA-256 `6d3bf8e8…abcdfd46`) | Parameters, steps and messages, rewritten in `native/wasm/resvg/src/lib.rs` and `web/src/wasm/resvg.ts` | MIT ([text](native/wasm/resvg/licenses/resvg-py-MIT.txt)) |
+| [Rust standard library](https://github.com/rust-lang/rust) | 1.100.1 | Part of `resvg.wasm` | MIT or Apache-2.0, with parts under other licenses ([text](native/wasm/resvg/licenses/rust-std-COPYRIGHT.html)) |
 | [SciPy](https://github.com/scipy/scipy) | 1.18.1 (PyPI source archive) | `KDTree`, `ndimage` labels and distance transform, `cdist` and `qmc.Sobol` ported to TypeScript in `web/src/lib/{kdtree,label,cdist,sobol}.ts` | BSD-3-Clause ([text](web/src/lib/licenses/scipy.txt)) |
 | [LAPACK and reference BLAS](https://www.netlib.org/lapack/) | 3.2, the copy in the NumPy 2.5.5 source archive (`numpy/linalg/lapack_lite`) | `dgetrf` (as `dgetf2`) for 3x3 matrices, ported to TypeScript in `web/src/lib/det3.ts` | BSD-3-Clause ([text](web/src/lib/licenses/lapack.txt)) |
 | [Sobol' direction numbers](https://web.maths.unsw.edu.au/~fkuo/sobol/) | `new-joe-kuo-6`, dimensions 1 to 30, from the SciPy 1.18.1 source archive | `web/src/lib/sobol.ts` | BSD-3-Clause ([text](web/src/lib/licenses/joe-kuo.txt)). Copyright (c) 2008 Frances Y. Kuo and Stephen Joe |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 17.0.6 behavior, ported from the copy in Emscripten 7.0.1 | `nth_element` and the helpers it uses, ported to TypeScript in `web/src/lib/kdtree.ts` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
+| [libheif](https://github.com/strukturag/libheif) | 1.23.7 (release archive, SHA-256 in [build.sh](native/wasm/heif/build.sh); changed by [this patch](native/wasm/heif/patches/0001-keep-hevc-filters.patch), 2026-12-02, which keeps the deblocking and SAO filters) | HEIC/HEIF decoding in `heif.wasm`. No encoder and no AV1 decoder | LGPL-3.0 for the library ([text](native/wasm/heif/licenses/libheif-COPYING.txt)). Change the source or patch and run `native/wasm/heif/build.sh` to build and relink it. |
+| [libde265](https://github.com/strukturag/libde265) | 1.1.3 (release archive, SHA-256 in build.sh; not changed) | HEVC decoding in `heif.wasm` | LGPL-3.0 for the library ([text](native/wasm/heif/licenses/libde265-COPYING.txt)); rebuilt and relinked in the same way |
+| [pillow-heif](https://github.com/bigcat88/pillow_heif) | 1.9.0 (PyPI source archive, SHA-256 `8a13d151…da803ea4c`) | File reading steps and metadata, rewritten in `native/wasm/heif/binding.cpp` and `web/src/wasm/heif.ts`. Its wheel also has the GPL-2.0 x265 encoder, which is not used here. | BSD-3-Clause ([text](native/wasm/heif/licenses/pillow-heif-BSD-3-Clause.txt)) |
 | [colormath](https://github.com/gtaylor/python-colormath) | 3.0.0 (reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | sRGB/Lab conversion and CIEDE2000 ported to TypeScript in `web/src/lib/color_diff.ts` | BSD-3-Clause ([text](web/src/lib/licenses/colormath.txt), copied from `colormath-3.0.0.dist-info/licenses/LICENSE.txt` of that wheel) |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 23.1.3, the copy in Emscripten 7.0.1 | Insertion and rehashing of `__hash_table`, adapted in [this patch](native/wasm/geos/patches/0001-64-bit-node-order.patch) to `geos.wasm` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
 | [FreeType](https://freetype.org) | 2.14.3 (release archive, SHA-256 in build.sh; module list reduced by [this patch](native/wasm/imagecodec/patches/freetype-modules.patch)) | Text drawing in `imagecodec.wasm`. Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved. | FTL ([text](native/wasm/imagecodec/licenses/freetype-FTL.txt)) |
@@ -51,6 +61,7 @@ Each component keeps its own license files. Notices for the original application
 | [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
 | Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
 | [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `cross`, `norm`, `det` (3x3), `add.reduceat` and row `einsum` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts`, `np_reduce.ts` and `det3.ts`; `linspace`, `interp`, `isclose` and `allclose` in `web/src/lib/np_math.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| LunaSVG (Neroued fork) with PlutoVG, Clipper2, and code derived from FreeType, stb and ChromaPrint3D | see [native/lumina-svg-core/THIRD_PARTY_NOTICES.md](native/lumina-svg-core/THIRD_PARTY_NOTICES.md) | `svg-core.wasm`; LunaSVG and Clipper2 are built with the patches in `native/lumina-svg-core/patches/` and `native/wasm/svg-core/patches/` | MIT, BSL-1.0, FTL, MIT/public domain and Apache-2.0; texts in `native/lumina-svg-core/THIRD_PARTY_LICENSES/` |
 | [msgpack-python](https://github.com/msgpack/msgpack-python) | 1.2.4 (PyPI source archive; reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | `unpackb` and `packb` ported to TypeScript in `web/src/lib/msgpack.ts` | Apache-2.0 ([notice](web/src/lib/licenses/msgpack-python.txt), the package's own COPYING; [full text](web/src/lib/licenses/apache-2.0.txt)). Copyright (C) 2008-2011 INADA Naoki |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
@@ -294,6 +305,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+To confirm before a public release: HEVC, the format that `heif.wasm` decodes, is covered by patent pools, and
+the copyright licenses above do not include patent licenses. Also confirm the LGPL source, notice and relinking
+terms for LibRaw, libheif and libde265. This file only records facts; it is not a legal opinion.
+
 ## Development and testing only
 
 These packages are not part of the published site.
@@ -303,6 +318,15 @@ These packages are not part of the published site.
 | `@playwright/test` | 1.65.1 | Apache-2.0 | https://github.com/microsoft/playwright |
 | `@resvg/resvg-wasm` | 2.6.2 | MPL-2.0 | https://github.com/yisibl/resvg-js |
 | `fake-indexeddb` | 6.2.5 | Apache-2.0 | https://github.com/dumbmatter/fakeIndexedDB |
+
+Rust (MIT or Apache-2.0) builds `resvg.wasm`. `tools/setup-rust.sh` installs it only into `.toolchain/`, with
+`--no-modify-path` and without changing any profile. It downloads rustup 1.29.3 from
+https://static.rust-lang.org/rustup/archive/ and checks its official SHA-256 (macOS arm64 `63752a19…4de20f9f`,
+Linux x86_64 `b1c8cb14…680e6c55`; full values in the script). rustup then installs Rust 1.100.1 with the
+`wasm32-unknown-unknown` target and checks the downloads itself.
+
+The test font `tests/fixtures/heicraw/svg/aileron.ttf` is a subset of [Aileron](https://dotcolon.net/fonts/aileron)
+by dotcolon (CC0-1.0), as embedded in Pillow 13.0.0.
 
 The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
 

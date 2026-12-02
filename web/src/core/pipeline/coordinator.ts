@@ -3,8 +3,8 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Runs the raster pipeline (S01-S12) and the preview pipeline (P01-P06). Steps whose port is not in main
-// yet throw NotPortedError. That is a plain Error on purpose: the coordinator must not turn it into a
-// pipeline error message as it does with upstream's errors.
+// yet throw NotPortedError, a NotImplementedError (RuntimeError): inside a step, the coordinator records it
+// as "[Sxx] ..." like upstream's handled errors, so that the API answers as upstream does for a failure.
 // Not ported: report_worker_stage (worker diagnostics of the API) and the vector branch.
 
 import { getLogger } from "../../api/structured_logging";
@@ -22,10 +22,13 @@ import { type AuxiliaryContext, run as runS08 } from "./s08_auxiliary_meshes";
 import { run as runS09 } from "./s09_export_3mf";
 import { generateModelFilename } from "../naming";
 import { run as runS12 } from "./s12_result_assembly";
+import { NotPortedError } from "./not_ported";
 import { run as runS04 } from "./s04_debug_preview";
 import { run as runS05 } from "./s05_preview_generation";
 import { run as runS10 } from "./s10_color_recipe";
 import { run as runP06 } from "./p06_bed_rendering";
+import { type GlbPreviewContext, run as runS11 } from "./s11_glb_preview";
+import { validateKeychainExport } from "../keychain_attachment";
 import { initGeos } from "../../wasm/geos";
 
 /** The loop of S05 uses GEOS, which has to be loaded first. */
@@ -39,16 +42,17 @@ const s07: Step = (ctx, env) => runS07(ctx as MeshContext, { context: env.contex
 const s08: Step = (ctx, env) => runS08(ctx as AuxiliaryContext, { reserve: env.context?.reserve });
 const s09: Step = (ctx) => runS09(ctx, {
   generateModelFilename,
-  // Only called when ctx.add_loop is true. The loop itself still needs extrude_polygon (trimesh_ops).
-  validateKeychainExport: () => {
-    throw new NotPortedError("validate_keychain_export is not ported yet: it needs the keychain loop mesh");
+  // Only called when ctx.add_loop is true; S05 and S08 have loaded GEOS then.
+  validateKeychainExport: async (scene, options) => {
+    await initGeos();
+    validateKeychainExport(scene, options);
   },
 });
+const s11: Step = (ctx) => runS11(ctx as GlbPreviewContext);
 
 const log = getLogger("core.pipeline.coordinator");
 
-/** A step that cannot run yet because its port, or one that it needs, is not in main. */
-export class NotPortedError extends Error {}
+export { NotPortedError };
 
 export type PipelineContext = Record<string, any>;
 /** What the steps need from where the pipeline runs. Not part of upstream's context. */
@@ -105,7 +109,7 @@ export const RASTER_STEPS: StepDefinition[] = [
   step("S08", s08, 0.6, 0.68),
   step("S09", s09, 0.68, 0.75),
   step("S10", runS10, 0.75, 0.8, true),
-  step("S11", notPorted("S11", "trimesh"), 0.8, 0.9),
+  step("S11", s11, 0.8, 0.9),
   step("S12", runS12, 0.9, 1.0),
 ];
 

@@ -6,16 +6,28 @@
  * Connects the narrow interfaces of the services code to the modules that implement them. `api/app.ts` calls
  * `wirePorts()` when it is loaded, so this runs in the engine Worker and in Node tests that use the app.
  *
- * Connected here: `heightmapLoadAndValidate` and `prepareBrowserPreview` (compute tasks) of `setSystemPorts`,
- * and the print photo decoder (`lib/pillow_open.ts`). Not connected, because their modules are not in main
- * yet (they still throw `NotImplementedError`): the other `SystemPorts` members (threemf, preview_resources),
- * `setFeedbackLutPathResolver` (lutcore `utils/lut_manager`), `setFeedbackTemplateLoader` (threemf
- * `core/custom_3mf_templates`) and `setResourceContributionDeps` (registry, lutcore).
+ * Connected here: every `SystemPorts` member except the three of `api/preview_resources` (its module is not in main
+ * yet, so they still throw `NotImplementedError`): printers and slicers (threemf `config/printers`), the machine
+ * registry (`api/machine_registry_source.ts` + threemf `core/machine_registry`), the 3MF templates (threemf
+ * `core/custom_3mf_templates` with the IndexedDB store of `api/template_store.ts`), the heightmap and preview
+ * compute tasks; the print photo decoder (`lib/pillow_open.ts`); the feedback LUT path and template loader; and the
+ * LUT functions of `setResourceContributionDeps` (lutcore `utils/lut_manager`). The material and registry functions
+ * of `setResourceContributionDeps` are not in main yet.
  */
+import { DEFAULT_SLICER_ID, SUPPORTED_SLICERS, listPrinterProfiles } from "../config/printers";
+import {
+  deleteTemplate, importTemplate, listTemplates, loadTemplate, setTemplateStore,
+} from "../core/custom_3mf_templates";
+import { type DeviceProfile, loadMachineRegistry, resolveInstalledBedModel, resolveMachineRegistryRoot } from "../core/machine_registry";
+import { setResourceContributionDeps } from "../core/resource_contribution_deps";
 import type { Image } from "../lib/pillow_image";
+import { loadFatcat } from "../wasm/fatcat";
 import { workerPool } from "./dependencies";
+import { setFeedbackLutPathResolver, setFeedbackTemplateLoader } from "./feedback_ports";
+import { ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
 import { type PrintPhoto, type PrintPhotoCodec, setPrintPhotoCodec } from "./print_photo_codec";
-import { setSystemPorts } from "./system_ports";
+import { type SystemPorts, setSystemPorts } from "./system_ports";
+import { indexedDbTemplateStore } from "./template_store";
 
 type PillowOpen = typeof import("../lib/pillow_open");
 type PillowCore = typeof import("../lib/pillow_core");
@@ -50,10 +62,56 @@ export const pillowPrintPhotoCodec: PrintPhotoCodec = {
   withBombWarningAsError: (fn) => loaded().core.withBombWarningAsError(fn),
 };
 
+const lutManager = async () => (await import("../utils/lut_manager")).LUTManager;
+
+/** `_try_load_machine_registry`: null without `registry.json`; otherwise `load_machine_registry`. */
+async function siteMachineRegistry(): ReturnType<SystemPorts["loadMachineRegistry"]> {
+  await ensureMachineRegistrySource();
+  const source = resolveMachineRegistryRoot();
+  if (source === null) return null;
+  await loadFatcat();
+  return loadMachineRegistry(source);
+}
+
+/** `core.custom_3mf_templates.load_template` (FatCat is not needed to read a template). */
+export function loadSavedTemplate(templateId: string): Promise<unknown> {
+  return loadTemplate(templateId);
+}
+
+/** `LUTManager.get_lut_path`. */
+export async function lutPath(displayName: string): Promise<string | null> {
+  return (await lutManager()).getLutPath(displayName);
+}
+
 export function wirePorts(): void {
+  setTemplateStore(indexedDbTemplateStore);
   setSystemPorts({
+    listPrinterProfiles,
+    supportedSlicers: SUPPORTED_SLICERS,
+    defaultSlicerId: DEFAULT_SLICER_ID,
+    loadMachineRegistry: siteMachineRegistry,
+    machineRegistryAssetExists,
+    resolveInstalledBedModel: (profile) => resolveInstalledBedModel(profile as DeviceProfile),
+    templates: {
+      listTemplates: () => listTemplates(),
+      async importTemplate(payload, name, { slicerHint }) {
+        // FatCat reads the project settings; Python's FatCat is a native module that is always loaded.
+        await loadFatcat();
+        return importTemplate(payload, name, { slicerHint }) as ReturnType<
+          SystemPorts["templates"]["importTemplate"]
+        >;
+      },
+      deleteTemplate: (templateId) => deleteTemplate(templateId),
+    },
     heightmapLoadAndValidate: (path) => workerPool.submit("system.validate_heightmap", { path }),
     prepareBrowserPreview: (path) => workerPool.submit("system.prepare_browser_preview", { path }),
   });
   setPrintPhotoCodec(pillowPrintPhotoCodec);
+  setFeedbackLutPathResolver(lutPath);
+  setFeedbackTemplateLoader(loadSavedTemplate);
+  setResourceContributionDeps({
+    getLutPath: lutPath,
+    // `get_all_lut_files()` is a dict: its items in the same order.
+    getAllLutFiles: async () => [...(await (await lutManager()).getAllLutFiles())],
+  });
 }

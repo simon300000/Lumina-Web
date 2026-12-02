@@ -2,24 +2,13 @@
 // Small stand-in for the parts of `httpx` that the feedback and community code use. It adds nothing else:
 // no proxy, no cookies, no custom headers except the ones the caller passes, and no redirects unless asked.
 import { registerError } from "../engine/errors";
+import { ConnectError, HTTPError, HTTPStatusError, TimeoutException, TransportError } from "../core/http_client";
 
-export class HTTPError extends Error {}
-export class TransportError extends HTTPError {}
-export class TimeoutException extends TransportError {}
-export class ConnectError extends TransportError {}
-export class HTTPStatusError extends HTTPError {
-  constructor(message: string, readonly response: HttpxResponse) {
-    super(message);
-  }
-}
+// The httpx error classes are defined once, in `core/http_client.ts` (registry), so they are registered once.
+export { ConnectError, HTTPError, HTTPStatusError, TimeoutException, TransportError };
 /** The response is larger than `maxBytes`. It is not an httpx error. */
 export class ResponseTooLarge extends Error {}
 registerError("ResponseTooLarge", ResponseTooLarge);
-registerError("httpx.HTTPError", HTTPError);
-registerError("httpx.TransportError", TransportError);
-registerError("httpx.TimeoutException", TimeoutException);
-registerError("httpx.ConnectError", ConnectError);
-registerError("httpx.HTTPStatusError", HTTPStatusError);
 
 export interface HttpxRequest {
   method: string;

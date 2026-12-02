@@ -2,12 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) core/pipeline/s08_auxiliary_meshes.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-/**
- * S08 — Auxiliary meshes: backing, cloisonné wire, free colors, keychain loop, coating and outline.
- *
- * Unfinished: keychain loops need `create_keychain_loop` and `resolve_material_preview`, which are not in
- * main yet. A loop fails explicitly.
- */
+/** S08 — Auxiliary meshes: backing, cloisonné wire, free colors, keychain loop, coating and outline. */
 
 import { getLogger } from "../../api/structured_logging.ts";
 import {
@@ -24,7 +19,10 @@ import { Trimesh } from "../../lib/trimesh.ts";
 import { concatenate } from "../../lib/trimesh_ops.ts";
 import type { ImageArray } from "../../lib/types.ts";
 import { Cv2Error } from "../../wasm/opencv.ts";
-import { type Geometry, translate } from "../../wasm/geos.ts";
+import { initEarcut } from "../../wasm/earcut.ts";
+import { type Geometry, initGeos, translate } from "../../wasm/geos.ts";
+import { createKeychainLoop } from "../geometry_utils.ts";
+import { buildMaterialPreviewWarningExtra, resolveMaterialPreview } from "./preview_color_utils.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh, buildLabeledSurfaceMesh } from "../layered_meshing.ts";
 import { copyMeshExportPartRanges, setConcatenatedMeshExportPartRanges } from "../mesh_export_parts.ts";
 import { type BaseMesher, VoxelMesher, rasterizeBoundaryGeometry } from "../mesh_generators.ts";
@@ -318,6 +316,47 @@ function setColor(colors: PreviewColors, key: string, color: Rgba): void {
   else colors[key] = color;
 }
 
+function deleteColor(colors: PreviewColors, key: string): void {
+  if (colors instanceof Map) colors.delete(key);
+  else delete colors[key];
+}
+
+/**
+ * `_resolve_loop_material_style`: the colour and material name of the loop. A colour and name carried by
+ * `loopInfo` are kept when they agree with `slot_names`; otherwise they are resolved again and written to
+ * `loopInfo`. Throws ValueError when the material or its colour is unknown.
+ */
+export function resolveLoopMaterialStyle(
+  ctx: Pick<AuxiliaryContext, "slot_names" | "color_conf" | "preview_colors" | "material_source">,
+  loopInfo: Record<string, unknown>,
+): [color: number[], materialName: string] {
+  const materialId = loopInfo.color_id;
+  const slotNames = ctx.slot_names;
+  const colorConf = (ctx.color_conf || {}) as Record<string, unknown>;
+  const carriedRgba = loopInfo.color_rgba;
+  const carriedName = loopInfo.material_name;
+  if (carriedRgba !== undefined && carriedRgba !== null && carriedName !== undefined && carriedName !== null) {
+    const carried = resolveMaterialPreview({
+      materialId, slotNames, previewColors: new Map([[materialId, carriedRgba]]), colorConf: {},
+    });
+    if (carried.isResolved && carried.material_name === pyStr(carriedName)) {
+      return [[...carried.rgba!], carried.material_name!];
+    }
+  }
+  const previewColors = ctx.preview_colors;
+  const resolution = resolveMaterialPreview({ materialId, slotNames, previewColors, colorConf });
+  if (!resolution.isResolved) {
+    log.warning("Loop material preview metadata is unresolved", buildMaterialPreviewWarningExtra(resolution, {
+      slotNames, previewColors, colorConf, materialSource: ctx.material_source ?? "lut",
+    }));
+    throw new ValueError("Loop material identity or preview color is unavailable");
+  }
+  loopInfo.material_name = resolution.material_name;
+  loopInfo.color_rgba = [...resolution.rgba!];
+  loopInfo.color_source = resolution.source;
+  return [[...resolution.rgba!], resolution.material_name!];
+}
+
 /** `int(value)` with a default for TypeError and ValueError. */
 function intOr(value: unknown, fallback: number): number {
   try {
@@ -482,8 +521,45 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
       }
     }
 
+    let loopAdded = false;
     if (ctx.add_loop && ctx.loop_info) {
-      throw new Error("Keychain loops need create_keychain_loop and resolve_material_preview, which are not in main yet");
+      // Not caught: an unresolved material stops the pipeline, as in upstream.
+      const [loopColor, loopMaterialName] = resolveLoopMaterialStyle(ctx, ctx.loop_info);
+      const loopInfo = ctx.loop_info;
+      let colorAdded = false;
+      try {
+        await Promise.all([initGeos(), initEarcut()]);
+        const value = (key: string, fallback?: number): number => {
+          const item = key in loopInfo ? loopInfo[key] : fallback;
+          if (item === undefined) throw new KeyError(key);
+          if (typeof item !== "number") throw new PyTypeError(`unsupported operand type for ${key}`);
+          return item;
+        };
+        const mesh = createKeychainLoop(
+          value("width_mm"), value("length_mm"), value("hole_dia_mm"), totalLayers * layerHeightMm,
+          value("attach_x_mm"), value("attach_y_mm"), value("angle_deg", 0.0),
+        );
+        if (mesh.vertices.length === 0) throw new RuntimeError("Keychain loop geometry is empty");
+        mesh.metadata.name = "Keychain_Loop"; // before the material, in upstream's key order
+        mesh.metadata.bambu_material_name = loopMaterialName;
+        if (getColor(colors, "Keychain_Loop") === undefined) {
+          setColor(colors, "Keychain_Loop", [...loopColor]);
+          colorAdded = true;
+        }
+        reserve?.(meshBytes(mesh));
+        addToScene(mesh, "Keychain_Loop", loopColor);
+        loopAdded = true;
+        log.debug("Loop added successfully");
+      } catch (error) {
+        if (!isHandled(error)) throw error;
+        if (colorAdded) deleteColor(colors, "Keychain_Loop");
+        log.warning("Loop creation failed; continuing without loop", {
+          event: "s08_keychain_loop_creation_failed",
+          error_type: error.name,
+          error_message: error.message,
+          material_id: loopInfo.color_id ?? -1,
+        });
+      }
     }
 
     if (ctx.enable_coating) {
@@ -563,7 +639,7 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
       });
     }
 
-    ctx.loop_added = false;
+    ctx.loop_added = loopAdded;
     ctx.outline_added = outlineAdded;
   } catch (error) {
     for (const mesh of added) reserve?.(-meshBytes(mesh));

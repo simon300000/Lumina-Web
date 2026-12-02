@@ -1,0 +1,589 @@
+[
+ {
+  "name": "npy uint8",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAgMEBQY=",
+  "value": null
+ },
+ {
+  "name": "npy 1-d",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGk4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDYsKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAEAAAAAAAAAAgAAAAAAAAADAAAAAAAAAAQAAAAAAAAABQAAAAAAAAA=",
+  "value": null
+ },
+ {
+  "name": "npy 3-d",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY0JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsIDIsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "value": null
+ },
+ {
+  "name": "npy 3-d not divisible",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsIDIsIDIpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB data is not divisible into RGB triplets",
+  "status_code": 422
+ },
+ {
+  "name": "npy 1-d not divisible",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDQsKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB data is not divisible into RGB triplets",
+  "status_code": 422
+ },
+ {
+  "name": "npy 0-d",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGk4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKCksIH0gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoFAAAAAAAAAA==",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB data must be shaped as N x 3",
+  "status_code": 422
+ },
+ {
+  "name": "npy 4-d",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDEsIDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB data must be shaped as N x 3",
+  "status_code": 422
+ },
+ {
+  "name": "npy 2-d four columns",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDMsIDQpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB data must be shaped as N x 3",
+  "status_code": 422
+ },
+ {
+  "name": "npy empty",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDAsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT contains no RGB rows",
+  "status_code": 422
+ },
+ {
+  "name": "npy empty 1-d",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDAsKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT contains no RGB rows",
+  "status_code": 422
+ },
+ {
+  "name": "npy nan",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAPh/AAAAAAAA8D8=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB data contains non-finite values",
+  "status_code": 422
+ },
+ {
+  "name": "npy infinite",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAPB/AAAAAAAA8D8=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB data contains non-finite values",
+  "status_code": 422
+ },
+ {
+  "name": "npy negative",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAOC/AAAAAAAA8D8=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB values must be between 0 and 255",
+  "status_code": 422
+ },
+ {
+  "name": "npy negative zero",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAACAAAAAAADgb0A=",
+  "value": null
+ },
+ {
+  "name": "npy too large",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAALgehetR4G9AAAAAAAAA8D8=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB values must be between 0 and 255",
+  "status_code": 422
+ },
+ {
+  "name": "npy int64 too large",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGk4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAAABAAQAAAAAAAAA=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB values must be between 0 and 255",
+  "status_code": 422
+ },
+ {
+  "name": "npy bool",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfGIxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAAE=",
+  "value": null
+ },
+ {
+  "name": "npy float16",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGYyJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAPgBA+Fs=",
+  "value": null
+ },
+ {
+  "name": "npy big-endian",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPmk0JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAABAAAAAgAAAP8=",
+  "value": null
+ },
+ {
+  "name": "npy fortran",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGk4JywgJ2ZvcnRyYW5fb3JkZXInOiBUcnVlLCAnc2hhcGUnOiAoMiwgMyksIH0gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAMAAAAAAAAAAQAAAAAAAAAEAAAAAAAAAAIAAAAAAAAABQAAAAAAAAA=",
+  "value": null
+ },
+ {
+  "name": "npy numeric strings",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPFU0JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoxAAAAAAAAAAAAAAAAAAAAIAAAADIAAAAuAAAANQAAADIAAAA1AAAANQAAAAAAAAA=",
+  "value": null
+ },
+ {
+  "name": "npy text",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnPFUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoxAAAAeAAAADMAAAA=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB values must be numeric",
+  "status_code": 422
+ },
+ {
+  "name": "npy numeric bytes",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfFMxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDEsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoxMjM=",
+  "value": null
+ },
+ {
+  "name": "npy object array",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfE8nLCAnZm9ydHJhbl9vcmRlcic6IEZhbHNlLCAnc2hhcGUnOiAoMSwgMyksIH0gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAqABJWSAAAAAAAAAIwWbnVtcHkuX2NvcmUubXVsdGlhcnJheZSMDF9yZWNvbnN0cnVjdJSTlIwFbnVtcHmUjAduZGFycmF5lJOUSwCFlEMBYpSHlFKUKEsBSwFLA4aUaAOMBWR0eXBllJOUjAJPOJSJiIeUUpQoSwOMAXyUTk5OSv////9K/////0s/dJRiiV2UKEsBSwJLA2V0lGIu",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: Object arrays cannot be loaded when allow_pickle=False",
+  "status_code": 422
+ },
+ {
+  "name": "npy object field",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiBbKCdhJywgJ3xPJyldLCAnZm9ydHJhbl9vcmRlcic6IEZhbHNlLCAnc2hhcGUnOiAoMSwpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAqABJW4AAAAAAAAAIwWbnVtcHkuX2NvcmUubXVsdGlhcnJheZSMDF9yZWNvbnN0cnVjdJSTlIwFbnVtcHmUjAduZGFycmF5lJOUSwCFlEMBYpSHlFKUKEsBSwGFlGgDjAVkdHlwZZSTlIwCVjiUiYiHlFKUKEsDjAF8lE6MAWGUhZR9lGgRaAyMAk84lImIh5RSlChLA2gQTk5OSv////9K/////0s/dJRiSwCGlHNLCEsBSxt0lGKJXZRLAIWUYXSUYi4=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: Object arrays cannot be loaded when allow_pickle=False",
+  "status_code": 422
+ },
+ {
+  "name": "npy pickle only",
+  "extension": ".npy",
+  "data": "gARLAS4=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.",
+  "status_code": 422
+ },
+ {
+  "name": "npy empty file",
+  "extension": ".npy",
+  "data": "",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: No data left in file",
+  "status_code": 422
+ },
+ {
+  "name": "npy text file",
+  "extension": ".npy",
+  "data": "bm90IGEgbnVtcHkgZmlsZQ==",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.",
+  "status_code": 422
+ },
+ {
+  "name": "npy magic only",
+  "extension": ".npy",
+  "data": "k05VTVBZ",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: EOF: reading magic string, expected 8 bytes got 6",
+  "status_code": 422
+ },
+ {
+  "name": "npy bad version",
+  "extension": ".npy",
+  "data": "k05VTVBZCQB2AHsnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAgMEBQY=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: we only support format version (1,0), (2,0), and (3,0), not (9, 0)",
+  "status_code": 422
+ },
+ {
+  "name": "npy short header length",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: EOF: reading array header length, expected 2 bytes got 1",
+  "status_code": 422
+ },
+ {
+  "name": "npy short header",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZQ==",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: EOF: reading array header, expected 118 bytes got 30",
+  "status_code": 422
+ },
+ {
+  "name": "npy short data",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAgMEBQ==",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: Failed to read all data for array. Expected (2, 3) = 6 elements, could only read 5 elements. (file seems not fully written?)",
+  "status_code": 422
+ },
+ {
+  "name": "npy bad shape",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsMy4pLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAgMEBQY=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: shape is not valid: (2, 3.0)",
+  "status_code": 422
+ },
+ {
+  "name": "npy missing key",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBmJzogKDIsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAgMEBQY=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: Header does not contain the correct keys: ['descr', 'fortran_order', 'shapf']",
+  "status_code": 422
+ },
+ {
+  "name": "npy negative shape",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsLTMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAgMEBQY=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: Failed to read all data for array. Expected (2, -3) = -6 elements, could only read 6 elements. (file seems not fully written?)",
+  "status_code": 422
+ },
+ {
+  "name": "npy bad header text",
+  "extension": ".npy",
+  "data": "k05VTVBZAQB2ACgnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAgMEBQY=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPY data: Cannot parse header: \"('descr': '|u1', 'fortran_order': False, 'shape': (2, 3), }                                                          \\n\"",
+  "status_code": 422
+ },
+ {
+  "name": "npz content in npy",
+  "extension": ".npy",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF5Taqiuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GkY6CsaaOgq1CmQDLkYmZhZWNgBQSwECFAMUAAAACAAAACEAECbKfkwAAACGAAAABwAAAAAAAAAAAAAAgAEAAAAAcmdiLm5weVBLBQYAAAAAAQABADUAAABxAAAAAAA=",
+  "error": "LutRegistryPackageError",
+  "message": "NPY LUT RGB values must be numeric",
+  "status_code": 422
+ },
+ {
+  "name": "npz",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF5Taqiuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GkY6CsaaOgq1CmQDLkYmZhZWNgBQSwMEFAAAAAgAAAAhAJptT3xJAAAAqAAAAAoAAABzdGFja3MubnB5m+wX6hsQychQxlCtnpJanFykbqWgbpNpoq6joJ6WX1RSlJgXn1+UkgoSd0vMKU4FihdnJBakAvkaRjoKppo6CrUKZAMuBiIBAFBLAQIUAxQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAAAAAAAAAAACAAQAAAAByZ2IubnB5UEsBAhQDFAAAAAgAAAAhAJptT3xJAAAAqAAAAAoAAAAAAAAAAAAAAIABcQAAAHN0YWNrcy5ucHlQSwUGAAAAAAIAAgBtAAAA4gAAAAAA",
+  "value": null
+ },
+ {
+  "name": "npz without stacks",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF5Taqiuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GkY6CsaaOgq1CmQDLkYmZhZWNgBQSwECFAMUAAAACAAAACEAECbKfkwAAACGAAAABwAAAAAAAAAAAAAAgAEAAAAAcmdiLm5weVBLBQYAAAAAAQABADUAAABxAAAAAAA=",
+  "value": null
+ },
+ {
+  "name": "npz without rgb",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAJAAAAb3RoZXIubnB5m+wX6hsQychQxlCtnpJanFykbqWgXlNqqK6joJ6WX1RSlJgXn1+UkgoSd0vMKU4FihdnJBakAvkaRjoKxpo6CrUKZAMuRiZmFlY2AFBLAQIUAxQAAAAIAAAAIQAQJsp+TAAAAIYAAAAJAAAAAAAAAAAAAACAAQAAAABvdGhlci5ucHlQSwUGAAAAAAEAAQA3AAAAcwAAAAAA",
+  "error": "LutRegistryPackageError",
+  "message": "NPZ LUT is missing rgb data",
+  "status_code": 422
+ },
+ {
+  "name": "npz object rgb",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQDNE/1jyAAAAB0BAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF7jr66joJ6WX1RSlJgXn1+UkgoSdkvMKU4FihdnJBakAvkahjoKxpo6CrUK5AOuBpapkxggoEcsrzS3oFIvPjm/KFUvtzSnJDOxqCixckoPT3xRanJ+XnFJUWlyyZTJU3pYwSqn9LDnpUCUTJ7izdA6xZkxaUr7lKApGt6MQMjcNiWDuYc1paSyIBWkicnfYkpnB0SeuYexZoqfn5/XfyAAE972JVOSOmPBepm8mVOBPD0AUEsBAhQDFAAAAAgAAAAhAM0T/WPIAAAAHQEAAAcAAAAAAAAAAAAAAIABAAAAAHJnYi5ucHlQSwUGAAAAAAEAAQA1AAAA7QAAAAAA",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPZ data: Object arrays cannot be loaded when allow_pickle=False",
+  "status_code": 422
+ },
+ {
+  "name": "npz object stacks",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF5Taqiuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GkY6CsaaOgq1CmQDLkYmZhZWNgBQSwMEFAAAAAgAAAAhADWdyEnFAAAAGAEAAAoAAABzdGFja3MubnB5m+wX6hsQychQxlCtnpJanFykbqWgXuOvrqOgnpZfVFKUmBefX5SSChJ2S8wpTgWKF2ckFqQC+RqGOgqGmjoKtQrkA64Glqm9DBDQI5ZXmltQqRefnF+UqpdbmlOSmVhUlFg5pYcnvig1OT+vuKSoNLlkyuQpPaxglVN62PNSIEomT/FmaJ3izJg0pX1K0BQNb0YQbJuSwdzDmlJSWZAK0sTkbzGlswMiz9zDWDPFz8/P6z8QgAlv+5IpSZ2xU7wZE4EMPQBQSwECFAMUAAAACAAAACEAECbKfkwAAACGAAAABwAAAAAAAAAAAAAAgAEAAAAAcmdiLm5weVBLAQIUAxQAAAAIAAAAIQA1nchJxQAAABgBAAAKAAAAAAAAAAAAAACAAXEAAABzdGFja3MubnB5UEsFBgAAAAACAAIAbQAAAF4BAAAAAA==",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPZ data: Object arrays cannot be loaded when allow_pickle=False",
+  "status_code": 422
+ },
+ {
+  "name": "npz ignored object member",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF5Taqiuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GkY6CsaaOgq1CmQDLkYmZhZWNgBQSwMEFAAAAAgAAAAhAJLj9PzEAAAAFgEAAAkAAABvdGhlci5ucHmb7BfqGxDJyFDGUK2eklqcXKRupaBe46+uo6Cell9UUpSYF59flJIKEnZLzClOBYoXZyQWpAL5GoY6mjoKtQqUAK4GlqndDBDQI5ZXmltQqRefnF+UqpdbmlOSmVhUlFg5pYcnvig1OT+vuKSoNLlkyuQpPaxglVN62PNSIEomT/FmaJ3izJg0pX1K0BQNb0ZvxtYpGcw9rCkllQWpIC1M/hZTOjsgssw9jDVT/Pz8vP4DAZjwti+ZktQZO8WbMRHI0AMAUEsBAhQDFAAAAAgAAAAhABAmyn5MAAAAhgAAAAcAAAAAAAAAAAAAAIABAAAAAHJnYi5ucHlQSwECFAMUAAAACAAAACEAkuP0/MQAAAAWAQAACQAAAAAAAAAAAAAAgAFxAAAAb3RoZXIubnB5UEsFBgAAAAACAAIAbAAAAFwBAAAAAA==",
+  "value": null
+ },
+ {
+  "name": "npz 1-d stacks",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF5Taqiuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GkY6CsaaOgq1CmQDLkYmZhZWNgBQSwMEFAAAAAgAAAAhAG6ZsihHAAAAkAAAAAoAAABzdGFja3MubnB5m+wX6hsQychQxlCtnpJanFykbqWgbpNmoa6joJ6WX1RSlJgXn1+UkgoSd0vMKU4FihdnJBakAvkaRjqaOgq1ChQALgY0AABQSwECFAMUAAAACAAAACEAECbKfkwAAACGAAAABwAAAAAAAAAAAAAAgAEAAAAAcmdiLm5weVBLAQIUAxQAAAAIAAAAIQBumbIoRwAAAJAAAAAKAAAAAAAAAAAAAACAAXEAAABzdGFja3MubnB5UEsFBgAAAAACAAIAbQAAAOAAAAAAAA==",
+  "error": "LutRegistryPackageError",
+  "message": "NPZ stacks must be a 2D array",
+  "status_code": 422
+ },
+ {
+  "name": "npz stacks rows",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF5Taqiuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GkY6CsaaOgq1CmQDLkYmZhZWNgBQSwMEFAAAAAgAAAAhADVtxHFJAAAA+AAAAAoAAABzdGFja3MubnB5m+wX6hsQychQxlCtnpJanFykbqWgbpNmoa6joJ6WX1RSlJgXn1+UkgoSd0vMKU4FihdnJBakAvkaxjoKppo6CrUKZAMuhgECAFBLAQIUAxQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAAAAAAAAAAACAAQAAAAByZ2IubnB5UEsBAhQDFAAAAAgAAAAhADVtxHFJAAAA+AAAAAoAAAAAAAAAAAAAAIABcQAAAHN0YWNrcy5ucHlQSwUGAAAAAAIAAgBtAAAA4gAAAAAA",
+  "error": "LutRegistryPackageError",
+  "message": "NPZ stacks row count does not match rgb",
+  "status_code": 422
+ },
+ {
+  "name": "npz bad rgb",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQDblWdaTwAAAJgAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loG6TaaGuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GoY6CsaaOgq1CmQDLkYGCGCC0jpQAQBQSwECFAMUAAAACAAAACEA25VnWk8AAACYAAAABwAAAAAAAAAAAAAAgAEAAAAAcmdiLm5weVBLBQYAAAAAAQABADUAAAB0AAAAAAA=",
+  "error": "LutRegistryPackageError",
+  "message": "NPZ LUT RGB values must be between 0 and 255",
+  "status_code": 422
+ },
+ {
+  "name": "npz member is not npy",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQCGphA2BwAAAAUAAAAHAAAAcmdiLm5wectIzcnJBwBQSwECFAMUAAAACAAAACEAhqYQNgcAAAAFAAAABwAAAAAAAAAAAAAAgAEAAAAAcmdiLm5weVBLBQYAAAAAAQABADUAAAAsAAAAAAA=",
+  "error": "LutRegistryPackageError",
+  "message": "NPZ LUT RGB values must be numeric",
+  "status_code": 422
+ },
+ {
+  "name": "npy content in npz",
+  "extension": ".npz",
+  "data": "k05VTVBZAQB2AHsnZGVzY3InOiAnfHUxJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDIsIDMpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoBAgMEBQY=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPZ data: 'numpy.ndarray' object does not support the context manager protocol",
+  "status_code": 422
+ },
+ {
+  "name": "npz text",
+  "extension": ".npz",
+  "data": "cGxhaW4gdGV4dA==",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse NPZ data: This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.",
+  "status_code": 422
+ },
+ {
+  "name": "npz truncated zip",
+  "extension": ".npz",
+  "data": "UEsDBBQAAAAIAAAAIQAQJsp+TAAAAIYAAAAHAAAAcmdiLm5weZvsF+obEMnIUMZQrZ6SWpxcpG6loF5T",
+  "error": "BadZipFile",
+  "message": "File is not a zip file"
+ },
+ {
+  "name": "npz empty zip",
+  "extension": ".npz",
+  "data": "UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "error": "LutRegistryPackageError",
+  "message": "NPZ LUT is missing rgb data",
+  "status_code": 422
+ },
+ {
+  "name": "json keyed",
+  "extension": ".json",
+  "data": "eyJjb2xvcl9tb2RlIjoiNC1Db2xvciAoUllCVykiLCJlbnRyaWVzIjpbeyJyZWNpcGUiOlsiV2hpdGUiLCJXaGl0ZSIsIldoaXRlIiwiV2hpdGUiLCJXaGl0ZSJdLCJyZ2IiOlsyNTUsMjU1LDI1NV19XX0=",
+  "value": null
+ },
+ {
+  "name": "json flat",
+  "extension": ".json",
+  "data": "W3sicmdiIjpbMSwyLDNdLCJyZWNpcGUiOlswLDAsMCwwLDBdfV0=",
+  "value": null
+ },
+ {
+  "name": "json flat no color",
+  "extension": ".json",
+  "data": "W3sicmVjaXBlIjpbMCwwLDAsMCwwXX0sNSx7InJnYiI6WzEsMiwzMDBdfSx7ImxhYiI6WyJ4IiwxLDJdfV0=",
+  "error": "LutRegistryPackageError",
+  "message": "JSON LUT contains no valid rgb or lab entries",
+  "status_code": 422
+ },
+ {
+  "name": "json empty list",
+  "extension": ".json",
+  "data": "W10=",
+  "error": "LutRegistryPackageError",
+  "message": "JSON LUT contains no valid rgb or lab entries",
+  "status_code": 422
+ },
+ {
+  "name": "json no entries",
+  "extension": ".json",
+  "data": "eyJjb2xvcl9tb2RlIjoiNC1Db2xvciAoUllCVykiLCJlbnRyaWVzIjpbXX0=",
+  "error": "LutRegistryPackageError",
+  "message": "JSON LUT contains no RGB rows",
+  "status_code": 422
+ },
+ {
+  "name": "json scalar",
+  "extension": ".json",
+  "data": "NQ==",
+  "error": "LutRegistryPackageError",
+  "message": "JSON LUT root must be an object or list",
+  "status_code": 422
+ },
+ {
+  "name": "json null",
+  "extension": ".json",
+  "data": "bnVsbA==",
+  "error": "LutRegistryPackageError",
+  "message": "JSON LUT root must be an object or list",
+  "status_code": 422
+ },
+ {
+  "name": "json syntax",
+  "extension": ".json",
+  "data": "eyJhIjogMSwNCiAiYiI6IA0geH0=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: Expecting value: line 3 column 2 (char 17)",
+  "status_code": 422
+ },
+ {
+  "name": "json empty",
+  "extension": ".json",
+  "data": "",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: Expecting value: line 1 column 1 (char 0)",
+  "status_code": 422
+ },
+ {
+  "name": "json bom",
+  "extension": ".json",
+  "data": "77u/e30=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+  "status_code": 422
+ },
+ {
+  "name": "json extra",
+  "extension": ".json",
+  "data": "e33kuK0ge30=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: Extra data: line 1 column 3 (char 2)",
+  "status_code": 422
+ },
+ {
+  "name": "json bad utf-8",
+  "extension": ".json",
+  "data": "eyJhIjogIv8ifQ==",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: 'utf-8' codec can't decode byte 0xff in position 7: invalid start byte",
+  "status_code": 422
+ },
+ {
+  "name": "json truncated utf-8",
+  "extension": ".json",
+  "data": "eyJhIjogIuS4",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: 'utf-8' codec can't decode bytes in position 7-8: unexpected end of data",
+  "status_code": 422
+ },
+ {
+  "name": "json surrogate utf-8",
+  "extension": ".json",
+  "data": "Iu2ggCI=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: 'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte",
+  "status_code": 422
+ },
+ {
+  "name": "json bad continuation",
+  "extension": ".json",
+  "data": "IuS4eCI=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: 'utf-8' codec can't decode bytes in position 1-2: invalid continuation byte",
+  "status_code": 422
+ },
+ {
+  "name": "json overlong",
+  "extension": ".json",
+  "data": "IsCAIg==",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: 'utf-8' codec can't decode byte 0xc0 in position 1: invalid start byte",
+  "status_code": 422
+ },
+ {
+  "name": "json high code point",
+  "extension": ".json",
+  "data": "IvSQgIAi",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: 'utf-8' codec can't decode byte 0xf4 in position 1: invalid continuation byte",
+  "status_code": 422
+ },
+ {
+  "name": "json short four bytes",
+  "extension": ".json",
+  "data": "IvCfmA==",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse JSON data: 'utf-8' codec can't decode bytes in position 1-3: unexpected end of data",
+  "status_code": 422
+ },
+ {
+  "name": "msgpack flat",
+  "extension": ".msgpack",
+  "data": "kYKmcmVjaXBllQAAAAAAo3JnYpMBAgM=",
+  "value": null
+ },
+ {
+  "name": "msgpack keyed",
+  "extension": ".msgpack",
+  "data": "gqpjb2xvcl9tb2RlrjQtQ29sb3IgKFJZQlcpp2VudHJpZXORgqZyZWNpcGWVpVdoaXRlpVdoaXRlpVdoaXRlpVdoaXRlpVdoaXRlo3JnYpPM/8z/zP8=",
+  "value": null
+ },
+ {
+  "name": "msgpack no color",
+  "extension": ".msgpack",
+  "data": "kYGmcmVjaXBllQAAAAAA",
+  "error": "LutRegistryPackageError",
+  "message": "msgpack LUT contains no valid rgb or lab entries",
+  "status_code": 422
+ },
+ {
+  "name": "msgpack scalar",
+  "extension": ".msgpack",
+  "data": "pHRleHQ=",
+  "error": "LutRegistryPackageError",
+  "message": "msgpack LUT root must be an object or list",
+  "status_code": 422
+ },
+ {
+  "name": "msgpack truncated",
+  "extension": ".msgpack",
+  "data": "kwE=",
+  "error": "LutRegistryPackageError",
+  "message": "unable to parse msgpack data: 3 exceeds max_array_len(2)",
+  "status_code": 422
+ },
+ {
+  "name": "msgpack package without usable modes",
+  "extension": ".msgpack",
+  "data": "gaVtb2Rlc5GFrm51bV9jYW5kaWRhdGVzAqxjb2xvcl9sYXllcnMFr2xheWVyX2hlaWdodF9tbcs/tHrhR64Ue6hwcmVkX2xhYsQAsWNhbmRpZGF0ZV9yZWNpcGVzxAA=",
+  "error": "LutRegistryPackageError",
+  "message": "model package contains no usable runtime modes: Model package contains no usable runtime modes",
+  "status_code": 422
+ },
+ {
+  "name": "msgpack model package",
+  "extension": ".msgpack",
+  "data": "gaVtb2Rlc5GFrm51bV9jYW5kaWRhdGVzAaxjb2xvcl9sYXllcnMFr2xheWVyX2hlaWdodF9tbcs/tHrhR64Ue6hwcmVkX2xhYsQMAABIQgAAAAAAAAAAsWNhbmRpZGF0ZV9yZWNpcGVzxAUAAAAAAA==",
+  "value": null
+ },
+ {
+  "name": "unknown extension",
+  "extension": ".txt",
+  "data": "",
+  "error": "LutRegistryPackageError",
+  "message": "unsupported LUT extension: .txt",
+  "status_code": 422
+ }
+]

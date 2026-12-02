@@ -1,0 +1,1138 @@
+{
+ "stores": [
+  [
+   {
+    "text": "{}",
+    "now": {
+     "value": "{\"body\": {}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.124000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": {}, \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.124000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": {}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.124000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "[]",
+    "now": {
+     "value": "{\"body\": [], \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.125000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": [], \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.125000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": [], \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.125000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "[1.0, 1]",
+    "now": {
+     "value": "{\"body\": [1.0, 1], \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.126000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": [1.0, 1], \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.126000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": [1.0, 1], \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.126000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "5",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "null"
+    },
+    "other": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "null",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "null"
+    },
+    "other": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "\"x\"",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "null"
+    },
+    "other": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "x",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "null"
+    },
+    "other": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "null"
+    },
+    "other": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "{\"a\":NaN}",
+    "now": {
+     "error": "ValueError",
+     "message": "Out of range float values are not JSON compliant: nan"
+    },
+    "offline": {
+     "error": "ValueError",
+     "message": "Out of range float values are not JSON compliant: nan"
+    },
+    "reopened": {
+     "error": "ValueError",
+     "message": "Out of range float values are not JSON compliant: nan"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "{\"a\":\"\\ud800\"}",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "null"
+    },
+    "other": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "{\"a\":1}",
+    "now": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.134000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.134000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.134000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "text": "x",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.134000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "{\"a\":1}",
+    "now": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.136000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.136000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.136000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "text": "5",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.136000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "{\"a\":1}",
+    "now": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.138000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.138000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.138000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "text": "{\"a\":2}",
+    "now": {
+     "value": "{\"body\": {\"a\": 2}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.139000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": {\"a\": 2}, \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.139000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 2}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.139000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "{\"a\":1}",
+    "now": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.140000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.140000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.140000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "text": "{\"a\":\"\\ud800\"}",
+    "now": {
+     "value": "null"
+    },
+    "offline": {
+     "value": "null"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 1}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.140000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  [
+   {
+    "text": "{\"a\": 1.0, \"a\": 2.0}",
+    "now": {
+     "value": "{\"body\": {\"a\": 2.0}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.142000+00:00\"}"
+    },
+    "offline": {
+     "value": "{\"body\": {\"a\": 2.0}, \"cached\": true, \"fetched_at\": \"2026-12-01T08:30:00.142000+00:00\"}"
+    },
+    "reopened": {
+     "value": "{\"body\": {\"a\": 2.0}, \"cached\": false, \"fetched_at\": \"2026-12-01T08:30:00.142000+00:00\"}"
+    },
+    "other": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ]
+ ],
+ "prune": [
+  {
+   "dir": "",
+   "put": "/0.json",
+   "left": [
+    "/0.json",
+    "/1.json",
+    "/2.json",
+    "/3.json",
+    "/4.json",
+    "/5.json",
+    "/6.json",
+    "/7.json",
+    "/8.json",
+    "/9.json",
+    "/10.json",
+    "/11.json",
+    "/12.json",
+    "/13.json",
+    "/14.json",
+    "/15.json",
+    "/16.json",
+    "/17.json",
+    "/18.json",
+    "/19.json",
+    "/20.json",
+    "/21.json",
+    "/22.json",
+    "/23.json",
+    "/24.json",
+    "/25.json",
+    "/26.json",
+    "/27.json",
+    "/28.json",
+    "/29.json",
+    "/30.json",
+    "/31.json"
+   ]
+  },
+  {
+   "dir": "",
+   "put": "/32.json",
+   "left": [
+    "/0.json",
+    "/2.json",
+    "/3.json",
+    "/4.json",
+    "/5.json",
+    "/6.json",
+    "/7.json",
+    "/8.json",
+    "/9.json",
+    "/10.json",
+    "/11.json",
+    "/12.json",
+    "/13.json",
+    "/14.json",
+    "/15.json",
+    "/16.json",
+    "/17.json",
+    "/18.json",
+    "/19.json",
+    "/20.json",
+    "/21.json",
+    "/22.json",
+    "/23.json",
+    "/24.json",
+    "/25.json",
+    "/26.json",
+    "/27.json",
+    "/28.json",
+    "/29.json",
+    "/30.json",
+    "/31.json",
+    "/32.json"
+   ]
+  },
+  {
+   "dir": "",
+   "put": "/33.json",
+   "left": [
+    "/0.json",
+    "/3.json",
+    "/4.json",
+    "/5.json",
+    "/6.json",
+    "/7.json",
+    "/8.json",
+    "/9.json",
+    "/10.json",
+    "/11.json",
+    "/12.json",
+    "/13.json",
+    "/14.json",
+    "/15.json",
+    "/16.json",
+    "/17.json",
+    "/18.json",
+    "/19.json",
+    "/20.json",
+    "/21.json",
+    "/22.json",
+    "/23.json",
+    "/24.json",
+    "/25.json",
+    "/26.json",
+    "/27.json",
+    "/28.json",
+    "/29.json",
+    "/30.json",
+    "/31.json",
+    "/32.json",
+    "/33.json"
+   ]
+  },
+  {
+   "dir": "public-previews",
+   "put": null,
+   "left": [
+    "/0.json",
+    "/1.json",
+    "/2.json"
+   ]
+  }
+ ],
+ "recent": [
+  {
+   "payload": {},
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {},
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {},
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {},
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": null
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": null
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": null
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": null
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": 5
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": 5
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": 5
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": 5
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": 1.5
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": 1.5
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": 1.5
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": 1.5
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": []
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": []
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": []
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": []
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": ""
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": ""
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": ""
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": ""
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "x"
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "x"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "x"
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "x"
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:30:00.123000+00:00"
+   },
+   "max_age": 10,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:30:00.123000+00:00"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:30:00.123000+00:00"
+   },
+   "max_age": 10.5,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:30:00.123000+00:00"
+   },
+   "max_age": 1000000000,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:30:00.123001+00:00"
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:30:00.123001+00:00"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:30:00.123001+00:00"
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:30:00.123001+00:00"
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.123000+00:00"
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.123000+00:00"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.123000+00:00"
+   },
+   "max_age": 10.5,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.123000+00:00"
+   },
+   "max_age": 1000000000,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.122999+00:00"
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.122999+00:00"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.122999+00:00"
+   },
+   "max_age": 10.5,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.122999+00:00"
+   },
+   "max_age": 1000000000,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.123001+00:00"
+   },
+   "max_age": 10,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.123001+00:00"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.123001+00:00"
+   },
+   "max_age": 10.5,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:50.123001+00:00"
+   },
+   "max_age": 1000000000,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55"
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55"
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55"
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01"
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01"
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01"
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55Z"
+   },
+   "max_age": 10,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55Z"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55Z"
+   },
+   "max_age": 10.5,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55Z"
+   },
+   "max_age": 1000000000,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T16:29:55+08:00"
+   },
+   "max_age": 10,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T16:29:55+08:00"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T16:29:55+08:00"
+   },
+   "max_age": 10.5,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T16:29:55+08:00"
+   },
+   "max_age": 1000000000,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55+00:00"
+   },
+   "max_age": 10,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55+00:00"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55+00:00"
+   },
+   "max_age": 10.5,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-12-01T08:29:55+00:00"
+   },
+   "max_age": 1000000000,
+   "value": true
+  },
+  {
+   "payload": {
+    "fetched_at": "Tue, 01 Dec 2026 08:29:55 GMT"
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "Tue, 01 Dec 2026 08:29:55 GMT"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "Tue, 01 Dec 2026 08:29:55 GMT"
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "Tue, 01 Dec 2026 08:29:55 GMT"
+   },
+   "max_age": 1000000000,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-02-30T08:29:55+00:00"
+   },
+   "max_age": 10,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-02-30T08:29:55+00:00"
+   },
+   "max_age": 0,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-02-30T08:29:55+00:00"
+   },
+   "max_age": 10.5,
+   "value": false
+  },
+  {
+   "payload": {
+    "fetched_at": "2026-02-30T08:29:55+00:00"
+   },
+   "max_age": 1000000000,
+   "value": false
+  }
+ ],
+ "scopes": {
+  "args": [
+   [
+    "",
+    [],
+    null
+   ],
+   [
+    "",
+    [],
+    ""
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [],
+    null
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [
+     "official"
+    ],
+    null
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [
+     "official"
+    ],
+    ""
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [
+     "official"
+    ],
+    "token"
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [
+     "official",
+     "community"
+    ],
+    null
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [
+     "community",
+     "official"
+    ],
+    null
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [
+     "official",
+     "official"
+    ],
+    null
+   ],
+   [
+    "https://mirror.test/public/v1/",
+    [
+     "official"
+    ],
+    null
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [
+     "中",
+     "😀",
+     "ﬁ"
+    ],
+    null
+   ],
+   [
+    "https://mirror.test/public/v1",
+    [
+     "ﬁ",
+     "😀",
+     "中"
+    ],
+    null
+   ]
+  ],
+  "same_as": [
+   0,
+   0,
+   2,
+   3,
+   3,
+   5,
+   6,
+   6,
+   8,
+   9,
+   10,
+   10
+  ]
+ },
+ "access_denied": {
+  "message": "Registry catalog request failed with status 403",
+  "status_code": 403,
+  "runtime_error": true
+ }
+}

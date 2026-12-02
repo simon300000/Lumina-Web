@@ -80,3 +80,11 @@ test.each(reference.materials.map((c: any) => [c.name, c]) as [string, any][])("
   expect(types).toEqual(decode(c.result));
   expect([...types.keys()]).toEqual([...decode(c.result).keys()]);
 });
+
+// Read from the upstream code (getattr(metadata, ..., None) or {}): None has no palette and no source kind.
+test("material types without metadata", () => {
+  for (const metadata of [null, undefined]) {
+    expect(pcu.buildLutMaterialTypes(metadata, ["White", "Red"]))
+      .toEqual(new Map([["White", "PLA Basic"], ["Red", "PLA Basic"]]));
+  }
+});
