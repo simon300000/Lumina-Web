@@ -16,12 +16,14 @@ replaced by "<omitted>".
 
 3MF: a summary of the file: the sorted zip entries, every object of every .model part (id, type, name, number of
 vertices and triangles, bounding box, volume, and its components), the objects and parts of
-Metadata/model_settings.config (their metadata), and some values of Metadata/project_settings.config.
+Metadata/model_settings.config (their metadata, with the time in generated file names replaced by
+<timestamp>), and some values of Metadata/project_settings.config.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -72,6 +74,20 @@ def preview_case(name: str) -> dict:
     return result
 
 
+def local(tag: str) -> str:
+    return tag.split("}")[-1]
+
+
+def children(element, name: str):
+    """Element.iter() has no namespace wildcard: match the local tag name."""
+    return [e for e in element.iter() if local(e.tag) == name]
+
+
+def no_timestamp(value):
+    """Generated file names carry the time of the run: _YYYYMMDD_HHMMSS becomes _<timestamp>."""
+    return re.sub(r"_\d{8}_\d{6}", "_<timestamp>", value) if isinstance(value, str) else value
+
+
 def mesh_summary(mesh) -> dict:
     vertices = mesh.find("{*}vertices")
     triangles = mesh.find("{*}triangles")
@@ -98,13 +114,13 @@ def summarise_3mf(path: str) -> dict:
                 continue
             root = ET.fromstring(archive.read(name))
             objects = []
-            for obj in root.iter("{*}object"):
+            for obj in children(root, "object"):
                 mesh = obj.find("{*}mesh")
-                components = [dict(c.attrib) for c in obj.iter("{*}component")]
+                components = [dict(c.attrib) for c in children(obj, "component")]
                 objects.append({"id": obj.get("id"), "type": obj.get("type"), "name": obj.get("name"),
                                 "mesh": mesh_summary(mesh) if mesh is not None else None,
                                 "components": [{k.split("}")[-1]: v for k, v in c.items()} for c in components]})
-            build = [{k.split("}")[-1]: v for k, v in item.attrib.items()} for item in root.iter("{*}item")]
+            build = [{k.split("}")[-1]: v for k, v in item.attrib.items()} for item in children(root, "item")]
             models[name] = {"objects": objects, "build": build}
         settings = None
         if "Metadata/model_settings.config" in names:
@@ -113,9 +129,9 @@ def summarise_3mf(path: str) -> dict:
             for obj in root.iter("object"):
                 settings.append({
                     "id": obj.get("id"),
-                    "metadata": [[m.get("key"), m.get("value")] for m in obj.findall("metadata")],
+                    "metadata": [[m.get("key"), no_timestamp(m.get("value"))] for m in obj.findall("metadata")],
                     "parts": [{"id": p.get("id"), "subtype": p.get("subtype"),
-                               "metadata": [[m.get("key"), m.get("value")] for m in p.findall("metadata")]}
+                               "metadata": [[m.get("key"), no_timestamp(m.get("value"))] for m in p.findall("metadata")]}
                               for p in obj.findall("part")],
                 })
         project = None
@@ -163,6 +179,9 @@ def main() -> None:
     save_json(OUT / "cases.json", data)
     save_npz(OUT / "arrays.npz", **arrays)
     text = (OUT / "cases.json").read_text()
+    for case in data["generate"]:
+        models = (case.get("threemf") or {}).get("models") or {}
+        assert any(model["objects"] for model in models.values()), f"no 3MF objects recorded: {case['name']}"
     for marker in ("/Users/", "/private/", "/var/folders/", str(DATA), os.uname().nodename):
         assert marker not in text, f"local path or host name in the reference: {marker}"
     write_manifest(OUT, source="SVG and LUT files of tests/fixtures/common (synthetic)", license="AGPL-3.0-only")
