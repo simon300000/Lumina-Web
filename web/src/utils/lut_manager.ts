@@ -17,7 +17,7 @@ import {
   type NativeReferenceContext, SOURCE_KIND_COLORD_DB, SOURCE_KIND_PACKAGE, SOURCE_KIND_STAGE_MODEL,
   buildModelPackageRuntimePayload, buildRecipeRuntimePayload, deriveColorModeFromPaletteEntries,
   discoverNativeReferenceContext, looksLikeReferenceColordb, looksLikeReferenceRecipeSet, looksLikeReferenceStageModel,
-  normalizeChannelKey, parseModelPackageFile, parseModelPackagePayload, readModelPackage, readNativeFile,
+  nativeOpenCV, normalizeChannelKey, parseModelPackageFile, parseModelPackagePayload, readModelPackage, readNativeFile,
   resolveRelativePath,
   splitChannelKey, standardLabToRgbUint8,
 } from "../core/native_reference";
@@ -31,7 +31,6 @@ import {
 } from "../lib/py_builtins";
 import { clampRgb, labToSrgb } from "../lib/color_diff";
 import { compareCodePoints, pyFloat } from "../lib/python_json";
-import { type OpenCV, loadOpenCV } from "../wasm/opencv";
 
 const log = getLogger("utils.lut_manager");
 
@@ -52,13 +51,6 @@ export interface LoadedLut {
 }
 
 let presetCache: { at: number; value: Map<string, string> } | null = null;
-let openCv: Promise<OpenCV> | null = null;
-
-/** One OpenCV instance per Worker, loaded the first time a LUT needs it. */
-function getOpenCV(): Promise<OpenCV> {
-  openCv ??= loadOpenCV();
-  return openCv;
-}
 
 function notConnected(what: string, path: string): Error {
   // A plain Error, so that no handler of upstream's errors takes it for a damaged file.
@@ -1062,7 +1054,7 @@ export class LUTManager {
   private static async standardLabRows(rows: unknown[]): Promise<NpyArray> {
     if (rows.length === 0) return emptyRgb();
     const { data, shape } = asFloat32Rows(rows);
-    const rgb = standardLabToRgbUint8(await getOpenCV(), data);
+    const rgb = standardLabToRgbUint8(await nativeOpenCV(), data);
     return { dtype: "uint8", shape: [shape[0]!, 3], data: rgb };
   }
 }

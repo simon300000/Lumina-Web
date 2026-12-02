@@ -13,7 +13,7 @@ import { mean } from "../lib/np_reduce";
 import { formatFixed, pyBool, pyInt, pyIterate, pyLower, pySplit, pyStr, pyStrip, pyTypeName } from "../lib/py_builtins";
 import { PyFloat, pyFloat } from "../lib/python_json";
 import {
-  COLOR_BGR2Lab, COLOR_BGR2RGB, COLOR_Lab2BGR, COLOR_RGB2BGR, type OpenCV,
+  COLOR_BGR2Lab, COLOR_BGR2RGB, COLOR_Lab2BGR, COLOR_RGB2BGR, type OpenCV, loadOpenCV,
 } from "../wasm/opencv";
 import { type LutDict, dictGet, isDict, lutJsonLoads, lutMsgpackLoads, toPyFloat, toPyInt } from "./lut_payload";
 
@@ -467,6 +467,14 @@ export function standardLabToRgbUint8(cv: OpenCV, labArray: ArrayLike<number>): 
     lab[i + 2] = clip(Math.fround(lab[i + 2]! + 128));
   }
   return opencvLabToRgbUint8(cv, lab);
+}
+
+let openCv: Promise<OpenCV> | null = null;
+
+/** One OpenCV instance per Worker for LUT colour conversions, loaded the first time it is needed. */
+export function nativeOpenCV(): Promise<OpenCV> {
+  openCv ??= loadOpenCV();
+  return openCv;
 }
 
 // ---- files ----
