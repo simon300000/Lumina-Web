@@ -7,14 +7,16 @@
 // `scene.export(path, file_type="glb", buffer_postprocessor=...)`.
 //
 // Only what those meshes use is ported: triangle meshes with face colours (written as averaged
-// vertex colours, COLOR_0) or a PBRMaterial with a name and base colour, identity node transforms,
+// vertex colours, COLOR_0) or a PBRMaterial with a name and base colour, a SimpleMaterial with an image
+// (the bed mesh: a PNG base colour texture, a roughness and UV coordinates), identity node transforms,
 // and mesh and scene metadata as `extras`. Not ported: vertex normals (trimesh writes them only when a
-// mesh has cached normals, which these meshes do not have), UV coordinates and textures, units,
+// mesh has cached normals, which these meshes do not have), other textures, JPEG re-use, units,
 // cameras, paths, point clouds, Draco and WebP.
 
 import { ValueError } from "../engine/errors.ts";
 import { PyFloat, pyJsonDumps, pyJsonLoads } from "./python_json.ts";
-import { ColorVisuals, type PBRMaterial, type Scene, TextureVisuals, type Trimesh } from "./trimesh.ts";
+import { encodePng } from "./pillow_png.ts";
+import { ColorVisuals, type PBRMaterial, type Scene, SimpleMaterial, TextureVisuals, type Trimesh } from "./trimesh.ts";
 
 /**
  * trimesh's `buffer_items`: the binary blocks in order, each padded to four bytes. Keys only
@@ -78,6 +80,12 @@ class GltfBuilder {
   /** The unpadded bytes of each block, to tell blocks with the same hash apart. */
   private readonly unpadded = new Map<string, Uint8Array>();
   readonly accessors = new Map<string, GltfAccessor>();
+
+  /** `_buffer_append`: the index of the block with these bytes, adding it when it is new. */
+  bufferAppend(data: Uint8Array): number {
+    const key = this.bufferKey(data);
+    return [...this.bufferItems.keys()].indexOf(key);
+  }
 
   /** The key of a block with these bytes, adding it when it is new. */
   private bufferKey(data: Uint8Array): string {
@@ -168,28 +176,47 @@ interface GltfMesh {
   primitives: GltfPrimitive[];
 }
 
-/** `_append_material` for a PBRMaterial with a name and base colour. */
-function appendMaterial(material: PBRMaterial, materials: unknown[], hashes: Map<string, number>): number {
-  const hashed = material.key;
+/**
+ * `_append_material` for a PBRMaterial with a name, base colour, roughness and base colour texture, or a
+ * SimpleMaterial (`to_pbr`). A texture is written as PNG (`_append_image`; the images here have no format).
+ */
+function appendMaterial(
+  source: PBRMaterial | SimpleMaterial,
+  tree: { materials: unknown[]; images: unknown[]; textures: unknown[] },
+  builder: GltfBuilder,
+  hashes: Map<string, number>,
+): number {
+  const material = source instanceof SimpleMaterial ? source.toPbr() : source;
+  const hashed = source instanceof SimpleMaterial ? `simple:${material.key}` : material.key;
   const known = hashes.get(hashed);
   if (known !== undefined) return known;
   const result: Record<string, unknown> = { pbrMetallicRoughness: {} };
   const pbr = result.pbrMetallicRoughness as Record<string, unknown>;
+  // The keys of pbrMetallicRoughness in trimesh's order: baseColorTexture, baseColorFactor, roughnessFactor.
+  let texture: Record<string, number> | undefined;
+  if (material.baseColorTexture !== null) {
+    const bufferView = builder.bufferAppend(encodePng(material.baseColorTexture));
+    tree.images.push({ bufferView, mimeType: "image/png" });
+    texture = { index: tree.textures.length };
+    tree.textures.push({ source: tree.images.length - 1 });
+  }
+  if (texture !== undefined) pbr.baseColorTexture = texture;
   if (material.baseColorFactor !== null) {
     pbr.baseColorFactor = Array.from(material.baseColorFactor, (value) => new PyFloat(value / 255));
   }
+  if (material.roughnessFactor !== null) pbr.roughnessFactor = new PyFloat(material.roughnessFactor);
   if (material.name !== null) result.name = material.name;
   if (material.doubleSided !== null) result.doubleSided = material.doubleSided;
   if (Object.keys(pbr).length === 0) delete result.pbrMetallicRoughness;
-  materials.push(result);
-  hashes.set(hashed, materials.length - 1);
-  return materials.length - 1;
+  tree.materials.push(result);
+  hashes.set(hashed, tree.materials.length - 1);
+  return tree.materials.length - 1;
 }
 
 function appendMesh(
   mesh: Trimesh,
   name: string,
-  tree: { meshes: GltfMesh[]; materials: unknown[] },
+  tree: { meshes: GltfMesh[]; materials: unknown[]; images: unknown[]; textures: unknown[] },
   builder: GltfBuilder,
   materialHashes: Map<string, number>,
 ): void {
@@ -214,7 +241,19 @@ function appendMesh(
       { componentType: 5121, normalized: true, type: "VEC4", byteOffset: 0 }, visual.vertexColors, 4, false);
   }
   if (visual instanceof TextureVisuals) {
-    primitive.material = appendMaterial(visual.material, tree.materials, materialHashes);
+    const material = appendMaterial(visual.material, tree, builder, materialHashes);
+    const { uv } = visual;
+    if (uv !== null && uv.length === mesh.vertices.length / 3 * 2) {
+      // Y reversed for glTF.
+      const flipped = new Float32Array(uv.length);
+      for (let index = 0; index < uv.length; index += 2) {
+        flipped[index] = uv[index]!;
+        flipped[index + 1] = 1.0 - uv[index + 1]!;
+      }
+      primitive.attributes.TEXCOORD_0 = builder.dataAppend(
+        { componentType: 5126, type: "VEC2", byteOffset: 0 }, flipped, 2, true);
+    }
+    primitive.material = material;
   }
   tree.meshes.push(current);
 }
@@ -224,14 +263,16 @@ function createGltfStructure(scene: Scene, options: ExportGlbOptions): [GltfTree
   const builder = new GltfBuilder();
   const meshes: GltfMesh[] = [];
   const materials: unknown[] = [];
+  const images: unknown[] = [];
+  const textures: unknown[] = [];
   const tree: GltfTree = {
     scene: 0,
     scenes: [{}],
     asset: { version: "2.0", generator: "https://github.com/mikedh/trimesh" },
     accessors: builder.accessors,
     meshes,
-    images: [],
-    textures: [],
+    images,
+    textures,
     materials,
   };
   if (Object.keys(scene.metadata).length > 0) {
@@ -249,7 +290,7 @@ function createGltfStructure(scene: Scene, options: ExportGlbOptions): [GltfTree
   const meshIndex = new Map<string, number>();
   for (const [name, geometry] of scene.geometry) {
     const before = meshes.length;
-    appendMesh(geometry, name, { meshes, materials }, builder, materialHashes);
+    appendMesh(geometry, name, { meshes, materials, images, textures }, builder, materialHashes);
     if (meshes.length !== before) meshIndex.set(name, meshes.length - 1);
   }
 

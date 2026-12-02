@@ -5,12 +5,14 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { E2E_DIST, NEXT_DIST, PRODUCTION_DIST, REPO_DIR } from "./fixtures";
 
+const NO_REFRESH = { VITE_LUMINA_MATERIAL_SYNC_STARTUP_REFRESH: "0", VITE_LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S: "0" };
+
 function build(outDir: string, e2e: "0" | "1", version: "1" | "2"): void {
   execFileSync("pnpm", ["build"], {
     cwd: join(REPO_DIR, "web"),
     // A page refreshes the public catalogs when it starts, but tests may only use servers of this machine.
     // The registry tests start the refresh themselves.
-    env: { ...process.env, VITE_LUMINA_MATERIAL_SYNC_STARTUP_REFRESH: "0", VITE_LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S: "0", LUMINA_E2E: e2e, LUMINA_E2E_VERSION: version, LUMINA_OUT_DIR: outDir },
+    env: { ...process.env, ...NO_REFRESH, LUMINA_E2E: e2e, LUMINA_E2E_VERSION: version, LUMINA_OUT_DIR: outDir },
     stdio: ["ignore", "ignore", "inherit"],
   });
 }
@@ -36,7 +38,8 @@ export default async function setup(): Promise<() => Promise<void>> {
     ["node_modules/vite/bin/vite.js", "--config", join(REPO_DIR, "web/vite.config.ts")],
     {
       cwd: join(REPO_DIR, "upstream/frontend"),
-      env: { ...process.env, LUMINA_E2E: "1", PORT: String(port) },
+      // Same as the builds: the development server must not refresh the public catalogs by itself.
+      env: { ...process.env, ...NO_REFRESH, LUMINA_E2E: "1", PORT: String(port) },
       stdio: ["ignore", "ignore", "inherit"],
     },
   );
