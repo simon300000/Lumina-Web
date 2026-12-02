@@ -7,8 +7,8 @@
 // masks are ImageArrays (a mask is a Uint8Array of 0 and 1) and material matrices are { dtype, shape, data }.
 // Not ported yet (they throw NotPortedError): the
 // material archive (material_source == "material_archive", which needs material_cache,
-// material_lut_provider, material_lut_synthesis and material_dynamic_*), SVG input (svg_rasterizer), and the
-// replay of replacement_regions (_resolve_replayed_color_replacement_jobs of s03_color_replacement).
+// material_lut_provider, material_lut_synthesis and material_dynamic_*), SVG input (svg_rasterizer), and
+// replacement records with a source_scope (color_replay_scope, see s03_color_replacement).
 // Predictive matching (model packages) fails inside LuminaImageProcessor until it is ported there.
 
 import { getLogger } from "../../api/structured_logging";
@@ -19,6 +19,7 @@ import { LuminaImageProcessor, type ModelingMode } from "../image_processing";
 import { NotPortedError } from "./not_ported";
 import type { ImageArray } from "../../lib/types";
 import { setDefault, setItem, toImage } from "./pipeline_context";
+import { applyLutColorReplacements, resolveReplayedColorReplacementJobs } from "./s03_color_replacement";
 
 const log = getLogger("core.pipeline.p03_core_processing");
 
@@ -122,7 +123,7 @@ export async function run<T extends Record<string, any>>(ctx: T, deps: P03Depend
     if (!images.has(value)) images.set(value, toImage(value));
     return images.get(value)!;
   };
-  const matchedRgb = image(result.matched_rgb);
+  let matchedRgb = image(result.matched_rgb);
   const materialMatrix = result.material_matrix;
   const maskSolid = image(result.mask_solid);
   const [targetW, targetH] = result.dimensions;
@@ -137,19 +138,27 @@ export async function run<T extends Record<string, any>>(ctx: T, deps: P03Depend
     : null;
 
   // The pristine arrays are the same arrays unless replacements are replayed (np.asarray does not copy).
-  if (pyBool(pyGet(ctx, "replacement_regions")) && quantizedImage !== null) {
-    throw new NotPortedError(
-      "P03 with replacement_regions is not ported yet: it needs _resolve_replayed_color_replacement_jobs " +
-        "of s03_color_replacement",
+  // Then they are copies, and only portable whole-image mappings are replayed into the current preview.
+  const hasPortableReplacements = pyBool(pyGet(ctx, "replacement_regions")) && quantizedImage !== null;
+  const originalMatchedRgb = hasPortableReplacements ? { ...matchedRgb, data: matchedRgb.data.slice() } : matchedRgb;
+  const originalMaterialMatrix = hasPortableReplacements
+    ? { ...materialMatrix, shape: [...materialMatrix.shape], data: materialMatrix.data.slice() } as typeof materialMatrix
+    : materialMatrix;
+  if (hasPortableReplacements) {
+    const replacements = resolveReplayedColorReplacementJobs(
+      pyGet(ctx, "replacement_regions"), matchedRgb, quantizedImage, maskSolid,
     );
+    if (replacements.length > 0) {
+      matchedRgb = applyLutColorReplacements(processor, matchedRgb, materialMatrix, replacements);
+    }
   }
 
   // ---- Output ----
   setItem(ctx, "matched_rgb", matchedRgb);
   setItem(ctx, "material_matrix", materialMatrix);
-  setItem(ctx, "original_matched_rgb", matchedRgb);
-  setItem(ctx, "height_identity_rgb", matchedRgb);
-  setItem(ctx, "original_material_matrix", materialMatrix);
+  setItem(ctx, "original_matched_rgb", originalMatchedRgb);
+  setItem(ctx, "height_identity_rgb", originalMatchedRgb);
+  setItem(ctx, "original_material_matrix", originalMaterialMatrix);
   setItem(ctx, "mask_solid", maskSolid);
   setItem(ctx, "target_w", targetW);
   setItem(ctx, "target_h", targetH);

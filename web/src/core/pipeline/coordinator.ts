@@ -28,6 +28,7 @@ import { run as runS02 } from "./s02_image_processing";
 import { run as runP01 } from "./p01_preview_validation";
 import { run as runP02 } from "./p02_lut_metadata";
 import { run as runP03 } from "./p03_core_processing";
+import { run as runS03 } from "./s03_color_replacement";
 import { run as runS04 } from "./s04_debug_preview";
 import { run as runS05 } from "./s05_preview_generation";
 import { run as runS10 } from "./s10_color_recipe";
@@ -106,7 +107,7 @@ export const P01: Step = (ctx) => runP01(ctx);
 /** S01 runs on its own, before the check for the vector branch. */
 export const RASTER_STEPS: StepDefinition[] = [
   step("S02", (ctx) => runS02(ctx), 0.05, 0.2),
-  step("S03", notPorted("S03", "edit_projection and color_replay_scope (converterapi)"), 0.2, 0.25),
+  step("S03", (ctx) => runS03(ctx), 0.2, 0.25),
   step("S04", runS04, 0.25, 0.28, true),
   step("S05", s05, 0.28, 0.35),
   step("S06", s06, 0.35, 0.45),
