@@ -11,7 +11,7 @@
 import { getLogger } from "../../api/structured_logging.ts";
 import { BedManager } from "../../config/bed_manager.ts";
 import {
-  AttributeError, ImportError, IndexError, KeyError, MemoryError, ModuleNotFoundError, OSError, PyTypeError,
+  AttributeError, EOFError, ImportError, IndexError, KeyError, MemoryError, ModuleNotFoundError, OSError, PyTypeError,
   RuntimeError, ValueError,
 } from "../../engine/errors.ts";
 import { fileExists, readFileBytes } from "../../engine/storage.ts";
@@ -47,6 +47,8 @@ import {
   VectorNotPortedError, VectorProcessor, lutMatcher, peekParseClipCacheEntry, vectorParseClipCacheKey,
 } from "../vector_engine/processor.ts";
 import { buildPreviewCache } from "../vector_engine/preview_cache.ts";
+import { applyRecipeOverridesToAnalysis } from "../vector_engine/recipe_overrides.ts";
+import { loadRecipeOverrideMasks } from "../recipe_override_masks.ts";
 import { type Bounds as Bounds3, Scene, Trimesh } from "../../lib/trimesh.ts";
 import { applyTransform } from "../../lib/trimesh_ops.ts";
 import { type Geometry, scale as scaleGeometry } from "../../wasm/geos.ts";
@@ -717,8 +719,40 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
     if (truthy(ctx.matched_rgb_path) && truthy(ctx.mask_solid_path) && editProjectionMode !== "recipe_masks") {
       throw new VectorNotPortedError("apply_matched_rgb_overrides_to_analysis (region edits) is not ported yet");
     }
+    // 1a. Per-region recipe overrides (custom recipe dialog and appended layers) before meshing.
     if (truthy(recipeOverrides) && truthy(ctx.recipe_override_masks_path)) {
-      throw new VectorNotPortedError("apply_recipe_overrides_to_analysis (recipe edits) is not ported yet");
+      const recipeOverrideStarted = performance.now();
+      let regionMasks: Map<string, NpyArray> | null = null;
+      try {
+        regionMasks = loadRecipeOverrideMasks(await readFileBytes(String(ctx.recipe_override_masks_path)));
+      } catch (error) {
+        if (!(error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError
+          || error instanceof EOFError)) throw error;
+        log.warning("Failed to load vector recipe override masks", {
+          event: "vector_recipe_overrides_load_failed", error_type: (error as Error).name,
+          error_message: (error as Error).message, path: String(ctx.recipe_override_masks_path),
+        });
+      }
+      if (regionMasks !== null && regionMasks.size > 0) {
+        // Material archives have no LUT metadata: the base channel comes from S01's material_base_channel_idx.
+        const lutMetadata = ctx.lut_metadata ?? null;
+        const baseChannelIdx = lutMetadata !== null
+          ? Math.trunc(Number((lutMetadata as Record<string, unknown>).base_channel_idx ?? 0) || 0)
+          : Math.trunc(Number(ctx.material_base_channel_idx ?? 0) || 0);
+        try {
+          applyRecipeOverridesToAnalysis(cv, analysis, {
+            recipeOverrides, regionMasks, targetLayers: ctx.color_layers ?? null, baseChannelIdx,
+            lutRgb: processor.img_processor.lut_rgb, pixelsPerMm: 10.0, sourceGridShape: editProjectionSourceShape,
+          });
+        } catch (error) {
+          if (!isCoordinatorHandledError(error)) throw error;
+          log.warning("Vector recipe override application failed", {
+            event: "vector_recipe_overrides_apply_failed", error_type: (error as Error).name,
+            error_message: (error as Error).message, region_count: regionMasks.size, override_count: recipeOverrides.length,
+          });
+        }
+      }
+      vectorTiming.recipe_override_s = (performance.now() - recipeOverrideStarted) / 1000;
     }
     analysis = prepareVectorFreeColors(analysis, ctx.free_color_set);
 
