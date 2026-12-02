@@ -13,6 +13,8 @@ import type { Polygon } from "../wasm/geos.ts";
 import { ValueError } from "../engine/errors.ts";
 import { det3 } from "./det3.ts";
 import { mean } from "./np_reduce.ts";
+import { connectedComponents } from "./csgraph.ts";
+import { argsort } from "./np_sort.ts";
 import { type FaceArray, Trimesh } from "./trimesh.ts";
 
 /**
@@ -338,4 +340,155 @@ export function extrudeTriangulation(flat: Float64Array, faces: Uint32Array, hei
     allFaces.set([3, 1, 2, 2, 1, 0].map((corner) => base + corner), 2 * faces.length + 6 * index);
   });
   return new Trimesh(vertices, allFaces);
+}
+
+/** `util.TOL_ZERO`. */
+const TOL_ZERO = 1e-15 * 100;
+
+/**
+ * `Trimesh.face_normals` computed from the triangles (`triangles.normals`): the unit cross product of the
+ * edges `b - a` and `c - b`, or zeros for a face whose cross product is not longer than `TOL_ZERO`.
+ */
+export function faceNormals(mesh: Trimesh): Float64Array {
+  const out = new Float64Array(mesh.faces.length);
+  let face = 0;
+  forEachFaceCross(mesh, (x, y, z) => {
+    // np.sqrt(np.dot(vectors * vectors, [1.0] * 3)), then vectors * norm ** -1.
+    const norm = Math.sqrt(x * x + y * y + z * z);
+    if (norm > TOL_ZERO) {
+      const inverse = 1 / norm;
+      out[3 * face] = x * inverse;
+      out[3 * face + 1] = y * inverse;
+      out[3 * face + 2] = z * inverse;
+    }
+    face += 1;
+  });
+  return out;
+}
+
+/**
+ * `Trimesh.face_adjacency`: pairs `[low, high]` of faces that share an edge used by exactly two faces
+ * (a face is not paired with itself). The pairs are in the order of the shared edges.
+ */
+export function faceAdjacency(mesh: Trimesh): Int32Array {
+  const { faces } = mesh;
+  const pairs: number[] = [];
+  if (faces.length === 0) return new Int32Array(0);
+  const edges = sortFaceEdges(faces, mesh.vertexCount);
+  forEachEdgeGroup(edges, (start, end) => {
+    if (end - start !== 2) return;
+    const a = Math.floor(edges.order[start]! / 3);
+    const b = Math.floor(edges.order[start + 1]! / 3);
+    if (a !== b) pairs.push(Math.min(a, b), Math.max(a, b));
+  });
+  return Int32Array.from(pairs);
+}
+
+/**
+ * The face sets of `graph.split` (scipy engine): connected components of the face adjacency, with at
+ * least `minLength` faces. Components are in the order of their smallest face; the faces of each are in
+ * the order of `labels.argsort()`, as `grouping.group` returns them.
+ */
+export function faceComponents(mesh: Trimesh, minLength: number, adjacency = faceAdjacency(mesh)): Int32Array[] {
+  const count = mesh.faceCount;
+  if (count === 0) return [];
+  if (adjacency.length === 0) {
+    return minLength <= 1 ? Array.from({ length: count }, (_, face) => Int32Array.of(face)) : [];
+  }
+  const first = new Int32Array(adjacency.length / 2);
+  const second = new Int32Array(adjacency.length / 2);
+  for (let index = 0; index < first.length; index += 1) {
+    first[index] = adjacency[2 * index]!;
+    second[index] = adjacency[2 * index + 1]!;
+  }
+  const { labels } = connectedComponents(count, first, second);
+  const order = argsort(labels);
+  const components: Int32Array[] = [];
+  for (let start = 0; start < order.length;) {
+    let end = start + 1;
+    while (end < order.length && labels[order[end]!] === labels[order[start]!]) end += 1;
+    if (end - start >= minLength) components.push(order.slice(start, end));
+    start = end;
+  }
+  return components;
+}
+
+/**
+ * `Trimesh.submesh(components, only_watertight, append=False)` without visuals: each component keeps its
+ * faces in the given order and its vertices in index order. With `onlyWatertight`, components that are
+ * not watertight are left out (the hole repair is not ported: it never runs on a watertight mesh).
+ */
+export function submesh(mesh: Trimesh, components: readonly ArrayLike<number>[], onlyWatertight: boolean): Trimesh[] {
+  const result: Trimesh[] = [];
+  for (const component of components) {
+    const used = new Uint8Array(mesh.vertexCount);
+    for (let index = 0; index < component.length; index += 1) {
+      const face = component[index]!;
+      for (let corner = 0; corner < 3; corner += 1) used[mesh.faces[3 * face + corner]!] = 1;
+    }
+    const inverse = new Uint32Array(mesh.vertexCount);
+    const kept: number[] = [];
+    used.forEach((isUsed, vertex) => {
+      if (!isUsed) return;
+      inverse[vertex] = kept.length;
+      kept.push(vertex);
+    });
+    const vertices = new Float64Array(kept.length * 3);
+    kept.forEach((vertex, index) => vertices.set(mesh.vertices.subarray(3 * vertex, 3 * vertex + 3), 3 * index));
+    const faces = new Uint32Array(component.length * 3);
+    for (let index = 0; index < component.length; index += 1) {
+      for (let corner = 0; corner < 3; corner += 1) {
+        faces[3 * index + corner] = inverse[mesh.faces[3 * component[index]! + corner]!]!;
+      }
+    }
+    const part = new Trimesh(vertices, faces, structuredClone(mesh.metadata));
+    if (onlyWatertight && !checkWatertight(part).isWatertight) continue;
+    result.push(part);
+  }
+  return result;
+}
+
+/** `Trimesh.body_count`: connected groups of vertices (vertices without faces count alone). */
+export function bodyCount(mesh: Trimesh): number {
+  const { faces } = mesh;
+  const first = new Int32Array(faces.length);
+  const second = new Int32Array(faces.length);
+  for (let edge = 0; edge < faces.length; edge += 1) {
+    first[edge] = faces[edge]!;
+    second[edge] = faces[edge % 3 === 2 ? edge - 2 : edge + 1]!;
+  }
+  return connectedComponents(mesh.vertexCount, first, second).count;
+}
+
+/**
+ * `Trimesh.is_volume`: watertight, consistently wound, a finite centre of mass and a positive volume.
+ * The volume and centre come from the surface integrals of `triangles.mass_properties`.
+ */
+export function isVolume(mesh: Trimesh): boolean {
+  const { isWatertight, isWindingConsistent } = checkWatertight(mesh);
+  if (!isWatertight || !isWindingConsistent) return false;
+  const { vertices: v, faces } = mesh;
+  let volume = 0;
+  const moment = [0, 0, 0];
+  for (let i = 0; i < faces.length; i += 3) {
+    const a = faces[i]! * 3;
+    const b = faces[i + 1]! * 3;
+    const c = faces[i + 2]! * 3;
+    const cross = [
+      (v[b + 1]! - v[a + 1]!) * (v[c + 2]! - v[b + 2]!) - (v[b + 2]! - v[a + 2]!) * (v[c + 1]! - v[b + 1]!),
+      (v[b + 2]! - v[a + 2]!) * (v[c]! - v[b]!) - (v[b]! - v[a]!) * (v[c + 2]! - v[b + 2]!),
+      (v[b]! - v[a]!) * (v[c + 1]! - v[b + 1]!) - (v[b + 1]! - v[a + 1]!) * (v[c]! - v[b]!),
+    ];
+    volume += cross[0]! * (v[a]! + v[b]! + v[c]!);
+    for (let axis = 0; axis < 3; axis += 1) {
+      const p = v[a + axis]!;
+      const q = v[b + axis]!;
+      const r = v[c + axis]!;
+      // f2 = x0^2 + x1^2 + x2^2 + x0*x1 + x1*x2 + x0*x2 (subexpression of the integrals).
+      moment[axis]! += cross[axis]! * (p * p + q * q + r * r + p * q + q * r + p * r);
+    }
+  }
+  volume /= 6;
+  const center = moment.map((value) => value / 24 / volume);
+  return center.every(Number.isFinite) && volume > 0.0;
 }

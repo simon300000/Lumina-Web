@@ -409,6 +409,134 @@ router.post("/extract-gradient-card-stage-a", {
 });
 
 
+// ==============================================================================================================
+// Single-stage dataset extraction and Stage A fitting (material-calibration). Without reference/ChromaPrint3D,
+// which the user decided not to port, both end where the standard install ends (HTTP 500 after the input
+// checks); see core/single_stage/processing.ts. The code after that point is not ported.
+// ==============================================================================================================
+import { extractSingleStageDataset, fitStageAFromStageJson } from "../../core/single_stage/processing";
+import { fileExists } from "../../engine/storage";
+import { BadZipFile } from "../../engine/errors";
+
+const FIT_STAGE_A_EXPIRED_STAGE_JSON_DETAIL =
+  "Extracted single-stage dataset has expired. Re-run extraction before fitting Stage A.";
+const SINGLE_STAGE_DATASET_MALFORMED_ZIP_DETAIL = "Malformed ZIP archive";
+const SINGLE_STAGE_DATASET_INVALID_LAYOUT_DETAIL = "Dataset zip must contain {substrate_id}/{color_name}/ directories.";
+const SINGLE_STAGE_DATASET_UNSAFE_ZIP_DETAIL = "Dataset ZIP contains an unsafe file path.";
+const SINGLE_STAGE_DATASET_MISSING_LABELME_PREFIX = "Missing LabelMe JSON files in dataset directory: ";
+const SINGLE_STAGE_DATASET_MISSING_LABELME_DETAIL = "Dataset ZIP is missing LabelMe JSON files.";
+
+/** `_is_missing_stage_json_path` */
+async function isMissingStageJsonPath(path: unknown): Promise<boolean> {
+  return typeof path !== "string" || !pyStrip(path) || !(await fileExists(path));
+}
+
+/** `_expired_stage_json_exception` */
+const expiredStageJsonException = () => new HTTPException(409, FIT_STAGE_A_EXPIRED_STAGE_JSON_DETAIL);
+
+/** `_is_safe_relative_detail_fragment` */
+export function isSafeRelativeDetailFragment(value: string): boolean {
+  const cleaned = pyStrip(value);
+  if (!cleaned) return false;
+  if (cleaned.startsWith("/") || cleaned.startsWith("\\") || cleaned.startsWith("file://")) return false;
+  if (cleaned.includes("\\") || cleaned.includes("://")) return false;
+  // PureWindowsPath(cleaned).drive: a letter and a colon (UNC paths start with "\\", handled above)
+  if (/^[A-Za-z]:/.test(cleaned)) return false;
+  // PurePosixPath(cleaned).parts drops empty and "." parts, so only ".." can be left
+  return !cleaned.split("/").filter((part) => part !== "" && part !== ".").includes("..");
+}
+
+/** `_single_stage_dataset_input_error_detail` */
+function singleStageDatasetInputErrorDetail(error: ValueError): string | null {
+  const message = pyStrip(error.message);
+  if (message === SINGLE_STAGE_DATASET_MALFORMED_ZIP_DETAIL) return SINGLE_STAGE_DATASET_MALFORMED_ZIP_DETAIL;
+  if (message === SINGLE_STAGE_DATASET_INVALID_LAYOUT_DETAIL) return SINGLE_STAGE_DATASET_INVALID_LAYOUT_DETAIL;
+  if (message.startsWith("Unsafe zip entry:")) return SINGLE_STAGE_DATASET_UNSAFE_ZIP_DETAIL;
+  if (message.startsWith(SINGLE_STAGE_DATASET_MISSING_LABELME_PREFIX)) {
+    const missingDir = message.slice(SINGLE_STAGE_DATASET_MISSING_LABELME_PREFIX.length);
+    if (isSafeRelativeDetailFragment(missingDir)) return `${SINGLE_STAGE_DATASET_MISSING_LABELME_PREFIX}${pyStrip(missingDir)}`;
+    return SINGLE_STAGE_DATASET_MISSING_LABELME_DETAIL;
+  }
+  return null;
+}
+
+/** Extract a single-stage dataset zip into stage JSON. */
+router.post("/extract-single-stage", {
+  form: { dataset_zip: t.file() },
+}, async ({ form }) => {
+  if (!pyLower(form.dataset_zip.name || "").endsWith(".zip")) {
+    throw new HTTPException(422, "Single-stage dataset must be uploaded as a ZIP file");
+  }
+  const options = { context: "Single-stage dataset extraction", event: "extractor_extract_single_stage_failed", sessionId: null };
+  let zipPath: string | null = null;
+  try {
+    zipPath = await uploadToTempfile(form.dataset_zip, ".zip");
+    // Always throws: see processing.ts. Upstream then creates the session and registers the stage JSON.
+    return await extractSingleStageDataset(zipPath);
+  } catch (error) {
+    if (error instanceof FileNotFoundError) raiseInternalRouteError(error, options);
+    if (error instanceof BadZipFile) throw new HTTPException(422, SINGLE_STAGE_DATASET_MALFORMED_ZIP_DETAIL);
+    if (error instanceof ValueError) {
+      const detail = singleStageDatasetInputErrorDetail(error);
+      if (detail !== null) throw new HTTPException(422, detail);
+      raiseInternalRouteError(error, options);
+    }
+    if (error instanceof PyTypeError || error instanceof OSError || error instanceof RuntimeError) {
+      raiseInternalRouteError(error, options);
+    }
+    throw error;
+  } finally {
+    // No session is created before the error.
+    if (zipPath !== null) await removePathSafely(zipPath);
+  }
+});
+
+/** Fit Stage A parameters from single-stage JSON or session state. */
+router.post("/fit-stage-a", {
+  form: { session_id: t.str().nullable().default(null), stage_json: t.file().nullable().default(null) },
+}, async ({ form: { session_id: sessionId, stage_json: stageJson } }) => {
+  const store = sessionStore;
+  let stageJsonPath: string;
+  let sidForRegistry: string;
+  let sourceMode: "session" | "upload";
+  let createdSessionForUpload = false;
+  if (sessionId) {
+    const sessionData = store.get(sessionId);
+    if (sessionData === null) throw new HTTPException(404, `Session ${sessionId} not found`);
+    const path = sessionData.single_stage_stage_json_path;
+    if (!path) throw new HTTPException(400, "Session does not contain an extracted single-stage dataset");
+    if (await isMissingStageJsonPath(path)) throw expiredStageJsonException();
+    stageJsonPath = path as string;
+    sidForRegistry = sessionId;
+    sourceMode = "session";
+  } else if (stageJson !== null) {
+    stageJsonPath = await uploadToTempfile(stageJson, ".json");
+    sidForRegistry = store.create();
+    createdSessionForUpload = true;
+    store.registerTempFile(sidForRegistry, stageJsonPath);
+    store.put(sidForRegistry, "single_stage_stage_json_path", stageJsonPath);
+    sourceMode = "upload";
+  } else {
+    throw new HTTPException(422, "Provide either session_id or a stage_json upload");
+  }
+  const options = { context: "Stage A fitting", event: "extractor_fit_stage_a_failed", sessionId: sidForRegistry };
+  try {
+    // Always throws: see processing.ts. Upstream then registers the parameters and returns the fit summary.
+    return await fitStageAFromStageJson(stageJsonPath);
+  } catch (error) {
+    if (error instanceof FileNotFoundError) {
+      if (sourceMode === "session" && (await isMissingStageJsonPath(stageJsonPath))) throw expiredStageJsonException();
+      if (createdSessionForUpload) await closeSessionSafely(store, sidForRegistry);
+      raiseInternalRouteError(error, options);
+    }
+    if (error instanceof ValueError || error instanceof PyTypeError || error instanceof OSError || error instanceof RuntimeError) {
+      if (createdSessionForUpload) await closeSessionSafely(store, sidForRegistry);
+      raiseInternalRouteError(error, options);
+    }
+    throw error;
+  }
+});
+
 // ---- material library helpers ----
 /** `_saved_material_directory_name()`: the directory name of a result summary, or the fallback. */
 function savedMaterialDirectoryName(materialSummary: unknown, fallback: string): string {
@@ -678,18 +806,6 @@ router.post("/gradient-card-materials/import", {
 });
 
 // ---- save ----
-
-/** `_is_safe_relative_detail_fragment()`: a relative path that can be shown in an error. */
-function isSafeRelativeDetailFragment(value: string): boolean {
-  const cleaned = pyStrip(value);
-  if (!cleaned) return false;
-  if (cleaned.startsWith("/") || cleaned.startsWith("\\") || cleaned.startsWith("file://")) return false;
-  if (cleaned.includes("\\") || cleaned.includes("://")) return false;
-  // PureWindowsPath(cleaned).drive: any character before a colon.
-  if (Array.from(cleaned)[1] === ":") return false;
-  // PurePosixPath(cleaned).parts drops empty and "." parts, and keeps "..".
-  return cleaned.split("/").filter((part) => part !== "" && part !== ".").every((part) => part !== "..");
-}
 
 /** `_gradient_card_material_save_error_detail()`: the message when it is safe to show, else the generic detail. */
 function gradientCardMaterialSaveErrorDetail(error: Error): string {

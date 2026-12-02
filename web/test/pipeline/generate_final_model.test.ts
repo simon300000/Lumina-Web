@@ -16,7 +16,6 @@ vi.mock("../../src/core/pipeline/coordinator.ts", async (importOriginal) => {
   };
 });
 const { generateFinalModel } = await import("../../src/core/converter.ts");
-const { NotPortedError } = await import("../../src/core/pipeline/coordinator.ts");
 
 const REQUIRED = {
   image_path: "a.png", lut_path: "lut.npy", target_width_mm: 60, spacer_thick: 1.2, structure_mode: "双面",
@@ -48,5 +47,18 @@ test("parameters", async () => {
   await expect(generateFinalModel({ ...REQUIRED, blur_kernel: 3 } as never)).rejects.toThrow(TypeError);
   const { image_path: _, ...missing } = REQUIRED;
   await expect(generateFinalModel(missing)).rejects.toThrow(TypeError);
-  await expect(generateFinalModel({ ...REQUIRED, material_source: "material_archive" })).rejects.toThrow(NotPortedError);
+});
+
+test("a material archive: the backing slot from its index or its white material", async () => {
+  await generateFinalModel({
+    ...REQUIRED, material_source: "material_archive", selected_materials: ["Black", "Jade White", "Red"],
+    export_transform_metadata: {},
+  });
+  await generateFinalModel({
+    ...REQUIRED, material_source: "material_archive", selected_materials: ["Black", "Jade White", "Red"],
+    material_backing_material_index: 2, export_transform_metadata: {},
+  });
+  expect(contexts.map((ctx) => [ctx.backing_color_id, ctx.separate_backing_color_id])).toEqual([[1, 1], [2, 2]]);
+  await expect(generateFinalModel({ ...REQUIRED, material_source: "material_archive", material_backing_material_index: 5 }))
+    .rejects.toThrow("material_backing_material_index requires selected_materials");
 });
