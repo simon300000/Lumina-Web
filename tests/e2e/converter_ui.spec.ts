@@ -14,7 +14,6 @@ import { REPO_DIR, expect, openApp, test, type Page } from "./fixtures";
 /** Routes whose error prompt is expected for now, and who ports them. */
 const NOT_PORTED = [
   "/api/extractor/gradient-card-materials", // extractor, scheduled by main
-  "/api/convert/selection/", // imageformats
   "core/projects/dependencies is not connected", // POST /api/lut/project-source
 ];
 
