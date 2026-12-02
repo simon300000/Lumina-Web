@@ -15,6 +15,7 @@ import {
   validateVectorSvgInput,
 } from "./input_validation_common";
 import { buildPalettePreviewColors } from "./preview_color_utils";
+import { previewColorMap } from "./pipeline_context";
 
 const log = getLogger("core.pipeline.p01_preview_validation");
 
@@ -107,7 +108,7 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
   ctx.actual_lut_path = actualLutPath;
   ctx.modeling_mode = modelingMode;
   ctx.quantize_colors = quantizeColors;
-  ctx.preview_colors = previewColors;
+  ctx.preview_colors = previewColorMap(previewColors);
   ctx.slot_names = slotNames;
   const elapsed = (performance.now() - t0) / 1000;
   (ctx._preview_timings ??= {}).p01_s = elapsed;

@@ -48,11 +48,14 @@ afterEach(() => setLogSink(() => {}));
 function plain(key: string, value: Json): Json {
   if (key === "_hifi_timings" || key === "_preview_timings") return { $keys: Object.keys(value).sort() };
   if (key === "_material_params") return { $materials: value.map((p: Json) => [p.directory_name, p.name, p.material_type]) };
-  if (key === "preview_colors") return intKeys(value);
+  // S09 and the 3MF writer take these dicts as Maps.
+  if (key === "material_types") return value instanceof Map ? Object.fromEntries(value) : { $not_a_map: value };
+  if (key === "preview_colors") return value instanceof Map ? intKeys(value) : { $not_a_map: value };
   if (key === "color_conf") return { ...value, preview: intKeys(value.preview) };
   return value;
 }
-const intKeys = (record: Json) => ({ $int_keys: Object.entries(record).map(([k, v]) => [Number(k), v]) });
+const intKeys = (record: Json) =>
+  ({ $int_keys: (record instanceof Map ? [...record] : Object.entries(record)).map(([k, v]) => [Number(k), v]) });
 
 const caseList: [string, Json][] = reference.cases.map((c: Json) => [`${c.kind} ${c.name}`, c]);
 it.each(caseList)("%s", async (label, expected) => {

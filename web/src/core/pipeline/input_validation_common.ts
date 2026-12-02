@@ -15,6 +15,7 @@ import {
   buildMaterialPreviewColors, buildMaterialSlotNames, inferMaterialArchiveBaseChannelIdx,
 } from "../material_lut_synthesis";
 import { NotPortedError } from "./not_ported";
+import { previewColorMap } from "./pipeline_context";
 
 export const VECTOR_NATIVE_REQUIRES_SVG_DETAIL =
   "⚠️ Vector Native mode requires SVG files!\n\n" +
@@ -93,8 +94,9 @@ export async function applyMaterialArchiveBranch(
   ctx.actual_lut_path = "__material_archive__";
   ctx.color_conf = colorConf;
   ctx.slot_names = slotNames;
-  ctx.material_types = Object.fromEntries(slotNames.map((name, index) => [name, materials[index]!.material_type]));
-  ctx.preview_colors = previewColors;
+  // A dict, like every material_types: S09 and the 3MF writer take a Map.
+  ctx.material_types = new Map(slotNames.map((name, index) => [name, materials[index]!.material_type]));
+  ctx.preview_colors = previewColorMap(previewColors);
   ctx.color_layers = materialLayerCount;
   ctx.layer_height_mm = materialLayerHeight;
   ctx.material_base_channel_idx = baseChannelIdx;

@@ -136,8 +136,14 @@ async function runMaterialArchive(ctx: Record<string, any>, deps: S02Dependencie
     return ctx;
   }
   // Preview applies portable edits in P03; final generation owns them in S03.
-  const analysis = await runMaterialArchiveBranch({ ...ctx, replacement_regions: null }, deps);
+  const analysis: Record<string, any> = await runMaterialArchiveBranch({ ...ctx, replacement_regions: null }, deps);
   analysis.replacement_regions = ctx.replacement_regions ?? null;
+  // P03 keeps masks as ImageArrays; S02 hands mask_solid on as { dtype: "bool", shape, data }, like its LUT path
+  // (S06 reads the shape).
+  const mask = analysis.mask_solid;
+  if (mask && typeof mask.dtype !== "string") {
+    analysis.mask_solid = { dtype: "bool", shape: [mask.height, mask.width], data: mask.data };
+  }
   return Object.assign(ctx, analysis);
 }
 
