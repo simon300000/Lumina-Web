@@ -120,6 +120,7 @@ describe("product field types", () => {
           failures.push({ in: item.in, mode: "json", expected: wantJson, actual: json });
         }
       }
-      expect(failures).toEqual([]);
+      const lines = failures.map((item) => JSON.stringify(item));
+      expect(lines, lines.join("\n")).toEqual([]);
     });
 });

@@ -61,7 +61,10 @@ export function normalize(value: unknown, exact: boolean): unknown {
   if (Array.isArray(value)) return value.map((item) => normalize(item, exact));
   if (value === null || typeof value !== "object") return value;
   const object = value as Record<string, unknown>;
-  if ("$int" in object && !exact) return Number(object.$int as string);
+  if ("$int" in object && !exact) {
+    const number = Number(object.$int as string);
+    return Number.isFinite(number) ? number : { $float: number > 0 ? "inf" : "-inf" };
+  }
   if ("$dict" in object) {
     const entries = (object.$dict as [string, unknown][]).map(([key, item]) => [key, normalize(item, exact)]);
     const ordered: Record<string, unknown> = {};

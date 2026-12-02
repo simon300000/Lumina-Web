@@ -97,7 +97,8 @@ const Whole = t.model("Whole", { x: t.str().default("d"), n: t.int().default(0) 
   .before((value) => {
     const isDict = value !== null && typeof value === "object" && !Array.isArray(value);
     act("before1", isDict ? (value as Record<string, unknown>).x ?? null : value);
-    return isDict && JSON.stringify(value) === '{"x":"replace"}' ? { x: "replaced", n: "7" } : value;
+    const isReplace = isDict && Object.keys(value).length === 1 && (value as Record<string, unknown>).x === "replace";
+    return isReplace ? { x: "replaced", n: "7" } : value;
   })
   .after((value) => {
     act("after1", value.x);
@@ -219,8 +220,8 @@ function rename(value: unknown): unknown {
   return value;
 }
 
-function want(result: Result, renamed = false): Actual {
-  const base: Actual = expected(result, false);
+function want(result: Result, renamed = false, exact = false): Actual {
+  const base: Actual = expected(result, exact);
   if (base.value !== undefined && renamed) base.value = rename(base.value);
   return result.calls ? { ...base, calls: result.calls } : base;
 }
@@ -238,19 +239,25 @@ function attributes(schema: t.Schema<unknown>, value: unknown): unknown {
   return result.value;
 }
 
-function compare(cases: Case[], mode: "python" | "attributes" | "json", schemaOf: (item: Case) => t.Schema<unknown>) {
+function compare(
+  cases: Case[], mode: "python" | "attributes" | "json", schemaOf: (item: Case) => t.Schema<unknown>, exact = false,
+) {
   const failures: unknown[] = [];
   for (const item of cases) {
     const schema = schemaOf(item);
     const text = expand(item.in);
     const actual = run(() => mode === "json" ? schema.parseJson(text)
       : mode === "python" ? schema.parse(loads(text)) : attributes(schema, loads(text)));
-    const target = want(item[mode]!, item.model === "Alias" || item.model === "AliasIgnore");
+    const target = want(item[mode]!, item.model === "Alias" || item.model === "AliasIgnore", exact);
     if (JSON.stringify(actual) !== JSON.stringify(target)) {
       failures.push({ name: item.model ?? item.schema, in: item.in, mode, expected: target, actual });
     }
   }
-  return failures;
+  return failures.map((item) => JSON.stringify(item));
+}
+
+function expectNone(lines: string[]): void {
+  expect(lines, lines.join("\n")).toEqual([]);
 }
 
 describe("schema behavior", () => {
@@ -261,34 +268,33 @@ describe("schema behavior", () => {
   it.each(Object.keys(MODELS))("model %s", (name) => {
     const cases = reference.models.filter((item) => item.model === name);
     expect(cases.length).toBeGreaterThan(0);
-    expect([
+    expectNone([
       ...compare(cases, "python", () => MODELS[name]),
       ...compare(cases, "attributes", () => MODELS[name]),
-    ]).toEqual([]);
+    ]);
   });
 
   it.each(Object.keys(UNIONS))("union %s", (name) => {
-    expect(compare(reference.unions.filter((item) => item.schema === name), "python", () => UNIONS[name])).toEqual([]);
+    expectNone(compare(reference.unions.filter((item) => item.schema === name), "python", () => UNIONS[name]));
   });
 
   it.each(Object.keys(ROUTES))("route type %s", (name) => {
-    expect(compare(reference.routes.filter((item) => item.schema === name), "attributes", () => ROUTES[name]))
-      .toEqual([]);
+    expectNone(compare(reference.routes.filter((item) => item.schema === name), "attributes", () => ROUTES[name]));
   });
 
   it("reads JSON text like model_validate_json", () => {
-    expect([
-      ...compare(reference.jsonAny, "json", () => t.any()),
+    expectNone([
+      ...compare(reference.jsonAny, "json", () => t.any(), true),
       ...compare(reference.jsonModels, "json", (item) => MODELS[item.model!]),
       ...compare(reference.jsonRoutes, "json", () => ROUTES.dict_str),
-    ]).toEqual([]);
+    ]);
   });
 
   it("accepts the same inputs in error texts and locations", () => {
-    expect([
+    expectNone([
       ...compare(reference.repr, "python", () => t.bool().strict()),
       ...compare(reference.locations, "python", () => t.dict(t.int())),
-    ]).toEqual([]);
+    ]);
   });
 });
 
@@ -357,6 +363,6 @@ describe("models as inputs", () => {
     const program = programs[name];
     expect(program).toBeDefined();
     const result = run(program);
-    expect(result).toEqual(want(reference.instances[name]));
+    expect(JSON.stringify(result)).toBe(JSON.stringify(want(reference.instances[name])));
   });
 });
