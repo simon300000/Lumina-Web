@@ -181,8 +181,11 @@ export class LuminaImageProcessor {
     if (file.filename.toLowerCase().endsWith(".svg")) {
       throw new NotImplementedError("SVG input needs svg_rasterizer, which is not ported yet");
     }
-    // Upstream opens the path, so Pillow tries the plugin of its extension first. Its process registers HEIF.
-    const extension = /\.[^./\\]*$/.exec(file.filename)?.[0];
+    // Upstream opens a temporary file whose suffix is os.path.splitext(filename)[1] or ".tmp"
+    // (api/file_bridge.py:200), so Pillow tries the plugin of that extension first. Its process registers HEIF.
+    const name = file.filename.slice(file.filename.lastIndexOf("/") + 1);
+    const dot = name.lastIndexOf(".");
+    const extension = dot > 0 && /[^.]/.test(name.slice(0, dot)) ? name.slice(dot) : ".tmp";
     const image = (await openImageAsync(file.bytes, { filename: file.filename, extension })).convert("RGBA");
     let targetW: number;
     let pixelScale: number;
