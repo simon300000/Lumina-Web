@@ -10,8 +10,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { expect, test as base } from "@playwright/test";
-import { REPO_DIR, Site } from "../fixtures";
+import { REPO_DIR, Site, expect, test as base } from "../fixtures";
 
 export interface Outcome {
   value?: any;

@@ -1,0 +1,82 @@
+[
+ {
+  "method": "POST",
+  "path": "/auth/studio/start",
+  "connect": 8,
+  "read": 45,
+  "write": 45,
+  "pool": 45
+ },
+ {
+  "method": "GET",
+  "path": "/auth/studio/status",
+  "connect": 8,
+  "read": 12,
+  "write": 12,
+  "pool": 12
+ },
+ {
+  "method": "POST",
+  "path": "/auth/studio/disconnect",
+  "connect": 8,
+  "read": 45,
+  "write": 45,
+  "pool": 45
+ },
+ {
+  "method": "GET",
+  "path": "/me/material-submissions",
+  "connect": 8,
+  "read": 45,
+  "write": 45,
+  "pool": 45
+ },
+ {
+  "method": "GET",
+  "path": "/me/resources/luts/activity",
+  "connect": 8,
+  "read": 12,
+  "write": 12,
+  "pool": 12
+ },
+ {
+  "method": "PUT",
+  "path": "/me/resources/luts/activity",
+  "connect": 8,
+  "read": 12,
+  "write": 12,
+  "pool": 12
+ },
+ {
+  "method": "GET",
+  "path": "/me/material-submissions/a/archive",
+  "connect": 8,
+  "read": 45,
+  "write": 45,
+  "pool": 45
+ },
+ {
+  "method": "POST",
+  "path": "/me/material-submissions",
+  "connect": 8,
+  "read": 45,
+  "write": 45,
+  "pool": 45
+ },
+ {
+  "method": "POST",
+  "path": "/me/material-submissions/a/submit",
+  "connect": 8,
+  "read": 45,
+  "write": 45,
+  "pool": 45
+ },
+ {
+  "method": "GET",
+  "path": "/resources/luts/activity",
+  "connect": 8,
+  "read": 12,
+  "write": 12,
+  "pool": 12
+ }
+]

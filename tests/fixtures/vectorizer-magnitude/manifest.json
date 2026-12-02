@@ -1,0 +1,118 @@
+{
+ "source": "cv::magnitude of the neroued_vectorizer 0.2.0 wheel (OpenCV 4.13.0), with one thread",
+ "opencv_core_sha256": "28ca7ea80f5558e02f27c2a4d57c4490c456bf4a02599fb9aea8c435bc2cc82c",
+ "reference_sha256": "ae6532eea20a84bc487b9c9e43732e3b52c690a33e21af76691e9983a1d2ab48",
+ "reference_bytes": 176520,
+ "one_thread_records": [
+  {
+   "threads": 1,
+   "os_threads_before": 1,
+   "os_threads_after": 1,
+   "other_cpu_s": -0.0,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323
+  },
+  {
+   "threads": 1,
+   "os_threads_before": 1,
+   "os_threads_after": 1,
+   "other_cpu_s": -0.0,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323
+  }
+ ],
+ "other_thread_counts_only_for_diagnosis": [
+  {
+   "threads": 2,
+   "os_threads_before": 1,
+   "os_threads_after": 2,
+   "other_cpu_s": 0.0011,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  },
+  {
+   "threads": 2,
+   "os_threads_before": 1,
+   "os_threads_after": 2,
+   "other_cpu_s": 0.0008,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  },
+  {
+   "threads": 2,
+   "os_threads_before": 1,
+   "os_threads_after": 2,
+   "other_cpu_s": 0.0008,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  },
+  {
+   "threads": 8,
+   "os_threads_before": 1,
+   "os_threads_after": 8,
+   "other_cpu_s": 0.0049,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  },
+  {
+   "threads": 8,
+   "os_threads_before": 1,
+   "os_threads_after": 8,
+   "other_cpu_s": 0.0049,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  },
+  {
+   "threads": 8,
+   "os_threads_before": 1,
+   "os_threads_after": 8,
+   "other_cpu_s": 0.005,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  },
+  {
+   "threads": 18,
+   "os_threads_before": 1,
+   "os_threads_after": 18,
+   "other_cpu_s": 0.0101,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  },
+  {
+   "threads": 18,
+   "os_threads_before": 1,
+   "os_threads_after": 18,
+   "other_cpu_s": 0.0096,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  },
+  {
+   "threads": 18,
+   "os_threads_before": 1,
+   "os_threads_after": 18,
+   "other_cpu_s": 0.0094,
+   "values": 44110,
+   "hashes": 9,
+   "last_is_different": 5323,
+   "different": 12
+  }
+ ]
+}

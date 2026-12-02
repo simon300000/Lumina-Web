@@ -5,8 +5,8 @@
 // values. Each step's own results are tested in its own file.
 import { describe, expect, test } from "vitest";
 import {
-  NotPortedError, type PipelineContext, RASTER_STEPS, type Step, type StepDefinition, runPreviewPipeline,
-  runRasterPipeline,
+  NotPortedError, type PipelineContext, type PipelineEnvironment, RASTER_STEPS, type Step, type StepDefinition,
+  runPreviewPipeline, runRasterPipeline,
 } from "../../src/core/pipeline/coordinator.ts";
 import { CachedPreviewAnalysisError } from "../../src/core/errors.ts";
 import { KeyError, RuntimeError, ValueError } from "../../src/engine/errors.ts";
@@ -17,9 +17,9 @@ function steps(overrides: Record<string, Step> = {}): { list: StepDefinition[]; 
   const ran: string[] = [];
   const list = RASTER_STEPS.map((definition) => ({
     ...definition,
-    run: (ctx: PipelineContext) => {
+    run: (ctx: PipelineContext, env: PipelineEnvironment) => {
       ran.push(definition.label);
-      return overrides[definition.label] ? overrides[definition.label](ctx) : ctx;
+      return overrides[definition.label] ? overrides[definition.label](ctx, env) : ctx;
     },
   }));
   return { list, ran };
@@ -109,6 +109,18 @@ describe("raster", () => {
     const ctx = await runRasterPipeline({ stop_after_step: "S08" }, s01, list);
     expect([ran.at(-1), ctx._pipeline_stopped_after]).toEqual(["S08", "S08"]);
     expect((await runRasterPipeline({ stop_after_step: "S01" }, s01, list))._pipeline_stopped_after).toBe("S01");
+  });
+
+  test("every step gets the environment", async () => {
+    const env = { context: { threads: 3 } } as unknown as PipelineEnvironment;
+    const seen: unknown[] = [];
+    const { list } = steps(Object.fromEntries(LABELS.map((label) => [label, (ctx: PipelineContext, e: PipelineEnvironment) => {
+      seen.push(e);
+      return ctx;
+    }])));
+    await runRasterPipeline({}, (ctx, e) => (seen.push(e), ctx), list, env);
+    expect(seen).toHaveLength(LABELS.length + 1);
+    expect(seen.every((e) => e === env)).toBe(true);
   });
 
   test("unported steps throw NotPortedError, not a pipeline error", async () => {

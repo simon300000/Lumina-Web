@@ -1,0 +1,16 @@
+{
+ "generator": "gen_numerics_npy_errors.py",
+ "source": "Synthetic files made by this script from a few bytes",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 12656,
+   "sha256": "d0ebb09432679b6fff07bb5d04f9165a8cd782934f3e74d1c85f3e4af52381cf"
+  },
+  "files.npz": {
+   "bytes": 13153,
+   "sha256": "051e15196fe63429fd6611f7f0e6e08fd282f0a48ac40cadc5e903bf2742705e"
+  }
+ }
+}

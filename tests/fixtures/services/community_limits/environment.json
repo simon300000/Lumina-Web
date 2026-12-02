@@ -1,0 +1,441 @@
+{
+ "LUMINA_CONTRIBUTION_REGISTRY_URL": [
+  {
+   "value": null,
+   "status": {
+    "state": "disconnected",
+    "server": "https://dan5.shmx.top/api/material-registry/v1",
+    "web_url": "https://dan5.shmx.top",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "",
+   "status": {
+    "state": "unavailable",
+    "server": "",
+    "web_url": "",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": " ",
+   "status": {
+    "state": "unavailable",
+    "server": "",
+    "web_url": "",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "\t\n",
+   "status": {
+    "state": "unavailable",
+    "server": "",
+    "web_url": "",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "0",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "-1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "nan",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "inf",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "off",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "OFF",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "false",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "none",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "disabled",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "/",
+   "status": {
+    "state": "unavailable",
+    "server": "",
+    "web_url": "",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "///",
+   "status": {
+    "state": "unavailable",
+    "server": "",
+    "web_url": "",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://example.test/api/material-registry/v1",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1",
+    "web_url": "https://example.test",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://example.test/api/material-registry/v1/",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1",
+    "web_url": "https://example.test",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "  https://example.test/api/material-registry/v1//  ",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1",
+    "web_url": "https://example.test",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "\thttps://example.test/api/material-registry/v1\r\n",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1",
+    "web_url": "https://example.test",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://example.test/api/material-registry/v1 /",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "/https://example.test/api/material-registry/v1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "HTTPS://EXAMPLE.TEST/API/MATERIAL-REGISTRY/V1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "https://example.test/api/material-registry/v1?",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1?",
+    "web_url": "https://example.test/api/material-registry/v1?",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://example.test/api/material-registry/v1#",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1#",
+    "web_url": "https://example.test/api/material-registry/v1#",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "HTTPS://example.test/api/material-registry/v1",
+   "status": {
+    "state": "disconnected",
+    "server": "HTTPS://example.test/api/material-registry/v1",
+    "web_url": "HTTPS://example.test",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "http://example.test/api/material-registry/v1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "https:///api/material-registry/v1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "https://a:0/api/material-registry/v1",
+   "status": {
+    "state": "disconnected",
+    "server": "https://a:0/api/material-registry/v1",
+    "web_url": "https://a:0",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://a:99999/api/material-registry/v1",
+   "status": {
+    "state": "disconnected",
+    "server": "https://a:99999/api/material-registry/v1",
+    "web_url": "https://a:99999",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://a:x/api/material-registry/v1",
+   "status": {
+    "state": "disconnected",
+    "server": "https://a:x/api/material-registry/v1",
+    "web_url": "https://a:x",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://:1/api/material-registry/v1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "\u001chttps://example.test/api/material-registry/v1\u001f",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1",
+    "web_url": "https://example.test",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://example.test/api/material-registry/v1 ",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1",
+    "web_url": "https://example.test",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": " https://example.test/api/material-registry/v1　",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/api/material-registry/v1",
+    "web_url": "https://example.test",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "﻿https://example.test/api/material-registry/v1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "https://example.test/api/material-registry/v1﻿",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "​https://example.test/api/material-registry/v1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "https://example.test/%20/api/material-registry/v1",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test/%20/api/material-registry/v1",
+    "web_url": "https://example.test/%20",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://example.test//api/material-registry/v1",
+   "status": {
+    "state": "disconnected",
+    "server": "https://example.test//api/material-registry/v1",
+    "web_url": "https://example.test/",
+    "persistent": false,
+    "can_remember": false
+   }
+  },
+  {
+   "value": "https://example.test/api/material-registry/v1%2F",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  },
+  {
+   "value": "localhost/api/material-registry/v1",
+   "error": 503,
+   "message": "The contribution server URL is invalid."
+  }
+ ],
+ "vault": [
+  {
+   "url": null,
+   "token": null,
+   "available": false
+  },
+  {
+   "url": "",
+   "token": "",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1/",
+   "token": null,
+   "available": false
+  },
+  {
+   "url": null,
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1/",
+   "token": "",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1/",
+   "token": "0",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1/",
+   "token": "off",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1/",
+   "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1/",
+   "token": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+   "available": false
+  },
+  {
+   "url": "0",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "-1",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "nan",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "off",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": " ",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:0/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:x/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "https://127.0.0.1:1/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://localhost:1/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://example.test:1/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": false
+  },
+  {
+   "url": "http://127.0.0.1:1/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": true
+  },
+  {
+   "url": " http://127.0.0.1:1/",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "available": true
+  }
+ ]
+}
