@@ -225,7 +225,8 @@ save_json(OUT / "stats.json", {"cases": stats_cases, "reset": reset,
 #   the disk is full, the original has already emptied the file. A browser transaction cannot do that, so
 #   "file_after" of "write_error" and "close_error" is only recorded, not compared. The browser must keep "file".
 # - "read_error" (the read fails but the write works) has no browser equivalent: a failed request ends its
-#   transaction. Only its values are compared. The browser must keep "file", like "both_errors".
+#   transaction. Only its values are compared. The browser must keep "file", like "both_errors". Exception:
+#   "reset_all" does not read, so its "file_after" and "next_increment" are compared.
 # - "next_increment" is compared where "file_after" is. Otherwise, it must be one more than in "file".
 import builtins  # noqa: E402
 import contextlib  # noqa: E402

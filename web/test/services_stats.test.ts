@@ -108,6 +108,12 @@ describe("failed reads and writes", () => {
     expect({ printed: expected.printed, logged: expected.logged }).toEqual({ printed: "", logged: [] });
     expect(printed).toEqual([]);
     expect(await transaction("logs", "readonly", (tx) => tx.getAll("logs"))).toEqual([]);
+    // `reset_all` does not read, so a failed read does not stop it.
+    if (c.failure === "read_error" && name === "reset_all") {
+      expect(await getFile()).toBe(expected.file_after);
+      expect(await Stats.increment("conversions")).toBe(expected.next_increment);
+      return;
+    }
     // The original only empties or replaces the file in some cases. The browser always keeps it.
     expect(await getFile()).toBe(c.file);
     const comparable = c.failure === "open_error" || c.failure === "both_errors";
