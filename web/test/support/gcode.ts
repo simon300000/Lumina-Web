@@ -44,13 +44,14 @@ export interface Gcode {
   segments: Segment[];
 }
 
-const MOVE = /^G([0-3])((?: [XYZIJEF]-?(?:\d+\.?\d*|\.\d+))+)$/;
+// Bambu Studio writes some moves with two spaces, such as `G1  X197.505 Y101.291  E0.0482 F1782`.
+const MOVE = /^G([0-3])((?: +[XYZIJEF]-?(?:\d+\.?\d*|\.\d+))+)$/;
 
 function parseMove(line: string): { command: string; values: Map<string, string> } | null {
   const code = line.split(";", 1)[0]!.trimEnd();
   const match = MOVE.exec(code);
   if (!match) return null;
-  const values = new Map(match[2]!.trim().split(" ").map((word) => [word[0]!, word.slice(1)]));
+  const values = new Map(match[2]!.trim().split(/ +/).map((word) => [word[0]!, word.slice(1)]));
   return { command: `G${match[1]}`, values };
 }
 
@@ -90,7 +91,8 @@ export function parseGcode(text: string, toolCount: number): Gcode {
     const height = /^; Z_HEIGHT: (\S+)$/.exec(line);
     const layerHeight = /^; LAYER_HEIGHT: (\S+)$/.exec(line);
     const featureName = /^; FEATURE: (.+)$/.exec(line);
-    const toolLine = /^T(\d+)\s*(?:;.*)?$/.exec(line);
+    // The start G-code selects the first filament with an indented `    T0`.
+    const toolLine = /^\s*T(\d+)\s*(?:;.*)?$/.exec(line);
     if (height) pendingZ = Number(height[1]);
     else if (layerHeight && pendingZ !== null) {
       result.layers.push({ z: pendingZ, height: Number(layerHeight[1]) });
@@ -201,6 +203,8 @@ export function checkGcode(gcode: Gcode, expected: GcodeExpectation): string[] {
     if (gcode.config.get(key) !== value) problems.push(`${key} = ${gcode.config.get(key)}, expected ${value}`);
   }
 
+  // G-code positions are model positions minus the extruder offset (0x2 for the X1 Carbon).
+  const [offsetX, offsetY] = (gcode.config.get("extruder_offset") ?? "0x0").split(";")[0]!.split("x").map(Number);
   const model = gcode.segments.filter((segment) => segment.layer >= 0 && !NOT_MODEL.has(segment.feature));
   const bounds = [Infinity, Infinity, -Infinity, -Infinity];
   const reported = new Set<string>();
@@ -212,8 +216,8 @@ export function checkGcode(gcode: Gcode, expected: GcodeExpectation): string[] {
       bounds[1] = Math.min(bounds[1]!, y);
       bounds[2] = Math.max(bounds[2]!, x);
       bounds[3] = Math.max(bounds[3]!, y);
-      const inside = region && x >= region.minX - expected.edgeTolerance &&
-        x <= region.maxX + expected.edgeTolerance && z > region.minZ + ROUNDING && z <= region.maxZ + ROUNDING +
+      const inside = region && x + offsetX! >= region.minX - expected.edgeTolerance &&
+        x + offsetX! <= region.maxX + expected.edgeTolerance && z > region.minZ + ROUNDING && z <= region.maxZ + ROUNDING +
           COORDINATE_TOLERANCE_MM;
       const key = `${tool}/${feature}/${layer}`;
       if (!inside && !reported.has(key)) {
@@ -222,7 +226,10 @@ export function checkGcode(gcode: Gcode, expected: GcodeExpectation): string[] {
       }
     }
   }
-  const limits = [expected.bounds.minX, expected.bounds.minY, expected.bounds.maxX, expected.bounds.maxY];
+  const limits = [
+    expected.bounds.minX - offsetX!, expected.bounds.minY - offsetY!,
+    expected.bounds.maxX - offsetX!, expected.bounds.maxY - offsetY!,
+  ];
   if (!bounds.every((value, index) => Math.abs(value - limits[index]!) <= expected.edgeTolerance)) {
     problems.push(`bounds of the model: ${bounds.join(", ")}, expected ${limits.join(", ")}`);
   }

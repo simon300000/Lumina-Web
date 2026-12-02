@@ -149,6 +149,27 @@ describe("G-code comparison", () => {
     expect(check(text).some((problem) => message.test(problem)), check(text).join("\n")).toBe(true);
   });
 
+  it("reads indented tool changes and moves with several spaces", () => {
+    const text = change("T0\n", "    T0\n").replace("G1 X210 Y100 E.5", "G1  X210 Y100  E.5");
+    expect(check(text)).toEqual([]);
+    const gcode = parseGcode(text, 3);
+    expect(gcode.toolChanges[0]).toEqual({ layer: 0, tool: 0 });
+    expect(gcode.segments.filter(({ feature }) => feature === "Prime tower")).toHaveLength(4);
+    expect(compare(text.replace("G1  X210 Y100  E.5", "G1  X210 Y100  E.6"))).not.toEqual([]);
+    expect(compare(text)).not.toEqual([]);
+  });
+
+  it("subtracts the extruder offset from the expected positions", () => {
+    const shifted = GOOD.replaceAll(/ Y(\d+)/g, (_, y: string) => ` Y${Number(y) - 2}`)
+      .replace("; layer_height = 0.08", "; extruder_offset = 0x2\n; layer_height = 0.08");
+    expect(check(shifted)).toEqual([]);
+    // Without the offset the same positions are outside the model.
+    expect(check(shifted.replace("extruder_offset = 0x2", "extruder_offset = 0x0")).join())
+      .toMatch(/bounds of the model/);
+    expect(check(GOOD.replace("; layer_height = 0.08", "; extruder_offset = 0x2\n; layer_height = 0.08")).join())
+      .toMatch(/bounds of the model/);
+  });
+
   it("requires a tool change in a layer with two colours", () => {
     const text = change("T1\n", "").replace("T2\n", "");
     expect(check(text)).toContain("layer 3: no tool change");
