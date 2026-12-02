@@ -1746,7 +1746,7 @@ export interface UploadedLut {
 // ---- saving helpers ----
 
 /** Writes a LUT file; see "saving" in LUTManager. */
-async function writeLutFile(path: string, data: string | Uint8Array): Promise<string> {
+export async function writeLutFile(path: string, data: string | Uint8Array): Promise<string> {
   if (path.startsWith(`${LUTManager.LUT_PRESET_DIR}/`)) {
     await changeUserFiles((files) => files.write(path, data as string | Uint8Array<ArrayBuffer>));
     return path;
