@@ -175,6 +175,17 @@ for (const kind of ["missing", "missing-late", "throw", "messageerror", "repeate
   });
 }
 
+test("threads that fail together only end their own task", async ({ page, site }) => {
+  await openApp(page, site);
+  for (let round = 0; round < 3; round++) {
+    // The first task starts the Worker, so the failing task uses a Worker that ran a task before.
+    expect((await runTask(page, "e2e.spin", { ms: 1 })).status).toBe(200);
+    expect(await runTask(page, "e2e.threadFailure", { kind: "missing", count: 3 }, 4)).toMatchObject(FAILED);
+    expect(await runTask(page, "e2e.spin", { ms: 1 }), `round ${round}`).toMatchObject({ status: 200 });
+  }
+  await expectPoolWorks(page);
+});
+
 test("a late error of a stopped thread affects neither its task nor a later one", async ({ page, site }) => {
   await openApp(page, site);
   for (let round = 0; round < 2; round++) {

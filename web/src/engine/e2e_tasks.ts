@@ -56,8 +56,15 @@ const tasks = {
     context.map("e2e.fetch", payload.ids.map((id) => ({ id, ms: payload.ms }))),
   /** Like Emscripten when a thread cannot start: it throws again in `onerror` and never finishes loading. */
   "e2e.threadFailure": async () => async (
-    payload: { kind: "missing" | "missing-late" | "throw" | "messageerror" | "repeated" | "silent" | "terminated" },
+    payload: {
+      kind: "missing" | "missing-late" | "throw" | "messageerror" | "repeated" | "silent" | "terminated";
+      /** Start more threads with the same problem at the same time, like a module with a thread pool. */
+      count?: number;
+    },
   ): Promise<string> => {
+    for (let index = 1; index < (payload.count ?? 1); index++) {
+      if (payload.kind === "missing") new Worker("/wasm/missing/missing.js", { type: "module" });
+    }
     const url = payload.kind.startsWith("missing") ? "/wasm/missing/missing.js"
       : URL.createObjectURL(new Blob(
         [payload.kind === "throw" ? 'throw new Error("thread failed")' : ""], { type: "text/javascript" },
