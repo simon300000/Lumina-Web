@@ -1,0 +1,1 @@
+[{"recipe": ["White", "Red", "Air", "Blue", "1"], "rgb": [10, 20, 30], "source": "s"}, {"recipe": ["Red", "Red", "Red", "Red", "Red"], "rgb": [300, -4, 5]}, {"recipe": "x", "rgb": [1, 2, 3]}, {"recipe": ["Green"]}, 7, {"rgb": [1, 2]}, {"recipe": ["Black", "Black", "Black", "Black", "Black", "Black"], "rgb": [0, 0, 0]}]

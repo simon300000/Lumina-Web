@@ -1,0 +1,186 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Reference results of LUT discovery and loading in utils/lut_manager.py, for .npy, .json and .npz files.
+
+    tools/oracle/run.sh python tools/oracle/gen_lut_library.py           # writes tests/fixtures/lut/library/
+    tools/oracle/run.sh python tools/oracle/gen_lut_library.py --check   # writes to build/ to compare
+
+Every file is made here with formulas. No user file, public LUT or bundled ChromaPrint3D data is used. msgpack
+files, keyed JSON entries with only Lab values (colormath) and native ChromaPrint3D sources are not covered yet.
+The comparison rules are in web/test/lut_library.test.ts.
+"""
+from __future__ import annotations
+
+import io
+import json
+import shutil
+import sys
+from pathlib import Path
+from typing import Any, Callable
+
+import numpy as np
+
+from oracle_common import DATA, FIXTURES, array_digest, deterministic, save_json
+
+deterministic()
+
+from config import LUTMetadata, PaletteEntry
+from utils.lut_manager import LUTManager
+
+OUT = (DATA if "--check" in sys.argv[1:] else FIXTURES) / "lut" / "library"
+if OUT.exists():
+    shutil.rmtree(OUT)
+ROOT = OUT / "lut-preset"
+rng = np.random.default_rng(1202)
+
+
+def put(relative: str, data: bytes | str) -> None:
+    path = ROOT / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data.encode("utf-8") if isinstance(data, str) else data)
+
+
+def npy(array: np.ndarray) -> bytes:
+    buffer = io.BytesIO()
+    np.save(buffer, array)
+    return buffer.getvalue()
+
+
+def npz(**arrays: Any) -> bytes:
+    buffer = io.BytesIO()
+    np.savez(buffer, **arrays)
+    return buffer.getvalue()
+
+
+def colors(count: int, dtype: Any = np.uint8) -> np.ndarray:
+    return rng.integers(0, 256, (count, 3)).astype(dtype)
+
+
+def keyed(entries: list[Any], **meta: Any) -> str:
+    return json.dumps({**meta, "entries": entries}, ensure_ascii=False)
+
+
+PALETTE4 = {"White": {"material": "PLA Basic"}, "Red": {"material": "PLA Basic"},
+            "Yellow": {"material": "PLA Basic"}, "Blue": {"material": "PLA Basic", "hex_color": "#0000FF"}}
+rgb32 = colors(32)
+
+# ---- .npy: no metadata, dtype and shape are kept ----
+put("Custom/a.npy", npy(colors(1024).reshape(32, 32, 3)))
+put("Custom/a.json", keyed([{"rgb": [1, 2, 3], "recipe": ["White", "Red", "Yellow", "Blue", "White"]}],
+                           palette=PALETTE4, color_mode="4-Color (RYBW)"))
+put("Custom/flat8色.npy", npy(colors(2738)))
+put("Custom/int64.npy", npy(colors(36, np.int64)))
+put("Custom/float.npy", npy(colors(30, np.float64) + 0.5))
+put("Custom/uint16.npy", npy((colors(1296, np.uint16) * 300)))
+put("Custom/one_dim.npy", npy(colors(4).reshape(-1)))
+put("Custom/empty.npy", npy(np.zeros((0, 3), dtype=np.uint8)))
+put("Custom/bad_object.npy", npy(np.array([1, "x"], dtype=object)))
+put("Custom/bad_truncated.npy", npy(colors(64))[:100])
+put("Custom/bad_empty.npy", b"")
+put("Custom/bad_text.npy", "not an array")
+put("BW 黑白.npy", npy(rgb32))
+put("RYBW top.npy", npy(colors(1024)))
+put("ab-BW-cd.npy", npy(colors(5)))
+put("sub/dir/CMYW 6-color.npy", npy(colors(1296)))
+put("sub/5COLOR.npy", npy(colors(2468)))
+put("UPPER.NPY", npy(colors(4)))
+put(".hidden.npy", npy(colors(4)))
+put("Custom/.dot/h.npy", npy(colors(4)))
+put("_sync/luts/x.npy", npy(colors(4)))
+put("_syncx/x.npy", npy(colors(4)))
+put("Cloud/v/m.npy", npy(colors(4)))
+
+# ---- .json: keyed and flat-list formats ----
+recipes = [["White", "Red", "Yellow", "Blue", "White"], ["Air", "Red", "Red", "Red", "Red"], ["0", "1", "+2", " 3 ", "1"],
+           [0, 1, 2, 3, 3], ["Unknown", "1.5", "x", "Air", "Blue"], [True, None, 1.0, 1, 1], [1, 2, 3, 4], [1, 2, 3, 4, 5, 6],
+           "not a list", [2147483648, 0, 0, 0, 0], ["2147483647", "-2147483648", 0, 0, 0]]
+entries: list[Any] = [{"rgb": [i * 7, 300 - i, -5 + i], "hex": "#000000" if i % 2 else None, "recipe": r}
+                      for i, r in enumerate(recipes)]
+entries += [5, {"recipe": [0, 1, 2, 3, 0]}, {"rgb": [1, 2]}, {"rgb": ["1", 2.9, True], "recipe": [0, 0, 0, 0, 0]},
+            {"rgb": [None, 1, 2], "recipe": [0, 0, 0, 0, 0]}, {"rgb": "abc", "recipe": [0, 0, 0, 0, 0]},
+            {"rgb": [1e300, -1e300, 0.5], "recipe": [3, 3, 3, 3, 3]}]
+put("Custom/keyed.json", keyed(entries, palette=PALETTE4, color_mode="4color", max_color_layers=5,
+                               layer_height_mm=0.1, manufacturer="M", x_extra={"b": 1, "a": [1.0]}))
+put("Custom/keyed6.json", keyed([{"rgb": [1, 1, 1], "recipe": [0, 1, 2, 3, 0, 1]}, {"rgb": [2, 2, 2], "recipe": [0, 1, 2, 3, 0]},
+                                 {"rgb": [3, 3, 3], "recipe": [0, 1, 2, 3]}],
+                                palette=PALETTE4, max_color_layers=6))
+put("Custom/keyed_nopalette.json", keyed([{"rgb": [9, 9, 9], "recipe": ["White", "Cyan", "x", "Yellow", "Cyan"]}],
+                                         color_mode="CMYW"))
+put("Custom/keyed_order.json", keyed([{"rgb": [5, 6, 7], "recipe": ["2", "10", "1", "x", "2"]}, {"rgb": [5, 6, 7], "recipe": ["2", "10", "1", "1", "2"]}],
+                                     palette={"2": {}, "10": {"material": "B"}, "1": {"hex_color": "#111111"}}))
+put("Custom/keyed_missing.json", keyed([{"rgb": [i, i, i], "recipe": [-1, -1, -1, -1, -1]} for i in range(32)]))
+put("Custom/keyed_count.json", keyed([{"rgb": [i % 256, 0, 0], "recipe": []} for i in range(1296)],
+                                     palette=[{"color": "Red", "material": "P"}, {"color": "Blue"}]))
+put("Custom/keyed_mode.json", keyed([], color_mode="  RYBWGK  ", palette={"Cyan": {}}))
+put("Custom/keyed_bad_layers.json", keyed([{"rgb": [1, 2, 3], "recipe": [0]}], max_color_layers="x"))
+put("Custom/flat.json", json.dumps([
+    {"recipe": ["White", "Red", "Air", "Blue", "1"], "rgb": [10, 20, 30], "source": "s"},
+    {"recipe": ["Red", "Red", "Red", "Red", "Red"], "rgb": [300, -4, 5]}, {"recipe": "x", "rgb": [1, 2, 3]},
+    {"recipe": ["Green"]}, 7, {"rgb": [1, 2]}, {"recipe": ["Black", "Black", "Black", "Black", "Black", "Black"], "rgb": [0, 0, 0]},
+]))
+put("Custom/flat_numeric.json", json.dumps([{"recipe": [i % 3, 0, 1, 2, 1], "rgb": [i, i, i]} for i in range(6)]))
+put("Custom/flat_missing.json", json.dumps([{"recipe": [-1, -1, -1, -1, -1], "rgb": [i, i, i]} for i in range(1024)]))
+put("Custom/flat_bad_rgb.json", json.dumps([{"recipe": [0, 0, 0, 0, 0], "rgb": ["x", 1, 2]}]))
+put("Custom/bad_syntax.json", '{"palette": {')
+put("Custom/bad_utf8.json", b'{"name": "\xff"}')
+put("Custom/scalar.json", "5")
+put("Custom/string.json", '"text"')
+put("Custom/nested_mode.json", json.dumps({"color_mode": "8-Color", "entries": []}))
+
+# ---- .npz: rgb, stacks and metadata_json ----
+meta = LUTMetadata(palette=[PaletteEntry("White"), PaletteEntry("Red", "PETG", "#FF0000")], color_mode="Merged",
+                   max_color_layers=5, extensions={"note": "x"}).to_dict()
+stacks = rng.integers(-1, 8, (40, 5)).astype(np.int32)
+put("Custom/merged.npz", npz(rgb=colors(40), stacks=stacks, metadata_json=np.array(json.dumps(meta))))
+put("Custom/plain.npz", npz(rgb=colors(12, np.int16), stacks=stacks[:12].astype(np.int64)))
+put("Custom/no_rgb.npz", npz(stacks=stacks))
+put("Custom/object_stacks.npz", npz(rgb=colors(8), stacks=np.array([[0, None]] * 8, dtype=object)))
+put("Custom/bad_meta.npz", npz(rgb=colors(3), metadata_json=np.array("{not json")))
+put("Custom/meta_mode.npz", npz(rgb=colors(3), metadata_json=np.array(json.dumps({"color_mode": "6color", "palette": {"Red": {}}}))))
+put("Custom/meta_list.npz", npz(rgb=colors(3), metadata_json=np.array("[1, 2]")))
+put("Custom/bad_zip.npz", b"PK\x03\x04 not a zip")
+put("Cloud/merged3d.npz", npz(rgb=colors(24).reshape(2, 4, 3, 3), stacks=stacks[:24]))
+
+LUTManager.LUT_PRESET_DIR = str(ROOT)
+LUTManager.invalidate_preset_cache()
+
+
+def relative(path: str | None) -> str | None:
+    return None if path is None else Path(path).relative_to(OUT).as_posix()
+
+
+def array(value: np.ndarray | None) -> Any:
+    if value is None:
+        return None
+    a = np.asarray(value)
+    return {"dtype": a.dtype.str, "shape": list(a.shape), "sha256": array_digest(a)}
+
+
+def attempt(function: Callable[[], Any]) -> Any:
+    try:
+        return {"value": function()}
+    except Exception as exc:
+        return {"error": [type(exc).__name__, str(exc).replace(str(OUT), "<library>")]}
+
+
+files = LUTManager.get_all_lut_files()
+loads = {}
+for path in sorted(str(p) for p in ROOT.rglob("*") if p.is_file()):
+    display = Path(path).stem
+    loads[relative(path)] = {
+        "mode": attempt(lambda: LUTManager.infer_color_mode(display, path)),
+        "load": attempt(lambda: (lambda r, s, m: {"rgb": array(r), "stacks": array(s), "metadata": json.dumps(m.to_dict(), ensure_ascii=False)})(
+            *LUTManager.load_lut_with_metadata(path))),
+    }
+
+save_json(OUT / "expected.json", {
+    "files": {name: relative(path) for name, path in files.items()},
+    "choices": LUTManager.get_lut_choices(),
+    "paths": {name: relative(LUTManager.get_lut_path(name)) for name in [*files, "missing", "Custom - a ", "Aliz - PETG - Aliz&4色PETG&CMYW"]},
+    "aliases": LUTManager.migrated_preset_aliases(),
+    "loads": loads,
+    "defaults": [[name, path, count, mode, json.dumps(LUTManager.infer_default_metadata(name, path, count, mode).to_dict(), ensure_ascii=False)]
+                 for name, path, count, mode in [("biqu", "x.npy", 1296, "6-Color (RYBWGK 1296)"), ("必趣", "x.npy", 1296, "RYBWGK"),
+                                                 ("x", "BIQU.npy", 1296, None), ("x", "a.npy", 32, "bw"), ("x", "a.npy", 0, None),
+                                                 ("x", "a.npy", 7, "merged"), ("İx", "a.json", 2, "cmyw")]],
+})
+print(len(files), "LUTs,", len(loads), "files")
