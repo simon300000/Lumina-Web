@@ -137,6 +137,21 @@ test("a ColorChecker photo and its artifact get bounded public previews", async 
   expect(result.wrong).toEqual({ status: 422, body: { detail: "Unsupported preview context: other" } });
 });
 
+test("crop and auto-detect colours of an upload", async ({ page, site }) => {
+  await openApp(page, site);
+  const crop = await postForm(page, "/api/convert/crop", { image: "", x: "2", y: "3", width: "10", height: "50" });
+  expect(crop.status, crop.text).toBe(200);
+  const cropped = JSON.parse(crop.text) as { cropped_url: string; width: number; height: number };
+  expect([cropped.width, cropped.height]).toEqual([10, 13]);
+  const file = await download(page, cropped.cropped_url);
+  expect([file.status, file.head]).toEqual([200, [0x89, 0x50, 0x4e, 0x47]]);
+
+  const colors = await postForm(page, "/api/convert/auto-detect-colors", { image: "", target_width_mm: "60" });
+  expect(colors.status, colors.text).toBe(200);
+  expect(Object.keys(JSON.parse(colors.text)).sort()).toEqual(
+    ["complexity_score", "max_safe", "recommended", "unique_colors"]);
+});
+
 test("bed sizes and the empty bed preview", async ({ page, site }) => {
   await openApp(page, site);
   const { beds } = await apiJson<{ beds: { label: string; is_default: boolean }[] }>(

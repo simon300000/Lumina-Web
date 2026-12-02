@@ -3,9 +3,9 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // All endpoints of preview.py. Differences:
-// - Steps that need modules not in main answer 501 with the missing module: ImagePreprocessor
-//   (auto-detect-colors, crop), HeightmapLoader, editor_project_preview_params, the model-surface overlay, the
-//   keychain anchor worker, the material catalog worker and project resources.
+// - Steps that need modules not in main answer 501 with the missing module: HeightmapLoader,
+//   editor_project_preview_params, the model-surface overlay, the keychain anchor worker, the material catalog
+//   worker and project resources.
 // - Publication is async (file writes); a request cancelled while it publishes waits for it and then rolls
 //   the session back, as the original does. Cancelling during the compute task deletes the inputs.
 // - Layer images are encoded in a compute task instead of a thread pool.
@@ -19,9 +19,10 @@ import { BedManager } from "../../../config/bed_manager";
 import { PrinterConfig } from "../../../config/printer_config";
 import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
 import { inspectSvgLargeFormatSupport } from "../../../core/vector_large_format";
+import { ImagePreprocessor } from "../../../core/image_preprocessor";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
-  EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, ValueError,
+  EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
 import { HTTPException } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
@@ -69,6 +70,7 @@ export const router = new APIRouter();
 const log = getLogger("api.routers.converter.preview");
 
 const PREVIEW_GENERATION_FAILED_DETAIL = "Preview generation failed. Re-run preview and try again.";
+const CROP_FAILED_DETAIL = "Image crop failed. Please retry or choose a different image.";
 export const AUTO_DETECT_COLORS_FAILED_DETAIL = "颜色分析失败，请重新上传图片，或手动设置颜色数后继续。";
 export const LARGE_FORMAT_SVG_PREVIEW_CACHE_MAX_BYTES_ENV = "LUMINA_LARGE_FORMAT_SVG_PREVIEW_CACHE_MAX_BYTES";
 const LAYER_IMAGES_PREVIEW_CACHE_UNAVAILABLE_DETAIL =
@@ -520,8 +522,24 @@ router.post("/auto-detect-colors", {
   response: AutoDetectColorsResponse,
 }, async ({ form }) => {
   const tempPath = await ensurePngTempfile(form.image);
+  let result: Awaited<ReturnType<typeof ImagePreprocessor.analyzeRecommendedColors>>;
   try {
-    throw notPorted("ImagePreprocessor.analyze_recommended_colors (core/image_preprocessor.py)");
+    result = await ImagePreprocessor.analyzeRecommendedColors(tempPath, form.target_width_mm);
+  } catch (error) {
+    if (
+      error instanceof ValueError || error instanceof PyTypeError || error instanceof OSError ||
+      error instanceof RuntimeError
+    ) {
+      log.warning("Auto-detect color count failed", {
+        event: "converter_auto_detect_colors_failed",
+        image_filename: form.image.name || "",
+        target_width_mm: form.target_width_mm,
+        error_type: error.name,
+        error_message: error.message,
+      });
+      throw new HTTPException(422, AUTO_DETECT_COLORS_FAILED_DETAIL);
+    }
+    throw error;
   } finally {
     await removeFile(tempPath).catch((error: unknown) => {
       log.warning("Failed to clean auto-detect temp file", {
@@ -532,6 +550,18 @@ router.post("/auto-detect-colors", {
       });
     });
   }
+  const { recommended = 48, max_safe: maxSafe = 64, unique_colors: uniqueColors = 0, complexity_score: score = 0 } =
+    result;
+  log.info("Auto-detected color count", {
+    event: "converter_auto_detect_colors_done",
+    image_filename: form.image.name || "",
+    target_width_mm: form.target_width_mm,
+    recommended,
+    max_safe: maxSafe,
+    unique_colors: uniqueColors,
+    complexity_score: score,
+  });
+  return { recommended, max_safe: maxSafe, unique_colors: uniqueColors, complexity_score: score };
 });
 
 router.post("/crop", {
@@ -545,11 +575,48 @@ router.post("/crop", {
   response: CropResponse,
 }, async ({ form }) => {
   let tempPath: string | null = null;
+  let croppedPath: string | null = null;
+  let registeredResult = false;
   try {
     tempPath = await ensurePngTempfile(form.image);
-    throw notPorted("ImagePreprocessor.get_image_dimensions and crop_image (core/image_preprocessor.py)");
+    try {
+      await ImagePreprocessor.getImageDimensions(tempPath);
+    } catch (error) {
+      if (error instanceof ValueError) throw new HTTPException(422, "Invalid image file");
+      throw error;
+    }
+    try {
+      croppedPath = await ImagePreprocessor.cropImage(tempPath, form.x, form.y, form.width, form.height);
+    } catch (error) {
+      if (error instanceof ValueError) throw new HTTPException(422, error.message);
+      throw error;
+    }
+    const [w, h] = await ImagePreprocessor.getImageDimensions(croppedPath);
+    let fileId: string;
+    try {
+      fileId = await fileRegistry.registerPath(crypto.randomUUID(), croppedPath, undefined, {
+        ttlSeconds: EPHEMERAL_PREVIEW_TTL_SECONDS,
+      });
+    } catch (error) {
+      if (
+        error instanceof OSError || error instanceof RuntimeError || error instanceof PyTypeError ||
+        error instanceof ValueError
+      ) {
+        log.error("Crop result registration failed", {
+          event: "converter_crop_registration_failed", error_type: error.name, error_message: error.message,
+        });
+        throw new HTTPException(500, CROP_FAILED_DETAIL);
+      }
+      throw error;
+    }
+    registeredResult = true;
+    return { status: "ok", message: "Image cropped successfully", cropped_url: `/api/files/${fileId}`, width: w, height: h };
   } finally {
-    await cleanupPreSessionTempPaths(tempPath);
+    if (registeredResult) {
+      if (tempPath !== croppedPath) await cleanupPreSessionTempPaths(tempPath);
+    } else {
+      await cleanupPreSessionTempPaths(tempPath, croppedPath);
+    }
   }
 });
 
