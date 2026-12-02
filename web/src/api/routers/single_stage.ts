@@ -3,7 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The /api/extractor routes of the single-stage material workbench. This part: the material library routes
-// (GET, DELETE and PATCH /gradient-card-materials, export and import).
+// (GET, DELETE and PATCH /gradient-card-materials, export and import) and POST /save-gradient-card-material.
 //
 // Differences from the server version:
 // - `_enforce_material_library_request` (the local-origin check of the material library) is not needed: only this
@@ -16,10 +16,12 @@
 //   restores the backup); the response is the same 500.
 import { canonicalizeLutManufacturer } from "../../core/lut_details/identity";
 import { rethrowSiteErrors } from "../../core/native_reference";
+import * as materialFiles from "../../core/single_stage/material_files";
 import {
   deleteSavedStageAMaterialArchive, exportSavedStageAMaterialArchives, importSavedStageAMaterialArchives,
-  listSavedStageAMaterialArchives, updateSavedStageAMaterialArchiveMetadata,
+  listSavedStageAMaterialArchives, saveStageAMaterialArchive, updateSavedStageAMaterialArchiveMetadata,
 } from "../../core/single_stage/material_library";
+import { MaterialTree, baseName, joinPath } from "../../core/single_stage/material_tree";
 import { FileNotFoundError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
 import { HTTPException } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
@@ -27,10 +29,12 @@ import * as t from "../../engine/schema";
 import { removeFile } from "../../engine/storage";
 import { readUserFileBytes } from "../../engine/user_files";
 import { pyStrip } from "../../lib/py_builtins";
-import { fileRegistry } from "../dependencies";
+import { fileRegistry, sessionStore } from "../dependencies";
+import { captureCalibration, ownsCalibration } from "../services/contribution_queue";
 import {
   GradientCardMaterialBulkExportResponse, GradientCardMaterialBulkImportResponse, GradientCardMaterialDeleteResponse,
-  GradientCardMaterialLibraryResponse, GradientCardMaterialUpdateResponse, publicMaterialResponseItem,
+  GradientCardMaterialLibraryResponse, GradientCardMaterialSaveResponse, GradientCardMaterialUpdateResponse,
+  publicMaterialResponseItem,
 } from "../schemas/responses";
 import { GradientCardMaterialUpdateRequest, MaterialLibraryBulkExportRequest } from "../schemas/single_stage";
 import { getLogger } from "../structured_logging";
@@ -43,6 +47,8 @@ export const GRADIENT_CARD_MATERIAL_LIBRARY_LIST_FAILED_DETAIL =
   "Gradient-card material library could not be loaded. Check saved material storage and try again.";
 export const GRADIENT_CARD_MATERIAL_IMPORT_UNSAFE_PATH_DETAIL = "Material import ZIP contains an unsafe file path.";
 export const GRADIENT_CARD_MATERIAL_IMPORT_FAILED_DETAIL = "Material import failed. Check the server log for details.";
+export const GRADIENT_CARD_MATERIAL_SAVE_FAILED_DETAIL =
+  "Gradient card material save failed. Check the server log for details.";
 
 type Item = Record<string, unknown>;
 
@@ -410,5 +416,179 @@ router.post("/gradient-card-materials/import", {
     message: `Imported ${importedMaterials.length} saved materials`,
     imported_count: importedMaterials.length,
     imported_materials: importedMaterials.map(publicMaterialResponseItem),
+  };
+});
+
+// ---- save ----
+
+/** `_is_safe_relative_detail_fragment()`: a relative path that can be shown in an error. */
+function isSafeRelativeDetailFragment(value: string): boolean {
+  const cleaned = pyStrip(value);
+  if (!cleaned) return false;
+  if (cleaned.startsWith("/") || cleaned.startsWith("\\") || cleaned.startsWith("file://")) return false;
+  if (cleaned.includes("\\") || cleaned.includes("://")) return false;
+  // PureWindowsPath(cleaned).drive: any character before a colon.
+  if (Array.from(cleaned)[1] === ":") return false;
+  // PurePosixPath(cleaned).parts drops empty and "." parts, and keeps "..".
+  return cleaned.split("/").filter((part) => part !== "" && part !== ".").every((part) => part !== "..");
+}
+
+/** `_gradient_card_material_save_error_detail()`: the message when it is safe to show, else the generic detail. */
+function gradientCardMaterialSaveErrorDetail(error: Error): string {
+  const message = pyStrip(error.message);
+  if (message === "material_name is required" || message === "Existing material archive is not valid UTF-8 JSON") {
+    return message;
+  }
+  if (message.startsWith("Cannot merge gradient-card captures from different image sources:")) return message;
+  for (const prefix of ["Saved material directory not found:", "Saved material archive not found:"]) {
+    if (message.startsWith(prefix) && isSafeRelativeDetailFragment(pyStrip(message.slice(prefix.length)))) return message;
+  }
+  return GRADIENT_CARD_MATERIAL_SAVE_FAILED_DETAIL;
+}
+
+/** `_raise_gradient_card_material_save_client_error()` */
+function raiseGradientCardMaterialSaveClientError(error: Error, statusCode: number, sessionId: string): never {
+  log.warning("Gradient card material save failed", {
+    event: "extractor_save_gradient_card_material_failed",
+    context: "Gradient card material save",
+    status_code: statusCode,
+    ...errorFields(error),
+    session_id: sessionId,
+  });
+  throw new HTTPException(statusCode, gradientCardMaterialSaveErrorDetail(error));
+}
+
+/**
+ * The check of `_create_material_directory_backup_or_raise()`: the target directory must exist. (The backup itself
+ * is not needed, see the file header.)
+ */
+async function requireSavedMaterialDir(directoryName: string, sessionId: string): Promise<void> {
+  try {
+    const root = materialFiles.MATERIALS_DIR;
+    materialFiles.resolveSavedMaterialDir(await MaterialTree.load(root), root, directoryName);
+  } catch (error) {
+    if (error instanceof FileNotFoundError) throw new HTTPException(404, error.message);
+    if (error instanceof ValueError || error instanceof PyTypeError) throw new HTTPException(422, error.message);
+    if (error instanceof OSError || error instanceof RuntimeError) {
+      raiseInternalRouteError(error, {
+        context: "Gradient card material backup",
+        event: "extractor_save_gradient_card_material_backup_failed",
+        sessionId,
+      });
+    }
+    throw error;
+  }
+}
+
+/** `_create_new_material_candidate_snapshot()`: whether directories for this name already exist. */
+async function newMaterialCandidatesExist(materialName: string, brand: string | null): Promise<boolean> {
+  const root = materialFiles.MATERIALS_DIR;
+  const tree = await MaterialTree.load(root);
+  const stem = materialFiles.sanitizeMaterialDirname(materialName);
+  const parent = brand === null ? root : joinPath(root, materialFiles.sanitizeMaterialDirname(brand));
+  if (!tree.isDir(parent)) return false;
+  return tree.children(parent).some((child) => {
+    const name = baseName(child);
+    return tree.isDir(child) && (name === stem || name.startsWith(`${stem}_`));
+  });
+}
+
+/** Persist a computed gradient-card Stage A material archive. */
+router.post("/save-gradient-card-material", {
+  form: {
+    session_id: t.str(),
+    material_name: t.str(),
+    target_directory_name: t.str().nullable().default(null),
+    save_mode: t.str().default("merge"),
+    brand: t.str().nullable().default(null),
+  },
+  response: GradientCardMaterialSaveResponse,
+}, async ({ form }) => {
+  const sessionId = form.session_id;
+  const sessionData = sessionStore.get(sessionId);
+  if (sessionData === null) throw new HTTPException(404, `Session ${sessionId} not found`);
+  const cleanedMaterialName = pyStrip(form.material_name);
+  if (!cleanedMaterialName) throw new HTTPException(422, "material_name is required");
+
+  const isObject = (value: unknown): value is Item =>
+    value !== null && typeof value === "object" && !Array.isArray(value);
+  const paramsPayload = sessionData.gradient_card_stage_a_params;
+  const fitSummary = sessionData.gradient_card_fit_summary;
+  const materialSummary = sessionData.gradient_card_material_summary;
+  const sourceSummary = sessionData.gradient_card_source_summary;
+  if (!isObject(paramsPayload) || !isObject(fitSummary) || !isObject(materialSummary) || !isObject(sourceSummary)) {
+    throw new HTTPException(400, "Session does not contain a computed gradient-card Stage A result");
+  }
+
+  let validatedSaveMode = pyStrip(form.save_mode).toLowerCase();
+  if (validatedSaveMode !== "merge" && validatedSaveMode !== "override") validatedSaveMode = "merge";
+  const target = form.target_directory_name;
+  const existingDirectoryName = target !== null && pyStrip(target) ? pyStrip(target) : null;
+  const cleanedBrand = form.brand !== null && pyStrip(form.brand) ? pyStrip(form.brand) : null;
+  const ownsPrevious = existingDirectoryName !== null && await ownsCalibration("materials", existingDirectoryName);
+  let candidatesExisted = false;
+  if (existingDirectoryName !== null) await requireSavedMaterialDir(existingDirectoryName, sessionId);
+  else candidatesExisted = await newMaterialCandidatesExist(cleanedMaterialName, cleanedBrand);
+
+  let result;
+  try {
+    result = await saveStageAMaterialArchive({
+      materialName: cleanedMaterialName,
+      paramsPayload: structuredClone(paramsPayload),
+      fitSummary: structuredClone(fitSummary),
+      sourceSummary: structuredClone(sourceSummary),
+      materialSummary: structuredClone(materialSummary),
+      existingDirectoryName,
+      saveMode: validatedSaveMode,
+      brand: cleanedBrand,
+    });
+  } catch (error) {
+    if (error instanceof FileNotFoundError) raiseGradientCardMaterialSaveClientError(error, 404, sessionId);
+    if (error instanceof ValueError || error instanceof PyTypeError) {
+      raiseGradientCardMaterialSaveClientError(error, 422, sessionId);
+    }
+    if (error instanceof OSError || error instanceof RuntimeError) {
+      raiseInternalRouteError(error, {
+        context: "Gradient card material save", event: "extractor_save_gradient_card_material_failed", sessionId,
+      });
+    }
+    throw error;
+  }
+
+  const registrySession = `material:${crypto.randomUUID().replaceAll("-", "")}`;
+  const summary = result.material_summary as Item;
+  const verificationCount = Number(summary.verification_count || 1);
+  const archiveName = baseName(result.archive_path);
+  const directoryName = savedMaterialDirectoryName(
+    summary, archiveName.includes(".") ? archiveName.slice(0, archiveName.lastIndexOf(".")) : archiveName,
+  );
+  const [materialId, stageAId] = await registerGradientCardMaterialFiles({
+    registrySession,
+    archivePath: result.archive_path,
+    stageAParamsPath: result.stage_a_params_path,
+    event: "extractor_save_gradient_card_material_registration_failed",
+    sessionId,
+  });
+  log.info("Gradient card material saved", {
+    event: "extractor_save_gradient_card_material_done",
+    session_id: sessionId,
+    material_name: cleanedMaterialName,
+    directory_name: directoryName,
+    verification_count: verificationCount,
+    save_mode: validatedSaveMode,
+    material_id: materialId,
+  });
+  const contribution = await captureCalibration("materials", directoryName, {
+    newCalibration: ownsPrevious || (existingDirectoryName === null && !candidatesExisted),
+  });
+  return {
+    status: "ok",
+    message: verificationCount > 1
+      ? `Gradient card verification saved successfully (${verificationCount} runs aggregated)`
+      : "Gradient card material saved successfully",
+    material_file_url: `/api/files/${materialId}`,
+    stage_a_params_url: `/api/files/${stageAId}`,
+    material_summary: publicMaterialResponseItem(summary),
+    contribution: contribution as Item | null,
   };
 });

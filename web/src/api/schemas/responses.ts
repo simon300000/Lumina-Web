@@ -58,6 +58,16 @@ export const SavedMaterialSummaryResponse = t.model("SavedMaterialSummaryRespons
   aggregation_selection: AggregationSelectionResponse.nullable().default(null),
 });
 
+/** Gradient-card material archive save response. */
+export const GradientCardMaterialSaveResponse = t.model("GradientCardMaterialSaveResponse", {
+  status: t.str(),
+  message: t.str(),
+  material_file_url: t.str(),
+  stage_a_params_url: t.str(),
+  material_summary: SavedMaterialSummaryResponse,
+  contribution: t.dict(t.any()).nullable().default(null),
+});
+
 /** Gradient-card material archive delete response. */
 export const GradientCardMaterialDeleteResponse = t.model("GradientCardMaterialDeleteResponse", {
   status: t.str(),
