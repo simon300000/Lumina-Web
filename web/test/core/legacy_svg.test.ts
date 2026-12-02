@@ -71,7 +71,7 @@ import { cssToken, directFill, parseOpacity } from "../../src/core/vector_engine
 import { initElementTree, parse, tostring } from "../../src/lib/element_tree.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import { Path, pyTypeName } from "../../src/lib/svgelements/index.ts";
-import { type Geometry, type MaybeGeometry, decodeGeometries, initGeos, unionAll } from "../../src/wasm/geos.ts";
+import { type Geometry, type MaybeGeometry, decodeGeometries, difference, initGeos, unionAll } from "../../src/wasm/geos.ts";
 import { loadOpenCV } from "../../src/wasm/opencv.ts";
 import {
   type DocumentReference, type Encoded, NotVerified, type Report, attempt, bytesOf, checkRun, compareGeometry,
@@ -662,17 +662,22 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
  * Known differences of the 19 random runs that only run with the real OpenCV module (gradients). Accepted by the
  * user (2026-12-02). Cause (legacysvg-cv 08525b9f): the last bit of sin/cos/tan/atan2 differs from Apple libm, which
  * the reference used; with the reference's results of these four functions all 19 runs are identical, and every
- * gradient step gives the same result from the reference's inputs. Measured effect: the same set of colours, the area
- * of each colour within about 3e-5 (relative), boundaries within about 0.01 mm, and a different number of shapes in 7
- * of the 19 runs. They are skipped tests (not passed). The test after them checks these bounds, so a run that
- * changes a colour or goes further fails. Real gradient documents (common/gradient.svg, gradient/*, the gradient
- * inputs of upstream) are not listed and stay strict.
+ * gradient step gives the same result from the reference's inputs. Measured effect (per colour, the union of its
+ * shapes): the same set of colours; the area of each colour within 6.2e-5 (relative); thin pieces along a border
+ * between two colours or along the outline, each at most 0.034 mm wide and 0.017 mm2; boundary distances up to
+ * 0.36 mm (sampled, from thin tips); a different number of shapes in 7 of the 19 runs (the extra or missing shapes are
+ * such pieces). They are skipped tests (not passed). The test after them checks the bounds that the user accepted
+ * (2026-12-02, "accept A, no slicing"), so a run that changes a colour or goes further fails. Real gradient documents
+ * (common/gradient.svg, gradient/*, the gradient inputs of upstream) are not listed and stay strict.
  *
- * Rules of the bounds test (written before it first ran, from the measured effect above):
+ * Rules of the bounds test:
  * - each run gives no error and the same set of colours as the reference;
  * - per colour, the union of its shapes has an area within OPENCV_MAX_AREA_REL (relative) of the reference, and
  *   a boundary within OPENCV_MAX_BOUNDARY_MM (sampled at vertices and segment midpoints, both directions);
+ * - per colour, every piece of the two differences (web - reference, reference - web) is at most
+ *   OPENCV_MAX_PIECE_WIDTH_MM wide: an inward buffer of half that width leaves nothing;
  * - exactly OPENCV_COUNT_CHANGES runs give a different number of shapes.
+ * The first bounds (3e-5, 0.01 mm) failed when the test first ran (WIP d872909f); the user then accepted these.
  */
 const OPENCV_RUNS: Record<string, readonly string[]> = {
   "random": [
@@ -697,8 +702,9 @@ const OPENCV_RUNS: Record<string, readonly string[]> = {
     "random/343 {\"expand\":true,\"width\":123.4}",
   ],
 };
-const OPENCV_MAX_AREA_REL = 3e-5;
-const OPENCV_MAX_BOUNDARY_MM = 0.01;
+const OPENCV_MAX_AREA_REL = 1e-4;
+const OPENCV_MAX_BOUNDARY_MM = 0.4;
+const OPENCV_MAX_PIECE_WIDTH_MM = 0.05;
 const OPENCV_COUNT_CHANGES = 7;
 
 for (const [label, names] of Object.entries(OPENCV_RUNS)) {
@@ -708,7 +714,7 @@ for (const [label, names] of Object.entries(KNOWN_DIFFERENCES)) {
   test.skip.each(names)(`known differences: ${label}: %s`, () => {});
 }
 
-test("the 19 OpenCV runs keep their colours, and their areas and boundaries within the bounds", ({ skip }) => {
+test("the 19 OpenCV runs keep their colours, and their areas, boundaries and piece widths within the bounds", ({ skip }) => {
   if (realCv === null) return skip("OpenCV is not built: not verified");
   const runs = new Map(random.flatMap((item) =>
     item.runs.map((run) => [`${item.name} ${JSON.stringify(run.options)}` as string, { svg: bytesOf(item.svg), run }] as const)));
@@ -749,6 +755,10 @@ test("the 19 OpenCV runs keep their colours, and their areas and boundaries with
       worstBoundary = Math.max(worstBoundary, boundary);
       if (!(relative <= OPENCV_MAX_AREA_REL)) problems.push(`${name} ${colour}: area ${relative} (relative)`);
       if (!(boundary <= OPENCV_MAX_BOUNDARY_MM)) problems.push(`${name} ${colour}: boundary ${boundary} mm`);
+      for (const [side, piece] of [["web only", difference(got, want)], ["reference only", difference(want, got)]] as const) {
+        const core = piece.buffer(-OPENCV_MAX_PIECE_WIDTH_MM / 2 / mm);
+        if (!core.isEmpty) problems.push(`${name} ${colour}: ${side} wider than ${OPENCV_MAX_PIECE_WIDTH_MM} mm`);
+      }
     }
   }
   console.log("OpenCV runs", JSON.stringify({ countChanges, worstArea, worstBoundary }));
