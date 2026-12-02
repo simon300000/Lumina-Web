@@ -29,6 +29,8 @@ import { nativeOpenCV } from "../src/core/native_reference";
 import { listLargeFiles, publishLargeFile, readLargeFile } from "../src/engine/large_files";
 import { writeFile } from "../src/engine/storage";
 import { saveNpz, loadNpz } from "../src/lib/npy";
+// Python floats (PyFloat) as JSON numbers, for comparing with the reference JSON.
+import { pyJsonDumps } from "../src/lib/python_json";
 import type { OpenCV } from "../src/wasm/opencv";
 
 const fixtures = fileURLToPath(new URL("../../tests/fixtures/material_cache/", import.meta.url));
@@ -68,10 +70,10 @@ beforeAll(async () => {
 
 describe("descriptors", () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  it.each(expected.descriptors.map((c: any, i: number) => [i, c]))("palette %i", async (_i, c: any) => {
+  it.each(expected.descriptors.map((c: any, i: number) => [i, c]) as [number, any][])("palette %i", async (_i, c) => {
     const palette = pick(c.materials);
     expect(await canonicalPaletteOrder(palette)).toEqual(c.canonical_palette_order);
-    expect(JSON.parse(JSON.stringify(await describePalette(palette)))).toEqual(c.describe_palette);
+    expect(JSON.parse(pyJsonDumps(await describePalette(palette)))).toEqual(c.describe_palette);
     expect(await Promise.all(palette.map((m) => legacyMaterialEnumerationKey(m)))).toEqual(c.legacy_keys);
   });
 
@@ -169,8 +171,8 @@ describe("files", () => {
     const entries = await listCachedEntries();
     expect(entries.map(({ cache_file_path: p, cache_meta_path: q, ...rest }) => {
       expect(p).toMatch(/^solver_cache\/solver-[0-9a-f]{32}\.npz$/);
-      expect(q).toBe(p.replace(/\.npz$/, ".meta.json"));
-      return JSON.parse(JSON.stringify(rest));
+      expect(q).toBe(String(p).replace(/\.npz$/, ".meta.json"));
+      return JSON.parse(pyJsonDumps(rest));
     })).toEqual(expected.listing);
   });
 
@@ -193,7 +195,7 @@ describe("files", () => {
         // Recipes are saved with their in-memory dtype; loading turns them into uint8 either way.
         if (name !== "recipes") expect(w.dtype, name).toBe(a.dtype);
         expect(w.shape, name).toEqual(a.shape);
-        expect([...w.data as ArrayLike<number>], name).toEqual([...a.data as ArrayLike<number>]);
+        expect(Array.from(w.data as ArrayLike<number>), name).toEqual(Array.from(a.data as ArrayLike<number>));
       }
     }
   });
