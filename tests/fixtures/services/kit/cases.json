@@ -13107,6 +13107,734 @@
    "uuid_count": 7
   },
   {
+   "name": "long_token_substrate",
+   "palette": [
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": "#DC143C",
+     "color_name": null
+    }
+   ],
+   "spec": null,
+   "bundle": "none",
+   "kwargs": {
+    "substrate_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "substrate_display_name": "Long"
+   },
+   "error": [
+    "OSError",
+    "[Errno 63] File name too long: '<work>/temp/<workdir>/<tmp>' -> '<work>/temp/<workdir>/single_stage_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_20260102_030405.3mf'"
+   ],
+   "exporter": [
+    {
+     "output_name": "single_stage_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_20260102_030405.3mf",
+     "slot_names": [
+      "Base - Long",
+      "Step - Sample"
+     ],
+     "preview_colors": [
+      [
+       "Base - Long",
+       [
+        235,
+        235,
+        235,
+        255
+       ]
+      ],
+      [
+       "Step - Sample",
+       [
+        220,
+        20,
+        60,
+        255
+       ]
+      ]
+     ],
+     "settings": {
+      "layer_height": "0.04",
+      "initial_layer_height": "0.04",
+      "wall_loops": "1",
+      "top_shell_layers": "0",
+      "bottom_shell_layers": "1",
+      "bottom_surface_pattern": "monotonicline",
+      "elefant_foot_compensation": "0",
+      "sparse_infill_density": "100%",
+      "sparse_infill_pattern": "zig-zag"
+     },
+     "color_mode": "BW (Black & White)",
+     "printer_id": "bambu-h2d",
+     "slicer": "BambuStudio",
+     "nozzle_size": null,
+     "device_profile_id": null,
+     "build_plate_id": null,
+     "cover_source": null,
+     "material_types": [
+      [
+       "Base - Long",
+       "PLA Basic"
+      ],
+      [
+       "PLA Basic",
+       "PLA Basic"
+      ]
+     ],
+     "scene": [
+      {
+       "name": "Base - Long",
+       "vertex_count": 14056,
+       "face_count": 33848,
+       "vertices_sha256": "a064565a4ffc1b954fbce00b92bbe8b077f25e9e48631af38a6f493648db3c14",
+       "faces_sha256": "64ce8a2124ae583d37daafde3fb83171ad6b89874a0490816f4f92ff07409a49",
+       "face_colors_sha256": "c8281931cfd73e83c953c51cf834212cfc89e58970ddcbc2af8cd64254fc422c",
+       "bounds": [
+        [
+         0.01999999999999602,
+         0.02,
+         0.0
+        ],
+        [
+         66.98,
+         33.98,
+         2.0
+        ]
+       ],
+       "metadata": {
+        "processed": true,
+        "name": "Base - Long"
+       }
+      },
+      {
+       "name": "Step - Sample",
+       "vertex_count": 7120,
+       "face_count": 16440,
+       "vertices_sha256": "d799f66bdd7b4be3cfc3583b54265e5959f81b52e53c906c27395269358fa65d",
+       "faces_sha256": "5e07c5c9c735a47b9f53d4dfac4234702b999062feac8284a87d6adc340d2648",
+       "face_colors_sha256": "3b66ca17999b705f4e397a4103b4213c663bbc2cd0c4398bbacd7367fc13fb08",
+       "bounds": [
+        [
+         1.019999999999996,
+         1.02,
+         0.0
+        ],
+        [
+         65.98,
+         32.98,
+         1.0
+        ]
+       ],
+       "metadata": {
+        "processed": true,
+        "name": "Step - Sample",
+        "bambu_material_name": "PLA Basic"
+       }
+      }
+     ]
+    }
+   ],
+   "uuid_count": 7
+  },
+  {
+   "name": "long_folder_substrate",
+   "palette": [
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": "#DC143C",
+     "color_name": null
+    }
+   ],
+   "spec": null,
+   "bundle": "none",
+   "kwargs": {
+    "substrate_id": "a/éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+    "substrate_display_name": "Long folder"
+   },
+   "uuid_count": 7,
+   "result": {
+    "zip_name": "Lumina_SingleStage_Kit_20260102_030405.zip",
+    "manifest_name": "Lumina_SingleStage_Manifest_20260102_030405.json",
+    "manifest_text": "{\n  \"schema_version\": \"1.0\",\n  \"workflow\": \"single-stage-kit\",\n  \"substrate_id\": \"a/éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\",\n  \"substrate_display_name\": \"Long folder\",\n  \"material_default\": \"PLA Basic\",\n  \"dataset_layout\": \"{substrate_id}/{color_name}/\",\n  \"spec\": {\n    \"grid_cols\": 6,\n    \"grid_rows\": 3,\n    \"block_mm\": 10.0,\n    \"gap_mm\": 1.0,\n    \"margin_mm\": 1.0,\n    \"pixel_mm\": 1.0,\n    \"layer_height_mm\": 0.04,\n    \"base_mm\": 1.0,\n    \"max_step_layers\": 25,\n    \"step_layers\": [\n      0,\n      1,\n      2,\n      3,\n      4,\n      5,\n      6,\n      7,\n      8,\n      9,\n      10,\n      11,\n      12,\n      13,\n      14,\n      15,\n      16,\n      25\n    ],\n    \"shrink_xy_mm\": 0.02\n  },\n  \"labelme\": {\n    \"required_labels\": [\n      \"ColorChecker\",\n      \"stage\"\n    ],\n    \"dataset_layout\": \"{substrate_id}/{color_name}/\",\n    \"color_source\": \"folder_name\"\n  },\n  \"shared_model_filename\": \"single_stage_a_20260102_030405.3mf\",\n  \"jobs\": []\n}",
+    "zip": [
+     {
+      "name": "single_stage_a_20260102_030405.3mf",
+      "method": 8,
+      "size": 496406,
+      "sha256": "abd22fdd0c3341751e1e448e4476711e447551a147c8bebb1b67ebf0ec2c93f9",
+      "package": {
+       "entries": [
+        {
+         "name": "Metadata/model_settings.config",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 2415,
+         "sha256": "7ccbc9b0ce9f1655bbebd815ca21b1bbff2c25d1f0e5c3e92214cdefa678026b"
+        },
+        {
+         "name": "Metadata/project_settings.config",
+         "method": 8,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 55247,
+         "sha256": "0dc564474b1721c04d82a58dba0ab2dd6c3398f22db8559402a39ab0b27ab901"
+        },
+        {
+         "name": "Metadata/slice_info.config",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 217,
+         "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        },
+        {
+         "name": "Metadata/lumina_wipe_tower_placement.json",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 748,
+         "sha256": "c1a92781d09fca383f3663db63238267be1563f27dd312a6e4c842303d04c8cf"
+        },
+        {
+         "name": "Metadata/filament_sequence.json",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 27,
+         "sha256": "8ce4379badaaa5aed9da0c30f865dff46957f2ad297da4f41d442b1742e94449"
+        },
+        {
+         "name": "Metadata/cut_information.xml",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 152,
+         "sha256": "a714190f145a15e78386d63187d1b16839d629084c024cdda9f8250699ed29ca"
+        },
+        {
+         "name": "Metadata/plate_1.png",
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "png": [
+          "RGB",
+          512,
+          512,
+          "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         ]
+        },
+        {
+         "name": "Metadata/plate_no_light_1.png",
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "png": [
+          "RGB",
+          512,
+          512,
+          "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         ]
+        },
+        {
+         "name": "Metadata/top_1.png",
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "png": [
+          "RGBA",
+          2,
+          2,
+          "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         ]
+        },
+        {
+         "name": "Metadata/pick_1.png",
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "png": [
+          "RGBA",
+          2,
+          2,
+          "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         ]
+        },
+        {
+         "name": "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "png": [
+          "RGB",
+          240,
+          180,
+          "daf09c8aabb6c5e21639c69da6ec54c3b632c0dbed1d8c9017c03f9ef03a75e2"
+         ]
+        },
+        {
+         "name": "Auxiliaries/.thumbnails/thumbnail_middle.png",
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "png": [
+          "RGB",
+          680,
+          510,
+          "c4c2797bdaa5bfb015ae4b92ea42ce319af905f1566abc1f7c1cb36699b33460"
+         ]
+        },
+        {
+         "name": "Auxiliaries/.thumbnails/thumbnail_small.png",
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "png": [
+          "RGB",
+          251,
+          188,
+          "dbe4001971ad973be4e2a7aa90f8d7b5e0a82e70cf249ee579762307d484757a"
+         ]
+        },
+        {
+         "name": "3D/3dmodel.model",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 1024,
+         "sha256": "f5dd734f99cd6983b6bcfa1f76b59a85f2440c331c36144a49d3d0b55a41641a"
+        },
+        {
+         "name": "_rels/.rels",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 758,
+         "sha256": "8829d00e2caba0bbee3c7425399bb3205c983d2694db8c8d2116af4a7ef260ae"
+        },
+        {
+         "name": "3D/_rels/3dmodel.model.rels",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 1072,
+         "sha256": "64beb3d6346f798947decd18133292ef62d6ccd65af8d8c9daa8fca8ff2c6464"
+        },
+        {
+         "name": "[Content_Types].xml",
+         "method": 0,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 0,
+         "size": 1855,
+         "sha256": "f53f7faf87e935e2b87383b9a41d741400dfe4fd39ea51a8bbab08767e456e06"
+        },
+        {
+         "name": "3D/Objects/object_1.model",
+         "method": 8,
+         "time": [
+          1980,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "flags": 8,
+         "size": 3303189,
+         "sha256": "3feb293debc89169d60b5125b6446280e51a0cbc2f62fffa54bdfff28b83b0a6"
+        }
+       ],
+       "l1": "THVtaW5hU3R1ZGlv",
+       "l2": true
+      }
+     },
+     {
+      "name": "manifest.json",
+      "method": 8,
+      "size": 1171,
+      "sha256": "515a0535538f42168f4b9f7dd0b1c5b0e1d374e1416dea96883e593e97ee887f",
+      "text": "{\n  \"schema_version\": \"1.0\",\n  \"workflow\": \"single-stage-kit\",\n  \"substrate_id\": \"a/éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\",\n  \"substrate_display_name\": \"Long folder\",\n  \"material_default\": \"PLA Basic\",\n  \"dataset_layout\": \"{substrate_id}/{color_name}/\",\n  \"spec\": {\n    \"grid_cols\": 6,\n    \"grid_rows\": 3,\n    \"block_mm\": 10.0,\n    \"gap_mm\": 1.0,\n    \"margin_mm\": 1.0,\n    \"pixel_mm\": 1.0,\n    \"layer_height_mm\": 0.04,\n    \"base_mm\": 1.0,\n    \"max_step_layers\": 25,\n    \"step_layers\": [\n      0,\n      1,\n      2,\n      3,\n      4,\n      5,\n      6,\n      7,\n      8,\n      9,\n      10,\n      11,\n      12,\n      13,\n      14,\n      15,\n      16,\n      25\n    ],\n    \"shrink_xy_mm\": 0.02\n  },\n  \"labelme\": {\n    \"required_labels\": [\n      \"ColorChecker\",\n      \"stage\"\n    ],\n    \"dataset_layout\": \"{substrate_id}/{color_name}/\",\n    \"color_source\": \"folder_name\"\n  },\n  \"shared_model_filename\": \"single_stage_a_20260102_030405.3mf\",\n  \"jobs\": []\n}"
+     },
+     {
+      "name": "README_single_stage.txt",
+      "method": 8,
+      "size": 370,
+      "sha256": "1dc5251ef91d9944f95a18d0eb53eda03178b25f67e01eeb132fb0f2db3c4485",
+      "text": "Lumina Single-Stage Kit\n\n1. Print the shared 3MF board with the single material sample you want to characterize.\n2. Photograph each printed board with a ColorChecker in frame.\n3. Label each image with LabelMe.\n4. Required polygons: ColorChecker, stage.\n5. Place captures under dataset_template/{substrate_id}/Sample/ and zip using {substrate_id}/{color_name}/ structure."
+     },
+     {
+      "name": "dataset_template/a/éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé/Sample/PUT_PHOTOS_AND_LABELME_JSON_HERE.txt",
+      "method": 8,
+      "size": 61,
+      "sha256": "a0fc2236dba59127d46ec4f92fabdf0e94bcbc602e9bda74dd4296d88fc503a0",
+      "text": "Place images and matching LabelMe JSON files in this folder.\n"
+     }
+    ],
+    "preview": {
+     "mode": "RGB",
+     "size": [
+      67,
+      34
+     ],
+     "sha256": "0b67da0396b1f764c2f0160ddddcafd17d9f5b33280d07d21f2f90fd1c686ff6"
+    },
+    "jobs": [],
+    "message": "Single-stage shared 3MF packaged into kit zip."
+   },
+   "exporter": [
+    {
+     "output_name": "single_stage_a_20260102_030405.3mf",
+     "slot_names": [
+      "Base - Long folder",
+      "Step - Sample"
+     ],
+     "preview_colors": [
+      [
+       "Base - Long folder",
+       [
+        235,
+        235,
+        235,
+        255
+       ]
+      ],
+      [
+       "Step - Sample",
+       [
+        220,
+        20,
+        60,
+        255
+       ]
+      ]
+     ],
+     "settings": {
+      "layer_height": "0.04",
+      "initial_layer_height": "0.04",
+      "wall_loops": "1",
+      "top_shell_layers": "0",
+      "bottom_shell_layers": "1",
+      "bottom_surface_pattern": "monotonicline",
+      "elefant_foot_compensation": "0",
+      "sparse_infill_density": "100%",
+      "sparse_infill_pattern": "zig-zag"
+     },
+     "color_mode": "BW (Black & White)",
+     "printer_id": "bambu-h2d",
+     "slicer": "BambuStudio",
+     "nozzle_size": null,
+     "device_profile_id": null,
+     "build_plate_id": null,
+     "cover_source": null,
+     "material_types": [
+      [
+       "Base - Long folder",
+       "PLA Basic"
+      ],
+      [
+       "PLA Basic",
+       "PLA Basic"
+      ]
+     ],
+     "scene": [
+      {
+       "name": "Base - Long folder",
+       "vertex_count": 14056,
+       "face_count": 33848,
+       "vertices_sha256": "a064565a4ffc1b954fbce00b92bbe8b077f25e9e48631af38a6f493648db3c14",
+       "faces_sha256": "64ce8a2124ae583d37daafde3fb83171ad6b89874a0490816f4f92ff07409a49",
+       "face_colors_sha256": "c8281931cfd73e83c953c51cf834212cfc89e58970ddcbc2af8cd64254fc422c",
+       "bounds": [
+        [
+         0.01999999999999602,
+         0.02,
+         0.0
+        ],
+        [
+         66.98,
+         33.98,
+         2.0
+        ]
+       ],
+       "metadata": {
+        "processed": true,
+        "name": "Base - Long folder"
+       }
+      },
+      {
+       "name": "Step - Sample",
+       "vertex_count": 7120,
+       "face_count": 16440,
+       "vertices_sha256": "d799f66bdd7b4be3cfc3583b54265e5959f81b52e53c906c27395269358fa65d",
+       "faces_sha256": "5e07c5c9c735a47b9f53d4dfac4234702b999062feac8284a87d6adc340d2648",
+       "face_colors_sha256": "3b66ca17999b705f4e397a4103b4213c663bbc2cd0c4398bbacd7367fc13fb08",
+       "bounds": [
+        [
+         1.019999999999996,
+         1.02,
+         0.0
+        ],
+        [
+         65.98,
+         32.98,
+         1.0
+        ]
+       ],
+       "metadata": {
+        "processed": true,
+        "name": "Step - Sample",
+        "bambu_material_name": "PLA Basic"
+       }
+      }
+     ]
+    }
+   ],
+   "temp_left": []
+  },
+  {
+   "name": "surrogate_substrate",
+   "palette": [
+    {
+     "color": "Red",
+     "material": "PLA Basic",
+     "hex_color": "#DC143C",
+     "color_name": null
+    }
+   ],
+   "spec": null,
+   "bundle": "none",
+   "kwargs": {
+    "substrate_id": "ab<U+D800>",
+    "substrate_display_name": "Surrogate"
+   },
+   "error": [
+    "UnicodeEncodeError",
+    "'utf-8' codec can't encode character '\\ud800' in position 84: surrogates not allowed"
+   ],
+   "exporter": [
+    {
+     "output_name": "single_stage_ab_20260102_030405.3mf",
+     "slot_names": [
+      "Base - Surrogate",
+      "Step - Sample"
+     ],
+     "preview_colors": [
+      [
+       "Base - Surrogate",
+       [
+        235,
+        235,
+        235,
+        255
+       ]
+      ],
+      [
+       "Step - Sample",
+       [
+        220,
+        20,
+        60,
+        255
+       ]
+      ]
+     ],
+     "settings": {
+      "layer_height": "0.04",
+      "initial_layer_height": "0.04",
+      "wall_loops": "1",
+      "top_shell_layers": "0",
+      "bottom_shell_layers": "1",
+      "bottom_surface_pattern": "monotonicline",
+      "elefant_foot_compensation": "0",
+      "sparse_infill_density": "100%",
+      "sparse_infill_pattern": "zig-zag"
+     },
+     "color_mode": "BW (Black & White)",
+     "printer_id": "bambu-h2d",
+     "slicer": "BambuStudio",
+     "nozzle_size": null,
+     "device_profile_id": null,
+     "build_plate_id": null,
+     "cover_source": null,
+     "material_types": [
+      [
+       "Base - Surrogate",
+       "PLA Basic"
+      ],
+      [
+       "PLA Basic",
+       "PLA Basic"
+      ]
+     ],
+     "scene": [
+      {
+       "name": "Base - Surrogate",
+       "vertex_count": 14056,
+       "face_count": 33848,
+       "vertices_sha256": "a064565a4ffc1b954fbce00b92bbe8b077f25e9e48631af38a6f493648db3c14",
+       "faces_sha256": "64ce8a2124ae583d37daafde3fb83171ad6b89874a0490816f4f92ff07409a49",
+       "face_colors_sha256": "c8281931cfd73e83c953c51cf834212cfc89e58970ddcbc2af8cd64254fc422c",
+       "bounds": [
+        [
+         0.01999999999999602,
+         0.02,
+         0.0
+        ],
+        [
+         66.98,
+         33.98,
+         2.0
+        ]
+       ],
+       "metadata": {
+        "processed": true,
+        "name": "Base - Surrogate"
+       }
+      },
+      {
+       "name": "Step - Sample",
+       "vertex_count": 7120,
+       "face_count": 16440,
+       "vertices_sha256": "d799f66bdd7b4be3cfc3583b54265e5959f81b52e53c906c27395269358fa65d",
+       "faces_sha256": "5e07c5c9c735a47b9f53d4dfac4234702b999062feac8284a87d6adc340d2648",
+       "face_colors_sha256": "3b66ca17999b705f4e397a4103b4213c663bbc2cd0c4398bbacd7367fc13fb08",
+       "bounds": [
+        [
+         1.019999999999996,
+         1.02,
+         0.0
+        ],
+        [
+         65.98,
+         32.98,
+         1.0
+        ]
+       ],
+       "metadata": {
+        "processed": true,
+        "name": "Step - Sample",
+        "bambu_material_name": "PLA Basic"
+       }
+      }
+     ]
+    }
+   ],
+   "uuid_count": 7
+  },
+  {
    "name": "parent_substrate",
    "palette": [
     {

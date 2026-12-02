@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import re
 import shutil
 import zipfile
 from dataclasses import asdict
@@ -91,6 +92,13 @@ real_exporter = kit.export_scene_with_bambu_metadata
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def normalize_text(text: str) -> str:
+    """Error texts without local paths: the work directory and random temporary names are replaced."""
+    text = text.replace(str(WORK), "<work>")
+    text = re.sub(r"/single_stage_[a-z0-9_]{8}/", "/<workdir>/", text)
+    return re.sub(r"\.lumina-3mf-[a-z0-9_]{8}\.tmp", "<tmp>", text)
 
 
 def plain(value: Any) -> Any:
@@ -198,7 +206,7 @@ def run(name: str, palette: list[dict[str, Any]], *, spec: dict[str, Any] | None
         try:
             result = kit.generate_single_stage_kit(to_palette(palette), **call)
         except Exception as error:  # noqa: BLE001
-            case["error"] = [type(error).__name__, str(error)]
+            case["error"] = [type(error).__name__, normalize_text(str(error))]
             case["exporter"] = captured[:]
             case["uuid_count"] = uuids.count
             cases.append(case)
@@ -264,6 +272,11 @@ run("empty_palette", [])
 run("zero_pixel", [RED], spec={"pixel_mm": 0.0})
 run("negative_layers", [RED], spec={"max_step_layers": -60})
 run("null_byte_substrate", [RED], substrate_id="a\0b")
+run("long_token_substrate", [RED], substrate_id="x" * 300, substrate_display_name="Long")
+run("long_folder_substrate", [RED], substrate_id="a/" + "é" * 130, substrate_display_name="Long folder")
+# A lone surrogate cannot be saved in the JSON file: the case stores "<U+D800>" in its place.
+run("surrogate_substrate", [RED], substrate_id="ab\ud800", substrate_display_name="Surrogate")
+cases[-1]["kwargs"]["substrate_id"] = "ab<U+D800>"
 # Escapes the work directory (a known difference: Web refuses it).
 run("parent_substrate", [RED], substrate_id="..", substrate_display_name="Parent")
 
