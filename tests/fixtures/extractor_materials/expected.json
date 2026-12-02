@@ -32,7 +32,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.178091+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [],
@@ -98,7 +98,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.180654+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [],
@@ -169,7 +169,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.182041+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [
@@ -242,7 +242,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.183563+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [
@@ -401,7 +401,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.178091+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [],
@@ -467,7 +467,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.180654+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [],
@@ -538,7 +538,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.182041+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [
@@ -611,7 +611,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.183563+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [
@@ -770,7 +770,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.178091+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [],
@@ -836,7 +836,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.180654+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [],
@@ -907,7 +907,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.182041+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [
@@ -980,7 +980,7 @@
       "verification_history": [
        {
         "verification_index": 1,
-        "captured_at": "2026-12-02T04:26:32.183563+00:00",
+        "captured_at": "2026-01-02T00:00:00+00:00",
         "mean_delta_e": null,
         "rmse_linear": null,
         "estimated_rgb": [

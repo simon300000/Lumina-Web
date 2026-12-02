@@ -11,6 +11,7 @@ web/test/extractor_material_library.test.ts.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 from typing import Any
@@ -28,6 +29,10 @@ from core.single_stage import material_files  # noqa: E402
 
 OUT = FIXTURES / "extractor_materials"
 MATERIALS = OUT / "materials"
+# Every file gets this modification time (2026-01-01T00:00:00Z).
+FILE_MTIME = 1767225600
+# The current time of _now_iso(): an archive without updated_at or created_at gets it as its seeded run's captured_at.
+NOW_ISO = "2026-01-02T00:00:00+00:00"
 
 
 def stage_a(E: list[float], k: list[float], C0: list[float]) -> dict[str, Any]:
@@ -69,6 +74,9 @@ def make_library() -> None:
     (MATERIALS / "Broken").mkdir(parents=True)
     (MATERIALS / "Broken" / "material.json").write_text("{", encoding="utf-8")
     write(MATERIALS / "_solver_cache" / "x" / "material.json", {"material_name": "cache"})
+    for path in MATERIALS.rglob("*"):
+        if path.is_file():
+            os.utime(path, (FILE_MTIME, FILE_MTIME))
 
 
 def masked(text: str) -> Any:
@@ -80,6 +88,7 @@ def masked(text: str) -> Any:
 
 def main() -> None:
     make_library()
+    material_files._now_iso = lambda: NOW_ISO
     material_files.MATERIALS_DIR = str(MATERIALS)
     material_lut_synthesis.MATERIALS_DIR = str(MATERIALS)
     app = FastAPI()

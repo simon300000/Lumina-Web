@@ -11,10 +11,13 @@
 // - File URLs are masked as "/api/files/<id>"; with include_file_urls, each URL must resolve (fileRegistry) to a file
 //   with the same bytes as the material's material.json or Stage A file.
 // - 422 bodies are compared as loc, msg and type.
+// Environment, as in the reference: every library file has the modification time 2026-01-01T00:00:00Z; the current
+// time is 2026-01-02T00:00:00Z (the captured_at of a seeded verification run without archive times); and the public material catalog cannot be fetched (the oracle only reaches
+// loopback; here fetch fails like a refused connection).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { handleRequest } from "../src/api/app";
 import { fileRegistry } from "../src/api/dependencies";
 import type { EngineRequest } from "../src/engine/http";
@@ -33,12 +36,24 @@ function files(folder: string): string[] {
   });
 }
 
+const FILE_MTIME = 1767225600;
+
 beforeAll(async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-01-02T00:00:00Z"));
+  vi.stubGlobal("fetch", () => Promise.reject(new TypeError("Failed to fetch")));
   await changeUserFiles(async (changes) => {
     for (const file of files(root)) {
-      await changes.write(`materials/${relative(root, file).split("\\").join("/")}`, new Uint8Array(readFileSync(file)));
+      await changes.write(
+        `materials/${relative(root, file).split("\\").join("/")}`, new Uint8Array(readFileSync(file)), FILE_MTIME,
+      );
     }
   });
+});
+
+afterAll(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 
 function request(params: Record<string, string> | null): EngineRequest {
