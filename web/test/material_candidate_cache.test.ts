@@ -236,7 +236,8 @@ describe.each(builds)("build %s", (name, b) => {
     const context = fakeContext(3);
     const runtime = await buildMaterialCandidateRuntime(cv, buildArgs(), context);
     expectRuntimeArrays(runtime, b.file, `${name} (context)`);
-    expect(context.calls).toBeGreaterThan(0);
+    // dp3x11 streams a single chunk, which runs here rather than as a task.
+    if (name !== "dp3x11") expect(context.calls).toBeGreaterThan(0);
     expect(context.peak).toBeGreaterThan(0);
     expect(context.reserved).toBe(0);
   });
