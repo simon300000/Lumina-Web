@@ -29,6 +29,7 @@ import { router as materialSyncRouter } from "./routers/material_sync";
 import { router as resourceActivityRouter } from "./routers/resource_activity";
 import { router as resourcesRouter } from "./routers/resources";
 import { router as sessionRouter } from "./routers/session";
+import { router as singleStageRouter } from "./routers/single_stage";
 import { router as slicerRouter } from "./routers/slicer";
 import { router as systemRouter } from "./routers/system";
 import { startContributionWorker } from "./services/contribution_queue";
@@ -149,6 +150,7 @@ const ROUTERS: APIRouter[] = [
   materialSyncRouter,
   sessionRouter,
   slicerRouter,
+  singleStageRouter,
   systemRouter,
   vectorizerRouter,
   appRouter,
