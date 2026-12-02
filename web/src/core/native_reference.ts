@@ -156,7 +156,8 @@ export function parseReferenceRecipeInteger(value: unknown): number | null {
   return integer >= INT32_MIN && integer <= INT32_MAX ? Number(integer) : null;
 }
 
-function recipeColorLayers(rawRecipes: unknown, meta: LutDict): number {
+/** `_recipe_color_layers`: the colour layers of a representative recipe JSON. */
+export function recipeColorLayers(rawRecipes: unknown, meta: LutDict): number {
   let colorLayers: number | bigint;
   try {
     colorLayers = toPyInt(dictGet(meta, "color_layers", 0));
