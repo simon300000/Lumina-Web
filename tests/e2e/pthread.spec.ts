@@ -54,8 +54,8 @@ let directory = "";
 let integrity = "";
 
 const test = base.extend<{ server: { url: string; requests: string[] } }>({
-  // eslint-disable-next-line no-empty-pattern
-  server: async ({}, use) => {
+  // Its own server, so the shared local proxy must allow its port.
+  server: async ({ localProxy }, use) => {
     const requests: string[] = [];
     const server: Server = createServer((request, response) => {
       const url = new URL(request.url!, "http://localhost");
@@ -73,7 +73,10 @@ const test = base.extend<{ server: { url: string; requests: string[] } }>({
       response.end(readFileSync(join(directory, url.pathname)));
     });
     await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
-    await use({ url: `http://localhost:${(server.address() as AddressInfo).port}`, requests });
+    const { port } = server.address() as AddressInfo;
+    localProxy.allowedPorts.add(port);
+    await use({ url: `http://localhost:${port}`, requests });
+    localProxy.allowedPorts.delete(port);
     server.closeAllConnections();
     await new Promise((done) => server.close(done));
   },

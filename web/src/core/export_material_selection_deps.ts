@@ -39,8 +39,7 @@ export function materialSelectionDependencies(): MaterialSelectionDependencies {
     },
     buildPalettePreviewColors: (palette, colorConfig) =>
       buildPalettePreviewColors(palette as Parameters<typeof buildPalettePreviewColors>[0], originals.get(colorConfig)!),
-    // Python reads the fields with getattr, so None works like empty metadata.
-    buildLutMaterialTypes: (metadata, names) => buildLutMaterialTypes((metadata ?? {}) as LUTMetadata, names),
+    buildLutMaterialTypes: (metadata, names) => buildLutMaterialTypes(metadata as LUTMetadata | null, names),
     resolveMaterialArchiveBackingColorId: () => notPorted("core.converter._resolve_material_archive_backing_color_id"),
   };
 }

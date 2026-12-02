@@ -23,6 +23,12 @@ import { run as runS09 } from "./s09_export_3mf";
 import { generateModelFilename } from "../naming";
 import { run as runS12 } from "./s12_result_assembly";
 import { NotPortedError } from "./not_ported";
+import { run as runS01 } from "./s01_input_validation";
+import { run as runS02 } from "./s02_image_processing";
+import { run as runP01 } from "./p01_preview_validation";
+import { run as runP02 } from "./p02_lut_metadata";
+import { run as runP03 } from "./p03_core_processing";
+import { run as runS03 } from "./s03_color_replacement";
 import { run as runS04 } from "./s04_debug_preview";
 import { run as runS05 } from "./s05_preview_generation";
 import { run as runS10 } from "./s10_color_recipe";
@@ -95,13 +101,13 @@ export interface StepDefinition {
 const step = (label: string, run: Step, progressBefore: number, progressAfter: number, optional = false) =>
   ({ label, run, optional, progressBefore, progressAfter });
 
-export const S01: Step = notPorted("S01", "LUTManager and ColorSystem (lutcore)");
-export const P01: Step = notPorted("P01", "LUTManager and ColorSystem (lutcore)");
+export const S01: Step = (ctx) => runS01(ctx);
+export const P01: Step = (ctx) => runP01(ctx);
 
 /** S01 runs on its own, before the check for the vector branch. */
 export const RASTER_STEPS: StepDefinition[] = [
-  step("S02", notPorted("S02", "load_lut (lutcore) and the preview analysis cache (converterapi)"), 0.05, 0.2),
-  step("S03", notPorted("S03", "edit_projection and color_replay_scope (converterapi)"), 0.2, 0.25),
+  step("S02", (ctx) => runS02(ctx), 0.05, 0.2),
+  step("S03", (ctx) => runS03(ctx), 0.2, 0.25),
   step("S04", runS04, 0.25, 0.28, true),
   step("S05", s05, 0.28, 0.35),
   step("S06", s06, 0.35, 0.45),
@@ -115,8 +121,8 @@ export const RASTER_STEPS: StepDefinition[] = [
 
 /** P01 runs on its own, for an early error check. */
 export const PREVIEW_STEPS: StepDefinition[] = [
-  step("P02", notPorted("P02", "LUTManager and ColorSystem (lutcore)"), 0.1, 0.2),
-  step("P03", notPorted("P03", "load_lut (lutcore) and the edit modules (converterapi)"), 0.2, 0.55),
+  step("P02", (ctx) => runP02(ctx), 0.1, 0.2),
+  step("P03", (ctx) => runP03(ctx), 0.2, 0.55),
   step("P04", runP04, 0.55, 0.7),
   step("P05", runP05, 0.7, 0.8),
   step("P06", runP06, 0.8, 1.0),
