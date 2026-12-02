@@ -287,7 +287,8 @@ function defaultValue(key: string): unknown {
 }
 
 const anyNonzero = (array: NdArray) => {
-  for (const value of array.data as ArrayLike<number | bigint>) if (value !== 0 && value !== 0n) return true;
+  const data = array.data as ArrayLike<number | bigint>;
+  for (let i = 0; i < data.length; i++) if (data[i] !== 0 && data[i] !== 0n) return true;
   return false;
 };
 

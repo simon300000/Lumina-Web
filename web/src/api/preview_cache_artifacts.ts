@@ -148,7 +148,7 @@ export function copyPreviewCacheRef(ref: PreviewCacheRef): PreviewCacheRef {
 /** Return a copy with a fresh cache-state revision. */
 export function refreshPreviewCacheRevision(cache: PreviewCache): PreviewCache {
   if (isPreviewCacheArtifactRef(cache)) return mergePreviewCacheMetadata(cache, {});
-  const updated = { ...cache };
+  const updated: PreviewCache = { ...(cache as PreviewCache) };
   updated[PREVIEW_CACHE_REVISION_KEY] = newRevision();
   return updated;
 }
