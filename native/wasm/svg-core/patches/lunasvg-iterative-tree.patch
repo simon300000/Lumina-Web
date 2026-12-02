@@ -1,0 +1,1987 @@
+diff --git a/source/svgelement.cpp b/source/svgelement.cpp
+index b3f6059..c742b08 100644
+--- a/source/svgelement.cpp
++++ b/source/svgelement.cpp
+@@ -13,6 +13,8 @@
+ #include <cassert>
+ #include <cmath>
+ #include <limits>
++#include <memory>
++#include <optional>
+ #include <utility>
+ #include <vector>
+ 
+@@ -395,43 +397,149 @@ SVGNode* SVGElement::lastChild() const
+     return &*m_children.back();
+ }
+ 
+-Rect SVGElement::fillBoundingBox() const
++// Combines the boxes of all visible children, depth first and in the original order, with a
++// heap stack instead of recursion.
++template<typename BoundingBox>
++static Rect combineChildBoundingBoxes(const SVGElement* root, BoundingBox boundingBox)
+ {
+-    auto fillBoundingBox = Rect::Invalid;
+-    for(const auto& child : m_children) {
+-        if(auto element = toSVGElement(child); element && !element->isHiddenElement()) {
+-            fillBoundingBox.unite(element->localTransform().mapRect(element->fillBoundingBox()));
++    struct Frame {
++        const SVGElement* element;
++        SVGNodeList::const_iterator next;
++        Rect box;
++    };
++
++    std::vector<Frame> stack;
++    stack.push_back({root, root->children().begin(), Rect::Invalid});
++    while(true) {
++        auto& frame = stack.back();
++        if(frame.next != frame.element->children().end()) {
++            auto element = toSVGElement(*frame.next++);
++            if(element == nullptr || element->isHiddenElement())
++                continue;
++            if(element->combinesChildBoundingBoxes()) {
++                stack.push_back({element, element->children().begin(), Rect::Invalid});
++            } else {
++                frame.box.unite(element->localTransform().mapRect(boundingBox(element)));
++            }
++            continue;
+         }
+-    }
+ 
+-    if(!fillBoundingBox.isValid())
+-        fillBoundingBox = Rect::Empty;
+-    return fillBoundingBox;
++        const auto element = frame.element;
++        const Rect box = frame.box.isValid() ? frame.box : Rect::Empty;
++        stack.pop_back();
++        if(stack.empty())
++            return box;
++        stack.back().box.unite(element->localTransform().mapRect(box));
++    }
+ }
+ 
+-Rect SVGElement::strokeBoundingBox() const
++void SVGElement::appendMarkers(std::vector<const SVGElement*>& markers) const
+ {
+-    auto strokeBoundingBox = Rect::Invalid;
+-    for(const auto& child : m_children) {
+-        if(auto element = toSVGElement(child); element && !element->isHiddenElement()) {
+-            strokeBoundingBox.unite(element->localTransform().mapRect(element->strokeBoundingBox()));
++    if(!combinesChildBoundingBoxes())
++        return;
++    // Same elements and order as combineChildBoundingBoxes().
++    std::vector<std::pair<const SVGElement*, SVGNodeList::const_iterator>> stack;
++    stack.emplace_back(this, m_children.begin());
++    while(!stack.empty()) {
++        auto& [current, next] = stack.back();
++        if(next == current->m_children.end()) {
++            stack.pop_back();
++            continue;
+         }
++
++        auto element = toSVGElement(*next++);
++        if(element == nullptr || element->isHiddenElement())
++            continue;
++        if(element->combinesChildBoundingBoxes())
++            stack.emplace_back(element, element->m_children.begin());
++        else
++            element->appendMarkers(markers);
+     }
++}
+ 
+-    if(!strokeBoundingBox.isValid())
+-        strokeBoundingBox = Rect::Empty;
+-    return strokeBoundingBox;
++Rect SVGElement::fillBoundingBox() const
++{
++    return combineChildBoundingBoxes(this, [](const SVGElement* element) {
++        return element->fillBoundingBox();
++    });
++}
++
++Rect SVGElement::strokeBoundingBox() const
++{
++    return combineChildBoundingBoxes(this, [](const SVGElement* element) {
++        return element->strokeBoundingBox();
++    });
+ }
+ 
+ Rect SVGElement::paintBoundingBox() const
+ {
+     if(m_paintBoundingBox.isValid())
+         return m_paintBoundingBox;
+-    m_paintBoundingBox = Rect::Empty;
+-    m_paintBoundingBox = strokeBoundingBox();
+-    assert(m_paintBoundingBox.isValid());
+-    if(m_clipper) m_paintBoundingBox.intersect(m_clipper->clipBoundingBox(this));
+-    if(m_masker) m_paintBoundingBox.intersect(m_masker->maskBoundingBox(this));
++
++    // Follows chains of clip paths and masks with a heap stack. The cached boxes have the same
++    // values at each step as with recursion, so reference cycles end in the same way.
++    // Markers come first, in the order in which the stroke box uses them. A marker that is already
++    // being computed further down the stack does not change until this box is complete, so the
++    // stroke box reads the same values as when it computed its markers itself.
++    enum Step { FindMarkers, ApplyStroke, FindClipper, ApplyClipper, FindMasker, ApplyMasker, Finished };
++    struct Frame {
++        const SVGElement* element;
++        int step;
++        std::vector<const SVGElement*> markers;
++        size_t nextMarker;
++    };
++
++    std::vector<Frame> stack;
++    const auto begin = [&stack](const SVGElement* element) {
++        element->m_paintBoundingBox = Rect::Empty;
++        stack.push_back({element, FindMarkers, {}, 0});
++        element->appendMarkers(stack.back().markers);
++    };
++
++    begin(this);
++    while(!stack.empty()) {
++        auto& frame = stack.back();
++        const auto element = frame.element;
++        const SVGElement* clipper = element->m_clipper;
++        const SVGElement* masker = element->m_masker;
++        if(frame.step == FindMarkers && frame.nextMarker < frame.markers.size()) {
++            const auto marker = frame.markers[frame.nextMarker++];
++            if(!marker->m_paintBoundingBox.isValid())
++                begin(marker);
++            continue;
++        }
++
++        switch(frame.step++) {
++        case FindMarkers:
++            break;
++        case ApplyStroke:
++            element->m_paintBoundingBox = element->strokeBoundingBox();
++            assert(element->m_paintBoundingBox.isValid());
++            break;
++        case FindClipper:
++            if(clipper && !clipper->m_paintBoundingBox.isValid())
++                begin(clipper);
++            break;
++        case ApplyClipper:
++            if(clipper)
++                element->m_paintBoundingBox.intersect(
++                    element->m_clipper->clipBoundingBox(element, clipper->m_paintBoundingBox));
++            break;
++        case FindMasker:
++            if(masker && !masker->m_paintBoundingBox.isValid())
++                begin(masker);
++            break;
++        case ApplyMasker:
++            if(masker)
++                element->m_paintBoundingBox.intersect(
++                    element->m_masker->maskBoundingBox(element, masker->m_paintBoundingBox));
++            break;
++        default:
++            stack.pop_back();
++            break;
++        }
++    }
++
+     return m_paintBoundingBox;
+ }
+ 
+@@ -511,27 +619,30 @@ SVGProperty* SVGElement::getProperty(PropertyID id) const
+ 
+ Size SVGElement::currentViewportSize() const
+ {
+-    auto parent = parentElement();
+-    if(parent == nullptr) {
+-        auto element = static_cast<const SVGSVGElement*>(this);
+-        const auto& viewBox = element->viewBox();
+-        if(viewBox.value().isValid())
+-            return viewBox.value().size();
+-        return Size(300, 150);
+-    }
++    auto current = this;
++    while(true) {
++        auto parent = current->parentElement();
++        if(parent == nullptr) {
++            auto element = static_cast<const SVGSVGElement*>(current);
++            const auto& viewBox = element->viewBox();
++            if(viewBox.value().isValid())
++                return viewBox.value().size();
++            return Size(300, 150);
++        }
+ 
+-    if(parent->id() == ElementID::Svg) {
+-        auto element = static_cast<const SVGSVGElement*>(parent);
+-        const auto& viewBox = element->viewBox();
+-        if(viewBox.value().isValid())
+-            return viewBox.value().size();
+-        LengthContext lengthContext(element);
+-        auto width = lengthContext.valueForLength(element->width());
+-        auto height = lengthContext.valueForLength(element->height());
+-        return Size(width, height);
+-    }
++        if(parent->id() == ElementID::Svg) {
++            auto element = static_cast<const SVGSVGElement*>(parent);
++            const auto& viewBox = element->viewBox();
++            if(viewBox.value().isValid())
++                return viewBox.value().size();
++            LengthContext lengthContext(element);
++            auto width = lengthContext.valueForLength(element->width());
++            auto height = lengthContext.valueForLength(element->height());
++            return Size(width, height);
++        }
+ 
+-    return parent->currentViewportSize();
++        current = parent;
++    }
+ }
+ 
+ void SVGElement::cloneChildren(SVGElement* parentElement) const
+@@ -542,7 +653,7 @@ void SVGElement::cloneChildren(SVGElement* parentElement) const
+                     ->isGeneratedChild(child.get())) {
+             continue;
+         }
+-        parentElement->addChild(child->clone(true));
++        cloneSubtree(child.get(), parentElement);
+     }
+ }
+ 
+@@ -567,12 +678,88 @@ std::unique_ptr<SVGNode> SVGElement::clone(bool deep) const
+     return element;
+ }
+ 
++// Same result and order of work as parent->addChild(node->clone(true)), without recursion: each
++// copy is added to its parent after its own children.
++void SVGElement::cloneSubtree(const SVGNode* node, SVGElement* parent)
++{
++    struct Frame {
++        const SVGElement* source;
++        SVGNodeList::const_iterator next;
++        std::unique_ptr<SVGElement> copy;
++    };
++
++    std::vector<Frame> stack;
++    const auto addTo = [&](std::unique_ptr<SVGNode> copy) {
++        (stack.empty() ? parent : stack.back().copy.get())->addChild(std::move(copy));
++    };
++
++    const auto visit = [&](const SVGNode* current) {
++        const auto source = toSVGElement(current);
++        if(source == nullptr) {
++            addTo(current->clone(true));
++            return;
++        }
++
++        auto copy = SVGElement::create(source->document(), source->m_id);
++        if(!consumeCloneAttributeWork(source->document(), source->m_attributes)) {
++            addTo(std::move(copy));
++            return;
++        }
++
++        copy->setAttributes(source->m_attributes);
++        source->copyDeferredCapabilitiesTo(copy.get());
++        stack.push_back({source, source->m_children.begin(), std::move(copy)});
++    };
++
++    visit(node);
++    while(!stack.empty()) {
++        auto& frame = stack.back();
++        if(frame.next == frame.source->m_children.end()) {
++            auto copy = std::move(frame.copy);
++            stack.pop_back();
++            addTo(std::move(copy));
++            continue;
++        }
++
++        const auto child = (frame.next++)->get();
++        if(frame.source->m_id == ElementID::Use
++                && static_cast<const SVGUseElement*>(frame.source)->isGeneratedChild(child)) {
++            continue;
++        }
++
++        visit(child);
++    }
++}
++
++SVGElement::~SVGElement()
++{
++    // Take deeper children out first, so that destructors do not recurse.
++    SVGNodeList pending;
++    pending.splice(pending.end(), m_children);
++    while(!pending.empty()) {
++        const auto node = std::move(pending.front());
++        pending.pop_front();
++        if(auto element = toSVGElement(node.get()))
++            pending.splice(pending.begin(), element->m_children);
++    }
++}
++
+ void SVGElement::build()
+ {
+-    for(const auto& child : m_children) {
+-        if(auto element = toSVGElement(child)) {
+-            element->build();
++    if(!beginBuild())
++        return;
++    std::vector<std::pair<SVGElement*, SVGNodeList::const_iterator>> stack;
++    stack.emplace_back(this, m_children.begin());
++    while(!stack.empty()) {
++        auto& [current, next] = stack.back();
++        if(next == current->m_children.end()) {
++            current->endBuild();
++            stack.pop_back();
++            continue;
+         }
++
++        if(auto element = toSVGElement(*next++); element && element->beginBuild())
++            stack.emplace_back(element, element->m_children.begin());
+     }
+ }
+ 
+@@ -599,10 +786,36 @@ void SVGElement::layoutElement(const SVGLayoutState& state)
+ 
+ void SVGElement::layoutChildren(SVGLayoutState& state)
+ {
+-    for(const auto& child : m_children) {
+-        if(auto element = toSVGElement(child)) {
+-            element->layout(state);
++    // States refer to their parent, so each one needs a fixed address.
++    struct Frame {
++        std::unique_ptr<SVGLayoutState> ownState;
++        SVGLayoutState* state;
++        SVGNodeList::const_iterator next;
++        SVGNodeList::const_iterator end;
++    };
++
++    std::vector<Frame> stack;
++    stack.push_back({nullptr, &state, m_children.begin(), m_children.end()});
++    while(!stack.empty()) {
++        auto& frame = stack.back();
++        if(frame.next == frame.end) {
++            stack.pop_back();
++            continue;
+         }
++
++        auto element = toSVGElement(*frame.next++);
++        if(element == nullptr)
++            continue;
++        // Text has its own layout. The only other special element, the root, is never a child.
++        if(element->id() == ElementID::Text) {
++            element->layout(*frame.state);
++            continue;
++        }
++
++        auto newState = std::make_unique<SVGLayoutState>(*frame.state, element);
++        element->layoutElement(*newState);
++        const auto statePointer = newState.get();
++        stack.push_back({std::move(newState), statePointer, element->m_children.begin(), element->m_children.end()});
+     }
+ }
+ 
+@@ -613,15 +826,78 @@ void SVGElement::layout(SVGLayoutState& state)
+     layoutChildren(newState);
+ }
+ 
+-void SVGElement::renderChildren(SVGRenderState& state) const
++namespace {
++
++struct SVGRenderStackEntry {
++    std::unique_ptr<SVGRenderFrame> frame;
++    SVGRenderState* state;
++    SVGNodeList::const_iterator next;
++    SVGNodeList::const_iterator end;
++};
++
++// Draws elements and markers in document order with a heap stack. A frame is finished after its
++// children, or its markers, have been drawn.
++void renderStack(std::vector<SVGRenderStackEntry> stack)
+ {
+-    for(const auto& child : m_children) {
+-        if(auto element = toSVGElement(child)) {
+-            element->render(state);
++    const auto push = [&stack](std::unique_ptr<SVGRenderFrame> frame) {
++        const auto state = &frame->state;
++        const auto& children = state->element()->children();
++        stack.push_back({std::move(frame), state, children.begin(), children.end()});
++    };
++
++    while(!stack.empty()) {
++        auto& entry = stack.back();
++        if(entry.frame && entry.frame->geometry) {
++            if(auto marker = entry.frame->geometry->beginNextMarker(*entry.frame)) {
++                push(std::move(marker));
++                continue;
++            }
++        } else if(entry.next != entry.end) {
++            auto element = toSVGElement(*entry.next++);
++            if(element == nullptr)
++                continue;
++            if(auto frame = element->beginRender(*entry.state))
++                push(std::move(frame));
++            continue;
+         }
++
++        if(entry.frame)
++            entry.frame->finish();
++        stack.pop_back();
+     }
+ }
+ 
++} // namespace
++
++void SVGElement::renderChildren(SVGRenderState& state) const
++{
++    std::vector<SVGRenderStackEntry> stack;
++    stack.push_back({nullptr, &state, m_children.begin(), m_children.end()});
++    renderStack(std::move(stack));
++}
++
++void SVGElement::renderFrames(std::unique_ptr<SVGRenderFrame> frame)
++{
++    const auto state = &frame->state;
++    const auto& children = state->element()->children();
++    std::vector<SVGRenderStackEntry> stack;
++    stack.push_back({std::move(frame), state, children.begin(), children.end()});
++    renderStack(std::move(stack));
++}
++
++std::unique_ptr<SVGRenderFrame> SVGElement::beginRender(SVGRenderState& state) const
++{
++    render(state);
++    return nullptr;
++}
++
++void SVGRenderFrame::finish()
++{
++    if(recordedViewportClip)
++        state.recordBoundary(PaintCommandKind::ClipEnd, state.element());
++    state.endGroup(blendInfo);
++}
++
+ void SVGElement::render(SVGRenderState& state) const
+ {
+ }
+@@ -819,9 +1095,15 @@ Transform SVGSVGElement::localTransform() const
+ }
+ 
+ void SVGSVGElement::render(SVGRenderState& state) const
++{
++    if(auto frame = beginRender(state))
++        renderFrames(std::move(frame));
++}
++
++std::unique_ptr<SVGRenderFrame> SVGSVGElement::beginRender(SVGRenderState& state) const
+ {
+     if(isDisplayNone())
+-        return;
++        return nullptr;
+     LengthContext lengthContext(this);
+     const Size viewportSize = {
+         lengthContext.valueForLength(m_width),
+@@ -829,11 +1111,10 @@ void SVGSVGElement::render(SVGRenderState& state) const
+     };
+ 
+     if(viewportSize.isEmpty())
+-        return;
+-    SVGBlendInfo blendInfo(this);
+-    SVGRenderState newState(this, state, localTransform());
+-    newState.beginGroup(blendInfo);
+-    bool recordedViewportClip = false;
++        return nullptr;
++    auto frame = std::make_unique<SVGRenderFrame>(this, state, localTransform());
++    auto& newState = frame->state;
++    newState.beginGroup(frame->blendInfo);
+     if(isOverflowHidden()) {
+         const auto clipRect = getClipRect(viewportSize);
+         if(newState.recorder() && !newState.recordingSuppressed()) {
+@@ -842,14 +1123,11 @@ void SVGSVGElement::render(SVGRenderState& state) const
+             newState->setColor(Color::White);
+             newState.recordPath(PaintCommandKind::ClipBegin, clipPath,
+                                 FillRule::NonZero, nullptr, this);
+-            recordedViewportClip = true;
++            frame->recordedViewportClip = true;
+         }
+         newState->clipRect(clipRect, FillRule::NonZero, newState.currentTransform());
+     }
+-    renderChildren(newState);
+-    if(recordedViewportClip)
+-        newState.recordBoundary(PaintCommandKind::ClipEnd, this);
+-    newState.endGroup(blendInfo);
++    return frame;
+ }
+ 
+ SVGRootElement::SVGRootElement(Document* document)
+@@ -956,27 +1234,35 @@ Transform SVGUseElement::localTransform() const
+ }
+ 
+ void SVGUseElement::render(SVGRenderState& state) const
++{
++    if(auto frame = beginRender(state))
++        renderFrames(std::move(frame));
++}
++
++std::unique_ptr<SVGRenderFrame> SVGUseElement::beginRender(SVGRenderState& state) const
+ {
+     if(isDisplayNone())
+-        return;
+-    SVGBlendInfo blendInfo(this);
+-    SVGRenderState newState(this, state, localTransform());
+-    newState.beginGroup(blendInfo);
+-    renderChildren(newState);
+-    newState.endGroup(blendInfo);
++        return nullptr;
++    auto frame = std::make_unique<SVGRenderFrame>(this, state, localTransform());
++    frame->state.beginGroup(frame->blendInfo);
++    return frame;
+ }
+ 
+-void SVGUseElement::build()
++bool SVGUseElement::beginBuild()
+ {
+     if(!document()->preflightUseCloneWork() || !document()->beginUseExpansion())
+-        return;
++        return false;
+     if(auto targetElement = getTargetElement(document())) {
+         if(auto newElement = cloneTargetElement(targetElement)) {
+             m_generatedChild = addChild(std::move(newElement));
+         }
+     }
+ 
+-    SVGGraphicsElement::build();
++    return true;
++}
++
++void SVGUseElement::endBuild()
++{
+     document()->endUseExpansion();
+ }
+ 
+@@ -1127,14 +1413,18 @@ SVGGElement::SVGGElement(Document* document)
+ }
+ 
+ void SVGGElement::render(SVGRenderState& state) const
++{
++    if(auto frame = beginRender(state))
++        renderFrames(std::move(frame));
++}
++
++std::unique_ptr<SVGRenderFrame> SVGGElement::beginRender(SVGRenderState& state) const
+ {
+     if(isDisplayNone())
+-        return;
+-    SVGBlendInfo blendInfo(this);
+-    SVGRenderState newState(this, state, localTransform());
+-    newState.beginGroup(blendInfo);
+-    renderChildren(newState);
+-    newState.endGroup(blendInfo);
++        return nullptr;
++    auto frame = std::make_unique<SVGRenderFrame>(this, state, localTransform());
++    frame->state.beginGroup(frame->blendInfo);
++    return frame;
+ }
+ 
+ SVGDefsElement::SVGDefsElement(Document* document)
+@@ -1204,14 +1494,13 @@ Rect SVGMarkerElement::markerBoundingBox(const Point& origin, float angle, float
+     return markerTransform(origin, angle, strokeWidth).mapRect(paintBoundingBox());
+ }
+ 
+-void SVGMarkerElement::renderMarker(SVGRenderState& state, const Point& origin, float angle, float strokeWidth) const
++std::unique_ptr<SVGRenderFrame> SVGMarkerElement::beginMarker(SVGRenderState& state, const Point& origin, float angle, float strokeWidth) const
+ {
+     if(state.hasCycleReference(this))
+-        return;
+-    SVGBlendInfo blendInfo(this);
+-    SVGRenderState newState(this, state, markerTransform(origin, angle, strokeWidth));
+-    newState.beginGroup(blendInfo);
+-    bool recordedViewportClip = false;
++        return nullptr;
++    auto frame = std::make_unique<SVGRenderFrame>(this, state, markerTransform(origin, angle, strokeWidth));
++    auto& newState = frame->state;
++    newState.beginGroup(frame->blendInfo);
+     if(isOverflowHidden()) {
+         const auto clipRect = getClipRect(markerSize());
+         if(newState.recorder() && !newState.recordingSuppressed()) {
+@@ -1220,14 +1509,11 @@ void SVGMarkerElement::renderMarker(SVGRenderState& state, const Point& origin,
+             newState->setColor(Color::White);
+             newState.recordPath(PaintCommandKind::ClipBegin, clipPath,
+                                 FillRule::NonZero, nullptr, this);
+-            recordedViewportClip = true;
++            frame->recordedViewportClip = true;
+         }
+         newState->clipRect(clipRect, FillRule::NonZero, newState.currentTransform());
+     }
+-    renderChildren(newState);
+-    if(recordedViewportClip)
+-        newState.recordBoundary(PaintCommandKind::ClipEnd, this);
+-    newState.endGroup(blendInfo);
++    return frame;
+ }
+ 
+ Transform SVGMarkerElement::localTransform() const
+@@ -1242,9 +1528,9 @@ SVGClipPathElement::SVGClipPathElement(Document* document)
+     addProperty(m_clipPathUnits);
+ }
+ 
+-Rect SVGClipPathElement::clipBoundingBox(const SVGElement* element) const
++Rect SVGClipPathElement::clipBoundingBox(const SVGElement* element, const Rect& paintBox) const
+ {
+-    auto clipBoundingBox = paintBoundingBox();
++    auto clipBoundingBox = paintBox;
+     if(m_clipPathUnits.value() == Units::ObjectBoundingBox) {
+         auto bbox = element->fillBoundingBox();
+         clipBoundingBox.x = clipBoundingBox.x * bbox.w + bbox.x;
+@@ -1422,9 +1708,9 @@ Rect SVGMaskElement::maskRect(const SVGElement* element) const
+     return maskRect;
+ }
+ 
+-Rect SVGMaskElement::maskBoundingBox(const SVGElement* element) const
++Rect SVGMaskElement::maskBoundingBox(const SVGElement* element, const Rect& paintBox) const
+ {
+-    auto maskBoundingBox = paintBoundingBox();
++    auto maskBoundingBox = paintBox;
+     if(m_maskContentUnits.value() == Units::ObjectBoundingBox) {
+         auto bbox = element->fillBoundingBox();
+         maskBoundingBox.x = maskBoundingBox.x * bbox.w + bbox.x;
+@@ -1480,7 +1766,8 @@ struct UseCloneEstimate {
+ struct UseCloneCacheKey {
+     int32_t targetSourceIndex;
+     size_t activeDepth;
+-    std::vector<int32_t> ancestorSourceIds;
++    // Equal lists always have the same number.
++    size_t ancestorList;
+ 
+     bool operator<(const UseCloneCacheKey& other) const
+     {
+@@ -1488,7 +1775,7 @@ struct UseCloneCacheKey {
+             return targetSourceIndex < other.targetSourceIndex;
+         if(activeDepth != other.activeDepth)
+             return activeDepth < other.activeDepth;
+-        return ancestorSourceIds < other.ancestorSourceIds;
++        return ancestorList < other.ancestorList;
+     }
+ };
+ 
+@@ -1528,12 +1815,16 @@ bool addCloneAttributeWork(const AttributeList& attributes,
+ bool addCloneSubtreeWork(const SVGElement* element,
+                          UseCloneEstimate& estimate)
+ {
+-    if(!addCloneAttributeWork(element->attributes(), estimate))
+-        return false;
+-    for(const auto& child : element->children()) {
+-        if(auto childElement = toSVGElement(child)) {
+-            if(!addCloneSubtreeWork(childElement, estimate))
+-                return false;
++    std::vector<const SVGElement*> pending{element};
++    while(!pending.empty()) {
++        const auto current = pending.back();
++        pending.pop_back();
++        if(!addCloneAttributeWork(current->attributes(), estimate))
++            return false;
++        const auto& children = current->children();
++        for(auto it = children.rbegin(); it != children.rend(); ++it) {
++            if(auto childElement = toSVGElement(*it))
++                pending.push_back(childElement);
+         }
+     }
+     return true;
+@@ -1547,148 +1838,196 @@ public:
+ 
+     bool estimate(const SVGElement* root)
+     {
+-        std::vector<int32_t> ancestorSourceIds;
+-        return estimateBuiltElement(root, true, ancestorSourceIds, 0,
+-                                    m_estimate);
++        return estimateBuiltElement(root, true, EMPTY_LIST, 0, m_estimate);
+     }
+ 
+ private:
+-    using AncestorSourceIds = std::vector<int32_t>;
++    // Lists of ancestor source ids. Each list is stored as its last id and the number of the list
++    // before it, and is created only once. So lists share their storage (a chain of n references
++    // needs n entries per list otherwise), and two lists are equal if their numbers are equal.
++    static constexpr size_t EMPTY_LIST = 0;
++
++    struct AncestorList {
++        size_t previous;
++        int32_t sourceId;
++    };
++
++    size_t appendElementId(const SVGElement* element, size_t list)
++    {
++        if(element->getAttribute(PropertyID::Id).empty())
++            return list;
++        const auto [entry, created] = m_listNumbers.try_emplace(
++            std::make_pair(list, element->sourceIndex()), m_lists.size() + 1);
++        if(created)
++            m_lists.push_back({list, element->sourceIndex()});
++        return entry->second;
++    }
+ 
+-    static void appendElementId(const SVGElement* element,
+-                                AncestorSourceIds& ancestorSourceIds)
++    bool containsTargetId(const SVGElement* targetElement, size_t list) const
+     {
+-        if(!element->getAttribute(PropertyID::Id).empty())
+-            ancestorSourceIds.push_back(element->sourceIndex());
++        while(list != EMPTY_LIST) {
++            const auto& entry = m_lists[list - 1];
++            if(entry.sourceId == targetElement->sourceIndex())
++                return true;
++            list = entry.previous;
++        }
++        return false;
+     }
+ 
+-    static bool containsTargetId(const SVGElement* targetElement,
+-                                 const AncestorSourceIds& ancestorSourceIds)
++    // One call of the former mutually recursive functions. Any failure ends the whole estimate.
++    struct Frame {
++        enum class Kind { Built, Use, Target };
++
++        Kind kind;
++        const SVGElement* element;
++        bool originalInstance;
++        bool includeSourceChildren;
++        size_t ancestorList;
++        size_t activeDepth;
++        UseCloneEstimate* estimate;
++
++        bool started{false};
++        bool visitsChildren{false};
++        SVGNodeList::const_iterator next{};
++        size_t childAncestors{EMPTY_LIST};
++        UseCloneEstimate targetEstimate{};
++        std::optional<UseCloneCacheKey> key{};
++    };
++
++    // Frames refer to data of the frames below them, so each one needs a fixed address.
++    using FrameStack = std::vector<std::unique_ptr<Frame>>;
++
++    static void push(FrameStack& stack, Frame::Kind kind, const SVGElement* element,
++                     bool originalInstance, bool includeSourceChildren,
++                     size_t ancestorList, size_t activeDepth,
++                     UseCloneEstimate& estimate)
+     {
+-        return std::find(ancestorSourceIds.begin(), ancestorSourceIds.end(),
+-                         targetElement->sourceIndex())
+-            != ancestorSourceIds.end();
++        stack.push_back(std::make_unique<Frame>(Frame{
++            kind, element, originalInstance, includeSourceChildren,
++            ancestorList, activeDepth, &estimate}));
+     }
+ 
+     bool estimateBuiltElement(const SVGElement* element,
+                               bool originalInstance,
+-                              const AncestorSourceIds& ancestorSourceIds,
++                              size_t ancestorList,
+                               size_t activeDepth,
+                               UseCloneEstimate& estimate)
+     {
+-        if(element->id() == ElementID::Use) {
+-            return estimateUse(
+-                static_cast<const SVGUseElement*>(element), originalInstance,
+-                true, ancestorSourceIds, activeDepth, estimate);
+-        }
+-
+-        auto childAncestors = ancestorSourceIds;
+-        appendElementId(element, childAncestors);
+-        for(const auto& child : element->children()) {
+-            if(auto childElement = toSVGElement(child)) {
+-                if(!estimateBuiltElement(childElement, originalInstance,
+-                                         childAncestors, activeDepth,
+-                                         estimate)) {
++        FrameStack stack;
++        push(stack, Frame::Kind::Built, element, originalInstance, true,
++             ancestorList, activeDepth, estimate);
++        while(!stack.empty()) {
++            auto& frame = *stack.back();
++            if(!frame.started) {
++                frame.started = true;
++                if(frame.kind == Frame::Kind::Built
++                        && frame.element->id() == ElementID::Use) {
++                    frame.kind = Frame::Kind::Use;
++                }
++                bool finished = false;
++                if(!start(frame, stack, finished))
+                     return false;
++                if(finished)
++                    stack.pop_back();
++                continue;
++            }
++
++            if(frame.visitsChildren
++                    && frame.next != frame.element->children().end()) {
++                if(auto childElement = toSVGElement(*frame.next++)) {
++                    const bool isTarget = frame.kind == Frame::Kind::Target;
++                    push(stack, Frame::Kind::Built, childElement,
++                         !isTarget && frame.originalInstance, true,
++                         frame.childAncestors,
++                         frame.activeDepth + (frame.kind == Frame::Kind::Use ? 1 : 0),
++                         isTarget ? frame.targetEstimate : *frame.estimate);
+                 }
++                continue;
+             }
++
++            if(frame.kind == Frame::Kind::Target) {
++                m_targetCache.emplace(*frame.key, frame.targetEstimate);
++                if(!addEstimate(frame.targetEstimate, *frame.estimate))
++                    return false;
++            }
++            stack.pop_back();
+         }
+         return true;
+     }
+ 
+-    bool estimateUse(const SVGUseElement* useElement,
+-                     bool originalInstance,
+-                     bool includeSourceChildren,
+-                     const AncestorSourceIds& ancestorSourceIds,
+-                     size_t activeDepth,
+-                     UseCloneEstimate& estimate)
++    // Does the work before a frame's children. It can push one frame, which runs before them.
++    bool start(Frame& frame, FrameStack& stack, bool& finished)
+     {
+-        if(!addExpansionWork(1, estimate)) {
+-            return false;
++        const auto visitChildren = [&frame] {
++            frame.visitsChildren = true;
++            frame.next = frame.element->children().begin();
++        };
++
++        if(frame.kind == Frame::Kind::Built) {
++            frame.childAncestors = appendElementId(frame.element, frame.ancestorList);
++            visitChildren();
++            return true;
+         }
+ 
+-        auto childAncestors = ancestorSourceIds;
+-        appendElementId(useElement, childAncestors);
+-        auto* targetElement = useElement->getTargetElement(m_document);
+-        const bool canClone = targetElement != nullptr
+-            && (!originalInstance || targetElement != useElement)
+-            && !isDisallowedElement(targetElement)
+-            && !containsTargetId(targetElement, ancestorSourceIds);
+-
+-        if(canClone) {
+-            if(targetElement->id() == ElementID::Svg
+-                    || targetElement->id() == ElementID::Symbol) {
+-                for(const auto& attribute : useElement->attributes()) {
+-                    if(attribute.id() != PropertyID::Width
+-                            && attribute.id() != PropertyID::Height) {
+-                        continue;
+-                    }
+-                    if(!addCloneWork(attribute.value().size() + 1, estimate))
+-                        return false;
+-                }
+-            }
+-            if(!estimateClonedTarget(targetElement, childAncestors,
+-                                     activeDepth + 1, estimate)) {
++        if(frame.kind == Frame::Kind::Use) {
++            const auto useElement = static_cast<const SVGUseElement*>(frame.element);
++            if(!addExpansionWork(1, *frame.estimate)) {
+                 return false;
+             }
+-        }
+ 
+-        if(includeSourceChildren) {
+-            for(const auto& child : useElement->children()) {
+-                if(auto childElement = toSVGElement(child)) {
+-                    if(!estimateBuiltElement(childElement, originalInstance,
+-                                             childAncestors, activeDepth + 1,
+-                                             estimate)) {
+-                        return false;
++            frame.childAncestors = appendElementId(useElement, frame.ancestorList);
++            if(frame.includeSourceChildren)
++                visitChildren();
++            auto* targetElement = useElement->getTargetElement(m_document);
++            const bool canClone = targetElement != nullptr
++                && (!frame.originalInstance || targetElement != useElement)
++                && !isDisallowedElement(targetElement)
++                && !containsTargetId(targetElement, frame.ancestorList);
++
++            if(canClone) {
++                if(targetElement->id() == ElementID::Svg
++                        || targetElement->id() == ElementID::Symbol) {
++                    for(const auto& attribute : useElement->attributes()) {
++                        if(attribute.id() != PropertyID::Width
++                                && attribute.id() != PropertyID::Height) {
++                            continue;
++                        }
++                        if(!addCloneWork(attribute.value().size() + 1, *frame.estimate))
++                            return false;
+                     }
+                 }
++                push(stack, Frame::Kind::Target, targetElement, false, false,
++                     frame.childAncestors, frame.activeDepth + 1, *frame.estimate);
+             }
++            return true;
+         }
+-        return true;
+-    }
+ 
+-    bool estimateClonedTarget(const SVGElement* targetElement,
+-                              const AncestorSourceIds& ancestorSourceIds,
+-                              size_t activeDepth,
+-                              UseCloneEstimate& estimate)
+-    {
+-        const UseCloneCacheKey key{
+-            targetElement->sourceIndex(), activeDepth, ancestorSourceIds};
+-        const auto cached = m_targetCache.find(key);
+-        if(cached != m_targetCache.end())
+-            return addEstimate(cached->second, estimate);
+-
+-        UseCloneEstimate targetEstimate;
+-        if(targetElement->id() == ElementID::Use) {
+-            if(!addCloneAttributeWork(targetElement->attributes(),
+-                                      targetEstimate)
+-                    || !estimateUse(
+-                        static_cast<const SVGUseElement*>(targetElement),
+-                        false, false, ancestorSourceIds, activeDepth,
+-                        targetEstimate)) {
+-                return false;
+-            }
+-        } else {
+-            if(!addCloneSubtreeWork(targetElement, targetEstimate))
++        frame.key = UseCloneCacheKey{
++            frame.element->sourceIndex(), frame.activeDepth, frame.ancestorList};
++        const auto cached = m_targetCache.find(*frame.key);
++        if(cached != m_targetCache.end()) {
++            finished = true;
++            return addEstimate(cached->second, *frame.estimate);
++        }
++
++        if(frame.element->id() == ElementID::Use) {
++            if(!addCloneAttributeWork(frame.element->attributes(), frame.targetEstimate))
+                 return false;
+-            auto childAncestors = ancestorSourceIds;
+-            appendElementId(targetElement, childAncestors);
+-            for(const auto& child : targetElement->children()) {
+-                if(auto childElement = toSVGElement(child)) {
+-                    if(!estimateBuiltElement(childElement, false,
+-                                             childAncestors, activeDepth,
+-                                             targetEstimate)) {
+-                        return false;
+-                    }
+-                }
+-            }
++            push(stack, Frame::Kind::Use, frame.element, false, false,
++                 frame.ancestorList, frame.activeDepth, frame.targetEstimate);
++            return true;
+         }
+ 
+-        m_targetCache.emplace(key, targetEstimate);
+-        return addEstimate(targetEstimate, estimate);
++        if(!addCloneSubtreeWork(frame.element, frame.targetEstimate))
++            return false;
++        frame.childAncestors = appendElementId(frame.element, frame.ancestorList);
++        visitChildren();
++        return true;
+     }
+ 
+     Document* m_document;
++    std::vector<AncestorList> m_lists;
++    std::map<std::pair<size_t, int32_t>, size_t> m_listNumbers;
+     std::map<UseCloneCacheKey, UseCloneEstimate> m_targetCache;
+     UseCloneEstimate m_estimate;
+ };
+diff --git a/source/svgelement.h b/source/svgelement.h
+index d5d2c69..a0323c1 100644
+--- a/source/svgelement.h
++++ b/source/svgelement.h
+@@ -8,6 +8,9 @@
+ #include <forward_list>
+ #include <list>
+ #include <map>
++#include <memory>
++#include <utility>
++#include <vector>
+ 
+ namespace lunasvg {
+ 
+@@ -135,6 +138,7 @@ class SVGMaskElement;
+ class SVGPaintElement;
+ class SVGLayoutState;
+ class SVGRenderState;
++struct SVGRenderFrame;
+ 
+ extern const std::string emptyString;
+ 
+@@ -143,7 +147,7 @@ public:
+     static std::unique_ptr<SVGElement> create(Document* document, ElementID id);
+ 
+     SVGElement(Document* document, ElementID id);
+-    virtual ~SVGElement() = default;
++    virtual ~SVGElement();
+ 
+     bool hasAttribute(std::string_view name) const;
+     const std::string& getAttribute(std::string_view name) const;
+@@ -210,6 +214,8 @@ public:
+     void markUnrepresentedChild() { m_hasUnrepresentedChild = true; }
+ 
+     virtual Transform localTransform() const { return Transform::Identity; }
++    // False for elements that compute both boxes themselves instead of from their children.
++    virtual bool combinesChildBoundingBoxes() const { return true; }
+     virtual Rect fillBoundingBox() const;
+     virtual Rect strokeBoundingBox() const;
+     virtual Rect paintBoundingBox() const;
+@@ -230,9 +236,14 @@ public:
+     float font_size() const { return m_font_size; }
+ 
+     void cloneChildren(SVGElement* parentElement) const;
++    static void cloneSubtree(const SVGNode* node, SVGElement* parent);
+     std::unique_ptr<SVGNode> clone(bool deep) const final;
+ 
+-    virtual void build();
++    // Walks the tree with a heap stack, because browsers have small call stacks.
++    void build();
++    // Called before and after the children. False skips the children and endBuild().
++    virtual bool beginBuild() { return true; }
++    virtual void endBuild() {}
+ 
+     virtual void layoutElement(const SVGLayoutState& state);
+     void layoutChildren(SVGLayoutState& state);
+@@ -240,6 +251,13 @@ public:
+ 
+     void renderChildren(SVGRenderState& state) const;
+     virtual void render(SVGRenderState& state) const;
++    // Containers return a frame, and then their children are rendered without recursion. Other
++    // elements draw themselves with render() and return null.
++    virtual std::unique_ptr<SVGRenderFrame> beginRender(SVGRenderState& state) const;
++    // Draws the children or markers of a frame, then finishes it.
++    static void renderFrames(std::unique_ptr<SVGRenderFrame> frame);
++    // Adds the markers that the stroke bounding box needs, in the order in which it uses them.
++    virtual void appendMarkers(std::vector<const SVGElement*>& markers) const;
+ 
+     bool isDisplayNone() const { return m_display == Display::None; }
+     bool isOverflowHidden() const { return m_overflow == Overflow::Hidden; }
+@@ -317,9 +335,17 @@ template<typename T>
+ inline void SVGElement::transverse(T callback)
+ {
+     callback(this);
+-    for(const auto& child : m_children) {
+-        if(auto element = toSVGElement(child)) {
+-            element->transverse(callback);
++    std::vector<std::pair<SVGNodeList::const_iterator, const SVGNodeList*>> stack;
++    stack.emplace_back(m_children.begin(), &m_children);
++    while(!stack.empty()) {
++        auto& [next, list] = stack.back();
++        if(next == list->end()) {
++            stack.pop_back();
++            continue;
++        }
++        if(auto element = toSVGElement(*next++)) {
++            callback(element);
++            stack.emplace_back(element->m_children.begin(), &element->m_children);
+         }
+     }
+ }
+@@ -414,6 +440,7 @@ public:
+     Transform contentTransform() const override;
+     Transform localTransform() const override;
+     void render(SVGRenderState& state) const override;
++    std::unique_ptr<SVGRenderFrame> beginRender(SVGRenderState& state) const override;
+ 
+ private:
+     SVGLength m_x;
+@@ -458,7 +485,9 @@ public:
+     Transform contentTransform() const final;
+     Transform localTransform() const final;
+     void render(SVGRenderState& state) const final;
+-    void build() final;
++    std::unique_ptr<SVGRenderFrame> beginRender(SVGRenderState& state) const final;
++    bool beginBuild() final;
++    void endBuild() final;
+     const SVGNode* generatedChild() const { return m_generatedChild; }
+     bool isGeneratedChild(const SVGNode* child) const
+     {
+@@ -485,6 +514,7 @@ public:
+     const SVGPreserveAspectRatio& preserveAspectRatio() const { return m_preserveAspectRatio; }
+     const Bitmap& image() const { return m_image; }
+ 
++    bool combinesChildBoundingBoxes() const final { return false; }
+     Rect fillBoundingBox() const final;
+     Rect strokeBoundingBox() const final;
+     void render(SVGRenderState& state) const final;
+@@ -509,6 +539,7 @@ public:
+     SVGGElement(Document* document);
+ 
+     void render(SVGRenderState& state) const final;
++    std::unique_ptr<SVGRenderFrame> beginRender(SVGRenderState& state) const final;
+ };
+ 
+ class SVGDefsElement final : public SVGGraphicsElement {
+@@ -532,7 +563,7 @@ public:
+ 
+     Transform markerTransform(const Point& origin, float angle, float strokeWidth) const;
+     Rect markerBoundingBox(const Point& origin, float angle, float strokeWidth) const;
+-    void renderMarker(SVGRenderState& state, const Point& origin, float angle, float strokeWidth) const;
++    std::unique_ptr<SVGRenderFrame> beginMarker(SVGRenderState& state, const Point& origin, float angle, float strokeWidth) const;
+ 
+     Transform localTransform() const final;
+ 
+@@ -550,7 +581,8 @@ public:
+     SVGClipPathElement(Document* document);
+ 
+     const SVGEnumeration<Units>& clipPathUnits() const { return m_clipPathUnits; }
+-    Rect clipBoundingBox(const SVGElement* element) const;
++    // paintBox is the result of this element's paintBoundingBox().
++    Rect clipBoundingBox(const SVGElement* element, const Rect& paintBox) const;
+ 
+     void applyClipMask(SVGRenderState& state) const;
+     void applyClipPath(SVGRenderState& state) const;
+@@ -573,7 +605,7 @@ public:
+     const SVGEnumeration<Units>& maskContentUnits() const { return m_maskContentUnits; }
+ 
+     Rect maskRect(const SVGElement* element) const;
+-    Rect maskBoundingBox(const SVGElement* element) const;
++    Rect maskBoundingBox(const SVGElement* element, const Rect& paintBox) const;
+     void applyMask(SVGRenderState& state) const;
+ 
+     void layoutElement(const SVGLayoutState& state) final;
+diff --git a/source/svggeometryelement.cpp b/source/svggeometryelement.cpp
+index d2dc5ee..acefd09 100644
+--- a/source/svggeometryelement.cpp
++++ b/source/svggeometryelement.cpp
+@@ -11,9 +11,9 @@ Rect SVGMarkerPosition::markerBoundingBox(float strokeWidth) const
+     return m_element->markerBoundingBox(m_origin, m_angle, strokeWidth);
+ }
+ 
+-void SVGMarkerPosition::renderMarker(SVGRenderState& state, float strokeWidth) const
++std::unique_ptr<SVGRenderFrame> SVGMarkerPosition::beginMarker(SVGRenderState& state, float strokeWidth) const
+ {
+-    m_element->renderMarker(state, m_origin, m_angle, strokeWidth);
++    return m_element->beginMarker(state, m_origin, m_angle, strokeWidth);
+ }
+ 
+ SVGGeometryElement::SVGGeometryElement(Document* document, ElementID id)
+@@ -141,17 +141,24 @@ void SVGGeometryElement::updateMarkerPositions(SVGMarkerPositionList& positions,
+ }
+ 
+ void SVGGeometryElement::render(SVGRenderState& state) const
++{
++    if(auto frame = beginRender(state))
++        renderFrames(std::move(frame));
++}
++
++// Draws the path. Its markers are drawn later by the returned frame, without recursion.
++std::unique_ptr<SVGRenderFrame> SVGGeometryElement::beginRender(SVGRenderState& state) const
+ {
+     if(isDisplayNone() || isVisibilityHidden())
+-        return;
+-    SVGBlendInfo blendInfo(this);
+-    SVGRenderState newState(this, state, localTransform());
+-    newState.beginGroup(blendInfo);
++        return nullptr;
++    auto frame = std::make_unique<SVGRenderFrame>(this, state, localTransform());
++    auto& newState = frame->state;
++    newState.beginGroup(frame->blendInfo);
+     if(m_path.isNull()) {
+         if(m_fill.isRenderable() || m_stroke.isRenderable())
+             newState.recordDeferredCapabilities();
+-        newState.endGroup(blendInfo);
+-        return;
++        frame->finish();
++        return nullptr;
+     }
+     if(newState.mode() == SVGRenderMode::Clipping) {
+         newState->setColor(Color::White);
+@@ -167,31 +174,54 @@ void SVGGeometryElement::render(SVGRenderState& state) const
+             newState->strokePath(m_path, m_strokeData, newState.currentTransform());
+         }
+ 
+-        const bool markerPathPrecisionSafe = m_markerPositions.empty()
++        frame->geometry = this;
++        frame->markerPathPrecisionSafe = m_markerPositions.empty()
+             || !newState.recorder()
+             || sourcePathMatchesRecordedFloat(this, m_path);
+-        for(const auto& markerPosition : m_markerPositions) {
+-            const auto orientType = markerPosition.element()->orient().orientType();
+-            if(newState.recorder()
+-                    && (!markerPathPrecisionSafe
+-                        || (orientType != SVGAngle::OrientType::Angle
+-                            && (strokeDirectionInputAmbiguous()
+-                                || isolatedStrokeDirectionInputAmbiguous()
+-                                || relativePathPrecisionError() > 0.0)))) {
+-                // Marker origins and automatic directions are currently
+-                // walked over Luna's float path. A marker can amplify even a
+-                // tiny source-coordinate mismatch, so only record it when the
+-                // walked path is byte-for-byte equivalent to the exact source
+-                // path used by the geometry recorder.
+-                newState.recordCapabilityIssue(
+-                    "unsupported_input_precision", this);
+-                break;
+-            }
+-            markerPosition.renderMarker(newState, m_strokeData.lineWidth());
++        return frame;
++    }
++
++    frame->finish();
++    return nullptr;
++}
++
++std::unique_ptr<SVGRenderFrame> SVGGeometryElement::beginNextMarker(SVGRenderFrame& frame) const
++{
++    auto& newState = frame.state;
++    while(frame.nextMarker < m_markerPositions.size()) {
++        const auto& markerPosition = m_markerPositions[frame.nextMarker++];
++        const auto orientType = markerPosition.element()->orient().orientType();
++        if(newState.recorder()
++                && (!frame.markerPathPrecisionSafe
++                    || (orientType != SVGAngle::OrientType::Angle
++                        && (strokeDirectionInputAmbiguous()
++                            || isolatedStrokeDirectionInputAmbiguous()
++                            || relativePathPrecisionError() > 0.0)))) {
++            // Marker origins and automatic directions are currently
++            // walked over Luna's float path. A marker can amplify even a
++            // tiny source-coordinate mismatch, so only record it when the
++            // walked path is byte-for-byte equivalent to the exact source
++            // path used by the geometry recorder.
++            newState.recordCapabilityIssue(
++                "unsupported_input_precision", this);
++            frame.nextMarker = m_markerPositions.size();
++            break;
+         }
++        if(auto marker = markerPosition.beginMarker(newState, m_strokeData.lineWidth()))
++            return marker;
+     }
++    return nullptr;
++}
+ 
+-    newState.endGroup(blendInfo);
++void SVGGeometryElement::appendMarkers(std::vector<const SVGElement*>& markers) const
++{
++    const SVGElement* last = nullptr;
++    for(const auto& markerPosition : m_markerPositions) {
++        // A path uses at most three different markers, but can use one many times.
++        if(markerPosition.element() != last)
++            markers.push_back(markerPosition.element());
++        last = markerPosition.element();
++    }
+ }
+ 
+ SVGLineElement::SVGLineElement(Document* document)
+diff --git a/source/svggeometryelement.h b/source/svggeometryelement.h
+index fa568f4..75a70c3 100644
+--- a/source/svggeometryelement.h
++++ b/source/svggeometryelement.h
+@@ -16,7 +16,8 @@ public:
+   float angle() const { return m_angle; }
+ 
+   Rect markerBoundingBox(float strokeWidth) const;
+-  void renderMarker(SVGRenderState &state, float strokeWidth) const;
++  std::unique_ptr<SVGRenderFrame> beginMarker(SVGRenderState &state,
++                                              float strokeWidth) const;
+ 
+ private:
+   const SVGMarkerElement *m_element;
+@@ -32,6 +33,7 @@ public:
+ 
+   bool isGeometryElement() const final { return true; }
+ 
++  bool combinesChildBoundingBoxes() const override { return false; }
+   Rect fillBoundingBox() const override { return m_fillBoundingBox; }
+   Rect strokeBoundingBox() const override;
+   void layoutElement(const SVGLayoutState &state) override;
+@@ -48,6 +50,11 @@ public:
+   void updateMarkerPositions(SVGMarkerPositionList &positions,
+                              const SVGLayoutState &state);
+   void render(SVGRenderState &state) const override;
++  std::unique_ptr<SVGRenderFrame>
++  beginRender(SVGRenderState &state) const override;
++  // Begins the next marker of a frame from beginRender(), or returns null after the last one.
++  std::unique_ptr<SVGRenderFrame> beginNextMarker(SVGRenderFrame &frame) const;
++  void appendMarkers(std::vector<const SVGElement *> &markers) const override;
+ 
+   const Path &path() const { return m_path; }
+   const SVGPaintServer &fillPaintServer() const { return m_fill; }
+diff --git a/source/svgparser.cpp b/source/svgparser.cpp
+index 1b811ce..28c4b87 100644
+--- a/source/svgparser.cpp
++++ b/source/svgparser.cpp
+@@ -132,6 +132,13 @@ struct PseudoClassSelector {
+         OnlyOfType
+     };
+ 
++    PseudoClassSelector() = default;
++    PseudoClassSelector(const PseudoClassSelector&) = default;
++    PseudoClassSelector(PseudoClassSelector&&) = default;
++    PseudoClassSelector& operator=(const PseudoClassSelector&) = default;
++    PseudoClassSelector& operator=(PseudoClassSelector&&) = default;
++    ~PseudoClassSelector();
++
+     Type type{Type::Unknown};
+     SelectorList subSelectors;
+ };
+@@ -153,6 +160,36 @@ struct SimpleSelector {
+     std::vector<PseudoClassSelector> pseudoClassSelectors;
+ };
+ 
++// Frees the deepest lists first, so that destructors do not recurse. It must not allocate memory,
++// because it also runs after an allocation failed. While a list is being freed, its former place
++// holds the parent of the list that had it.
++inline PseudoClassSelector::~PseudoClassSelector()
++{
++    SelectorList list = std::move(subSelectors);
++    SelectorList parent;
++    while(true) {
++        if(list.empty()) {
++            if(parent.empty())
++                break;
++            list = std::move(parent);
++            auto& pseudoClassSelectors = list.back().back().pseudoClassSelectors;
++            parent = std::move(pseudoClassSelectors.back().subSelectors);
++            pseudoClassSelectors.pop_back();
++        } else if(list.back().empty()) {
++            list.pop_back();
++        } else if(list.back().back().pseudoClassSelectors.empty()) {
++            list.back().pop_back();
++        } else if(auto& pseudo = list.back().back().pseudoClassSelectors.back(); pseudo.subSelectors.empty()) {
++            list.back().back().pseudoClassSelectors.pop_back();
++        } else {
++            SelectorList child = std::move(pseudo.subSelectors);
++            pseudo.subSelectors = std::move(parent);
++            parent = std::move(list);
++            list = std::move(child);
++        }
++    }
++}
++
+ struct Declaration {
+     int specificity;
+     PropertyID id;
+@@ -362,47 +399,16 @@ static bool matchAttributeSelector(const AttributeSelector& selector, const SVGE
+     return false;
+ }
+ 
+-static bool matchSimpleSelector(const SimpleSelector& selector,
+-                                const SVGElement* element,
+-                                CssMatchBudget* budget);
+-
++// For all pseudo-classes except :is() and :not(), which matchSimpleSelector() evaluates.
+ static bool matchPseudoClassSelector(const PseudoClassSelector& selector,
+                                      const SVGElement* element,
+                                      CssMatchBudget* budget)
+ {
+-    if(budget != nullptr && !budget->consume())
+-        return false;
+     if(selector.type == PseudoClassSelector::Type::Empty)
+         return element->children().empty()
+             && !element->hasUnrepresentedChild();
+     if(selector.type == PseudoClassSelector::Type::Root)
+         return element->isRootElement();
+-    if(selector.type == PseudoClassSelector::Type::Is) {
+-        for(const auto& subSelector : selector.subSelectors) {
+-            for(const auto& simpleSelector : subSelector) {
+-                if(!matchSimpleSelector(simpleSelector, element, budget)) {
+-                    return false;
+-                }
+-            }
+-        }
+-
+-        return true;
+-    }
+-
+-    if(selector.type == PseudoClassSelector::Type::Not) {
+-        for(const auto& subSelector : selector.subSelectors) {
+-            for(const auto& simpleSelector : subSelector) {
+-                if(matchSimpleSelector(simpleSelector, element, budget)) {
+-                    return false;
+-                }
+-                if(budget != nullptr && budget->exceeded())
+-                    return false;
+-            }
+-        }
+-
+-        return true;
+-    }
+-
+     if(selector.type == PseudoClassSelector::Type::FirstChild)
+         return !element->previousElement();
+     if(selector.type == PseudoClassSelector::Type::LastChild)
+@@ -458,9 +464,9 @@ static bool matchPseudoClassSelector(const PseudoClassSelector& selector,
+     return false;
+ }
+ 
+-static bool matchSimpleSelector(const SimpleSelector& selector,
+-                                const SVGElement* element,
+-                                CssMatchBudget* budget)
++static bool matchSelectorAttributes(const SimpleSelector& selector,
++                                    const SVGElement* element,
++                                    CssMatchBudget* budget)
+ {
+     if(budget != nullptr && !budget->consume())
+         return false;
+@@ -477,14 +483,95 @@ static bool matchSimpleSelector(const SimpleSelector& selector,
+             return false;
+         }
+     }
++    return true;
++}
+ 
+-    for(const auto& sel : selector.pseudoClassSelectors) {
+-        if(!matchPseudoClassSelector(sel, element, budget)) {
+-            return false;
++// Nested :is() and :not() use a heap stack. The order of checks, early results and budget use are
++// the same as when each nested selector was a recursive call.
++static bool matchSimpleSelector(const SimpleSelector& root,
++                                const SVGElement* element,
++                                CssMatchBudget* budget)
++{
++    struct Frame {
++        const SimpleSelector* selector;
++        size_t pseudoClass{0};
++        // Position inside the current :is() or :not().
++        bool inside{false};
++        size_t subSelector{0};
++        size_t simple{0};
++    };
++
++    if(!matchSelectorAttributes(root, element, budget))
++        return false;
++    std::vector<Frame> stack;
++    stack.push_back({&root});
++    // Result of the nested selector that has just finished, if there is one.
++    std::optional<bool> nested;
++    while(true) {
++        auto& frame = stack.back();
++        const auto& pseudoClasses = frame.selector->pseudoClassSelectors;
++        std::optional<bool> result;
++        if(!frame.inside && frame.pseudoClass == pseudoClasses.size()) {
++            result = true;
++        } else {
++            const auto& pseudo = pseudoClasses[frame.pseudoClass];
++            const bool isNot = pseudo.type == PseudoClassSelector::Type::Not;
++            if(!frame.inside) {
++                if(budget != nullptr && !budget->consume()) {
++                    result = false;
++                } else if(!isNot && pseudo.type != PseudoClassSelector::Type::Is) {
++                    if(matchPseudoClassSelector(pseudo, element, budget))
++                        ++frame.pseudoClass;
++                    else
++                        result = false;
++                } else {
++                    frame.inside = true;
++                    frame.subSelector = 0;
++                    frame.simple = 0;
++                }
++            }
++
++            if(!result.has_value() && frame.inside) {
++                if(nested.has_value()) {
++                    const bool matched = *nested;
++                    nested.reset();
++                    if(matched == isNot
++                            || (isNot && budget != nullptr && budget->exceeded())) {
++                        result = false;
++                    } else {
++                        ++frame.simple;
++                    }
++                }
++
++                while(!result.has_value()
++                        && frame.subSelector < pseudo.subSelectors.size()
++                        && frame.simple == pseudo.subSelectors[frame.subSelector].size()) {
++                    ++frame.subSelector;
++                    frame.simple = 0;
++                }
++
++                if(!result.has_value()) {
++                    if(frame.subSelector == pseudo.subSelectors.size()) {
++                        frame.inside = false;
++                        ++frame.pseudoClass;
++                    } else {
++                        const auto& next = pseudo.subSelectors[frame.subSelector][frame.simple];
++                        if(matchSelectorAttributes(next, element, budget))
++                            stack.push_back({&next});
++                        else
++                            nested = false;
++                    }
++                }
++            }
+         }
+-    }
+ 
+-    return true;
++        if(result.has_value()) {
++            stack.pop_back();
++            if(stack.empty())
++                return *result;
++            nested = result;
++        }
++    }
+ }
+ 
+ static bool matchSelector(const Selector& selector, const SVGElement* element,
+@@ -629,20 +716,12 @@ static bool parseAttributeSelector(std::string_view& input, SimpleSelector& simp
+     return true;
+ }
+ 
+-static bool parseSelectors(std::string_view& input, SelectorList& selectors,
+-                           CssParseBudget* budget = nullptr,
+-                           bool countRules = true);
+-
+-static thread_local size_t selectorParseDepth = 0;
+-
+-static bool parsePseudoClassSelector(std::string_view& input,
+-                                     SimpleSelector& simpleSelector,
+-                                     CssParseBudget* budget)
++static bool parsePseudoClassName(std::string_view& input,
++                                 PseudoClassSelector& selector)
+ {
+     std::string name;
+     if(!readCSSIdentifier(input, name))
+         return false;
+-    PseudoClassSelector selector;
+     if(name.compare("empty") == 0)
+         selector.type = PseudoClassSelector::Type::Empty;
+     else if(name.compare("root") == 0)
+@@ -663,49 +742,9 @@ static bool parsePseudoClassSelector(std::string_view& input,
+         selector.type = PseudoClassSelector::Type::LastOfType;
+     else if(name.compare("only-of-type") == 0)
+         selector.type = PseudoClassSelector::Type::OnlyOfType;
+-    if(selector.type == PseudoClassSelector::Type::Is || selector.type == PseudoClassSelector::Type::Not) {
+-        skipOptionalSpaces(input);
+-        if(!skipDelimiter(input, '('))
+-            return false;
+-        skipOptionalSpaces(input);
+-        ++selectorParseDepth;
+-        const bool parsed = parseSelectors(
+-            input, selector.subSelectors, budget, false);
+-        --selectorParseDepth;
+-        if(!parsed)
+-            return false;
+-        skipOptionalSpaces(input);
+-        if(!skipDelimiter(input, ')')) {
+-            return false;
+-        }
+-    }
+-
+-    simpleSelector.pseudoClassSelectors.push_back(std::move(selector));
+     return true;
+ }
+ 
+-static bool parseSimpleSelector(std::string_view& input,
+-                                SimpleSelector& simpleSelector, bool& failed,
+-                                CssParseBudget* budget)
+-{
+-    auto consumed = parseTagSelector(input, simpleSelector);
+-    do {
+-        if(skipDelimiter(input, '#'))
+-            failed = !parseIdSelector(input, simpleSelector);
+-        else if(skipDelimiter(input, '.'))
+-            failed = !parseClassSelector(input, simpleSelector);
+-        else if(skipDelimiter(input, '['))
+-            failed = !parseAttributeSelector(input, simpleSelector);
+-        else if(skipDelimiter(input, ':'))
+-            failed = !parsePseudoClassSelector(
+-                input, simpleSelector, budget);
+-        else
+-            break;
+-        consumed = true;
+-    } while(!failed);
+-    return consumed && !failed;
+-}
+-
+ static bool parseCombinator(std::string_view& input, SimpleSelector::Combinator& combinator)
+ {
+     combinator = SimpleSelector::Combinator::None;
+@@ -723,34 +762,106 @@ static bool parseCombinator(std::string_view& input, SimpleSelector::Combinator&
+     return combinator != SimpleSelector::Combinator::None;
+ }
+ 
+-static bool parseSelector(std::string_view& input, Selector& selector,
+-                          CssParseBudget* budget)
++// Nested :is() and :not() lists use a heap stack. Only the outermost list counts rules.
++static bool parseSelectors(std::string_view& input, SelectorList& selectors,
++                           CssParseBudget* budget = nullptr)
+ {
+-    auto combinator = SimpleSelector::Combinator::None;
+-    do {
+-        bool failed = false;
+-        SimpleSelector simpleSelector(combinator);
+-        if(!parseSimpleSelector(input, simpleSelector, failed, budget))
+-            return !failed && (combinator == SimpleSelector::Combinator::Descendant);
+-        if(budget != nullptr && !budget->consumeSelectorNode())
++    struct Frame {
++        // The :is() or :not() that owns this list. Not used by the outermost list.
++        PseudoClassSelector pseudoClass{};
++        Selector selector{};
++        SimpleSelector simple{SimpleSelector::Combinator::None};
++        bool consumed{false};
++        bool startsSelector{true};
++    };
++
++    std::vector<std::unique_ptr<Frame>> stack;
++    stack.push_back(std::make_unique<Frame>());
++    while(true) {
++        auto& frame = *stack.back();
++        if(frame.startsSelector) {
++            frame.startsSelector = false;
++            frame.selector.clear();
++            frame.simple = SimpleSelector(SimpleSelector::Combinator::None);
++            frame.consumed = parseTagSelector(input, frame.simple);
++        }
++
++        if(skipDelimiter(input, '#')) {
++            if(!parseIdSelector(input, frame.simple))
++                return false;
++            frame.consumed = true;
++            continue;
++        }
++
++        if(skipDelimiter(input, '.')) {
++            if(!parseClassSelector(input, frame.simple))
++                return false;
++            frame.consumed = true;
++            continue;
++        }
++
++        if(skipDelimiter(input, '[')) {
++            if(!parseAttributeSelector(input, frame.simple))
++                return false;
++            frame.consumed = true;
++            continue;
++        }
++
++        if(skipDelimiter(input, ':')) {
++            PseudoClassSelector pseudoClass;
++            if(!parsePseudoClassName(input, pseudoClass))
++                return false;
++            frame.consumed = true;
++            if(pseudoClass.type == PseudoClassSelector::Type::Is
++                    || pseudoClass.type == PseudoClassSelector::Type::Not) {
++                skipOptionalSpaces(input);
++                if(!skipDelimiter(input, '('))
++                    return false;
++                skipOptionalSpaces(input);
++                auto nested = std::make_unique<Frame>();
++                nested->pseudoClass = std::move(pseudoClass);
++                stack.push_back(std::move(nested));
++            } else {
++                frame.simple.pseudoClassSelectors.push_back(std::move(pseudoClass));
++            }
++            continue;
++        }
++
++        // The simple selector ends here.
++        if(frame.consumed) {
++            if(budget != nullptr && !budget->consumeSelectorNode())
++                return false;
++            frame.selector.push_back(std::move(frame.simple));
++            auto combinator = SimpleSelector::Combinator::None;
++            if(parseCombinator(input, combinator)) {
++                frame.simple = SimpleSelector(combinator);
++                frame.consumed = parseTagSelector(input, frame.simple);
++                continue;
++            }
++        } else if(frame.simple.combinator != SimpleSelector::Combinator::Descendant) {
+             return false;
+-        selector.push_back(std::move(simpleSelector));
+-    } while(parseCombinator(input, combinator));
+-    return true;
+-}
++        }
+ 
+-static bool parseSelectors(std::string_view& input, SelectorList& selectors,
+-                           CssParseBudget* budget, bool countRules)
+-{
+-    do {
+-        Selector selector;
+-        if(!parseSelector(input, selector, budget))
++        // The selector ends here.
++        const bool outermost = stack.size() == 1;
++        if(outermost && budget != nullptr && !budget->consumeRule())
+             return false;
+-        if(countRules && budget != nullptr && !budget->consumeRule())
++        auto& list = outermost ? selectors : frame.pseudoClass.subSelectors;
++        list.push_back(std::move(frame.selector));
++        if(skipDelimiterAndOptionalSpaces(input, ',')) {
++            frame.startsSelector = true;
++            continue;
++        }
++
++        if(outermost)
++            return true;
++        auto pseudoClass = std::move(frame.pseudoClass);
++        stack.pop_back();
++        skipOptionalSpaces(input);
++        if(!skipDelimiter(input, ')'))
+             return false;
+-        selectors.push_back(std::move(selector));
+-    } while(skipDelimiterAndOptionalSpaces(input, ','));
+-    return true;
++        stack.back()->simple.pseudoClassSelectors.push_back(std::move(pseudoClass));
++    }
+ }
+ 
+ static bool parseDeclarations(std::string_view& input,
+@@ -813,41 +924,41 @@ static bool parseRule(std::string_view& input, Rule& rule, Document* document,
+     return parseDeclarations(input, rule.declarations, document, budget);
+ }
+ 
+-static bool hasUnsupportedSelector(
+-    const SelectorList& selectors, size_t depth = 0)
++static bool hasUnsupportedSelector(const SelectorList& root)
+ {
+-    for(const auto& selector : selectors) {
+-        for(const auto& simpleSelector : selector) {
+-            if(simpleSelector.id == ElementID::Unknown)
+-                return true;
+-            for(const auto& attribute : simpleSelector.attributeSelectors) {
+-                if(attribute.id == PropertyID::Unknown)
+-                    return true;
+-            }
+-            for(const auto& pseudoClass : simpleSelector.pseudoClassSelectors) {
+-                if(pseudoClass.type == PseudoClassSelector::Type::Unknown)
+-                    return true;
+-                if(pseudoClass.type == PseudoClassSelector::Type::Is)
++    std::vector<const SelectorList*> pending{&root};
++    while(!pending.empty()) {
++        const auto& selectors = *pending.back();
++        pending.pop_back();
++        for(const auto& selector : selectors) {
++            for(const auto& simpleSelector : selector) {
++                if(simpleSelector.id == ElementID::Unknown)
+                     return true;
+-                if(pseudoClass.type != PseudoClassSelector::Type::Not)
+-                    continue;
+-                for(const auto& subSelector : pseudoClass.subSelectors) {
+-                    if(subSelector.size() != 1
+-                            || subSelector.front().combinator
+-                                != SimpleSelector::Combinator::None)
++                for(const auto& attribute : simpleSelector.attributeSelectors) {
++                    if(attribute.id == PropertyID::Unknown)
+                         return true;
+                 }
+-                if(hasUnsupportedSelector(
+-                        pseudoClass.subSelectors, depth + 1))
+-                    return true;
++                for(const auto& pseudoClass : simpleSelector.pseudoClassSelectors) {
++                    if(pseudoClass.type == PseudoClassSelector::Type::Unknown)
++                        return true;
++                    if(pseudoClass.type == PseudoClassSelector::Type::Is)
++                        return true;
++                    if(pseudoClass.type != PseudoClassSelector::Type::Not)
++                        continue;
++                    for(const auto& subSelector : pseudoClass.subSelectors) {
++                        if(subSelector.size() != 1
++                                || subSelector.front().combinator
++                                    != SimpleSelector::Combinator::None)
++                            return true;
++                    }
++                    pending.push_back(&pseudoClass.subSelectors);
++                }
+             }
+         }
+     }
+     return false;
+ }
+ 
+-static CssSpecificity selectorSpecificity(const Selector& selector);
+-
+ static bool specificityLess(const CssSpecificity& left,
+                             const CssSpecificity& right)
+ {
+@@ -855,43 +966,71 @@ static bool specificityLess(const CssSpecificity& left,
+         < std::tie(right.idCount, right.classCount, right.typeCount);
+ }
+ 
+-static CssSpecificity selectorListSpecificity(const SelectorList& selectors)
++// A nested list adds the highest specificity of its selectors.
++static CssSpecificity selectorSpecificity(const Selector& root)
+ {
+-    CssSpecificity specificity;
+-    for(const auto& selector : selectors) {
+-        const auto candidate = selectorSpecificity(selector);
+-        if(specificityLess(specificity, candidate))
+-            specificity = candidate;
+-    }
+-    return specificity;
+-}
++    struct Frame {
++        const Selector* selectors;
++        size_t count;
++        size_t selector{0};
++        size_t simple{0};
++        size_t pseudoClass{0};
++        CssSpecificity current{};
++        CssSpecificity highest{};
++    };
+ 
+-static CssSpecificity selectorSpecificity(const Selector& selector)
+-{
+-    CssSpecificity specificity;
+-    for(const auto& simple : selector) {
+-        if(simple.id != ElementID::Star)
+-            ++specificity.typeCount;
+-        for(const auto& attribute : simple.attributeSelectors) {
+-            if(attribute.isIdSelector)
+-                ++specificity.idCount;
+-            else
+-                ++specificity.classCount;
++    std::vector<Frame> stack;
++    stack.push_back({&root, 1});
++    while(true) {
++        auto& frame = stack.back();
++        if(frame.selector == frame.count) {
++            const auto nested = frame.highest;
++            stack.pop_back();
++            if(stack.empty())
++                return nested;
++            auto& parent = stack.back().current;
++            parent.idCount += nested.idCount;
++            parent.classCount += nested.classCount;
++            parent.typeCount += nested.typeCount;
++            continue;
+         }
+-        for(const auto& pseudo : simple.pseudoClassSelectors) {
+-            if(pseudo.type == PseudoClassSelector::Type::Not
+-                    || pseudo.type == PseudoClassSelector::Type::Is) {
+-                const auto nested = selectorListSpecificity(
+-                    pseudo.subSelectors);
+-                specificity.idCount += nested.idCount;
+-                specificity.classCount += nested.classCount;
+-                specificity.typeCount += nested.typeCount;
+-            } else {
+-                ++specificity.classCount;
++
++        const auto& selector = frame.selectors[frame.selector];
++        if(frame.simple == selector.size()) {
++            if(specificityLess(frame.highest, frame.current))
++                frame.highest = frame.current;
++            frame.current = {};
++            frame.simple = 0;
++            ++frame.selector;
++            continue;
++        }
++
++        const auto& simple = selector[frame.simple];
++        if(frame.pseudoClass == 0) {
++            if(simple.id != ElementID::Star)
++                ++frame.current.typeCount;
++            for(const auto& attribute : simple.attributeSelectors) {
++                if(attribute.isIdSelector)
++                    ++frame.current.idCount;
++                else
++                    ++frame.current.classCount;
+             }
+         }
++
++        if(frame.pseudoClass == simple.pseudoClassSelectors.size()) {
++            frame.pseudoClass = 0;
++            ++frame.simple;
++            continue;
++        }
++
++        const auto& pseudo = simple.pseudoClassSelectors[frame.pseudoClass++];
++        if(pseudo.type == PseudoClassSelector::Type::Not
++                || pseudo.type == PseudoClassSelector::Type::Is) {
++            stack.push_back({pseudo.subSelectors.data(), pseudo.subSelectors.size()});
++        } else {
++            ++frame.current.classCount;
++        }
+     }
+-    return specificity;
+ }
+ 
+ static RuleDataList parseStyleSheet(std::string_view input, Document* document)
+diff --git a/source/svgrenderstate.h b/source/svgrenderstate.h
+index ad3783d..da139d1 100644
+--- a/source/svgrenderstate.h
++++ b/source/svgrenderstate.h
+@@ -11,6 +11,8 @@
+ 
+ namespace lunasvg {
+ 
++class SVGGeometryElement;
++
+ PaintTransform recordingTransformFrom(const Transform& transform);
+ PaintTransform recordingLocalTransform(
+     const SVGElement* element, const Transform& localTransform);
+@@ -194,6 +196,24 @@ private:
+     size_t m_recordedGroupStart{0};
+ };
+ 
++// A container that has begun its group and whose children are still being rendered.
++struct SVGRenderFrame {
++    SVGRenderFrame(const SVGElement* element, const SVGRenderState& parent, const Transform& localTransform)
++        : blendInfo(element), state(element, parent, localTransform)
++    {}
++
++    void finish();
++
++    SVGBlendInfo blendInfo;
++    SVGRenderState state;
++    bool recordedViewportClip{false};
++
++    // Only for a path whose markers are being drawn. Its child elements are not drawn.
++    const SVGGeometryElement* geometry{nullptr};
++    bool markerPathPrecisionSafe{false};
++    size_t nextMarker{0};
++};
++
+ } // namespace lunasvg
+ 
+ #endif // LUNASVG_SVGRENDERSTATE_H
+diff --git a/source/svgtextelement.cpp b/source/svgtextelement.cpp
+index 6d43e57..7801c9d 100644
+--- a/source/svgtextelement.cpp
++++ b/source/svgtextelement.cpp
+@@ -378,21 +378,39 @@ void SVGTextFragmentsBuilder::handleText(const SVGTextNode* node)
+ 
+ void SVGTextFragmentsBuilder::handleElement(const SVGTextPositioningElement* element)
+ {
+-    if(element->isDisplayNone())
+-        return;
+-    const auto itemIndex = m_textPositions.size();
+-    m_textPositions.emplace_back(element, m_text.length(), m_text.length());
+-    for(const auto& child : element->children()) {
++    struct Frame {
++        const SVGTextPositioningElement* element;
++        size_t itemIndex;
++        SVGNodeList::const_iterator next;
++    };
++
++    std::vector<Frame> stack;
++    const auto begin = [&](const SVGTextPositioningElement* current) {
++        if(current->isDisplayNone())
++            return;
++        const auto itemIndex = m_textPositions.size();
++        m_textPositions.emplace_back(current, m_text.length(), m_text.length());
++        stack.push_back({current, itemIndex, current->children().begin()});
++    };
++
++    begin(element);
++    while(!stack.empty()) {
++        auto& frame = stack.back();
++        if(frame.next == frame.element->children().end()) {
++            auto& position = m_textPositions[frame.itemIndex];
++            assert(position.node == frame.element);
++            position.endOffset = m_text.length();
++            stack.pop_back();
++            continue;
++        }
++
++        const auto& child = *frame.next++;
+         if(child->isTextNode()) {
+             handleText(toSVGTextNode(child.get()));
+         } else if(child->isTextPositioningElement()) {
+-            handleElement(toSVGTextPositioningElement(child.get()));
++            begin(toSVGTextPositioningElement(child.get()));
+         }
+     }
+-
+-    auto& position = m_textPositions[itemIndex];
+-    assert(position.node == element);
+-    position.endOffset = m_text.length();
+ }
+ 
+ void SVGTextFragmentsBuilder::fillCharacterPositions(const SVGTextPosition& position)
+diff --git a/source/svgtextelement.h b/source/svgtextelement.h
+index 71b0f11..0df00c5 100644
+--- a/source/svgtextelement.h
++++ b/source/svgtextelement.h
+@@ -138,6 +138,7 @@ class SVGTextElement final : public SVGTextPositioningElement {
+ public:
+     SVGTextElement(Document* document);
+ 
++    bool combinesChildBoundingBoxes() const final { return false; }
+     Rect fillBoundingBox() const final { return boundingBox(false); }
+     Rect strokeBoundingBox() const final { return boundingBox(true); }
+ 

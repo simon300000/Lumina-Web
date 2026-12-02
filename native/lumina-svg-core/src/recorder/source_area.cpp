@@ -2,6 +2,7 @@
 #include "lumina_svg_core/recorder/path_precision.h"
 #include "text.h"
 
+#include "../reference_real.h"
 #include <algorithm>
 #include <array>
 #include <cctype>
@@ -13,9 +14,17 @@ namespace lumina_svg_core::recorder {
 
 using detail::pathParameterCount;
 
+static ReferenceReal parseReal(const char* text, char** end)
+{
+    if constexpr(sizeof(ReferenceReal) == sizeof(double))
+        return std::strtod(text, end);
+    else
+        return std::strtold(text, end);
+}
+
 class SourceSubpathAreaTracker {
 public:
-    void include(long double x, long double y)
+    void include(ReferenceReal x, ReferenceReal y)
     {
         if(!m_active) {
             m_active = true;
@@ -23,8 +32,8 @@ public:
             m_first_y = y;
             return;
         }
-        const long double dx = x - m_first_x;
-        const long double dy = y - m_first_y;
+        const ReferenceReal dx = x - m_first_x;
+        const ReferenceReal dy = y - m_first_y;
         if(!m_has_direction) {
             if(dx == 0 && dy == 0)
                 return;
@@ -33,12 +42,12 @@ public:
             m_has_direction = true;
             return;
         }
-        const long double cross = m_direction_x * dy - m_direction_y * dx;
-        const long double scale = std::max({
+        const ReferenceReal cross = m_direction_x * dy - m_direction_y * dx;
+        const ReferenceReal scale = std::max({
             std::abs(dx), std::abs(dy),
             std::abs(m_direction_x), std::abs(m_direction_y),
         });
-        const long double error = std::numeric_limits<long double>::epsilon()
+        const ReferenceReal error = std::numeric_limits<ReferenceReal>::epsilon()
             * 128 * scale * scale;
         if(std::abs(cross) > error)
             m_area_potential = true;
@@ -60,10 +69,10 @@ public:
     }
 
 private:
-    long double m_first_x{0};
-    long double m_first_y{0};
-    long double m_direction_x{0};
-    long double m_direction_y{0};
+    ReferenceReal m_first_x{0};
+    ReferenceReal m_first_y{0};
+    ReferenceReal m_direction_x{0};
+    ReferenceReal m_direction_y{0};
     bool m_active{false};
     bool m_has_direction{false};
     bool m_area_potential{false};
@@ -74,14 +83,14 @@ std::vector<uint8_t> computeSourceSubpathAreaPotential(
 {
     std::vector<uint8_t> result;
     SourceSubpathAreaTracker tracker;
-    long double currentX = 0;
-    long double currentY = 0;
-    long double subpathX = 0;
-    long double subpathY = 0;
-    long double previousCubicX = 0;
-    long double previousCubicY = 0;
-    long double previousQuadraticX = 0;
-    long double previousQuadraticY = 0;
+    ReferenceReal currentX = 0;
+    ReferenceReal currentY = 0;
+    ReferenceReal subpathX = 0;
+    ReferenceReal subpathY = 0;
+    ReferenceReal previousCubicX = 0;
+    ReferenceReal previousCubicY = 0;
+    ReferenceReal previousQuadraticX = 0;
+    ReferenceReal previousQuadraticY = 0;
     bool previousWasCubic = false;
     bool previousWasQuadratic = false;
     char command = 0;
@@ -121,7 +130,7 @@ std::vector<uint8_t> computeSourceSubpathAreaPotential(
         const size_t parameterCount = pathParameterCount(command);
         if(parameterCount == 0)
             return {};
-        std::array<long double, 7> values{};
+        std::array<ReferenceReal, 7> values{};
         for(size_t parameter = 0; parameter < parameterCount; ++parameter) {
             while(cursor < end
                     && (std::isspace(static_cast<unsigned char>(*cursor))
@@ -131,7 +140,7 @@ std::vector<uint8_t> computeSourceSubpathAreaPotential(
                     || std::isalpha(static_cast<unsigned char>(*cursor)))
                 return {};
             char* parsedEnd = nullptr;
-            values[parameter] = std::strtold(cursor, &parsedEnd);
+            values[parameter] = parseReal(cursor, &parsedEnd);
             if(parsedEnd == cursor || parsedEnd > end
                     || !std::isfinite(values[parameter]))
                 return {};
@@ -180,12 +189,12 @@ std::vector<uint8_t> computeSourceSubpathAreaPotential(
             previousWasCubic = false;
             previousWasQuadratic = false;
         } else if(normalized == 'c') {
-            const long double control1X = xValue(0);
-            const long double control1Y = yValue(1);
-            const long double control2X = xValue(2);
-            const long double control2Y = yValue(3);
-            const long double endX = xValue(4);
-            const long double endY = yValue(5);
+            const ReferenceReal control1X = xValue(0);
+            const ReferenceReal control1Y = yValue(1);
+            const ReferenceReal control2X = xValue(2);
+            const ReferenceReal control2Y = yValue(3);
+            const ReferenceReal endX = xValue(4);
+            const ReferenceReal endY = yValue(5);
             tracker.include(control1X, control1Y);
             tracker.include(control2X, control2Y);
             tracker.include(endX, endY);
@@ -196,14 +205,14 @@ std::vector<uint8_t> computeSourceSubpathAreaPotential(
             previousWasCubic = true;
             previousWasQuadratic = false;
         } else if(normalized == 's') {
-            const long double control1X = previousWasCubic
+            const ReferenceReal control1X = previousWasCubic
                 ? currentX * 2 - previousCubicX : currentX;
-            const long double control1Y = previousWasCubic
+            const ReferenceReal control1Y = previousWasCubic
                 ? currentY * 2 - previousCubicY : currentY;
-            const long double control2X = xValue(0);
-            const long double control2Y = yValue(1);
-            const long double endX = xValue(2);
-            const long double endY = yValue(3);
+            const ReferenceReal control2X = xValue(0);
+            const ReferenceReal control2Y = yValue(1);
+            const ReferenceReal endX = xValue(2);
+            const ReferenceReal endY = yValue(3);
             tracker.include(control1X, control1Y);
             tracker.include(control2X, control2Y);
             tracker.include(endX, endY);
@@ -234,8 +243,8 @@ std::vector<uint8_t> computeSourceSubpathAreaPotential(
             previousWasCubic = false;
             previousWasQuadratic = true;
         } else if(normalized == 'a') {
-            const long double endX = xValue(5);
-            const long double endY = yValue(6);
+            const ReferenceReal endX = xValue(5);
+            const ReferenceReal endY = yValue(6);
             if(std::abs(values[0]) > 0 && std::abs(values[1]) > 0
                     && (endX != currentX || endY != currentY))
                 tracker.markAreaPotential();

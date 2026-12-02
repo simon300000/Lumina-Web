@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Called by build.sh with patched copies of the dependencies. Compile options follow
 # native/lumina-svg-core/CMakeLists.txt: Release (-O3 -DNDEBUG), C++17 without extensions, and
-# the compiler's default floating-point options. WebAssembly has no fused multiply-add, so
-# results are unfused as in the x86-64 wheels. (The macOS arm64 wheel does contain FMA.)
+# the compiler's default floating-point options. Two settings make decisions follow the macOS
+# arm64 wheel, the reference platform: fma_compile.py rounds contracted expressions once, and
+# LUMINA_SVG_REFERENCE_REAL (src/reference_real.h) replaces long double in selected code.
 cmake_minimum_required(VERSION 3.20)
 project(lumina_svg_core_wasm LANGUAGES C CXX)
 
@@ -14,6 +15,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_compile_options(-pthread -fwasm-exceptions
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include iterator>")
 add_link_options(-pthread -fwasm-exceptions)
+add_compile_definitions(LUMINA_SVG_REFERENCE_REAL=double)
 
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 set(LUNASVG_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
@@ -38,6 +40,7 @@ target_include_directories(lunasvg PRIVATE ${SVG_CORE}/include)
 
 add_executable(svg_core
   binding.cpp
+  strtod.c
   ${SVG_CORE}/src/coordinate_projection.cpp
   ${SVG_CORE}/src/geometry_kernel.cpp
   ${SVG_CORE}/src/hole_compensation.cpp
@@ -51,6 +54,8 @@ set_target_properties(svg_core PROPERTIES OUTPUT_NAME svg-core SUFFIX .js
 target_link_options(svg_core PRIVATE
   "--js-library=${CMAKE_CURRENT_SOURCE_DIR}/library.js"
   "--pre-js=${CMAKE_CURRENT_SOURCE_DIR}/pre.js"
+  # Same results as musl, but without its software long double for common numbers.
+  -Wl,--wrap=strtod
   -sMODULARIZE=1
   -sEXPORT_ES6=1
   -sENVIRONMENT=web,worker,node
@@ -74,3 +79,15 @@ set_target_properties(predicates PROPERTIES SUFFIX .cjs)
 target_include_directories(predicates PRIVATE ${SVG_CORE}/src)
 target_link_libraries(predicates PRIVATE Clipper2)
 target_link_options(predicates PRIVATE -sENVIRONMENT=node,worker -sEXIT_RUNTIME=1 -sSTACK_SIZE=8MB)
+
+add_executable(destructor_test destructor_test.cpp)
+set_target_properties(destructor_test PROPERTIES SUFFIX .cjs)
+target_include_directories(destructor_test PRIVATE
+  ${SVG_CORE}/include ${SVG_CORE}/src ${DEPS_DIR}/lunasvg/source)
+target_link_libraries(destructor_test PRIVATE lunasvg::lunasvg plutovg::plutovg Clipper2)
+target_link_options(destructor_test PRIVATE -sENVIRONMENT=node,worker -sEXIT_RUNTIME=1
+  -sALLOW_MEMORY_GROWTH=1)
+
+add_executable(strtod_test strtod.c strtod_test.c)
+set_target_properties(strtod_test PROPERTIES SUFFIX .cjs)
+target_link_options(strtod_test PRIVATE -Wl,--wrap=strtod -sENVIRONMENT=node,worker -sEXIT_RUNTIME=1)
