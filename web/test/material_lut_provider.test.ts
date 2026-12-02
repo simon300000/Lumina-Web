@@ -31,9 +31,11 @@ beforeAll(async () => {
   });
 });
 
-it.each(expected.load_materials.map((c: { names: string[]; materials_dir: string | null }) =>
-  [`${JSON.stringify(c.names)} ${c.materials_dir ?? ""}`, c] as const))("%s", async (_name, c) => {
-  const { names: _n, materials_dir: materialsDir, ...reference } = c as Record<string, unknown>;
+interface Case { names: string[]; materials_dir: string | null }
+const cases = (expected.load_materials as Case[]).map((c): [string, Case] => [`${JSON.stringify(c.names)} ${c.materials_dir ?? ""}`, c]);
+
+it.each(cases)("%s", async (_name, c) => {
+  const { names: _n, materials_dir: materialsDir, ...reference } = c as unknown as Record<string, unknown>;
   let result: Record<string, unknown>;
   try {
     const loaded = await loadMaterials(c.names, materialsDir === null ? {} : { materialsDir: materialsDir as string });
