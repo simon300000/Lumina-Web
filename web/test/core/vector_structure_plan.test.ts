@@ -169,6 +169,15 @@ test("resolve_structure_plan", () => {
       if (found !== null) failures.push(found);
     }
     plans.set(item.name, plan);
+    // Object identity (rule E, from the source: `envelope = ... if outline_width_mm > 0 else body`, and the existing
+    // plan's branch passes `existing.body` twice). prepare_print_slabs removes duplicates by object id.
+    if (plan.outlineWidthMm === 0 && plan !== analysis.structure_plan) {
+      expect(plan.envelope === plan.body, `${item.name}: envelope is body`).toBe(true);
+      const existing = analysis.structure_plan;
+      if (existing instanceof VectorStructurePlan) {
+        expect(plan.body === existing.body, `${item.name}: body is existing.body`).toBe(true);
+      }
+    }
   }
   expect(failures).toEqual([]);
 });
