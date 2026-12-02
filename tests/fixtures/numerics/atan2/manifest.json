@@ -1,0 +1,15 @@
+{
+ "generator": "gen_numerics_atan2.py",
+ "source": "synthetic (gen_numerics_atan2.py)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 338695,
+   "sha256": "6923f2010bdff4e3b480521900982723c07e4962248a6dd57369c36b749808ce"
+  },
+  "cases.npz": {
+   "bytes": 248463,
+   "sha256": "93e43b759322c2d0d10348d1cf8e839395b6e98c1a22785f775bc3deb1b4793b"
+  }
+ }
+}
