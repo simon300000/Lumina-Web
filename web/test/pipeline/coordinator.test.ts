@@ -9,7 +9,7 @@ import {
   runPreviewPipeline, runRasterPipeline,
 } from "../../src/core/pipeline/coordinator.ts";
 import { CachedPreviewAnalysisError } from "../../src/core/errors.ts";
-import { KeyError, RuntimeError, ValueError } from "../../src/engine/errors.ts";
+import { KeyError, NotImplementedError, RuntimeError, ValueError } from "../../src/engine/errors.ts";
 
 const LABELS = ["S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12"];
 
@@ -66,8 +66,6 @@ describe("raster", () => {
   test("other errors are thrown", async () => {
     await expect(runRasterPipeline({}, s01, steps({ S03: () => { throw new TypeError("bug"); } }).list))
       .rejects.toThrow(TypeError);
-    await expect(runRasterPipeline({}, s01, steps({ S04: () => { throw new NotPortedError("x"); } }).list))
-      .rejects.toThrow(NotPortedError);
     await expect(runRasterPipeline({}, s01, steps({
       S02: () => { throw new CachedPreviewAnalysisError("stale"); },
     }).list)).rejects.toThrow(CachedPreviewAnalysisError);
@@ -123,14 +121,19 @@ describe("raster", () => {
     expect(seen.every((e) => e === env)).toBe(true);
   });
 
-  test("unported steps throw NotPortedError, not a pipeline error", async () => {
-    await expect(runRasterPipeline({})).rejects.toThrow(NotPortedError);
+  test("unported steps are NotImplementedErrors, which are handled like upstream's errors", async () => {
+    expect(new NotPortedError("x")).toBeInstanceOf(NotImplementedError);
+    expect((await runRasterPipeline({}, s01, steps({ S03: () => { throw new NotPortedError("x"); } }).list)).error)
+      .toBe("[S03] x");
+    const optional = await runRasterPipeline({}, s01, steps({ S04: () => { throw new NotPortedError("x"); } }).list);
+    expect(optional.error).toBeUndefined();
+    expect((await runRasterPipeline({})).error).toMatch(/^\[S01\] S01 is not ported yet/);
   });
 });
 
 describe("preview", () => {
-  test("P04 and P05 are ported; the others throw NotPortedError", async () => {
-    await expect(runPreviewPipeline({})).rejects.toThrow(NotPortedError);
+  test("an unported step is a pipeline error", async () => {
+    expect((await runPreviewPipeline({})).error).toMatch(/^\[P01\] P01 is not ported yet/);
   });
 
   test("errors and the vector branch", async () => {
