@@ -30,7 +30,9 @@ import { Sha256 } from "../src/api/feedback_sha256";
 import { workerPrepareMaterialCatalog } from "../src/api/workers/converter_workers";
 import type { MaterialParams } from "../src/core/material_color_solver";
 import { rebuildDynamicMaterialAfterReplacement } from "../src/core/material_dynamic_replacement";
-import { DynamicMaterialSolveConfig, prepareDynamicMaterialCatalog } from "../src/core/material_dynamic_solver";
+import {
+  type DynamicCandidateCatalog, DynamicMaterialSolveConfig, prepareDynamicMaterialCatalog,
+} from "../src/core/material_dynamic_solver";
 import { loadMultipleMaterials } from "../src/core/material_lut_synthesis";
 import { nativeOpenCV } from "../src/core/native_reference";
 import type { NdArray } from "../src/core/ndarray";
@@ -48,7 +50,14 @@ const materialFixtures = fileURLToPath(new URL("../../tests/fixtures/material_so
 const expected = JSON.parse(readFileSync(join(fixtures, "expected.json"), "utf8")) as any;
 
 // Known differences (see the header): JSON paths of ΔE-derived values that differ from upstream in the last bits.
-const KNOWN_SOLVES: Record<string, string[]> = {};
+// Found by the first run: target (236, 186, 132) at cap 5 is 1 ulp lower (18.385694284993328 against
+// 18.38569428499333), so its sacrifice differs by the same absolute amount (128 ulps of 0.204). No choice changes.
+const KNOWN_SOLVES: Record<string, string[]> = {
+  white_5_6_tol1: [
+    ".delta.values[10]", ".info.colors[10].selected_delta_e00", ".info.colors[10].delta_e00_sacrifice",
+    ".info.colors[10].layer_cap_options[0].delta_e00",
+  ],
+};
 const KNOWN_REBUILDS: Record<string, string[]> = {};
 /** Paths that hold ΔE values or values computed from them. */
 const DELTA_PATH = /(delta_e00|sacrifice|weighted_mean|marginal|^\.delta\.values)/;
@@ -324,7 +333,7 @@ describe("worker_prepare_material_catalog", () => {
     const loaded = await loadMultipleMaterials(k.names, { materialsDir: "materials" });
     const cached = await prepareDynamicMaterialCatalog(
       cv, loaded, k.backing, k.height, "white", new DynamicMaterialSolveConfig(k.min, k.max, 0.0));
-    const catalog = cached.catalog;
+    const catalog = cached.catalog as DynamicCandidateCatalog;
     const rows = catalog.score_srgb.length / 3;
     expect([cached.cache_hit, cached.candidate_count_before_dedup, rows]).toEqual([k.hit, k.before, k.rows]);
     expect({
