@@ -25,6 +25,8 @@ export const STATIC_DATA: StaticDataEntry[] = [
     extensions: [".png", ".jpg", ".jpeg", ".webp", ".svg"],
   },
   { from: "machine_registry/registry.json", to: "/data/machine_registry/registry.json" },
+  // The picker asset indexes (slicers/PrusaSlicer/<version>/picker-assets.json) that load_machine_registry reads.
+  { from: "machine_registry/slicers", to: "/data/machine_registry/slicers", extensions: [".json"] },
   // LUTs: the selected 6-colour stacks (core/calibration.py) and the old preset names (utils/lut_manager.py).
   { from: "assets/smart_6color_stacks.npy", to: "/data/assets/smart_6color_stacks.npy" },
   { from: "assets/legacy-lut-migration.json", to: "/data/assets/legacy-lut-migration.json" },

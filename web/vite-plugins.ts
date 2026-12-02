@@ -101,6 +101,23 @@ export function staticFiles(versioned: boolean): Map<string, StaticFile> {
   return files;
 }
 
+/**
+ * The machine registry files that the site publishes, relative to `upstream/machine_registry`, for
+ * `__MACHINE_REGISTRY_FILES__`: `assets` are served at `/api/system/machine-registry/assets/<path>`, `data` at
+ * `/data/machine_registry/<path>`. The same files in development and in a build.
+ */
+function machineRegistryFiles(): { assets: string[]; data: string[] } {
+  const assetUrl = "/api/system/machine-registry/assets/";
+  const dataPath = "data/machine_registry/";
+  const assets: string[] = [];
+  const data: string[] = [];
+  for (const [url, file] of staticFiles(false)) {
+    if (url.startsWith(assetUrl)) assets.push(url.slice(assetUrl.length));
+    else if (file.path?.startsWith(dataPath)) data.push(file.path.slice(dataPath.length));
+  }
+  return { assets: assets.sort(), data: data.sort() };
+}
+
 /** Published path → URL, for `__STATIC_PATHS__`. */
 function staticPaths(files: Map<string, StaticFile>): Record<string, string> {
   const paths: Record<string, string> = {};
@@ -208,7 +225,12 @@ export function sitePlugin(): Plugin {
     config(_config, { command }) {
       // The code gets the URLs when it is built. The files are copied and checked again after the build.
       if (command === "build") published = staticFiles(true);
-      return { define: { __STATIC_PATHS__: published ? JSON.stringify(staticPaths(published)) : "null" } };
+      return {
+        define: {
+          __STATIC_PATHS__: published ? JSON.stringify(staticPaths(published)) : "null",
+          __MACHINE_REGISTRY_FILES__: JSON.stringify(machineRegistryFiles()),
+        },
+      };
     },
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
