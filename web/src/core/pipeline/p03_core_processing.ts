@@ -7,7 +7,7 @@
 // masks are ImageArrays (a mask is a Uint8Array of 0 and 1) and material matrices are { dtype, shape, data }.
 // Not ported yet (they throw NotPortedError): the
 // material archive (material_source == "material_archive", which needs material_cache,
-// material_lut_provider, material_lut_synthesis and material_dynamic_*), SVG input (svg_rasterizer), and
+// material_lut_provider, material_lut_synthesis and material_dynamic_*), and
 // replacement records with a source_scope (color_replay_scope, see s03_color_replacement).
 // Predictive matching (model packages) fails inside LuminaImageProcessor until it is ported there.
 
@@ -104,9 +104,6 @@ export async function run<T extends Record<string, any>>(ctx: T, deps: P03Depend
   processor.enable_cleanup = enableCleanup;
 
   const filename = String(imagePath);
-  if (filename.toLowerCase().endsWith(".svg")) {
-    throw new NotPortedError("P03 for an SVG image is not ported yet: it needs svg_rasterizer");
-  }
   const result = await processor.processImage(
     { bytes: await readFileBytes(filename), filename },
     targetWidthMm,
