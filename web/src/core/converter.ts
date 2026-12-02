@@ -202,6 +202,7 @@ export async function convertImageTo3d(params: ConvertParams, env: PipelineEnvir
   ctx.native_filament_profiles = new Map(profiles instanceof Map ? profiles : Object.entries(profiles ?? {}));
 
   const result = await buildImageModelContext({ ...ctx, progress: params.progress ?? null }, null, env);
+  if (env.output) env.output.out_filename = typeof result.out_filename === "string" ? result.out_filename : null;
   raiseDynamicMaterialPipelineError(result);
   if (result.error) return [null, null, null, result.error, null];
   return result.result_tuple ?? [null, null, null, "[ERROR] No result", null];
