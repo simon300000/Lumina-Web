@@ -1,0 +1,96 @@
+{
+ "about": "Inputs for web_saved/*.lum. Hand-written. Numbers are written as Python json.dumps writes them: 1.0 is a float in the original, 1 an int. Values follow the shapes the original routes store (api/routers/single_stage.py, api/routers/extractor.py, upstream tests).",
+ "files": {
+  "keyed_lut": "{\n    \"palette\": {\n        \"White\": {\n            \"material\": \"PLA Basic\",\n            \"hex_color\": \"#FFFFFF\"\n        },\n        \"Cyan\": {\n            \"material\": \"PLA Basic\",\n            \"hex_color\": \"#00FFFF\"\n        }\n    },\n    \"manufacturer\": \"Bambu Lab\",\n    \"type\": \"PLA\",\n    \"max_color_layers\": 5,\n    \"layer_height_mm\": 0.08,\n    \"line_width_mm\": 0.42,\n    \"base_layers\": 10,\n    \"base_channel_idx\": 0,\n    \"layer_order\": \"Top2Bottom\",\n    \"color_mode\": \"5-Color Extended\",\n    \"nozzle_diameter_mm\": 0.4,\n    \"scale\": 1.0,\n    \"white_point\": [1.0, 1.0, 1.0],\n    \"print\": {\"angle_deg\": 90.0, \"thickness_mm\": 1.0, \"passes\": 2},\n    \"name\": \"lut\",\n    \"entries\": [\n        {\n            \"rgb\": [12, 200, 210],\n            \"hex\": \"#0CC8D2\",\n            \"lab\": [74.5, -36.0, -11.0],\n            \"recipe\": [\"White\", \"Cyan\", \"White\", \"Cyan\", \"White\"]\n        },\n        {\n            \"rgb\": [255, 255, 255],\n            \"hex\": \"#FFFFFF\",\n            \"lab\": [100.0, 0.0, 0.0],\n            \"recipe\": [\"White\", \"White\", \"White\", \"White\", \"White\"]\n        }\n    ]\n}\n",
+  "stage_json": "{\"version\": \"single_stage/v1\", \"layer_height_mm\": 0.04, \"scale\": 1.0, \"thickness_mm\": [0.0, 0.04, 1.0], \"datasets\": [{\"substrate_id\": \"white\", \"exposure\": 1.0, \"count\": 2}]}",
+  "params_json": "{\"version\": \"stage_a/v1\", \"parameters\": {\"channels\": [{\"color_name\": \"Cyan\", \"E\": [0.2, 0.4, 1.0], \"k\": [1.0, 2.0, 3.0]}]}, \"meta\": {\"scale\": 1.0}}"
+ },
+ "cases": [
+  {
+   "name": "single_stage",
+   "kind": "single-stage",
+   "fields": {
+    "single_stage_dataset_summary": {
+     "substrate_count": 2, "color_count": 1, "dataset_count": 2, "image_count": 2,
+     "substrates": ["white", "black"],
+     "coverage": [{"substrate_id": "white", "colors": ["Cyan"]}, {"substrate_id": "black", "colors": ["Cyan"]}],
+     "datasets": [{"substrate_id": "white", "layer_height_mm": 0.04, "thickness_mm": [0.0, 0.04, 1.0], "exposure": 1.0}]
+    },
+    "single_stage_warnings": ["Low contrast on the black substrate"],
+    "stage_a_fit_summary": {
+     "substrate_count": 2, "channel_count": 6, "substrates": ["white", "black"], "colors": ["Cyan"],
+     "overall_validation": {"mean_delta_e": 1.0, "max_delta_e": 2.0, "rmse_linear": 0.5},
+     "warnings": [],
+     "orientation_ranking": {"orientation_reliable": true, "delta_e_gap": 1.0, "top_candidates": []}
+    },
+    "gradient_card_stage_a_params": {
+     "version": "stage_a/v1",
+     "parameters": {
+      "channels": [{"color_name": "Cyan", "E": [0.2, 0.4, 1.0], "k": [1.0, 2.0, 3.0]}],
+      "substrates": [{"substrate_id": "white", "C0": [1.0, 1.0, 1.0]}, {"substrate_id": "black", "C0": [0.0, 0.0, 0.0]}],
+      "layer_height_mm": 0.04
+     },
+     "meta": {"scale": 1.0, "angle_deg": 90.0, "image_source": "manual"}
+    },
+    "gradient_card_fit_summary": {
+     "overall_validation": {"mean_delta_e": 1.0, "max_delta_e": 3.0, "rmse_linear": 0.5, "channel_rmse": [0.5, 1.0, 0.25]},
+     "warnings": [],
+     "orientation_ranking": {"orientation_reliable": true, "delta_e_gap": 1.0, "top_candidates": []}
+    },
+    "gradient_card_material_summary": {
+     "sample_count": 4, "per_substrate_sample_count": 2, "grid_rows": 1, "grid_cols": 2,
+     "layer_height_mm": 0.04, "warp_width_px": 8, "warp_height_px": 8,
+     "thickness_layers": [0, 25], "sample_boxes": [],
+     "white_zero_rgb": [255, 255, 255], "black_zero_rgb": [0, 0, 0],
+     "estimated_rgb": [128, 130, 132], "estimated_k": [1.0, 2.0, 3.0],
+     "fit_samples": {
+      "thickness_mm": [0.0, 1.0],
+      "white_linear": [[1.0, 1.0, 1.0], [0.5, 0.25, 0.125]],
+      "black_linear": [[0.0, 0.0, 0.0], [0.25, 0.125, 0.0625]]
+     }
+    },
+    "gradient_card_source_summary": {"image_source": "manual", "exposure_scale": 1.0, "white_balance": [1.0, 1.0, 1.0]}
+   },
+   "files": {"single_stage_stage_json_path": "stage_json", "stage_a_params_path": "params_json"},
+   "pages": [],
+   "luts": {},
+   "document": {
+    "state": {"layerHeightMm": 0.04, "previewScale": 1.0, "thicknessMm": 1.0, "selectedColor": [0, 255, 255]},
+    "checkpoint": "single-stage.0",
+    "template": null,
+    "colorchecker": {},
+    "luts": {},
+    "settings": null
+   }
+  },
+  {
+   "name": "extractor",
+   "kind": "extractor",
+   "fields": {
+    "color_mode": "5-Color Extended",
+    "page": "Page 1",
+    "eight_color_full_export": false,
+    "project_extractor_merged": false,
+    "lut_metadata": {
+     "palette": {"White": {"material": "PLA Basic", "hex_color": "#FFFFFF"}, "Cyan": {"material": "PLA Basic", "hex_color": "#00FFFF", "color_name": "Cyan"}},
+     "manufacturer": "Bambu Lab", "type": "PLA", "max_color_layers": 5,
+     "layer_height_mm": 0.08, "line_width_mm": 0.42, "base_layers": 10, "base_channel_idx": 0,
+     "layer_order": "Top2Bottom", "color_mode": "5-Color Extended",
+     "nozzle_diameter_mm": 0.4, "scale": 1.0, "white_point": [1.0, 1.0, 1.0],
+     "print": {"angle_deg": 90.0, "thickness_mm": 1.0, "passes": 2}
+    }
+   },
+   "files": {"lut_path": "keyed_lut"},
+   "pages": [["temp_5c_ext_page_1.json", "keyed_lut"]],
+   "luts": {"My LUT": "keyed_lut"},
+   "document": {
+    "state": {"page": "Page 1", "zoom": 1.0, "corner_points": [[0.0, 0.0], [100.0, 0.0], [100.0, 100.0], [0.0, 100.0]], "offset_x": 0.5},
+    "checkpoint": "extractor.0",
+    "template": null,
+    "colorchecker": {},
+    "luts": {"My LUT": "extractor.1"},
+    "settings": null
+   }
+  }
+ ]
+}

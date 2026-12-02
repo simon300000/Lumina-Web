@@ -1,0 +1,15 @@
+{
+ "generator": "gen_vector_material_overrides.py",
+ "source": "SVG of tests/fixtures/common and material archives of tests/fixtures/material_solver (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 28226,
+   "sha256": "0b2f68e773db3174942f96e452cde6153768f2c6355a6f7eda8ad6469e5aaa20"
+  },
+  "cases.json": {
+   "bytes": 110250,
+   "sha256": "fc9b57f18abb969455d12fd3ab67c0a07f944e5fd8e03c209f84148c234fa8f8"
+  }
+ }
+}

@@ -1,0 +1,2483 @@
+{
+ "materials": [
+  {
+   "name": "PLA 白",
+   "directory_name": "PLA White",
+   "E": [
+    0.95,
+    0.94,
+    0.93
+   ],
+   "k": [
+    2.0,
+    4.0,
+    6.0
+   ],
+   "C0_white": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "estimated_rgb": [
+    250,
+    248,
+    245
+   ],
+   "material_type": "PLA"
+  },
+  {
+   "name": "PLA Red",
+   "directory_name": "PLA Red",
+   "E": [
+    0.8,
+    0.2,
+    0.1
+   ],
+   "k": [
+    2.0,
+    4.0,
+    6.0
+   ],
+   "C0_white": [
+    0.9,
+    0.85,
+    0.8
+   ],
+   "estimated_rgb": [
+    231,
+    124,
+    89
+   ],
+   "material_type": null
+  },
+  {
+   "name": "Brand/PLA Blue",
+   "directory_name": "Brand/PLA Blue",
+   "E": [
+    0.05,
+    0.1,
+    0.7
+   ],
+   "k": [
+    2.0,
+    4.0,
+    6.0
+   ],
+   "C0_white": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "estimated_rgb": [
+    10,
+    20,
+    255
+   ],
+   "material_type": null
+  }
+ ],
+ "names": [
+  "PLA White",
+  "PLA Red",
+  "Brand/PLA Blue"
+ ],
+ "layer_height_mm": 0.08,
+ "rgb_to_lab": {
+  "flat": [
+   [
+    0.0,
+    128.0,
+    128.0
+   ],
+   [
+    255.0,
+    128.0,
+    128.0
+   ],
+   [
+    181.0,
+    61.0,
+    177.0
+   ]
+  ],
+  "image": [
+   [
+    [
+     1.0,
+     128.0,
+     127.0
+    ],
+    [
+     134.0,
+     206.0,
+     192.0
+    ]
+   ],
+   [
+    [
+     140.0,
+     147.0,
+     57.0
+    ],
+    [
+     83.0,
+     128.0,
+     128.0
+    ]
+   ]
+  ]
+ },
+ "fixed5": {
+  "runtime": {
+   "type": "MaterialSolverCache",
+   "mode": "bucketed",
+   "grid": 64
+  },
+  "initial": {
+   "lut_path": "__material_archive__",
+   "color_mode": "Material Archive",
+   "layer_count": 5,
+   "layer_height_mm": 0.08,
+   "substrate": "white",
+   "actual_grid_resolution": 64,
+   "hue_weight": 0.0,
+   "neighbor_coherence": 0.5,
+   "dynamic_layer_count_enabled": false,
+   "dynamic_min_layer_count": 5,
+   "dynamic_max_layer_count": 5,
+   "dynamic_delta_e00_tolerance": 0.5,
+   "backing_material_index": 0,
+   "color_conf": {
+    "name": "Material",
+    "slots": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "map": {
+     "PLA 白": 0,
+     "PLA Red": 1,
+     "Brand/PLA Blue": 2
+    }
+   },
+   "slot_names": [
+    "PLA 白",
+    "PLA Red",
+    "Brand/PLA Blue"
+   ],
+   "preview_colors": {
+    "$int_keys": [
+     [
+      0,
+      [
+       250,
+       248,
+       245,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       231,
+       124,
+       89,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       10,
+       20,
+       255,
+       255
+      ]
+     ]
+    ]
+   },
+   "lut_rgb": {
+    "shape": [
+     0,
+     3
+    ],
+    "dtype": "uint8",
+    "data": []
+   },
+   "ref_stacks": {
+    "shape": [
+     0,
+     5
+    ],
+    "dtype": "int32",
+    "data": []
+   },
+   "kdtree": null,
+   "exact_fill_indices": [],
+   "dynamic_layer_info": null,
+   "material_solver_info": null
+  },
+  "after_fills1": {
+   "lut_path": "__material_archive__",
+   "color_mode": "Material Archive",
+   "layer_count": 5,
+   "layer_height_mm": 0.08,
+   "substrate": "white",
+   "actual_grid_resolution": 64,
+   "hue_weight": 0.0,
+   "neighbor_coherence": 0.5,
+   "dynamic_layer_count_enabled": false,
+   "dynamic_min_layer_count": 5,
+   "dynamic_max_layer_count": 5,
+   "dynamic_delta_e00_tolerance": 0.5,
+   "backing_material_index": 0,
+   "color_conf": {
+    "name": "Material",
+    "slots": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "map": {
+     "PLA 白": 0,
+     "PLA Red": 1,
+     "Brand/PLA Blue": 2
+    }
+   },
+   "slot_names": [
+    "PLA 白",
+    "PLA Red",
+    "Brand/PLA Blue"
+   ],
+   "preview_colors": {
+    "$int_keys": [
+     [
+      0,
+      [
+       250,
+       248,
+       245,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       231,
+       124,
+       89,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       10,
+       20,
+       255,
+       255
+      ]
+     ]
+    ]
+   },
+   "lut_rgb": {
+    "shape": [
+     7,
+     3
+    ],
+    "dtype": "uint8",
+    "data": [
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     247,
+     204,
+     174,
+     242,
+     162,
+     118,
+     242,
+     162,
+     118
+    ]
+   },
+   "ref_stacks": {
+    "shape": [
+     7,
+     5
+    ],
+    "dtype": "int32",
+    "data": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "kdtree": {
+    "n": 7,
+    "data": [
+     0.0,
+     128.0,
+     128.0,
+     0.0,
+     128.0,
+     127.0,
+     1.0,
+     128.0,
+     126.0,
+     1.0,
+     128.0,
+     127.0,
+     180.0,
+     57.0,
+     193.0,
+     136.0,
+     208.0,
+     195.0,
+     136.0,
+     208.0,
+     193.0
+    ]
+   },
+   "exact_fill_indices": [
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     0
+    ],
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      0,
+      7
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     3
+    ],
+    [
+     [
+      10,
+      200,
+      30
+     ],
+     4
+    ],
+    [
+     [
+      255,
+      0,
+      0
+     ],
+     5
+    ],
+    [
+     [
+      255,
+      0,
+      10
+     ],
+     6
+    ]
+   ],
+   "dynamic_layer_info": null,
+   "material_solver_info": null
+  },
+  "queries1": [
+   {
+    "rgb": [
+     255,
+     0,
+     0
+    ],
+    "exact": 5,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     0,
+     0,
+     0
+    ],
+    "exact": 0,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     0,
+     0,
+     1
+    ],
+    "exact": 1,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     -3,
+     0,
+     0
+    ],
+    "exact": 0,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     300,
+     -5,
+     10.7
+    ],
+    "exact": 6,
+    "dynamic": null
+   },
+   {
+    "rgb": "123",
+    "exact": 3,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     9,
+     9,
+     9
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": null,
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     1,
+     2
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": "abc",
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     true,
+     false,
+     7
+    ],
+    "exact": 2,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     10,
+     200,
+     30
+    ],
+    "exact": 4,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     128,
+     128,
+     128
+    ],
+    "exact": null,
+    "dynamic": null
+   }
+  ],
+  "tree1": [
+   {
+    "rgb": [
+     255,
+     0,
+     0
+    ],
+    "distance": 0.0,
+    "index": 5
+   },
+   {
+    "rgb": [
+     0,
+     0,
+     1
+    ],
+    "distance": 0.0,
+    "index": 1
+   },
+   {
+    "rgb": [
+     100,
+     100,
+     100
+    ],
+    "distance": 106.81292056675541,
+    "index": 6
+   },
+   {
+    "rgb": [
+     12,
+     200,
+     40
+    ],
+    "distance": 3.1622776601683795,
+    "index": 4
+   }
+  ],
+  "after_fills2": {
+   "lut_path": "__material_archive__",
+   "color_mode": "Material Archive",
+   "layer_count": 5,
+   "layer_height_mm": 0.08,
+   "substrate": "white",
+   "actual_grid_resolution": 64,
+   "hue_weight": 0.0,
+   "neighbor_coherence": 0.5,
+   "dynamic_layer_count_enabled": false,
+   "dynamic_min_layer_count": 5,
+   "dynamic_max_layer_count": 5,
+   "dynamic_delta_e00_tolerance": 0.5,
+   "backing_material_index": 0,
+   "color_conf": {
+    "name": "Material",
+    "slots": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "map": {
+     "PLA 白": 0,
+     "PLA Red": 1,
+     "Brand/PLA Blue": 2
+    }
+   },
+   "slot_names": [
+    "PLA 白",
+    "PLA Red",
+    "Brand/PLA Blue"
+   ],
+   "preview_colors": {
+    "$int_keys": [
+     [
+      0,
+      [
+       250,
+       248,
+       245,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       231,
+       124,
+       89,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       10,
+       20,
+       255,
+       255
+      ]
+     ]
+    ]
+   },
+   "lut_rgb": {
+    "shape": [
+     10,
+     3
+    ],
+    "dtype": "uint8",
+    "data": [
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     247,
+     204,
+     174,
+     218,
+     183,
+     196,
+     221,
+     215,
+     240,
+     242,
+     162,
+     118,
+     242,
+     162,
+     118
+    ]
+   },
+   "ref_stacks": {
+    "shape": [
+     10,
+     5
+    ],
+    "dtype": "int32",
+    "data": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "kdtree": {
+    "n": 10,
+    "data": [
+     0.0,
+     128.0,
+     128.0,
+     0.0,
+     128.0,
+     127.0,
+     1.0,
+     128.0,
+     126.0,
+     1.0,
+     128.0,
+     127.0,
+     3.0,
+     128.0,
+     128.0,
+     180.0,
+     57.0,
+     193.0,
+     137.0,
+     128.0,
+     128.0,
+     222.0,
+     125.0,
+     116.0,
+     136.0,
+     208.0,
+     195.0,
+     136.0,
+     208.0,
+     193.0
+    ]
+   },
+   "exact_fill_indices": [
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     0
+    ],
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      0,
+      7
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     3
+    ],
+    [
+     [
+      5,
+      5,
+      5
+     ],
+     4
+    ],
+    [
+     [
+      10,
+      200,
+      30
+     ],
+     5
+    ],
+    [
+     [
+      128,
+      128,
+      128
+     ],
+     6
+    ],
+    [
+     [
+      200,
+      220,
+      240
+     ],
+     7
+    ],
+    [
+     [
+      255,
+      0,
+      0
+     ],
+     8
+    ],
+    [
+     [
+      255,
+      0,
+      10
+     ],
+     9
+    ]
+   ],
+   "dynamic_layer_info": null,
+   "material_solver_info": null
+  },
+  "queries2": [
+   {
+    "rgb": [
+     255,
+     0,
+     0
+    ],
+    "exact": 8,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     0,
+     0,
+     0
+    ],
+    "exact": 0,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     0,
+     0,
+     1
+    ],
+    "exact": 1,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     -3,
+     0,
+     0
+    ],
+    "exact": 0,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     300,
+     -5,
+     10.7
+    ],
+    "exact": 9,
+    "dynamic": null
+   },
+   {
+    "rgb": "123",
+    "exact": 3,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     9,
+     9,
+     9
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": null,
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     1,
+     2
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": "abc",
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     true,
+     false,
+     7
+    ],
+    "exact": 2,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     10,
+     200,
+     30
+    ],
+    "exact": 5,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     128,
+     128,
+     128
+    ],
+    "exact": 6,
+    "dynamic": null
+   }
+  ],
+  "tree2": [
+   {
+    "rgb": [
+     255,
+     0,
+     0
+    ],
+    "distance": 0.0,
+    "index": 8
+   },
+   {
+    "rgb": [
+     129,
+     127,
+     128
+    ],
+    "distance": 1.4142135623730951,
+    "index": 6
+   },
+   {
+    "rgb": [
+     6,
+     5,
+     5
+    ],
+    "distance": 0.0,
+    "index": 4
+   }
+  ],
+  "after_invalid": {
+   "lut_path": "__material_archive__",
+   "color_mode": "Material Archive",
+   "layer_count": 5,
+   "layer_height_mm": 0.08,
+   "substrate": "white",
+   "actual_grid_resolution": 64,
+   "hue_weight": 0.0,
+   "neighbor_coherence": 0.5,
+   "dynamic_layer_count_enabled": false,
+   "dynamic_min_layer_count": 5,
+   "dynamic_max_layer_count": 5,
+   "dynamic_delta_e00_tolerance": 0.5,
+   "backing_material_index": 0,
+   "color_conf": {
+    "name": "Material",
+    "slots": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "map": {
+     "PLA 白": 0,
+     "PLA Red": 1,
+     "Brand/PLA Blue": 2
+    }
+   },
+   "slot_names": [
+    "PLA 白",
+    "PLA Red",
+    "Brand/PLA Blue"
+   ],
+   "preview_colors": {
+    "$int_keys": [
+     [
+      0,
+      [
+       250,
+       248,
+       245,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       231,
+       124,
+       89,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       10,
+       20,
+       255,
+       255
+      ]
+     ]
+    ]
+   },
+   "lut_rgb": {
+    "shape": [
+     10,
+     3
+    ],
+    "dtype": "uint8",
+    "data": [
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     247,
+     204,
+     174,
+     218,
+     183,
+     196,
+     221,
+     215,
+     240,
+     242,
+     162,
+     118,
+     242,
+     162,
+     118
+    ]
+   },
+   "ref_stacks": {
+    "shape": [
+     10,
+     5
+    ],
+    "dtype": "int32",
+    "data": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "kdtree": {
+    "n": 10,
+    "data": [
+     0.0,
+     128.0,
+     128.0,
+     0.0,
+     128.0,
+     127.0,
+     1.0,
+     128.0,
+     126.0,
+     1.0,
+     128.0,
+     127.0,
+     3.0,
+     128.0,
+     128.0,
+     180.0,
+     57.0,
+     193.0,
+     137.0,
+     128.0,
+     128.0,
+     222.0,
+     125.0,
+     116.0,
+     136.0,
+     208.0,
+     195.0,
+     136.0,
+     208.0,
+     193.0
+    ]
+   },
+   "exact_fill_indices": [
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     0
+    ],
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      0,
+      7
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     3
+    ],
+    [
+     [
+      5,
+      5,
+      5
+     ],
+     4
+    ],
+    [
+     [
+      10,
+      200,
+      30
+     ],
+     5
+    ],
+    [
+     [
+      128,
+      128,
+      128
+     ],
+     6
+    ],
+    [
+     [
+      200,
+      220,
+      240
+     ],
+     7
+    ],
+    [
+     [
+      255,
+      0,
+      0
+     ],
+     8
+    ],
+    [
+     [
+      255,
+      0,
+      10
+     ],
+     9
+    ]
+   ],
+   "dynamic_layer_info": null,
+   "material_solver_info": null
+  },
+  "normalise_recipes": [
+   {
+    "input": [],
+    "shape": [
+     0,
+     5
+    ],
+    "output": [],
+    "output_shape": [
+     0,
+     5
+    ]
+   },
+   {
+    "input": [
+     2,
+     1
+    ],
+    "shape": [
+     2,
+     1
+    ],
+    "output": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "output_shape": [
+     2,
+     5
+    ]
+   },
+   {
+    "input": [
+     0,
+     1,
+     2,
+     2,
+     2,
+     1
+    ],
+    "shape": [
+     2,
+     3
+    ],
+    "output": [
+     2,
+     1,
+     0,
+     0,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "output_shape": [
+     2,
+     5
+    ]
+   },
+   {
+    "input": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1
+    ],
+    "shape": [
+     1,
+     7
+    ],
+    "output": [
+     1,
+     2,
+     1,
+     0,
+     2
+    ],
+    "output_shape": [
+     1,
+     5
+    ]
+   },
+   {
+    "input": [
+     0,
+     1,
+     2,
+     1,
+     0
+    ],
+    "shape": [
+     1,
+     5
+    ],
+    "output": [
+     0,
+     1,
+     2,
+     1,
+     0
+    ],
+    "output_shape": [
+     1,
+     5
+    ]
+   }
+  ]
+ },
+ "clipped5": {
+  "shapes": [
+   {
+    "color": [
+     10,
+     20,
+     30
+    ]
+   },
+   {
+    "color": [
+     10,
+     20,
+     30
+    ],
+    "match_color": [
+     40,
+     50,
+     60
+    ]
+   },
+   {
+    "color": [
+     1,
+     1,
+     1
+    ],
+    "match_color": null
+   },
+   "not a dict",
+   {
+    "color": null
+   },
+   {}
+  ],
+  "after": {
+   "lut_path": "__material_archive__",
+   "color_mode": "Material Archive",
+   "layer_count": 5,
+   "layer_height_mm": 0.08,
+   "substrate": "white",
+   "actual_grid_resolution": 64,
+   "hue_weight": 0.0,
+   "neighbor_coherence": 0.5,
+   "dynamic_layer_count_enabled": false,
+   "dynamic_min_layer_count": 5,
+   "dynamic_max_layer_count": 5,
+   "dynamic_delta_e00_tolerance": 0.5,
+   "backing_material_index": 0,
+   "color_conf": {
+    "name": "Material",
+    "slots": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "map": {
+     "PLA 白": 0,
+     "PLA Red": 1,
+     "Brand/PLA Blue": 2
+    }
+   },
+   "slot_names": [
+    "PLA 白",
+    "PLA Red",
+    "Brand/PLA Blue"
+   ],
+   "preview_colors": {
+    "$int_keys": [
+     [
+      0,
+      [
+       250,
+       248,
+       245,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       231,
+       124,
+       89,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       10,
+       20,
+       255,
+       255
+      ]
+     ]
+    ]
+   },
+   "lut_rgb": {
+    "shape": [
+     3,
+     3
+    ],
+    "dtype": "uint8",
+    "data": [
+     202,
+     151,
+     187,
+     202,
+     151,
+     187,
+     202,
+     151,
+     187
+    ]
+   },
+   "ref_stacks": {
+    "shape": [
+     3,
+     5
+    ],
+    "dtype": "int32",
+    "data": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   "kdtree": {
+    "n": 3,
+    "data": [
+     1.0,
+     128.0,
+     128.0,
+     15.0,
+     128.0,
+     120.0,
+     52.0,
+     127.0,
+     120.0
+    ]
+   },
+   "exact_fill_indices": [
+    [
+     [
+      1,
+      1,
+      1
+     ],
+     0
+    ],
+    [
+     [
+      10,
+      20,
+      30
+     ],
+     1
+    ],
+    [
+     [
+      40,
+      50,
+      60
+     ],
+     2
+    ]
+   ],
+   "dynamic_layer_info": null,
+   "material_solver_info": null
+  },
+  "queries": [
+   {
+    "rgb": [
+     255,
+     0,
+     0
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     0,
+     0,
+     0
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     0,
+     0,
+     1
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     -3,
+     0,
+     0
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     300,
+     -5,
+     10.7
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": "123",
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     9,
+     9,
+     9
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": null,
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     1,
+     2
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": "abc",
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     true,
+     false,
+     7
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     10,
+     200,
+     30
+    ],
+    "exact": null,
+    "dynamic": null
+   },
+   {
+    "rgb": [
+     128,
+     128,
+     128
+    ],
+    "exact": null,
+    "dynamic": null
+   }
+  ]
+ },
+ "fixed6": {
+  "runtime": {
+   "type": "MaterialCandidateRuntime",
+   "mode": "candidate_hybrid",
+   "grid": 64,
+   "valid_cell_count": 729
+  },
+  "baseline": {
+   "rgb": [
+    206,
+    144,
+    159,
+    172,
+    132,
+    220,
+    209,
+    175,
+    194,
+    241,
+    153,
+    108,
+    236,
+    190,
+    188,
+    252,
+    249,
+    247
+   ],
+   "recipes": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "delta_e": [
+    64.95832782946799,
+    46.71670662739533,
+    29.4361385063008,
+    47.345677675213835,
+    4.304388960163049,
+    2.531647874621356
+   ]
+  },
+  "fills": [
+   [
+    255,
+    255,
+    255
+   ],
+   [
+    230,
+    40,
+    40
+   ],
+   [
+    30,
+    60,
+    200
+   ],
+   [
+    120,
+    120,
+    120
+   ],
+   [
+    250,
+    200,
+    200
+   ],
+   [
+    20,
+    20,
+    20
+   ]
+  ],
+  "after": {
+   "lut_path": "__material_archive__",
+   "color_mode": "Material Archive",
+   "layer_count": 6,
+   "layer_height_mm": 0.08,
+   "substrate": "white",
+   "actual_grid_resolution": 64,
+   "hue_weight": 0.0,
+   "neighbor_coherence": 0.5,
+   "dynamic_layer_count_enabled": false,
+   "dynamic_min_layer_count": 5,
+   "dynamic_max_layer_count": 6,
+   "dynamic_delta_e00_tolerance": 0.5,
+   "backing_material_index": 0,
+   "color_conf": {
+    "name": "Material",
+    "slots": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "map": {
+     "PLA 白": 0,
+     "PLA Red": 1,
+     "Brand/PLA Blue": 2
+    }
+   },
+   "slot_names": [
+    "PLA 白",
+    "PLA Red",
+    "Brand/PLA Blue"
+   ],
+   "preview_colors": {
+    "$int_keys": [
+     [
+      0,
+      [
+       250,
+       248,
+       245,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       231,
+       124,
+       89,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       10,
+       20,
+       255,
+       255
+      ]
+     ]
+    ]
+   },
+   "lut_rgb": {
+    "shape": [
+     6,
+     3
+    ],
+    "dtype": "uint8",
+    "data": [
+     206,
+     144,
+     159,
+     172,
+     132,
+     220,
+     209,
+     175,
+     194,
+     241,
+     153,
+     108,
+     236,
+     190,
+     188,
+     252,
+     249,
+     247
+    ]
+   },
+   "ref_stacks": {
+    "shape": [
+     6,
+     6
+    ],
+    "dtype": "int32",
+    "data": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     0,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "kdtree": {
+    "n": 6,
+    "data": [
+     16.0,
+     128.0,
+     128.0,
+     85.0,
+     171.0,
+     53.0,
+     129.0,
+     128.0,
+     128.0,
+     128.0,
+     197.0,
+     177.0,
+     217.0,
+     146.0,
+     135.0,
+     255.0,
+     128.0,
+     128.0
+    ]
+   },
+   "exact_fill_indices": [
+    [
+     [
+      20,
+      20,
+      20
+     ],
+     0
+    ],
+    [
+     [
+      30,
+      60,
+      200
+     ],
+     1
+    ],
+    [
+     [
+      120,
+      120,
+      120
+     ],
+     2
+    ],
+    [
+     [
+      230,
+      40,
+      40
+     ],
+     3
+    ],
+    [
+     [
+      250,
+      200,
+      200
+     ],
+     4
+    ],
+    [
+     [
+      255,
+      255,
+      255
+     ],
+     5
+    ]
+   ],
+   "dynamic_layer_info": null,
+   "material_solver_info": null
+  },
+  "tree": [
+   {
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "distance": 0.0,
+    "index": 5
+   },
+   {
+    "rgb": [
+     119,
+     121,
+     120
+    ],
+    "distance": 1.0,
+    "index": 2
+   }
+  ]
+ },
+ "dynamic": {
+  "initial": {
+   "lut_path": "__material_archive__",
+   "color_mode": "Material Archive",
+   "layer_count": 7,
+   "layer_height_mm": 0.08,
+   "substrate": "white",
+   "actual_grid_resolution": 0,
+   "hue_weight": 0.0,
+   "neighbor_coherence": 0.5,
+   "dynamic_layer_count_enabled": true,
+   "dynamic_min_layer_count": 6,
+   "dynamic_max_layer_count": 7,
+   "dynamic_delta_e00_tolerance": 0.75,
+   "backing_material_index": 1,
+   "color_conf": {
+    "name": "Material",
+    "slots": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "map": {
+     "PLA 白": 0,
+     "PLA Red": 1,
+     "Brand/PLA Blue": 2
+    }
+   },
+   "slot_names": [
+    "PLA 白",
+    "PLA Red",
+    "Brand/PLA Blue"
+   ],
+   "preview_colors": {
+    "$int_keys": [
+     [
+      0,
+      [
+       250,
+       248,
+       245,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       231,
+       124,
+       89,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       10,
+       20,
+       255,
+       255
+      ]
+     ]
+    ]
+   },
+   "lut_rgb": {
+    "shape": [
+     0,
+     3
+    ],
+    "dtype": "uint8",
+    "data": []
+   },
+   "ref_stacks": {
+    "shape": [
+     0,
+     7
+    ],
+    "dtype": "int32",
+    "data": []
+   },
+   "kdtree": null,
+   "exact_fill_indices": [],
+   "dynamic_layer_info": null,
+   "material_solver_info": null
+  },
+  "shapes": [
+   {
+    "color": [
+     10,
+     20,
+     30
+    ],
+    "geometry": 1.5
+   },
+   {
+    "color": [
+     10,
+     20,
+     30
+    ],
+    "geometry": 0.25
+   },
+   {
+    "color": [
+     1,
+     2,
+     3
+    ],
+    "match_color": [
+     4,
+     5,
+     6
+    ],
+    "geometry": 2e-07
+   },
+   {
+    "color": [
+     7,
+     8,
+     9
+    ],
+    "geometry": 0.0
+   },
+   {
+    "color": [
+     7,
+     8,
+     9
+    ],
+    "geometry": -1.0
+   },
+   {
+    "color": [
+     300,
+     8,
+     9
+    ],
+    "geometry": null
+   },
+   {
+    "color": [
+     11,
+     12,
+     13
+    ],
+    "geometry": 3.000000125
+   },
+   "not a dict"
+  ],
+  "coverage_calls": [
+   [
+    [
+     [
+      4,
+      5,
+      6
+     ],
+     1
+    ],
+    [
+     [
+      10,
+      20,
+      30
+     ],
+     437500
+    ],
+    [
+     [
+      11,
+      12,
+      13
+     ],
+     750000
+    ]
+   ],
+   [
+    [
+     [
+      4,
+      5,
+      6
+     ],
+     1
+    ],
+    [
+     [
+      10,
+      20,
+      30
+     ],
+     437500
+    ],
+    [
+     [
+      11,
+      12,
+      13
+     ],
+     750000
+    ],
+    [
+     [
+      50,
+      60,
+      70
+     ],
+     1
+    ]
+   ],
+   [
+    [
+     [
+      9,
+      9,
+      9
+     ],
+     1
+    ],
+    [
+     [
+      8,
+      8,
+      8
+     ],
+     1
+    ]
+   ]
+  ]
+ },
+ "numpy": "2.5.5"
+}

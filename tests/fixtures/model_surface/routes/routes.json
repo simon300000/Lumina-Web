@@ -1,0 +1,1099 @@
+{
+ "upload_open_box": {
+  "status": 422,
+  "body": {
+   "detail": {
+    "error": "model_surface_mesh_not_watertight",
+    "message": "The model is not a closed solid and cannot be cut safely. Repair the mesh and upload it again."
+   }
+  }
+ },
+ "upload_unsupported": {
+  "status": 422,
+  "body": {
+   "detail": "Only STL and OBJ model files are supported."
+  }
+ },
+ "upload_garbage": {
+  "status": 422,
+  "body": {
+   "detail": {
+    "error": "model_surface_empty_geometry",
+    "message": "The model file does not contain triangle geometry. Export a non-empty STL or OBJ and upload it again."
+   }
+  }
+ },
+ "upload_ok": {
+  "status": 200,
+  "body": {
+   "status": "ok",
+   "model_file_id": "<model>",
+   "summary": {
+    "vertex_count": 8,
+    "face_count": 12,
+    "bounds_min_mm": [
+     -3.0999999046325684,
+     2.200000047683716,
+     0.699999988079071
+    ],
+    "bounds_max_mm": [
+     21.899999618530273,
+     17.200000762939453,
+     8.449999809265137
+    ],
+    "extents_mm": [
+     24.999999523162842,
+     15.000000715255737,
+     7.749999821186066
+    ],
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "body_count": 1,
+    "unit_warning": null
+   },
+   "surface_candidates": [
+    {
+     "id": "surface-4",
+     "face_index": 4,
+     "normal": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "plane_origin": [
+      13.56666644414266,
+      7.200000286102295,
+      8.449999809265137
+     ],
+     "area_mm2": 375.0000107288357,
+     "face_count": 2,
+     "footprint": {
+      "frame": {
+       "origin": [
+        9.399999856948853,
+        9.700000405311584,
+        8.449999809265137
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      "outer": [
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -12.499999761581421,
+       -7.500000357627869
+      ],
+      "bounds_max": [
+       12.499999761581421,
+       7.500000357627869
+      ],
+      "bounds_width_mm": 24.999999523162842,
+      "bounds_height_mm": 15.000000715255737,
+      "area_mm2": 375.0000107288357,
+      "hole_count": 0,
+      "face_indices": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "id": "surface-6",
+     "face_index": 6,
+     "normal": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "plane_origin": [
+      5.233333269755046,
+      12.200000524520874,
+      0.699999988079071
+     ],
+     "area_mm2": 375.0000107288357,
+     "face_count": 2,
+     "footprint": {
+      "frame": {
+       "origin": [
+        9.399999856948853,
+        9.700000405311584,
+        0.699999988079071
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        -1.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        -1.0,
+        0.0
+       ]
+      },
+      "outer": [
+       [
+        -12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        7.500000357627869
+       ],
+       [
+        12.499999761581421,
+        -7.500000357627869
+       ],
+       [
+        -12.499999761581421,
+        -7.500000357627869
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -12.499999761581421,
+       -7.500000357627869
+      ],
+      "bounds_max": [
+       12.499999761581421,
+       7.500000357627869
+      ],
+      "bounds_width_mm": 24.999999523162842,
+      "bounds_height_mm": 15.000000715255737,
+      "area_mm2": 375.0000107288357,
+      "hole_count": 0,
+      "face_indices": [
+       6,
+       10
+      ]
+     }
+    },
+    {
+     "id": "surface-0",
+     "face_index": 0,
+     "normal": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "plane_origin": [
+      5.233333269755046,
+      17.200000762939453,
+      3.2833332618077598
+     ],
+     "area_mm2": 193.74999183416375,
+     "face_count": 2,
+     "footprint": {
+      "frame": {
+       "origin": [
+        9.399999856948853,
+        17.200000762939453,
+        4.574999898672104
+       ],
+       "normal": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        0.0,
+        -1.0
+       ]
+      },
+      "outer": [
+       [
+        -12.499999761581421,
+        3.874999910593033
+       ],
+       [
+        12.499999761581421,
+        3.874999910593033
+       ],
+       [
+        12.499999761581421,
+        -3.874999910593033
+       ],
+       [
+        -12.499999761581421,
+        -3.874999910593033
+       ],
+       [
+        -12.499999761581421,
+        3.874999910593033
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -12.499999761581421,
+       -3.874999910593033
+      ],
+      "bounds_max": [
+       12.499999761581421,
+       3.874999910593033
+      ],
+      "bounds_width_mm": 24.999999523162842,
+      "bounds_height_mm": 7.749999821186066,
+      "area_mm2": 193.74999183416375,
+      "hole_count": 0,
+      "face_indices": [
+       0,
+       3
+      ]
+     }
+    },
+    {
+     "id": "surface-7",
+     "face_index": 7,
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "plane_origin": [
+      13.56666644414266,
+      2.200000047683716,
+      3.2833332618077598
+     ],
+     "area_mm2": 193.74999183416375,
+     "face_count": 2,
+     "footprint": {
+      "frame": {
+       "origin": [
+        9.399999856948853,
+        2.200000047683716,
+        4.574999898672104
+       ],
+       "normal": [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       "u_axis": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "v_axis": [
+        -0.0,
+        0.0,
+        1.0
+       ]
+      },
+      "outer": [
+       [
+        12.499999761581421,
+        -3.874999910593033
+       ],
+       [
+        -12.499999761581421,
+        -3.874999910593033
+       ],
+       [
+        -12.499999761581421,
+        3.874999910593033
+       ],
+       [
+        12.499999761581421,
+        3.874999910593033
+       ],
+       [
+        12.499999761581421,
+        -3.874999910593033
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -12.499999761581421,
+       -3.874999910593033
+      ],
+      "bounds_max": [
+       12.499999761581421,
+       3.874999910593033
+      ],
+      "bounds_width_mm": 24.999999523162842,
+      "bounds_height_mm": 7.749999821186066,
+      "area_mm2": 193.74999183416375,
+      "hole_count": 0,
+      "face_indices": [
+       7,
+       11
+      ]
+     }
+    },
+    {
+     "id": "surface-1",
+     "face_index": 1,
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "plane_origin": [
+      -3.0999999046325684,
+      12.200000524520874,
+      5.8666665355364485
+     ],
+     "area_mm2": 116.25000286102282,
+     "face_count": 2,
+     "footprint": {
+      "frame": {
+       "origin": [
+        -3.0999999046325684,
+        9.700000405311584,
+        4.574999898672104
+       ],
+       "normal": [
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "u_axis": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        0.0,
+        -1.0
+       ]
+      },
+      "outer": [
+       [
+        7.500000357627869,
+        -3.874999910593033
+       ],
+       [
+        -7.500000357627869,
+        -3.874999910593033
+       ],
+       [
+        -7.500000357627869,
+        3.874999910593033
+       ],
+       [
+        7.500000357627869,
+        3.874999910593033
+       ],
+       [
+        7.500000357627869,
+        -3.874999910593033
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -7.500000357627869,
+       -3.874999910593033
+      ],
+      "bounds_max": [
+       7.500000357627869,
+       3.874999910593033
+      ],
+      "bounds_width_mm": 15.000000715255737,
+      "bounds_height_mm": 7.749999821186066,
+      "area_mm2": 116.25000286102282,
+      "hole_count": 0,
+      "face_indices": [
+       1,
+       9
+      ]
+     }
+    },
+    {
+     "id": "surface-2",
+     "face_index": 2,
+     "normal": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "plane_origin": [
+      21.899999618530273,
+      12.200000524520874,
+      3.2833332618077598
+     ],
+     "area_mm2": 116.25000286102282,
+     "face_count": 2,
+     "footprint": {
+      "frame": {
+       "origin": [
+        21.899999618530273,
+        9.700000405311584,
+        4.574999898672104
+       ],
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "u_axis": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "v_axis": [
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      "outer": [
+       [
+        7.500000357627869,
+        -3.874999910593033
+       ],
+       [
+        -7.500000357627869,
+        -3.874999910593033
+       ],
+       [
+        -7.500000357627869,
+        3.874999910593033
+       ],
+       [
+        7.500000357627869,
+        3.874999910593033
+       ],
+       [
+        7.500000357627869,
+        -3.874999910593033
+       ]
+      ],
+      "holes": [],
+      "bounds_min": [
+       -7.500000357627869,
+       -3.874999910593033
+      ],
+      "bounds_max": [
+       7.500000357627869,
+       3.874999910593033
+      ],
+      "bounds_width_mm": 15.000000715255737,
+      "bounds_height_mm": 7.749999821186066,
+      "area_mm2": 116.25000286102282,
+      "hole_count": 0,
+      "face_indices": [
+       2,
+       8
+      ]
+     }
+    }
+   ],
+   "preview_glb_url": null,
+   "warnings": []
+  }
+ },
+ "select_candidate": {
+  "status": 200,
+  "body": {
+   "status": "ok",
+   "selection_id": "<selection>",
+   "selection": {
+    "face_indices": [
+     4,
+     5
+    ],
+    "normal": [
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "plane_origin": [
+     13.56666644414266,
+     7.200000286102295,
+     8.449999809265137
+    ],
+    "area_mm2": 375.0000107288357,
+    "face_count": 2
+   },
+   "footprint": {
+    "frame": {
+     "origin": [
+      9.399999856948853,
+      9.700000405311584,
+      8.449999809265137
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "u_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "v_axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "outer": [
+     [
+      12.499999761581421,
+      -7.500000357627869
+     ],
+     [
+      -12.499999761581421,
+      -7.500000357627869
+     ],
+     [
+      -12.499999761581421,
+      7.500000357627869
+     ],
+     [
+      12.499999761581421,
+      7.500000357627869
+     ],
+     [
+      12.499999761581421,
+      -7.500000357627869
+     ]
+    ],
+    "holes": [],
+    "bounds_min": [
+     -12.499999761581421,
+     -7.500000357627869
+    ],
+    "bounds_max": [
+     12.499999761581421,
+     7.500000357627869
+    ],
+    "bounds_width_mm": 24.999999523162842,
+    "bounds_height_mm": 15.000000715255737,
+    "area_mm2": 375.0000107288357,
+    "hole_count": 0,
+    "face_indices": [
+     4,
+     5
+    ]
+   },
+   "warnings": []
+  }
+ },
+ "select_face": {
+  "status": 200,
+  "body": {
+   "status": "ok",
+   "selection_id": "<selection>",
+   "selection": {
+    "face_indices": [
+     0,
+     3
+    ],
+    "normal": [
+     -0.0,
+     1.0,
+     0.0
+    ],
+    "plane_origin": [
+     13.56666644414266,
+     17.200000762939453,
+     5.8666665355364485
+    ],
+    "area_mm2": 193.74999183416375,
+    "face_count": 2
+   },
+   "footprint": {
+    "frame": {
+     "origin": [
+      9.399999856948853,
+      17.200000762939453,
+      4.574999898672104
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "u_axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "v_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    "outer": [
+     [
+      -12.499999761581421,
+      3.874999910593033
+     ],
+     [
+      12.499999761581421,
+      3.874999910593033
+     ],
+     [
+      12.499999761581421,
+      -3.874999910593033
+     ],
+     [
+      -12.499999761581421,
+      -3.874999910593033
+     ],
+     [
+      -12.499999761581421,
+      3.874999910593033
+     ]
+    ],
+    "holes": [],
+    "bounds_min": [
+     -12.499999761581421,
+     -3.874999910593033
+    ],
+    "bounds_max": [
+     12.499999761581421,
+     3.874999910593033
+    ],
+    "bounds_width_mm": 24.999999523162842,
+    "bounds_height_mm": 7.749999821186066,
+    "area_mm2": 193.74999183416375,
+    "hole_count": 0,
+    "face_indices": [
+     0,
+     3
+    ]
+   },
+   "warnings": []
+  }
+ },
+ "select_unknown_model": {
+  "status": 404,
+  "body": {
+   "detail": "Uploaded model file is unavailable."
+  }
+ },
+ "select_bad_candidate": {
+  "status": 422,
+  "body": {
+   "detail": "Selected surface candidate is invalid."
+  }
+ },
+ "select_missing_face": {
+  "status": 422,
+  "body": {
+   "detail": "A face_index is required for model-surface selection."
+  }
+ },
+ "select_unavailable_candidate": {
+  "status": 422,
+  "body": {
+   "detail": "Selected surface candidate is unavailable."
+  }
+ },
+ "preview_incomplete": {
+  "status": 422,
+  "body": {
+   "detail": "Model surface preview requires model, selection, footprint, and placement."
+  }
+ },
+ "preview_foreign_selection": {
+  "status": 422,
+  "body": {
+   "detail": "Invalid model surface preview configuration: Surface selection does not belong to the uploaded model."
+  }
+ },
+ "preview_bad_placement": {
+  "status": 422,
+  "body": {
+   "detail": "Invalid model surface preview configuration: payload must be a JSON object"
+  }
+ },
+ "preview_ok": {
+  "status": 200,
+  "body": {
+   "material_dynamic_recipes": null,
+   "material_layer_benefit_curve": null,
+   "material_layer_benefit_scope": null,
+   "material_layer_benefit_pixel_count": null,
+   "operation_id": null,
+   "editor_content_revision": null,
+   "session_id": "<session>",
+   "status": "ok",
+   "message": "[OK] Preview (59x35px, 13 colors) | Click image to place loop",
+   "preview_url": "<normalised>",
+   "preview_glb_url": null,
+   "lut_match_mode": "legacy",
+   "lut_match_info": {
+    "match_mode": "legacy",
+    "source_kind": "legacy_lookup",
+    "native_reference_source": false,
+    "predictive_modes": [],
+    "supported_modes": [],
+    "requested_color_layers": 5,
+    "requested_layer_height_mm": 0.08,
+    "warnings": [],
+    "predictive_threshold": null,
+    "predictive_margin": null,
+    "model_enable": false,
+    "model_only": false
+   },
+   "palette": "<normalised>",
+   "dimensions": {
+    "width": 59,
+    "height": 35,
+    "width_mm": 24.999999523162842,
+    "height_mm": 14.830508191706771,
+    "preview_raw_url": "<file>"
+   },
+   "contours": null,
+   "warnings": [],
+   "performance_timing": {
+    "$keys": [
+     "endpoint_post_worker_ms",
+     "endpoint_to_enqueue_ms",
+     "overhead_ms",
+     "palette_ms",
+     "pickle_load_ms",
+     "queue_wait_ms",
+     "result_delivery_ms",
+     "segmented_glb_ms",
+     "total_ms",
+     "upload_ms",
+     "worker_execution_ms",
+     "worker_ms"
+    ]
+   }
+  }
+ },
+ "session_surface": {
+  "surface_overlay_enabled": true,
+  "surface_model_file_id": "<model>",
+  "surface_selection": {
+   "face_indices": [
+    4,
+    5
+   ],
+   "normal": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "plane_origin": [
+    13.56666644414266,
+    7.200000286102295,
+    8.449999809265137
+   ],
+   "area_mm2": 375.0000107288357,
+   "face_count": 2
+  },
+  "surface_footprint": {
+   "frame": {
+    "origin": [
+     9.399999856948853,
+     9.700000405311584,
+     8.449999809265137
+    ],
+    "normal": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "u_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "v_axis": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "outer": [
+    [
+     12.499999761581421,
+     -7.500000357627869
+    ],
+    [
+     -12.499999761581421,
+     -7.500000357627869
+    ],
+    [
+     -12.499999761581421,
+     7.500000357627869
+    ],
+    [
+     12.499999761581421,
+     7.500000357627869
+    ],
+    [
+     12.499999761581421,
+     -7.500000357627869
+    ]
+   ],
+   "holes": [],
+   "bounds_min": [
+    -12.499999761581421,
+    -7.500000357627869
+   ],
+   "bounds_max": [
+    12.499999761581421,
+    7.500000357627869
+   ],
+   "bounds_width_mm": 24.999999523162842,
+   "bounds_height_mm": 15.000000715255737,
+   "area_mm2": 375.0000107288357,
+   "hole_count": 0,
+   "face_indices": [
+    4,
+    5
+   ]
+  },
+  "surface_placement": {
+   "mode": "edge_to_edge",
+   "offset_x_mm": 0.0,
+   "offset_y_mm": 0.0,
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "inset_mm": 0.0
+  },
+  "surface_model_transform": {
+   "rotation_deg": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 30.0
+   }
+  },
+  "surface_target_width_mm": 24.999999523162842,
+  "surface_target_height_mm": 15.000000715255737
+ },
+ "generate": {
+  "status": 200,
+  "body": {
+   "status": "ok",
+   "message": "Surface overlay model generated",
+   "download_url": "<file>",
+   "preview_3d_url": null,
+   "threemf_disk_path": null,
+   "warnings": [],
+   "performance_timing": {
+    "$keys": [
+     "endpoint_post_worker_ms",
+     "endpoint_to_enqueue_ms",
+     "overhead_ms",
+     "palette_ms",
+     "pickle_load_ms",
+     "queue_wait_ms",
+     "result_delivery_ms",
+     "segmented_glb_ms",
+     "total_ms",
+     "upload_ms",
+     "worker_execution_ms",
+     "worker_ms"
+    ]
+   },
+   "editor_content_revision": 0,
+   "selection_revision": 0
+  }
+ },
+ "generate_3mf": {
+  "meshes": [
+   {
+    "file": "3D/Objects/object_1.model",
+    "id": 2,
+    "volume": 2748.7499299791466,
+    "is_watertight": true,
+    "is_volume": true,
+    "bounds": [
+     -5.17531776,
+     -3.04519033,
+     0.699999988,
+     23.975317,
+     22.4451904,
+     8.44999981
+    ],
+    "components": 1,
+    "cavities": 0,
+    "genus": 0,
+    "manifold_status": "NoError"
+   },
+   {
+    "file": "3D/Objects/object_1.model",
+    "id": 3,
+    "volume": 37.11864778714962,
+    "is_watertight": true,
+    "is_volume": true,
+    "bounds": [
+     -5.17531729,
+     6.27684307,
+     0.699999988,
+     7.82908201,
+     22.4451904,
+     1.10000002
+    ],
+    "components": 1,
+    "cavities": 0,
+    "genus": 0,
+    "manifold_status": "NoError"
+   },
+   {
+    "file": "3D/Objects/object_1.model",
+    "id": 4,
+    "volume": 39.13690259187185,
+    "is_watertight": true,
+    "is_volume": true,
+    "bounds": [
+     -0.0378784686,
+     -3.04519033,
+     0.699999988,
+     23.975317,
+     19.4790897,
+     1.10000002
+    ],
+    "components": 14,
+    "cavities": 0,
+    "genus": -13,
+    "manifold_status": "NoError"
+   },
+   {
+    "file": "3D/Objects/object_1.model",
+    "id": 5,
+    "volume": 38.12678934006402,
+    "is_watertight": true,
+    "is_volume": true,
+    "bounds": [
+     5.46651983,
+     -3.04519033,
+     0.699999988,
+     23.975317,
+     16.3011227,
+     1.10000002
+    ],
+    "components": 7,
+    "cavities": 0,
+    "genus": -6,
+    "manifold_status": "NoError"
+   },
+   {
+    "file": "3D/Objects/object_1.model",
+    "id": 6,
+    "volume": 35.57723777138144,
+    "is_watertight": true,
+    "is_volume": true,
+    "bounds": [
+     -0.0378784686,
+     -0.079088755,
+     0.699999988,
+     18.8378792,
+     19.4790897,
+     1.10000002
+    ],
+    "components": 12,
+    "cavities": 0,
+    "genus": -11,
+    "manifold_status": "NoError"
+   }
+  ],
+  "objects": [
+   {
+    "name": null,
+    "extruder": "1",
+    "parts": [
+     {
+      "name": "surface_base",
+      "extruder": "1"
+     },
+     {
+      "name": "White",
+      "extruder": "2"
+     },
+     {
+      "name": "Red",
+      "extruder": "3"
+     },
+     {
+      "name": "Yellow",
+      "extruder": "4"
+     },
+     {
+      "name": "Blue",
+      "extruder": "5"
+     }
+    ]
+   }
+  ],
+  "filament_colour": [
+   "#F5F5F5",
+   "#FFFFFF",
+   "#C12E1F",
+   "#F4EE2A",
+   "#0A2989"
+  ],
+  "filament_type": [
+   "PLA",
+   "PLA",
+   "PLA",
+   "PLA",
+   "PLA"
+  ],
+  "layer_height": "0.08"
+ },
+ "generate_independent_backing": {
+  "status": 422,
+  "body": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body",
+      "params"
+     ],
+     "msg": "Value error, Independent backing projects require a single-sided model with separated backing and no relief or 5-color extended structure"
+    }
+   ]
+  }
+ }
+}

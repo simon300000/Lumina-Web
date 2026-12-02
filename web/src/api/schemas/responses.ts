@@ -7,6 +7,8 @@
 import * as t from "../../engine/schema";
 import { RecipeOverrideItem, SelectionDocumentResponse } from "./converter";
 import { DynamicMaterialResultResponse, validateBenefitCaps } from "./dynamic_material";
+import { PaletteEntrySchema } from "./lut";
+import { LutCardLayoutResponse } from "./responses_lut";
 
 const optionalStr = () => t.str().nullable().default(null);
 const strList = () => t.list(t.str()).default(() => []);
@@ -58,6 +60,24 @@ export const SavedMaterialSummaryResponse = t.model("SavedMaterialSummaryRespons
   aggregation_selection: AggregationSelectionResponse.nullable().default(null),
 });
 
+/** Gradient-card material archive save response. */
+export const GradientCardMaterialSaveResponse = t.model("GradientCardMaterialSaveResponse", {
+  status: t.str(),
+  message: t.str(),
+  material_file_url: t.str(),
+  stage_a_params_url: t.str(),
+  material_summary: SavedMaterialSummaryResponse,
+  contribution: t.dict(t.any()).nullable().default(null),
+});
+
+/** Gradient-card material archive delete response. */
+export const GradientCardMaterialDeleteResponse = t.model("GradientCardMaterialDeleteResponse", {
+  status: t.str(),
+  message: t.str(),
+  directory_name: t.str(),
+  material_name: t.str(),
+});
+
 /** Summary row for a single saved material verification run. */
 export const SavedMaterialVerificationHistoryItemResponse = t.model("SavedMaterialVerificationHistoryItemResponse", {
   verification_index: t.int(),
@@ -104,11 +124,36 @@ export const SavedMaterialLibraryItemResponse = t.model("SavedMaterialLibraryIte
   sync_official: t.bool().default(false),
 });
 
+/** Gradient-card material archive metadata update response. */
+export const GradientCardMaterialUpdateResponse = t.model("GradientCardMaterialUpdateResponse", {
+  status: t.str(),
+  message: t.str(),
+  material: SavedMaterialLibraryItemResponse,
+});
+
 /** Saved gradient-card material archive library response. */
 export const GradientCardMaterialLibraryResponse = t.model("GradientCardMaterialLibraryResponse", {
   status: t.str(),
   message: t.str(),
   materials: t.list(SavedMaterialLibraryItemResponse).default(() => []),
+});
+
+/** Saved gradient-card material archive bulk export response. */
+export const GradientCardMaterialBulkExportResponse = t.model("GradientCardMaterialBulkExportResponse", {
+  status: t.str(),
+  message: t.str(),
+  download_url: t.str(),
+  filename: t.str(),
+  exported_count: t.int(),
+  exported_directory_names: t.list(t.str()).default(() => []),
+});
+
+/** Saved gradient-card material archive bulk import response. */
+export const GradientCardMaterialBulkImportResponse = t.model("GradientCardMaterialBulkImportResponse", {
+  status: t.str(),
+  message: t.str(),
+  imported_count: t.int(),
+  imported_materials: t.list(SavedMaterialSummaryResponse).default(() => []),
 });
 
 export const MaterialSyncRevisionResponse = t.model("MaterialSyncRevisionResponse", {
@@ -449,6 +494,29 @@ export const BatchResponse = t.model("BatchResponse", {
 });
 export type BatchResponse = t.Infer<typeof BatchResponse>;
 
+/** 颜色提取响应。 */
+export const ExtractResponse = t.model("ExtractResponse", {
+  session_id: t.str(),
+  workspace_session_id: t.str().nullable().default(null),
+  status: t.str(),
+  message: t.str(),
+  lut_download_url: t.str(),
+  warp_view_url: t.str(),
+  lut_preview_url: t.str(),
+  default_palette: t.list(PaletteEntrySchema).default(() => []),
+  lut_layout: LutCardLayoutResponse.nullable().default(null),
+});
+export type ExtractResponse = t.Infer<typeof ExtractResponse>;
+
+/** 手动修正响应。 */
+export const ManualFixResponse = t.model("ManualFixResponse", {
+  status: t.str(),
+  message: t.str(),
+  lut_preview_url: t.str(),
+  lut_layout: LutCardLayoutResponse.nullable().default(null),
+});
+export type ManualFixResponse = t.Infer<typeof ManualFixResponse>;
+
 /** Heightmap upload response. */
 export const HeightmapUploadResponse = t.model("HeightmapUploadResponse", {
   status: t.str(),
@@ -478,6 +546,35 @@ export const AutoDetectColorsResponse = t.model("AutoDetectColorsResponse", {
   complexity_score: t.int(),
 });
 export type AutoDetectColorsResponse = t.Infer<typeof AutoDetectColorsResponse>;
+
+/** Resolved coordinate for one LUT row. */
+export const LutCardCellCoordinateResponse = t.model("LutCardCellCoordinateResponse", {
+  card_index: t.int(),
+  card_label: t.str(),
+  page_index: t.int(),
+  page_label: t.str(),
+  grid_size: t.int(),
+  data_rows: t.int(),
+  data_cols: t.int(),
+  row: t.int(),
+  col: t.int(),
+  data_row: t.int(),
+  data_col: t.int(),
+  display_row: t.int(),
+  display_col: t.int(),
+  physical_row: t.int(),
+  physical_col: t.int(),
+  row_index: t.int(),
+});
+
+/** Resolved LUT preview click target. */
+export const LutPreviewResolvedCell = t.model("LutPreviewResolvedCell", {
+  cell: LutCardCellCoordinateResponse,
+  rgb: t.tuple<[number, number, number]>(t.int(), t.int(), t.int()),
+  hex: t.str(),
+  overlay_bbox: t.dict(t.float()),
+});
+export type LutPreviewResolvedCell = t.Infer<typeof LutPreviewResolvedCell>;
 
 /** Color replacement reset response. */
 export const ResetReplacementsResponse = DynamicMaterialResultResponse.extend("ResetReplacementsResponse", {

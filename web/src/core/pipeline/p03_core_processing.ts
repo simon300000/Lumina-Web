@@ -5,21 +5,47 @@
 // P03: quantization and LUT matching of the preview, through LuminaImageProcessor. The ctx keeps upstream's
 // key names; image_path is a path of engine/storage. Like the other steps take them, uint8 images and bool
 // masks are ImageArrays (a mask is a Uint8Array of 0 and 1) and material matrices are { dtype, shape, data }.
-// Not ported yet (they throw NotPortedError): the
-// material archive (material_source == "material_archive", which needs material_cache,
-// material_lut_provider, material_lut_synthesis and material_dynamic_*), and
+// The material archive (material_source == "material_archive") with a fixed layer count is
+// runMaterialArchiveBranch; its MaterialParams are ctx._material_params, as upstream.
+// Not ported yet (they throw NotPortedError): dynamic material layer counts
+// (material_dynamic_layer_count_enabled, also the reuse of a dynamic preview analysis), and
 // replacement records with a source_scope (color_replay_scope, see s03_color_replacement).
 // Predictive matching (model packages) fails inside LuminaImageProcessor until it is ported there.
 
+import { normalizeSvgPixelsPerMm } from "../../api/schemas/converter";
 import { getLogger } from "../../api/structured_logging";
+import { MemoryError, RuntimeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
-import { pyBool, pyGet, pyGetItem } from "../../lib/py_builtins";
+import type { TaskContext } from "../../engine/tasks";
+import { KDTree } from "../../lib/kdtree";
+import { mean } from "../../lib/np_reduce";
+import { argsort, searchsorted, unique } from "../../lib/np_sort";
+import { Image } from "../../lib/pillow_image";
+import { openImageAsync } from "../../lib/pillow_open";
+import { pyBool, pyFloatValue, pyGet, pyGetItem, pyIntNumber, pyStr } from "../../lib/py_builtins";
 import { loadOpenCV, type OpenCV } from "../../wasm/opencv";
 import { LuminaImageProcessor, type ModelingMode } from "../image_processing";
+import { cleanupIsolatedPixels } from "../isolated_pixel_cleanup";
+import { DEFAULT_GRID_RESOLUTION, MaterialSolverCache } from "../material_cache";
+import type { MaterialCandidateRuntime } from "../material_candidate_cache";
+import {
+  type MaterialParams, type NotWorseStats, ensureNotWorseThanSmallerN, mapPixelsToMaterials,
+} from "../material_color_solver";
+import { shouldRunCrossNFallback } from "../material_layer_fallback_policy";
+import { loadSolverCache, loadSolverRuntime } from "../material_lut_provider";
+import { resolveLayerHeightMm } from "../print_layers";
 import { NotPortedError } from "./not_ported";
 import type { ImageArray } from "../../lib/types";
 import { setDefault, setItem, toImage } from "./pipeline_context";
-import { applyLutColorReplacements, resolveReplayedColorReplacementJobs } from "./s03_color_replacement";
+import { applyBilateralFilter } from "./processing_ops/bilateral_filter";
+import { countVisibleRgb } from "./processing_ops/color_histogram";
+import { applyAutoDynamicRange, computeTargetLRange } from "./processing_ops/dynamic_range_compressor";
+import { quantizeColors } from "./processing_ops/kmeans_quantizer";
+import { applyMedianFilter } from "./processing_ops/median_filter";
+import { rasterizeSvg } from "./processing_ops/svg_rasterizer";
+import {
+  type Matrix, applyLutColorReplacements, applyMaterialArchiveColorReplacements, resolveReplayedColorReplacementJobs,
+} from "./s03_color_replacement";
 
 const log = getLogger("core.pipeline.p03_core_processing");
 
@@ -50,6 +76,8 @@ export interface P03Dependencies {
   cv?: OpenCV;
   /** Makes the processor (and loads its LUT). LuminaImageProcessor.create by default. */
   createProcessor?: ProcessorFactory;
+  /** The compute task of a material archive's runtime build (helper Workers, memory). */
+  context?: TaskContext;
 }
 
 let openCV: Promise<OpenCV> | null = null;
@@ -58,6 +86,408 @@ const sharedOpenCV = (): Promise<OpenCV> => (openCV ??= loadOpenCV());
 /** LuminaImageProcessor.create, which loads the LUT with load_lut. */
 const defaultFactory: ProcessorFactory = (cv, settings) => LuminaImageProcessor.create(cv, settings);
 
+/** config.MIN_PRINTABLE_ALPHA of upstream ec3df716. */
+const MIN_PRINTABLE_ALPHA = 10;
+
+/** `a or b or ...`: the first truthy value, or the last one. */
+const or = (...values: unknown[]): unknown => values.find((v) => pyBool(v)) ?? values[values.length - 1];
+
+/**
+ * _snap_svg_to_fill_palette: the most frequent visible colours that cover `coverageThreshold` of the visible
+ * pixels (at most `quantizeBudget`, at least one) form the fill palette; every visible pixel is snapped to the
+ * nearest one (KDTree) and transparent pixels get the first. `maskTransparent` is 0 or 1 per pixel.
+ */
+export function snapSvgToFillPalette(
+  rgb: ImageArray, maskTransparent: Uint8Array, quantizeBudget: number, coverageThreshold = 0.99,
+): ImageArray {
+  const pixels = maskTransparent.length;
+  let visibleCount = 0;
+  for (let p = 0; p < pixels; p++) if (!maskTransparent[p]) visibleCount++;
+  if (visibleCount === 0) return { ...rgb, data: rgb.data.slice() };
+
+  const codes = new Uint32Array(visibleCount);
+  for (let p = 0, i = 0; p < pixels; p++) {
+    if (maskTransparent[p]) continue;
+    codes[i++] = (rgb.data[p * 3]! << 16) | (rgb.data[p * 3 + 1]! << 8) | rgb.data[p * 3 + 2]!;
+  }
+  // np.unique(rows, axis=0) sorts the rows like their packed codes; then by frequency (np.argsort(-counts)).
+  const { values, counts } = unique(codes, { counts: true });
+  const order = argsort(Float64Array.from(counts, (c) => -c));
+  const cumulative = new Float64Array(order.length);
+  let total = 0;
+  for (let i = 0; i < order.length; i++) cumulative[i] = total += counts[order[i]!]!;
+  const coverageCap = searchsorted(cumulative, Float64Array.of(visibleCount * coverageThreshold))[0]! + 1;
+  const fillCount = Math.max(1, Math.min(coverageCap, Math.trunc(quantizeBudget), values.length));
+  const palette = new Uint8Array(fillCount * 3);
+  for (let i = 0; i < fillCount; i++) {
+    const code = values[order[i]!]!;
+    palette.set([code >>> 16, (code >>> 8) & 255, code & 255], i * 3);
+  }
+  log.debug(
+    `SVG fill palette: ${fillCount}/${values.length} unique RGB selected ` +
+      `(coverage=${coverageThreshold.toFixed(3)}, budget=${quantizeBudget})`,
+  );
+
+  const visible = new Float64Array(visibleCount * 3);
+  for (let p = 0, i = 0; p < pixels; p++) {
+    if (maskTransparent[p]) continue;
+    visible[i++] = rgb.data[p * 3]!;
+    visible[i++] = rgb.data[p * 3 + 1]!;
+    visible[i++] = rgb.data[p * 3 + 2]!;
+  }
+  const { indices } = new KDTree(Float64Array.from(palette)).query(visible);
+  const out = new Uint8Array(pixels * 3);
+  for (let p = 0, i = 0; p < pixels; p++) {
+    const row = maskTransparent[p] ? 0 : indices[i++]!;
+    out.set(palette.subarray(row * 3, row * 3 + 3), p * 3);
+  }
+  return { data: out, height: rgb.height, width: rgb.width, channels: 3 };
+}
+
+/** The extension of a storage path, with its dot (undefined without one). */
+function extensionOf(path: string): string | undefined {
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  const dot = name.lastIndexOf(".");
+  return dot > 0 ? name.slice(dot) : undefined;
+}
+
+/** `float(np.mean(a)) if a.size else 0.0` and the same with np.max. */
+function deltaStats(deltaE: Float64Array): [number, number] {
+  if (deltaE.length === 0) return [0.0, 0.0];
+  let max = deltaE[0]!;
+  for (const v of deltaE) {
+    if (Number.isNaN(v)) return [mean(deltaE) as number, NaN];
+    if (v > max) max = v;
+  }
+  return [mean(deltaE) as number, max];
+}
+
+/**
+ * _run_material_archive_branch with a fixed layer count: the image is quantized (SVG fill-palette snapping, pixel
+ * colours within the budget or masked K-Means, or bilateral + median + K-Means), the unique colours are solved
+ * with a persisted solver cache or a bounded candidate runtime (with the cross-N fallback where the runtime covers
+ * every recipe), isolated pixels are cleaned up, and replacement records of a re-preview are replayed. Dynamic layer
+ * counts throw NotPortedError.
+ */
+export async function runMaterialArchiveBranch<T extends Record<string, any>>(
+  ctx: T, deps: P03Dependencies = {},
+): Promise<T> {
+  const t0 = performance.now();
+  const imagePath = String(pyGetItem(ctx, "image_path"));
+  const targetWidthMm = pyGetItem(ctx, "target_width_mm");
+  const modelingMode = pyGetItem(ctx, "modeling_mode");
+  const quantizeColorsN = pyGetItem(ctx, "quantize_colors");
+  const materials = pyGetItem(ctx, "_material_params") as readonly MaterialParams[];
+  const layerCount = pyIntNumber(or(pyGet(ctx, "color_layers"), 5));
+  if (pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false))) {
+    throw new NotPortedError("P03 with dynamic material layer counts is not ported yet (material_dynamic_*)");
+  }
+  const layerHeightMm = resolveLayerHeightMm(ctx);
+  const substrate = pyStr(or(pyGet(ctx, "material_substrate"), "white"));
+  const requestedGrid = pyIntNumber(or(pyGet(ctx, "grid_resolution"), DEFAULT_GRID_RESOLUTION));
+  const cv = deps.cv ?? await sharedOpenCV();
+
+  // ---- Load and resize ----
+  let pixelsPerMm = SVG_PIXELS_PER_MM_DEFAULT;
+  const isSvg = imagePath.toLowerCase().endsWith(".svg");
+  let img: Image;
+  let targetW: number;
+  let targetH: number;
+  let pixelScale: number;
+  if (isSvg) {
+    if (modelingMode === "high-fidelity") {
+      pixelsPerMm = normalizeSvgPixelsPerMm(pyGet(ctx, "svg_pixels_per_mm", SVG_PIXELS_PER_MM_DEFAULT));
+    }
+    img = Image.fromArray(await rasterizeSvg(imagePath, targetWidthMm, pixelsPerMm));
+    [targetW, targetH] = img.size;
+    // The rasterizer alpha-crops canvas margins; the cropped width maps to the requested width.
+    pixelScale = targetWidthMm / Math.max(1, targetW);
+  } else {
+    img = (await openImageAsync(await readFileBytes(imagePath), {
+      filename: imagePath, extension: extensionOf(imagePath),
+    })).convert("RGBA");
+    targetW = Math.max(1, Math.trunc(targetWidthMm * pixelsPerMm));
+    targetH = Math.max(1, Math.trunc((targetW * img.height) / img.width));
+    pixelScale = 1.0 / pixelsPerMm;
+  }
+  const rgba = img.resize(targetW, targetH, "NEAREST").toUint8Array();
+  const pixels = targetW * targetH;
+  let rgb: ImageArray = { data: new Uint8Array(pixels * 3), height: targetH, width: targetW, channels: 3 };
+  const maskTransparent = new Uint8Array(pixels);
+  const maskSolid: ImageArray = { data: new Uint8Array(pixels), height: targetH, width: targetW, channels: 1 };
+  for (let p = 0; p < pixels; p++) {
+    rgb.data.set(rgba.data.subarray(p * 4, p * 4 + 3), p * 3);
+    if (rgba.data[p * 4 + 3]! < MIN_PRINTABLE_ALPHA) maskTransparent[p] = 1;
+    else maskSolid.data[p] = 1;
+  }
+  const isPixelRaster = !isSvg && modelingMode === "pixel";
+  if (isPixelRaster) {
+    // Partial alpha is flattened against the white display canvas; the alpha mask stays authoritative.
+    for (let p = 0; p < pixels; p++) {
+      const a = rgba.data[p * 4 + 3]!;
+      for (let c = 0; c < 3; c++) {
+        rgb.data[p * 3 + c] = Math.floor((rgb.data[p * 3 + c]! * a + 255 * (255 - a) + 127) / 255);
+      }
+    }
+  }
+
+  // ---- Persisted solver cache (also the L* targets of auto dynamic range) ----
+  let cache: MaterialSolverCache | MaterialCandidateRuntime | null = null;
+  let actualGrid: number | null = null;
+  try {
+    [cache, actualGrid] = await loadSolverCache(materials, layerCount, layerHeightMm, substrate, {
+      gridResolution: requestedGrid,
+    });
+  } catch (error) {
+    if (!(error instanceof MemoryError || error instanceof RuntimeError || error instanceof ValueError)) throw error;
+    log.error(`Material solver cache load failed: ${error.message}`, {
+      event: "material_solver_cache_load_failed", material_count: materials.length, layer_count: layerCount,
+      layer_height_mm: layerHeightMm, substrate, error_type: error.name, error_message: error.message,
+    });
+    setItem(ctx, "error", "[P03] 耗材求解缓存加载失败。 / Material solver cache load failed.");
+    return ctx;
+  }
+
+  // ---- Auto dynamic range (optional) ----
+  if (pyBool(pyGet(ctx, "auto_dynamic_range"))) {
+    const targetLab = cache instanceof MaterialSolverCache ? Float64Array.from(cache.labCenters) : null;
+    const targetRange = targetLab !== null ? computeTargetLRange(targetLab) : null;
+    if (targetRange !== null) {
+      let input = rgb;
+      if (isPixelRaster) {
+        const solid = new Uint8Array(maskSolid.data.reduce((n, v) => n + v, 0) * 3);
+        for (let p = 0, i = 0; p < pixels; p++) if (maskSolid.data[p]) solid.set(rgb.data.subarray(p * 3, p * 3 + 3), 3 * i++);
+        input = { data: solid, height: 1, width: solid.length / 3, channels: 3 };
+      }
+      const { rgb: compressed, info } = applyAutoDynamicRange(cv, input, targetRange[0], targetRange[1]);
+      if (info.applied) {
+        log.info("Auto dynamic range applied (material archive)", {
+          event: "auto_dynamic_range_applied", src_l_range: [...(info.src_l_range ?? [])],
+          tgt_l_range: [...(info.tgt_l_range ?? [])], branch: "material_archive",
+        });
+        if (isPixelRaster) {
+          const data = rgb.data.slice();
+          for (let p = 0, i = 0; p < pixels; p++) if (maskSolid.data[p]) data.set(compressed.data.subarray(3 * i, 3 * ++i), p * 3);
+          rgb = { ...rgb, data };
+        } else {
+          rgb = compressed;
+        }
+      } else {
+        log.debug("Auto dynamic range skipped (material archive)", {
+          event: "auto_dynamic_range_skipped", reason: info.reason, branch: "material_archive",
+        });
+      }
+    } else {
+      log.debug("Auto dynamic range skipped: no lab_centers in cache", {
+        event: "auto_dynamic_range_skipped", reason: "no_target_range", branch: "material_archive",
+      });
+    }
+  }
+
+  // ---- Quantize ----
+  let quantizedImage: ImageArray;
+  if (isSvg) {
+    quantizedImage = snapSvgToFillPalette(rgb, maskTransparent, quantizeColorsN);
+  } else if (modelingMode === "pixel") {
+    const { colors } = countVisibleRgb(rgb, maskSolid);
+    // Pixel mode must not blur hard-edged source art; transparent air does not take a colour cluster.
+    quantizedImage = colors.length / 3 <= quantizeColorsN
+      ? { ...rgb, data: rgb.data.slice() }
+      : quantizeColors(cv, rgb, quantizeColorsN, { mask: maskSolid });
+  } else {
+    const processed = applyMedianFilter(cv, applyBilateralFilter(cv, rgb, 10), 0);
+    quantizedImage = quantizeColors(cv, processed, quantizeColorsN);
+  }
+  const { colors: uniqueColors } = countVisibleRgb(quantizedImage, maskSolid);
+  const colorCount = uniqueColors.length / 3;
+  log.debug(`${colorCount} visible unique colors after quantization (svg=${isSvg ? "True" : "False"})`);
+
+  // ---- Resolve recipes: persisted cache or a bounded runtime ----
+  const solverT0 = performance.now();
+  let solverMeta: Record<string, unknown> = {};
+  let matchedUnique: Uint8Array;
+  let recipesUnique: Int32Array;
+  let deltaE: Float64Array;
+  if (cache === null && colorCount > 0) {
+    try {
+      [cache, actualGrid] = await loadSolverRuntime(cv, materials, layerCount, layerHeightMm, substrate, {
+        gridResolution: requestedGrid, context: deps.context,
+      });
+    } catch (error) {
+      if (!(error instanceof MemoryError || error instanceof RuntimeError || error instanceof ValueError)) throw error;
+      log.error(`Material solver runtime build failed: ${error.message}`, {
+        event: "material_solver_runtime_failed", material_count: materials.length, layer_count: layerCount,
+        layer_height_mm: layerHeightMm, substrate, error_type: error.name, error_message: error.message,
+      });
+      setItem(
+        ctx, "error",
+        "[P03] 耗材求解运行时构建失败，请减少耗材/层数或先构建持久缓存。 / Material solver runtime build failed. " +
+          "Reduce materials/layers or build a persisted cache first.",
+      );
+      return ctx;
+    }
+  }
+  if (cache !== null && colorCount > 0) {
+    const cacheMode = String(cache.mode ?? "bucketed");
+    const metadata: Record<string, unknown> = (pyBool(cache.metadata) ? cache.metadata : {}) as Record<string, unknown>;
+    const cacheLayerCount = Math.trunc(cache.layerCount);
+    const cacheGridResolution = Math.trunc(cache.gridResolution);
+    const cacheValidCellCount = Math.trunc(cache.validCellCount);
+    [matchedUnique, recipesUnique, deltaE] = await cache.lookup(
+      cv, { data: uniqueColors, shape: [colorCount, 3] }, materials,
+    );
+    solverMeta = {
+      palette_hash: cache.paletteHash,
+      requested_grid_resolution: requestedGrid,
+      grid_resolution: cacheGridResolution,
+      grid_fallback_used: actualGrid !== requestedGrid,
+      valid_cell_count: cacheValidCellCount,
+      built_at: metadata.built_at ?? null,
+      cache_mean_delta_e: pyFloatValue(metadata.mean_delta_e ?? 0.0),
+      cache_max_delta_e: pyFloatValue(metadata.max_delta_e ?? 0.0),
+      cache_mode: cacheMode,
+    };
+    log.info(
+      `Material solver: using ${cacheMode.toUpperCase()} cache (M=${materials.length}, N=${cacheLayerCount}, ` +
+        `recipes=${cacheValidCellCount})`,
+      {
+        event: "material_solver_cache_used", cache_mode: cacheMode, material_count: materials.length,
+        layer_count: cacheLayerCount, valid_cell_count: cacheValidCellCount, unique_color_count: colorCount,
+      },
+    );
+  } else if (colorCount === 0) {
+    matchedUnique = new Uint8Array(0);
+    recipesUnique = new Int32Array(0);
+    deltaE = new Float64Array(0);
+    solverMeta = {
+      palette_hash: cache !== null ? cache.paletteHash : "",
+      requested_grid_resolution: requestedGrid,
+      grid_resolution: cache !== null ? cache.gridResolution : requestedGrid,
+      grid_fallback_used: false,
+      valid_cell_count: cache !== null ? Math.trunc(cache.validCellCount) : 0,
+      built_at: null,
+      cache_mean_delta_e: 0.0,
+      cache_max_delta_e: 0.0,
+      cache_mode: cache !== null ? String(cache.mode ?? "candidate_hybrid") : "none",
+    };
+  } else {
+    setItem(ctx, "error", "[P03] 未能加载或构建耗材求解运行时。 / No material solver runtime could be loaded or built.");
+    return ctx;
+  }
+  const solverPath = "cache";
+  const solverElapsed = (performance.now() - solverT0) / 1000;
+
+  // ---- "N-layer recipe not worse than a smaller N + white padding", where the runtime covers M**N ----
+  if (shouldRunCrossNFallback({
+    solverPath, runtime: cache, uniqueColorCount: colorCount, materialCount: materials.length, layerCount,
+  })) {
+    const fallbackT0 = performance.now();
+    let stats: NotWorseStats;
+    [matchedUnique, recipesUnique, deltaE, stats] = ensureNotWorseThanSmallerN(
+      cv, uniqueColors, materials, matchedUnique, recipesUnique, deltaE,
+      { targetLayerCount: layerCount, layerHeightMm, substrate },
+    );
+    solverMeta.not_worse_fallback = { ...stats, elapsed_seconds: (performance.now() - fallbackT0) / 1000 };
+  }
+
+  // ---- Layer order: solver Bottom2Top -> pipeline Top2Bottom ----
+  const recipeLayers = colorCount > 0 ? recipesUnique.length / colorCount : layerCount;
+  if (recipeLayers > 1) {
+    const reversed = new Int32Array(recipesUnique.length);
+    for (let row = 0; row < colorCount; row++) {
+      for (let l = 0; l < recipeLayers; l++) {
+        reversed[row * recipeLayers + l] = recipesUnique[row * recipeLayers + recipeLayers - 1 - l]!;
+      }
+    }
+    recipesUnique = reversed;
+  }
+
+  // ---- Map pixels ----
+  let matchedRgb: ImageArray;
+  let materialMatrix: ImageArray<Int32Array>;
+  if (colorCount === 0) {
+    matchedRgb = { data: new Uint8Array(pixels * 3), height: targetH, width: targetW, channels: 3 };
+    materialMatrix = { data: new Int32Array(pixels * layerCount).fill(-1), height: targetH, width: targetW, channels: layerCount };
+  } else {
+    let forMapping = quantizedImage.data;
+    if (maskTransparent.some((v) => v !== 0)) {
+      forMapping = forMapping.slice();
+      for (let p = 0; p < pixels; p++) if (maskTransparent[p]) forMapping.set(uniqueColors.subarray(0, 3), p * 3);
+    }
+    const [matched, matrix] = mapPixelsToMaterials(
+      forMapping, uniqueColors, matchedUnique, { shape: [colorCount, recipeLayers], data: recipesUnique }, targetH, targetW,
+    );
+    matchedRgb = { data: matched, height: targetH, width: targetW, channels: 3 };
+    materialMatrix = { data: matrix, height: targetH, width: targetW, channels: recipeLayers };
+  }
+
+  // ---- Isolated pixel cleanup (before replacements, so reset returns to the same cleaned grid) ----
+  if (pyBool(pyGet(ctx, "enable_cleanup", true))) {
+    ({ rgb: matchedRgb, materialMatrix } = cleanupIsolatedPixels(materialMatrix, matchedRgb));
+  }
+  // Transparent pixels are air.
+  const layers = materialMatrix.channels;
+  for (let p = 0; p < pixels; p++) if (maskTransparent[p]) materialMatrix.data.fill(-1, p * layers, (p + 1) * layers);
+
+  // The pristine arrays are the same objects (np.asarray); replacements make copies.
+  let currentMatched: ImageArray = matchedRgb;
+  let currentMatrix: Matrix = { dtype: "int32", shape: [targetH, targetW, layers], data: materialMatrix.data };
+  const originalMatchedRgb = currentMatched;
+  const originalMaterialMatrix = currentMatrix;
+
+  // ---- Replacements chosen before a re-preview ----
+  const replacements = resolveReplayedColorReplacementJobs(
+    pyGet(ctx, "replacement_regions"), currentMatched, quantizedImage, maskSolid,
+  );
+  if (replacements.length > 0) {
+    let applied: number;
+    [currentMatched, currentMatrix, applied] = await applyMaterialArchiveColorReplacements(
+      cv, currentMatched, currentMatrix, maskSolid, replacements,
+      { materials, layerCount, layerHeightMm, substrate, gridResolution: actualGrid || requestedGrid },
+    );
+    log.debug(`Applied ${applied} material-archive preview color replacements`, {
+      event: "material_archive_preview_replacements_applied", replacement_count: replacements.length,
+      applied_replacement_count: applied,
+    });
+  }
+
+  // ---- Output ----
+  const [meanDeltaE, maxDeltaE] = deltaStats(deltaE);
+  setItem(ctx, "matched_rgb", currentMatched);
+  setItem(ctx, "material_matrix", currentMatrix);
+  setItem(ctx, "original_matched_rgb", originalMatchedRgb);
+  setItem(ctx, "height_identity_rgb", originalMatchedRgb);
+  setItem(ctx, "original_material_matrix", originalMaterialMatrix);
+  setItem(ctx, "mask_solid", maskSolid);
+  setItem(ctx, "target_w", targetW);
+  setItem(ctx, "target_h", targetH);
+  setItem(ctx, "pixel_scale", pixelScale);
+  setItem(ctx, "debug_data", null);
+  setItem(ctx, "quantized_image", quantizedImage);
+  setItem(ctx, "original_quantized_image", quantizedImage);
+  setItem(ctx, "lut_match_info", null);
+  setItem(ctx, "material_solver_info", {
+    path: solverPath,
+    layer_count: layerCount,
+    layer_height_mm: layerHeightMm,
+    substrate,
+    elapsed_seconds: solverElapsed,
+    unique_color_count: colorCount,
+    mean_delta_e: meanDeltaE,
+    max_delta_e: maxDeltaE,
+    ...solverMeta,
+  });
+  // S04 and S12 read mode_info; there is no LUT matcher in a material archive.
+  setItem(ctx, "mode_info", {
+    mode: pyGet(ctx, "modeling_mode"),
+    lut_match_mode: "material_archive",
+  });
+  const elapsed = (performance.now() - t0) / 1000;
+  setItem(setDefault(ctx, "_preview_timings", {}), "p03_s", elapsed);
+  log.debug(`material_archive core_processing done: ${elapsed.toFixed(3)}s`);
+  return ctx;
+}
+
 /**
  * P03: puts matched_rgb, material_matrix, their original_* aliases, mask_solid, target_w, target_h,
  * pixel_scale, debug_data, quantized_image, original_quantized_image and lut_match_info in the ctx, which is
@@ -65,12 +495,7 @@ const defaultFactory: ProcessorFactory = (cv, settings) => LuminaImageProcessor.
  */
 export async function run<T extends Record<string, any>>(ctx: T, deps: P03Dependencies = {}): Promise<T> {
   // ---- Material-archive branch ----
-  if (pyGet(ctx, "material_source") === "material_archive") {
-    throw new NotPortedError(
-      "P03 for a material archive is not ported yet: it needs material_cache, material_lut_provider, " +
-        "material_lut_synthesis and material_dynamic_*",
-    );
-  }
+  if (pyGet(ctx, "material_source") === "material_archive") return runMaterialArchiveBranch(ctx, deps);
   const t0 = performance.now();
 
   // ---- Required inputs ----
