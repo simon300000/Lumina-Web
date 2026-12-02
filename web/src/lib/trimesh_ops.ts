@@ -11,6 +11,7 @@
 import { triangulateFloat64 } from "../wasm/earcut.ts";
 import type { Polygon } from "../wasm/geos.ts";
 import { ValueError } from "../engine/errors.ts";
+import { det3 } from "./det3.ts";
 import { mean } from "./np_reduce.ts";
 import { type FaceArray, Trimesh } from "./trimesh.ts";
 
@@ -132,13 +133,12 @@ function checkMatrix(matrix: Matrix4): void {
 /** `np.ptp`, as in `util.allclose`. NaN and `inf - inf` give NaN. */
 const peakToPeak = (values: readonly number[]): number => Math.max(...values) - Math.min(...values);
 
-/** `transformations.flips_winding`. Not exact yet: it still needs NumPy's determinant. */
+/**
+ * `transformations.flips_winding`. Almost singular matrices can give the other sign than
+ * NumPy with Accelerate (a known difference, see lib/det3.ts).
+ */
 export function flipsWinding(m: Matrix4): boolean {
-  const determinant =
-    m[0]! * (m[5]! * m[10]! - m[6]! * m[9]!)
-    - m[1]! * (m[4]! * m[10]! - m[6]! * m[8]!)
-    + m[2]! * (m[4]! * m[9]! - m[5]! * m[8]!);
-  return determinant < 0;
+  return det3([m[0]!, m[1]!, m[2]!, m[4]!, m[5]!, m[6]!, m[8]!, m[9]!, m[10]!]) < 0;
 }
 
 /** Reverses the winding of every face in place. */

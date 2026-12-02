@@ -107,26 +107,31 @@ function run<T>(action: () => T): Outcome<T> {
 const expected = <T>({ value, error }: Outcome<T>): Outcome<T> => (error ? { error } : { value });
 
 /**
- * Known differences (main decided, 2026-12-02; see handoff-geos.md). They are listed here, not
- * passed: each runs with test.fails, so it reports when the difference goes away. The references
- * and limits are unchanged.
- * - The sign of the determinant of synthetic, nearly singular matrices (44 cases), and of a
- *   matrix with two infinities ("inf_twice"). No product call was found to make such matrices.
- * - The sign of a zero after np.dot ("negative_zero"). It only changes the text that is written.
+ * Known differences (decided by main, 2026-12-02; see handoff-geos.md). The references and limits are
+ * unchanged. These cases are skipped with names that start with "known differences:", so they do not
+ * count as passed. The test at the end requires that exactly these cases still differ.
+ * - The sign of det < 0 for 21 synthetic, almost singular matrices: lib/det3.ts ports the public
+ *   LAPACK 3.2, and Accelerate rounds differently.
+ * - The sign of a zero after np.dot ("negative_zero"). It only changes "-0" or "0" in written text.
  */
-const KNOWN_DIFFERENCES: Record<string, ReadonlySet<number | string>> = {
-  flips_winding: new Set([24, 62, 63, 68, ...Array.from({ length: 40 }, (_, i) => 80 + i)]),
-  identity: new Set(["inf_twice", "negative_zero"]),
+const KNOWN_DIFFERENCES: Record<string, readonly (number | string)[]> = {
+  flips_winding: [24, 25, 62, 75, 82, 84, 85, 87, 96, 98, 100, 101, 103, 105, 108, 109, 110, 112, 113, 114, 118],
+  identity: ["negative_zero"],
 };
-const known = (group: string, key: number | string): boolean => KNOWN_DIFFERENCES[group]?.has(key) ?? false;
+const known = (group: string, key: number | string): boolean => KNOWN_DIFFERENCES[group]?.includes(key) ?? false;
+/** Every check of the groups with known differences, to find the cases that differ. */
+const checks: Record<string, [key: number | string, check: () => void][]> = { flips_winding: [], identity: [] };
+
+function caseTest(group: string, key: number | string, title: string, check: () => void, applies = true): void {
+  checks[group]?.push([key, check]);
+  if (known(group, key)) test.skip(`known differences: ${title}`, check);
+  else test.skipIf(!applies)(title, check);
+}
 
 /** Each case is a test, named by its group and index. */
 function each<T>(name: string, { cases }: Group<T>, check: (c: T) => void, applies: (c: T) => boolean = () => true): void {
   describe(name, () => {
-    cases.forEach((c, index) => {
-      if (known(name, index)) test.fails(`known difference: ${name} ${index}`, () => check(c));
-      else test.skipIf(!applies(c))(`${name} ${index}`, () => check(c));
-    });
+    cases.forEach((c, index) => caseTest(name, index, `${name} ${index}`, () => check(c), applies(c)));
   });
 }
 
@@ -248,7 +253,7 @@ each("identity_checks", groups.identity_checks, (c) => {
 
 describe("identity", () => {
   const { points, faces, cases, wrong_shapes } = limits.identity;
-  cases.forEach((c) => (known("identity", c.name) ? test.fails : test)(`${known("identity", c.name) ? "known difference: " : ""}identity ${c.name}`, () => {
+  cases.forEach((c) => caseTest("identity", c.name, `identity ${c.name}`, () => {
     const mesh = new Trimesh(floats(points), Uint32Array.from(faces));
     const result = run(() => applyTransform(mesh, Array.from(floats(c.matrix))));
     expect(result.error).toEqual(c.error);
@@ -326,4 +331,16 @@ describe("reach", () => {
       kernel: svgCore, mmPerUnit: 1, gridMm: 1, resolveOwnership: c.resolve_ownership,
     })[0]!.bounds))).toEqual(expected(c));
   });
+});
+
+test("the known differences are exactly the cases that differ", () => {
+  const differing = Object.fromEntries(Object.entries(checks).map(([group, items]) => [group, items.flatMap(([key, check]) => {
+    try {
+      check();
+      return [];
+    } catch {
+      return [key];
+    }
+  })]));
+  expect(differing).toEqual(KNOWN_DIFFERENCES);
 });
