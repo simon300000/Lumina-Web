@@ -33,6 +33,7 @@ import { wireLutRegistry } from "./lut_registry_wiring";
 import { MachineRegistryFileError, ensureMachineRegistrySource, machineRegistryAssetExists } from "./machine_registry_source";
 import { type PrintPhoto, type PrintPhotoCodec, setPrintPhotoCodec } from "./print_photo_codec";
 import { connection } from "./services/resource_contribution";
+import { registerPreviewForArtifact, registerPreviewResourceUpload, validatePreviewContext } from "./preview_resources";
 import { type SystemPorts, setSystemPorts } from "./system_ports";
 import { BrowserTemplateStore } from "../core/custom_3mf_template_store";
 
@@ -121,6 +122,9 @@ export function wirePorts(): void {
     },
     heightmapLoadAndValidate: (path) => workerPool.submit("system.validate_heightmap", { path }),
     prepareBrowserPreview: (path) => workerPool.submit("system.prepare_browser_preview", { path }),
+    validatePreviewContext,
+    registerPreviewResourceUpload,
+    registerPreviewForArtifact,
   });
   setPrintPhotoCodec(pillowPrintPhotoCodec);
   setFeedbackLutPathResolver(lutPath);
