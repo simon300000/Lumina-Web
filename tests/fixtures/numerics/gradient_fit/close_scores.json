@@ -1,0 +1,6913 @@
+{
+ "case": "close_scores",
+ "about": "Runs 0 and 1 swap R and G, and runs 2 and 3 have equal channels, so the scores of runs 0 and 1 are\n    equal in exact arithmetic and only rounding could tell them apart. In the reference they are equal, so\n    the earlier run is kept. Scores that are close but different are not covered.",
+ "steps": [
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "xyy_white.png",
+     "black_image": "xyy_black.png"
+    }
+   },
+   "status": 200,
+   "response": {
+    "session_id": "<varies:session:1>",
+    "status": "ok",
+    "message": "Gradient card Stage A material extracted successfully",
+    "stage_a_params_url": "<varies>",
+    "white_warp_preview_url": "<varies>",
+    "black_warp_preview_url": "<varies>",
+    "fit_summary": {
+     "substrate_count": 2,
+     "channel_count": 1,
+     "substrates": [
+      "black",
+      "white"
+     ],
+     "colors": [
+      "PLA Basic"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 0.21261554473721234,
+      "max_delta_e": 0.8127256593582505,
+      "rmse_linear": 0.002460769449270024,
+      "channel_rmse": [
+       0.0020355644970843287,
+       0.0026478893505575266,
+       0.0026478893505575266
+      ]
+     },
+     "warnings": []
+    },
+    "material_summary": {
+     "sample_count": 36,
+     "per_substrate_sample_count": 18,
+     "grid_rows": 3,
+     "grid_cols": 6,
+     "layer_height_mm": 0.04,
+     "warp_width_px": 1340,
+     "warp_height_px": 680,
+     "thickness_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      25
+     ],
+     "sample_boxes": {
+      "$shared": "sample_boxes_2"
+     },
+     "white_zero_rgb": [
+      237,
+      237,
+      237
+     ],
+     "black_zero_rgb": [
+      39,
+      41,
+      41
+     ],
+     "estimated_rgb": [
+      124,
+      188,
+      188
+     ],
+     "estimated_k": [
+      4.009026,
+      3.978223,
+      3.978223
+     ]
+    },
+    "orientation_ranking": {
+     "orientation_reliable": true,
+     "delta_e_gap": null,
+     "top_candidates": [
+      {
+       "white_orientation": "identity",
+       "black_orientation": "identity",
+       "anchor_penalty": 0.023913,
+       "mean_delta_e": 0.2126,
+       "rmse_linear": 0.002461,
+       "max_delta_e": 0.8127
+      }
+     ],
+     "white_signal_strength": 0.164629,
+     "black_signal_strength": 0.148711,
+     "white_orientation_info": {
+      "signal_strength": 0.164629,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.148711,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     }
+    },
+    "warnings": []
+   },
+   "trace": {
+    "source_summary": {
+     "kit_manifest": {
+      "$shared": "kit_manifest_0"
+     },
+     "white_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "black_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "white_detected_orientation": "identity",
+     "black_detected_orientation": "identity",
+     "white_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "black_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "white_orientation_info": {
+      "signal_strength": 0.164629,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.148711,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "orientation_ranking": {
+      "orientation_reliable": true,
+      "delta_e_gap": "<Infinity>",
+      "top_candidates": [
+       {
+        "white_orientation": "identity",
+        "black_orientation": "identity",
+        "anchor_penalty": 0.023913,
+        "mean_delta_e": 0.2126,
+        "rmse_linear": 0.002461,
+        "max_delta_e": 0.8127
+       }
+      ],
+      "white_signal_strength": 0.164629,
+      "black_signal_strength": 0.148711,
+      "white_orientation_info": {
+       "signal_strength": 0.164629,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.148711,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      }
+     },
+     "spec": {
+      "$shared": "spec_1"
+     },
+     "image_source": "raw"
+    },
+    "params_payload": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw"
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.200292,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.022174,
+         0.022174
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.846873
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.022174,
+        0.022174
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.21261554473721234,
+       "max_delta_e": 0.8127256593582505,
+       "rmse_linear": 0.002460769449270024,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.0026478893505575266
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    },
+    "preview_sha256": {
+     "white": "145b2da1f3817d3ad12bba1e56a423b3d1d94aa6937e6752fa68c92594867234",
+     "black": "f4571f39da59f450c1e477ea4323653892dd3fd4748e2639856d79b2fd3abaf5"
+    },
+    "candidates": {
+     "white": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "145b2da1f3817d3ad12bba1e56a423b3d1d94aa6937e6752fa68c92594867234",
+       "samples_sha256": "104388d7cac88cef3fae2ad44541b2e805545f537a002e70152d0cd0244a9e44"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "02bd2327b990fe2acbfeec177a89f5690163fcce8fe3e05755de8ccfcb9c5327",
+       "samples_sha256": "8d8ba09b686479477d55f7899ae68301db3040ce163a48dee69eea2e26972e1c"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "2c99f44f31013e17ee7393273a937fbb5e482204be7a48914599bab408852ab0",
+       "samples_sha256": "f27f6e59026b3d2d6bae12675db2460b81e9f47a09d6945d46725eae067f79d4"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "09b0684ce33e673f69c7a62f81b0d7fc80d4829a99fc5b32381fbe198441c760",
+       "samples_sha256": "eabb539567ee92a9c79585d650df7e1a241e24acbfc33d5b988a7daab68fcd10"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "8edb57edafa19486dadf1cb2bec0e4066466abe54c6a96394ad3e674a26a5cfa",
+       "samples_sha256": "57010060c71a7c19dfd6a637389e98e7e0f1e871d1249c9fdd3fdddc12a19e47"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "5064a3786c2f7792a5f6b7e7329fac1ae54c6fced20773a78d283df610b132d2",
+       "samples_sha256": "a89aca256e6e1855a5e5f80dc48ea64da99b30fba8eedb23ee5e28333f513557"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "da1f8c37a253436b9fdf79e8a1390d3df0214fb5627bdb52aad180993915d01a",
+       "samples_sha256": "1f7f27edafa3f931899e4c09f7e1cf7c367cf91c6a3ab08fa8319cda97c746ff"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "570fd588e8caa38136559b03a0498265a2332e2bf2c440b6d8a15daea594a8fe",
+       "samples_sha256": "43dc057f2cfe5f41b24f0e0c4a85e2e99ebec22ee7f83288c7463c86b82f270b"
+      }
+     ],
+     "black": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "f4571f39da59f450c1e477ea4323653892dd3fd4748e2639856d79b2fd3abaf5",
+       "samples_sha256": "5143ef941116175b7c5e83412a75848ec3f7f5d831e8682643db5f4f18db0260"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "3bb60ad7c4351155e72f4d063de6ff7ab5f77b1ff59eb32c4ebed66412dc5356",
+       "samples_sha256": "f9f71e1f8ba3b01bd8e1e8bdbc06de7277d08e7825c0dd56654d2d06e9946803"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "fea6a6789024617e8c645dd36e018ba496506e730d7371953d5a7b5424ad24f5",
+       "samples_sha256": "bf9e7564c7f7c3ee4ce4b0690d2c8d55f5d2760a8613a4ccfdd4c9f2176437d7"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "3655e45cfb2d1c73adcdd09fd1419609bf5f9973f769fa6c922056dbc42ea972",
+       "samples_sha256": "0d200416f46731f3940c5e225a24a5a11610a961314384a837624a32105d9208"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "e467a698b36854555dbb7221005638cbefa2b52e13ca619f8edac965a7ea097d",
+       "samples_sha256": "337b5176cd7496aeb3283721e7296dcc06dc79d86f3653aaa1f9f12edd1e5d1a"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "7d658d8bed118c7dd16c22f02af189fd30cbcbb69c67f63c9bf9cfac2266a4ee",
+       "samples_sha256": "829eda44a39815dd81700498b4c567ffd17af50396d3621e68389533e3e744d0"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "d115fbaaf2f5dab6356bc5ee7cc6462f79f3004d9fcc575969d327c29b4b408a",
+       "samples_sha256": "fd7315ddf2144a002f9f25e08d259706168a5cdd36952adf3b58a5a37425a004"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "39a3eaa725d303e7ba193ed8bcfc3ef8c5ff6aa57451b80db3d526d0975cb1bb",
+       "samples_sha256": "060e9defed4b1ccbcdb095391984d8825581dba68c5a516c441a097009ebd3b1"
+      }
+     ]
+    },
+    "fit_calls": [
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "sorted": [
+     {
+      "white": "identity",
+      "black": "identity",
+      "score": [
+       0.023912803269755062,
+       0.21261554473721234,
+       0.002460769449270024,
+       0.8127256593582505
+      ],
+      "E": [
+       0.200292,
+       0.50038,
+       0.50038
+      ],
+      "k": [
+       4.009026,
+       3.978223,
+       3.978223
+      ],
+      "warnings": []
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<varies:session:1>",
+     "material_name": "Close"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Gradient card material saved successfully",
+    "material_file_url": "<varies>",
+    "stage_a_params_url": "<varies>",
+    "material_summary": {
+     "material_name": "Close",
+     "directory_name": "Close",
+     "brand": null,
+     "verification_count": 1,
+     "created_at": "<varies>",
+     "updated_at": "<varies>",
+     "aggregation_method": "refit_combined_samples",
+     "aggregation_selection": {
+      "selected_indices": [
+       0
+      ],
+      "excluded_runs": [],
+      "selection_strategy": "bias_filter_v1",
+      "run_scores": [
+       {
+        "index": 0,
+        "is_fresh": true,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       }
+      ],
+      "fresh_index": 0
+     }
+    },
+    "contribution": null
+   },
+   "server_files": {
+    "Close/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Close",
+     "brand": null,
+     "material_profile_id": "<varies:profile:1>",
+     "created_at": "<varies>",
+     "updated_at": "<varies>",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "Close"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 0.21261554473721234,
+       "max_delta_e": 0.8127256593582505,
+       "rmse_linear": 0.002460769449270024,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.0026478893505575266
+       ],
+       "best_run_mean_delta_e": 0.21261554473721234,
+       "verification_count": 1,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 1,
+       "selection_strategy": "bias_filter_v1"
+      },
+      "warnings": [],
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.023913,
+         "mean_delta_e": 0.2126,
+         "rmse_linear": 0.002461,
+         "max_delta_e": 0.8127
+        }
+       ],
+       "white_signal_strength": 0.164629,
+       "black_signal_strength": 0.148711,
+       "white_orientation_info": {
+        "signal_strength": 0.164629,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.148711,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      }
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": {
+       "$shared": "sample_boxes_2"
+      },
+      "white_zero_rgb": [
+       237,
+       237,
+       237
+      ],
+      "black_zero_rgb": [
+       39,
+       41,
+       41
+      ],
+      "estimated_rgb": [
+       124,
+       188,
+       188
+      ],
+      "estimated_k": [
+       4.009026,
+       3.978223,
+       3.978223
+      ],
+      "verification_count": 1,
+      "aggregation_method": "refit_combined_samples",
+      "selected_run_count": 1
+     },
+     "source": {
+      "kit_manifest": {
+       "$shared": "kit_manifest_0"
+      },
+      "white_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "black_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "white_detected_orientation": "identity",
+      "black_detected_orientation": "identity",
+      "white_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "black_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "white_orientation_info": {
+       "signal_strength": 0.164629,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.148711,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.023913,
+         "mean_delta_e": 0.2126,
+         "rmse_linear": 0.002461,
+         "max_delta_e": 0.8127
+        }
+       ],
+       "white_signal_strength": 0.164629,
+       "black_signal_strength": 0.148711,
+       "white_orientation_info": {
+        "signal_strength": 0.164629,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.148711,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      },
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "image_source": "raw"
+     },
+     "verification_count": 1,
+     "verification_runs": [
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.200292,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.020289,
+         0.022174,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.21261554473721234,
+         "max_delta_e": 0.8127256593582505,
+         "rmse_linear": 0.002460769449270024,
+         "channel_rmse": [
+          0.0020355644970843287,
+          0.0026478893505575266,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.2126,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 0.8127
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         39,
+         41,
+         41
+        ],
+        "estimated_rgb": [
+         124,
+         188,
+         188
+        ],
+        "estimated_k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_3"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.164629,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.148711,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.2126,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 0.8127
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_3"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "refit_combined_samples",
+      "aggregated_at": "<varies>",
+      "image_source": "raw",
+      "selection": {
+       "selected_indices": [
+        0
+       ],
+       "excluded_runs": [],
+       "selection_strategy": "bias_filter_v1",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": true,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        }
+       ],
+       "fresh_index": 0
+      }
+     }
+    },
+    "Close/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw",
+      "verification_count": 1,
+      "aggregation_method": "refit_combined_samples",
+      "selection": {
+       "selected_indices": [
+        0
+       ],
+       "excluded_runs": [],
+       "selection_strategy": "bias_filter_v1",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": true,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        }
+       ],
+       "fresh_index": 0
+      }
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "Close",
+        "E": [
+         0.200292,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.020289,
+         0.022174,
+         0.022174
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.846873
+       ]
+      },
+      "black": {
+       "C0": [
+        0.020289,
+        0.022174,
+        0.022174
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.21261554473721234,
+       "max_delta_e": 0.8127256593582505,
+       "rmse_linear": 0.002460769449270024,
+       "channel_rmse": [
+        0.0020355644970843287,
+        0.0026478893505575266,
+        0.0026478893505575266
+       ],
+       "best_run_mean_delta_e": 0.21261554473721234,
+       "verification_count": 1,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 1,
+       "selection_strategy": "bias_filter_v1"
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    }
+   },
+   "trace": {
+    "session_white_c0_reference": null,
+    "cross_validation_fits": [],
+    "refit": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "yxy_white.png",
+     "black_image": "yxy_black.png"
+    }
+   },
+   "status": 200,
+   "response": {
+    "session_id": "<varies:session:2>",
+    "status": "ok",
+    "message": "Gradient card Stage A material extracted successfully",
+    "stage_a_params_url": "<varies>",
+    "white_warp_preview_url": "<varies>",
+    "black_warp_preview_url": "<varies>",
+    "fit_summary": {
+     "substrate_count": 2,
+     "channel_count": 1,
+     "substrates": [
+      "black",
+      "white"
+     ],
+     "colors": [
+      "PLA Basic"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 0.33908387766339526,
+      "max_delta_e": 1.260009458143067,
+      "rmse_linear": 0.0024607694492700246,
+      "channel_rmse": [
+       0.0026478893505575266,
+       0.0020355644970843287,
+       0.0026478893505575266
+      ]
+     },
+     "warnings": []
+    },
+    "material_summary": {
+     "sample_count": 36,
+     "per_substrate_sample_count": 18,
+     "grid_rows": 3,
+     "grid_cols": 6,
+     "layer_height_mm": 0.04,
+     "warp_width_px": 1340,
+     "warp_height_px": 680,
+     "thickness_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      25
+     ],
+     "sample_boxes": {
+      "$shared": "sample_boxes_2"
+     },
+     "white_zero_rgb": [
+      237,
+      237,
+      237
+     ],
+     "black_zero_rgb": [
+      41,
+      39,
+      41
+     ],
+     "estimated_rgb": [
+      188,
+      124,
+      188
+     ],
+     "estimated_k": [
+      3.978223,
+      4.009026,
+      3.978223
+     ]
+    },
+    "orientation_ranking": {
+     "orientation_reliable": true,
+     "delta_e_gap": null,
+     "top_candidates": [
+      {
+       "white_orientation": "identity",
+       "black_orientation": "identity",
+       "anchor_penalty": 0.023913,
+       "mean_delta_e": 0.3391,
+       "rmse_linear": 0.002461,
+       "max_delta_e": 1.26
+      }
+     ],
+     "white_signal_strength": 0.164629,
+     "black_signal_strength": 0.148711,
+     "white_orientation_info": {
+      "signal_strength": 0.164629,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.148711,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     }
+    },
+    "warnings": []
+   },
+   "trace": {
+    "source_summary": {
+     "kit_manifest": {
+      "$shared": "kit_manifest_0"
+     },
+     "white_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "black_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "white_detected_orientation": "identity",
+     "black_detected_orientation": "identity",
+     "white_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "black_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "white_orientation_info": {
+      "signal_strength": 0.164629,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.148711,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "orientation_ranking": {
+      "orientation_reliable": true,
+      "delta_e_gap": "<Infinity>",
+      "top_candidates": [
+       {
+        "white_orientation": "identity",
+        "black_orientation": "identity",
+        "anchor_penalty": 0.023913,
+        "mean_delta_e": 0.3391,
+        "rmse_linear": 0.002461,
+        "max_delta_e": 1.26
+       }
+      ],
+      "white_signal_strength": 0.164629,
+      "black_signal_strength": 0.148711,
+      "white_orientation_info": {
+       "signal_strength": 0.164629,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.148711,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      }
+     },
+     "spec": {
+      "$shared": "spec_1"
+     },
+     "image_source": "raw"
+    },
+    "params_payload": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw"
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.50038,
+         0.200292,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         4.009026,
+         3.978223
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.022174,
+         0.020289,
+         0.022174
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.846873
+       ]
+      },
+      "black": {
+       "C0": [
+        0.022174,
+        0.020289,
+        0.022174
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.33908387766339526,
+       "max_delta_e": 1.260009458143067,
+       "rmse_linear": 0.0024607694492700246,
+       "channel_rmse": [
+        0.0026478893505575266,
+        0.0020355644970843287,
+        0.0026478893505575266
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    },
+    "preview_sha256": {
+     "white": "31f0fab11da66ea66c6845c78a9003dbe82c7ca2ea381c43338b907f301be268",
+     "black": "4d9ed4a8cc07a220fd1bf8e6312bdc7eb3c4f8548a411b8cc504df1ef4ba2354"
+    },
+    "candidates": {
+     "white": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "31f0fab11da66ea66c6845c78a9003dbe82c7ca2ea381c43338b907f301be268",
+       "samples_sha256": "2978c0bb203f088f1ed20ac13245cb3d5885a0ff9580ab1206f9e8e1eba7a2de"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "9a6884ed55b8bca088d3cf0ccf5c58f50d39257a7cbab01ddd3c46bfe8dc48aa",
+       "samples_sha256": "80446ccefd2294714bb7af4001c62cf6b8842250a18168b0d25eedce0522944f"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "f1cf7f967089ca12a5b139c431e5f8d38cc45b1eb381ddc9ce6a7c36f95048a9",
+       "samples_sha256": "cd5ca8dd7fd90e515e507a5c548d7c8ea720c3a3dfd8e42842debb262bc3bff5"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "d2fbfc09773a97a808bebe5d659f252191560093968ee35e90f750392055b796",
+       "samples_sha256": "cedb11470beb606bfff4623ea23e3d21a3461606c156878c9bb7811eca024622"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "f4eaed401a20f20d95ed1046558665859ae461e0b11a118c65dfc0b7c9eaa88c",
+       "samples_sha256": "82021b6f1f385edace647ec3069d86457774a1ff011f8f0550777356e567e488"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "4d93855cf254b0bfd1a2ceef1e535365f9926586b6f48f86e483d429080a9a76",
+       "samples_sha256": "594f58b8f0011bde5d03042b7c585007ff96bc971208334dad9fa24edae6fd78"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "4a7285db1433aaea3f1ccbec3c4fe00dacf8847ddb435dcc365f21671d557324",
+       "samples_sha256": "4e6e3befde2cc4f0d30e48791dfb6a26308b74725fa2270f87148b974e854404"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "a7cb6717697d4969a569e165494142be9a315b1d926a2e57dcf38c2919f88081",
+       "samples_sha256": "39a7db1ebece399757866a5f227de2ace8518318c1acd63f0c8627d4eeef7b21"
+      }
+     ],
+     "black": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "4d9ed4a8cc07a220fd1bf8e6312bdc7eb3c4f8548a411b8cc504df1ef4ba2354",
+       "samples_sha256": "a9919d071528de4061ef9bed72629f35572ed32b06b9606e265eae4f6e8b6d7b"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "2ec6f5b71412a8bfeb64b6d53f948160eff417893f65429c8b10f0a6abeca260",
+       "samples_sha256": "e27802f0bb55a377e79d5c8d943df8a22624316b8fee9631b65fb64bb5925ff3"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "e514bc02445e8f05aac45d93f51c7ca91f294bf98e91b696b4e5a7101aef90c3",
+       "samples_sha256": "469c9a76c6ed98a845030e3b82b21dbfa1051f0442d4fa20653b69dec7f9a43f"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "c8fc8f068b5831975bf6ddd7473e35a4091b54a60ec7c2b3345d3b6874643c01",
+       "samples_sha256": "43baff9c9ee41007982702b68908836909746a1cdfcfba9d20c992925ab1b1cd"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "831c9519d26e3ea1ba6e50f7b6ad98d6b2e853eb26e95f6db2866b8dddfbcad9",
+       "samples_sha256": "71ebfa269c54384e0dfbd308ec0dd97af1e761d32512f46b2058f146478da7a1"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "fe4e0a022b8df08bfaad4c0cf6906b7af096913083369ad461b53c5ca9589de8",
+       "samples_sha256": "10b9be79204083918bfee728dffcd728d4aa65bc996358fc9c874e808a70db34"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "f392ecc6e006fd234c17747912c68180df5559f5acc7d13e76e1e92a6cf2b8d9",
+       "samples_sha256": "ea3e6f73955a043178808699426b0930902af8d15110fa44e3112b16d05b40ba"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "165ae60c7bb6f606551134b9d529d9562b0f42ed09aa4cfaccd4078a47d432b7",
+       "samples_sha256": "fb4ffdcd57c603f102c59177e47f25946d88bcfcfe80306a42e31b85c9c0a326"
+      }
+     ]
+    },
+    "fit_calls": [
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "sorted": [
+     {
+      "white": "identity",
+      "black": "identity",
+      "score": [
+       0.023912803269755062,
+       0.33908387766339526,
+       0.0024607694492700246,
+       1.260009458143067
+      ],
+      "E": [
+       0.50038,
+       0.200292,
+       0.50038
+      ],
+      "k": [
+       3.978223,
+       4.009026,
+       3.978223
+      ],
+      "warnings": []
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<varies:session:2>",
+     "material_name": "Close",
+     "target_directory_name": "Close",
+     "save_mode": "merge"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Gradient card verification saved successfully (2 runs aggregated)",
+    "material_file_url": "<varies>",
+    "stage_a_params_url": "<varies>",
+    "material_summary": {
+     "material_name": "Close",
+     "directory_name": "Close",
+     "brand": null,
+     "verification_count": 2,
+     "created_at": "<varies>",
+     "updated_at": "<varies>",
+     "aggregation_method": "refit_combined_samples",
+     "aggregation_selection": {
+      "selected_indices": [
+       0,
+       1
+      ],
+      "excluded_runs": [],
+      "selection_strategy": "bias_filter_v1",
+      "run_scores": [
+       {
+        "index": 0,
+        "is_fresh": false,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       },
+       {
+        "index": 1,
+        "is_fresh": true,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       }
+      ],
+      "fresh_index": 1
+     }
+    },
+    "contribution": null
+   },
+   "server_files": {
+    "Close/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Close",
+     "brand": null,
+     "material_profile_id": "<varies:profile:1>",
+     "created_at": "<varies>",
+     "updated_at": "<varies>",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "Close"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 19.968709471765656,
+       "max_delta_e": 31.0305353679752,
+       "rmse_linear": 0.08658821224812786,
+       "channel_rmse": [
+        0.10603193901595813,
+        0.10603193901595813,
+        0.0026478893505575266
+       ],
+       "best_run_mean_delta_e": 0.21261554473721234,
+       "verification_count": 2,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 2,
+       "selection_strategy": "bias_filter_v1"
+      },
+      "warnings": [],
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.023913,
+         "mean_delta_e": 0.3391,
+         "rmse_linear": 0.002461,
+         "max_delta_e": 1.26
+        }
+       ],
+       "white_signal_strength": 0.164629,
+       "black_signal_strength": 0.148711,
+       "white_orientation_info": {
+        "signal_strength": 0.164629,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.148711,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      }
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": {
+       "$shared": "sample_boxes_2"
+      },
+      "white_zero_rgb": [
+       237,
+       237,
+       237
+      ],
+      "black_zero_rgb": [
+       40,
+       40,
+       41
+      ],
+      "estimated_rgb": [
+       160,
+       160,
+       188
+      ],
+      "estimated_k": [
+       3.993326,
+       3.993326,
+       3.978223
+      ],
+      "verification_count": 2,
+      "aggregation_method": "refit_combined_samples",
+      "selected_run_count": 2
+     },
+     "source": {
+      "kit_manifest": {
+       "$shared": "kit_manifest_0"
+      },
+      "white_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "black_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "white_detected_orientation": "identity",
+      "black_detected_orientation": "identity",
+      "white_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "black_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "white_orientation_info": {
+       "signal_strength": 0.164629,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.148711,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.023913,
+         "mean_delta_e": 0.3391,
+         "rmse_linear": 0.002461,
+         "max_delta_e": 1.26
+        }
+       ],
+       "white_signal_strength": 0.164629,
+       "black_signal_strength": 0.148711,
+       "white_orientation_info": {
+        "signal_strength": 0.164629,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.148711,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      },
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "image_source": "raw"
+     },
+     "verification_count": 2,
+     "verification_runs": [
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.200292,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.020289,
+         0.022174,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.21261554473721234,
+         "max_delta_e": 0.8127256593582505,
+         "rmse_linear": 0.002460769449270024,
+         "channel_rmse": [
+          0.0020355644970843287,
+          0.0026478893505575266,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.2126,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 0.8127
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         39,
+         41,
+         41
+        ],
+        "estimated_rgb": [
+         124,
+         188,
+         188
+        ],
+        "estimated_k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_3"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.164629,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.148711,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.2126,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 0.8127
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_3"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.50038,
+         0.200292,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         4.009026,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.022174,
+         0.020289,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.33908387766339526,
+         "max_delta_e": 1.260009458143067,
+         "rmse_linear": 0.0024607694492700246,
+         "channel_rmse": [
+          0.0026478893505575266,
+          0.0020355644970843287,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.3391,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 1.26
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         41,
+         39,
+         41
+        ],
+        "estimated_rgb": [
+         188,
+         124,
+         188
+        ],
+        "estimated_k": [
+         3.978223,
+         4.009026,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_4"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.164629,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.148711,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.3391,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 1.26
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_4"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "refit_combined_samples",
+      "aggregated_at": "<varies>",
+      "image_source": "raw",
+      "selection": {
+       "selected_indices": [
+        0,
+        1
+       ],
+       "excluded_runs": [],
+       "selection_strategy": "bias_filter_v1",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 1,
+         "is_fresh": true,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        }
+       ],
+       "fresh_index": 1
+      }
+     }
+    },
+    "Close/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw",
+      "verification_count": 2,
+      "aggregation_method": "refit_combined_samples",
+      "selection": {
+       "selected_indices": [
+        0,
+        1
+       ],
+       "excluded_runs": [],
+       "selection_strategy": "bias_filter_v1",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 1,
+         "is_fresh": true,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        }
+       ],
+       "fresh_index": 1
+      }
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "Close",
+        "E": [
+         0.350129,
+         0.350129,
+         0.50038
+        ],
+        "k": [
+         3.993326,
+         3.993326,
+         3.978223
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.021231,
+         0.021231,
+         0.022174
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.846873
+       ]
+      },
+      "black": {
+       "C0": [
+        0.021231,
+        0.021231,
+        0.022174
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 19.968709471765656,
+       "max_delta_e": 31.0305353679752,
+       "rmse_linear": 0.08658821224812786,
+       "channel_rmse": [
+        0.10603193901595813,
+        0.10603193901595813,
+        0.0026478893505575266
+       ],
+       "best_run_mean_delta_e": 0.21261554473721234,
+       "verification_count": 2,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 2,
+       "selection_strategy": "bias_filter_v1"
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    }
+   },
+   "trace": {
+    "session_white_c0_reference": null,
+    "cross_validation_fits": [],
+    "refit": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "yyy_white.png",
+     "black_image": "yyy_black.png"
+    }
+   },
+   "status": 200,
+   "response": {
+    "session_id": "<varies:session:3>",
+    "status": "ok",
+    "message": "Gradient card Stage A material extracted successfully",
+    "stage_a_params_url": "<varies>",
+    "white_warp_preview_url": "<varies>",
+    "black_warp_preview_url": "<varies>",
+    "fit_summary": {
+     "substrate_count": 2,
+     "channel_count": 1,
+     "substrates": [
+      "black",
+      "white"
+     ],
+     "colors": [
+      "PLA Basic"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 0.13567908024418848,
+      "max_delta_e": 0.8056640625,
+      "rmse_linear": 0.0026478893505575266,
+      "channel_rmse": [
+       0.0026478893505575266,
+       0.0026478893505575266,
+       0.0026478893505575266
+      ]
+     },
+     "warnings": []
+    },
+    "material_summary": {
+     "sample_count": 36,
+     "per_substrate_sample_count": 18,
+     "grid_rows": 3,
+     "grid_cols": 6,
+     "layer_height_mm": 0.04,
+     "warp_width_px": 1340,
+     "warp_height_px": 680,
+     "thickness_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      25
+     ],
+     "sample_boxes": {
+      "$shared": "sample_boxes_2"
+     },
+     "white_zero_rgb": [
+      237,
+      237,
+      237
+     ],
+     "black_zero_rgb": [
+      41,
+      41,
+      41
+     ],
+     "estimated_rgb": [
+      188,
+      188,
+      188
+     ],
+     "estimated_k": [
+      3.978223,
+      3.978223,
+      3.978223
+     ]
+    },
+    "orientation_ranking": {
+     "orientation_reliable": true,
+     "delta_e_gap": null,
+     "top_candidates": [
+      {
+       "white_orientation": "identity",
+       "black_orientation": "identity",
+       "anchor_penalty": 0.023939,
+       "mean_delta_e": 0.1357,
+       "rmse_linear": 0.002648,
+       "max_delta_e": 0.8057
+      }
+     ],
+     "white_signal_strength": 0.103086,
+     "black_signal_strength": 0.142651,
+     "white_orientation_info": {
+      "signal_strength": 0.103086,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.142651,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     }
+    },
+    "warnings": []
+   },
+   "trace": {
+    "source_summary": {
+     "kit_manifest": {
+      "$shared": "kit_manifest_0"
+     },
+     "white_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "black_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "white_detected_orientation": "identity",
+     "black_detected_orientation": "identity",
+     "white_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "black_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "white_orientation_info": {
+      "signal_strength": 0.103086,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.142651,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "orientation_ranking": {
+      "orientation_reliable": true,
+      "delta_e_gap": "<Infinity>",
+      "top_candidates": [
+       {
+        "white_orientation": "identity",
+        "black_orientation": "identity",
+        "anchor_penalty": 0.023939,
+        "mean_delta_e": 0.1357,
+        "rmse_linear": 0.002648,
+        "max_delta_e": 0.8057
+       }
+      ],
+      "white_signal_strength": 0.103086,
+      "black_signal_strength": 0.142651,
+      "white_orientation_info": {
+       "signal_strength": 0.103086,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.142651,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      }
+     },
+     "spec": {
+      "$shared": "spec_1"
+     },
+     "image_source": "raw"
+    },
+    "params_payload": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw"
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.50038,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         3.978223,
+         3.978223
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.022174,
+         0.022174,
+         0.022174
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.846873
+       ]
+      },
+      "black": {
+       "C0": [
+        0.022174,
+        0.022174,
+        0.022174
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.13567908024418848,
+       "max_delta_e": 0.8056640625,
+       "rmse_linear": 0.0026478893505575266,
+       "channel_rmse": [
+        0.0026478893505575266,
+        0.0026478893505575266,
+        0.0026478893505575266
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    },
+    "preview_sha256": {
+     "white": "44a9f7e66d19d5206aabff99d50b95fc9b5378ad022afc21901c918d4e32d913",
+     "black": "3514b99a433d4e6c3576478e68e06e2f204acd610b507e9a9988d92e60cd36f1"
+    },
+    "candidates": {
+     "white": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "44a9f7e66d19d5206aabff99d50b95fc9b5378ad022afc21901c918d4e32d913",
+       "samples_sha256": "d2f6ca12fa3e5e75f70f301d6ebac364f17d80295dd39a0682023a70005a5b61"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "e04a20aded4eef69660d3eea912e61b7b3576e83f2b6c3efb93011043bc9d7da",
+       "samples_sha256": "2dd2193295be3a508cb8b166fe40301857ad537aec05f685c2c83f22c416630a"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "353feab519e0ea56ab7bfcc7a2cdf455bc503a9afba2a1476308090cc1a4493d",
+       "samples_sha256": "f1790f8c1fab01c08580afbe80189cc892e7d7adcfba57203819548acfd76c1e"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "043d5bddf79720e5934c1de8034e6339c6d19bb60bb9965067923529701fbaa0",
+       "samples_sha256": "9cd67f2a9b9d3e7ee6c3c33d63a04557475f771b1f5a8a513b650f7b7d1548af"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "0b65e362fced308c6c2057bfaedca3b8ff2c738e0cd759a51daffed1c5bc3e8a",
+       "samples_sha256": "47f507f32f42f74ccb246ba5212573278b0469e96c9e8321387f48d4a6dc38cb"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "48ad6f1b5177798cc6dde266cfb8c95e280fda78486c3633d273510f13149e54",
+       "samples_sha256": "8e1309ac89268a26ce615974be9f61fceaed3990356c7dd0aa61370d249504b0"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "e37792c2e1c06f373e8d120cd71b9f5b8dbf39d3cec55ed735fe6dae36e0b71f",
+       "samples_sha256": "797aafc951d2d700c696567124862fd314f41abd2afaa5a3f22ff69b087fcd6e"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "5df07ae9debad899e088a10e50e26edfc432ed6b247ed7d470afc30f15e80354",
+       "samples_sha256": "e26cbb159d08f894ce2d899b63fdcb474de0dbaaee0e23e85692602c0e93f25f"
+      }
+     ],
+     "black": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "3514b99a433d4e6c3576478e68e06e2f204acd610b507e9a9988d92e60cd36f1",
+       "samples_sha256": "44c366dd89658f49af6047c91bb83e52a9790c7382a980e91400830beede87ba"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "1821bc8736b7ae8ab92b19000a3c1c2e6329f4c391989574223d7d9bae11603b",
+       "samples_sha256": "8b428d3d2909a9bcf7b092cb88b405eeaa0f741ff85658701890a29a30444b06"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "7ca66b1e02c51c45a6ca4cfff05f4e199f3497adb9067a4795e45c4af1cf3a7e",
+       "samples_sha256": "4793cbdfacaf88f831081dd31f43e592433751cb7dc2ba6ed2f95ff60bb42bf2"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "37f6757821d09bb25ceaa2784822004c46d0c535a3e7eb2396e376c891e3740b",
+       "samples_sha256": "6b8ed83af36783275963dd6977fec63aa0174cbe815a5f72b6d45ecf7cc7737b"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "e7db6fc03a88a09b263c1b4a36a5f7574ea84c9e16516712addc826b12d14f3c",
+       "samples_sha256": "2bc204352151d86d5ebb6ecbf05fc6743c6e01b833417b3414c02eecaad7f9d9"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "5ff0c33220332f59eab14261071ebde8673c4865eaf4b036898c6c8858c906d8",
+       "samples_sha256": "6c7b53a116f9d81cf30372ac9553e81a8246b531e8fc250049d22c5604e43ed1"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "79803745aa3c3094881bcebf387117987dc0dbf79320718c908a648b9c12d074",
+       "samples_sha256": "fd9da349fb2fabea3ae43e38c6d934904408576335409f2148213484b9a3cc29"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "05424665c9c6e483e8c636b824d6a3e0f70f5d7bddddea7025d7aad48408c868",
+       "samples_sha256": "c8dfc96501eba642d75aa3b238a13978dc91103d17ba6a6aa79df094e2aa6047"
+      }
+     ]
+    },
+    "fit_calls": [
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "sorted": [
+     {
+      "white": "identity",
+      "black": "identity",
+      "score": [
+       0.023939488395063945,
+       0.13567908024418848,
+       0.0026478893505575266,
+       0.8056640625
+      ],
+      "E": [
+       0.50038,
+       0.50038,
+       0.50038
+      ],
+      "k": [
+       3.978223,
+       3.978223,
+       3.978223
+      ],
+      "warnings": []
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<varies:session:3>",
+     "material_name": "Close",
+     "target_directory_name": "Close",
+     "save_mode": "merge"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Gradient card verification saved successfully (3 runs aggregated)",
+    "material_file_url": "<varies>",
+    "stage_a_params_url": "<varies>",
+    "material_summary": {
+     "material_name": "Close",
+     "directory_name": "Close",
+     "brand": null,
+     "verification_count": 3,
+     "created_at": "<varies>",
+     "updated_at": "<varies>",
+     "aggregation_method": "refit_combined_samples",
+     "aggregation_selection": {
+      "selected_indices": [
+       0,
+       1,
+       2
+      ],
+      "excluded_runs": [],
+      "selection_strategy": "bias_filter_v1",
+      "run_scores": [
+       {
+        "index": 0,
+        "is_fresh": false,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       },
+       {
+        "index": 1,
+        "is_fresh": false,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       },
+       {
+        "index": 2,
+        "is_fresh": true,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       }
+      ],
+      "fresh_index": 2
+     }
+    },
+    "contribution": null
+   },
+   "server_files": {
+    "Close/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Close",
+     "brand": null,
+     "material_profile_id": "<varies:profile:1>",
+     "created_at": "<varies>",
+     "updated_at": "<varies>",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "Close"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 16.172856842959114,
+       "max_delta_e": 35.59567086844952,
+       "rmse_linear": 0.08164220383981123,
+       "channel_rmse": [
+        0.09997333900958562,
+        0.09997333900958563,
+        0.002647889350557545
+       ],
+       "best_run_mean_delta_e": 0.13567908024418848,
+       "verification_count": 3,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 3,
+       "selection_strategy": "bias_filter_v1"
+      },
+      "warnings": [],
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.023939,
+         "mean_delta_e": 0.1357,
+         "rmse_linear": 0.002648,
+         "max_delta_e": 0.8057
+        }
+       ],
+       "white_signal_strength": 0.103086,
+       "black_signal_strength": 0.142651,
+       "white_orientation_info": {
+        "signal_strength": 0.103086,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.142651,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      }
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": {
+       "$shared": "sample_boxes_2"
+      },
+      "white_zero_rgb": [
+       237,
+       237,
+       237
+      ],
+      "black_zero_rgb": [
+       40,
+       40,
+       41
+      ],
+      "estimated_rgb": [
+       170,
+       170,
+       188
+      ],
+      "estimated_k": [
+       3.988107,
+       3.988107,
+       3.978223
+      ],
+      "verification_count": 3,
+      "aggregation_method": "refit_combined_samples",
+      "selected_run_count": 3
+     },
+     "source": {
+      "kit_manifest": {
+       "$shared": "kit_manifest_0"
+      },
+      "white_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "black_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "white_detected_orientation": "identity",
+      "black_detected_orientation": "identity",
+      "white_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "black_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "white_orientation_info": {
+       "signal_strength": 0.103086,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.142651,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.023939,
+         "mean_delta_e": 0.1357,
+         "rmse_linear": 0.002648,
+         "max_delta_e": 0.8057
+        }
+       ],
+       "white_signal_strength": 0.103086,
+       "black_signal_strength": 0.142651,
+       "white_orientation_info": {
+        "signal_strength": 0.103086,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.142651,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      },
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "image_source": "raw"
+     },
+     "verification_count": 3,
+     "verification_runs": [
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.200292,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.020289,
+         0.022174,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.21261554473721234,
+         "max_delta_e": 0.8127256593582505,
+         "rmse_linear": 0.002460769449270024,
+         "channel_rmse": [
+          0.0020355644970843287,
+          0.0026478893505575266,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.2126,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 0.8127
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         39,
+         41,
+         41
+        ],
+        "estimated_rgb": [
+         124,
+         188,
+         188
+        ],
+        "estimated_k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_3"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.164629,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.148711,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.2126,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 0.8127
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_3"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.50038,
+         0.200292,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         4.009026,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.022174,
+         0.020289,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.33908387766339526,
+         "max_delta_e": 1.260009458143067,
+         "rmse_linear": 0.0024607694492700246,
+         "channel_rmse": [
+          0.0026478893505575266,
+          0.0020355644970843287,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.3391,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 1.26
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         41,
+         39,
+         41
+        ],
+        "estimated_rgb": [
+         188,
+         124,
+         188
+        ],
+        "estimated_k": [
+         3.978223,
+         4.009026,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_4"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.164629,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.148711,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.3391,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 1.26
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_4"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.50038,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         3.978223,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.022174,
+         0.022174,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.13567908024418848,
+         "max_delta_e": 0.8056640625,
+         "rmse_linear": 0.0026478893505575266,
+         "channel_rmse": [
+          0.0026478893505575266,
+          0.0026478893505575266,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023939,
+           "mean_delta_e": 0.1357,
+           "rmse_linear": 0.002648,
+           "max_delta_e": 0.8057
+          }
+         ],
+         "white_signal_strength": 0.103086,
+         "black_signal_strength": 0.142651,
+         "white_orientation_info": {
+          "signal_strength": 0.103086,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.142651,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         41,
+         41,
+         41
+        ],
+        "estimated_rgb": [
+         188,
+         188,
+         188
+        ],
+        "estimated_k": [
+         3.978223,
+         3.978223,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_5"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.103086,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.142651,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023939,
+           "mean_delta_e": 0.1357,
+           "rmse_linear": 0.002648,
+           "max_delta_e": 0.8057
+          }
+         ],
+         "white_signal_strength": 0.103086,
+         "black_signal_strength": 0.142651,
+         "white_orientation_info": {
+          "signal_strength": 0.103086,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.142651,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_5"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "refit_combined_samples",
+      "aggregated_at": "<varies>",
+      "image_source": "raw",
+      "selection": {
+       "selected_indices": [
+        0,
+        1,
+        2
+       ],
+       "excluded_runs": [],
+       "selection_strategy": "bias_filter_v1",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 1,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 2,
+         "is_fresh": true,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        }
+       ],
+       "fresh_index": 2
+      }
+     }
+    },
+    "Close/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw",
+      "verification_count": 3,
+      "aggregation_method": "refit_combined_samples",
+      "selection": {
+       "selected_indices": [
+        0,
+        1,
+        2
+       ],
+       "excluded_runs": [],
+       "selection_strategy": "bias_filter_v1",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 1,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        },
+        {
+         "index": 2,
+         "is_fresh": true,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": null
+        }
+       ],
+       "fresh_index": 2
+      }
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "Close",
+        "E": [
+         0.400167,
+         0.400167,
+         0.50038
+        ],
+        "k": [
+         3.988107,
+         3.988107,
+         3.978223
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.021545,
+         0.021545,
+         0.022174
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.846873
+       ]
+      },
+      "black": {
+       "C0": [
+        0.021545,
+        0.021545,
+        0.022174
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 16.172856842959114,
+       "max_delta_e": 35.59567086844952,
+       "rmse_linear": 0.08164220383981123,
+       "channel_rmse": [
+        0.09997333900958562,
+        0.09997333900958563,
+        0.002647889350557545
+       ],
+       "best_run_mean_delta_e": 0.13567908024418848,
+       "verification_count": 3,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 3,
+       "selection_strategy": "bias_filter_v1"
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    }
+   },
+   "trace": {
+    "session_white_c0_reference": null,
+    "cross_validation_fits": [],
+    "refit": [
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "extract-gradient-card-stage-a",
+    "form": {
+     "white_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "black_corner_points": "[[0, 0], [1339, 0], [1339, 679], [0, 679]]",
+     "image_source": "raw",
+     "manual_white_orientation": "identity",
+     "manual_black_orientation": "identity"
+    },
+    "files": {
+     "dataset_zip": "kit.zip",
+     "white_image": "yyy_white.png",
+     "black_image": "yyy_black.png"
+    }
+   },
+   "status": 200,
+   "response": {
+    "session_id": "<varies:session:4>",
+    "status": "ok",
+    "message": "Gradient card Stage A material extracted successfully",
+    "stage_a_params_url": "<varies>",
+    "white_warp_preview_url": "<varies>",
+    "black_warp_preview_url": "<varies>",
+    "fit_summary": {
+     "substrate_count": 2,
+     "channel_count": 1,
+     "substrates": [
+      "black",
+      "white"
+     ],
+     "colors": [
+      "PLA Basic"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 0.13567908024418848,
+      "max_delta_e": 0.8056640625,
+      "rmse_linear": 0.0026478893505575266,
+      "channel_rmse": [
+       0.0026478893505575266,
+       0.0026478893505575266,
+       0.0026478893505575266
+      ]
+     },
+     "warnings": []
+    },
+    "material_summary": {
+     "sample_count": 36,
+     "per_substrate_sample_count": 18,
+     "grid_rows": 3,
+     "grid_cols": 6,
+     "layer_height_mm": 0.04,
+     "warp_width_px": 1340,
+     "warp_height_px": 680,
+     "thickness_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      25
+     ],
+     "sample_boxes": {
+      "$shared": "sample_boxes_2"
+     },
+     "white_zero_rgb": [
+      237,
+      237,
+      237
+     ],
+     "black_zero_rgb": [
+      41,
+      41,
+      41
+     ],
+     "estimated_rgb": [
+      188,
+      188,
+      188
+     ],
+     "estimated_k": [
+      3.978223,
+      3.978223,
+      3.978223
+     ]
+    },
+    "orientation_ranking": {
+     "orientation_reliable": true,
+     "delta_e_gap": null,
+     "top_candidates": [
+      {
+       "white_orientation": "identity",
+       "black_orientation": "identity",
+       "anchor_penalty": 0.023939,
+       "mean_delta_e": 0.1357,
+       "rmse_linear": 0.002648,
+       "max_delta_e": 0.8057
+      }
+     ],
+     "white_signal_strength": 0.103086,
+     "black_signal_strength": 0.142651,
+     "white_orientation_info": {
+      "signal_strength": 0.103086,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.142651,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     }
+    },
+    "warnings": []
+   },
+   "trace": {
+    "source_summary": {
+     "kit_manifest": {
+      "$shared": "kit_manifest_0"
+     },
+     "white_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "black_corner_points": [
+      [
+       0,
+       0
+      ],
+      [
+       1339,
+       0
+      ],
+      [
+       1339,
+       679
+      ],
+      [
+       0,
+       679
+      ]
+     ],
+     "white_detected_orientation": "identity",
+     "black_detected_orientation": "identity",
+     "white_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "black_detected_corner_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "white_orientation_info": {
+      "signal_strength": 0.103086,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "black_orientation_info": {
+      "signal_strength": 0.142651,
+      "flat": false,
+      "manual_override": "identity",
+      "locked_to": "identity"
+     },
+     "orientation_ranking": {
+      "orientation_reliable": true,
+      "delta_e_gap": "<Infinity>",
+      "top_candidates": [
+       {
+        "white_orientation": "identity",
+        "black_orientation": "identity",
+        "anchor_penalty": 0.023939,
+        "mean_delta_e": 0.1357,
+        "rmse_linear": 0.002648,
+        "max_delta_e": 0.8057
+       }
+      ],
+      "white_signal_strength": 0.103086,
+      "black_signal_strength": 0.142651,
+      "white_orientation_info": {
+       "signal_strength": 0.103086,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.142651,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      }
+     },
+     "spec": {
+      "$shared": "spec_1"
+     },
+     "image_source": "raw"
+    },
+    "params_payload": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw"
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "PLA Basic",
+        "E": [
+         0.50038,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         3.978223,
+         3.978223
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.022174,
+         0.022174,
+         0.022174
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.846873
+       ]
+      },
+      "black": {
+       "C0": [
+        0.022174,
+        0.022174,
+        0.022174
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 0.13567908024418848,
+       "max_delta_e": 0.8056640625,
+       "rmse_linear": 0.0026478893505575266,
+       "channel_rmse": [
+        0.0026478893505575266,
+        0.0026478893505575266,
+        0.0026478893505575266
+       ]
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    },
+    "preview_sha256": {
+     "white": "44a9f7e66d19d5206aabff99d50b95fc9b5378ad022afc21901c918d4e32d913",
+     "black": "3514b99a433d4e6c3576478e68e06e2f204acd610b507e9a9988d92e60cd36f1"
+    },
+    "candidates": {
+     "white": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "44a9f7e66d19d5206aabff99d50b95fc9b5378ad022afc21901c918d4e32d913",
+       "samples_sha256": "d2f6ca12fa3e5e75f70f301d6ebac364f17d80295dd39a0682023a70005a5b61"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "e04a20aded4eef69660d3eea912e61b7b3576e83f2b6c3efb93011043bc9d7da",
+       "samples_sha256": "2dd2193295be3a508cb8b166fe40301857ad537aec05f685c2c83f22c416630a"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "353feab519e0ea56ab7bfcc7a2cdf455bc503a9afba2a1476308090cc1a4493d",
+       "samples_sha256": "f1790f8c1fab01c08580afbe80189cc892e7d7adcfba57203819548acfd76c1e"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "043d5bddf79720e5934c1de8034e6339c6d19bb60bb9965067923529701fbaa0",
+       "samples_sha256": "9cd67f2a9b9d3e7ee6c3c33d63a04557475f771b1f5a8a513b650f7b7d1548af"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "0b65e362fced308c6c2057bfaedca3b8ff2c738e0cd759a51daffed1c5bc3e8a",
+       "samples_sha256": "47f507f32f42f74ccb246ba5212573278b0469e96c9e8321387f48d4a6dc38cb"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "48ad6f1b5177798cc6dde266cfb8c95e280fda78486c3633d273510f13149e54",
+       "samples_sha256": "8e1309ac89268a26ce615974be9f61fceaed3990356c7dd0aa61370d249504b0"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "e37792c2e1c06f373e8d120cd71b9f5b8dbf39d3cec55ed735fe6dae36e0b71f",
+       "samples_sha256": "797aafc951d2d700c696567124862fd314f41abd2afaa5a3f22ff69b087fcd6e"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "5df07ae9debad899e088a10e50e26edfc432ed6b247ed7d470afc30f15e80354",
+       "samples_sha256": "e26cbb159d08f894ce2d899b63fdcb474de0dbaaee0e23e85692602c0e93f25f"
+      }
+     ],
+     "black": [
+      {
+       "orientation": "identity",
+       "warp_sha256": "3514b99a433d4e6c3576478e68e06e2f204acd610b507e9a9988d92e60cd36f1",
+       "samples_sha256": "44c366dd89658f49af6047c91bb83e52a9790c7382a980e91400830beede87ba"
+      },
+      {
+       "orientation": "rotate_90_cw",
+       "warp_sha256": "1821bc8736b7ae8ab92b19000a3c1c2e6329f4c391989574223d7d9bae11603b",
+       "samples_sha256": "8b428d3d2909a9bcf7b092cb88b405eeaa0f741ff85658701890a29a30444b06"
+      },
+      {
+       "orientation": "rotate_180",
+       "warp_sha256": "7ca66b1e02c51c45a6ca4cfff05f4e199f3497adb9067a4795e45c4af1cf3a7e",
+       "samples_sha256": "4793cbdfacaf88f831081dd31f43e592433751cb7dc2ba6ed2f95ff60bb42bf2"
+      },
+      {
+       "orientation": "rotate_90_ccw",
+       "warp_sha256": "37f6757821d09bb25ceaa2784822004c46d0c535a3e7eb2396e376c891e3740b",
+       "samples_sha256": "6b8ed83af36783275963dd6977fec63aa0174cbe815a5f72b6d45ecf7cc7737b"
+      },
+      {
+       "orientation": "flip_horizontal",
+       "warp_sha256": "e7db6fc03a88a09b263c1b4a36a5f7574ea84c9e16516712addc826b12d14f3c",
+       "samples_sha256": "2bc204352151d86d5ebb6ecbf05fc6743c6e01b833417b3414c02eecaad7f9d9"
+      },
+      {
+       "orientation": "flip_vertical",
+       "warp_sha256": "5ff0c33220332f59eab14261071ebde8673c4865eaf4b036898c6c8858c906d8",
+       "samples_sha256": "6c7b53a116f9d81cf30372ac9553e81a8246b531e8fc250049d22c5604e43ed1"
+      },
+      {
+       "orientation": "transpose",
+       "warp_sha256": "79803745aa3c3094881bcebf387117987dc0dbf79320718c908a648b9c12d074",
+       "samples_sha256": "fd9da349fb2fabea3ae43e38c6d934904408576335409f2148213484b9a3cc29"
+      },
+      {
+       "orientation": "transverse",
+       "warp_sha256": "05424665c9c6e483e8c636b824d6a3e0f70f5d7bddddea7025d7aad48408c868",
+       "samples_sha256": "c8dfc96501eba642d75aa3b238a13978dc91103d17ba6a6aa79df094e2aa6047"
+      }
+     ]
+    },
+    "fit_calls": [
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "sorted": [
+     {
+      "white": "identity",
+      "black": "identity",
+      "score": [
+       0.023939488395063945,
+       0.13567908024418848,
+       0.0026478893505575266,
+       0.8056640625
+      ],
+      "E": [
+       0.50038,
+       0.50038,
+       0.50038
+      ],
+      "k": [
+       3.978223,
+       3.978223,
+       3.978223
+      ],
+      "warnings": []
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "call": "save-gradient-card-material",
+    "form": {
+     "session_id": "<varies:session:4>",
+     "material_name": "Close",
+     "target_directory_name": "Close",
+     "save_mode": "merge"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Gradient card verification saved successfully (4 runs aggregated)",
+    "material_file_url": "<varies>",
+    "stage_a_params_url": "<varies>",
+    "material_summary": {
+     "material_name": "Close",
+     "directory_name": "Close",
+     "brand": null,
+     "verification_count": 4,
+     "created_at": "<varies>",
+     "updated_at": "<varies>",
+     "aggregation_method": "refit_combined_samples",
+     "aggregation_selection": {
+      "selected_indices": [
+       0,
+       2,
+       3
+      ],
+      "excluded_runs": [
+       {
+        "index": 1,
+        "reason": "cross_val",
+        "bias_flags": [],
+        "structural_flags": [],
+        "cross_val_rmse": 0.14136452937322608
+       }
+      ],
+      "selection_strategy": "bias_filter_v1+cross_val",
+      "run_scores": [
+       {
+        "index": 0,
+        "is_fresh": false,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": 0.14136452937322608
+       },
+       {
+        "index": 1,
+        "is_fresh": false,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": 0.14136452937322608
+       },
+       {
+        "index": 2,
+        "is_fresh": false,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": 0.09997526236827402
+       },
+       {
+        "index": 3,
+        "is_fresh": true,
+        "bias_flag_count": 0,
+        "bias_flags": [],
+        "structural_flag_count": 0,
+        "structural_flags": [],
+        "white_c0_avg": 0.846873,
+        "image_source": "raw",
+        "cross_val_rmse": 0.09997526236827402
+       }
+      ],
+      "fresh_index": 3
+     }
+    },
+    "contribution": null
+   },
+   "server_files": {
+    "Close/material.json": {
+     "schema_version": "1.1",
+     "kind": "lumina_stage_a_material",
+     "material_name": "Close",
+     "brand": null,
+     "material_profile_id": "<varies:profile:1>",
+     "created_at": "<varies>",
+     "updated_at": "<varies>",
+     "stage_a_params_file": "stage_A_parameters.json",
+     "fit_summary": {
+      "substrate_count": 2,
+      "channel_count": 1,
+      "substrates": [
+       "black",
+       "white"
+      ],
+      "colors": [
+       "Close"
+      ],
+      "overall_validation": {
+       "mean_delta_e": 6.48275567719168,
+       "max_delta_e": 14.877346847430491,
+       "rmse_linear": 0.05776011065533932,
+       "channel_rmse": [
+        0.09997333900958562,
+        0.002647889350557545,
+        0.002647889350557545
+       ],
+       "best_run_mean_delta_e": 0.13567908024418848,
+       "verification_count": 4,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 3,
+       "selection_strategy": "bias_filter_v1+cross_val"
+      },
+      "warnings": [],
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.023939,
+         "mean_delta_e": 0.1357,
+         "rmse_linear": 0.002648,
+         "max_delta_e": 0.8057
+        }
+       ],
+       "white_signal_strength": 0.103086,
+       "black_signal_strength": 0.142651,
+       "white_orientation_info": {
+        "signal_strength": 0.103086,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.142651,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      }
+     },
+     "material_summary": {
+      "sample_count": 36,
+      "per_substrate_sample_count": 18,
+      "grid_rows": 3,
+      "grid_cols": 6,
+      "layer_height_mm": 0.04,
+      "warp_width_px": 1340,
+      "warp_height_px": 680,
+      "thickness_layers": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       25
+      ],
+      "sample_boxes": {
+       "$shared": "sample_boxes_2"
+      },
+      "white_zero_rgb": [
+       237,
+       237,
+       237
+      ],
+      "black_zero_rgb": [
+       40,
+       41,
+       41
+      ],
+      "estimated_rgb": [
+       170,
+       188,
+       188
+      ],
+      "estimated_k": [
+       3.988107,
+       3.978223,
+       3.978223
+      ],
+      "verification_count": 4,
+      "aggregation_method": "refit_combined_samples",
+      "selected_run_count": 3
+     },
+     "source": {
+      "kit_manifest": {
+       "$shared": "kit_manifest_0"
+      },
+      "white_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "black_corner_points": [
+       [
+        0,
+        0
+       ],
+       [
+        1339,
+        0
+       ],
+       [
+        1339,
+        679
+       ],
+       [
+        0,
+        679
+       ]
+      ],
+      "white_detected_orientation": "identity",
+      "black_detected_orientation": "identity",
+      "white_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "black_detected_corner_order": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "white_orientation_info": {
+       "signal_strength": 0.103086,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "black_orientation_info": {
+       "signal_strength": 0.142651,
+       "flat": false,
+       "manual_override": "identity",
+       "locked_to": "identity"
+      },
+      "orientation_ranking": {
+       "orientation_reliable": true,
+       "delta_e_gap": "<Infinity>",
+       "top_candidates": [
+        {
+         "white_orientation": "identity",
+         "black_orientation": "identity",
+         "anchor_penalty": 0.023939,
+         "mean_delta_e": 0.1357,
+         "rmse_linear": 0.002648,
+         "max_delta_e": 0.8057
+        }
+       ],
+       "white_signal_strength": 0.103086,
+       "black_signal_strength": 0.142651,
+       "white_orientation_info": {
+        "signal_strength": 0.103086,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       },
+       "black_orientation_info": {
+        "signal_strength": 0.142651,
+        "flat": false,
+        "manual_override": "identity",
+        "locked_to": "identity"
+       }
+      },
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "image_source": "raw"
+     },
+     "verification_count": 4,
+     "verification_runs": [
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.200292,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.020289,
+         0.022174,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.21261554473721234,
+         "max_delta_e": 0.8127256593582505,
+         "rmse_linear": 0.002460769449270024,
+         "channel_rmse": [
+          0.0020355644970843287,
+          0.0026478893505575266,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.2126,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 0.8127
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         39,
+         41,
+         41
+        ],
+        "estimated_rgb": [
+         124,
+         188,
+         188
+        ],
+        "estimated_k": [
+         4.009026,
+         3.978223,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_3"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.164629,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.148711,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.2126,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 0.8127
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_3"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.50038,
+         0.200292,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         4.009026,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.022174,
+         0.020289,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.33908387766339526,
+         "max_delta_e": 1.260009458143067,
+         "rmse_linear": 0.0024607694492700246,
+         "channel_rmse": [
+          0.0026478893505575266,
+          0.0020355644970843287,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.3391,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 1.26
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         41,
+         39,
+         41
+        ],
+        "estimated_rgb": [
+         188,
+         124,
+         188
+        ],
+        "estimated_k": [
+         3.978223,
+         4.009026,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_4"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.164629,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.148711,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023913,
+           "mean_delta_e": 0.3391,
+           "rmse_linear": 0.002461,
+           "max_delta_e": 1.26
+          }
+         ],
+         "white_signal_strength": 0.164629,
+         "black_signal_strength": 0.148711,
+         "white_orientation_info": {
+          "signal_strength": 0.164629,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.148711,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_4"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.50038,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         3.978223,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.022174,
+         0.022174,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.13567908024418848,
+         "max_delta_e": 0.8056640625,
+         "rmse_linear": 0.0026478893505575266,
+         "channel_rmse": [
+          0.0026478893505575266,
+          0.0026478893505575266,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023939,
+           "mean_delta_e": 0.1357,
+           "rmse_linear": 0.002648,
+           "max_delta_e": 0.8057
+          }
+         ],
+         "white_signal_strength": 0.103086,
+         "black_signal_strength": 0.142651,
+         "white_orientation_info": {
+          "signal_strength": 0.103086,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.142651,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         41,
+         41,
+         41
+        ],
+        "estimated_rgb": [
+         188,
+         188,
+         188
+        ],
+        "estimated_k": [
+         3.978223,
+         3.978223,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_5"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.103086,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.142651,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023939,
+           "mean_delta_e": 0.1357,
+           "rmse_linear": 0.002648,
+           "max_delta_e": 0.8057
+          }
+         ],
+         "white_signal_strength": 0.103086,
+         "black_signal_strength": 0.142651,
+         "white_orientation_info": {
+          "signal_strength": 0.103086,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.142651,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_5"
+       }
+      },
+      {
+       "captured_at": "<varies>",
+       "params": {
+        "E": [
+         0.50038,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         3.978223,
+         3.978223,
+         3.978223
+        ],
+        "white_C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ],
+        "black_C0": [
+         0.022174,
+         0.022174,
+         0.022174
+        ]
+       },
+       "fit_summary": {
+        "substrate_count": 2,
+        "channel_count": 1,
+        "substrates": [
+         "black",
+         "white"
+        ],
+        "colors": [
+         "PLA Basic"
+        ],
+        "overall_validation": {
+         "mean_delta_e": 0.13567908024418848,
+         "max_delta_e": 0.8056640625,
+         "rmse_linear": 0.0026478893505575266,
+         "channel_rmse": [
+          0.0026478893505575266,
+          0.0026478893505575266,
+          0.0026478893505575266
+         ]
+        },
+        "warnings": [],
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023939,
+           "mean_delta_e": 0.1357,
+           "rmse_linear": 0.002648,
+           "max_delta_e": 0.8057
+          }
+         ],
+         "white_signal_strength": 0.103086,
+         "black_signal_strength": 0.142651,
+         "white_orientation_info": {
+          "signal_strength": 0.103086,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.142651,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        }
+       },
+       "material_summary": {
+        "sample_count": 36,
+        "per_substrate_sample_count": 18,
+        "grid_rows": 3,
+        "grid_cols": 6,
+        "layer_height_mm": 0.04,
+        "warp_width_px": 1340,
+        "warp_height_px": 680,
+        "thickness_layers": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         25
+        ],
+        "sample_boxes": {
+         "$shared": "sample_boxes_2"
+        },
+        "white_zero_rgb": [
+         237,
+         237,
+         237
+        ],
+        "black_zero_rgb": [
+         41,
+         41,
+         41
+        ],
+        "estimated_rgb": [
+         188,
+         188,
+         188
+        ],
+        "estimated_k": [
+         3.978223,
+         3.978223,
+         3.978223
+        ],
+        "fit_samples": {
+         "$shared": "fit_samples_5"
+        }
+       },
+       "source": {
+        "kit_manifest": {
+         "$shared": "kit_manifest_0"
+        },
+        "white_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "black_corner_points": [
+         [
+          0,
+          0
+         ],
+         [
+          1339,
+          0
+         ],
+         [
+          1339,
+          679
+         ],
+         [
+          0,
+          679
+         ]
+        ],
+        "white_detected_orientation": "identity",
+        "black_detected_orientation": "identity",
+        "white_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "black_detected_corner_order": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "white_orientation_info": {
+         "signal_strength": 0.103086,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "black_orientation_info": {
+         "signal_strength": 0.142651,
+         "flat": false,
+         "manual_override": "identity",
+         "locked_to": "identity"
+        },
+        "orientation_ranking": {
+         "orientation_reliable": true,
+         "delta_e_gap": "<Infinity>",
+         "top_candidates": [
+          {
+           "white_orientation": "identity",
+           "black_orientation": "identity",
+           "anchor_penalty": 0.023939,
+           "mean_delta_e": 0.1357,
+           "rmse_linear": 0.002648,
+           "max_delta_e": 0.8057
+          }
+         ],
+         "white_signal_strength": 0.103086,
+         "black_signal_strength": 0.142651,
+         "white_orientation_info": {
+          "signal_strength": 0.103086,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         },
+         "black_orientation_info": {
+          "signal_strength": 0.142651,
+          "flat": false,
+          "manual_override": "identity",
+          "locked_to": "identity"
+         }
+        },
+        "spec": {
+         "$shared": "spec_1"
+        },
+        "image_source": "raw"
+       },
+       "samples": {
+        "$shared": "fit_samples_5"
+       }
+      }
+     ],
+     "aggregation": {
+      "method": "refit_combined_samples",
+      "aggregated_at": "<varies>",
+      "image_source": "raw",
+      "selection": {
+       "selected_indices": [
+        0,
+        2,
+        3
+       ],
+       "excluded_runs": [
+        {
+         "index": 1,
+         "reason": "cross_val",
+         "bias_flags": [],
+         "cross_val_rmse": 0.14136452937322608
+        }
+       ],
+       "selection_strategy": "bias_filter_v1+cross_val",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": 0.14136452937322608
+        },
+        {
+         "index": 1,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": 0.14136452937322608
+        },
+        {
+         "index": 2,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": 0.09997526236827402
+        },
+        {
+         "index": 3,
+         "is_fresh": true,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": 0.09997526236827402
+        }
+       ],
+       "fresh_index": 3
+      }
+     }
+    },
+    "Close/stage_A_parameters.json": {
+     "param_type": "stage_A",
+     "meta": {
+      "schema_version": "1.0",
+      "generated_at": "<varies>",
+      "source": "lumina_gradient_card_extract",
+      "workflow": "single-stage-kit",
+      "warnings": [],
+      "image_source": "raw",
+      "verification_count": 4,
+      "aggregation_method": "refit_combined_samples",
+      "selection": {
+       "selected_indices": [
+        0,
+        2,
+        3
+       ],
+       "excluded_runs": [
+        {
+         "index": 1,
+         "reason": "cross_val",
+         "bias_flags": [],
+         "cross_val_rmse": 0.14136452937322608
+        }
+       ],
+       "selection_strategy": "bias_filter_v1+cross_val",
+       "run_scores": [
+        {
+         "index": 0,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": 0.14136452937322608
+        },
+        {
+         "index": 1,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": 0.14136452937322608
+        },
+        {
+         "index": 2,
+         "is_fresh": false,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": 0.09997526236827402
+        },
+        {
+         "index": 3,
+         "is_fresh": true,
+         "bias_flag_count": 0,
+         "bias_flags": [],
+         "structural_flag_count": 0,
+         "structural_flags": [],
+         "white_c0_avg": 0.846873,
+         "image_source": "raw",
+         "cross_val_rmse": 0.09997526236827402
+        }
+       ],
+       "fresh_index": 3
+      }
+     },
+     "parameters": {
+      "channels": [
+       {
+        "channel_index": 0,
+        "color_name": "Close",
+        "E": [
+         0.400167,
+         0.50038,
+         0.50038
+        ],
+        "k": [
+         3.988107,
+         3.978223,
+         3.978223
+        ]
+       }
+      ],
+      "substrates": [
+       {
+        "substrate_idx": 0,
+        "substrate_id": "white",
+        "display_name": "White",
+        "C0": [
+         0.846873,
+         0.846873,
+         0.846873
+        ]
+       },
+       {
+        "substrate_idx": 1,
+        "substrate_id": "black",
+        "display_name": "Black",
+        "C0": [
+         0.021545,
+         0.022174,
+         0.022174
+        ]
+       }
+      ]
+     },
+     "fitted_substrates": {
+      "white": {
+       "C0": [
+        0.846873,
+        0.846873,
+        0.846873
+       ]
+      },
+      "black": {
+       "C0": [
+        0.021545,
+        0.022174,
+        0.022174
+       ]
+      }
+     },
+     "validation": {
+      "overall": {
+       "mean_delta_e": 6.48275567719168,
+       "max_delta_e": 14.877346847430491,
+       "rmse_linear": 0.05776011065533932,
+       "channel_rmse": [
+        0.09997333900958562,
+        0.002647889350557545,
+        0.002647889350557545
+       ],
+       "best_run_mean_delta_e": 0.13567908024418848,
+       "verification_count": 4,
+       "aggregation_method": "refit_combined_samples",
+       "selected_run_count": 3,
+       "selection_strategy": "bias_filter_v1+cross_val"
+      }
+     },
+     "source": {
+      "spec": {
+       "$shared": "spec_1"
+      },
+      "manifest": {
+       "schema_version": "1.0",
+       "workflow": "single-stage-kit",
+       "material_default": "PLA Basic",
+       "substrate_id": "white",
+       "substrate_display_name": "White"
+      }
+     }
+    }
+   },
+   "trace": {
+    "session_white_c0_reference": null,
+    "cross_validation_fits": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "refit": [
+     5,
+     7,
+     7
+    ]
+   }
+  }
+ ],
+ "shared": {
+  "kit_manifest_0": {
+   "schema_version": "1.0",
+   "workflow": "single-stage-kit",
+   "substrate_id": "white",
+   "substrate_display_name": "White",
+   "material_default": "PLA Basic",
+   "dataset_layout": "{substrate_id}/{color_name}/",
+   "spec": {
+    "grid_cols": 6,
+    "grid_rows": 3,
+    "block_mm": 10.0,
+    "gap_mm": 1.0,
+    "margin_mm": 1.0,
+    "pixel_mm": 1.0,
+    "layer_height_mm": 0.04,
+    "base_mm": 1.0,
+    "max_step_layers": 25,
+    "step_layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     25
+    ],
+    "shrink_xy_mm": 0.02
+   },
+   "labelme": {
+    "required_labels": [
+     "ColorChecker",
+     "stage"
+    ],
+    "dataset_layout": "{substrate_id}/{color_name}/",
+    "color_source": "folder_name"
+   },
+   "shared_model_filename": "single_stage_white.3mf",
+   "jobs": []
+  },
+  "spec_1": {
+   "grid_cols": 6,
+   "grid_rows": 3,
+   "block_mm": 10.0,
+   "gap_mm": 1.0,
+   "margin_mm": 1.0,
+   "pixel_mm": 1.0,
+   "layer_height_mm": 0.04,
+   "base_mm": 1.0,
+   "max_step_layers": 25,
+   "step_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    25
+   ],
+   "shrink_xy_mm": 0.02
+  },
+  "sample_boxes_2": [
+   {
+    "row": 0,
+    "col": 0,
+    "x": 56,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 0
+   },
+   {
+    "row": 0,
+    "col": 1,
+    "x": 276,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 1
+   },
+   {
+    "row": 0,
+    "col": 2,
+    "x": 496,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 2
+   },
+   {
+    "row": 0,
+    "col": 3,
+    "x": 716,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 3
+   },
+   {
+    "row": 0,
+    "col": 4,
+    "x": 936,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 4
+   },
+   {
+    "row": 0,
+    "col": 5,
+    "x": 1156,
+    "y": 56,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 5
+   },
+   {
+    "row": 1,
+    "col": 0,
+    "x": 56,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 6
+   },
+   {
+    "row": 1,
+    "col": 1,
+    "x": 276,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 7
+   },
+   {
+    "row": 1,
+    "col": 2,
+    "x": 496,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 8
+   },
+   {
+    "row": 1,
+    "col": 3,
+    "x": 716,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 9
+   },
+   {
+    "row": 1,
+    "col": 4,
+    "x": 936,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 10
+   },
+   {
+    "row": 1,
+    "col": 5,
+    "x": 1156,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 11
+   },
+   {
+    "row": 2,
+    "col": 0,
+    "x": 56,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 12
+   },
+   {
+    "row": 2,
+    "col": 1,
+    "x": 276,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 13
+   },
+   {
+    "row": 2,
+    "col": 2,
+    "x": 496,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 14
+   },
+   {
+    "row": 2,
+    "col": 3,
+    "x": 716,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 15
+   },
+   {
+    "row": 2,
+    "col": 4,
+    "x": 936,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 16
+   },
+   {
+    "row": 2,
+    "col": 5,
+    "x": 1156,
+    "y": 496,
+    "width": 128,
+    "height": 128,
+    "thickness_layers": 25
+   }
+  ],
+  "fit_samples_3": {
+   "schema_version": "1.0",
+   "thickness_mm": [
+    0.0,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28,
+    0.32,
+    0.36,
+    0.4,
+    0.44,
+    0.48,
+    0.52,
+    0.56,
+    0.6,
+    0.64,
+    1.0
+   ],
+   "white_linear": [
+    [
+     0.846873231509858,
+     0.846873231509858,
+     0.846873231509858
+    ],
+    [
+     0.7529422167760779,
+     0.799102738014409,
+     0.799102738014409
+    ],
+    [
+     0.6724431569576875,
+     0.7529422167760779,
+     0.7529422167760779
+    ],
+    [
+     0.6038273388553378,
+     0.7156935005064807,
+     0.7156935005064807
+    ],
+    [
+     0.5394794890121072,
+     0.6866853124353135,
+     0.6866853124353135
+    ],
+    [
+     0.4910208498478356,
+     0.6583748172794485,
+     0.6583748172794485
+    ],
+    [
+     0.44520119451622786,
+     0.6375968739940326,
+     0.6375968739940326
+    ],
+    [
+     0.41254261348390375,
+     0.6104955708078648,
+     0.6104955708078648
+    ],
+    [
+     0.3762621229909065,
+     0.5972017883637634,
+     0.5972017883637634
+    ],
+    [
+     0.35153259950043936,
+     0.5840784178911641,
+     0.5840784178911641
+    ],
+    [
+     0.33245153634617935,
+     0.5711248294648731,
+     0.5711248294648731
+    ],
+    [
+     0.30946892281750854,
+     0.5583403896342679,
+     0.5583403896342679
+    ],
+    [
+     0.2961382707983211,
+     0.5457244613701866,
+     0.5457244613701866
+    ],
+    [
+     0.2831487404299921,
+     0.5457244613701866,
+     0.5457244613701866
+    ],
+    [
+     0.2704977910130658,
+     0.5332764040105052,
+     0.5332764040105052
+    ],
+    [
+     0.25415209433082675,
+     0.5332764040105052,
+     0.5332764040105052
+    ],
+    [
+     0.24620132670783548,
+     0.5332764040105052,
+     0.5332764040105052
+    ],
+    [
+     0.21223075741405523,
+     0.5028864580325687,
+     0.5028864580325687
+    ]
+   ],
+   "black_linear": [
+    [
+     0.0202885630566524,
+     0.02217388479338738,
+     0.02217388479338738
+    ],
+    [
+     0.046665086336880095,
+     0.09305896284668745,
+     0.09305896284668745
+    ],
+    [
+     0.06847816984440017,
+     0.14702726649759498,
+     0.14702726649759498
+    ],
+    [
+     0.08865558628577294,
+     0.20155625379439707,
+     0.20155625379439707
+    ],
+    [
+     0.10461648409110419,
+     0.24620132670783548,
+     0.24620132670783548
+    ],
+    [
+     0.12213877222960187,
+     0.2874408377269175,
+     0.2874408377269175
+    ],
+    [
+     0.1301364766903643,
+     0.31398871337571754,
+     0.31398871337571754
+    ],
+    [
+     0.14126329114027164,
+     0.3467040563550296,
+     0.3467040563550296
+    ],
+    [
+     0.14702726649759498,
+     0.3662525955988395,
+     0.3662525955988395
+    ],
+    [
+     0.1589608350608804,
+     0.386429433787049,
+     0.386429433787049
+    ],
+    [
+     0.16826940018969075,
+     0.4019777798321958,
+     0.4019777798321958
+    ],
+    [
+     0.16826940018969075,
+     0.4178850708481375,
+     0.4178850708481375
+    ],
+    [
+     0.17464740365558504,
+     0.43415363617474895,
+     0.43415363617474895
+    ],
+    [
+     0.17788841598362912,
+     0.4396571738409188,
+     0.4396571738409188
+    ],
+    [
+     0.18116424424986022,
+     0.45078578283822346,
+     0.45078578283822346
+    ],
+    [
+     0.184474994500441,
+     0.45641102318040466,
+     0.45641102318040466
+    ],
+    [
+     0.18782077230067787,
+     0.4620769996544071,
+     0.4620769996544071
+    ],
+    [
+     0.19806931955994886,
+     0.4910208498478356,
+     0.4910208498478356
+    ]
+   ]
+  },
+  "fit_samples_4": {
+   "schema_version": "1.0",
+   "thickness_mm": [
+    0.0,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28,
+    0.32,
+    0.36,
+    0.4,
+    0.44,
+    0.48,
+    0.52,
+    0.56,
+    0.6,
+    0.64,
+    1.0
+   ],
+   "white_linear": [
+    [
+     0.846873231509858,
+     0.846873231509858,
+     0.846873231509858
+    ],
+    [
+     0.799102738014409,
+     0.7529422167760779,
+     0.799102738014409
+    ],
+    [
+     0.7529422167760779,
+     0.6724431569576875,
+     0.7529422167760779
+    ],
+    [
+     0.7156935005064807,
+     0.6038273388553378,
+     0.7156935005064807
+    ],
+    [
+     0.6866853124353135,
+     0.5394794890121072,
+     0.6866853124353135
+    ],
+    [
+     0.6583748172794485,
+     0.4910208498478356,
+     0.6583748172794485
+    ],
+    [
+     0.6375968739940326,
+     0.44520119451622786,
+     0.6375968739940326
+    ],
+    [
+     0.6104955708078648,
+     0.41254261348390375,
+     0.6104955708078648
+    ],
+    [
+     0.5972017883637634,
+     0.3762621229909065,
+     0.5972017883637634
+    ],
+    [
+     0.5840784178911641,
+     0.35153259950043936,
+     0.5840784178911641
+    ],
+    [
+     0.5711248294648731,
+     0.33245153634617935,
+     0.5711248294648731
+    ],
+    [
+     0.5583403896342679,
+     0.30946892281750854,
+     0.5583403896342679
+    ],
+    [
+     0.5457244613701866,
+     0.2961382707983211,
+     0.5457244613701866
+    ],
+    [
+     0.5457244613701866,
+     0.2831487404299921,
+     0.5457244613701866
+    ],
+    [
+     0.5332764040105052,
+     0.2704977910130658,
+     0.5332764040105052
+    ],
+    [
+     0.5332764040105052,
+     0.25415209433082675,
+     0.5332764040105052
+    ],
+    [
+     0.5332764040105052,
+     0.24620132670783548,
+     0.5332764040105052
+    ],
+    [
+     0.5028864580325687,
+     0.21223075741405523,
+     0.5028864580325687
+    ]
+   ],
+   "black_linear": [
+    [
+     0.02217388479338738,
+     0.0202885630566524,
+     0.02217388479338738
+    ],
+    [
+     0.09305896284668745,
+     0.046665086336880095,
+     0.09305896284668745
+    ],
+    [
+     0.14702726649759498,
+     0.06847816984440017,
+     0.14702726649759498
+    ],
+    [
+     0.20155625379439707,
+     0.08865558628577294,
+     0.20155625379439707
+    ],
+    [
+     0.24620132670783548,
+     0.10461648409110419,
+     0.24620132670783548
+    ],
+    [
+     0.2874408377269175,
+     0.12213877222960187,
+     0.2874408377269175
+    ],
+    [
+     0.31398871337571754,
+     0.1301364766903643,
+     0.31398871337571754
+    ],
+    [
+     0.3467040563550296,
+     0.14126329114027164,
+     0.3467040563550296
+    ],
+    [
+     0.3662525955988395,
+     0.14702726649759498,
+     0.3662525955988395
+    ],
+    [
+     0.386429433787049,
+     0.1589608350608804,
+     0.386429433787049
+    ],
+    [
+     0.4019777798321958,
+     0.16826940018969075,
+     0.4019777798321958
+    ],
+    [
+     0.4178850708481375,
+     0.16826940018969075,
+     0.4178850708481375
+    ],
+    [
+     0.43415363617474895,
+     0.17464740365558504,
+     0.43415363617474895
+    ],
+    [
+     0.4396571738409188,
+     0.17788841598362912,
+     0.4396571738409188
+    ],
+    [
+     0.45078578283822346,
+     0.18116424424986022,
+     0.45078578283822346
+    ],
+    [
+     0.45641102318040466,
+     0.184474994500441,
+     0.45641102318040466
+    ],
+    [
+     0.4620769996544071,
+     0.18782077230067787,
+     0.4620769996544071
+    ],
+    [
+     0.4910208498478356,
+     0.19806931955994886,
+     0.4910208498478356
+    ]
+   ]
+  },
+  "fit_samples_5": {
+   "schema_version": "1.0",
+   "thickness_mm": [
+    0.0,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28,
+    0.32,
+    0.36,
+    0.4,
+    0.44,
+    0.48,
+    0.52,
+    0.56,
+    0.6,
+    0.64,
+    1.0
+   ],
+   "white_linear": [
+    [
+     0.846873231509858,
+     0.846873231509858,
+     0.846873231509858
+    ],
+    [
+     0.799102738014409,
+     0.799102738014409,
+     0.799102738014409
+    ],
+    [
+     0.7529422167760779,
+     0.7529422167760779,
+     0.7529422167760779
+    ],
+    [
+     0.7156935005064807,
+     0.7156935005064807,
+     0.7156935005064807
+    ],
+    [
+     0.6866853124353135,
+     0.6866853124353135,
+     0.6866853124353135
+    ],
+    [
+     0.6583748172794485,
+     0.6583748172794485,
+     0.6583748172794485
+    ],
+    [
+     0.6375968739940326,
+     0.6375968739940326,
+     0.6375968739940326
+    ],
+    [
+     0.6104955708078648,
+     0.6104955708078648,
+     0.6104955708078648
+    ],
+    [
+     0.5972017883637634,
+     0.5972017883637634,
+     0.5972017883637634
+    ],
+    [
+     0.5840784178911641,
+     0.5840784178911641,
+     0.5840784178911641
+    ],
+    [
+     0.5711248294648731,
+     0.5711248294648731,
+     0.5711248294648731
+    ],
+    [
+     0.5583403896342679,
+     0.5583403896342679,
+     0.5583403896342679
+    ],
+    [
+     0.5457244613701866,
+     0.5457244613701866,
+     0.5457244613701866
+    ],
+    [
+     0.5457244613701866,
+     0.5457244613701866,
+     0.5457244613701866
+    ],
+    [
+     0.5332764040105052,
+     0.5332764040105052,
+     0.5332764040105052
+    ],
+    [
+     0.5332764040105052,
+     0.5332764040105052,
+     0.5332764040105052
+    ],
+    [
+     0.5332764040105052,
+     0.5332764040105052,
+     0.5332764040105052
+    ],
+    [
+     0.5028864580325687,
+     0.5028864580325687,
+     0.5028864580325687
+    ]
+   ],
+   "black_linear": [
+    [
+     0.02217388479338738,
+     0.02217388479338738,
+     0.02217388479338738
+    ],
+    [
+     0.09305896284668745,
+     0.09305896284668745,
+     0.09305896284668745
+    ],
+    [
+     0.14702726649759498,
+     0.14702726649759498,
+     0.14702726649759498
+    ],
+    [
+     0.20155625379439707,
+     0.20155625379439707,
+     0.20155625379439707
+    ],
+    [
+     0.24620132670783548,
+     0.24620132670783548,
+     0.24620132670783548
+    ],
+    [
+     0.2874408377269175,
+     0.2874408377269175,
+     0.2874408377269175
+    ],
+    [
+     0.31398871337571754,
+     0.31398871337571754,
+     0.31398871337571754
+    ],
+    [
+     0.3467040563550296,
+     0.3467040563550296,
+     0.3467040563550296
+    ],
+    [
+     0.3662525955988395,
+     0.3662525955988395,
+     0.3662525955988395
+    ],
+    [
+     0.386429433787049,
+     0.386429433787049,
+     0.386429433787049
+    ],
+    [
+     0.4019777798321958,
+     0.4019777798321958,
+     0.4019777798321958
+    ],
+    [
+     0.4178850708481375,
+     0.4178850708481375,
+     0.4178850708481375
+    ],
+    [
+     0.43415363617474895,
+     0.43415363617474895,
+     0.43415363617474895
+    ],
+    [
+     0.4396571738409188,
+     0.4396571738409188,
+     0.4396571738409188
+    ],
+    [
+     0.45078578283822346,
+     0.45078578283822346,
+     0.45078578283822346
+    ],
+    [
+     0.45641102318040466,
+     0.45641102318040466,
+     0.45641102318040466
+    ],
+    [
+     0.4620769996544071,
+     0.4620769996544071,
+     0.4620769996544071
+    ],
+    [
+     0.4910208498478356,
+     0.4910208498478356,
+     0.4910208498478356
+    ]
+   ]
+  }
+ }
+}
