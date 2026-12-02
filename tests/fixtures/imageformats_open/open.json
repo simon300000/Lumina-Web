@@ -1,0 +1,1400 @@
+{
+ "limit": 89478485,
+ "cases": [
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "mode": "L",
+    "size": [
+     2,
+     3
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "SyntaxError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "IndexError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "TypeError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "struct.error",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "KeyError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "KeyError",
+     "'A accept'"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "EOFError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "EOFError",
+     "A accept"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "ValueError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "ValueError",
+     "A accept"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "OSError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "OSError",
+     "A accept"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "RuntimeError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "A accept"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "OverflowError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "OverflowError",
+     "A accept"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept"
+   ]
+  },
+  {
+   "stage": "accept",
+   "error": "MemoryError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "MemoryError",
+     "A accept"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "SyntaxError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "IndexError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "TypeError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "struct.error",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "KeyError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "KeyError",
+     "'A factory'"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "EOFError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "EOFError",
+     "A factory"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "ValueError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "ValueError",
+     "A factory"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "OSError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "OSError",
+     "A factory"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "RuntimeError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "A factory"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "OverflowError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "OverflowError",
+     "A factory"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "factory",
+   "error": "MemoryError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "MemoryError",
+     "A factory"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "SyntaxError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "IndexError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "TypeError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "struct.error",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "KeyError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "EOFError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "ValueError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "ValueError",
+     "A _open"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "OSError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "OSError",
+     "A _open"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "RuntimeError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "A _open"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "OverflowError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "OverflowError",
+     "A _open"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "MemoryError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "MemoryError",
+     "A _open"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "SyntaxError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": false,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "UnidentifiedImageError",
+     "cannot identify image file <_io.BytesIO object>"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept"
+   ]
+  },
+  {
+   "stage": "_open",
+   "error": "KeyError",
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": false,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "UnidentifiedImageError",
+     "cannot identify image file <_io.BytesIO object>"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": false,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": false,
+   "b_accepts": false,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "UnidentifiedImageError",
+     "cannot identify image file <_io.BytesIO object>"
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "B.accept"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": "A needs a module",
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    2,
+    3
+   ],
+   "accept": "A needs a module",
+   "b_accepts": false,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "UnidentifiedImageError",
+     "cannot identify image file <_io.BytesIO object>"
+    ]
+   },
+   "warnings": [
+    [
+     "UserWarning",
+     "A needs a module"
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "B.accept"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "",
+   "size": [
+    2,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    0,
+    3
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    2,
+    -1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "B",
+    "mode": "L",
+    "size": [
+     5,
+     7
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open",
+    "B.accept",
+    "B.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    89478485,
+    1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "mode": "L",
+    "size": [
+     89478485,
+     1
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    89478486,
+    1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "mode": "L",
+    "size": [
+     89478486,
+     1
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    178956970,
+    1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "format": "A",
+    "mode": "L",
+    "size": [
+     178956970,
+     1
+    ]
+   },
+   "warnings": [
+    [
+     "DecompressionBombWarning",
+     "Image size (178956970 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   ],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    178956971,
+    1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "default",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    89478485,
+    1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "error",
+   "result": {
+    "format": "A",
+    "mode": "L",
+    "size": [
+     89478485,
+     1
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    89478486,
+    1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (89478486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    178956970,
+    1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombWarning",
+     "Image size (178956970 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  },
+  {
+   "stage": null,
+   "error": null,
+   "mode": "L",
+   "size": [
+    178956971,
+    1
+   ],
+   "accept": true,
+   "b_accepts": true,
+   "bomb": "error",
+   "result": {
+    "error": [
+     "DecompressionBombError",
+     "Image size (178956971 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack."
+    ]
+   },
+   "warnings": [],
+   "events": [
+    "A.accept",
+    "A.open"
+   ]
+  }
+ ],
+ "init": [
+  {
+   "stage": "_open",
+   "error": "SyntaxError",
+   "result": {
+    "error": [
+     "SyntaxError",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "IndexError",
+   "result": {
+    "error": [
+     "SyntaxError",
+     "A _open"
+    ],
+    "cause": [
+     "IndexError",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "TypeError",
+   "result": {
+    "error": [
+     "SyntaxError",
+     "A _open"
+    ],
+    "cause": [
+     "TypeError",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "struct.error",
+   "result": {
+    "error": [
+     "SyntaxError",
+     "A _open"
+    ],
+    "cause": [
+     "struct.error",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "KeyError",
+   "result": {
+    "error": [
+     "SyntaxError",
+     "'A _open'"
+    ],
+    "cause": [
+     "KeyError",
+     "'A _open'"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "EOFError",
+   "result": {
+    "error": [
+     "SyntaxError",
+     "A _open"
+    ],
+    "cause": [
+     "EOFError",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "ValueError",
+   "result": {
+    "error": [
+     "ValueError",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "OSError",
+   "result": {
+    "error": [
+     "OSError",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "RuntimeError",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "OverflowError",
+   "result": {
+    "error": [
+     "OverflowError",
+     "A _open"
+    ]
+   }
+  },
+  {
+   "stage": "_open",
+   "error": "MemoryError",
+   "result": {
+    "error": [
+     "MemoryError",
+     "A _open"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,5567 @@
+{
+ "get": [
+  {
+   "name": "missing",
+   "file": null,
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "file": "",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "garbage",
+   "file": "{not json",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "list",
+   "file": "[1, 2]",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "null",
+   "file": "null",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "string",
+   "file": "\"hello\"",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "empty_object",
+   "file": "{}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "partial",
+   "file": "{\"language\": \"en\", \"theme\": \"dark\", \"nozzle_size\": \"0.6\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "en",
+     "filament_market": "auto",
+     "theme": "dark",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.6",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "unknown_fields",
+   "file": "{\"language\": \"en\", \"future_field\": {\"a\": 1}, \"enable_blur\": false}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "en",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": false,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "invalid_language",
+   "file": "{\"language\": \"fr\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "invalid_bool_strict",
+   "file": "{\"enable_blur\": \"yes\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "bool_as_int",
+   "file": "{\"enable_blur\": 1}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "grid_valid",
+   "file": "{\"solver_cache_grid_resolution\": 512}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 512,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "grid_invalid",
+   "file": "{\"solver_cache_grid_resolution\": 100}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "grid_float_integral",
+   "file": "{\"solver_cache_grid_resolution\": 128.0}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 128,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "grid_string",
+   "file": "{\"solver_cache_grid_resolution\": \"128\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "svg_too_small",
+   "file": "{\"svg_pixels_per_mm\": 1.5}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "svg_too_large",
+   "file": "{\"svg_pixels_per_mm\": 50.5}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "svg_int",
+   "file": "{\"svg_pixels_per_mm\": 12}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 12.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "svg_string_number",
+   "file": "{\"svg_pixels_per_mm\": \"12.5\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 12.5,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "tolerance_edges",
+   "file": "{\"material_delta_e00_tolerance\": 5.0}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 5.0,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "tolerance_negative",
+   "file": "{\"material_delta_e00_tolerance\": -0.1}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "long_directory",
+   "file": "{\"generated_file_directory\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "ok_directory",
+   "file": "{\"generated_file_directory\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "template_null",
+   "file": "{\"custom_3mf_template_id\": null}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "template_number",
+   "file": "{\"custom_3mf_template_id\": 5}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "dict_selections",
+   "file": "{\"external_spool_selections\": {\"a\": \"b\"}, \"build_plate_selections\": {\"c\": \"d\"}}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {
+      "a": "b"
+     },
+     "build_plate_selections": {
+      "c": "d"
+     },
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "dict_selections_bad",
+   "file": "{\"external_spool_selections\": {\"a\": 1}}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "conversion_preferences",
+   "file": "{\"conversion_preferences\": {\"k\": [1, {\"z\": null}]}}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": {
+      "k": [
+       1,
+       {
+        "z": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "conversion_preferences_list",
+   "file": "{\"conversion_preferences\": [1]}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "filament_market",
+   "file": "{\"filament_market\": \"CN\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "CN",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "filament_market_bad",
+   "file": "{\"filament_market\": \"cn\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "header_nav",
+   "file": "{\"header_nav_alignment\": \"left\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "left",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "unicode",
+   "file": "{\"last_lut\": \"色彩 é 😀\"}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "色彩 é 😀",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "nan_literal",
+   "file": "{\"svg_pixels_per_mm\": NaN}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "none_for_string",
+   "file": "{\"last_lut\": null}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  },
+  {
+   "name": "numbers_for_string",
+   "file": "{\"last_lut\": 5}",
+   "status": 200,
+   "body": {
+    "status": "success",
+    "settings": {
+     "language": "zh",
+     "filament_market": "auto",
+     "theme": "light",
+     "last_lut": "",
+     "last_modeling_mode": "high-fidelity",
+     "last_color_mode": "4-Color (RYBW)",
+     "last_slicer": "",
+     "last_bed_label": "256×256 mm",
+     "palette_mode": "swatch",
+     "enable_crop_modal": true,
+     "enable_blur": true,
+     "enable_fancy_loading": true,
+     "enable_witty_loading": true,
+     "enable_completion_notifications": false,
+     "enable_smooth_vector_preview": true,
+     "preserve_upload_filename_for_3mf": false,
+     "printer_model": "bambu-h2d",
+     "slicer_software": "BambuStudio",
+     "custom_3mf_template_id": null,
+     "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+     "build_plate_id": "",
+     "external_spool_selections": {},
+     "build_plate_selections": {},
+     "custom_slicer_path": "",
+     "custom_slicer_id": "",
+     "nozzle_size": "0.4",
+     "enable_base_layer_height_modifier": true,
+     "enable_wipe_tower_auto_placement": true,
+     "enable_solver_cache_grid_selection": false,
+     "solver_cache_grid_resolution": 64,
+     "svg_pixels_per_mm": 10.0,
+     "material_delta_e00_tolerance": 0.5,
+     "auto_replace_gradient_banding": false,
+     "generated_file_directory": "",
+     "header_nav_alignment": "center",
+     "conversion_preferences": null
+    }
+   }
+  }
+ ],
+ "post": [
+  {
+   "name": "none/empty",
+   "existing": null,
+   "request": {},
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "none/full_defaults",
+   "existing": null,
+   "request": {
+    "language": "zh",
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   }
+  },
+  {
+   "name": "none/language_en",
+   "existing": null,
+   "request": {
+    "language": "en"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "en",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "none/invalid_language",
+   "existing": null,
+   "request": {
+    "language": "de"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/strict_bool",
+   "existing": null,
+   "request": {
+    "enable_blur": "false"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/bool_int",
+   "existing": null,
+   "request": {
+    "enable_blur": 0
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/svg_low",
+   "existing": null,
+   "request": {
+    "svg_pixels_per_mm": 1.9
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "svg_pixels_per_mm"
+      ],
+      "msg": "Input should be greater than or equal to 2",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/svg_edge",
+   "existing": null,
+   "request": {
+    "svg_pixels_per_mm": 2
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 2.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "none/grid_bad",
+   "existing": null,
+   "request": {
+    "solver_cache_grid_resolution": 100
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "solver_cache_grid_resolution"
+      ],
+      "msg": "Input should be 64, 128, 256, 512, 1024 or 2048",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/grid_ok",
+   "existing": null,
+   "request": {
+    "solver_cache_grid_resolution": 2048
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 2048,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "none/long_directory",
+   "existing": null,
+   "request": {
+    "generated_file_directory": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "generated_file_directory"
+      ],
+      "msg": "String should have at most 1024 characters",
+      "type": "string_too_long"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/extra_field",
+   "existing": null,
+   "request": {
+    "language": "en",
+    "brand_new": 1
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "en",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "none/conversion",
+   "existing": null,
+   "request": {
+    "conversion_preferences": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "name": "none/conversion_null",
+   "existing": null,
+   "request": {
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   }
+  },
+  {
+   "name": "none/market",
+   "existing": null,
+   "request": {
+    "filament_market": "INTL"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "filament_market": "INTL",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "none/market_bad",
+   "existing": null,
+   "request": {
+    "filament_market": "EU"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "filament_market"
+      ],
+      "msg": "Input should be 'auto', 'CN' or 'INTL'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/two_errors",
+   "existing": null,
+   "request": {
+    "language": "x",
+    "theme": "y"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     },
+     {
+      "loc": [
+       "body",
+       "theme"
+      ],
+      "msg": "Input should be 'light' or 'dark'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/wrong_type_body",
+   "existing": null,
+   "request": [
+    1,
+    2
+   ],
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from",
+      "type": "model_attributes_type"
+     }
+    ]
+   },
+   "file_after": null
+  },
+  {
+   "name": "none/unicode",
+   "existing": null,
+   "request": {
+    "last_lut": "测试 é 😀"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "测试 é 😀",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/empty",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {},
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "zh",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/full_defaults",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "zh",
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "zh",
+    "conversion_preferences": null,
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/language_en",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "en"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/invalid_language",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "de"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/strict_bool",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "enable_blur": "false"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/bool_int",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "enable_blur": 0
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/svg_low",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "svg_pixels_per_mm": 1.9
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "svg_pixels_per_mm"
+      ],
+      "msg": "Input should be greater than or equal to 2",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/svg_edge",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "svg_pixels_per_mm": 2
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "zh",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 2.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/grid_bad",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "solver_cache_grid_resolution": 100
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "solver_cache_grid_resolution"
+      ],
+      "msg": "Input should be 64, 128, 256, 512, 1024 or 2048",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/grid_ok",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "solver_cache_grid_resolution": 2048
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "zh",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 2048,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/long_directory",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "generated_file_directory": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "generated_file_directory"
+      ],
+      "msg": "String should have at most 1024 characters",
+      "type": "string_too_long"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/extra_field",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "en",
+    "brand_new": 1
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/conversion",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "conversion_preferences": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "zh",
+    "conversion_preferences": {
+     "a": 1
+    },
+    "filament_market": "CN",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/conversion_null",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "zh",
+    "conversion_preferences": null,
+    "filament_market": "CN",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/market",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "filament_market": "INTL"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "zh",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "INTL",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "future_fields/market_bad",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "filament_market": "EU"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "filament_market"
+      ],
+      "msg": "Input should be 'auto', 'CN' or 'INTL'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/two_errors",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "x",
+    "theme": "y"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     },
+     {
+      "loc": [
+       "body",
+       "theme"
+      ],
+      "msg": "Input should be 'light' or 'dark'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/wrong_type_body",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": [
+    1,
+    2
+   ],
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from",
+      "type": "model_attributes_type"
+     }
+    ]
+   },
+   "file_after": {
+    "future": 1,
+    "language": "en",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "future_fields/unicode",
+   "existing": "{\"future\": 1, \"language\": \"en\", \"conversion_preferences\": {\"old\": true}, \"filament_market\": \"CN\", \"theme\": \"dark\"}",
+   "request": {
+    "last_lut": "测试 é 😀"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "future": 1,
+    "language": "zh",
+    "conversion_preferences": {
+     "old": true
+    },
+    "filament_market": "CN",
+    "theme": "light",
+    "last_lut": "测试 é 😀",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "broken/empty",
+   "existing": "{oops",
+   "request": {},
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "broken/full_defaults",
+   "existing": "{oops",
+   "request": {
+    "language": "zh",
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   }
+  },
+  {
+   "name": "broken/language_en",
+   "existing": "{oops",
+   "request": {
+    "language": "en"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "en",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "broken/invalid_language",
+   "existing": "{oops",
+   "request": {
+    "language": "de"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/strict_bool",
+   "existing": "{oops",
+   "request": {
+    "enable_blur": "false"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/bool_int",
+   "existing": "{oops",
+   "request": {
+    "enable_blur": 0
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/svg_low",
+   "existing": "{oops",
+   "request": {
+    "svg_pixels_per_mm": 1.9
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "svg_pixels_per_mm"
+      ],
+      "msg": "Input should be greater than or equal to 2",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/svg_edge",
+   "existing": "{oops",
+   "request": {
+    "svg_pixels_per_mm": 2
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 2.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "broken/grid_bad",
+   "existing": "{oops",
+   "request": {
+    "solver_cache_grid_resolution": 100
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "solver_cache_grid_resolution"
+      ],
+      "msg": "Input should be 64, 128, 256, 512, 1024 or 2048",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/grid_ok",
+   "existing": "{oops",
+   "request": {
+    "solver_cache_grid_resolution": 2048
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 2048,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "broken/long_directory",
+   "existing": "{oops",
+   "request": {
+    "generated_file_directory": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "generated_file_directory"
+      ],
+      "msg": "String should have at most 1024 characters",
+      "type": "string_too_long"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/extra_field",
+   "existing": "{oops",
+   "request": {
+    "language": "en",
+    "brand_new": 1
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "en",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "broken/conversion",
+   "existing": "{oops",
+   "request": {
+    "conversion_preferences": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "name": "broken/conversion_null",
+   "existing": "{oops",
+   "request": {
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   }
+  },
+  {
+   "name": "broken/market",
+   "existing": "{oops",
+   "request": {
+    "filament_market": "INTL"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "filament_market": "INTL",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "broken/market_bad",
+   "existing": "{oops",
+   "request": {
+    "filament_market": "EU"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "filament_market"
+      ],
+      "msg": "Input should be 'auto', 'CN' or 'INTL'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/two_errors",
+   "existing": "{oops",
+   "request": {
+    "language": "x",
+    "theme": "y"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     },
+     {
+      "loc": [
+       "body",
+       "theme"
+      ],
+      "msg": "Input should be 'light' or 'dark'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/wrong_type_body",
+   "existing": "{oops",
+   "request": [
+    1,
+    2
+   ],
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from",
+      "type": "model_attributes_type"
+     }
+    ]
+   },
+   "file_after": {
+    "_raw": "{oops"
+   }
+  },
+  {
+   "name": "broken/unicode",
+   "existing": "{oops",
+   "request": {
+    "last_lut": "测试 é 😀"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "测试 é 😀",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "list/empty",
+   "existing": "[1]",
+   "request": {},
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "list/full_defaults",
+   "existing": "[1]",
+   "request": {
+    "language": "zh",
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   }
+  },
+  {
+   "name": "list/language_en",
+   "existing": "[1]",
+   "request": {
+    "language": "en"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "en",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "list/invalid_language",
+   "existing": "[1]",
+   "request": {
+    "language": "de"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/strict_bool",
+   "existing": "[1]",
+   "request": {
+    "enable_blur": "false"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/bool_int",
+   "existing": "[1]",
+   "request": {
+    "enable_blur": 0
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/svg_low",
+   "existing": "[1]",
+   "request": {
+    "svg_pixels_per_mm": 1.9
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "svg_pixels_per_mm"
+      ],
+      "msg": "Input should be greater than or equal to 2",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/svg_edge",
+   "existing": "[1]",
+   "request": {
+    "svg_pixels_per_mm": 2
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 2.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "list/grid_bad",
+   "existing": "[1]",
+   "request": {
+    "solver_cache_grid_resolution": 100
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "solver_cache_grid_resolution"
+      ],
+      "msg": "Input should be 64, 128, 256, 512, 1024 or 2048",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/grid_ok",
+   "existing": "[1]",
+   "request": {
+    "solver_cache_grid_resolution": 2048
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 2048,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "list/long_directory",
+   "existing": "[1]",
+   "request": {
+    "generated_file_directory": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "generated_file_directory"
+      ],
+      "msg": "String should have at most 1024 characters",
+      "type": "string_too_long"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/extra_field",
+   "existing": "[1]",
+   "request": {
+    "language": "en",
+    "brand_new": 1
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "en",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "list/conversion",
+   "existing": "[1]",
+   "request": {
+    "conversion_preferences": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "name": "list/conversion_null",
+   "existing": "[1]",
+   "request": {
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   }
+  },
+  {
+   "name": "list/market",
+   "existing": "[1]",
+   "request": {
+    "filament_market": "INTL"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "filament_market": "INTL",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "list/market_bad",
+   "existing": "[1]",
+   "request": {
+    "filament_market": "EU"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "filament_market"
+      ],
+      "msg": "Input should be 'auto', 'CN' or 'INTL'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/two_errors",
+   "existing": "[1]",
+   "request": {
+    "language": "x",
+    "theme": "y"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     },
+     {
+      "loc": [
+       "body",
+       "theme"
+      ],
+      "msg": "Input should be 'light' or 'dark'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/wrong_type_body",
+   "existing": "[1]",
+   "request": [
+    1,
+    2
+   ],
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from",
+      "type": "model_attributes_type"
+     }
+    ]
+   },
+   "file_after": [
+    1
+   ]
+  },
+  {
+   "name": "list/unicode",
+   "existing": "[1]",
+   "request": {
+    "last_lut": "测试 é 😀"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "language": "zh",
+    "theme": "light",
+    "last_lut": "测试 é 😀",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "valid_plain/empty",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {},
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "zh",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "valid_plain/full_defaults",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "zh",
+    "filament_market": "auto",
+    "theme": "light",
+    "last_lut": "",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "zh",
+    "filament_market": "auto",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   }
+  },
+  {
+   "name": "valid_plain/language_en",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "en"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "en",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "valid_plain/invalid_language",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "de"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/strict_bool",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "enable_blur": "false"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/bool_int",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "enable_blur": 0
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "enable_blur"
+      ],
+      "msg": "Input should be a valid boolean",
+      "type": "bool_type"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/svg_low",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "svg_pixels_per_mm": 1.9
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "svg_pixels_per_mm"
+      ],
+      "msg": "Input should be greater than or equal to 2",
+      "type": "greater_than_equal"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/svg_edge",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "svg_pixels_per_mm": 2
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "zh",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 2.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "valid_plain/grid_bad",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "solver_cache_grid_resolution": 100
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "solver_cache_grid_resolution"
+      ],
+      "msg": "Input should be 64, 128, 256, 512, 1024 or 2048",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/grid_ok",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "solver_cache_grid_resolution": 2048
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "zh",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 2048,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "valid_plain/long_directory",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "generated_file_directory": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "generated_file_directory"
+      ],
+      "msg": "String should have at most 1024 characters",
+      "type": "string_too_long"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/extra_field",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "en",
+    "brand_new": 1
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "en",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "valid_plain/conversion",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "conversion_preferences": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "zh",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "name": "valid_plain/conversion_null",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "conversion_preferences": null
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "zh",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center",
+    "conversion_preferences": null
+   }
+  },
+  {
+   "name": "valid_plain/market",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "filament_market": "INTL"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "",
+    "theme": "light",
+    "language": "zh",
+    "filament_market": "INTL",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "valid_plain/market_bad",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "filament_market": "EU"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "filament_market"
+      ],
+      "msg": "Input should be 'auto', 'CN' or 'INTL'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/two_errors",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "language": "x",
+    "theme": "y"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       "language"
+      ],
+      "msg": "Input should be 'zh' or 'en'",
+      "type": "literal_error"
+     },
+     {
+      "loc": [
+       "body",
+       "theme"
+      ],
+      "msg": "Input should be 'light' or 'dark'",
+      "type": "literal_error"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/wrong_type_body",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": [
+    1,
+    2
+   ],
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body"
+      ],
+      "msg": "Input should be a valid dictionary or object to extract fields from",
+      "type": "model_attributes_type"
+     }
+    ]
+   },
+   "file_after": {
+    "last_lut": "old",
+    "theme": "dark"
+   }
+  },
+  {
+   "name": "valid_plain/unicode",
+   "existing": "{\"last_lut\": \"old\", \"theme\": \"dark\"}",
+   "request": {
+    "last_lut": "测试 é 😀"
+   },
+   "status": 200,
+   "body": {
+    "status": "success",
+    "message": "Settings saved"
+   },
+   "file_after": {
+    "last_lut": "测试 é 😀",
+    "theme": "light",
+    "language": "zh",
+    "last_modeling_mode": "high-fidelity",
+    "last_color_mode": "4-Color (RYBW)",
+    "last_slicer": "",
+    "last_bed_label": "256×256 mm",
+    "palette_mode": "swatch",
+    "enable_crop_modal": true,
+    "enable_blur": true,
+    "enable_fancy_loading": true,
+    "enable_witty_loading": true,
+    "enable_completion_notifications": false,
+    "enable_smooth_vector_preview": true,
+    "preserve_upload_filename_for_3mf": false,
+    "printer_model": "bambu-h2d",
+    "slicer_software": "BambuStudio",
+    "custom_3mf_template_id": null,
+    "device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4",
+    "build_plate_id": "",
+    "external_spool_selections": {},
+    "build_plate_selections": {},
+    "custom_slicer_path": "",
+    "custom_slicer_id": "",
+    "nozzle_size": "0.4",
+    "enable_base_layer_height_modifier": true,
+    "enable_wipe_tower_auto_placement": true,
+    "enable_solver_cache_grid_selection": false,
+    "solver_cache_grid_resolution": 64,
+    "svg_pixels_per_mm": 10.0,
+    "material_delta_e00_tolerance": 0.5,
+    "auto_replace_gradient_banding": false,
+    "generated_file_directory": "",
+    "header_nav_alignment": "center"
+   }
+  },
+  {
+   "name": "raw/invalid_json",
+   "raw": "{bad",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body",
+       1
+      ],
+      "msg": "JSON decode error",
+      "type": "json_invalid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "raw/no_body",
+   "raw": null,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "loc": [
+       "body"
+      ],
+      "msg": "Field required",
+      "type": "missing"
+     }
+    ]
+   }
+  }
+ ],
+ "resolve": [
+  {
+   "env": {},
+   "result": "user_settings.json"
+  },
+  {
+   "env": {
+    "LUMINA_SETTINGS_PATH": ""
+   },
+   "result": "user_settings.json"
+  },
+  {
+   "env": {
+    "LUMINA_SETTINGS_PATH": "   "
+   },
+   "result": "user_settings.json"
+  },
+  {
+   "env": {
+    "LUMINA_SETTINGS_PATH": "/abs/s.json"
+   },
+   "result": "/abs/s.json"
+  },
+  {
+   "env": {
+    "LUMINA_SETTINGS_PATH": " /abs/s.json "
+   },
+   "result": "/abs/s.json"
+  },
+  {
+   "env": {
+    "LUMINA_SETTINGS_PATH": "rel/s.json"
+   },
+   "error": "LUMINA_SETTINGS_PATH must be an absolute file path"
+  }
+ ]
+}

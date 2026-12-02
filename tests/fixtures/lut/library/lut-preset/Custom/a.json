@@ -1,0 +1,1 @@
+{"palette": {"White": {"material": "PLA Basic"}, "Red": {"material": "PLA Basic"}, "Yellow": {"material": "PLA Basic"}, "Blue": {"material": "PLA Basic", "hex_color": "#0000FF"}}, "color_mode": "4-Color (RYBW)", "entries": [{"rgb": [1, 2, 3], "recipe": ["White", "Red", "Yellow", "Blue", "White"]}]}

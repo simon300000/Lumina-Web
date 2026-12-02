@@ -7,7 +7,7 @@ import { EOFError, IndexError, KeyError, OSError, PySyntaxError, PyTypeError, Va
 import { CoreImage, ImageCodec } from '../wasm/imagecodec.ts';
 import { type Mode, type Raster, decompressionBombCheck } from './pillow_core.ts';
 import { ORIENTATION, type TagValue, TiffDirectory, isTiff } from './pillow_exif.ts';
-import { ImageFile, type ImagePlugin } from './pillow_file.ts';
+import { ImageFile, type ImagePlugin, initImageFile } from './pillow_file.ts';
 import { orientationMethod } from './pillow_image.ts';
 import { transposePixels } from './pillow_geometry.ts';
 
@@ -286,5 +286,5 @@ export class TiffImageFile extends ImageFile {
 export const tiffPlugin: ImagePlugin = {
   format: 'TIFF',
   accept: isTiff,
-  open: (bytes) => new TiffImageFile(bytes),
+  open: (bytes) => initImageFile(() => new TiffImageFile(bytes)),
 };

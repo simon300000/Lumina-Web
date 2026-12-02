@@ -84,7 +84,9 @@ test.each(cases.integer)("%s sum and mean of %i x %i, axis=%s", (dtype, rows, co
   const exact = BigInt(wantedSum[0]);
   if (exact > 2n ** 53n) expect(() => sum(view)).toThrow(RangeError);
   else expect(BigInt(sum(view))).toBe(exact);
-});
+  // The 1 x 20000003 cases build 20 million values: about 1.4 s and 2.2 s at a load of 18, and over vitest's
+  // default 5 s on a busy machine. Only the time limit is longer; the checks are unchanged.
+}, 60_000);
 
 test("integer sums that are not certain to be exact", () => {
   const large = Int32Array.of(2 ** 31 - 1, -(2 ** 31 - 1));

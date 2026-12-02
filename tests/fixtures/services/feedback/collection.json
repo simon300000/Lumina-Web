@@ -1,0 +1,1825 @@
+{
+ "registry": [
+  {
+   "id": "preview",
+   "path": "p.png",
+   "filename": "Preview.png",
+   "session_id": "s",
+   "created_at": 1.0
+  },
+  {
+   "id": "late",
+   "path": "late.png",
+   "filename": "late.png",
+   "session_id": "s",
+   "created_at": 9.5
+  },
+  {
+   "id": "image",
+   "path": "u1.jpg",
+   "filename": "照片.JPG",
+   "session_id": "s",
+   "created_at": 2.25
+  },
+  {
+   "id": "old3mf",
+   "path": "o.3mf",
+   "filename": "old.3mf",
+   "session_id": "s",
+   "created_at": 3.0
+  },
+  {
+   "id": "new3mf",
+   "path": "n.zip",
+   "filename": "new.zip",
+   "session_id": "s",
+   "created_at": 1780243199.5
+  },
+  {
+   "id": "private",
+   "path": "priv.3mf",
+   "filename": "x.3mf",
+   "session_id": "t",
+   "created_at": 4.0,
+   "is_public": false
+  },
+  {
+   "id": "kept",
+   "path": "kept.3mf",
+   "filename": "kept.3mf",
+   "session_id": null,
+   "created_at": 5.0,
+   "lifecycle": "ephemeral"
+  },
+  {
+   "id": "other",
+   "path": "other.3mf",
+   "filename": "other.3mf",
+   "session_id": "o",
+   "created_at": 6.0
+  },
+  {
+   "id": "gone",
+   "path": "gone.3mf",
+   "filename": "gone.3mf",
+   "session_id": "g",
+   "created_at": 6.0,
+   "exists": false
+  },
+  {
+   "id": "goneimg",
+   "path": "gone.png",
+   "filename": "gone.png",
+   "session_id": "g",
+   "created_at": 6.0,
+   "exists": false
+  },
+  {
+   "id": "text",
+   "path": "t.txt",
+   "filename": "t.txt",
+   "session_id": "n",
+   "created_at": 6.0
+  }
+ ],
+ "session_files": {
+  "session-image": "img.webp",
+  "session-text": "img.txt"
+ },
+ "cases": [
+  {
+   "name": "none",
+   "context": {},
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "bad_refs",
+   "context": {
+    "active_original_image_ref": "x",
+    "active_final_artifact_ref": [
+     1
+    ]
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "image",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "s"
+    }
+   },
+   "direct": null,
+   "files": {
+    "original.jpg": "u1.jpg"
+   },
+   "result": {
+    "original_image": {
+     "status": "attached",
+     "filename": "original.jpg",
+     "size_bytes": 6,
+     "mime_type": "image/jpeg",
+     "source_session_id": "s",
+     "capture_source": "file_registry",
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "image_missing",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "g"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "unavailable_after_cleanup",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": "g",
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "image_no_candidate",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "n"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "unavailable_after_cleanup",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": "n",
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "image_only_name",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": null,
+     "source": "converter",
+     "filename": "a.png"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "unavailable_after_cleanup",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "image_other_source",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": null,
+     "source": "single_stage",
+     "filename": "a.png"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "image_session",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "session-image"
+    }
+   },
+   "direct": null,
+   "files": {
+    "original.webp": "img.webp"
+   },
+   "result": {
+    "original_image": {
+     "status": "attached",
+     "filename": "original.webp",
+     "size_bytes": 8,
+     "mime_type": "image/webp",
+     "source_session_id": "session-image",
+     "capture_source": "session_store",
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "image_session_bad_type",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "session-text"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "unavailable_after_cleanup",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": "session-text",
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_session",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": "s",
+     "download_url": null,
+     "artifact_type": "3mf"
+    }
+   },
+   "direct": null,
+   "files": {
+    "final.zip": "n.zip"
+   },
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "attached",
+     "filename": "final.zip",
+     "size_bytes": 5,
+     "artifact_type": "zip",
+     "source_session_id": "s",
+     "generated_at": "2026-05-31T15:59:59.500000Z",
+     "history_count": 2
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_url",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": "s",
+     "download_url": "/api/files/old3mf",
+     "artifact_type": "3mf"
+    }
+   },
+   "direct": null,
+   "files": {
+    "final.3mf": "o.3mf"
+   },
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "attached",
+     "filename": "final.3mf",
+     "size_bytes": 5,
+     "artifact_type": "3mf",
+     "source_session_id": "s",
+     "generated_at": "1970-01-01T00:00:03Z",
+     "history_count": 1
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_private",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": "t",
+     "download_url": "/api/files/private",
+     "artifact_type": "3mf"
+    }
+   },
+   "direct": null,
+   "files": {
+    "final.3mf": "priv.3mf"
+   },
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "attached",
+     "filename": "final.3mf",
+     "size_bytes": 8,
+     "artifact_type": "3mf",
+     "source_session_id": "t",
+     "generated_at": "1970-01-01T00:00:04Z",
+     "history_count": 1
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_kept",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": "x",
+     "download_url": "/api/files/kept",
+     "artifact_type": "3mf"
+    }
+   },
+   "direct": null,
+   "files": {
+    "final.3mf": "kept.3mf"
+   },
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "attached",
+     "filename": "final.3mf",
+     "size_bytes": 8,
+     "artifact_type": "3mf",
+     "source_session_id": "x",
+     "generated_at": "1970-01-01T00:00:05Z",
+     "history_count": 1
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_other_session",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": "s",
+     "download_url": "/api/files/other",
+     "artifact_type": "3mf"
+    }
+   },
+   "direct": null,
+   "files": {
+    "final.zip": "n.zip"
+   },
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "attached",
+     "filename": "final.zip",
+     "size_bytes": 5,
+     "artifact_type": "zip",
+     "source_session_id": "s",
+     "generated_at": "2026-05-31T15:59:59.500000Z",
+     "history_count": 2
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_gone",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": "g",
+     "download_url": "/api/files/gone",
+     "artifact_type": "3mf"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "expired_ttl",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": "3mf",
+     "source_session_id": "g",
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_wrong_type",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": "n",
+     "download_url": "/api/files/text",
+     "artifact_type": "3mf"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "expired_ttl",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": "3mf",
+     "source_session_id": "n",
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_unknown",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": null,
+     "download_url": "/api/files/unknown",
+     "artifact_type": "3mf"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "expired_ttl",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": "3mf",
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_disk_path",
+   "context": {
+    "active_final_artifact_ref": {
+     "disk_path": "/etc/hosts.zip"
+    }
+   },
+   "direct": null,
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "expired_ttl",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "final_zip_type",
+   "context": {
+    "active_final_artifact_ref": {
+     "session_id": "s",
+     "download_url": "/api/files/new3mf",
+     "artifact_type": null
+    }
+   },
+   "direct": null,
+   "files": {
+    "final.zip": "n.zip"
+   },
+   "result": {
+    "original_image": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "mime_type": null,
+     "source_session_id": null,
+     "capture_source": null,
+     "direct_upload_status": "not_provided"
+    },
+    "final_artifact": {
+     "status": "attached",
+     "filename": "final.zip",
+     "size_bytes": 5,
+     "artifact_type": "zip",
+     "source_session_id": "s",
+     "generated_at": "2026-05-31T15:59:59.500000Z",
+     "history_count": 1
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "direct_too_large",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "s"
+    }
+   },
+   "direct": {
+    "status": "too_large",
+    "direct_upload_status": "too_large"
+   },
+   "files": {
+    "original.jpg": "u1.jpg"
+   },
+   "result": {
+    "original_image": {
+     "status": "attached",
+     "filename": "original.jpg",
+     "size_bytes": 6,
+     "mime_type": "image/jpeg",
+     "source_session_id": "s",
+     "capture_source": "file_registry",
+     "direct_upload_status": "too_large"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "direct_too_large_missing",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "g"
+    }
+   },
+   "direct": {
+    "status": "too_large",
+    "direct_upload_status": "too_large"
+   },
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "too_large",
+     "direct_upload_status": "too_large",
+     "source_session_id": "g"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "direct_failed",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "g"
+    }
+   },
+   "direct": {
+    "status": "failed",
+    "direct_upload_status": "failed",
+    "error_type": "OSError"
+   },
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "failed",
+     "direct_upload_status": "failed",
+     "error_type": "OSError",
+     "source_session_id": "g"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  },
+  {
+   "name": "direct_attached",
+   "context": {
+    "active_original_image_ref": {
+     "session_id": "s"
+    }
+   },
+   "direct": {
+    "status": "attached",
+    "direct_upload_status": "attached"
+   },
+   "files": {},
+   "result": {
+    "original_image": {
+     "status": "attached",
+     "direct_upload_status": "attached"
+    },
+    "final_artifact": {
+     "status": "not_applicable",
+     "filename": null,
+     "size_bytes": null,
+     "artifact_type": null,
+     "source_session_id": null,
+     "generated_at": null,
+     "history_count": 0
+    },
+    "lut": {
+     "status": "not_applicable",
+     "kind": null,
+     "name": null,
+     "preset_relative_path": null,
+     "filename": null,
+     "size_bytes": null,
+     "metadata": {}
+    }
+   }
+  }
+ ],
+ "lut_library": [
+  "a.npy",
+  "a.json",
+  "Bambu/b.npz",
+  "Custom/mine.npy",
+  "My Custom LUTs/c.msgpack",
+  "Sub/CaSe.JSON",
+  "Cloud/cloud.npy",
+  "notes.txt",
+  "Custom x.npy"
+ ],
+ "lut_display": {
+  "Bambu - B": "Bambu/b.npz",
+  "Cloud LUT": "Cloud/cloud.npy",
+  "text": "notes.txt",
+  "Mine": "Custom/mine.npy"
+ },
+ "luts": [
+  {
+   "context": {
+    "lut_name": "a"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "a",
+    "preset_relative_path": "lut-preset/a.npy",
+    "filename": "lut.npy",
+    "size_bytes": 5,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": "a.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_name": " Bambu - B "
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "Bambu - B",
+    "preset_relative_path": "lut-preset/Bambu/b.npz",
+    "filename": "lut.npz",
+    "size_bytes": 11,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npz": "Bambu/b.npz"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "case"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "case",
+    "preset_relative_path": "lut-preset/Sub/CaSe.JSON",
+    "filename": "lut.json",
+    "size_bytes": 13,
+    "metadata": {}
+   },
+   "files": {
+    "lut.json": "Sub/CaSe.JSON"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "missing"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "missing",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "Mine"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "custom",
+    "name": "Mine",
+    "preset_relative_path": null,
+    "filename": "lut.npy",
+    "size_bytes": 15,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": "Custom/mine.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "c"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "custom",
+    "name": "c",
+    "preset_relative_path": null,
+    "filename": "lut.msgpack",
+    "size_bytes": 24,
+    "metadata": {}
+   },
+   "files": {
+    "lut.msgpack": "My Custom LUTs/c.msgpack"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "Cloud LUT"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "Cloud LUT",
+    "preset_relative_path": "lut-preset/Cloud/cloud.npy",
+    "filename": "lut.npy",
+    "size_bytes": 15,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": "Cloud/cloud.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "text"
+   },
+   "result": {
+    "status": "unavailable",
+    "kind": null,
+    "name": "text",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "Custom x"
+   },
+   "result": {
+    "status": "attached",
+    "kind": "custom",
+    "name": "Custom x",
+    "preset_relative_path": null,
+    "filename": "lut.npy",
+    "size_bytes": 12,
+    "metadata": {}
+   },
+   "files": {
+    "lut.npy": "Custom x.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_name": "../a"
+   },
+   "result": {
+    "status": "failed",
+    "kind": null,
+    "name": "../a",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "error_type": "InvalidLutName",
+    "error_message": "LUT could not be saved."
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "a\\b"
+   },
+   "result": {
+    "status": "failed",
+    "kind": null,
+    "name": "a\\b",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "error_type": "InvalidLutName",
+    "error_message": "LUT could not be saved."
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": ".."
+   },
+   "result": {
+    "status": "failed",
+    "kind": null,
+    "name": "..",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "error_type": "InvalidLutName",
+    "error_message": "LUT could not be saved."
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "c:.."
+   },
+   "result": {
+    "status": "failed",
+    "kind": null,
+    "name": "c:..",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "error_type": "InvalidLutName",
+    "error_message": "LUT could not be saved."
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "  "
+   },
+   "result": {
+    "status": "not_applicable",
+    "kind": null,
+    "name": null,
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  },
+  {
+   "context": {
+    "lut_name": "a",
+    "lut_names": [
+     "a",
+     "Mine",
+     " ",
+     5,
+     "missing"
+    ]
+   },
+   "result": {
+    "status": "partial",
+    "kind": "multiple",
+    "name": "a",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "names": [
+     "a",
+     "Mine",
+     "missing"
+    ],
+    "items": [
+     {
+      "status": "attached",
+      "kind": "preset",
+      "name": "a",
+      "preset_relative_path": "lut-preset/a.npy",
+      "filename": "lut_1.npy",
+      "size_bytes": 5,
+      "metadata": {}
+     },
+     {
+      "status": "attached",
+      "kind": "custom",
+      "name": "Mine",
+      "preset_relative_path": null,
+      "filename": "lut_2.npy",
+      "size_bytes": 15,
+      "metadata": {}
+     },
+     {
+      "status": "unavailable",
+      "kind": null,
+      "name": "missing",
+      "preset_relative_path": null,
+      "filename": null,
+      "size_bytes": null,
+      "metadata": {}
+     }
+    ],
+    "error_type": "PartialLutCollection",
+    "error_message": "One or more LUTs could not be saved."
+   },
+   "files": {
+    "lut_1.npy": "a.npy",
+    "lut_2.npy": "Custom/mine.npy"
+   }
+  },
+  {
+   "context": {
+    "lut_names": [
+     "a",
+     "Cloud LUT"
+    ],
+    "source_lut_names": [
+     "a",
+     "c"
+    ]
+   },
+   "result": {
+    "status": "attached",
+    "kind": "multiple",
+    "name": "a",
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {},
+    "names": [
+     "a",
+     "Cloud LUT",
+     "c"
+    ],
+    "items": [
+     {
+      "status": "attached",
+      "kind": "preset",
+      "name": "a",
+      "preset_relative_path": "lut-preset/a.npy",
+      "filename": "lut_1.npy",
+      "size_bytes": 5,
+      "metadata": {}
+     },
+     {
+      "status": "attached",
+      "kind": "preset",
+      "name": "Cloud LUT",
+      "preset_relative_path": "lut-preset/Cloud/cloud.npy",
+      "filename": "lut_2.npy",
+      "size_bytes": 15,
+      "metadata": {}
+     },
+     {
+      "status": "attached",
+      "kind": "custom",
+      "name": "c",
+      "preset_relative_path": null,
+      "filename": "lut_3.msgpack",
+      "size_bytes": 24,
+      "metadata": {}
+     }
+    ]
+   },
+   "files": {
+    "lut_1.npy": "a.npy",
+    "lut_2.npy": "Cloud/cloud.npy",
+    "lut_3.msgpack": "My Custom LUTs/c.msgpack"
+   }
+  },
+  {
+   "context": {
+    "source_version": "material",
+    "lut_name": "a",
+    "lut_names": [
+     "Mine"
+    ],
+    "source_lut_names": [
+     "case"
+    ]
+   },
+   "result": {
+    "status": "attached",
+    "kind": "preset",
+    "name": "case",
+    "preset_relative_path": "lut-preset/Sub/CaSe.JSON",
+    "filename": "lut.json",
+    "size_bytes": 13,
+    "metadata": {}
+   },
+   "files": {
+    "lut.json": "Sub/CaSe.JSON"
+   }
+  },
+  {
+   "context": {
+    "source_version": "native",
+    "lut_name": "a"
+   },
+   "result": {
+    "status": "not_applicable",
+    "kind": null,
+    "name": null,
+    "preset_relative_path": null,
+    "filename": null,
+    "size_bytes": null,
+    "metadata": {}
+   },
+   "files": {}
+  }
+ ],
+ "manifest_files": {
+  "original.png": "original",
+  "final.3mf": "final",
+  "lut.npy": "lut"
+ },
+ "manifests": [
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": true,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": null,\n  \"attachments\": null\n}",
+   "complete": true,
+   "after": "{\n  \"context\": null,\n  \"attachments\": {}\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": 1,\n    \"final_artifact\": null,\n    \"lut\": []\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"../original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": \"../original.png\",\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"AttachmentFileMissing\",\n      \"error_message\": \"Original image is missing from the ticket directory.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"a\\\\original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": \"a\\\\original.png\",\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"AttachmentFileMissing\",\n      \"error_message\": \"Original image is missing from the ticket directory.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"c:original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": \"c:original.png\",\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"AttachmentFileMissing\",\n      \"error_message\": \"Original image is missing from the ticket directory.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \".\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": \".\",\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"AttachmentFileMissing\",\n      \"error_message\": \"Original image is missing from the ticket directory.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": null,\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"AttachmentFileMissing\",\n      \"error_message\": \"Original image is missing from the ticket directory.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"missing.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": \"missing.png\",\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"AttachmentFileMissing\",\n      \"error_message\": \"Original image is missing from the ticket directory.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 9,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": -1,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": true,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8.0,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"mime_type\": \"image/png\",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/jpeg\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"mime_type\": \"image/jpeg\",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"zip\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"artifact_type\": \"zip\",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \" \"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"artifact_type\": \" \",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"artifact_type\": \"3mf\",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": null,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"failed\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"artifact_type\": \"3mf\",\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"multiple\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"multiple\",\n      \"name\": \"a\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"custom\",\n      \"name\": \"\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": null,\n      \"size_bytes\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"unavailable\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"unavailable\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/a.npy\"\n    }\n  }\n}",
+   "complete": true,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/a.npy\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 4,\n      \"preset_relative_path\": \"lut-preset/a.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"lut-preset/a.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/a.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"lut-preset/a.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": null,\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/a.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": null,\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"lut-preset/a.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/../a.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"lut-preset/../a.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"/lut-preset/a.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"/lut-preset/a.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset\\\\a.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"lut-preset\\\\a.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"other/a.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"other/a.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"lut-preset\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/./a.npy\"\n    }\n  }\n}",
+   "complete": true,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/./a.npy\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/none.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"lut-preset/none.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"lut-preset/notes.txt\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"lut-preset/notes.txt\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": \"c:/lut-preset/a.npy\"\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": \"c:/lut-preset/a.npy\",\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 5,\n      \"preset_relative_path\": 5\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": null,\n      \"preset_relative_path\": 5,\n      \"filename\": null,\n      \"error_type\": \"InvalidAttachmentManifest\",\n      \"error_message\": \"Attachment manifest is invalid.\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 15,\n      \"preset_relative_path\": \"lut-preset/Cloud/cloud.npy\"\n    }\n  }\n}",
+   "complete": true,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"preset_reference_only\",\n      \"kind\": \"preset\",\n      \"name\": \"a\",\n      \"size_bytes\": 15,\n      \"preset_relative_path\": \"lut-preset/Cloud/cloud.npy\"\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3,\n      \"items\": [\n        {\n          \"status\": \"attached\",\n          \"kind\": \"custom\",\n          \"name\": \"a\",\n          \"filename\": \"lut.npy\",\n          \"size_bytes\": 3\n        },\n        5\n      ]\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3,\n      \"items\": [\n        {\n          \"status\": \"attached\",\n          \"kind\": \"custom\",\n          \"name\": \"a\",\n          \"filename\": \"lut.npy\",\n          \"size_bytes\": 3\n        },\n        5\n      ]\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3,\n      \"items\": [\n        {\n          \"status\": \"attached\",\n          \"kind\": \"custom\",\n          \"name\": \"a\",\n          \"filename\": \"lut.npy\",\n          \"size_bytes\": 3\n        },\n        {\n          \"status\": \"preset_reference_only\",\n          \"kind\": \"preset\",\n          \"name\": \"a\",\n          \"size_bytes\": 5,\n          \"preset_relative_path\": \"lut-preset/a.npy\"\n        }\n      ]\n    }\n  }\n}",
+   "complete": true,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3,\n      \"items\": [\n        {\n          \"status\": \"attached\",\n          \"kind\": \"custom\",\n          \"name\": \"a\",\n          \"filename\": \"lut.npy\",\n          \"size_bytes\": 3\n        },\n        {\n          \"status\": \"preset_reference_only\",\n          \"kind\": \"preset\",\n          \"name\": \"a\",\n          \"size_bytes\": 5,\n          \"preset_relative_path\": \"lut-preset/a.npy\"\n        }\n      ]\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3,\n      \"items\": []\n    }\n  }\n}",
+   "complete": true,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"converter\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"attached\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3,\n      \"items\": []\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"extractor\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": true,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"extractor\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    }\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  },
+  {
+   "payload": "{\n  \"context\": {\n    \"active_tab\": \"extractor\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    },\n    \"source_lut_names\": [\n      \"a\"\n    ]\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}",
+   "complete": false,
+   "after": "{\n  \"context\": {\n    \"active_tab\": \"extractor\",\n    \"lut_name\": \"a\",\n    \"active_original_image_ref\": {\n      \"session_id\": \"s\"\n    },\n    \"active_final_artifact_ref\": {\n      \"download_url\": \"/x\"\n    },\n    \"source_lut_names\": [\n      \"a\"\n    ]\n  },\n  \"attachments\": {\n    \"original_image\": {\n      \"status\": \"attached\",\n      \"filename\": \"original.png\",\n      \"size_bytes\": 8,\n      \"mime_type\": \"image/png\"\n    },\n    \"final_artifact\": {\n      \"status\": \"attached\",\n      \"filename\": \"final.3mf\",\n      \"size_bytes\": 5,\n      \"artifact_type\": \"3mf\"\n    },\n    \"lut\": {\n      \"status\": \"failed\",\n      \"kind\": \"custom\",\n      \"name\": \"a\",\n      \"filename\": \"lut.npy\",\n      \"size_bytes\": 3\n    }\n  }\n}"
+  }
+ ],
+ "material_files": [
+  "A/material.json",
+  "A/_solver_cache/x.npz",
+  "Brand/B/material.json",
+  "Brand/B/图.png",
+  "Brand/C/c.txt"
+ ],
+ "materials": [
+  {
+   "selected": [],
+   "status": "not_applicable",
+   "included": [],
+   "count": 0,
+   "names": []
+  },
+  {
+   "selected": [
+    "A"
+   ],
+   "status": "attached",
+   "included": [
+    "A"
+   ],
+   "count": 2,
+   "names": [
+    "A/_solver_cache/x.npz",
+    "A/material.json"
+   ]
+  },
+  {
+   "selected": [
+    "Brand/B",
+    "A"
+   ],
+   "status": "attached",
+   "included": [
+    "Brand/B",
+    "A"
+   ],
+   "count": 4,
+   "names": [
+    "A/_solver_cache/x.npz",
+    "A/material.json",
+    "Brand/B/material.json",
+    "Brand/B/图.png"
+   ]
+  },
+  {
+   "selected": [
+    "Brand",
+    "missing"
+   ],
+   "status": "attached",
+   "included": [
+    "Brand"
+   ],
+   "count": 3,
+   "names": [
+    "Brand/B/material.json",
+    "Brand/B/图.png",
+    "Brand/C/c.txt"
+   ]
+  },
+  {
+   "selected": [
+    "missing"
+   ],
+   "status": "not_applicable",
+   "included": [],
+   "count": 0,
+   "names": []
+  },
+  {
+   "selected": [
+    "",
+    " ",
+    "/A",
+    "../A",
+    "A/.."
+   ],
+   "status": "not_applicable",
+   "included": [],
+   "count": 0,
+   "names": []
+  },
+  {
+   "selected": [
+    "A/"
+   ],
+   "status": "attached",
+   "included": [
+    "A/"
+   ],
+   "count": 2,
+   "names": [
+    "A/_solver_cache/x.npz",
+    "A/material.json"
+   ]
+  },
+  {
+   "selected": [
+    "./Brand/./C"
+   ],
+   "status": "attached",
+   "included": [
+    "./Brand/./C"
+   ],
+   "count": 1,
+   "names": [
+    "Brand/C/c.txt"
+   ]
+  },
+  {
+   "selected": [
+    "."
+   ],
+   "status": "attached",
+   "included": [
+    "."
+   ],
+   "count": 5,
+   "names": [
+    "A/_solver_cache/x.npz",
+    "A/material.json",
+    "Brand/B/material.json",
+    "Brand/B/图.png",
+    "Brand/C/c.txt"
+   ]
+  },
+  {
+   "selected": [
+    "a\\b"
+   ],
+   "status": "not_applicable",
+   "included": [],
+   "count": 0,
+   "names": []
+  },
+  {
+   "selected": [
+    "A",
+    "A/_solver_cache"
+   ],
+   "status": "attached",
+   "included": [
+    "A",
+    "A/_solver_cache"
+   ],
+   "count": 3,
+   "names": [
+    "A/_solver_cache/x.npz",
+    "A/_solver_cache/x.npz",
+    "A/material.json"
+   ]
+  }
+ ],
+ "materials_timeout": {
+  "status": "packaging_timeout",
+  "exists": false
+ }
+}

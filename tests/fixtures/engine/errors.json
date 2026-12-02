@@ -166,6 +166,14 @@
     "NameError"
    ]
   },
+  "SystemError": {
+   "name": "SystemError",
+   "bases": []
+  },
+  "UserWarning": {
+   "name": "UserWarning",
+   "bases": []
+  },
   "ParseError": {
    "name": "ParseError",
    "bases": [
@@ -209,6 +217,12 @@
   "_lzma.LZMAError": {
    "name": "LZMAError",
    "bases": []
+  },
+  "gzip.BadGzipFile": {
+   "name": "BadGzipFile",
+   "bases": [
+    "OSError"
+   ]
   }
  },
  "messages": [

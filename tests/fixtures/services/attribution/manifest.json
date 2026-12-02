@@ -1,0 +1,15 @@
+{
+ "generator": "gen_resource_attribution.py",
+ "source": "Made by this script with the original Lumina Studio code @ ec3df716",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "attribution.json": {
+   "bytes": 166041,
+   "sha256": "bd0fdbdce43b54cf23de899b8c0f6fc965843a33068253201422941cdc5282a4"
+  },
+  "python_dict.json": {
+   "bytes": 9582,
+   "sha256": "d74706794b8416ceee3d02f8f349d13ca9cda64efce8653f99a11f2ad056cf37"
+  }
+ }
+}

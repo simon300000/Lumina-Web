@@ -9,6 +9,7 @@
  * `submit(…, { transfer })` and return `transferResult(value)`.
  */
 import { e2eTasks } from "./e2e_tasks";
+import { ResourceLoadError } from "./site_files";
 
 export interface TaskContext {
   /** How many threads this task may use in total, including its own: WASM pthreads plus this Worker. */
@@ -16,14 +17,25 @@ export interface TaskContext {
   /** Throws `TaskCancelled` after a cancellation. Same as `checkTaskCancelled()`. */
   checkCancelled(): void;
   /**
+   * Estimate of the memory that this task can still use, without the arrays it has registered. Only use it
+   * to choose the number of Workers, never to refuse a task. Undefined if the size is unknown.
+   */
+  readonly availableBytes?: number;
+  /**
+   * Register a large array with its size before it is created, and with the negative size after it is
+   * released. Helper Workers add to the same task. Whatever is left is dropped when the task ends.
+   */
+  readonly reserve?: (bytes: number) => void;
+  /**
    * Run a task for each payload, using up to `threads` helper Workers, like `ThreadPoolExecutor.map`.
    * Results are in input order. With one thread, the tasks run here one by one.
-   * A task function that calls `map` needs an explicit return type.
+   * `maxWorkers` can lower that number. A task function that calls `map` needs an explicit return type.
    */
   map<K extends TaskName>(
     name: K,
     payloads: readonly TaskPayload<K>[],
     transfer?: (payload: TaskPayload<K>) => Transferable[],
+    maxWorkers?: number,
   ): Promise<TaskResult<K>[]>;
 }
 
@@ -33,8 +45,14 @@ export interface TaskContext {
  *   "vectorizer.run": async () => (await import("../api/workers/vectorizer_worker")).workerVectorize,
  */
 export const TASKS = {
+  "feedback.archive": async () => (await import("../api/workers/feedback_worker")).writeArchive,
+  "feedback.hash": async () => (await import("../api/workers/feedback_worker")).hashFiles,
+  "feedback.proof_of_work": async () => (await import("../api/workers/feedback_worker")).solveProofOfWork,
   ...e2eTasks,
   "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
+  "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
+  "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,
+  "system.prepare_browser_preview": async () => (await import("../api/workers/system_images")).prepareBrowserPreview,
 };
 
 type Tasks = typeof TASKS;
@@ -85,5 +103,11 @@ export function resultTransferList(value: unknown): Transferable[] {
 export async function loadTask(name: string): Promise<(payload: unknown, context: TaskContext) => unknown> {
   const loader = (TASKS as Record<string, (() => Promise<unknown>) | undefined>)[name];
   if (!loader) throw new Error(`Unknown task: ${name}`);
-  return (await loader()) as (payload: unknown, context: TaskContext) => unknown;
+  try {
+    return (await loader()) as (payload: unknown, context: TaskContext) => unknown;
+  } catch (error) {
+    // The code of the task is part of the site. Its own errors happen when it runs, not here.
+    if (error instanceof TypeError) throw new ResourceLoadError(`task ${name}`, { cause: error });
+    throw error;
+  }
 }

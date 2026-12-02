@@ -1,0 +1,60 @@
+{
+ "note": "Failures of the Web version. This record is not changed when they are fixed. Both images were added (2ed5d6bf, reference data in 2ee4c9cc) after the first comparison with the Web version, so they are not part of a standard from before it.",
+ "builds": {
+  "743989cc": {
+   "wasm_sha256": "246ab53d073e4ef23f7a4170009a09cee7335a2aaa3985e15e262f571d7e7535",
+   "source": "built from a clean clone of the commit"
+  },
+  "309acadc": {
+   "wasm_sha256": "6efe7c7992454cc066f1438fb68bf833c8fcfabeefe97b1b6d9992478e45abfd",
+   "source": "built from a clean clone of the commit"
+  },
+  "old module": {
+   "wasm_sha256": "5c547ce7863117757bef1b420d55bd22338dfb3a60eae4b77486a7ee055c56f2",
+   "source": "not rebuilt from a fixed commit: only for diagnosis. The failures were first found with it."
+  }
+ },
+ "first_different_step": "cv::magnitude in the edge map (up to 3 ulp). With the wheel's inputs, Sobel and Lab are the same. The wheel uses Carotene for cv::magnitude.",
+ "cases": {
+  "checker1-512": {
+   "image_sha256": "960e73da77db9f21a9eeaff6ac0d9fbe94637900d84876661ea04437af6a0043",
+   "params": {
+    "num_colors": 3,
+    "smoothing_spatial": 0,
+    "min_region_area": 0,
+    "max_merge_color_dist": 0,
+    "max_working_pixels": 100000000
+   },
+   "web_in_all_three_builds": {
+    "svg_sha256": "66cfdc907293d3416274586b37ddc3162ba2503152f2d911e645ead21c1fb347",
+    "svg_bytes": 3918110,
+    "num_shapes": 1314
+   },
+   "wheel": {
+    "svg_sha256": "fd38e9be511b4d2cd54580b7a5e3dd4b2a2c8ee3e721626b1bd86a832784d827",
+    "svg_bytes": 3968676,
+    "num_shapes": 1340
+   }
+  },
+  "holes-512": {
+   "image_sha256": "089dc4985d4587b5ed539cfc9e9929511e71389e8e6f4c9268da0846521777d0",
+   "params": {
+    "num_colors": 3,
+    "smoothing_spatial": 0,
+    "min_region_area": 0,
+    "max_merge_color_dist": 0,
+    "max_working_pixels": 100000000
+   },
+   "web_in_all_three_builds": {
+    "svg_sha256": "845a61465b173a2d446a45fbd0996bd1ea8f314c2171bb5d955eea5377ebe7b5",
+    "svg_bytes": 3114485,
+    "num_shapes": 3839
+   },
+   "wheel": {
+    "svg_sha256": "a60d017fcc3250e7bb4a2a15416e7c7c5b219b92feb48fd2393d5ac9b379849e",
+    "svg_bytes": 3106605,
+    "num_shapes": 3831
+   }
+  }
+ }
+}

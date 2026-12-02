@@ -291,7 +291,9 @@ export function pyJsonLoads(text: string, options: LoadsOptions = {}): JsonValue
 export interface DumpsOptions {
   /** Python `ensure_ascii`; defaults to true like Python. */
   ensureAscii?: boolean;
-  /** Python `separators`; defaults to `(", ", ": ")`. */
+  /** Python `indent`, only as a number or null (the default). Numbers below 1 only add line breaks. */
+  indent?: number | null;
+  /** Python `separators`; defaults to `(", ", ": ")`, or `(",", ": ")` with an indent. */
   separators?: readonly [item: string, key: string];
   /** Python `sort_keys` (code-point order). */
   sortKeys?: boolean;
@@ -337,8 +339,16 @@ export function compareCodePoints(left: string, right: string): number {
 /** `undefined` object members are skipped; everything else follows `json.dumps`. */
 export function pyJsonDumps(value: unknown, options: DumpsOptions = {}): string {
   const ensureAscii = options.ensureAscii ?? true;
-  const [itemSeparator, keySeparator] = options.separators ?? [", ", ": "];
+  const indent = options.indent ?? null;
+  const [itemSeparator, keySeparator] = options.separators ?? [indent === null ? ", " : ",", ": "];
   const allowNan = options.allowNan ?? true;
+
+  /** Put the items of an array or object between its brackets. `level` is that of the items. */
+  const join = (open: string, items: string[], close: string, level: number): string => {
+    if (indent === null || items.length === 0) return open + items.join(itemSeparator) + close;
+    const line = (depth: number) => `\n${" ".repeat(Math.max(indent, 0) * depth)}`;
+    return open + line(level) + items.join(itemSeparator + line(level)) + line(level - 1) + close;
+  };
 
   const dumpFloat = (number: number): string => {
     if (Number.isFinite(number)) return floatRepr(number);
@@ -348,7 +358,7 @@ export function pyJsonDumps(value: unknown, options: DumpsOptions = {}): string 
     return Number.isNaN(number) ? "NaN" : number > 0 ? "Infinity" : "-Infinity";
   };
 
-  const dump = (item: unknown): string => {
+  const dump = (item: unknown, level: number): string => {
     if (item === null) return "null";
     switch (typeof item) {
       case "boolean":
@@ -366,7 +376,7 @@ export function pyJsonDumps(value: unknown, options: DumpsOptions = {}): string 
         throw new PyTypeError(`Object of type ${typeof item} is not JSON serializable`);
     }
     if (item instanceof PyFloat) return dumpFloat(item.value);
-    if (Array.isArray(item)) return `[${item.map(dump).join(itemSeparator)}]`;
+    if (Array.isArray(item)) return join("[", item.map((entry) => dump(entry, level + 1)), "]", level + 1);
     let entries: [string, unknown][];
     if (item instanceof Map) entries = [...item.entries()].map(([key, entry]) => [String(key), entry]);
     else {
@@ -378,8 +388,8 @@ export function pyJsonDumps(value: unknown, options: DumpsOptions = {}): string 
     }
     entries = entries.filter(([, entry]) => entry !== undefined);
     if (options.sortKeys) entries.sort(([left], [right]) => compareCodePoints(left, right));
-    return `{${entries.map(([key, entry]) =>
-      dumpString(key, ensureAscii) + keySeparator + dump(entry)).join(itemSeparator)}}`;
+    const items = entries.map(([key, entry]) => dumpString(key, ensureAscii) + keySeparator + dump(entry, level + 1));
+    return join("{", items, "}", level + 1);
   };
-  return dump(value);
+  return dump(value, 0);
 }

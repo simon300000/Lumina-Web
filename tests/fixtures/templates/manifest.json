@@ -1,0 +1,103 @@
+{
+ "generator": "gen_templates.py",
+ "source": "upstream core/custom_3mf_templates.py @ ec3df716 with faked FatCat bindings; two real projects copied from upstream tests/fixtures/fatcat",
+ "license": "AGPL-3.0-only (upstream test fixtures and generated reference data)",
+ "files": {
+  "template_cases.json": {
+   "bytes": 156820,
+   "sha256": "b6107cc6bb620686870633c3fad6e89dc9ad5cc7c214a23bade31993c1f55972"
+  },
+  "zips/bad-json.3mf": {
+   "bytes": 702,
+   "sha256": "d4884a929861573c6882470705c584bc27d62c0e105febf844bbf7ff103705ca"
+  },
+  "zips/bad-utf8-sidecar.3mf": {
+   "bytes": 865,
+   "sha256": "beccc0396b43b1ef571119f7dcfe4bd8e3b8de5f04721aaa863c334915b70f40"
+  },
+  "zips/bad-utf8.3mf": {
+   "bytes": 704,
+   "sha256": "f7639f0d737ef576ce595348958082025d27544fa7747bb9e6b3b2dceb4fcdfb"
+  },
+  "zips/bambu-a1mini-02-smooth-native-sliced.3mf": {
+   "bytes": 178136,
+   "sha256": "3ce25dfff976e0c496cb5ffc855a59583bae54d72b8d0041029256e81ec0cee4"
+  },
+  "zips/bambu-map-manual.3mf": {
+   "bytes": 779,
+   "sha256": "91fa46461a160ee9407f2b971ad349879ce6c708292e2ca9b19e6c0d721d4d30"
+  },
+  "zips/bambu-map.3mf": {
+   "bytes": 787,
+   "sha256": "ee2913a8d54503224e62810c537baed31daf1c008e2b4d19468a917da70a7af0"
+  },
+  "zips/bambu-p1s-02-user-tuned-native-template.3mf": {
+   "bytes": 30361,
+   "sha256": "655cee794e835147904d51029214f859c053f684cbbd061cefdfb764a6686be5"
+  },
+  "zips/bom-json.3mf": {
+   "bytes": 706,
+   "sha256": "4fc49bddd1994a7d6dd14d36b95081e467be58d6913107f952f5f676ef65f8a8"
+  },
+  "zips/dir-entries.3mf": {
+   "bytes": 1057,
+   "sha256": "096299cb38e56e38d58463785ca849c5c1b514564e4ee3e0392633df196cd970"
+  },
+  "zips/duplicate-members.3mf": {
+   "bytes": 956,
+   "sha256": "f638f2b54c9ecb6a308266ab13dec299fb9bad9191e671406b6950da97aa33cf"
+  },
+  "zips/empty.3mf": {
+   "bytes": 22,
+   "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "zips/geometry-only.3mf": {
+   "bytes": 143,
+   "sha256": "43f93ae2ee22488e244addd3d3a653c2c8eba7899fa74194e86ab80f89533c40"
+  },
+  "zips/invalid-project.3mf": {
+   "bytes": 718,
+   "sha256": "fe098afe51d688756da95dafacb72bff615909c3fe570a6100798b1eb612341a"
+  },
+  "zips/invalid-source.3mf": {
+   "bytes": 886,
+   "sha256": "9e641f9c008e1d27f93402d4e0963e1e7a112454e4ce0bc1f666dd05eaf6f60c"
+  },
+  "zips/no-filaments.3mf": {
+   "bytes": 723,
+   "sha256": "b76d492b5b02ae28d45dbfdffda88ceb635bd37a267fc38ba5cb2c130aa28854"
+  },
+  "zips/no-optional.3mf": {
+   "bytes": 600,
+   "sha256": "511e95ac1d50c9a79257b83d07fc83e7e953ac893724f970d2e87656019f3f40"
+  },
+  "zips/not-a-zip.bin": {
+   "bytes": 29,
+   "sha256": "c494600b85c1a8f697d10d967d1681c87c29f62858d8f9e4fa74c9ec585bc35e"
+  },
+  "zips/orca-as-bambu-paths.3mf": {
+   "bytes": 882,
+   "sha256": "108bb2f9ac58bedc8a96c31f3a9e6a8afd38152c8e34926d8c329743684e8a94"
+  },
+  "zips/orca.3mf": {
+   "bytes": 908,
+   "sha256": "8b09c92b28e2e6530490b2cee4fce94d9d7eb89ce41bd66f85109c6d5d69e2d1"
+  },
+  "zips/project.3mf": {
+   "bytes": 877,
+   "sha256": "7331070cc26d94b87272f8c3105ed33429acf9cac6746e3859db505655ed42d2"
+  },
+  "zips/stored.3mf": {
+   "bytes": 938,
+   "sha256": "a7b47ef8c8ba0c98549a10a665935669a7acbfcc66e70f830c581eef9722dd95"
+  },
+  "zips/truncated.3mf": {
+   "bytes": 847,
+   "sha256": "9ce7a324ea7523b830fd08e441eb58ebdc5d7c26da85e65222797d02e1caa170"
+  },
+  "zips/unknown-source.3mf": {
+   "bytes": 880,
+   "sha256": "49ef53500fd5158621be0cd2efbb9674465bcdf10aec99cfc78ddf6e54c7d4d9"
+  }
+ }
+}

@@ -1,0 +1,692 @@
+{
+ "edges": [
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "ec26f79bcbe174af270f721541f6b0c4e1454778733e024cea1147c11038ece7",
+    "array": "ec26f79bcbe174af"
+   },
+   "planes": 2,
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "ec26f79bcbe174af270f721541f6b0c4e1454778733e024cea1147c11038ece7",
+    "array": "ec26f79bcbe174af"
+   }
+  },
+  {
+   "edges": {
+    "dtype": "float64",
+    "shape": [
+     3
+    ],
+    "sha256": "d4240a645bffbea3d2942ae83d26ca9fe546a78db363ff8d6530d3fea36680e3",
+    "array": "d4240a645bffbea3"
+   },
+   "planes": 2,
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "ff92f9676d24e6e52df6dd1ca3b08a9b896ce0585f90ae4b13de42f14ddfe65f",
+    "array": "ff92f9676d24e6e5"
+   }
+  },
+  {
+   "edges": {
+    "dtype": "uint8",
+    "shape": [
+     3
+    ],
+    "sha256": "63fe21b44a48842c36c0e28429d212fbf571f315d5a4b2476959a153a6f34ac7",
+    "array": "63fe21b44a48842c"
+   },
+   "planes": 2,
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "f0250443795c76b0099df9e8d444a79d59f7dccd6feda7e9b11a9a5021788d71",
+    "array": "f0250443795c76b0"
+   }
+  },
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "95d7fea91a550d5de2248a625db4c92ccb27aa6c3237fe02011c3e5e1011243b",
+    "array": "95d7fea91a550d5d"
+   },
+   "planes": 2,
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "95d7fea91a550d5de2248a625db4c92ccb27aa6c3237fe02011c3e5e1011243b",
+    "array": "95d7fea91a550d5d"
+   }
+  },
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     2
+    ],
+    "sha256": "bde9c77f494652ddf89a6fd71e4366bf35c0b585f79614e1947b30fe9476ce1d",
+    "array": "bde9c77f494652dd"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "uint64",
+    "shape": [
+     2
+    ],
+    "sha256": "1e3eaad78f6a0bb1934a2056f0ee421f29c89f0fbcf602fb14c61646a8bea97f",
+    "array": "1e3eaad78f6a0bb1"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "f9a42160cde63cfd71b444330b07971126615f708c0b5856d642b82f10d3f23c",
+    "array": "f9a42160cde63cfd"
+   },
+   "planes": 2,
+   "error": "ValueError",
+   "message": "Z edges must start at zero and strictly increase."
+  },
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "fc4350d98eba3fcd70b4c424611a5c6ef976f22006c196ed058ed7f5967a7184",
+    "array": "fc4350d98eba3fcd"
+   },
+   "planes": 2,
+   "error": "ValueError",
+   "message": "Z edges must start at zero and strictly increase."
+  },
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     2
+    ],
+    "sha256": "14d8a71157492ff037072b3ae7a0c1f9e39f6e422360ae1652433793513a30ae",
+    "array": "14d8a71157492ff0"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must start at zero and strictly increase."
+  },
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     2
+    ],
+    "sha256": "e1f741f48bad3331933981c3b9a146981e945e8ddc9330d30a5d690f777f16ae",
+    "array": "e1f741f48bad3331"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "float64",
+    "shape": [
+     2
+    ],
+    "sha256": "3231c1e6561143d66129fb189c62c5d55a3936ea383436575ebdd410ce85d8e8",
+    "array": "3231c1e6561143d6"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "float64",
+    "shape": [
+     2
+    ],
+    "sha256": "2c5fc1a582127206e49991fb6da02d28c08107610eac4c224d3261dec1303830",
+    "array": "2c5fc1a582127206"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "float64",
+    "shape": [
+     2
+    ],
+    "sha256": "daa510a665e34e098c66739d350e949ad7544c3d267a7ad14c10bf5304db346e",
+    "array": "daa510a665e34e09"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     3
+    ],
+    "sha256": "f0250443795c76b0099df9e8d444a79d59f7dccd6feda7e9b11a9a5021788d71",
+    "array": "f0250443795c76b0"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     1
+    ],
+    "sha256": "d07aaa7e4d54c3622d4fab674c2eeacc2f5d463c2c9f3ac7f873f220b1ed61f0",
+    "array": "d07aaa7e4d54c362"
+   },
+   "planes": 0,
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     1
+    ],
+    "sha256": "d07aaa7e4d54c3622d4fab674c2eeacc2f5d463c2c9f3ac7f873f220b1ed61f0",
+    "array": "d07aaa7e4d54c362"
+   }
+  },
+  {
+   "edges": {
+    "dtype": "float64",
+    "shape": [
+     0
+    ],
+    "sha256": "9659ee371813a0094409699d1e4a3889ca2a9b6991ed5c91400f40330f4bc72c",
+    "array": "9659ee371813a009"
+   },
+   "planes": 0,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "bool",
+    "shape": [
+     2
+    ],
+    "sha256": "86e9e2173a90a95055c0fb948f61d28277fa4b7edfe2f545d685f98ca9928a31",
+    "array": "86e9e2173a90a950"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must contain one finite integer boundary per label plane plus one."
+  },
+  {
+   "edges": {
+    "dtype": "float64",
+    "shape": [
+     2
+    ],
+    "sha256": "9101065aeb122d97f6a38157205b37f51732791b11cdb6e2e80b66100f14ee58",
+    "array": "9101065aeb122d97"
+   },
+   "planes": 1,
+   "error": "ValueError",
+   "message": "Z edges must start at zero and strictly increase."
+  },
+  {
+   "edges": {
+    "dtype": "float64",
+    "shape": [
+     2
+    ],
+    "sha256": "23f619840ce0e27e711eedf8e07b0bc5a6321de82f4e8b9a07b3eca0b5c3d81d",
+    "array": "23f619840ce0e27e"
+   },
+   "planes": 1,
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     2
+    ],
+    "sha256": "a697a165ad72f5613e146ca207d66c30d2aa64caf3fe2e20a4940a31904d6194",
+    "array": "a697a165ad72f561"
+   }
+  },
+  {
+   "edges": {
+    "dtype": "float32",
+    "shape": [
+     2
+    ],
+    "sha256": "c1c6c3dd9502d5c6c031250eae2de094dd7108b039c27ab27bef085e12edc463",
+    "array": "c1c6c3dd9502d5c6"
+   },
+   "planes": 1,
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     2
+    ],
+    "sha256": "a697a165ad72f5613e146ca207d66c30d2aa64caf3fe2e20a4940a31904d6194",
+    "array": "a697a165ad72f561"
+   }
+  }
+ ],
+ "doubled": [
+  {
+   "positions": {
+    "dtype": "int64",
+    "shape": [
+     11
+    ],
+    "sha256": "0b495b9a0f32bfc3dbecb676268530ecd55b427ca1e82dd42908c0590de50ad1",
+    "array": "0b495b9a0f32bfc3"
+   },
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "0ff944e8a6e79e36667c734b1e8b96a4211c11037d629f0fc3af4c45e563bd46",
+    "array": "0ff944e8a6e79e36"
+   },
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     11
+    ],
+    "sha256": "80302e882ca62e690986e2ef903b9bdb4d1f866bf7b8d50ca42c418256359d6a",
+    "array": "80302e882ca62e69"
+   }
+  },
+  {
+   "positions": {
+    "dtype": "int64",
+    "shape": [
+     1
+    ],
+    "sha256": "0a5092bb1382791e9abe784d493f3f137816c2954e4f6a2efd8af58cc345a37e",
+    "array": "0a5092bb1382791e"
+   },
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "0ff944e8a6e79e36667c734b1e8b96a4211c11037d629f0fc3af4c45e563bd46",
+    "array": "0ff944e8a6e79e36"
+   },
+   "error": "ValueError",
+   "message": "Mesh vertices left the compact Z layer lattice."
+  },
+  {
+   "positions": {
+    "dtype": "int64",
+    "shape": [
+     1
+    ],
+    "sha256": "2eb344c40e3b312f468d7a9e490279127052380d9f3c454457f20dae3dd7b25a",
+    "array": "2eb344c40e3b312f"
+   },
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "0ff944e8a6e79e36667c734b1e8b96a4211c11037d629f0fc3af4c45e563bd46",
+    "array": "0ff944e8a6e79e36"
+   },
+   "error": "ValueError",
+   "message": "Mesh vertices left the compact Z layer lattice."
+  },
+  {
+   "positions": {
+    "dtype": "int64",
+    "shape": [
+     0
+    ],
+    "sha256": "e91f0ca7bd5fd8e54c4ee1385f754f61930c9ab15c1aa7b5e86fec388b3bf591",
+    "array": "e91f0ca7bd5fd8e5"
+   },
+   "edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "0ff944e8a6e79e36667c734b1e8b96a4211c11037d629f0fc3af4c45e563bd46",
+    "array": "0ff944e8a6e79e36"
+   },
+   "result": {
+    "dtype": "int64",
+    "shape": [
+     0
+    ],
+    "sha256": "e91f0ca7bd5fd8e54c4ee1385f754f61930c9ab15c1aa7b5e86fec388b3bf591",
+    "array": "e91f0ca7bd5fd8e5"
+   }
+  }
+ ],
+ "layer_height": [
+  {
+   "ctx": {},
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": null
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": 0.1
+   },
+   "result": 0.1
+  },
+  {
+   "ctx": {
+    "layer_height_mm": 0
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": -1
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": 1
+   },
+   "result": 1.0
+  },
+  {
+   "ctx": {
+    "layer_height_mm": "0.12"
+   },
+   "result": 0.12
+  },
+  {
+   "ctx": {
+    "layer_height_mm": " 0.2 "
+   },
+   "result": 0.2
+  },
+  {
+   "ctx": {
+    "layer_height_mm": "x"
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": ""
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": "1_0"
+   },
+   "result": 10.0
+  },
+  {
+   "ctx": {
+    "layer_height_mm": "nan"
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": "inf"
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": true
+   },
+   "result": 1.0
+  },
+  {
+   "ctx": {
+    "layer_height_mm": false
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": {
+     "float": "nan"
+    }
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": {
+     "float": "inf"
+    }
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": 1e-12
+   },
+   "result": 1e-12
+  },
+  {
+   "ctx": {
+    "layer_height_mm": []
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": {}
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "layer_height_mm": null,
+    "material_source": "material_archive",
+    "material_layer_height_mm": 0.06
+   },
+   "result": 0.06
+  },
+  {
+   "ctx": {
+    "layer_height_mm": 0.1,
+    "material_source": "material_archive",
+    "material_layer_height_mm": 0.06
+   },
+   "result": 0.1
+  },
+  {
+   "ctx": {
+    "layer_height_mm": "x",
+    "material_source": "material_archive",
+    "material_layer_height_mm": 0.06
+   },
+   "result": 0.06
+  },
+  {
+   "ctx": {
+    "layer_height_mm": 0,
+    "material_source": "material_archive",
+    "material_layer_height_mm": 0.06
+   },
+   "result": 0.06
+  },
+  {
+   "ctx": {
+    "material_source": "lut",
+    "material_layer_height_mm": 0.06
+   },
+   "result": 0.08
+  },
+  {
+   "ctx": {
+    "material_source": "material_archive",
+    "material_layer_height_mm": "bad"
+   },
+   "result": 0.08
+  }
+ ],
+ "coating_height": [
+  {
+   "value": null,
+   "result": 0.08
+  },
+  {
+   "value": 0.1,
+   "result": 0.1
+  },
+  {
+   "value": 0,
+   "result": 0.08
+  },
+  {
+   "value": -1,
+   "result": 0.08
+  },
+  {
+   "value": 1,
+   "result": 0.12
+  },
+  {
+   "value": "0.12",
+   "result": 0.12
+  },
+  {
+   "value": " 0.2 ",
+   "result": 0.12
+  },
+  {
+   "value": "x",
+   "result": 0.08
+  },
+  {
+   "value": "",
+   "result": 0.08
+  },
+  {
+   "value": "1_0",
+   "result": 0.12
+  },
+  {
+   "value": "nan",
+   "result": 0.08
+  },
+  {
+   "value": "inf",
+   "result": 0.08
+  },
+  {
+   "value": true,
+   "result": 0.12
+  },
+  {
+   "value": false,
+   "result": 0.08
+  },
+  {
+   "value": {
+    "float": "nan"
+   },
+   "result": 0.08
+  },
+  {
+   "value": {
+    "float": "inf"
+   },
+   "result": 0.08
+  },
+  {
+   "value": 1e-12,
+   "result": 0.04
+  },
+  {
+   "value": [],
+   "result": 0.08
+  },
+  {
+   "value": {},
+   "result": 0.08
+  },
+  {
+   "value": 0.04,
+   "result": 0.04
+  },
+  {
+   "value": 0.05,
+   "result": 0.06
+  },
+  {
+   "value": 0.0499999,
+   "result": 0.04
+  },
+  {
+   "value": 0.07,
+   "result": 0.08
+  },
+  {
+   "value": 0.09,
+   "result": 0.1
+  },
+  {
+   "value": 0.11,
+   "result": 0.12
+  },
+  {
+   "value": 0.1199,
+   "result": 0.12
+  },
+  {
+   "value": 0.12,
+   "result": 0.12
+  },
+  {
+   "value": 0.13,
+   "result": 0.12
+  },
+  {
+   "value": 0.03,
+   "result": 0.04
+  }
+ ]
+}
