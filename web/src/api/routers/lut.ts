@@ -41,8 +41,9 @@ import { LUTManager, libraryPathExists, stemOf, writeLutFile } from "../../utils
 import { sessionStore } from "../dependencies";
 import {
   lutRegistrySync, materialLutSynthesis, pipelineUtils, previewCacheArtifacts, projectDependencies, setLutRegistrySync,
-  setPipelineUtils,
+  setMaterialLutSynthesis, setPipelineUtils,
 } from "../lut_ports";
+import { inferMaterialArchiveBaseChannelIdx } from "../../core/material_lut_synthesis";
 import { extractLutAvailableColors } from "../../core/pipeline/pipeline_utils";
 import { installedLutDisplays, installedLutVersions } from "../services/lut_registry_sync";
 import { resolveProjectLut } from "../project_workflows";
@@ -65,6 +66,10 @@ export const router = new APIRouter("/api/lut");
 // These modules are ported; the ports stay so that tests can connect fixed results.
 setLutRegistrySync({ installedLutDisplays, installedLutVersions });
 setPipelineUtils({ extractLutAvailableColors });
+setMaterialLutSynthesis({
+  inferMaterialArchiveBaseChannelIdx: (selectedMaterials, slotNames, previewColors) =>
+    inferMaterialArchiveBaseChannelIdx(selectedMaterials, slotNames, previewColors),
+});
 const log = getLogger("api.routers.lut");
 
 /** `ProjectContext = Annotated[str | None, Header(alias="X-Lumina-Project-Context")]` */
