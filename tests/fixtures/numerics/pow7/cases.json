@@ -1,0 +1,46 @@
+{
+ "groups": [
+  {
+   "name": "colormath_calls",
+   "n": 19612,
+   "macos_differs": 28,
+   "macos_largest_ulp": 1
+  },
+  {
+   "name": "chroma",
+   "n": 20000,
+   "macos_differs": 29,
+   "macos_largest_ulp": 1
+  },
+  {
+   "name": "multiples",
+   "n": 12800,
+   "macos_differs": 56,
+   "macos_largest_ulp": 1
+  },
+  {
+   "name": "ties",
+   "n": 90,
+   "macos_differs": 48,
+   "macos_largest_ulp": 1
+  },
+  {
+   "name": "exponents",
+   "n": 1320,
+   "macos_differs": 1,
+   "macos_largest_ulp": 1
+  },
+  {
+   "name": "limits",
+   "n": 1600,
+   "macos_differs": 51,
+   "macos_largest_ulp": 1
+  },
+  {
+   "name": "special",
+   "n": 12,
+   "macos_differs": 0,
+   "macos_largest_ulp": 0
+  }
+ ]
+}
