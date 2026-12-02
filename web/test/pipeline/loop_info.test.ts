@@ -28,7 +28,8 @@ const reference = JSON.parse(readFileSync(new URL("cases.json", root), "utf8"));
 beforeAll(() => initGeos());
 
 const SPECIAL: Record<string, number> = { nan: NaN, inf: Infinity, "-inf": -Infinity };
-const number = (value: any) => (typeof value === "string" ? SPECIAL[value] : value);
+// Corrected after the first run: it turned every string, also a preset such as "top-left", into a number.
+const number = (value: any) => (typeof value === "string" && value in SPECIAL ? SPECIAL[value] : value);
 
 function array(ref: { array: string; dtype: string }): any {
   const { data, shape } = npz.get(ref.array) as any;
