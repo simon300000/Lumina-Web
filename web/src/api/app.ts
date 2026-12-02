@@ -21,6 +21,7 @@ import { router as contributionsRouter } from "./routers/contributions";
 import { createE2eRouter } from "./routers/e2e";
 import { router as feedbackRouter } from "./routers/feedback";
 import { router as healthRouter } from "./routers/health";
+import { router as lutRouter } from "./routers/lut";
 import { router as resourceActivityRouter } from "./routers/resource_activity";
 import { router as sessionRouter } from "./routers/session";
 import { router as slicerRouter } from "./routers/slicer";
@@ -134,6 +135,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 const ROUTERS: APIRouter[] = [
   feedbackRouter,
   healthRouter,
+  lutRouter,
   contributionsRouter,
   resourceActivityRouter,
   sessionRouter,
