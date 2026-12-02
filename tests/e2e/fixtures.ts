@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createHash } from "node:crypto";
 import {
-  cpSync, createReadStream, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync,
+  cpSync, createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync,
 } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -16,6 +16,16 @@ export type { Page };
 export const REPO_DIR = resolve(import.meta.dirname, "../..");
 /** Includes the test routes and tasks (`LUMINA_E2E=1`). */
 export const E2E_DIST = join(REPO_DIR, "build/e2e-dist");
+/** The test site with version 2 of `tests/e2e/wasm`. */
+export const NEXT_DIST = join(REPO_DIR, "build/e2e-next-dist");
+/** The published path of the machine data in a site, such as `/data/<version>/machine_registry/registry.json`. */
+export function registryPath(directory: string): string {
+  const versions = readdirSync(join(directory, "data")).filter((version) =>
+    existsSync(join(directory, "data", version, "machine_registry/registry.json")));
+  if (versions.length !== 1) throw new Error(`${directory}: expected one registry.json`);
+  return `/data/${versions[0]}/machine_registry/registry.json`;
+}
+
 /** The normal site, without test routes and tasks. */
 export const PRODUCTION_DIST = join(REPO_DIR, "build/e2e-production-dist");
 

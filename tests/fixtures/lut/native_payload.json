@@ -1,0 +1,1747 @@
+{
+ "keys": [
+  [
+   "White|PLA Basic",
+   [
+    "White",
+    "PLA Basic"
+   ],
+   "white|plabasic"
+  ],
+  [
+   " White | PLA\tBasic ",
+   [
+    " White ",
+    " PLA\tBasic "
+   ],
+   "white|plabasic"
+  ],
+  [
+   "White",
+   [
+    "White",
+    "PLA Basic"
+   ],
+   "white|plabasic"
+  ],
+  [
+   "",
+   [
+    "",
+    "PLA Basic"
+   ],
+   "|plabasic"
+  ],
+  [
+   "|",
+   [
+    "",
+    ""
+   ],
+   "|"
+  ],
+  [
+   "a|b|c",
+   [
+    "a",
+    "b|c"
+   ],
+   "a|b|c"
+  ],
+  [
+   "İ|ẞ",
+   [
+    "İ",
+    "ẞ"
+   ],
+   "i̇|ß"
+  ],
+  [
+   "White　x|P L\u001cA",
+   [
+    "White　x",
+    "P L\u001cA"
+   ],
+   "whitex|pla"
+  ],
+  [
+   "﻿Red|PLA",
+   [
+    "﻿Red",
+    "PLA"
+   ],
+   "﻿red|pla"
+  ],
+  [
+   "Deep Blue|PLA Basic",
+   [
+    "Deep Blue",
+    "PLA Basic"
+   ],
+   "deepblue|plabasic"
+  ]
+ ],
+ "built": [
+  [
+   "a",
+   "b",
+   "a|b"
+  ],
+  [
+   " a ",
+   "\tb ",
+   "a|b"
+  ],
+  [
+   "　",
+   "",
+   "|"
+  ],
+  [
+   "﻿x",
+   "y|z",
+   "﻿x|y|z"
+  ]
+ ],
+ "modes": [
+  [
+   "[]",
+   "Merged",
+   {
+    "json": "\"Merged\""
+   }
+  ],
+  [
+   "[]",
+   "name",
+   {
+    "json": "\"name\""
+   }
+  ],
+  [
+   "[\"White|P\"]",
+   "Merged",
+   {
+    "json": "\"Merged\""
+   }
+  ],
+  [
+   "[\"White|P\"]",
+   "name",
+   {
+    "json": "\"name\""
+   }
+  ],
+  [
+   "[\"White|P\", \"Black|P\"]",
+   "Merged",
+   {
+    "json": "\"BW (Black & White)\""
+   }
+  ],
+  [
+   "[\"White|P\", \"Black|P\"]",
+   "name",
+   {
+    "json": "\"BW (Black & White)\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\"]",
+   "Merged",
+   {
+    "json": "\"Merged\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\"]",
+   "name",
+   {
+    "json": "\"name\""
+   }
+  ],
+  [
+   "[\"White\", \"Cyan|P\", \"Yellow\", \"Black\"]",
+   "Merged",
+   {
+    "json": "\"4-Color (CMYW)\""
+   }
+  ],
+  [
+   "[\"White\", \"Cyan|P\", \"Yellow\", \"Black\"]",
+   "name",
+   {
+    "json": "\"4-Color (CMYW)\""
+   }
+  ],
+  [
+   "[\"White\", \"Red|P\", \"Yellow\", \"Blue|P\"]",
+   "Merged",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[\"White\", \"Red|P\", \"Yellow\", \"Blue|P\"]",
+   "name",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\"]",
+   "Merged",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\"]",
+   "name",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[\"Red\", \"Cyan\", \"x\", \"y\"]",
+   "Merged",
+   {
+    "json": "\"4-Color (CMYW)\""
+   }
+  ],
+  [
+   "[\"Red\", \"Cyan\", \"x\", \"y\"]",
+   "name",
+   {
+    "json": "\"4-Color (CMYW)\""
+   }
+  ],
+  [
+   "[\"deep blue\", \"b\", \"c\", \"d\"]",
+   "Merged",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[\"deep blue\", \"b\", \"c\", \"d\"]",
+   "name",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\"]",
+   "Merged",
+   {
+    "json": "\"5-Color Extended\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\"]",
+   "name",
+   {
+    "json": "\"5-Color Extended\""
+   }
+  ],
+  [
+   "[\"White\", \"Magenta\", \"c\", \"d\", \"e\", \"f\"]",
+   "Merged",
+   {
+    "json": "\"6-Color (CMYWGK 1296)\""
+   }
+  ],
+  [
+   "[\"White\", \"Magenta\", \"c\", \"d\", \"e\", \"f\"]",
+   "name",
+   {
+    "json": "\"6-Color (CMYWGK 1296)\""
+   }
+  ],
+  [
+   "[\"White\", \"r e d\", \"c\", \"d\", \"e\", \"f\"]",
+   "Merged",
+   {
+    "json": "\"6-Color (RYBWGK 1296)\""
+   }
+  ],
+  [
+   "[\"White\", \"r e d\", \"c\", \"d\", \"e\", \"f\"]",
+   "name",
+   {
+    "json": "\"6-Color (RYBWGK 1296)\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]",
+   "Merged",
+   {
+    "json": "\"6-Color (CMYWGK 1296)\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]",
+   "name",
+   {
+    "json": "\"6-Color (CMYWGK 1296)\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\"]",
+   "Merged",
+   {
+    "json": "\"Merged\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\"]",
+   "name",
+   {
+    "json": "\"name\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\"]",
+   "Merged",
+   {
+    "json": "\"8-Color Max\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\"]",
+   "name",
+   {
+    "json": "\"8-Color Max\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\"]",
+   "Merged",
+   {
+    "json": "\"8-Color Max\""
+   }
+  ],
+  [
+   "[\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\"]",
+   "name",
+   {
+    "json": "\"8-Color Max\""
+   }
+  ],
+  [
+   "[{\"color\": \"Cyan\"}, {\"color\": \"\"}, {\"color_name\": \"x\"}, {\"color\": null, \"color_name\": \"y\"}]",
+   "Merged",
+   {
+    "json": "\"4-Color (CMYW)\""
+   }
+  ],
+  [
+   "[{\"color\": \"Cyan\"}, {\"color\": \"\"}, {\"color_name\": \"x\"}, {\"color\": null, \"color_name\": \"y\"}]",
+   "name",
+   {
+    "json": "\"4-Color (CMYW)\""
+   }
+  ],
+  [
+   "[{\"color\": 5}, {\"color\": [\"red\"]}, null, 5]",
+   "Merged",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[{\"color\": 5}, {\"color\": [\"red\"]}, null, 5]",
+   "name",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[{\"color\": \"red\"}, 1.0, true, {}]",
+   "Merged",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[{\"color\": \"red\"}, 1.0, true, {}]",
+   "name",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "[null, null]",
+   "Merged",
+   {
+    "json": "\"BW (Black & White)\""
+   }
+  ],
+  [
+   "[null, null]",
+   "name",
+   {
+    "json": "\"BW (Black & White)\""
+   }
+  ],
+  [
+   "{\"a\": 1, \"b\": 2}",
+   "Merged",
+   {
+    "json": "\"BW (Black & White)\""
+   }
+  ],
+  [
+   "{\"a\": 1, \"b\": 2}",
+   "name",
+   {
+    "json": "\"BW (Black & White)\""
+   }
+  ],
+  [
+   "\"abcd\"",
+   "Merged",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ],
+  [
+   "\"abcd\"",
+   "name",
+   {
+    "json": "\"4-Color (RYBW)\""
+   }
+  ]
+ ],
+ "supported": [
+  {
+   "json": "{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"mode_key\": \"0.08x5\"}"
+  },
+  {
+   "json": "{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"mode_key\": \"0.08x5\"}"
+  },
+  {
+   "json": "{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"mode_key\": \"0.08x5\", \"layer_order\": \"Bottom2Top\"}"
+  },
+  {
+   "json": "{\"color_layers\": 10, \"layer_height_mm\": 0.125, \"mode_key\": \"0.12x10\"}"
+  },
+  {
+   "json": "{\"color_layers\": 10, \"layer_height_mm\": 0.125, \"mode_key\": \"0.12x10\"}"
+  },
+  {
+   "json": "{\"color_layers\": 10, \"layer_height_mm\": 0.125, \"mode_key\": \"0.12x10\", \"layer_order\": \"Bottom2Top\"}"
+  },
+  {
+   "json": "{\"color_layers\": 0, \"layer_height_mm\": NaN, \"mode_key\": \"nanx0\"}"
+  },
+  {
+   "json": "{\"color_layers\": 0, \"layer_height_mm\": NaN, \"mode_key\": \"nanx0\"}"
+  },
+  {
+   "json": "{\"color_layers\": 0, \"layer_height_mm\": NaN, \"mode_key\": \"nanx0\", \"layer_order\": \"Bottom2Top\"}"
+  },
+  {
+   "json": "{\"color_layers\": -1, \"layer_height_mm\": 1.0, \"mode_key\": \"1.00x-1\"}"
+  },
+  {
+   "json": "{\"color_layers\": -1, \"layer_height_mm\": 1.0, \"mode_key\": \"1.00x-1\"}"
+  },
+  {
+   "json": "{\"color_layers\": -1, \"layer_height_mm\": 1.0, \"mode_key\": \"1.00x-1\", \"layer_order\": \"Bottom2Top\"}"
+  }
+ ],
+ "payloads": [
+  [
+   "null",
+   false,
+   false,
+   false
+  ],
+  [
+   "[]",
+   false,
+   false,
+   false
+  ],
+  [
+   "{}",
+   false,
+   false,
+   false
+  ],
+  [
+   "5",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"entries\": [], \"palette\": []}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"entries\": [{\"recipe\": []}], \"palette\": []}",
+   true,
+   false,
+   false
+  ],
+  [
+   "{\"entries\": [{\"recipe\": [0, 1.5, null, true]}], \"palette\": [{}]}",
+   true,
+   false,
+   false
+  ],
+  [
+   "{\"entries\": [{\"recipe\": [\"a\"]}], \"palette\": []}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"entries\": [5, {\"recipe\": \"x\"}, {\"recipe\": [0, \"a\"]}, {\"recipe\": [1]}], \"palette\": []}",
+   true,
+   false,
+   false
+  ],
+  [
+   "{\"entries\": [{\"recipe\": [1]}], \"palette\": {}}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"entries\": {\"recipe\": [1]}, \"palette\": []}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"parameters\": null}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"parameters\": {\"channels\": []}}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"parameters\": {\"channels\": [0]}}",
+   false,
+   true,
+   false
+  ],
+  [
+   "{\"parameters\": {\"channels\": {\"a\": 1}}}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"parameters\": [1]}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"recipes\": [1], \"predicted_lab_opencv\": []}",
+   false,
+   false,
+   true
+  ],
+  [
+   "{\"recipes\": [], \"predicted_lab_opencv\": [1]}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"recipes\": [[]], \"predicted_lab_opencv\": null}",
+   false,
+   false,
+   false
+  ],
+  [
+   "{\"recipes\": \"ab\", \"predicted_lab_opencv\": []}",
+   false,
+   false,
+   false
+  ]
+ ],
+ "recipe_sets": [
+  [
+   "{}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": null}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": []}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": {}}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"meta\": [], \"recipes\": [[1]]}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0, 1, 2, 3, 4]], \"predicted_lab_opencv\": [[50, 128.5, 1]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4]], \"pred_lab\": [[50.0, 128.5, 1.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"recipes\": [[0, 1], [2, 3]], \"predicted_lab_opencv\": [[1, 2, 3], [0.1, 4e-46, 1e39]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x2\": {\"layer_height_mm\": 0.08, \"color_layers\": 2, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1], [2, 3]], \"pred_lab\": [[1.0, 2.0, 3.0], [0.10000000149011612, 0.0, Infinity]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"meta\": {\"color_layers\": 3, \"layer_height_mm\": 0.1, \"layer_order\": \"Bottom2Top\"}, \"recipes\": [[0, 1, 2], [1], \"x\", null, [0, true, 1], [\" +3 \", \"-1\", \"٣\"], [\"1_0\", 1, 1], [1.0, 1, 1], [2147483647, -2147483648, 0], [2147483648, 0, 0], [\"2147483648\", 0, 0], [\"²\", 1, 1], [\"\", 1, 1]], \"predicted_lab_opencv\": [[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.10x3\": {\"layer_height_mm\": 0.1, \"color_layers\": 3, \"layer_order\": \"Bottom2Top\", \"candidate_recipes\": [[0, 1, 2], [-1, -1, -1], [-1, -1, -1], [-1, -1, -1], [-1, -1, -1], [3, -1, 3], [-1, -1, -1], [-1, -1, -1], [2147483647, -2147483648, 0], [-1, -1, -1], [-1, -1, -1], [-1, -1, -1], [-1, -1, -1]], \"pred_lab\": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"recipes\": [[1, 2, 3], [1, 2, 3], [1, 2], [4, 5]], \"predicted_lab_opencv\": [[0,0,0],[0,0,0],[0,0,0],[0,0,0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x3\": {\"layer_height_mm\": 0.08, \"color_layers\": 3, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[1, 2, 3], [1, 2, 3], [-1, -1, -1], [-1, -1, -1]], \"pred_lab\": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"recipes\": [[1, 2, 3], [1, 2, 3, 4], [1, 2, 3, 4], [1, 2, 3]], \"predicted_lab_opencv\": [[0,0,0],[0,0,0],[0,0,0],[0,0,0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x4\": {\"layer_height_mm\": 0.08, \"color_layers\": 4, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[-1, -1, -1, -1], [1, 2, 3, 4], [1, 2, 3, 4], [-1, -1, -1, -1]], \"pred_lab\": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"recipes\": [[\"a\", \"b\"], [\"a\", \"b\", \"c\"], []], \"predicted_lab_opencv\": [[0,0,0],[0,0,0],[0,0,0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x3\": {\"layer_height_mm\": 0.08, \"color_layers\": 3, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[-1, -1, -1], [-1, -1, -1], [-1, -1, -1]], \"pred_lab\": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"recipes\": [[\"a\"], [1, 2, 3, 4, 5, 6], [\"a\", \"b\", \"c\", \"d\", \"e\"]], \"predicted_lab_opencv\": [[0,0,0],[0,0,0],[0,0,0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[-1, -1, -1, -1, -1], [-1, -1, -1, -1, -1], [-1, -1, -1, -1, -1]], \"pred_lab\": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"recipes\": [5, null], \"predicted_lab_opencv\": [[0,0,0],[0,0,0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[-1, -1, -1, -1, -1], [-1, -1, -1, -1, -1]], \"pred_lab\": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"meta\": {\"color_layers\": \"2\", \"layer_height_mm\": \"0.04\"}, \"recipes\": [[0, 1]], \"predicted_lab_opencv\": [[\"1.5\", true, null]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.04x2\": {\"layer_height_mm\": 0.04, \"color_layers\": 2, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1]], \"pred_lab\": [[1.5, 1.0, NaN]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"meta\": {\"color_layers\": -1}, \"recipes\": [[0]], \"predicted_lab_opencv\": [[0, 0, 0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x1\": {\"layer_height_mm\": 0.08, \"color_layers\": 1, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0]], \"pred_lab\": [[0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"meta\": {\"color_layers\": \"x\"}, \"recipes\": [[0]], \"predicted_lab_opencv\": [[0, 0, 0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x1\": {\"layer_height_mm\": 0.08, \"color_layers\": 1, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0]], \"pred_lab\": [[0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"meta\": {\"color_layers\": Infinity}, \"recipes\": [[0]], \"predicted_lab_opencv\": [[0, 0, 0]]}",
+   {
+    "error": [
+     "OverflowError",
+     "cannot convert float infinity to integer"
+    ]
+   }
+  ],
+  [
+   "{\"meta\": {\"layer_height_mm\": null}, \"recipes\": [[0]], \"predicted_lab_opencv\": [[0, 0, 0]]}",
+   {
+    "error": [
+     "TypeError",
+     "float() argument must be a string or a real number, not 'NoneType'"
+    ]
+   }
+  ],
+  [
+   "{\"meta\": {\"layer_height_mm\": \"x\"}, \"recipes\": [[0]], \"predicted_lab_opencv\": [[0, 0, 0]]}",
+   {
+    "error": [
+     "ValueError",
+     "could not convert string to float: 'x'"
+    ]
+   }
+  ],
+  [
+   "{\"meta\": {\"layer_height_mm\": 0.125, \"layer_order\": null}, \"recipes\": [[0]], \"predicted_lab_opencv\": [[0, 0, 0]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.12x1\": {\"layer_height_mm\": 0.125, \"color_layers\": 1, \"layer_order\": \"None\", \"candidate_recipes\": [[0]], \"pred_lab\": [[0.0, 0.0, 0.0]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": []}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": [[0, 0]]}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": [[0, 0, 0], [0, 0, 0]]}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": [0, 0, 0]}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": [[[0, 0, 0]]]}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": null}",
+   {
+    "error": [
+     "ValueError",
+     "Invalid reference recipe payload"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": [[NaN, Infinity, -Infinity]]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x1\": {\"layer_height_mm\": 0.08, \"color_layers\": 1, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0]], \"pred_lab\": [[NaN, Infinity, -Infinity]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"recipes\": [[0], [0]], \"predicted_lab_opencv\": [[0, 0, 0], [0, 0]]}",
+   {
+    "error": [
+     "ValueError",
+     "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": [[\"x\", 0, 0]]}",
+   {
+    "error": [
+     "ValueError",
+     "could not convert string to float: 'x'"
+    ]
+   }
+  ],
+  [
+   "{\"recipes\": [[0]], \"predicted_lab_opencv\": [[{}, 0, 0]]}",
+   {
+    "error": [
+     "TypeError",
+     "float() argument must be a string or a real number, not 'dict'"
+    ]
+   }
+  ]
+ ],
+ "packages": [
+  [
+   "[]",
+   {
+    "error": [
+     "ValueError",
+     "Invalid model package payload"
+    ]
+   }
+  ],
+  [
+   "{}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": []}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": {}}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [5, {}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}, \"layer_order\": \"Bottom2Top\", \"threshold\": 3, \"margin\": \"0.25\"}, {\"color_layers\": 5, \"layer_height_mm\": 0.04, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Bottom2Top\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 3.0, \"margin\": 0.25}, \"0.04x5\": {\"layer_height_mm\": 0.04, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"defaults\": {\"threshold\": 2, \"margin\": 1}, \"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}, {\"color_layers\": 10, \"layer_height_mm\": 0.08, \"num_candidates\": 1, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d\"}}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 2.0, \"margin\": 1.0}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 2.0, \"margin\": 1.0}, \"0.08x10\": {\"layer_height_mm\": 0.08, \"color_layers\": 10, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612]], \"threshold\": 2.0, \"margin\": 1.0}}}"
+   }
+  ],
+  [
+   "{\"defaults\": {\"threshold\": \"4\", \"margin\": \"x\"}, \"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}, \"threshold\": null, \"margin\": 0.5}]}",
+   {
+    "error": [
+     "ValueError",
+     "could not convert string to float: 'x'"
+    ]
+   }
+  ],
+  [
+   "{\"defaults\": {\"threshold\": \"x\"}, \"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}, \"threshold\": []}]}",
+   {
+    "error": [
+     "ValueError",
+     "could not convert string to float: 'x'"
+    ]
+   }
+  ],
+  [
+   "{\"defaults\": [1], \"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}, \"threshold\": null, \"margin\": null}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 0, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}, {\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": -2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}, {\"color_layers\": 0, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}, {\"color_layers\": 5, \"layer_height_mm\": 0, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": \"2\", \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}, \"layer_order\": null}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"None\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 3, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"000102030405060708\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c2160100000080\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c2160100\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": \"text\", \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": null}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}]}",
+   {
+    "error": [
+     "ValueError",
+     "Model package contains no usable runtime modes"
+    ]
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": null, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}, {\"color_layers\": \"x\", \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}, {\"color_layers\": 5, \"layer_height_mm\": [], \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}, {\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}, \"threshold\": 1.5}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.08, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 1.5, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.0801, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}, {\"color_layers\": 5, \"layer_height_mm\": 0.0849, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}, \"threshold\": 9}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"0.08x5\": {\"layer_height_mm\": 0.0849, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 9.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5.9, \"layer_height_mm\": NaN, \"num_candidates\": 2.0, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"nanx5\": {\"layer_height_mm\": NaN, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": Infinity, \"num_candidates\": 2, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "json": "{\"defaults\": {\"threshold\": 5.0, \"margin\": 0.7}, \"modes\": {\"infx5\": {\"layer_height_mm\": Infinity, \"color_layers\": 5, \"layer_order\": \"Top2Bottom\", \"candidate_recipes\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]], \"pred_lab\": [[50.0, 128.5, 0.10000000149011612], [255.0, 9.99994610111476e-41, Infinity]], \"threshold\": 5.0, \"margin\": 0.7}}}"
+   }
+  ],
+  [
+   "{\"modes\": [{\"color_layers\": 5, \"layer_height_mm\": 0.08, \"num_candidates\": Infinity, \"candidate_recipes\": {\"$bytes\": \"00010203040506070809\"}, \"pred_lab\": {\"$bytes\": \"0000484200800043cdcccc3d00007f43c21601000000807f\"}}]}",
+   {
+    "error": [
+     "OverflowError",
+     "cannot convert float infinity to integer"
+    ]
+   }
+  ]
+ ],
+ "labs": {
+  "rgb_uint8": "cd9001303a2eba8a39891beb0d313647325f4efc2c40ef2a7937cd813f560dca",
+  "cases": {
+   "float": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "uint8": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "random": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "wide": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "float64": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "halves": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "empty": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "nan": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous0": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous1": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous2": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous3": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous4": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous5": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous6": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous7": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous8": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous9": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous10": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous11": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous12": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous13": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous14": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous15": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous16": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous17": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous18": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous19": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous20": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous21": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous22": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous23": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous24": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous25": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous26": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous27": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous28": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous29": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous30": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous31": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous32": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous33": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous34": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous35": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous36": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous37": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous38": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous39": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous40": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous41": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous42": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous43": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous44": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous45": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous46": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous47": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous48": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous49": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous50": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous51": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous52": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous53": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous54": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous55": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous56": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous57": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous58": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous59": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous60": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous61": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous62": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous63": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous64": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous65": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous66": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous67": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous68": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous69": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous70": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous71": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous72": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous73": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous74": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous75": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous76": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous77": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous78": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous79": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous80": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous81": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous82": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous83": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous84": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous85": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous86": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous87": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous88": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous89": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous90": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous91": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous92": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous93": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous94": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous95": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous96": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous97": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous98": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous99": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous100": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous101": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous102": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous103": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous104": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous105": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous106": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous107": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous108": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous109": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous110": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous111": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous112": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous113": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous114": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "ambiguous115": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous116": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous117": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "ambiguous118": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "near0": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near1": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near2": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near3": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "near4": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near5": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near6": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near7": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near8": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near9": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near10": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near11": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   },
+   "near12": {
+    "encoding": {
+     "json": "\"uint8\""
+    }
+   },
+   "near13": {
+    "encoding": {
+     "json": "\"float\""
+    }
+   }
+  }
+ },
+ "cv2": "5.1.0"
+}
