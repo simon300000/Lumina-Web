@@ -378,7 +378,8 @@ class StringSchema extends Schema<string> {
     if (hasLoneSurrogate(value)) return unicodeError(context, loc);
     const text = context.stripStrings ? rustTrim(value) : value;
     if (this.min !== null || this.max !== null) {
-      const length = [...text].length;
+      // Code points: UTF-16 units minus the second unit of each pair.
+      const length = text.length - (text.match(/[\ud800-\udbff][\udc00-\udfff]/g)?.length ?? 0);
       if (this.min !== null && length < this.min) {
         return fail(context, loc, "string_too_short",
           `String should have at least ${this.min} character${plural(this.min)}`);
@@ -1058,6 +1059,8 @@ class FileSchema extends Schema<File> {
 
 class JsonError extends Error {}
 
+const PLAIN_RUN = /[^"\\\u0000-\u001f]+/y;
+
 /** Deeper arrays and objects are a "recursion limit exceeded" error. */
 const JSON_MAX_DEPTH = 201;
 
@@ -1100,8 +1103,11 @@ function parseJsonText(text: string): unknown {
       }
       if (char.charCodeAt(0) < 0x20) error("control character (\\u0000-\\u001F) found while parsing a string");
       if (char !== "\\") {
-        result += char;
-        position++;
+        // Copy the run of plain characters at once; long texts would be slow one by one.
+        PLAIN_RUN.lastIndex = position;
+        PLAIN_RUN.test(text);
+        result += text.slice(position, PLAIN_RUN.lastIndex);
+        position = PLAIN_RUN.lastIndex;
         continue;
       }
       const escape = text[position + 1];

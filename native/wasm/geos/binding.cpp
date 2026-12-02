@@ -700,6 +700,19 @@ API int lg_predicate(int predicate, const List* a, const List* b, double paramet
     });
 }
 
+// shapely.relate_pattern: writes one byte per broadcast pair; returns 1 on success.
+API int lg_relate_pattern(const List* a, const List* b, const char* pattern, std::uint8_t* out) {
+    return guarded<int>(0, [&] {
+        const std::size_t n = broadcast_size(a, b);
+        for (std::size_t i = 0; i < n; ++i) {
+            const Geometry* x = a->at(i);
+            const Geometry* y = b->at(i);
+            out[i] = x != nullptr && y != nullptr && truth(GEOSRelatePattern_r(context(), x, y, pattern));
+        }
+        return 1;
+    });
+}
+
 // op: 0 is_valid, 1 is_simple, 2 is_ring, 3 is_closed
 API int lg_unary_bool(int op, const List* a, std::uint8_t* out) {
     return guarded<int>(0, [&] {

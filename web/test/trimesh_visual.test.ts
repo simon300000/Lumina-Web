@@ -63,3 +63,24 @@ describe("trimesh material visuals", () => {
     expect(() => copy.visual.copyFrom(item.visual)).toThrow();
   });
 });
+
+describe("trimesh scene copies", () => {
+  it("copy meshes deeply and scene metadata shallowly, like Scene.copy", () => {
+    const scene = new Scene();
+    const domain = { origin: [0, 1] };
+    scene.metadata.layered_coordinate_domain = domain;
+    const original = mesh({ nested: { a: [1] } });
+    original.visual.faceColors = [1, 2, 3];
+    scene.addGeometry(original, "a", "node a");
+    const copy = scene.copy();
+    expect([...copy.nodes]).toEqual([["node a", "a"]]);
+    expect(copy.metadata.layered_coordinate_domain).toBe(domain);
+    copy.metadata.extra = 1;
+    expect(scene.metadata).not.toHaveProperty("extra");
+    const copied = copy.geometry.get("a")!;
+    expect(copied).not.toBe(original);
+    expect(copied.metadata).toEqual(original.metadata);
+    expect(copied.metadata.nested).not.toBe(original.metadata.nested);
+    expect(copied.visual.faceColors).toEqual(original.visual.faceColors);
+  });
+});
