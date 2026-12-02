@@ -42,6 +42,35 @@ export function matchJson(m: DynamicMaterialColorMatch): unknown {
   };
 }
 
+/**
+ * Known difference: V8's sin, cos and exp (and the correctly rounded atan2 of lib/atan2.ts) differ from macOS libm in
+ * the last bit for some inputs, so some ΔE00 values differ by 1–2 ulps. JSON paths of the leaves that differ.
+ */
+export function differingPaths(actual: unknown, wanted: unknown, path = ""): string[] {
+  if (Array.isArray(actual) && Array.isArray(wanted) && actual.length === wanted.length) {
+    return actual.flatMap((item, i) => differingPaths(item, wanted[i], `${path}[${i}]`));
+  }
+  if (actual !== null && wanted !== null && typeof actual === "object" && typeof wanted === "object"
+    && !Array.isArray(actual) && !Array.isArray(wanted)) {
+    const keys = new Set([...Object.keys(actual), ...Object.keys(wanted)]);
+    return [...keys].flatMap((key) =>
+      differingPaths((actual as Record<string, unknown>)[key], (wanted as Record<string, unknown>)[key], `${path}.${key}`));
+  }
+  return Object.is(actual, wanted) ? [] : [path];
+}
+
+/** A result in the form of result_json() with every ΔE00 value removed: the choices only (level E). */
+export function choicesOnly(result: any): unknown {
+  const option = (o: unknown[]) => o.slice(0, 5);
+  return {
+    ...result,
+    matches: result.matches.map((m: any) => ({
+      target: m.target, selected: option(m.selected), best_range: option(m.best_range),
+      options: m.options.map(option),
+    })),
+  };
+}
+
 /** The form of result_json() in the generator. */
 export function resultJson(r: DynamicMaterialSolveResult): unknown {
   return {
