@@ -82,7 +82,7 @@ import {
 } from "../../src/core/layered_meshing.ts";
 import { mapDoubledLayerZ, validateLayerZEdges } from "../../src/core/layered_z.ts";
 import { buildReliefVoxelMatrix } from "../../src/core/pipeline/s06_voxel_building.ts";
-import { uniqueName } from "../../src/core/pipeline/s07_mesh_generation.ts";
+import { uniqueName } from "../../src/lib/trimesh.ts";
 import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../../src/core/print_layers.ts";
 import { MemoryError } from "../../src/engine/errors.ts";
 import { label } from "../../src/lib/label.ts";

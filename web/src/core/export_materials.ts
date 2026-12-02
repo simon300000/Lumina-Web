@@ -4,8 +4,14 @@
 
 /** Shared product palette lookup for scene and puzzle exports. */
 
-import { KeyError, ValueError } from "../engine/errors.ts";
-import { isPyNumber, pyIntNumber, pyStrip } from "../lib/py_builtins.ts";
+import { KeyError, PyTypeError, ValueError } from "../engine/errors.ts";
+import { isPyNumber, pyBool, pyIntNumber, pyStrip } from "../lib/py_builtins.ts";
+
+/** Python's `\s` in a str pattern: the characters for which `str.isspace()` is true. */
+const PY_SPACE_CLASS = "[\\t\\n\\v\\f\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]";
+// `re.match(r"Slot\s+(\d+)\b", name)`; Python's \d and \b are Unicode-aware, so "Slot 1白" has no
+// word boundary after the digit.
+const SLOT_NUMBER = new RegExp(`^Slot${PY_SPACE_CLASS}+(\\p{Nd}+)(?![\\p{L}\\p{N}_])`, "u");
 
 export type RGB = [red: number, green: number, blue: number];
 
@@ -51,10 +57,11 @@ export function resolveCoatingMaterial(
 
 /** The entries of the pipeline context used by {@link configureCoatingMaterial}. */
 export interface CoatingMaterialContext {
-  enable_coating?: boolean;
+  /** Any value; Python tests its truth. */
+  enable_coating?: unknown;
   coating_material?: Readonly<Record<string, string>> | null;
   slot_names?: readonly string[];
-  preview_colors?: PreviewColors;
+  preview_colors?: PreviewColors | null;
   material_types?: ReadonlyMap<string, string | null> | null;
   resolved_coating_material?: ExportMaterial;
 }
@@ -64,16 +71,18 @@ export interface CoatingMaterialContext {
  * Returns the resolved material when coating is enabled.
  */
 export function configureCoatingMaterial(ctx: CoatingMaterialContext): ExportMaterial | null {
-  if (!ctx.enable_coating) return null;
-  if (!ctx.slot_names) throw new KeyError("slot_names");
-  if (!ctx.preview_colors) throw new KeyError("preview_colors");
+  if (!pyBool(ctx.enable_coating)) return null;
+  if (!("slot_names" in ctx)) throw new KeyError("slot_names");
+  if (!("preview_colors" in ctx)) throw new KeyError("preview_colors");
   const material = resolveCoatingMaterial(ctx.coating_material, {
-    slotNames: ctx.slot_names,
-    previewColors: ctx.preview_colors,
+    slotNames: ctx.slot_names!,
+    previewColors: ctx.preview_colors ?? new Map(),
     materialTypes: ctx.material_types ?? new Map(),
   });
   ctx.resolved_coating_material = material;
   ctx.material_types = new Map(ctx.material_types ?? []).set(material.name, material.materialType);
+  // `{**None}` fails only here, after the other entries were set.
+  if (ctx.preview_colors === null) throw new PyTypeError("'NoneType' object is not a mapping");
   ctx.preview_colors = new Map(ctx.preview_colors).set(material.name, [...material.rgb, 255]);
   return material;
 }
@@ -119,12 +128,10 @@ export function resolvePreviewColorForSlot(
   options: { paletteIndexIsAuthoritative?: boolean } = {},
 ): [rgb: RGB, source: PreviewColorSource] {
   if (previewColors.has(slotName)) return [coercePreviewRgb(previewColors.get(slotName)), "by name"];
-  // Python's \d and \b are Unicode-aware: "Slot 1白" has no word boundary after the digit.
-  const match = options.paletteIndexIsAuthoritative
-    ? null
-    : /^Slot\s+(\p{Nd}+)(?![\p{L}\p{N}_])/u.exec(slotName);
+  const match = options.paletteIndexIsAuthoritative ? null : SLOT_NUMBER.exec(slotName);
   if (match) {
-    const slotKey = Number(match[1]!.normalize("NFKC")) - 1;
+    // int() reads the decimal digits of every script.
+    const slotKey = pyIntNumber(match[1]) - 1;
     for (const key of [slotKey, String(slotKey)]) {
       if (previewColors.has(key)) return [coercePreviewRgb(previewColors.get(key)), "by slot"];
     }
