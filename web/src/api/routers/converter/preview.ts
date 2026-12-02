@@ -24,7 +24,8 @@ import {
 import { HTTPException } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
-import { fileExists, readFile, readFileBytes, removeFile } from "../../../engine/storage";
+import { fileExists, getEngineId, readFile, readFileBytes, removeFile } from "../../../engine/storage";
+import { LUTManager, type SourceSelection } from "../../../utils/lut_manager";
 import { loadNpy } from "../../../lib/npy";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
 import { pyStrip } from "../../../lib/py_builtins";
@@ -521,7 +522,7 @@ router.post("/preview", {
   let tempPath: string | null = null;
   const surfaceOriginalImagePath: string | null = null;
   const surfaceConfig: Record<string, unknown> | null = null;
-  const tempNativeBundlePath: string | null = null;
+  let tempNativeBundlePath: string | null = null;
   let projectResources: ProjectResources | null = null;
   const svgLargeFormatPolicy: Record<string, unknown> | null = null;
   const materialSource = validateMaterialSource(form.material_source);
@@ -577,12 +578,33 @@ router.post("/preview", {
       if (error instanceof t.ValidationError) throw new HTTPException(422, LUT_SOURCE_SELECTION_INVALID_DETAIL);
       throw error;
     }
-    if (form.project_lut !== null) {
-      lutPath = "";
-      resolvedLutName = lutSelection.lut_name || "Project source";
-    } else {
-      throw notPorted("LUTManager.resolve_source_selection (utils/lut_manager.py)");
+    try {
+      const sourceKwargs: SourceSelection = {
+        source_kind: lutSelection.source_kind,
+        lut_name: lutSelection.lut_name,
+        material_type: lutSelection.material_type,
+        vendor: lutSelection.vendor,
+        db_names: lutSelection.db_names,
+      };
+      if (lutSelection.source_kind === "legacy_multi") sourceKwargs.lut_names = lutSelection.lut_names;
+      if (form.project_lut !== null) {
+        lutPath = "";
+        resolvedLutName = lutSelection.lut_name || "Project source";
+      } else {
+        [lutPath, resolvedLutName] = await LUTManager.resolveSourceSelection(sourceKwargs);
+      }
+    } catch (error) {
+      if (!(error instanceof ValueError)) throw error;
+      const detail = error.message;
+      throw new HTTPException(detail.startsWith("LUT not found:") ? 404 : 422, detail);
     }
+  }
+  // A native bundle or legacy_multi selection written to a temporary file belongs to this request.
+  if (
+    form.project_lut === null && (lutSelection.source_kind === "native_bundle" ||
+      lutSelection.source_kind === "legacy_multi") && lutPath.startsWith(`${getEngineId()}/`)
+  ) {
+    tempNativeBundlePath = lutPath;
   }
 
   const previewSessionId = crypto.randomUUID();
@@ -902,6 +924,7 @@ router.post("/preview", {
       store.put(sessionId, "free_color_set", new Set());
       if (svgLargeFormatPolicy !== null) store.put(sessionId, "svg_large_format_policy", svgLargeFormatPolicy);
       store.registerTempFile(sessionId, tempPath!);
+      if (tempNativeBundlePath !== null) store.registerTempFile(sessionId, tempNativeBundlePath);
       store.registerTempFile(sessionId, workerPreviewPngPath);
       if (workerRawPreviewPngPath !== null) store.registerTempFile(sessionId, workerRawPreviewPngPath);
       if (workerCacheDataPath !== null) store.registerTempFile(sessionId, workerCacheDataPath);

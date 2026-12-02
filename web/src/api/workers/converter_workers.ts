@@ -8,13 +8,20 @@
 // externalizePreviewCacheToArtifacts; results only carry paths and the manifest.
 // Differences: no pickle of the cache metadata is written (`cache_data_path` is null; the manifest carries
 // the metadata). The preview_cache_write storage guard is not applied. Parts that need modules not in main
-// throw NotImplementedError: generate_final_model, render_color_card_image (color-card mode),
-// generate_segmented_glb and the analytic Vector preview.
-import { generatePreviewCached } from "../../core/converter";
+// throw NotImplementedError: render_color_card_image (color-card mode) and the analytic Vector preview.
+import { generateFinalModel, generatePreviewCached } from "../../core/converter";
+import { BrowserTemplateStore } from "../../core/custom_3mf_template_store";
+import { setTemplateStore } from "../../core/custom_3mf_templates";
+import { CachedPreviewAnalysisError } from "../../core/errors";
+import { ensureMachineRegistrySource } from "../machine_registry_source";
+import { pyBool } from "../../lib/py_builtins";
+import type { TaskContext } from "../../engine/tasks";
 import { type NdArray, isNdArray } from "../../core/ndarray";
 import { previewDimensions } from "../../core/preview_sizing";
 import { TaskCancelled, checkTaskCancelled } from "../../core/task_cancellation";
-import { resolveKernelChoice } from "../../core/pipeline/s11_glb_preview";
+import {
+  type SegmentedGlbCache, generateSegmentedGlb as s11GenerateSegmentedGlb, resolveKernelChoice,
+} from "../../core/pipeline/s11_glb_preview";
 import { PrinterConfig } from "../../config/printer_config";
 import {
   EOFError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
@@ -26,6 +33,8 @@ import { Image } from "../../lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
 import { encodePng } from "../../lib/pillow_png";
 import type { ImageArray } from "../../lib/types";
+import { initEarcut } from "../../wasm/earcut";
+import { initGeos } from "../../wasm/geos";
 import { Cv2Error, INTER_NEAREST, loadOpenCV } from "../../wasm/opencv";
 import { computeGradientGroupPayload } from "../gradient_group_payload";
 import {
@@ -161,12 +170,17 @@ async function cleanupWorkerTempPaths(paths: Iterable<string | null>): Promise<v
 }
 
 /** Execute preview generation in a compute Worker. Returns file paths and the cache manifest. */
-export async function workerGeneratePreview(params: PreviewWorkerParams): Promise<PreviewWorkerResult> {
+export async function workerGeneratePreview(
+  params: PreviewWorkerParams,
+  context?: TaskContext,
+): Promise<PreviewWorkerResult> {
   const started = performance.now();
   if (!MODELING_MODES.has(params.modeling_mode)) {
     throw new ValueError(`'${params.modeling_mode}' is not a valid ModelingMode`);
   }
   const mode = params.modeling_mode;
+  // The pipeline decodes images with the Pillow port, which needs the codec of this Worker.
+  await initImageCodec();
   log.debug("Worker preview started", {
     event: "worker_preview_started",
     hue_weight: params.hue_weight,
@@ -222,7 +236,7 @@ export async function workerGeneratePreview(params: PreviewWorkerParams): Promis
       material_max_layer_count: params.material_max_layer_count,
       material_delta_e00_tolerance: params.material_delta_e00_tolerance,
       replacement_regions: params.replacement_regions,
-    })) as [unknown, Record<string, any> | null, string];
+    }, { context })) as [unknown, Record<string, any> | null, string];
   } catch (error) {
     if (
       error instanceof ValueError || error instanceof PyTypeError || error instanceof KeyError ||
@@ -377,22 +391,95 @@ export interface ModelWorkerResult {
   mirror_span_mm?: number;
 }
 
+const fileBytes = async (path: unknown): Promise<number | null> => {
+  if (typeof path !== "string" || !path) return null;
+  return (await readFile(path))?.size ?? null;
+};
+
 /**
- * Execute 3MF model generation in a compute Worker. core.converter.generate_final_model is not in main
- * (core/converter.ts only has convert_image_to_3d), so this raises NotImplementedError after the original
- * parameter normalisation.
+ * Execute 3MF model generation in a compute Worker: `core.converter.generate_final_model` with the supplied
+ * parameters. The 3MF export reads the machine registry and saved templates, which this Worker loads first.
  */
 export async function workerGenerateModel(
-  { image_path: imagePath, params }: { image_path: string; lut_path: string; params: Record<string, unknown> },
+  { image_path: imagePath, lut_path: lutPath, params }:
+    { image_path: string; lut_path: string; params: Record<string, unknown> },
+  context?: TaskContext,
 ): Promise<ModelWorkerResult> {
+  // The pipeline decodes images with the Pillow port, which needs the codec of this Worker.
+  await initImageCodec();
   const normalized = await normalizePuzzlePieceTargetWidth(imagePath, params);
+  const started = performance.now();
+  const count = (key: string) => {
+    const value = normalized[key];
+    return value instanceof Set || value instanceof Map ? value.size : Array.isArray(value) ? value.length : 0;
+  };
   log.debug("Worker model generation started", {
     event: "worker_model_started",
     image_name: imagePath.split("/").at(-1),
+    lut_path: lutPath,
     target_width_mm: normalized.target_width_mm,
+    color_mode: normalized.color_mode,
     modeling_mode: normalized.modeling_mode,
+    quantize_colors: normalized.quantize_colors,
+    enable_cleanup: normalized.enable_cleanup,
+    replacement_count: count("replacement_regions"),
+    recipe_override_count: count("recipe_overrides"),
+    free_color_count: count("free_color_set"),
+    fridge_magnet_count: count("fridge_magnets"),
+    enable_relief: normalized.enable_relief,
+    enable_outline: normalized.enable_outline,
+    enable_cloisonne: normalized.enable_cloisonne,
   });
-  throw new NotImplementedError("core.converter.generate_final_model is not ported yet (rasterpipe)");
+  if (normalized.modeling_mode === "vector" && pyBool(normalized.enable_outline)) {
+    const width = Number(normalized.outline_width);
+    log.debug("Vector outline normalized", {
+      event: "vector_outline_normalized",
+      modeling_mode: "vector",
+      enable_outline: true,
+      outline_width: normalized.outline_width === null || normalized.outline_width === undefined ||
+          Number.isNaN(width) ? null : width,
+    });
+  }
+  await ensureMachineRegistrySource();
+  setTemplateStore(new BrowserTemplateStore());
+  const exportTransformMetadata: Record<string, unknown> = {};
+  let resultTuple: Awaited<ReturnType<typeof generateFinalModel>>;
+  try {
+    resultTuple = await generateFinalModel({
+      image_path: imagePath,
+      lut_path: lutPath,
+      export_transform_metadata: exportTransformMetadata,
+      ...normalized,
+    } as Parameters<typeof generateFinalModel>[0], { context });
+  } catch (error) {
+    if (
+      error instanceof CachedPreviewAnalysisError || error instanceof ValueError || error instanceof PyTypeError ||
+      error instanceof KeyError || error instanceof OSError || error instanceof RuntimeError
+    ) {
+      log.error("Worker model generation failed", {
+        event: "worker_model_failed", error_type: error.name, error_message: error.message, error,
+      });
+    }
+    throw error;
+  }
+  const [threemfPath, glbPath, , statusMsg] = resultTuple;
+  log.debug("Worker model generation complete", {
+    event: "worker_model_done",
+    duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
+    status_msg: statusMsg,
+    threemf_path: threemfPath,
+    threemf_bytes: await fileBytes(threemfPath),
+    glb_path: glbPath,
+    glb_bytes: await fileBytes(glbPath),
+  });
+  const result: ModelWorkerResult = { threemf_path: threemfPath, glb_path: glbPath, status_msg: statusMsg };
+  const xMirrored = exportTransformMetadata.x_mirrored;
+  const mirrorSpanMm = exportTransformMetadata.mirror_span_mm;
+  if (typeof xMirrored === "boolean" && typeof mirrorSpanMm === "number") {
+    result.x_mirrored = xMirrored;
+    result.mirror_span_mm = mirrorSpanMm;
+  }
+  return result;
 }
 
 // ---------------------------------------------------------------- preview GLB (async_glb.py)
@@ -421,8 +508,49 @@ export interface GlbBuildResult {
 }
 
 /** core.converter.generate_segmented_glb (rasterpipe), not in main yet. */
-function generateSegmentedGlb(_cache: Record<string, any>, _options: { outputPath: string }): string | null {
-  throw new NotImplementedError("generate_segmented_glb (core/pipeline/s11_glb_preview.py) is not ported yet");
+/** An (H, W[, C]) NumPy array of the cache as the pipeline's ImageArray (the same data). */
+function toImageArray(value: unknown): ImageArray<any> | null {
+  if (!isNdArray(value)) return isImageArray(value) ? value : null;
+  const [height, width, channels = 1] = value.shape;
+  return { data: value.data as any, height, width, channels };
+}
+
+/**
+ * `generate_segmented_glb(cache, output_path=…)`: core/pipeline/s11_glb_preview.ts writes the GLB to a new
+ * temporary file; it is moved to `outputPath`, the path the route claimed. The contours are written into `cache`.
+ */
+async function generateSegmentedGlb(cache: Record<string, any>, { outputPath }: { outputPath: string }):
+  Promise<string | null> {
+  const glbCache: SegmentedGlbCache = {
+    ...cache,
+    matched_rgb: toImageArray(cache.matched_rgb),
+    mask_solid: toImageArray(cache.mask_solid),
+    backing_mask: toImageArray(cache.backing_mask),
+  };
+  await Promise.all([initGeos(), initEarcut()]);
+  const built = await s11GenerateSegmentedGlb(await loadOpenCV(), glbCache);
+  if ("color_contours" in glbCache) cache.color_contours = glbCache.color_contours;
+  if (built === null) return null;
+  try {
+    const file = await readFile(built);
+    if (file === null) throw new OSError(`No such file: ${built}`);
+    await writeFileAt(outputPath, file);
+  } finally {
+    await removeFile(built).catch(() => false);
+  }
+  return outputPath;
+}
+
+async function writeFileAt(path: string, file: Blob): Promise<void> {
+  const writer = await openFileWriter(path);
+  try {
+    const reader = file.stream().getReader();
+    for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) writer.write(chunk.value);
+    await writer.close();
+  } catch (error) {
+    await writer.abort().catch(() => undefined);
+    throw error;
+  }
 }
 
 /** `_RECENT_MESH.render` without the in-flight sharing (see preview_mesh_cache.ts). */

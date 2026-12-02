@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// The raster main flow through the converter routes, as the page calls them: a LUT uploaded with /api/lut/upload
+// and chosen by name (LUTManager.resolve_source_selection), POST /api/convert/preview (form), the background GLB,
+// POST /api/convert/generate and the 3MF download. It checks that the routes answer 200 and that the downloads
+// are a GLB and a ZIP; the values of each step are compared in the unit tests.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { type Page, REPO_DIR, apiJson, expect, openApp, test } from "./fixtures";
+
+const COLOR_MODE = "4-Color (RYBW)";
+
+/** POST a multipart form from the page. A number list becomes a file; "image" is a small generated PNG. */
+function postForm(
+  page: Page, url: string, fields: Record<string, string | number[]>,
+): Promise<{ status: number; text: string }> {
+  return page.evaluate(async ([target, values]) => {
+    const form = new FormData();
+    for (const [key, value] of Object.entries(values)) {
+      if (key === "image") {
+        const canvas = new OffscreenCanvas(24, 16);
+        const context = canvas.getContext("2d")!;
+        ["#e03030", "#30a040", "#2040d0", "#f0f0f0"].forEach((color, index) => {
+          context.fillStyle = color;
+          context.fillRect(index * 6, 0, 6, 16);
+        });
+        form.append("image", await canvas.convertToBlob({ type: "image/png" }), "stripes.png");
+      } else if (Array.isArray(value)) {
+        form.append(key, new Blob([new Uint8Array(value)]), "rybw4.npy");
+      } else {
+        form.append(key, value);
+      }
+    }
+    const response = await fetch(target, { method: "POST", body: form });
+    return { status: response.status, text: await response.text() };
+  }, [url, fields] as const);
+}
+
+/** GET a file and return its status, size and first bytes. */
+function download(page: Page, url: string): Promise<{ status: number; size: number; head: number[] }> {
+  return page.evaluate(async (target) => {
+    const response = await fetch(target);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    return { status: response.status, size: bytes.length, head: [...bytes.subarray(0, 4)] };
+  }, url);
+}
+
+test("an uploaded LUT image goes from preview to a 3MF download", async ({ page, site }) => {
+  test.setTimeout(240_000);
+  const logs: string[] = [];
+  page.context().on("console", (message) => logs.push(message.text()));
+  const problems = () => logs.filter((line) => /glb|error|fail/i.test(line)).join("\n");
+  await openApp(page, site);
+
+  const lut = readFileSync(join(REPO_DIR, "tests/fixtures/common/luts/rybw4.npy"));
+  const uploaded = await postForm(page, "/api/lut/upload", { file: [...lut] });
+  expect(uploaded.status, uploaded.text).toBe(200);
+  const lutName = (JSON.parse(uploaded.text) as { name: string }).name;
+
+  const missing = await postForm(page, "/api/convert/preview", {
+    image: "", source_kind: "legacy_single", lut_name: "no such lut",
+  });
+  expect(missing).toEqual({ status: 404, text: '{"detail":"LUT not found: no such lut"}' });
+
+  const preview = await postForm(page, "/api/convert/preview", {
+    image: "", source_kind: "legacy_single", lut_name: lutName, color_mode: COLOR_MODE, target_width_mm: "12",
+    modeling_mode: "high-fidelity", quantize_colors: "8",
+  });
+  expect(preview.status, `${preview.text}\n${problems()}`).toBe(200);
+  const { session_id: sessionId } = JSON.parse(preview.text) as { session_id: string };
+  expect(sessionId).toBeTruthy();
+
+  // The segmented GLB preview is built in the background.
+  let glb: { status: string; glb_url?: string | null } = { status: "pending" };
+  for (const started = Date.now(); glb.status === "pending" && Date.now() - started < 120_000;) {
+    await page.waitForTimeout(250);
+    glb = await apiJson(page, "GET", `/api/convert/glb-status/${sessionId}`);
+  }
+  expect(glb.status, `${JSON.stringify(glb)}\n${problems()}`).toBe("ready");
+  const glbFile = await download(page, glb.glb_url!);
+  expect([glbFile.status, String.fromCharCode(...glbFile.head)]).toEqual([200, "glTF"]);
+
+  const generated = await apiJson<{ download_url: string }>(page, "POST", "/api/convert/generate", {
+    session_id: sessionId,
+    params: { lut_name: lutName, target_width_mm: 12, color_mode: COLOR_MODE, modeling_mode: "high-fidelity" },
+  });
+  const threemf = await download(page, generated.download_url);
+  expect([threemf.status, threemf.head.slice(0, 2)]).toEqual([200, [0x50, 0x4b]]);
+});
