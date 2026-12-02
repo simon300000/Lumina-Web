@@ -65,6 +65,8 @@ async function appFile(path: string, integrity: string, event: FetchEvent): Prom
   try {
     response = await fetchAppFile(path, integrity);
   } catch {
+    // A module that was not downloaded with the app must be from the same version as the code that calls it.
+    if (path.startsWith("/wasm/") && !manifest?.files[path]?.precache) return Response.error();
     // A newer version may already be on the server. Use the file, but do not cache it as ours.
     return fetch(path);
   }

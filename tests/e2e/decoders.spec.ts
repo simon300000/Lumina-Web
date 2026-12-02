@@ -2,9 +2,10 @@
 // HEIF, RAW and SVG decoding in a real compute Worker of every browser. The expected hashes are from the
 // desktop libraries (tests/fixtures/heicraw). The camera file is not in Git: run tools/fetch-raw-samples.mjs.
 // The failures of downloads and Workers are real. A real lack of memory is not tested.
-import { existsSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { REPO_DIR, type Page, api, expect, openApp, test } from "./fixtures";
+import { E2E_DIST, REPO_DIR, type Page, type Site, api, expect, openApp, test } from "./fixtures";
 
 const FIXTURES = join(REPO_DIR, "tests/fixtures/heicraw");
 const CAMERAS = join(REPO_DIR, "tests/local-data/raw");
@@ -78,29 +79,73 @@ test("uploads a RAW file, reports damaged ones, and continues after a file that 
 const slow = join(CAMERAS, "fujifilm-x-s10-xtrans.raf");
 test("ends a RAW conversion that is running when its request is cancelled", async ({ page }) => {
   test.skip(!existsSync(slow), "run tools/fetch-raw-samples.mjs");
-  // This file takes many seconds, and LibRaw cannot be interrupted, so the Worker must be ended.
-  const cancelled = await upload(page, slow, 1500);
+  // This file takes many seconds, and LibRaw cannot be interrupted, so the Worker must be ended. LibRaw is
+  // already loaded, so after 4 seconds the conversion is most likely in LibRaw. There is no direct proof of it.
+  expect((await upload(page, join(FIXTURES, "raw/bayer_rggb.dng"))).status).toBe(200);
+  const cancelled = await upload(page, slow, 4000);
   expect({ status: cancelled.status, text: cancelled.text }).toEqual({ status: 0, text: "AbortError" });
+  expect(cancelled.ms).toBeGreaterThan(3500);
   expect(cancelled.ms).toBeLessThan(10_000);
   expect((await upload(page, join(FIXTURES, "raw/bayer_rggb.dng"))).status).toBe(200);
 });
 
-test("uses cached decoders offline", async ({ page, site }) => {
-  await site.stop();
-  const expected = json("heif.json").cases["rgb_large.heic"].memory.load.sha256;
-  expect((await decode(page, "heif", join(FIXTURES, "heif/rgb_large.heic"))).text).toContain(expected);
-  expect((await upload(page, join(FIXTURES, "raw/bayer_rggb.dng"))).status).toBe(200);
+test("uploads HEIC files and reports damaged ones", async ({ page }) => {
+  for (const name of ["orientation_6.heic", "icc.heic"]) {
+    expect((await upload(page, join(FIXTURES, "heif", name))).status).toBe(200);
+  }
+  for (const name of ["heif/bad_garbage.heic", "heif/av1_brand_mif1.heic", "heif_open/bad_aux_no_decoder.heic"]) {
+    const { status, text } = await upload(page, join(FIXTURES, name));
+    expect({ name, status, detail: JSON.parse(text).detail }).toEqual(
+      { name, status: 422, detail: json("heif_upload.json").cases[name].detail },
+    );
+  }
+  // Upstream does not catch the size limit, so it is a server error.
+  expect((await upload(page, join(FIXTURES, "heif/bad_claims_30000x30000.heic"))).status).toBe(500);
+  expect((await upload(page, join(FIXTURES, "heif/rgb.heic"))).status).toBe(200);
 });
 
-test("offline without a cached decoder fails without blaming the file, and works again online", async ({ page, site }) => {
-  await page.evaluate(async () => {
-    for (const name of await caches.keys()) {
-      const cache = await caches.open(name);
-      for (const request of await cache.keys()) {
-        if (/\/wasm\/(libraw|resvg)\//.test(request.url)) await cache.delete(request);
-      }
-    }
-  });
+const decoderRequests = (site: Site) => site.requests
+  .map((request) => /\/wasm\/(heif|libraw|resvg)\//.exec(request)?.[1])
+  .filter((name) => name !== undefined);
+
+test("only downloads a decoder when a file needs it", async ({ page, site }) => {
+  await page.waitForTimeout(3000);
+  expect(site.requests.some((request) => request.includes("/wasm/imagecodec/"))).toBe(true);
+  expect(decoderRequests(site)).toEqual([]);
+  expect((await upload(page, join(FIXTURES, "heif/rgb.heic"))).status).toBe(200);
+  expect([...new Set(decoderRequests(site))]).toEqual(["heif"]);
+});
+
+test("uses a decoder offline after its first use", async ({ page, site }) => {
+  const heic = join(FIXTURES, "heif/rgb_large.heic");
+  const raw = join(FIXTURES, "raw/bayer_rggb.dng");
+  const expected = json("heif.json").cases["rgb_large.heic"].memory.load.sha256;
+  expect((await decode(page, "heif", heic)).text).toContain(expected);
+  expect((await upload(page, raw)).status).toBe(200);
+  await page.waitForTimeout(500);
+
+  await site.stop();
+  await page.reload();
+  await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
+  expect((await decode(page, "heif", heic)).text).toContain(expected);
+  expect((await upload(page, raw)).status).toBe(200);
+});
+
+test("never uses a decoder of another version", async ({ page, site }) => {
+  const next = mkdtempSync(join(tmpdir(), "lumina-e2e-"));
+  cpSync(E2E_DIST, next, { recursive: true });
+  // Still a valid module: an empty custom section.
+  const wasm = join(next, "wasm/resvg/resvg.wasm");
+  writeFileSync(wasm, Buffer.concat([readFileSync(wasm), Buffer.from([0, 2, 1, 0x78])]));
+  const svg = join(FIXTURES, "svg/filters.svg");
+  site.directory = next;
+  expect((await decode(page, "svg", svg)).status).toBe(500);
+  expect(decoderRequests(site)).toContain("resvg");
+  site.directory = E2E_DIST;
+  expect((await decode(page, "svg", svg)).status).toBe(200);
+});
+
+test("offline before the first use of a decoder fails without blaming the file, and works again online", async ({ page, site }) => {
   await site.stop();
   const svg = join(FIXTURES, "svg/filters.svg");
   const raw = await upload(page, join(FIXTURES, "raw/bayer_rggb.dng"));

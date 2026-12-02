@@ -13,6 +13,8 @@ export const REPO_DIR = resolve(WEB_DIR, "..");
 const UPSTREAM_DIR = join(REPO_DIR, "upstream");
 const WASM_DIR = join(REPO_DIR, "build/wasm");
 const WASM_EXTENSIONS = [".js", ".mjs", ".wasm", ".data"];
+/** Decoders that most visits do not need, so the first visit does not download them. */
+const ON_DEMAND = /^wasm\/(heif|libraw|resvg)\//;
 
 const MIME: Record<string, string> = {
   ".data": "application/octet-stream",
@@ -138,8 +140,10 @@ export function sitePlugin(): Plugin {
         const bytes = readFileSync(file);
         files[name === "index.html" ? "/" : `/${name}`] = {
           integrity: `sha256-${createHash("sha256").update(bytes).digest("base64")}`,
-          // Code must be available offline as one version. Large public resources are cached when first used.
-          precache: /\.(html|js|mjs|css|wasm)$/.test(name) || name.startsWith("data/") || name === "favicon.ico",
+          // Code must be available offline as one version. Large public resources and the decoders in
+          // ON_DEMAND are cached when first used. The service worker never uses another version of a decoder.
+          precache: (/\.(html|js|mjs|css|wasm)$/.test(name) && !ON_DEMAND.test(name))
+            || name.startsWith("data/") || name === "favicon.ico",
         };
       }
       const manifest: AppManifest = {
