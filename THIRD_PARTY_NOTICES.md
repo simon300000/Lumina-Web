@@ -109,8 +109,9 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
 ### XML
 
 - **libexpat 2.9.0** (`third_party/expat`, tag `R_2_9_0`, commit `a76b1174c1ea52abb639a4c69d52b630a8a106a2`,
-  https://github.com/libexpat/libexpat) — MIT, see `third_party/expat/COPYING`. Built without changes into
-  `expat.wasm` by `native/wasm/expat/build.sh`.
+  https://github.com/libexpat/libexpat) — MIT, see `third_party/expat/COPYING` (copied unchanged to
+  `native/wasm/expat/licenses/expat-COPYING.txt` for the license page). Built without changes into `expat.wasm` by
+  `native/wasm/expat/build.sh`.
 - **CPython 3.12.16** (https://github.com/python/cpython, tag `v3.12.16`) — PSF-2.0, Copyright (c) 2001 Python
   Software Foundation; All Rights Reserved. `_elementtree.c`: Copyright (c) 1999-2009 by Secret Labs AB and
   Fredrik Lundh. `ElementTree.py` and `ElementPath.py`: Copyright (c) 1999-2009 by Fredrik Lundh. License text:
