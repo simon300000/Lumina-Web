@@ -1,0 +1,2247 @@
+{
+ "single": [
+  {
+   "args": [
+    null,
+    null
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    null,
+    0
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    null,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    null,
+    2
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    null,
+    3
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    null,
+    -1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be >= 0"
+   }
+  },
+  {
+   "args": [
+    null,
+    "1"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    null,
+    "x"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be an integer"
+   }
+  },
+  {
+   "args": [
+    null,
+    1.7
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    null,
+    true
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    [],
+    null
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [],
+    0
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [],
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    [],
+    2
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    [],
+    3
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    [],
+    -1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be >= 0"
+   }
+  },
+  {
+   "args": [
+    [],
+    "1"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    [],
+    "x"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be an integer"
+   }
+  },
+  {
+   "args": [
+    [],
+    1.7
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    [],
+    true
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    null
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    0
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    1
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    2
+   ],
+   "result": 2
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    3
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    -1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be >= 0"
+   }
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    "1"
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    "x"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be an integer"
+   }
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    1.7
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Bambu_PLA_Basic_Black",
+     "Bambu_PLA_Basic_White",
+     "Bambu_PLA_Red"
+    ],
+    true
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    null
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    0
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    1
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    2
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    3
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    -1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be >= 0"
+   }
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    "1"
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    "x"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be an integer"
+   }
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    1.7
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Red",
+     "Blue"
+    ],
+    true
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    null
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    0
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    1
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    2
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    3
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    -1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be >= 0"
+   }
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    "1"
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    "x"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be an integer"
+   }
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    1.7
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "Jade White",
+     "Black"
+    ],
+    true
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    null
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    0
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    1
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    2
+   ],
+   "result": 2
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    3
+   ],
+   "result": 3
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    -1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be >= 0"
+   }
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "1"
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "x"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be an integer"
+   }
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    1.7
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    true
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    null
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    0
+   ],
+   "result": 0
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    1
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    2
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    3
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    -1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be >= 0"
+   }
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    "1"
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    "x"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index must be an integer"
+   }
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    1.7
+   ],
+   "result": 1
+  },
+  {
+   "args": [
+    [
+     "x",
+     "snow"
+    ],
+    true
+   ],
+   "result": 1
+  }
+ ],
+ "pairs": [
+  {
+   "args": [
+    "material_archive",
+    null,
+    null,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    null,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    null,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    null,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    0,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    0,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    0,
+    3,
+    null
+   ],
+   "result": [
+    0,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    0,
+    3,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    2,
+    0,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    2,
+    0,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    2,
+    3,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    2,
+    3,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    5,
+    0,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    5,
+    0,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    5,
+    3,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    null,
+    5,
+    3,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index requires selected_materials"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    null,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    null,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    null,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    null,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    0,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    0,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    0,
+    3,
+    null
+   ],
+   "result": [
+    0,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    0,
+    3,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    2,
+    0,
+    null
+   ],
+   "result": [
+    2,
+    2
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    2,
+    0,
+    1
+   ],
+   "result": [
+    2,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    2,
+    3,
+    null
+   ],
+   "result": [
+    2,
+    2
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    2,
+    3,
+    1
+   ],
+   "result": [
+    2,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    5,
+    0,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    5,
+    0,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    5,
+    3,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    5,
+    3,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    null,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    null,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    null,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    null,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    0,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    0,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    0,
+    3,
+    null
+   ],
+   "result": [
+    0,
+    0
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    0,
+    3,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    2,
+    0,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    2,
+    0,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    2,
+    3,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    2,
+    3,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    5,
+    0,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    5,
+    0,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    5,
+    3,
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "material_archive",
+    [
+     "a",
+     "b"
+    ],
+    5,
+    3,
+    1
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "material_backing_material_index is outside selected_materials range"
+   }
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    null,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    null,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    null,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    null,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    0,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    0,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    0,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    0,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    2,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    2,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    2,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    2,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    5,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    5,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    5,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    null,
+    5,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    null,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    null,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    null,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    null,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    0,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    0,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    0,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    0,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    2,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    2,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    2,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    2,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    5,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    5,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    5,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "Black",
+     "White",
+     "Red"
+    ],
+    5,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    null,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    null,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    null,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    null,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    0,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    0,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    0,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    0,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    2,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    2,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    2,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    2,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    5,
+    0,
+    null
+   ],
+   "result": [
+    0,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    5,
+    0,
+    1
+   ],
+   "result": [
+    0,
+    1
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    5,
+    3,
+    null
+   ],
+   "result": [
+    3,
+    null
+   ]
+  },
+  {
+   "args": [
+    "lut",
+    [
+     "a",
+     "b"
+    ],
+    5,
+    3,
+    1
+   ],
+   "result": [
+    3,
+    1
+   ]
+  }
+ ]
+}

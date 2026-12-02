@@ -490,3 +490,86 @@ export const ResetReplacementsResponse = DynamicMaterialResultResponse.extend("R
   selection: SelectionDocumentResponse.nullable().default(null),
 }).after(validateBenefitCaps);
 export type ResetReplacementsResponse = t.Infer<typeof ResetReplacementsResponse>;
+
+// ---- Gradient card Stage A extraction (material-calibration)
+
+/** Summary of a completed Stage A fit. */
+export const StageAFitSummaryResponse = t.model("StageAFitSummaryResponse", {
+  substrate_count: t.int(),
+  channel_count: t.int(),
+  substrates: strList(),
+  colors: strList(),
+  overall_validation: anyDict(),
+  warnings: strList(),
+});
+
+/** Warped sample ROI geometry for gradient-card extraction. */
+export const GradientCardSampleBoxResponse = t.model("GradientCardSampleBoxResponse", {
+  row: t.int(),
+  col: t.int(),
+  x: t.int(),
+  y: t.int(),
+  width: t.int(),
+  height: t.int(),
+  thickness_layers: t.int(),
+});
+
+/** Summary of extracted gradient-card material data. */
+export const GradientCardMaterialSummaryResponse = t.model("GradientCardMaterialSummaryResponse", {
+  sample_count: t.int(),
+  per_substrate_sample_count: t.int(),
+  grid_rows: t.int(),
+  grid_cols: t.int(),
+  layer_height_mm: t.float(),
+  warp_width_px: t.int().nullable().default(null),
+  warp_height_px: t.int().nullable().default(null),
+  thickness_layers: t.list(t.int()).default(() => []),
+  sample_boxes: t.list(GradientCardSampleBoxResponse).default(() => []),
+  white_zero_rgb: t.list(t.int()).default(() => []),
+  black_zero_rgb: t.list(t.int()).default(() => []),
+  estimated_rgb: t.list(t.int()).default(() => []),
+  estimated_k: t.list(t.float()).default(() => []),
+});
+
+/** One orientation candidate in the ranking. */
+export const OrientationCandidateResponse = t.model("OrientationCandidateResponse", {
+  white_orientation: t.str(),
+  black_orientation: t.str(),
+  anchor_penalty: t.float().default(0.0),
+  mean_delta_e: t.float(),
+  rmse_linear: t.float(),
+  max_delta_e: t.float(),
+});
+
+/** Per-substrate orientation diagnostics. */
+export const SubstrateOrientationInfoResponse = t.model("SubstrateOrientationInfoResponse", {
+  signal_strength: t.float().default(0.0),
+  flat: t.bool().default(false),
+  manual_override: optionalStr(),
+  locked_to: optionalStr(),
+});
+
+/** Orientation detection reliability ranking. */
+export const OrientationRankingResponse = t.model("OrientationRankingResponse", {
+  orientation_reliable: t.bool(),
+  delta_e_gap: t.float(),
+  top_candidates: t.list(OrientationCandidateResponse).default(() => []),
+  white_signal_strength: t.float().nullable().default(null),
+  black_signal_strength: t.float().nullable().default(null),
+  white_orientation_info: SubstrateOrientationInfoResponse.nullable().default(null),
+  black_orientation_info: SubstrateOrientationInfoResponse.nullable().default(null),
+});
+
+/** Gradient-card Stage A extraction response. */
+export const GradientCardStageAExtractResponse = t.model("GradientCardStageAExtractResponse", {
+  session_id: t.str(),
+  status: t.str(),
+  message: t.str(),
+  stage_a_params_url: t.str(),
+  white_warp_preview_url: optionalStr(),
+  black_warp_preview_url: optionalStr(),
+  fit_summary: StageAFitSummaryResponse,
+  material_summary: GradientCardMaterialSummaryResponse,
+  orientation_ranking: OrientationRankingResponse.nullable().default(null),
+  warnings: strList(),
+});
