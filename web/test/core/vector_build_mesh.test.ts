@@ -6,8 +6,9 @@
  *
  * Acceptance, fixed before the first comparison (tolerances.json mesh_vertices_mm):
  * - The analysis is read from the fixture; the lumina-svg-core calls are replayed and
- *   their arguments are exactly the same; resolve_structure_plan (legacysvg) is replayed
- *   from its recorded result for the same outline width.
+ *   their arguments are exactly the same; resolve_structure_plan is replayed from its
+ *   recorded result for the same outline width, and each case runs again with
+ *   vector_structure.resolveStructurePlan.
  * - Per material, in scene order: name, mesh name, face colour, vertex and face counts,
  *   watertight and winding flags are E; the sorted float32 vertices and the index-free
  *   sorted float32 triangles are E; bounds are E as float64.
@@ -188,7 +189,7 @@ function describeMesh(name: string, mesh: Trimesh): Omit<Material, "volume" | "a
   };
 }
 
-async function check(c: Case, directory: string): Promise<void> {
+async function check(c: Case, directory: string, replayPlan = true): Promise<void> {
     const pool = readPool(readNpz(`${directory}${c.name}.npz`), "pool");
     const analysis = analysisOf(c, pool);
     const settings = c.settings;
@@ -212,7 +213,7 @@ async function check(c: Case, directory: string): Promise<void> {
         structureMode: settings?.structure ?? "Double-sided", backingColorId: 0, enableRelief: build.enable_relief ?? null,
         heightMode: build.height_mode ?? null, colorHeightMap: (build.color_height_map ?? null) as Record<string, unknown> | null,
         heightmapPath: build.heightmap_path ? HEIGHTMAP : null, heightmapMaxHeight: build.heightmap_max_height ?? null,
-        kernel, resolveStructurePlan: structure.resolve,
+        kernel, ...(replayPlan ? { resolveStructurePlan: structure.resolve } : {}),
       });
     } catch (error) {
       if (c.error === undefined) throw error;
@@ -221,7 +222,7 @@ async function check(c: Case, directory: string): Promise<void> {
     }
     expect(c.error).toBeUndefined();
     expect(used()).toBe(c.calls.length);
-    expect(structure.used()).toBe(c.structure_plans.length);
+    if (replayPlan) expect(structure.used()).toBe(c.structure_plans.length);
     expect((analysis.coordinate_domain as { toMetadata(): unknown }).toMetadata()).toEqual(c.scene_domain);
     if (c.preview_colors_after) {
       expect(Object.fromEntries([...analysis.preview_colors].map(([key, value]) => [String(key), [...value]])))
@@ -249,8 +250,11 @@ async function check(c: Case, directory: string): Promise<void> {
 
 describe.each(fixture.cases)("$name", (c) => {
   test("build_mesh with the API defaults", () => check(c, root));
+  test("build_mesh with the API defaults and vector_structure.resolveStructurePlan", () => check(c, root, false));
 });
 
 describe.each(optionsFixture.cases)("$name", (c) => {
   test("build_mesh with relief, coating or fridge magnets", () => check(c, optionsRoot));
+  test("build_mesh with relief, coating or fridge magnets and vector_structure.resolveStructurePlan", () =>
+    check(c, optionsRoot, false));
 });

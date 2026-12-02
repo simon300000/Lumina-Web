@@ -43,13 +43,14 @@ import {
 } from "../vector_layer_geometry.ts";
 import { type MaterialMeshes, type MaterialSlabs, materializeMaterialMeshes } from "../vector_material_meshing.ts";
 import { transformLayeredMesh } from "../vector_mesh_spill.ts";
+import { resolveStructurePlan as resolveVectorStructurePlan } from "../vector_structure.ts";
 import type { MatchedShape, VectorAnalysis } from "./analysis.ts";
 import { extractPolygonal } from "./legacy_geometry.ts";
-import { type VectorProcessor, VectorNotPortedError } from "./processor.ts";
+import type { VectorProcessor } from "./processor.ts";
 
 export const BASE_COLOR_GAP_MM = 0.005;
 
-/** The structure plan of vector_structure.py, which legacysvg ports; only what is read here. */
+/** The parts of vector_structure.VectorStructurePlan read here. */
 export interface StructurePlan {
   body: Geometry;
   envelope: Geometry;
@@ -58,10 +59,6 @@ export interface StructurePlan {
 }
 export type ResolveStructurePlan = (analysis: VectorAnalysis, outlineWidthMm: number) => StructurePlan;
 
-/** Until legacysvg ports `vector_structure.resolve_structure_plan`. */
-const resolveStructurePlanNotPorted: ResolveStructurePlan = () => {
-  throw new VectorNotPortedError("vector_structure.resolve_structure_plan is not ported yet (legacysvg)");
-};
 
 export interface BuildMeshOptions {
   structureMode?: string;
@@ -75,7 +72,7 @@ export interface BuildMeshOptions {
   kernel?: PrintGridKernel;
   /** The running compute task, to build materials in parallel Workers. Without it they are built here. */
   context?: Pick<TaskContext, "threads" | "map" | "checkCancelled">;
-  /** `vector_structure.resolve_structure_plan`. */
+  /** `vector_structure.resolve_structure_plan`; replaceable for tests. */
   resolveStructurePlan?: ResolveStructurePlan;
 }
 
@@ -652,7 +649,7 @@ export async function buildMesh(
 ): Promise<Scene> {
   const {
     structureMode = "Single-sided", backingColorId = 0, enableRelief = false,
-    kernel = svgCore, context, resolveStructurePlan = resolveStructurePlanNotPorted,
+    kernel = svgCore, context, resolveStructurePlan = resolveVectorStructurePlan,
   } = options;
   const stageTimings: Record<string, unknown> = { ...analysis.stage_timings };
   const totalStart = performance.now();
