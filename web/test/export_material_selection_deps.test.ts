@@ -6,7 +6,9 @@
 import { gunzipSync } from "fflate";
 import { expect, it } from "vitest";
 import { materialSelectionDependencies } from "../src/core/export_material_selection_deps.ts";
+import { MaterialArchiveUnavailableError } from "../src/core/errors.ts";
 import { NotPortedError } from "../src/core/pipeline/coordinator.ts";
+import { ValueError } from "../src/engine/errors.ts";
 import { fixtureBytes } from "./support/threemf.ts";
 
 const reference = JSON.parse(new TextDecoder().decode(gunzipSync(fixtureBytes("material_selection/cases.json.gz"))));
@@ -31,11 +33,11 @@ it("gives Python's colour systems and default material types", () => {
   expect(checked).toBe(403);
 });
 
-it("reports the parts that are not ported", async () => {
+it("connects the material library and the LUT sources, and reports the part that is not ported", async () => {
   const dependencies = materialSelectionDependencies();
-  await expect(dependencies.loadMaterials(["a"], {})).rejects.toThrow(NotPortedError);
+  await expect(dependencies.loadMaterials(["a"], {})).rejects.toThrow(MaterialArchiveUnavailableError);
   await expect(dependencies.resolveSourceSelection({
     sourceKind: "legacy_single", lutName: null, lutNames: null, materialType: null, vendor: null, dbNames: null,
-  })).rejects.toThrow(NotPortedError);
+  })).rejects.toThrow(new ValueError("legacy_single requires lut_name"));
   expect(() => dependencies.resolveMaterialArchiveBackingColorId([], null)).toThrow(NotPortedError);
 });
