@@ -1,0 +1,11 @@
+{
+ "generator": "gen_converter_state.py",
+ "source": "tools/oracle/gen_converter_state.py (formulas in the script)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 884590,
+   "sha256": "f1ab378afd018fd589e9a9a5b696df3ec9657e14789a4943c4d0024977b7db35"
+  }
+ }
+}
