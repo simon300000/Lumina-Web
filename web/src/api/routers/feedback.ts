@@ -161,10 +161,15 @@ export const BugReportRequest = t.model("BugReportRequest", {
 }).after((value) => {
   const fields = t.modelFieldsSet(value);
   // Older clients sent an optional email address without saying whether they want a reply.
-  if (!fields.has("needs_reply") && !fields.has("user_contact")) value.needs_reply = value.user_email !== null;
+  // Like `self.x = …` in Pydantic, every assignment adds the field to the fields set, even with the same value.
+  if (!fields.has("needs_reply") && !fields.has("user_contact")) {
+    value.needs_reply = value.user_email !== null;
+    t.markFieldsSet(value, "needs_reply");
+  }
   if (!value.needs_reply) {
     value.user_contact = null;
     value.user_email = null;
+    t.markFieldsSet(value, "user_contact", "user_email");
     return value;
   }
   const contact = value.user_contact || value.user_email;
@@ -175,7 +180,11 @@ export const BugReportRequest = t.model("BugReportRequest", {
     );
   }
   value.user_contact = contact;
-  if (EMAIL.test(contact)) value.user_email = contact;
+  t.markFieldsSet(value, "user_contact");
+  if (EMAIL.test(contact)) {
+    value.user_email = contact;
+    t.markFieldsSet(value, "user_email");
+  }
   return value;
 });
 export type BugReportRequest = t.Infer<typeof BugReportRequest>;
