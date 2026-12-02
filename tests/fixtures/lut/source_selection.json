@@ -1,0 +1,2073 @@
+{
+ "cases": [
+  {
+   "model": "LutSourceSelection",
+   "input": {},
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_single requires lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "lut_name": "a"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "a",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "lut_name": ""
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_single requires lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "lut_name": " "
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": " ",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "lut_name": 1
+   },
+   "errors": [
+    {
+     "type": "string_type",
+     "loc": [
+      "lut_name"
+     ],
+     "msg": "Input should be a valid string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "lut_name": null
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_single requires lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "lut_name": "a",
+    "lut_names": [
+     "b"
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "a",
+    "lut_names": [
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "other",
+    "lut_name": "a"
+   },
+   "errors": [
+    {
+     "type": "literal_error",
+     "loc": [
+      "source_kind"
+     ],
+     "msg": "Input should be 'legacy_single', 'legacy_multi' or 'native_bundle'"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": null,
+    "lut_name": "a"
+   },
+   "errors": [
+    {
+     "type": "literal_error",
+     "loc": [
+      "source_kind"
+     ],
+     "msg": "Input should be 'legacy_single', 'legacy_multi' or 'native_bundle'"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": " a ",
+    "lut_names": [
+     "a",
+     "b",
+     "a"
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a",
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": " ",
+    "lut_names": []
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": "　",
+    "lut_names": [
+     "b"
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "b",
+    "lut_names": [
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_names": [
+     "b",
+     "B",
+     "b "
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "b",
+    "lut_names": [
+     "b",
+     "B"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": "﻿a",
+    "lut_names": [
+     "a"
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "﻿a",
+    "lut_names": [
+     "﻿a",
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": [
+     "a.json"
+    ]
+   },
+   "output": {
+    "source_kind": "native_bundle",
+    "lut_name": null,
+    "lut_names": [],
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": [
+     "a.json"
+    ]
+   },
+   "fields_set": [
+    "db_names",
+    "material_type",
+    "source_kind",
+    "vendor"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "",
+    "vendor": "V",
+    "db_names": [
+     "a.json"
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, native_bundle requires material_type and vendor"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": null,
+    "db_names": [
+     "a.json"
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, native_bundle requires material_type and vendor"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": []
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, native_bundle requires at least one db_names entry"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": [
+     ""
+    ]
+   },
+   "output": {
+    "source_kind": "native_bundle",
+    "lut_name": null,
+    "lut_names": [],
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": [
+     ""
+    ]
+   },
+   "fields_set": [
+    "db_names",
+    "material_type",
+    "source_kind",
+    "vendor"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": "a.json"
+   },
+   "errors": [
+    {
+     "type": "list_type",
+     "loc": [
+      "db_names"
+     ],
+     "msg": "Input should be a valid list"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": null
+   },
+   "errors": [
+    {
+     "type": "list_type",
+     "loc": [
+      "db_names"
+     ],
+     "msg": "Input should be a valid list"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": [
+     1
+    ]
+   },
+   "errors": [
+    {
+     "type": "string_type",
+     "loc": [
+      "db_names",
+      0
+     ],
+     "msg": "Input should be a valid string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": [
+     "a.json"
+    ],
+    "lut_name": "x",
+    "lut_names": "y,z",
+    "unknown": 1
+   },
+   "output": {
+    "source_kind": "native_bundle",
+    "lut_name": "x",
+    "lut_names": [
+     "y",
+     "z"
+    ],
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": [
+     "a.json"
+    ]
+   },
+   "fields_set": [
+    "db_names",
+    "lut_name",
+    "lut_names",
+    "material_type",
+    "source_kind",
+    "vendor"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": null
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": null
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": ""
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": ""
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "   "
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "   "
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "a"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "a"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": " a , b ,, "
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a",
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": " a , b ,, "
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a",
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": ","
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": ","
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "a,a"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a",
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "a,a"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[]"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[\"a\", \" b \", \"\"]"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a",
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[\"a\", \" b \", \"\"]"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a",
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": " [\"a\"] "
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": " [\"a\"] "
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[1]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[1]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[null]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[null]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[\"a\""
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "[\"a\""
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[\"a\""
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "[\"a\"",
+    "lut_names": [
+     "[\"a\""
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[a]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[a]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "["
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "["
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "["
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "[",
+    "lut_names": [
+     "["
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "]"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "]"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "]"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "]",
+    "lut_names": [
+     "]"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "{\"a\": 1}"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "{\"a\": 1}"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "{\"a\": 1}"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "{\"a\": 1}",
+    "lut_names": [
+     "{\"a\": 1}"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[NaN]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[NaN]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[\"a\", 1]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[\"a\", 1]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "[11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "[11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111]"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "　a ,\u001cb "
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a",
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "　a ,\u001cb "
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a",
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "﻿a"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "﻿a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "﻿a"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "﻿a",
+    "lut_names": [
+     "﻿a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": "​a"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "​a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": "​a"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "​a",
+    "lut_names": [
+     "​a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": []
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": []
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a",
+     " a",
+     "a "
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a",
+     "a",
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": [
+     "a",
+     " a",
+     "a "
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "",
+     "  "
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": [
+     "",
+     "  "
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "　x　",
+     "﻿x"
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "x",
+     "﻿x"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": [
+     "　x　",
+     "﻿x"
+    ]
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "x",
+    "lut_names": [
+     "x",
+     "﻿x"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": []
+   },
+   "fields_set": [
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     1
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": [
+     1
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     null
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": [
+     null
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     [
+      "a"
+     ]
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": [
+     [
+      "a"
+     ]
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": [
+     "a",
+     true
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": [
+     "a",
+     true
+    ]
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": 1
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": 1
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": 1.5
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": 1.5
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": true
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": true
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": {}
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": {}
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_single",
+    "lut_name": "n",
+    "lut_names": {
+     "a": "b"
+    }
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "LutSourceSelection",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_name": null,
+    "lut_names": {
+     "a": "b"
+    }
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names must be a list of strings, JSON array string, or comma-separated string"
+    }
+   ]
+  },
+  {
+   "model": "Child",
+   "input": {
+    "lut_name": "a"
+   },
+   "output": {
+    "source_kind": "legacy_single",
+    "lut_name": "a",
+    "lut_names": [],
+    "material_type": null,
+    "vendor": null,
+    "db_names": [],
+    "extra_value": 7
+   },
+   "fields_set": [
+    "lut_name"
+   ]
+  },
+  {
+   "model": "Child",
+   "input": {},
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_single requires lut_name"
+    }
+   ]
+  },
+  {
+   "model": "Child",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_names": " a , b ",
+    "extra_value": "8"
+   },
+   "output": {
+    "source_kind": "legacy_multi",
+    "lut_name": "a",
+    "lut_names": [
+     "a",
+     "b"
+    ],
+    "material_type": null,
+    "vendor": null,
+    "db_names": [],
+    "extra_value": 8
+   },
+   "fields_set": [
+    "extra_value",
+    "lut_name",
+    "lut_names",
+    "source_kind"
+   ]
+  },
+  {
+   "model": "Child",
+   "input": {
+    "source_kind": "legacy_multi",
+    "lut_names": [
+     1
+    ],
+    "extra_value": "x"
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [
+      "lut_names"
+     ],
+     "msg": "Value error, lut_names entries must be strings"
+    },
+    {
+     "type": "int_parsing",
+     "loc": [
+      "extra_value"
+     ],
+     "msg": "Input should be a valid integer, unable to parse string as an integer"
+    }
+   ]
+  },
+  {
+   "model": "Child",
+   "input": {
+    "source_kind": "legacy_multi",
+    "extra_value": 1
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, legacy_multi requires lut_names or lut_name"
+    }
+   ]
+  },
+  {
+   "model": "Child",
+   "input": {
+    "source_kind": "native_bundle",
+    "material_type": "PLA",
+    "vendor": "V",
+    "db_names": []
+   },
+   "errors": [
+    {
+     "type": "value_error",
+     "loc": [],
+     "msg": "Value error, native_bundle requires at least one db_names entry"
+    }
+   ]
+  }
+ ]
+}

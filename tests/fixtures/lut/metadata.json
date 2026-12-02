@@ -1,0 +1,3574 @@
+{
+ "cases": [
+  {
+   "input": "{}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "null",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "AttributeError",
+     "'NoneType' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "input": "[]",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "AttributeError",
+     "'list' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "input": "\"text\"",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "AttributeError",
+     "'str' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "input": "1",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "AttributeError",
+     "'int' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "input": "1.5",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "AttributeError",
+     "'float' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "input": "true",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "AttributeError",
+     "'bool' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "input": "{\"palette\": {\"2\": {\"material\": \"A\"}, \"10\": {}, \"1\": {\"hex_color\": \"#FFF\"}}, \"9\": 1, \"3\": {\"5\": 1, \"4\": 2}}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"9\": 1, \"3\": {\"5\": 1, \"4\": 2}, \"palette\": {\"2\": {\"material\": \"A\"}, \"10\": {\"material\": \"PLA Basic\"}, \"1\": {\"material\": \"PLA Basic\", \"hex_color\": \"#FFF\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[[\"2\", \"A\", null, null], [\"10\", \"PLA Basic\", null, null], [\"1\", \"PLA Basic\", \"#FFF\", null]]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"9\": 1, \"3\": {\"5\": 1, \"4\": 2}}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"palette\": {\"White\": {\"material\": null, \"hex_color\": 5, \"color_name\": [\"x\"]}, \"Red\": \"x\", \"Blue\": {\"material\": 1.0}}}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {\"White\": {\"material\": \"None\", \"hex_color\": 5, \"color_name\": [\"x\"]}, \"Blue\": {\"material\": \"1.0\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[[\"White\", \"None\", 5, [\"x\"]], [\"Blue\", \"1.0\", null, null]]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"palette\": {\"White\": {\"material\": true, \"hex_color\": null}, \"White\": {\"material\": \"last\"}}}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {\"White\": {\"material\": \"last\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[[\"White\", \"last\", null, null]]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"palette\": [{\"color\": \"White\", \"material\": \"PLA\"}, {\"color\": \"Red\"}, {\"material\": \"PLA\"}, 5, \"color\", null, {\"color\": null, \"material\": 1.0, \"hex_color\": \"#000\", \"color_name\": \"n\"}]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {\"White\": {\"material\": \"PLA\"}, \"None\": {\"material\": \"1.0\", \"hex_color\": \"#000\", \"color_name\": \"n\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[[\"White\", \"PLA\", null, null], [\"None\", \"1.0\", \"#000\", \"n\"]]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"palette\": [{\"color\": \"White\", \"material\": \"A\"}, {\"color\": \"Red\", \"material\": \"B\"}, {\"color\": \"White\", \"material\": \"C\"}]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {\"White\": {\"material\": \"C\"}, \"Red\": {\"material\": \"B\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[[\"White\", \"A\", null, null], [\"Red\", \"B\", null, null], [\"White\", \"C\", null, null]]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"palette\": \"White\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"palette\": null}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"__proto__\": {\"a\": 1}, \"constructor\": 2, \"palette\": {\"__proto__\": {\"material\": \"P\"}}}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"__proto__\": {\"a\": 1}, \"constructor\": 2, \"palette\": {\"__proto__\": {\"material\": \"P\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[[\"__proto__\", \"P\", null, null]]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"__proto__\": {\"a\": 1}, \"constructor\": 2}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"manufacturer\": null, \"type\": 0, \"color_mode\": \"\", \"name\": \"n\", \"entries\": [1]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", \"\", 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"manufacturer\": 12, \"type\": [\"a\", 1.0], \"color_mode\": 5, \"layer_order\": null}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"12\", \"type\": \"['a', 1.0]\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"None\", \"color_mode\": 5}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"12\", \"['a', 1.0]\", 5, 5, 0.08, 0.42, 10, 0, \"None\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"manufacturer\": {\"b\": true, \"a\": null}, \"type\": false, \"color_mode\": null, \"layer_order\": 1.0}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"{'b': True, 'a': None}\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"1.0\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"{'b': True, 'a': None}\", \"\", null, 5, 0.08, 0.42, 10, 0, \"1.0\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": \"6\", \"layer_height_mm\": \"0.1\", \"line_width_mm\": 1, \"base_layers\": 2.9, \"base_channel_idx\": true}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 6, \"layer_height_mm\": 0.1, \"line_width_mm\": 1.0, \"base_layers\": 2, \"base_channel_idx\": 1, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 6, 0.1, 1.0, 2, 1, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": -0.5, \"layer_height_mm\": 1, \"line_width_mm\": -0.0, \"base_layers\": \" 1_0 \", \"base_channel_idx\": -3}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 0, \"layer_height_mm\": 1.0, \"line_width_mm\": -0.0, \"base_layers\": 10, \"base_channel_idx\": -3, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 0, 1.0, -0.0, 10, -3, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"layer_height_mm\": NaN, \"line_width_mm\": Infinity}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": NaN, \"line_width_mm\": Infinity, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, NaN, Infinity, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": 9007199254740993, \"base_layers\": 123456789012345678901234567890, \"base_channel_idx\": 1e20}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 9007199254740993, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 123456789012345678901234567890, \"base_channel_idx\": 100000000000000000000, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 9007199254740993, 0.08, 0.42, 123456789012345678901234567890, 100000000000000000000, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"layer_height_mm\": 123456789012345678901234567890}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 1.2345678901234568e+29, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 1.2345678901234568e+29, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"layer_height_mm\": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "OverflowError",
+     "int too large to convert to float"
+    ]
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": null}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "TypeError",
+     "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+    ]
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": \"x\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'x'"
+    ]
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": NaN}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "ValueError",
+     "cannot convert float NaN to integer"
+    ]
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": Infinity}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "OverflowError",
+     "cannot convert float infinity to integer"
+    ]
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": []}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "TypeError",
+     "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+    ]
+   }
+  },
+  {
+   "input": "{\"max_color_layers\": {}}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "TypeError",
+     "int() argument must be a string, a bytes-like object or a real number, not 'dict'"
+    ]
+   }
+  },
+  {
+   "input": "{\"layer_height_mm\": null}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "TypeError",
+     "float() argument must be a string or a real number, not 'NoneType'"
+    ]
+   }
+  },
+  {
+   "input": "{\"layer_height_mm\": \"x\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "ValueError",
+     "could not convert string to float: 'x'"
+    ]
+   }
+  },
+  {
+   "input": "{\"layer_height_mm\": [1]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "TypeError",
+     "float() argument must be a string or a real number, not 'list'"
+    ]
+   }
+  },
+  {
+   "input": "{\"base_layers\": \"1.5\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: '1.5'"
+    ]
+   }
+  },
+  {
+   "input": "{\"schema_version\": 2.0, \"capabilities\": [\"b\", \"\", null, 1, 1.0, \"a\", \"a\", \"\\ud83d\\ude00\", \"\\uffff\"], \"x\": 1}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"2.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"1\", \"1.0\", \"None\", \"a\", \"b\", \"legacy_lookup\", \"￿\", \"😀\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"x\": 1, \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"schema_version\": \"2.0\", \"capabilities\": [\"b\", \"None\", \"1\", \"1.0\", \"a\", \"a\", \"😀\", \"￿\"]}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", \"2.0\", [\"b\", \"None\", \"1\", \"1.0\", \"a\", \"a\", \"😀\", \"￿\"], {\"x\": 1}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"2.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"1\", \"1.0\", \"None\", \"a\", \"b\", \"legacy_lookup\", \"￿\", \"😀\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"2.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"1\", \"1.0\", \"None\", \"a\", \"b\", \"legacy_lookup\", \"￿\", \"😀\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"schema_version\": \"\", \"capabilities\": \"legacy\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"schema_version\": \"\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", \"\", [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"schema_version\": null, \"capabilities\": null}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "error": [
+      "TypeError",
+      "argument of type 'NoneType' is not iterable"
+     ]
+    },
+    "is_predictive_lut": {
+     "error": [
+      "TypeError",
+      "argument of type 'NoneType' is not iterable"
+     ]
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"schema_version\": false, \"capabilities\": {\"dynamic_layer_height\": 1}}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"False\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_height\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"schema_version\": \"False\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", \"False\", [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"False\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"False\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"capabilities\": [\"dynamic_layer_height\"]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_height\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"capabilities\": [\"dynamic_layer_height\"]}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [\"dynamic_layer_height\"], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_height\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_height\", \"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "true"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"capabilities\": \"a dynamic_layer_height b\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_height\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"capabilities\": 5}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "error": [
+      "TypeError",
+      "argument of type 'int' is not iterable"
+     ]
+    },
+    "is_predictive_lut": {
+     "error": [
+      "TypeError",
+      "argument of type 'int' is not iterable"
+     ]
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"capabilities\": [\"predictive_match\"]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"capabilities\": [\"predictive_match\"]}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [\"predictive_match\"], {}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\"]"
+    },
+    "supports_predictive_match": {
+     "json": "true"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"runtime_package\": null, \"stage_model\": null}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"runtime_package\": null, \"stage_model\": null, \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"runtime_package\": null, \"stage_model\": null}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"runtime_package\": {}, \"stage_model\": false}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\", \"predictive_model\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"runtime_package\": {}, \"stage_model\": false, \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"runtime_package\": {}, \"stage_model\": false}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\", \"predictive_model\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\", \"predictive_model\"]"
+    },
+    "supports_predictive_match": {
+     "json": "true"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"stage_model\": 1}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_model\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_stage_model\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"stage_model\": 1, \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"stage_model\": 1}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_model\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_stage_model\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_model\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_stage_model\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"source_kind\": \"predictive_package\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\", \"predictive_match\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"source_kind\": \"predictive_package\", \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"source_kind\": \"predictive_package\"}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\", \"predictive_match\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\", \"predictive_match\"]"
+    },
+    "supports_predictive_match": {
+     "json": "true"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"source_kind\": \"predictive_stage_model\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\", \"predictive_match\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_stage_model\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"source_kind\": \"predictive_stage_model\", \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"source_kind\": \"predictive_stage_model\"}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\", \"predictive_match\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_stage_model\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\", \"predictive_match\"]"
+    },
+    "supports_predictive_match": {
+     "json": "true"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_stage_model\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"source_kind\": \"colordb_backed\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"colordb_backed\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"source_kind\": \"colordb_backed\", \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"source_kind\": \"colordb_backed\"}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"colordb_backed\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"native_reference\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"colordb_backed\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"source_kind\": \"\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"source_kind\": \"\", \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"source_kind\": \"\"}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"source_kind\": 5, \"runtime_package\": 1}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"source_kind\": 5, \"runtime_package\": 1, \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"source_kind\": 5, \"runtime_package\": 1}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\"]"
+    },
+    "is_predictive_lut": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\", \"predictive_match\"]"
+    },
+    "supports_predictive_match": {
+     "json": "true"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"predictive_package\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"custom_recipe_supported\": 0.0}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"custom_recipe_supported\": 0.0, \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"custom_recipe_supported\": 0.0}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"custom_recipe_supported\": \"x\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"custom_recipe\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"custom_recipe_supported\": \"x\", \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"custom_recipe_supported\": \"x\"}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"custom_recipe\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"custom_recipe\", \"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "true"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"supported_modes\": []}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"supported_modes\": [], \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"supported_modes\": []}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "false"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"supported_modes\": \"ab\"}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"supported_modes\": \"ab\", \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"supported_modes\": \"ab\"}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "true"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"supported_modes\": {\"a\": 1}}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"supported_modes\": {\"a\": 1}, \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"supported_modes\": {\"a\": 1}}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "true"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[]"
+    }
+   }
+  },
+  {
+   "input": "{\"supported_modes\": [{}, 5, {\"mode_key\": \"k\", \"color_layers\": \"7\", \"layer_height_mm\": 1, \"layer_order\": null}, {\"mode_key\": \"\", \"color_layers\": 5.9, \"layer_height_mm\": 0.125}, {\"mode_key\": 0, \"layer_height_mm\": 0.375}, {\"mode_key\": 1.0, \"layer_order\": 2.0}, {\"color_layers\": null}, {\"layer_height_mm\": \"x\"}, {\"color_layers\": NaN}, {\"layer_height_mm\": NaN}, {\"mode_key\": [\"m\"], \"color_layers\": true}, {\"color_layers\": 9007199254740993}]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[{\"mode_key\": \"0.08x0\", \"color_layers\": 0, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"k\", \"color_layers\": 7, \"layer_height_mm\": 1.0, \"layer_order\": \"None\"}, {\"mode_key\": \"0.12x5\", \"color_layers\": 5, \"layer_height_mm\": 0.125, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"0.38x0\", \"color_layers\": 0, \"layer_height_mm\": 0.375, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"1.0\", \"color_layers\": 0, \"layer_height_mm\": 0.08, \"layer_order\": \"2.0\"}, {\"mode_key\": \"nanx0\", \"color_layers\": 0, \"layer_height_mm\": NaN, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"['m']\", \"color_layers\": 1, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"0.08x9007199254740993\", \"color_layers\": 9007199254740993, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"supported_modes\": [{}, 5, {\"mode_key\": \"k\", \"color_layers\": \"7\", \"layer_height_mm\": 1, \"layer_order\": null}, {\"mode_key\": \"\", \"color_layers\": 5.9, \"layer_height_mm\": 0.125}, {\"mode_key\": 0, \"layer_height_mm\": 0.375}, {\"mode_key\": 1.0, \"layer_order\": 2.0}, {\"color_layers\": null}, {\"layer_height_mm\": \"x\"}, {\"color_layers\": NaN}, {\"layer_height_mm\": NaN}, {\"mode_key\": [\"m\"], \"color_layers\": true}, {\"color_layers\": 9007199254740993}], \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"supported_modes\": [{}, 5, {\"mode_key\": \"k\", \"color_layers\": \"7\", \"layer_height_mm\": 1, \"layer_order\": null}, {\"mode_key\": \"\", \"color_layers\": 5.9, \"layer_height_mm\": 0.125}, {\"mode_key\": 0, \"layer_height_mm\": 0.375}, {\"mode_key\": 1.0, \"layer_order\": 2.0}, {\"color_layers\": null}, {\"layer_height_mm\": \"x\"}, {\"color_layers\": NaN}, {\"layer_height_mm\": NaN}, {\"mode_key\": [\"m\"], \"color_layers\": true}, {\"color_layers\": 9007199254740993}]}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[{\"mode_key\": \"0.08x0\", \"color_layers\": 0, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"k\", \"color_layers\": 7, \"layer_height_mm\": 1.0, \"layer_order\": \"None\"}, {\"mode_key\": \"0.12x5\", \"color_layers\": 5, \"layer_height_mm\": 0.125, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"0.38x0\", \"color_layers\": 0, \"layer_height_mm\": 0.375, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"1.0\", \"color_layers\": 0, \"layer_height_mm\": 0.08, \"layer_order\": \"2.0\"}, {\"mode_key\": \"nanx0\", \"color_layers\": 0, \"layer_height_mm\": NaN, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"['m']\", \"color_layers\": 1, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"0.08x9007199254740993\", \"color_layers\": 9007199254740993, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "true"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[{\"mode_key\": \"0.08x0\", \"color_layers\": 0, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"k\", \"color_layers\": 7, \"layer_height_mm\": 1.0, \"layer_order\": \"None\"}, {\"mode_key\": \"0.12x5\", \"color_layers\": 5, \"layer_height_mm\": 0.125, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"0.38x0\", \"color_layers\": 0, \"layer_height_mm\": 0.375, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"1.0\", \"color_layers\": 0, \"layer_height_mm\": 0.08, \"layer_order\": \"2.0\"}, {\"mode_key\": \"nanx0\", \"color_layers\": 0, \"layer_height_mm\": NaN, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"['m']\", \"color_layers\": 1, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}, {\"mode_key\": \"0.08x9007199254740993\", \"color_layers\": 9007199254740993, \"layer_height_mm\": 0.08, \"layer_order\": \"Top2Bottom\"}]"
+    }
+   }
+  },
+  {
+   "input": "{\"supported_modes\": [{\"color_layers\": Infinity}]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+     ]
+    }
+   },
+   "to_dict": {
+    "json": "{\"supported_modes\": [{\"color_layers\": Infinity}], \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"supported_modes\": [{\"color_layers\": Infinity}]}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+     ]
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "true"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+     ]
+    }
+   }
+  },
+  {
+   "input": "{\"supported_modes\": [{\"color_layers\": 5, \"layer_height_mm\": Infinity}]}",
+   "raw": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[{\"mode_key\": \"infx5\", \"color_layers\": 5, \"layer_height_mm\": Infinity, \"layer_order\": \"Top2Bottom\"}]"
+    }
+   },
+   "to_dict": {
+    "json": "{\"supported_modes\": [{\"color_layers\": 5, \"layer_height_mm\": Infinity}], \"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+   },
+   "palette": {
+    "json": "[]"
+   },
+   "fields": {
+    "json": "[\"\", \"\", null, 5, 0.08, 0.42, 10, 0, \"Top2Bottom\", null, [], {\"supported_modes\": [{\"color_layers\": 5, \"layer_height_mm\": Infinity}]}]"
+   },
+   "meta": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "is_predictive_lut": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[{\"mode_key\": \"infx5\", \"color_layers\": 5, \"layer_height_mm\": Infinity, \"layer_order\": \"Top2Bottom\"}]"
+    }
+   },
+   "methods": {
+    "get_schema_version": {
+     "json": "\"1.0\""
+    },
+    "get_capabilities": {
+     "json": "[\"dynamic_layer_count\", \"legacy_lookup\"]"
+    },
+    "supports_predictive_match": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_height": {
+     "json": "false"
+    },
+    "supports_dynamic_layer_count": {
+     "json": "true"
+    },
+    "supports_custom_recipe": {
+     "json": "false"
+    },
+    "get_source_kind": {
+     "json": "\"legacy_lookup\""
+    },
+    "get_supported_modes": {
+     "json": "[{\"mode_key\": \"infx5\", \"color_layers\": 5, \"layer_height_mm\": Infinity, \"layer_order\": \"Top2Bottom\"}]"
+    }
+   }
+  }
+ ],
+ "defaults": {
+  "json": "{\"palette\": {}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\"}"
+ },
+ "color_systems": [
+  [
+   null,
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "  ",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "BW",
+   "{\"name\": \"BW\", \"base\": 2, \"layer_count\": 5, \"slots\": [\"White\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Black\": 1}, \"corner_labels\": [\"白色 (左上)\", \"黑色 (右上)\", \"黑色 (右下)\", \"黑色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Black (TR)\", \"Black (BR)\", \"Black (BL)\"]}"
+  ],
+  [
+   " bw ",
+   "{\"name\": \"BW\", \"base\": 2, \"layer_count\": 5, \"slots\": [\"White\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Black\": 1}, \"corner_labels\": [\"白色 (左上)\", \"黑色 (右上)\", \"黑色 (右下)\", \"黑色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Black (TR)\", \"Black (BR)\", \"Black (BL)\"]}"
+  ],
+  [
+   "BW (Black & White)",
+   "{\"name\": \"BW\", \"base\": 2, \"layer_count\": 5, \"slots\": [\"White\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Black\": 1}, \"corner_labels\": [\"白色 (左上)\", \"黑色 (右上)\", \"黑色 (右下)\", \"黑色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Black (TR)\", \"Black (BR)\", \"Black (BL)\"]}"
+  ],
+  [
+   "bw x",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "4-Color",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "4-Color (CMYW)",
+   "{\"name\": \"CMYW\", \"slots\": [\"White\", \"Cyan\", \"Magenta\", \"Yellow\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [244, 238, 42, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Yellow\": 3}, \"corner_labels\": [\"白色 (左上)\", \"青色 (右上)\", \"品红 (右下)\", \"黄色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Cyan (TR)\", \"Magenta (BR)\", \"Yellow (BL)\"]}"
+  ],
+  [
+   "4color rybw",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "CMYW",
+   "{\"name\": \"CMYW\", \"slots\": [\"White\", \"Cyan\", \"Magenta\", \"Yellow\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [244, 238, 42, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Yellow\": 3}, \"corner_labels\": [\"白色 (左上)\", \"青色 (右上)\", \"品红 (右下)\", \"黄色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Cyan (TR)\", \"Magenta (BR)\", \"Yellow (BL)\"]}"
+  ],
+  [
+   "xRYBWx",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "5-Color Extended",
+   "{\"name\": \"5-Color Extended\", \"base\": 5, \"layer_count\": 6, \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255], \"4\": [20, 20, 20, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3, \"Black\": 4}, \"corner_labels\": [\"白色 (左上)\", \"红色 (右上)\", \"蓝色 (右下)\", \"黄色 (左下)\", \"黑色 (外层)\"], \"corner_labels_en\": [\"White (TL)\", \"Red (TR)\", \"Blue (BR)\", \"Yellow (BL)\", \"Black (Outer)\"]}"
+  ],
+  [
+   "5-Color",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "5COLOR extended",
+   "{\"name\": \"5-Color Extended\", \"base\": 5, \"layer_count\": 6, \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255], \"4\": [20, 20, 20, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3, \"Black\": 4}, \"corner_labels\": [\"白色 (左上)\", \"红色 (右上)\", \"蓝色 (右下)\", \"黄色 (左下)\", \"黑色 (外层)\"], \"corner_labels_en\": [\"White (TL)\", \"Red (TR)\", \"Blue (BR)\", \"Yellow (BL)\", \"Black (Outer)\"]}"
+  ],
+  [
+   "6-Color",
+   "{\"name\": \"6-Color\", \"base\": 6, \"layer_count\": 5, \"slots\": [\"White\", \"Cyan\", \"Magenta\", \"Green\", \"Yellow\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [0, 174, 66, 255], \"4\": [244, 238, 42, 255], \"5\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Green\": 3, \"Yellow\": 4, \"Black\": 5}, \"corner_labels\": [\"白色 (左上)\", \"青色 (右上)\", \"品红 (右下)\", \"黄色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Cyan (TR)\", \"Magenta (BR)\", \"Yellow (BL)\"]}"
+  ],
+  [
+   "6-Color (RYBWGK 1296)",
+   "{\"name\": \"6-Color (RYBW)\", \"base\": 6, \"layer_count\": 5, \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\", \"Green\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255], \"4\": [0, 174, 66, 255], \"5\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3, \"Green\": 4, \"Black\": 5}, \"corner_labels\": [\"白色 (左上)\", \"红色 (右上)\", \"蓝色 (右下)\", \"黄色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Red (TR)\", \"Blue (BR)\", \"Yellow (BL)\"]}"
+  ],
+  [
+   "6-Color (CMYWGK 1296)",
+   "{\"name\": \"6-Color\", \"base\": 6, \"layer_count\": 5, \"slots\": [\"White\", \"Cyan\", \"Magenta\", \"Green\", \"Yellow\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [0, 174, 66, 255], \"4\": [244, 238, 42, 255], \"5\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Green\": 3, \"Yellow\": 4, \"Black\": 5}, \"corner_labels\": [\"白色 (左上)\", \"青色 (右上)\", \"品红 (右下)\", \"黄色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Cyan (TR)\", \"Magenta (BR)\", \"Yellow (BL)\"]}"
+  ],
+  [
+   "cmywgk",
+   "{\"name\": \"6-Color\", \"base\": 6, \"layer_count\": 5, \"slots\": [\"White\", \"Cyan\", \"Magenta\", \"Green\", \"Yellow\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [0, 174, 66, 255], \"4\": [244, 238, 42, 255], \"5\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Green\": 3, \"Yellow\": 4, \"Black\": 5}, \"corner_labels\": [\"白色 (左上)\", \"青色 (右上)\", \"品红 (右下)\", \"黄色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Cyan (TR)\", \"Magenta (BR)\", \"Yellow (BL)\"]}"
+  ],
+  [
+   "RYBWGK",
+   "{\"name\": \"6-Color (RYBW)\", \"base\": 6, \"layer_count\": 5, \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\", \"Green\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255], \"4\": [0, 174, 66, 255], \"5\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3, \"Green\": 4, \"Black\": 5}, \"corner_labels\": [\"白色 (左上)\", \"红色 (右上)\", \"蓝色 (右下)\", \"黄色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Red (TR)\", \"Blue (BR)\", \"Yellow (BL)\"]}"
+  ],
+  [
+   "8-Color Max",
+   "{\"name\": \"8-Color Max\", \"slots\": [\"Slot 1 (White)\", \"Slot 2 (Cyan)\", \"Slot 3 (Magenta)\", \"Slot 4 (Yellow)\", \"Slot 5 (Black)\", \"Slot 6 (Red)\", \"Slot 7 (Deep Blue)\", \"Slot 8 (Green)\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [244, 238, 42, 255], \"4\": [0, 0, 0, 255], \"5\": [193, 46, 31, 255], \"6\": [10, 41, 137, 255], \"7\": [0, 174, 66, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Yellow\": 3, \"Black\": 4, \"Red\": 5, \"Deep Blue\": 6, \"Green\": 7}, \"corner_labels\": [\"TL\", \"TR\", \"BR\", \"BL\"]}"
+  ],
+  [
+   "8color",
+   "{\"name\": \"8-Color Max\", \"slots\": [\"Slot 1 (White)\", \"Slot 2 (Cyan)\", \"Slot 3 (Magenta)\", \"Slot 4 (Yellow)\", \"Slot 5 (Black)\", \"Slot 6 (Red)\", \"Slot 7 (Deep Blue)\", \"Slot 8 (Green)\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [244, 238, 42, 255], \"4\": [0, 0, 0, 255], \"5\": [193, 46, 31, 255], \"6\": [10, 41, 137, 255], \"7\": [0, 174, 66, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Yellow\": 3, \"Black\": 4, \"Red\": 5, \"Deep Blue\": 6, \"Green\": 7}, \"corner_labels\": [\"TL\", \"TR\", \"BR\", \"BL\"]}"
+  ],
+  [
+   "Merged",
+   "{\"name\": \"8-Color Max\", \"slots\": [\"Slot 1 (White)\", \"Slot 2 (Cyan)\", \"Slot 3 (Magenta)\", \"Slot 4 (Yellow)\", \"Slot 5 (Black)\", \"Slot 6 (Red)\", \"Slot 7 (Deep Blue)\", \"Slot 8 (Green)\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [244, 238, 42, 255], \"4\": [0, 0, 0, 255], \"5\": [193, 46, 31, 255], \"6\": [10, 41, 137, 255], \"7\": [0, 174, 66, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Yellow\": 3, \"Black\": 4, \"Red\": 5, \"Deep Blue\": 6, \"Green\": 7}, \"corner_labels\": [\"TL\", \"TR\", \"BR\", \"BL\"]}"
+  ],
+  [
+   " merged ",
+   "{\"name\": \"8-Color Max\", \"slots\": [\"Slot 1 (White)\", \"Slot 2 (Cyan)\", \"Slot 3 (Magenta)\", \"Slot 4 (Yellow)\", \"Slot 5 (Black)\", \"Slot 6 (Red)\", \"Slot 7 (Deep Blue)\", \"Slot 8 (Green)\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [244, 238, 42, 255], \"4\": [0, 0, 0, 255], \"5\": [193, 46, 31, 255], \"6\": [10, 41, 137, 255], \"7\": [0, 174, 66, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Yellow\": 3, \"Black\": 4, \"Red\": 5, \"Deep Blue\": 6, \"Green\": 7}, \"corner_labels\": [\"TL\", \"TR\", \"BR\", \"BL\"]}"
+  ],
+  [
+   "Merged x",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "other",
+   "{\"name\": \"RYBW\", \"slots\": [\"White\", \"Red\", \"Yellow\", \"Blue\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [220, 20, 60, 255], \"2\": [255, 230, 0, 255], \"3\": [0, 100, 240, 255]}, \"map\": {\"White\": 0, \"Red\": 1, \"Yellow\": 2, \"Blue\": 3}, \"corner_labels\": [\"左上\", \"右上\", \"右下\", \"左下\"], \"corner_labels_en\": [\"Top-Left\", \"Top-Right\", \"Bottom-Right\", \"Bottom-Left\"]}"
+  ],
+  [
+   "4-Color 8-Color",
+   "{\"name\": \"8-Color Max\", \"slots\": [\"Slot 1 (White)\", \"Slot 2 (Cyan)\", \"Slot 3 (Magenta)\", \"Slot 4 (Yellow)\", \"Slot 5 (Black)\", \"Slot 6 (Red)\", \"Slot 7 (Deep Blue)\", \"Slot 8 (Green)\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [244, 238, 42, 255], \"4\": [0, 0, 0, 255], \"5\": [193, 46, 31, 255], \"6\": [10, 41, 137, 255], \"7\": [0, 174, 66, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Yellow\": 3, \"Black\": 4, \"Red\": 5, \"Deep Blue\": 6, \"Green\": 7}, \"corner_labels\": [\"TL\", \"TR\", \"BR\", \"BL\"]}"
+  ],
+  [
+   "6-Color 4-Color",
+   "{\"name\": \"6-Color\", \"base\": 6, \"layer_count\": 5, \"slots\": [\"White\", \"Cyan\", \"Magenta\", \"Green\", \"Yellow\", \"Black\"], \"preview\": {\"0\": [255, 255, 255, 255], \"1\": [0, 134, 214, 255], \"2\": [236, 0, 140, 255], \"3\": [0, 174, 66, 255], \"4\": [244, 238, 42, 255], \"5\": [0, 0, 0, 255]}, \"map\": {\"White\": 0, \"Cyan\": 1, \"Magenta\": 2, \"Green\": 3, \"Yellow\": 4, \"Black\": 5}, \"corner_labels\": [\"白色 (左上)\", \"青色 (右上)\", \"品红 (右下)\", \"黄色 (左下)\"], \"corner_labels_en\": [\"White (TL)\", \"Cyan (TR)\", \"Magenta (BR)\", \"Yellow (BL)\"]}"
+  ]
+ ],
+ "color_names": [
+  [
+   "",
+   false
+  ],
+  [
+   " ",
+   false
+  ],
+  [
+   "　",
+   false
+  ],
+  [
+   "﻿",
+   true
+  ],
+  [
+   "\u001c",
+   false
+  ],
+  [
+   "White",
+   true
+  ],
+  [
+   " x ",
+   true
+  ],
+  [
+   null,
+   false
+  ],
+  [
+   5,
+   false
+  ]
+ ]
+}

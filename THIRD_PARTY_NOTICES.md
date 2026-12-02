@@ -6,6 +6,11 @@ Each component keeps its own license files. Notices for the original application
 | Component | Version | Used for | License |
 |---|---|---|---|
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
+| [fatcat-metadata](https://github.com/MOVIBALE/fatcat-metadata) | 0.1.11 (`third_party/fatcat-metadata`, changed by [this patch](native/wasm/fatcat/patches/0001-32-bit-extruder-index.patch)); `wasm/fatcat_neroued.ts` is ported from its Python adapter | `fatcat.wasm` and `fatcat-data.bin` | AGPL-3.0-only (`LICENSE`, `NOTICE.md`, `COPYRIGHT.md`). The data pack contains slicer presets; their sources and licenses are in `third_party/fatcat-metadata/licenses/third-party/` (see `manifest.json` there) |
+| [neroued_3mf](https://github.com/neroued/neroued_3mf) | 0.4.2 (`third_party/neroued_3mf`, changed by [this patch](native/wasm/n3mf/patches/0001-64-bit-sizes-and-4gib-limit.patch)) | `n3mf.wasm` | AGPL-3.0-or-later (`LICENSE`) |
+| [JSON for Modern C++](https://github.com/nlohmann/json) | 3.12.0 (archive SHA-256 in [build.sh](native/wasm/fatcat/build.sh)) | `fatcat.wasm` | MIT ([text](native/wasm/fatcat/licenses/nlohmann-json.txt)) |
+| [TinyXML-2](https://github.com/leethomason/tinyxml2) | 10.0.0 (archive SHA-256 in build.sh) | `fatcat.wasm` | Zlib ([text](native/wasm/fatcat/licenses/tinyxml2.txt)) |
+| [zlib](https://zlib.net/) | 1.3.1 (release archive, SHA-256 in [build.sh](native/wasm/n3mf/build.sh)) | `n3mf.wasm` | Zlib ([text](native/wasm/n3mf/licenses/zlib.txt)) |
 | [bzip2](https://sourceware.org/bzip2/) (libbzip2) | 1.0.8 | Decoder, changed and rewritten in TypeScript in `web/src/lib/bz2.ts`, for bzip2 data in ZIP files. The random table is also in `tools/oracle/zip_streams.py`. | bzip2 ([text](web/licenses/bzip2.txt)). Copyright (c) 1996-2019 Julian R Seward |
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4, archive SHA-256 `0014c788…f55b2591d9` | LZMA decoder, rewritten in TypeScript in `web/src/lib/lzma.ts`, for LZMA data in ZIP files. This software includes code from XZ Utils. | 0BSD ([text](web/licenses/xz-0BSD.txt)). Copyright (C) The XZ Utils authors and contributors |
 | [zlib](https://zlib.net/) | 1.3.2 license text | Checks and error texts of `inflate()`, followed in `web/src/lib/inflate.ts` | Zlib (`third_party/opencv5/3rdparty/zlib/LICENSE`). (C) 1995-2026 Jean-loup Gailly and Mark Adler |
@@ -24,8 +29,11 @@ Each component keeps its own license files. Notices for the original application
 | [libtiff](https://libtiff.gitlab.io/libtiff/) | 4.7.2, from `third_party/opencv5/3rdparty/libtiff` | TIFF decoding in `imagecodec.wasm` | libtiff (`third_party/opencv5/3rdparty/libtiff/LICENSE.md`) |
 | [libwebp](https://chromium.googlesource.com/webm/libwebp) | 1.6.0, from `third_party/opencv5/3rdparty/libwebp` | WebP decoding in `imagecodec.wasm` | BSD-3-Clause (`third_party/opencv5/3rdparty/libwebp/COPYING`) |
 | [SciPy](https://github.com/scipy/scipy) | 1.18.1 (PyPI source archive) | `KDTree`, `ndimage` labels and distance transform, `cdist` and `qmc.Sobol` ported to TypeScript in `web/src/lib/{kdtree,label,cdist,sobol}.ts` | BSD-3-Clause ([text](web/src/lib/licenses/scipy.txt)) |
+| [LAPACK and reference BLAS](https://www.netlib.org/lapack/) | 3.2, the copy in the NumPy 2.5.5 source archive (`numpy/linalg/lapack_lite`) | `dgetrf` (as `dgetf2`) for 3x3 matrices, ported to TypeScript in `web/src/lib/det3.ts` | BSD-3-Clause ([text](web/src/lib/licenses/lapack.txt)) |
 | [Sobol' direction numbers](https://web.maths.unsw.edu.au/~fkuo/sobol/) | `new-joe-kuo-6`, dimensions 1 to 30, from the SciPy 1.18.1 source archive | `web/src/lib/sobol.ts` | BSD-3-Clause ([text](web/src/lib/licenses/joe-kuo.txt)). Copyright (c) 2008 Frances Y. Kuo and Stephen Joe |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 17.0.6 behavior, ported from the copy in Emscripten 7.0.1 | `nth_element` and the helpers it uses, ported to TypeScript in `web/src/lib/kdtree.ts` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
+| [colormath](https://github.com/gtaylor/python-colormath) | 3.0.0 (reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | sRGB/Lab conversion and CIEDE2000 ported to TypeScript in `web/src/lib/color_diff.ts` | BSD-3-Clause ([text](web/src/lib/licenses/colormath.txt), copied from `colormath-3.0.0.dist-info/licenses/LICENSE.txt` of that wheel) |
+| [LLVM libc++](https://github.com/llvm/llvm-project) | 23.1.3, the copy in Emscripten 7.0.1 | Insertion and rehashing of `__hash_table`, adapted in [this patch](native/wasm/geos/patches/0001-64-bit-node-order.patch) to `geos.wasm` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
 | [FreeType](https://freetype.org) | 2.14.3 (release archive, SHA-256 in build.sh; module list reduced by [this patch](native/wasm/imagecodec/patches/freetype-modules.patch)) | Text drawing in `imagecodec.wasm`. Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved. | FTL ([text](native/wasm/imagecodec/licenses/freetype-FTL.txt)) |
 | [Little CMS](https://github.com/mm2/Little-CMS) | 2.19.1 (release archive, SHA-256 in build.sh) | LAB to sRGB conversion in `imagecodec.wasm` | MIT ([text](native/wasm/imagecodec/licenses/lcms2.txt)) |
 | [Aileron Regular](https://dotcolon.net/fonts/aileron/) | 1.102, the subset embedded in Pillow 13.0.0 ([file](native/wasm/imagecodec/fonts/Aileron-Regular-Pillow.ttf), SHA-256 `69853909b940023570964e29cffe30da95aea8de3627736b5cd15ab30143169f`) | Default text font, as in `ImageFont.load_default()` | CC0 1.0 ("No Rights Reserved" in the font and on its page) |
@@ -41,7 +49,8 @@ Each component keeps its own license files. Notices for the original application
 | Rubik font (in OpenCV) | bundled with OpenCV 5.1.0 | `putText` in `opencv.wasm` | OFL-1.1, `third_party/opencv5/modules/imgproc/fonts/Rubik_OFL.txt` |
 | [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
 | Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
-| [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `cross`, `norm`, `add.reduceat` and row `einsum` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts` and `np_reduce.ts`; `linspace`, `interp`, `isclose` and `allclose` in `web/src/lib/np_math.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `cross`, `norm`, `det` (3x3), `add.reduceat` and row `einsum` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts`, `np_reduce.ts` and `det3.ts`; `linspace`, `interp`, `isclose` and `allclose` in `web/src/lib/np_math.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| [msgpack-python](https://github.com/msgpack/msgpack-python) | 1.2.4 (PyPI source archive; reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | `unpackb` and `packb` ported to TypeScript in `web/src/lib/msgpack.ts` | Apache-2.0 ([notice](web/src/lib/licenses/msgpack-python.txt), the package's own COPYING; [full text](web/src/lib/licenses/apache-2.0.txt)). Copyright (C) 2008-2011 INADA Naoki |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
@@ -61,6 +70,19 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
   applies in any case.
 - Workshop modules are separate packages and can contain another version of the SDK. They are not part of this
   repository or the site.
+
+### Vector geometry
+
+- **GEOS 3.14.1** (`third_party/geos`, commit `c389f532d25fe6228861d9b19339f9cb57ca4bdb`,
+  https://libgeos.org) — LGPL-2.1, see `third_party/geos/COPYING`. Built as the separate WebAssembly module
+  `geos.wasm` by `native/wasm/geos/build.sh`. Our changes are in `native/wasm/geos/patches/` and are applied
+  only to the build copy. To use a modified GEOS, change the sources or patches, run the script again, and
+  replace `geos.js` and `geos.wasm`. GEOS also contains Ryu and nlohmann/json; their notices are in its source.
+- **Shapely 2.2.0** (https://github.com/shapely/shapely) — BSD-3-Clause, Copyright (c) 2007 Sean C. Gillies,
+  2019 Casper van der Wel, 2007-2022 Shapely Contributors. Parts of `native/wasm/geos/binding.cpp` and
+  `web/src/wasm/geos.ts` follow its code. License text: `native/wasm/geos/LICENSE.shapely`.
+- **earcut.hpp 3.2.3** (`third_party/earcut.hpp`, commit `c68c8835ccff2b7532d31d8fa8dfcf398f629498`,
+  https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
 
 ## NumPy licenses
 

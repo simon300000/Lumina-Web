@@ -1,0 +1,15 @@
+{
+ "generator": "gen_numerics_color_branches.py",
+ "source": "synthetic, and tests/fixtures/common/luts (gen_common.py)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 14472,
+   "sha256": "930f9580477517df1f1833399080ab32a857d9212fe755d379ca489c7ac3b560"
+  },
+  "cases.npz": {
+   "bytes": 158708,
+   "sha256": "132d1b223e9b53bf517418cf828d59c489fa375a8eac10ea424a4aeb09b28c2c"
+  }
+ }
+}

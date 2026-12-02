@@ -15,13 +15,18 @@ registerError("BrokenProcessPool", BrokenProcessPool);
 
 export type ComputeRequest =
   | { type: "init"; engineId: string; lockName: string }
-  | { type: "run"; task: string; payload: unknown; threads: number; cancelFlag: SharedArrayBuffer };
+  | {
+    type: "run"; task: string; payload: unknown; threads: number; cancelFlag: SharedArrayBuffer;
+    memory: SharedArrayBuffer;
+  };
 
 export type ComputeResponse =
   | { type: "ready" }
   | { type: "result"; value: unknown; wasmBytes: number }
   | { type: "error"; error: SerializedError; wasmBytes: number }
-  | { type: "log"; text: string; level: LogLevel };
+  | { type: "log"; text: string; level: LogLevel }
+  /** A thread of a WASM module failed, so this Worker must stop. */
+  | { type: "crashed" };
 
 export interface ComputeJob {
   task: string;
@@ -29,6 +34,23 @@ export interface ComputeJob {
   transfer: Transferable[];
   threads: number;
   cancelFlag: SharedArrayBuffer;
+  /** The buffer of the task's `TaskMemory`. */
+  memory: SharedArrayBuffer;
+}
+
+// Compute Workers replace `Worker` to watch the threads of WASM modules. Helpers have their own checks below.
+const NativeWorker = globalThis.Worker;
+
+/**
+ * Start a compute Worker from the URL of `compute_entry.ts`. In tests with WebKit 27.2, when several Workers
+ * started with the same URL at the same time, the service worker controlled only one of them. The others load
+ * files without isolation headers, the integrity check and offline support. With a different URL for every
+ * Worker, it controlled all of them. The service worker ignores the query, so the cache does not grow.
+ */
+export function startComputeWorker(url: string): Worker {
+  const target = new URL(url, location.href);
+  target.searchParams.set("instance", crypto.randomUUID());
+  return new NativeWorker(target, { type: "module" });
 }
 
 export class ComputeWorker {
@@ -53,6 +75,8 @@ export class ComputeWorker {
           .catch(() => undefined);
       } else if (data.type === "log") {
         forwardLogLine(data.text, data.level);
+      } else if (data.type === "crashed") {
+        this.terminate();
       } else {
         this.completedTasks += 1;
         this.wasmBytes = data.wasmBytes;

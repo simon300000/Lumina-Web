@@ -1,0 +1,437 @@
+{
+ "values": [
+  {
+   "text": "null",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'NoneType' object is not a mapping"
+   },
+   "plain": "null"
+  },
+  {
+   "text": "true",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'bool' object is not a mapping"
+   },
+   "plain": "true"
+  },
+  {
+   "text": "false",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'bool' object is not a mapping"
+   },
+   "plain": "false"
+  },
+  {
+   "text": "0",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'int' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"0000000000000000\"}"
+  },
+  {
+   "text": "1",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'int' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"3ff0000000000000\"}"
+  },
+  {
+   "text": "-1",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'int' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"bff0000000000000\"}"
+  },
+  {
+   "text": "1.0",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"3ff0000000000000\"}"
+  },
+  {
+   "text": "-0.0",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"8000000000000000\"}"
+  },
+  {
+   "text": "0.1",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"3fb999999999999a\"}"
+  },
+  {
+   "text": "1e-7",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"3e7ad7f29abcaf48\"}"
+  },
+  {
+   "text": "5e-324",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"0000000000000001\"}"
+  },
+  {
+   "text": "1.7976931348623157e308",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"7fefffffffffffff\"}"
+  },
+  {
+   "text": "1e400",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"7ff0000000000000\"}"
+  },
+  {
+   "text": "-1e400",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"fff0000000000000\"}"
+  },
+  {
+   "text": "NaN",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"7ff8000000000000\"}"
+  },
+  {
+   "text": "Infinity",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"7ff0000000000000\"}"
+  },
+  {
+   "text": "-Infinity",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'float' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"fff0000000000000\"}"
+  },
+  {
+   "text": "9007199254740991",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'int' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"433fffffffffffff\"}"
+  },
+  {
+   "text": "9007199254740993",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'int' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"4340000000000000\"}"
+  },
+  {
+   "text": "-9007199254740995",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'int' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"c340000000000002\"}"
+  },
+  {
+   "text": "123456789012345678901234567890",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'int' object is not a mapping"
+   },
+   "plain": "{\"float64\": \"45f8ee90ff6c373e\"}"
+  },
+  {
+   "text": "\"\"",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\"\""
+  },
+  {
+   "text": "\" \"",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\" \""
+  },
+  {
+   "text": "\"a\"",
+   "is_dict": false,
+   "not_blank": true,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\"a\""
+  },
+  {
+   "text": "\" a \"",
+   "is_dict": false,
+   "not_blank": true,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\" a \""
+  },
+  {
+   "text": "\"0\"",
+   "is_dict": false,
+   "not_blank": true,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\"0\""
+  },
+  {
+   "text": "\"\\u0085\\u3000\\u001c\"",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\"\\u0085\\u3000\\u001c\""
+  },
+  {
+   "text": "\"\\ufeff\"",
+   "is_dict": false,
+   "not_blank": true,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\"\\ufeff\""
+  },
+  {
+   "text": "\"\\u200b\"",
+   "is_dict": false,
+   "not_blank": true,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\"\\u200b\""
+  },
+  {
+   "text": "\"\\ud800\"",
+   "is_dict": false,
+   "not_blank": true,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'str' object is not a mapping"
+   },
+   "plain": "\"\\ud800\""
+  },
+  {
+   "text": "[]",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'list' object is not a mapping"
+   },
+   "plain": "[]"
+  },
+  {
+   "text": "[1]",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'list' object is not a mapping"
+   },
+   "plain": "[{\"float64\": \"3ff0000000000000\"}]"
+  },
+  {
+   "text": "[[1, 1.0, true, null]]",
+   "is_dict": false,
+   "not_blank": false,
+   "unpack": {
+    "error": "TypeError",
+    "message": "'list' object is not a mapping"
+   },
+   "plain": "[[{\"float64\": \"3ff0000000000000\"}, {\"float64\": \"3ff0000000000000\"}, true, null]]"
+  },
+  {
+   "text": "{}",
+   "is_dict": true,
+   "not_blank": false,
+   "unpack": {
+    "value": "{}"
+   },
+   "plain": "{\"items\": []}"
+  },
+  {
+   "text": "{\"a\": 1}",
+   "is_dict": true,
+   "not_blank": false,
+   "unpack": {
+    "value": "{\"a\": 1}"
+   },
+   "plain": "{\"items\": [[\"a\", {\"float64\": \"3ff0000000000000\"}]]}"
+  },
+  {
+   "text": "{\"a\": 1.0, \"b\": [2.0, {\"c\": 1e2}], \"d\": null}",
+   "is_dict": true,
+   "not_blank": false,
+   "unpack": {
+    "value": "{\"a\": 1.0, \"b\": [2.0, {\"c\": 100.0}], \"d\": null}"
+   },
+   "plain": "{\"items\": [[\"a\", {\"float64\": \"3ff0000000000000\"}], [\"b\", [{\"float64\": \"4000000000000000\"}, {\"items\": [[\"c\", {\"float64\": \"4059000000000000\"}]]}]], [\"d\", null]]}"
+  },
+  {
+   "text": "{\"b\": 1, \"a\": 2, \"b\": 3}",
+   "is_dict": true,
+   "not_blank": false,
+   "unpack": {
+    "value": "{\"b\": 3, \"a\": 2}"
+   },
+   "plain": "{\"items\": [[\"b\", {\"float64\": \"4008000000000000\"}], [\"a\", {\"float64\": \"4000000000000000\"}]]}"
+  },
+  {
+   "text": "{\"a\": {}, \"b\": [], \"c\": \"\", \"d\": false}",
+   "is_dict": true,
+   "not_blank": false,
+   "unpack": {
+    "value": "{\"a\": {}, \"b\": [], \"c\": \"\", \"d\": false}"
+   },
+   "plain": "{\"items\": [[\"a\", {\"items\": []}], [\"b\", []], [\"c\", \"\"], [\"d\", false]]}"
+  },
+  {
+   "text": "{\"__proto__\": {\"a\": 1.0}, \"constructor\": 2.0}",
+   "is_dict": true,
+   "not_blank": false,
+   "unpack": {
+    "value": "{\"__proto__\": {\"a\": 1.0}, \"constructor\": 2.0}"
+   },
+   "plain": "{\"items\": [[\"__proto__\", {\"items\": [[\"a\", {\"float64\": \"3ff0000000000000\"}]]}], [\"constructor\", {\"float64\": \"4000000000000000\"}]]}"
+  },
+  {
+   "text": "{\"toString\": \"x\", \"\": 12345678901234567890}",
+   "is_dict": true,
+   "not_blank": false,
+   "unpack": {
+    "value": "{\"toString\": \"x\", \"\": 12345678901234567890}"
+   },
+   "plain": "{\"items\": [[\"toString\", \"x\"], [\"\", {\"float64\": \"43e56a95319d63e1\"}]]}"
+  },
+  {
+   "text": "{\"c\": {\"float64\": 1.0}, \"a\": {\"items\": []}}",
+   "is_dict": true,
+   "not_blank": false,
+   "unpack": {
+    "value": "{\"c\": {\"float64\": 1.0}, \"a\": {\"items\": []}}"
+   },
+   "plain": "{\"items\": [[\"c\", {\"items\": [[\"float64\", {\"float64\": \"3ff0000000000000\"}]]}], [\"a\", {\"items\": [[\"items\", []]]}]]}"
+  }
+ ],
+ "blank": [
+  9,
+  10,
+  11,
+  12,
+  13,
+  28,
+  29,
+  30,
+  31,
+  32,
+  133,
+  160,
+  5760,
+  8192,
+  8193,
+  8194,
+  8195,
+  8196,
+  8197,
+  8198,
+  8199,
+  8200,
+  8201,
+  8202,
+  8232,
+  8233,
+  8239,
+  8287,
+  12288
+ ]
+}

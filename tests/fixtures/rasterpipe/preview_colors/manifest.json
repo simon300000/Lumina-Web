@@ -1,0 +1,11 @@
+{
+ "generator": "gen_rasterpipe_preview_colors.py",
+ "source": "Upstream ec3df716 results for synthetic palettes",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 184792,
+   "sha256": "5fe04db44e5bdb8d9b74c9c5dc8b789d2b833deca22e9b961666606967c0af3a"
+  }
+ }
+}

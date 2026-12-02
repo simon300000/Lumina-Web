@@ -1,0 +1,268 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/coordinator.py @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// Runs the raster pipeline (S01-S12) and the preview pipeline (P01-P06). Steps whose port is not in main
+// yet throw NotPortedError. That is a plain Error on purpose: the coordinator must not turn it into a
+// pipeline error message as it does with upstream's errors.
+// Not ported: report_worker_stage (worker diagnostics of the API) and the vector branch.
+
+import { getLogger } from "../../api/structured_logging";
+import {
+  AttributeError, IndexError, KeyError, ModuleNotFoundError, OSError, PyTypeError, RuntimeError, ValueError,
+} from "../../engine/errors";
+import { Cv2Error } from "../../wasm/opencv";
+import { CachedPreviewAnalysisError } from "../errors";
+import type { TaskContext } from "../../engine/tasks";
+import { run as runP04 } from "./p04_cache_building";
+import { run as runP05 } from "./p05_palette_extraction";
+import { run as runS06, type VoxelContext } from "./s06_voxel_building";
+import { type MeshContext, run as runS07 } from "./s07_mesh_generation";
+import { type AuxiliaryContext, run as runS08 } from "./s08_auxiliary_meshes";
+import { run as runS12 } from "./s12_result_assembly";
+import { run as runS05 } from "./s05_preview_generation";
+import { run as runS10 } from "./s10_color_recipe";
+import { run as runP06 } from "./p06_bed_rendering";
+import { initGeos } from "../../wasm/geos";
+
+/** The loop of S05 uses GEOS, which has to be loaded first. */
+const s05: Step = async (ctx) => {
+  if (ctx.add_loop) await initGeos();
+  return runS05(ctx);
+};
+
+const s06: Step = (ctx, env) => runS06(ctx as VoxelContext, { reserve: env.context?.reserve });
+const s07: Step = (ctx, env) => runS07(ctx as MeshContext, { context: env.context });
+const s08: Step = (ctx, env) => runS08(ctx as AuxiliaryContext, { reserve: env.context?.reserve });
+
+const log = getLogger("core.pipeline.coordinator");
+
+/** A step that cannot run yet because its port, or one that it needs, is not in main. */
+export class NotPortedError extends Error {}
+
+export type PipelineContext = Record<string, any>;
+/** What the steps need from where the pipeline runs. Not part of upstream's context. */
+export interface PipelineEnvironment {
+  /** The compute task, for helper Workers and the memory budget. Without it, work runs in this thread. */
+  context?: TaskContext;
+}
+
+export type Step = (ctx: PipelineContext, env: PipelineEnvironment) => PipelineContext | Promise<PipelineContext>;
+
+const notPorted = (label: string, needs: string): Step => () => {
+  throw new NotPortedError(`${label} is not ported yet: it needs ${needs}`);
+};
+
+/** The errors that upstream catches and turns into ctx["error"]. */
+const isHandledError = (error: unknown): boolean =>
+  [ValueError, PyTypeError, KeyError, IndexError, AttributeError, OSError, RuntimeError, ModuleNotFoundError, Cv2Error]
+    .some((type) => error instanceof type);
+
+/**
+ * core/svg_hole_compensation.validate_svg_compensation_scope. To do: import it from svgcore's port once that
+ * is in main.
+ */
+function validateSvgCompensationScope(enabled: unknown, imagePath: string, modelingMode: unknown): void {
+  if (!enabled) return;
+  const suffix = /\.[^./\\]*$/.exec(imagePath.replace(/[/\\]+$/, ""))?.[0] ?? "";
+  if (suffix.toLowerCase() !== ".svg" || modelingMode !== "vector") {
+    throw new ValueError("SVG hole compensation requires an SVG in vector mode / SVG 孔洞补偿需要矢量模式的 SVG 输入");
+  }
+}
+
+export interface StepDefinition {
+  label: string;
+  run: Step;
+  optional: boolean;
+  progressBefore: number;
+  progressAfter: number;
+}
+
+const step = (label: string, run: Step, progressBefore: number, progressAfter: number, optional = false) =>
+  ({ label, run, optional, progressBefore, progressAfter });
+
+export const S01: Step = notPorted("S01", "LUTManager and ColorSystem (lutcore)");
+export const P01: Step = notPorted("P01", "LUTManager and ColorSystem (lutcore)");
+
+/** S01 runs on its own, before the check for the vector branch. */
+export const RASTER_STEPS: StepDefinition[] = [
+  step("S02", notPorted("S02", "load_lut (lutcore) and the preview analysis cache (converterapi)"), 0.05, 0.2),
+  step("S03", notPorted("S03", "edit_projection and color_replay_scope (converterapi)"), 0.2, 0.25),
+  step("S04", notPorted("S04", "its own port"), 0.25, 0.28, true),
+  step("S05", s05, 0.28, 0.35),
+  step("S06", s06, 0.35, 0.45),
+  step("S07", s07, 0.45, 0.6),
+  step("S08", s08, 0.6, 0.68),
+  step("S09", notPorted("S09", "threemf"), 0.68, 0.75),
+  step("S10", runS10, 0.75, 0.8, true),
+  step("S11", notPorted("S11", "trimesh"), 0.8, 0.9),
+  step("S12", runS12, 0.9, 1.0),
+];
+
+/** P01 runs on its own, for an early error check. */
+export const PREVIEW_STEPS: StepDefinition[] = [
+  step("P02", notPorted("P02", "LUTManager and ColorSystem (lutcore)"), 0.1, 0.2),
+  step("P03", notPorted("P03", "load_lut (lutcore) and the edit modules (converterapi)"), 0.2, 0.55),
+  step("P04", runP04, 0.55, 0.7),
+  step("P05", runP05, 0.7, 0.8),
+  step("P06", runP06, 0.8, 1.0),
+];
+
+function reportProgress(ctx: PipelineContext, value: number, desc = ""): void {
+  ctx.progress?.(value, desc);
+}
+
+const seconds = (start: number) => (performance.now() - start) / 1000;
+const durationMs = (s: number) => Math.round(s * 1000 * 1000) / 1000;
+
+function stopAfterStep(ctx: PipelineContext, label: string, started: number, timings: Record<string, number>): boolean {
+  if (ctx.stop_after_step !== label) return false;
+  const total = seconds(started);
+  ctx._pipeline_stopped_after = label;
+  ctx._pipeline_total_s = total;
+  ctx._step_timings = { ...timings };
+  log.debug(`Pipeline stopped after ${label} in ${total.toFixed(2)}s`, {
+    event: "pipeline_stopped_after_step", step: label, duration_ms: durationMs(total),
+  });
+  return true;
+}
+
+const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+
+/**
+ * S01-S12 in order. S04 and S10 are optional: their errors are logged. Other handled errors end the
+ * pipeline with ctx.error = "[Sxx] ...".
+ */
+export async function runRasterPipeline(
+  ctx: PipelineContext,
+  s01: Step = S01,
+  steps: readonly StepDefinition[] = RASTER_STEPS,
+  env: PipelineEnvironment = {},
+): Promise<PipelineContext> {
+  const started = performance.now();
+  const timings: Record<string, number> = {};
+  const exportOnly = Boolean(ctx.export_only_3mf_path);
+
+  reportProgress(ctx, 0.0, "输入验证中... | Validating inputs...");
+  let t0 = performance.now();
+  try {
+    validateSvgCompensationScope(ctx.svg_hole_compensation_enabled ?? false, ctx.image_path ?? "", ctx.modeling_mode);
+    ctx = await s01(ctx, env);
+  } catch (error) {
+    if (!isHandledError(error)) throw error;
+    ctx.error = `[S01] ${message(error)}`;
+    return ctx;
+  }
+  timings.S01 = seconds(t0);
+  if (ctx.error) {
+    if (exportOnly) ctx.error = `[S01] ${ctx.error}`;
+    return ctx;
+  }
+  if (stopAfterStep(ctx, "S01", started, timings)) return ctx;
+  if (ctx.is_svg_vector) throw new NotPortedError("The vector branch is not ported yet");
+
+  for (const { label, run, optional, progressBefore, progressAfter } of steps) {
+    // S05 also computes the keychain loop that S08 needs.
+    if (exportOnly && (label === "S04" || (label === "S05" && !ctx.add_loop))) continue;
+    reportProgress(ctx, progressBefore, `${label} 执行中...`);
+    t0 = performance.now();
+    try {
+      ctx = await run(ctx, env);
+    } catch (error) {
+      if (error instanceof CachedPreviewAnalysisError || !isHandledError(error)) throw error;
+      const fields = {
+        step: label, error_type: (error as Error).name, error_message: message(error),
+      };
+      if (optional) {
+        log.warning(`Optional step ${label} failed: ${message(error)}`, { event: "pipeline_optional_step_failed", ...fields });
+      } else {
+        ctx.error = `[${label}] ${message(error)}`;
+        log.error(`Pipeline aborted at ${label}: ${message(error)}`, { event: "pipeline_aborted", ...fields });
+        return ctx;
+      }
+    }
+    timings[label] = seconds(t0);
+    if (ctx.error) {
+      if (exportOnly) ctx.error = `[${label}] ${ctx.error}`;
+      return ctx;
+    }
+    if (stopAfterStep(ctx, label, started, timings)) return ctx;
+    reportProgress(ctx, progressAfter);
+    if (exportOnly && label === "S09") {
+      ctx.result_tuple = [ctx.out_path, null, null, "[OK] 3MF exported", null];
+      reportProgress(ctx, 1.0);
+      break;
+    }
+  }
+
+  const total = seconds(started);
+  log.debug(`Raster pipeline completed in ${total.toFixed(2)}s`, {
+    event: "pipeline_completed",
+    duration_ms: durationMs(total),
+    step_timings_ms: Object.fromEntries(Object.entries(timings).map(([k, v]) => [k, durationMs(v)])),
+    count: Object.keys(timings).length,
+  });
+  ctx._pipeline_total_s = total;
+  ctx._step_timings = timings;
+  return ctx;
+}
+
+/** P01-P06 in order. Every handled error ends the pipeline with ctx.error = "[Pxx] ...". */
+export async function runPreviewPipeline(
+  ctx: PipelineContext,
+  p01: Step = P01,
+  steps: readonly StepDefinition[] = PREVIEW_STEPS,
+  env: PipelineEnvironment = {},
+): Promise<PipelineContext> {
+  const started = performance.now();
+  const timings: Record<string, number> = {};
+  reportProgress(ctx, 0.0, "预览验证中... | Validating preview inputs...");
+  let t0 = performance.now();
+  try {
+    validateSvgCompensationScope(ctx.svg_hole_compensation_enabled ?? false, String(ctx.image_path ?? ""), ctx.modeling_mode);
+    ctx = await p01(ctx, env);
+  } catch (error) {
+    if (!isHandledError(error)) throw error;
+    ctx.error = `[P01] ${message(error)}`;
+    return ctx;
+  }
+  timings.P01 = seconds(t0);
+  if (ctx.error) return ctx;
+
+  if (ctx.modeling_mode === "vector" && String(ctx.image_path ?? "").toLowerCase().endsWith(".svg")) {
+    throw new NotPortedError("The vector preview branch is not ported yet");
+  }
+
+  for (const { label, run, progressBefore, progressAfter, optional } of steps) {
+    reportProgress(ctx, progressBefore, `${label} 执行中...`);
+    t0 = performance.now();
+    try {
+      ctx = await run(ctx, env);
+    } catch (error) {
+      if (!isHandledError(error)) throw error;
+      const fields = { step: label, error_type: (error as Error).name, error_message: message(error) };
+      if (optional) {
+        log.warning(`Optional step ${label} failed: ${message(error)}`, { event: "preview_optional_step_failed", ...fields });
+      } else {
+        ctx.error = `[${label}] ${message(error)}`;
+        log.error(`Preview pipeline aborted at ${label}: ${message(error)}`, { event: "preview_pipeline_aborted", ...fields });
+        return ctx;
+      }
+    }
+    timings[label] = seconds(t0);
+    if (ctx.error) return ctx;
+    reportProgress(ctx, progressAfter);
+  }
+
+  const total = seconds(started);
+  log.debug(`P01-P06 completed in ${total.toFixed(2)}s`, {
+    event: "preview_pipeline_completed",
+    duration_ms: durationMs(total),
+    mode: "raster",
+    step_timings_ms: Object.fromEntries(Object.entries(timings).map(([k, v]) => [k, durationMs(v)])),
+    count: Object.keys(timings).length,
+  });
+  ctx._preview_total_s = total;
+  ctx._preview_step_timings = timings;
+  return ctx;
+}
