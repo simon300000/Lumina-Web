@@ -3,6 +3,8 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // The shared objects of this engine. Import them where Python uses `Depends(get_…)`.
+import computeEntryUrl from "../engine/compute_entry?worker&url";
+import { startComputeWorker } from "../engine/compute_client";
 import type { EngineRequest } from "../engine/http";
 import { FileRegistry } from "./file_registry";
 import { SessionStore } from "./session_store";
@@ -19,5 +21,5 @@ export const workerPool = new WorkerPoolManager({
   createWorker:
     typeof Worker === "undefined"
       ? null
-      : () => new Worker(new URL("../engine/compute_worker.ts", import.meta.url), { type: "module" }),
+      : () => startComputeWorker(computeEntryUrl),
 });

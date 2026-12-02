@@ -4,13 +4,13 @@
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import upstream from "../upstream/frontend/vite.config";
-import { REPO_DIR, entryPlugin, sitePlugin } from "./vite-plugins";
+import { REPO_DIR, computeEntryPlugin, entryPlugin, sitePlugin } from "./vite-plugins";
 import { overridesPlugin } from "./vite-overrides";
 
 export default defineConfig({
   ...upstream,
   root: join(REPO_DIR, "upstream/frontend"),
-  plugins: [entryPlugin(), overridesPlugin(), ...(upstream.plugins as Plugin[]), sitePlugin()],
+  plugins: [entryPlugin(), computeEntryPlugin(), overridesPlugin(), ...(upstream.plugins as Plugin[]), sitePlugin()],
   define: {
     ...upstream.define,
     __LUMINA_E2E__: JSON.stringify(process.env.LUMINA_E2E === "1"),
@@ -24,7 +24,12 @@ export default defineConfig({
     // Our code must use the same copies as the upstream interface.
     dedupe: ["axios", "react", "react-dom", "three", "zustand"],
   },
-  worker: { format: "es" },
+  worker: {
+    format: "es",
+    plugins: () => [computeEntryPlugin()],
+    // Do not move tiny shared modules into the entry of the compute Workers.
+    rollupOptions: { output: { experimentalMinChunkSize: 0 } },
+  },
   server: {
     host: "127.0.0.1",
     port: Number(process.env.PORT ?? 4174),

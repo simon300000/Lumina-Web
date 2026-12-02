@@ -7,7 +7,7 @@ import { EOFError, OSError, PySyntaxError, ValueError } from '../engine/errors.t
 import { type CoreImage, WebPFile } from '../wasm/imagecodec.ts';
 import { type Mode, type Raster, decompressionBombCheck, newRaster } from './pillow_core.ts';
 import { byteAt, i16le, i32le, latin1, safeRead, startsWith } from './pillow_exif.ts';
-import { ImageFile, type ImagePlugin } from './pillow_file.ts';
+import { ImageFile, type ImagePlugin, initImageFile } from './pillow_file.ts';
 
 // ------------------------------------------------------------------------ BMP
 
@@ -204,7 +204,7 @@ class BmpImageFile extends ImageFile {
 export const bmpPlugin: ImagePlugin = {
   format: 'BMP',
   accept: (prefix) => startsWith(prefix, 'BM'),
-  open: (bytes) => new BmpImageFile(bytes),
+  open: (bytes) => initImageFile(() => new BmpImageFile(bytes)),
 };
 
 // ------------------------------------------------------------------------ GIF
@@ -227,7 +227,7 @@ class GifImageFile extends ImageFile {
     this.format = 'GIF';
     const { fp, info } = this;
     const header = fp.read(13);
-    if (!gifPlugin.accept(header)) throw new PySyntaxError('not a GIF file');
+    if (!gifPlugin.accept!(header)) throw new PySyntaxError('not a GIF file');
     info.set('version', header.slice(0, 6));
     this.width = i16le(header, 6);
     this.height = i16le(header, 8);
@@ -323,7 +323,7 @@ class GifImageFile extends ImageFile {
 export const gifPlugin: ImagePlugin = {
   format: 'GIF',
   accept: (prefix) => startsWith(prefix, 'GIF87a') || startsWith(prefix, 'GIF89a'),
-  open: (bytes) => new GifImageFile(bytes),
+  open: (bytes) => initImageFile(() => new GifImageFile(bytes)),
 };
 
 // ----------------------------------------------------------------------- WebP
@@ -356,7 +356,7 @@ class WebPImageFile extends ImageFile {
     super(bytes);
     this.format = 'WEBP';
     const header = bytes.subarray(0, 30);
-    if (!webpPlugin.accept(header)) throw new PySyntaxError('not a WEBP file');
+    if (!webpPlugin.accept!(header)) throw new PySyntaxError('not a WEBP file');
     const size = webpSize(header);
     if (size) decompressionBombCheck(size[0], size[1], true);
     this.webp = new WebPFile(bytes);
@@ -395,5 +395,5 @@ export const webpPlugin: ImagePlugin = {
     startsWith(prefix, 'RIFF') &&
     startsWith(prefix.subarray(8), 'WEBP') &&
     ['VP8 ', 'VP8X', 'VP8L'].includes(latin1(prefix.subarray(12, 16))),
-  open: (bytes) => new WebPImageFile(bytes),
+  open: (bytes) => initImageFile(() => new WebPImageFile(bytes)),
 };

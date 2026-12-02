@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { createReadStream, mkdtempSync, rmSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  cpSync, createReadStream, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync,
+} from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -13,6 +16,8 @@ export type { Page };
 export const REPO_DIR = resolve(import.meta.dirname, "../..");
 /** Includes the test routes and tasks (`LUMINA_E2E=1`). */
 export const E2E_DIST = join(REPO_DIR, "build/e2e-dist");
+/** The normal site, without test routes and tasks. */
+export const PRODUCTION_DIST = join(REPO_DIR, "build/e2e-production-dist");
 
 const MIME: Record<string, string> = {
   ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".json": "application/json",
@@ -51,6 +56,20 @@ export class Site {
     server?.closeAllConnections();
     await new Promise((done) => (server ? server.close(done) : done(null)));
   }
+}
+
+/** Copy the test site as a newer version, with a different title. Returns its directory. */
+export function createNextVersion(): string {
+  const next = mkdtempSync(join(tmpdir(), "lumina-e2e-"));
+  cpSync(E2E_DIST, next, { recursive: true });
+  const integrity = (text: string) => `sha256-${createHash("sha256").update(text).digest("base64")}`;
+  const html = readFileSync(join(next, "index.html"), "utf8");
+  const nextHtml = html.replace("<title>Lumina Studio</title>", "<title>Lumina Studio 2</title>");
+  const worker = readFileSync(join(next, "sw.js"), "utf8");
+  expect(worker).toContain(integrity(html));
+  writeFileSync(join(next, "index.html"), nextHtml);
+  writeFileSync(join(next, "sw.js"), worker.replace(integrity(html), integrity(nextHtml)));
+  return next;
 }
 
 const siteTest = base.extend<{ site: Site }>({
