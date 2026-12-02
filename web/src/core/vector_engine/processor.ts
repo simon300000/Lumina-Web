@@ -9,7 +9,7 @@
 // parse_warnings and _last_image_vectorizer_bounds). The mesh (block B) reads the fields marked "mesh". Tell the
 // mesh owner before changing one of them.
 //
-// Not ported yet, and raising VectorNotPortedError instead: colour replacements, the
+// Not ported yet, and raising VectorNotPortedError instead: the dynamic material projection of replacements, the
 // material-archive matcher hooks, the hue-aware matcher (hue_weight > 0), and the hole filter of the legacy path (core/vector_structure.py, owned by
 // legacysvg). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
@@ -44,7 +44,10 @@ import {
 import { splitDisconnectedShapes } from "./legacy_geometry.ts";
 import { clipOcclusion, postprocessClippedShapes } from "./legacy_occlusion.ts";
 import { type LegacyProcessor, parseSvg } from "./legacy_parse.ts";
+import { isVectorHandledError } from "./legacy_normalize.ts";
 import { loadParseClipCacheArtifact } from "./parse_clip_cache.ts";
+import { normaliseVectorReplacementInput, rematchStaticVectorReplacementRecords } from "./replacements.ts";
+import { ColorReplacementManager } from "../color_replacement.ts";
 
 /**
  * The colour matcher that analyze_svg and _match_colors use: the slice of LuminaImageProcessor (LUT) or of
@@ -454,11 +457,27 @@ export class VectorProcessor implements LegacyProcessor {
     stageTimings.fill_dedup_s = 0.0;
     stageTimings.material_solve_s = 0.0;
     const matchStarted = now();
-    if (!isEmptyReplacement(colorReplacements)) {
-      throw new VectorNotPortedError("colour replacements of analyze_svg are not ported yet");
+    // Colour replacements on the static LUT palette. The dynamic material projection needs the material-archive
+    // hooks, which are refused above.
+    const rematched = rematchStaticVectorReplacementRecords(colorReplacements, this);
+    const { legacy } = normaliseVectorReplacementInput(rematched);
+    let replacementManager: ColorReplacementManager | null = null;
+    if (legacy.size) {
+      try {
+        replacementManager = ColorReplacementManager.fromDict(legacy);
+      } catch (error) {
+        if (!isVectorHandledError(error)) throw error;
+        log.warning("Failed to load vector color replacements", {
+          event: "vector_color_replacements_load_failed",
+          error_type: error.name,
+          error_message: error.message,
+          replacement_count: Array.isArray(rematched) ? rematched.length
+            : rematched instanceof Map ? rematched.size : Object.keys(rematched ?? {}).length,
+        });
+      }
     }
     const matchInput = this.withNearFillMatchQueries(clippedShapes);
-    const matchedShapes = this.matchColors(matchInput, numChannels, numLayers);
+    const matchedShapes = this.matchColors(matchInput, replacementManager, numChannels, numLayers);
 
     if (stageTimings.geometry_backend !== "native" && !this.svg_hole_compensation_enabled) {
       clippedShapes.forEach((item, index) => {
@@ -610,8 +629,11 @@ export class VectorProcessor implements LegacyProcessor {
     return [indices[0]!, distances[0]!];
   }
 
-  /** `_match_colors(clipped_shapes, None, num_channels, num_layers)`: one LUT recipe per shape. */
-  matchColors(clippedShapes: ClippedRecord[], numChannels: number, numLayers: number | null = null): MatchedShape[] {
+  /** `_match_colors(clipped_shapes, replacement_manager, num_channels, num_layers)`: one LUT recipe per shape. */
+  matchColors(
+    clippedShapes: ClippedRecord[], replacementManager: ColorReplacementManager | null, numChannels: number,
+    numLayers: number | null = null,
+  ): MatchedShape[] {
     const layers = numLayers ?? PrinterConfig.COLOR_LAYERS;
     const matcher = this.img_processor;
     if (matcher.dynamic_metadata_for_fill !== undefined) {
@@ -639,11 +661,19 @@ export class VectorProcessor implements LegacyProcessor {
         const originalStack = stackOf(identityIndex);
         const originalRecipe = normaliseCachedStackForVectorRecipe(
           originalStack, Math.min(Math.trunc(layers), originalStack.length), numChannels);
-        // Without a replacement manager the match is the identity match.
-        const stack = stackOf(identityIndex);
+        let lutIdx = identityIndex;
+        let matchedRgb = heightIdentityRgb;
+        if (replacementManager !== null) {
+          const replacement = replacementManager.getReplacement(matchedRgb);
+          if (replacement !== null) {
+            [lutIdx] = this.matchLutIndexForRgb(replacement);
+            matchedRgb = lutColor(lutIdx);
+          }
+        }
+        const stack = stackOf(lutIdx);
         const recipe = normaliseCachedStackForVectorRecipe(stack, Math.min(Math.trunc(layers), stack.length), numChannels);
         cached = {
-          recipe, matched_rgb: heightIdentityRgb, lut_idx: identityIndex,
+          recipe, matched_rgb: matchedRgb, lut_idx: lutIdx,
           height_identity_rgb: heightIdentityRgb, original_recipe: originalRecipe,
         };
         cache.set(rgbKey(queryRgb), cached);
@@ -662,13 +692,4 @@ export class VectorProcessor implements LegacyProcessor {
     }
     return matched;
   }
-}
-
-/** None, or an empty list or dict: `_rematch_static_vector_replacement_records` and the split give nothing. */
-function isEmptyReplacement(value: unknown): boolean {
-  if (value === null || value === undefined) return true;
-  if (Array.isArray(value)) return value.length === 0;
-  if (value instanceof Map) return value.size === 0;
-  if (typeof value === "object") return Object.keys(value).length === 0;
-  return false;
 }

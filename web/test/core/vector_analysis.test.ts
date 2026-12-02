@@ -238,7 +238,7 @@ describe("VectorProcessor.analyzeSvg", () => {
 
   const caseTest = (
     wanted: any, svgFile: string, configure: (processor: VectorProcessor) => void, prefix = "", keepCache = false,
-    lut = () => rybw4Lut(cv), colorMode: string = reference.inputs.color_mode,
+    lut = () => rybw4Lut(cv), colorMode: string = reference.inputs.color_mode, replacements: unknown = null,
   ) => {
     const legacy = wanted.analysis?.stage_timings?.dict?.some(([k, v]: [string, string]) => k === "geometry_backend" && v === "legacy");
     const title = `${prefix}${legacy ? "legacy parser: " : ""}${wanted.name}`;
@@ -248,7 +248,7 @@ describe("VectorProcessor.analyzeSvg", () => {
       processor.layer_height_mm = reference.inputs.layer_height_mm;
       configure(processor);
       const svg = new Uint8Array(readFileSync(new URL(svgFile, root)));
-      const run = () => processor.analyzeSvg(svg, reference.inputs.target_width_mm, null, { native, cv });
+      const run = () => processor.analyzeSvg(svg, reference.inputs.target_width_mm, replacements, { native, cv });
       if (wanted.error) {
         await expect(run()).rejects.toThrow(wanted.error[1]);
         await run().then(() => undefined, (error: Error) => expect(error.constructor.name).toBe(wanted.error[0]));
@@ -287,6 +287,21 @@ describe("VectorProcessor.analyzeSvg", () => {
       processor.svg_hole_max_area_mm2 = wanted.max_hole_area_mm2;
       processor.svg_hole_max_width_mm = wanted.max_hole_width_mm;
     }, "hole compensation: ", true);
+  }
+
+  // Colour replacements. The generator analysed the SVG once without replacements first (same process, so the
+  // cases hit the parse cache); do the same.
+  const replacementCases = JSON.parse(readFileSync(new URL("tests/fixtures/vector_analysis_replacements/cases.json", root), "utf8"));
+  it("analyses the replacement SVG once first", async () => {
+    expect(replacementCases.inputs).toEqual(reference.inputs);
+    clearParseClipCache();
+    const processor = VectorProcessor.fromImgProcessor(rybw4Lut(cv), reference.inputs.color_mode);
+    await processor.analyzeSvg(new Uint8Array(readFileSync(new URL("tests/fixtures/common/svg/basic_shapes.svg", root))),
+      reference.inputs.target_width_mm, null, { native, cv });
+  });
+  for (const wanted of replacementCases.cases) {
+    caseTest(wanted, `tests/fixtures/common/svg/${wanted.svg}`, () => undefined, "replacements: ", true,
+      undefined, undefined, wanted.replacements);
   }
 
   // LUT palettes: the files are read from user storage, like a LUT of the user's library.
