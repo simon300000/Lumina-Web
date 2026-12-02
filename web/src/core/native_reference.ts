@@ -7,6 +7,7 @@
 // is not ported, because nothing calls it.
 import { FileNotFoundError, OSError, PyTypeError, ValueError } from "../engine/errors";
 import { readStaticData } from "../engine/static_data";
+import { ResourceLoadError } from "../engine/site_files";
 import { readFile, readFileBytes } from "../engine/storage";
 import { getUserFile, readUserFileBytes } from "../engine/user_files";
 import { mean } from "../lib/np_reduce";
@@ -640,15 +641,52 @@ export function extractColordbChannelKeys(data: unknown): string[] {
   return keys;
 }
 
+/**
+ * Rethrows errors that `except Exception` must not hide in the browser: a site file that could not be loaded is a
+ * network or version problem, not a damaged or missing LUT, so it must not change which sources are used.
+ */
+export function rethrowSiteErrors(error: unknown): void {
+  if (error instanceof ResourceLoadError) throw error;
+}
+
 /** A check that reads a JSON file and treats any error as "not compatible", like upstream's `except Exception`. */
 async function compatibleJson(path: string, check: (data: unknown) => boolean): Promise<boolean> {
   let data: unknown;
   try {
     data = await readNativeJson(path);
-  } catch {
+  } catch (error) {
+    rethrowSiteErrors(error);
     return false;
   }
   return check(data);
+}
+
+/** The compatible ColorDBs of exactly one layer mode, sorted. Unreadable files and other payloads are skipped. */
+export async function selectNativeDbPathsForMode(
+  dbPaths: Iterable<string>, colorLayers: number, layerHeightMm: number,
+  expectedChannelKeys: Iterable<unknown> | null = null, layerOrder: string | null = null,
+): Promise<string[]> {
+  const matched: string[] = [];
+  const expected = [...(expectedChannelKeys ?? [])];
+  for (const path of dbPaths) {
+    let data: unknown;
+    try {
+      data = await readNativeJson(path);
+    } catch (error) {
+      rethrowSiteErrors(error);
+      continue;
+    }
+    if (!looksLikeReferenceColordb(data)) continue;
+    if (expected.length > 0 && !channelKeySetContains(expected, extractColordbChannelKeys(data))) continue;
+    const map = data as LutDict;
+    const dbLayers = Number(toPyInt(dictGet(map, "max_color_layers", firstRecipeLength(map))));
+    const dbHeight = toPyFloat(dictGet(map, "layer_height_mm", 0.08));
+    const dbOrder = pyStr(dictGet(map, "layer_order", "Top2Bottom"));
+    if (dbLayers !== colorLayers || Math.abs(dbHeight - layerHeightMm) > 1e-3) continue;
+    if (layerOrder && dbOrder !== layerOrder) continue;
+    matched.push(resolveNativePath(path));
+  }
+  return [...new Set(matched)].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
 export const isCompatibleStageModel = (path: string, keys: Iterable<unknown>) =>
@@ -661,7 +699,8 @@ export async function isCompatibleModelPackage(path: string, keys: Iterable<unkn
   let context: NativeReferenceContext;
   try {
     context = await parseModelPackageFile(path);
-  } catch {
+  } catch (error) {
+    rethrowSiteErrors(error);
     return false;
   }
   return channelKeySetsMatch(keys, context.channel_keys);
@@ -799,7 +838,8 @@ export async function discoverNativeReferenceContext(
   if (content === undefined && resolved.toLowerCase().endsWith(".json")) {
     try {
       content = await readNativeJson(resolved);
-    } catch {
+    } catch (error) {
+      rethrowSiteErrors(error);
       return null;
     }
   }

@@ -14,10 +14,11 @@ import { LUTMetadata, type PaletteEntry, paletteEntry } from "../config/lut_meta
 import { PrinterConfig } from "../config/printer_config";
 import { type LutDict, dictGet, isDict, lutJsonLoads, lutMsgpackLoads, toPyFloat, toPyInt } from "../core/lut_payload";
 import {
-  type NativeReferenceContext, SOURCE_KIND_COLORD_DB, SOURCE_KIND_PACKAGE, SOURCE_KIND_STAGE_MODEL,
+  type NativeReferenceContext, SOURCE_KIND_COLORD_DB, SOURCE_KIND_PACKAGE, SOURCE_KIND_STAGE_MODEL, buildChannelKey,
   buildModelPackageRuntimePayload, buildRecipeRuntimePayload, deriveColorModeFromPaletteEntries,
   discoverNativeReferenceContext, looksLikeReferenceColordb, looksLikeReferenceRecipeSet, looksLikeReferenceStageModel,
   nativeOpenCV, normalizeChannelKey, parseModelPackageFile, parseModelPackagePayload, readModelPackage, readNativeFile,
+  rethrowSiteErrors, selectNativeDbPathsForMode,
   resolveRelativePath,
   splitChannelKey, standardLabToRgbUint8,
 } from "../core/native_reference";
@@ -31,6 +32,7 @@ import {
 } from "../lib/py_builtins";
 import { clampRgb, labToSrgb } from "../lib/color_diff";
 import { compareCodePoints, pyFloat } from "../lib/python_json";
+import { convertRecipeBetweenOrders, expandRecipeByLayerHeight, padRecipeToLayerCount } from "../core/recipe_order";
 
 const log = getLogger("utils.lut_manager");
 
@@ -523,7 +525,8 @@ export class LUTManager {
       try {
         const context = await parseModelPackageFile(filePath);
         return deriveColorModeFromPaletteEntries(context.channel_keys, "Merged");
-      } catch {
+      } catch (error) {
+        rethrowSiteErrors(error);
         // `except Exception`
         return "Merged";
       }
@@ -537,6 +540,7 @@ export class LUTManager {
     try {
       data = await readJsonFile(filePath);
     } catch (error) {
+        rethrowSiteErrors(error);
       // `except Exception`: also a missing file or invalid UTF-8.
       log.warning("Failed to read JSON for LUT mode detection", {
         event: "lut_mode_detection_json_read_failed", path: filePath, ...errorFields(error),
@@ -642,6 +646,7 @@ export class LUTManager {
         if (loaded instanceof NpzFile) throw new AttributeError("'NpzFile' object has no attribute 'size'");
         rgb = loaded;
       } catch (error) {
+        rethrowSiteErrors(error);
         if (error instanceof AttributeError) throw error;
         log.warning("Failed to load NPY LUT file", { event: "lut_npy_load_failed", path: filePath, ...errorFields(error) });
         rgb = emptyRgb();
@@ -660,6 +665,7 @@ export class LUTManager {
       try {
         payload = lutMsgpackLoads(await readNativeFile(filePath));
       } catch (error) {
+        rethrowSiteErrors(error);
         log.warning("Failed to parse msgpack LUT file", {
           event: "lut_msgpack_parse_failed", path: filePath, ...errorFields(error),
         });
@@ -681,6 +687,7 @@ export class LUTManager {
     try {
       data = await readJsonFile(filePath);
     } catch (error) {
+        rethrowSiteErrors(error);
       log.warning("Failed to parse JSON LUT file", { event: "lut_json_parse_failed", path: filePath, ...errorFields(error) });
       return { rgb: emptyRgb(), stacks: null, metadata: await this.inferDefaultMetadataAsync(displayName, filePath, 0) };
     }
@@ -856,6 +863,7 @@ export class LUTManager {
     try {
       npz = npLoad(await readNativeFile(filePath));
     } catch (error) {
+        rethrowSiteErrors(error);
       log.warning("Failed to load NPZ LUT file", { event: "lut_npz_load_failed", path: filePath, ...errorFields(error) });
       return { rgb: emptyRgb(), stacks: null, metadata: await this.inferDefaultMetadataAsync(displayName, filePath, 0) };
     }
@@ -1008,6 +1016,81 @@ export class LUTManager {
     });
     metadata.color_mode = deriveColorModeFromPaletteEntries(metadata.palette, displayName);
     return { rgb, stacks, metadata: this.applyNativeContextToMetadata(metadata, context, true) };
+  }
+
+  /**
+   * RGB and recipes of the native ColorDBs of a bundle for one print mode. ColorDBs of exactly that mode are used
+   * first; without them, every ColorDB is used, with its recipes converted to the layer height, layer count and
+   * order of the target. Recipes use the channel numbers of the bundle. Null when nothing can be used.
+   */
+  static async loadNativeBundleExactLookup(
+    metadata: LUTMetadata, colorLayers: number, layerHeightMm: number, layerOrder: string | null = null,
+  ): Promise<{ rgb: NpyArray; stacks: NpyArray } | null> {
+    const dbPaths = metadata.extensions.get("native_db_paths");
+    if (!Array.isArray(dbPaths) || dbPaths.length === 0) return null;
+    const channelKeys = metadata.extensions.get("native_channel_keys");
+    const keys = Array.isArray(channelKeys) ? (channelKeys as unknown[]) : null;
+    const paths = (dbPaths as unknown[]).map(pyStr);
+    const selected = await selectNativeDbPathsForMode(paths, colorLayers, layerHeightMm, keys, layerOrder);
+    let candidates: string[];
+    if (selected.length > 0 && pyBool(metadata.extensions.get("native_db_subset_explicit"))) {
+      candidates = [...selected, ...paths.filter((path) => !selected.includes(path))];
+    } else candidates = selected.length > 0 ? selected : paths;
+    if (candidates.length === 0) return null;
+
+    const canonical = new Map<string, number>();
+    if (keys) keys.map(pyStr).filter((key) => key !== "").forEach((key, index) => canonical.set(normalizeChannelKey(key), index));
+    const targetOrder = layerOrder || metadata.layer_order;
+    const targetBase = Number(metadata.base_channel_idx);
+
+    const rgbParts: NpyArray[] = [];
+    const stackRows: number[][] = [];
+    for (const dbPath of candidates) {
+      const { rgb, stacks, metadata: dbMetadata } = await this.loadKeyedJson(dbPath, stemOf(dbPath));
+      if (stacks === null || sizeOf(rgb) === 0 || stacks.shape.length !== 2 || stacks.shape[0] !== sizeOf(rgb) / 3) continue;
+      const [rows, columns] = stacks.shape as [number, number];
+      const original = Array.from(stacks.data as ArrayLike<number | bigint>, Number);
+      let values = original;
+      if (canonical.size > 0 && dbMetadata.palette.length > 0) {
+        values = new Array<number>(original.length).fill(-1);
+        dbMetadata.palette.forEach((entry, dbIndex) => {
+          const bundleIndex = canonical.get(normalizeChannelKey(buildChannelKey(entry.color, entry.material)));
+          if (bundleIndex === undefined) return;
+          original.forEach((value, i) => {
+            if (value === dbIndex) values[i] = bundleIndex;
+          });
+        });
+      }
+      const sourceHeight = dbMetadata.layer_height_mm;
+      const sourceOrder = dbMetadata.layer_order;
+      const converted: number[][] = [];
+      for (let row = 0; row < rows; row++) {
+        const recipe = values.slice(row * columns, (row + 1) * columns);
+        let result: number[];
+        try {
+          result = expandRecipeByLayerHeight(recipe, sourceHeight, layerHeightMm, sourceOrder, targetOrder);
+        } catch (error) {
+          if (!(error instanceof ValueError)) throw error;
+          result = convertRecipeBetweenOrders(recipe, sourceOrder, targetOrder);
+        }
+        converted.push(padRecipeToLayerCount(result, colorLayers, targetBase, targetOrder).slice(0, Math.max(colorLayers, 0)));
+      }
+      if (converted.length === 0) continue;
+      rgbParts.push(rgb);
+      stackRows.push(...converted);
+    }
+    if (rgbParts.length === 0) return null;
+    const rgbData = new Uint8Array(rgbParts.reduce((total, part) => total + part.data.length, 0));
+    let offset = 0;
+    for (const part of rgbParts) {
+      rgbData.set(part.data as Uint8Array, offset);
+      offset += part.data.length;
+    }
+    const width = stackRows[0]!.length;
+    return {
+      rgb: { dtype: "uint8", shape: [rgbData.length / 3, 3], data: rgbData },
+      stacks: int32Rows(stackRows, width),
+    };
   }
 
   // ---- model packages ----
