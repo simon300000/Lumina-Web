@@ -30,6 +30,7 @@ import type { NativeSvgModule } from "../native_svg_adapter.ts";
 import type { SvgCoordinateDomain } from "../svg_coordinate_domain.ts";
 import { checkTaskCancelled } from "../task_cancellation.ts";
 import { loadParseClipCacheArtifactByProvenance } from "../vector_engine/parse_clip_cache.ts";
+import { type RoiMask, rasterizeGeometryRoiMask } from "../vector_engine/raster_roi.ts";
 import { prepareFootprint } from "../vector_structure.ts";
 import { NotPortedError } from "./not_ported.ts";
 import { PREVIEW_CANVAS_BOUNDS_NODE_NAME, buildPreviewCanvasBoundsMesh, sortTriangleIndexBuffersForGzip } from "./s11_glb_preview.ts";
@@ -287,12 +288,6 @@ function isSubpixelGeometry(geometry: Geometry, coordScale: number): boolean {
   return Number.isFinite(pixelArea) && pixelArea <= 1.0;
 }
 
-/** A pixel mask of a region of the canvas: rows y0..y1, columns x0..x1, one 0/1 byte per pixel. */
-interface RoiMask {
-  y0: number; y1: number; x0: number; x1: number;
-  mask: Uint8Array;
-}
-
 const roiWidth = (roi: RoiMask): number => roi.x1 - roi.x0;
 const roiHeight = (roi: RoiMask): number => roi.y1 - roi.y0;
 const anyOf = (mask: Uint8Array): boolean => mask.some((value) => value !== 0);
@@ -300,42 +295,6 @@ const anyOf = (mask: Uint8Array): boolean => mask.some((value) => value !== 0);
 function isPreviewSliver(component: Polygon, coordScale: number, footprint: Uint8Array, interior: Uint8Array): boolean {
   return isSubpixelGeometry(component, coordScale)
     || (anyOf(footprint) && !anyOf(interior) && component.buffer(-1.0 / coordScale).isEmpty);
-}
-
-/** `.astype(np.int32)` of a float: truncation toward zero, as on macOS arm64. */
-const toInt32 = (value: number): number => {
-  if (Number.isNaN(value)) return -2147483648;
-  const t = Math.trunc(value);
-  return t > 2147483647 || t < -2147483648 ? -2147483648 : t;
-};
-
-/** `_coords_to_raster_points`: coordinates times the scale, truncated; null for fewer than 3 points. */
-function rasterPoints(ring: Float64Array, coordScale: number): Int32Array | null {
-  if (ring.length / 2 < 3) return null;
-  return Int32Array.from(ring, (value) => toInt32(value * coordScale));
-}
-
-/** vector_engine `_rasterize_geometry_roi_mask` of one polygon: OpenCV fill in a padded bounding box. */
-function rasterizeGeometryRoiMask(cv: OpenCV, polygon: Polygon, height: number, width: number, coordScale: number): RoiMask | null {
-  if (polygon.isEmpty) return null;
-  const exterior = rasterPoints(polygon.rings[0]!, coordScale);
-  if (exterior === null) return null;
-  const holes = polygon.rings.slice(1).map((ring) => rasterPoints(ring, coordScale)).filter((ring) => ring !== null);
-  let [minX, minY, maxX, maxY] = [Infinity, Infinity, -Infinity, -Infinity];
-  for (let i = 0; i < exterior.length; i += 2) {
-    minX = Math.min(minX, exterior[i]!); maxX = Math.max(maxX, exterior[i]!);
-    minY = Math.min(minY, exterior[i + 1]!); maxY = Math.max(maxY, exterior[i + 1]!);
-  }
-  const x0 = Math.max(0, minX - 1);
-  const y0 = Math.max(0, minY - 1);
-  const x1 = Math.min(width, maxX + 2);
-  const y1 = Math.min(height, maxY + 2);
-  if (x0 >= x1 || y0 >= y1) return { y0: 0, y1: 0, x0: 0, x1: 0, mask: new Uint8Array(0) };
-  const region = { data: new Uint8Array((y1 - y0) * (x1 - x0)), height: y1 - y0, width: x1 - x0, channels: 1 };
-  const shift = (points: Int32Array) => points.map((v, i) => v - (i % 2 === 0 ? x0 : y0));
-  cv.fillPoly(region, [shift(exterior)], 255);
-  for (const hole of holes) cv.fillPoly(region, [shift(hole)], 0);
-  return { y0, y1, x0, x1, mask: region.data.map((v) => (v ? 1 : 0)) };
 }
 
 /** `_interior_preview_mask`: pixels whose four neighbours are all set (outside counts as unset). */
