@@ -36,7 +36,8 @@ import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import type { LockToken } from "../../../engine/session_lock";
 import { fileExists, readFile, removeFile, writeFile } from "../../../engine/storage";
-import { readNpyArrayHeader, readNpyMagic, saveNpy, saveNpz } from "../../../lib/npy";
+import { readNpyArrayHeader, readNpyMagic, saveNpy } from "../../../lib/npy";
+import { saveRecipeOverrideMasks } from "../../../core/recipe_override_masks";
 import { pyBool, pyFloatValue, pyInt, pyIntNumber, pyRound, pyStr, pyStrip } from "../../../lib/py_builtins";
 import { nativeFileExists } from "../../../core/native_reference";
 import { readWipeTowerPlacementWarnings } from "../../../utils/bambu_3mf_writer";
@@ -1315,7 +1316,7 @@ export async function prepareRecipeOverrideWorkerInputs(
 
   let recipeOverrideMasksPath: string | null = null;
   if (resolvedOverrideMasks.size) {
-    recipeOverrideMasksPath = await writeFile(saveNpz(Object.fromEntries(resolvedOverrideMasks)), ".npz");
+    recipeOverrideMasksPath = await writeFile(saveRecipeOverrideMasks(resolvedOverrideMasks), ".npz");
     store.registerTempFile(sid, recipeOverrideMasksPath);
   }
   return [mmTempPath, recipeOverrideMasksPath];

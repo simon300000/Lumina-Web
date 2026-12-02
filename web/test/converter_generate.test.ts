@@ -32,7 +32,8 @@ import { BrokenProcessPool } from "../src/engine/compute_client";
 import { ValueError } from "../src/engine/errors";
 import type { HttpResponse } from "../src/engine/http";
 import { fileExists, getEngineId, readFileBytes, writeFile } from "../src/engine/storage";
-import { loadNpy, loadNpz } from "../src/lib/npy";
+import { loadNpy } from "../src/lib/npy";
+import { loadRecipeOverrideMasks } from "../src/core/recipe_override_masks";
 import { Image } from "../src/lib/pillow_image";
 import { initImageCodec } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
@@ -111,11 +112,9 @@ async function describeFiles(params: Record<string, unknown>): Promise<Record<st
       const array = loadNpy(await readFileBytes(value));
       files[key] = { dtype: array.dtype, shape: array.shape, sha256: sha256(array.data as ArrayBufferView) };
     } else if (key === "recipe_override_masks_path") {
-      const npz = loadNpz(await readFileBytes(value));
-      files[key] = Object.fromEntries(npz.files.map((name) => {
-        const mask = npz.get(name);
-        return [name, { shape: mask.shape, sha256: sha256(mask.data as ArrayBufferView) }];
-      }));
+      const masks = loadRecipeOverrideMasks(await readFileBytes(value));
+      files[key] = Object.fromEntries([...masks].map(([regionId, mask]) =>
+        [regionId, { shape: mask.shape, sha256: sha256(mask.data as ArrayBufferView) }]));
     }
   }
   return files;
@@ -444,7 +443,8 @@ describe("generate in the Web engine", () => {
     expect(await fileExists(lastThreemf!)).toBe(false);
   });
 
-  test("with the real material selection and worker, generation stops at the missing generate_final_model", async () => {
+  test("with the real material selection and worker, generation runs the model worker", async () => {
+    const submit = vi.spyOn(workerPool, "submit");
     const actual = await vi.importActual<typeof import("../src/core/export_material_selection")>(
       "../src/core/export_material_selection");
     requireMock.mockImplementation(actual.requireExportMaterialSelection);
@@ -462,7 +462,9 @@ describe("generate in the Web engine", () => {
     } finally {
       setMachineRegistrySource(null);
     }
-    expect(response.status).toBe(501);
-    expect(json(response).detail).toContain("generate_final_model");
+    // The session's image and LUT are stand-ins, so the real model worker fails like the original would.
+    expect(submit.mock.calls.map(([name]) => name)).toContain("converter.model");
+    expect([response.status, json(response).detail]).toEqual(
+      [500, "3MF generation failed. Re-run preview and try generating the model again."]);
   });
 });
