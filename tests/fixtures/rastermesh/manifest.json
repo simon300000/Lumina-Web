@@ -255,6 +255,14 @@
    "bytes": 487907,
    "sha256": "f7b59eebf2a718c1edc8d40245934d646ac8b1d23e59f8d59d44d40219ae5800"
   },
+  "negative_scale.json": {
+   "bytes": 64941,
+   "sha256": "d51454186e0df1e6bb56c0b825629cbd29900c1939ecbecf5bd25dacae9251d1"
+  },
+  "negative_scale.npz": {
+   "bytes": 8705,
+   "sha256": "ccbc9574e00d3f61270267dce208d4fb00539b459a7669cbb776d910a22821e9"
+  },
   "s06.json": {
    "bytes": 523289,
    "sha256": "fdf7fc1707de8ae82cd8a0c72b7e60fe96050615cafdb8a11a881adc993fff6d"
