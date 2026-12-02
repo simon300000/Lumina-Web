@@ -15,6 +15,7 @@
 // ZIP bytes are not compared (zipfile stores the current time); limits are never relaxed.
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import { PyFloat, pyJsonLoads } from "../src/lib/python_json";
 import { ZipReader } from "../src/lib/zip";
 import { Sha256 } from "../src/api/feedback_sha256";
 import {
@@ -24,9 +25,16 @@ import { migrateLegacyRecipe } from "../src/core/projects/migrations";
 import { AssetBlob, ProjectSnapshot, WorkflowDocument, projectJsonLoads } from "../src/core/projects/schema";
 
 const ROOT = new URL("../../tests/fixtures/registry_projects/", import.meta.url);
-const fixture = (name: string): any => JSON.parse(readFileSync(new URL(name, ROOT), "utf8"));
-/** A fixture value read again with Python's json semantics (dicts as Maps, 1.0 stays a float). */
-const pythonValue = (value: unknown): any => projectJsonLoads(JSON.stringify(value));
+/** Fixtures are read with Python's json semantics, so 1.0 stays a float (PyFloat). */
+const fixture = (name: string): any => pyJsonLoads(readFileSync(new URL(name, ROOT), "utf8"));
+/** A fixture value with dicts as Maps, as json.loads gives them to the original. */
+const pythonValue = (value: unknown): any => {
+  if (Array.isArray(value)) return value.map(pythonValue);
+  if (value !== null && typeof value === "object" && !(value instanceof PyFloat)) {
+    return new Map(Object.entries(value).map(([key, item]) => [key, pythonValue(item)]));
+  }
+  return value;
+};
 const bytes = (name: string) => new Uint8Array(readFileSync(new URL(name, ROOT)));
 const fromBase64 = (text: string) => new Uint8Array(Buffer.from(text, "base64"));
 const text = (data: Uint8Array) => new TextDecoder().decode(data);

@@ -20,6 +20,7 @@ import { packLutSource, unpackLutSource, validateNpzBudget } from "../src/core/p
 import { lutMsgpackDumps, lutMsgpackLoads } from "../src/core/lut_payload";
 import { loadLut } from "../src/core/pipeline/processing_ops/lut_loader";
 import { readFileBytes, writeFile } from "../src/engine/storage";
+import { changeUserFiles } from "../src/engine/user_files";
 import { type NpyArray, loadNpz } from "../src/lib/npy";
 import { pyJsonDumps } from "../src/lib/python_json";
 import { ZipReader } from "../src/lib/zip";
@@ -118,7 +119,10 @@ async function packSource(name: string): Promise<string> {
     const db = await writeFile(bytes("lut/native_db.json"), ".json");
     const model = lutMsgpackLoads(bytes("lut/native_model_without_db.msgpack")) as Map<string, unknown>;
     model.set("selected_db_paths", [db]);
-    return writeFile(lutMsgpackDumps(model), ".msgpack");
+    // The model's name is its colour mode, so it is saved as "model.msgpack" like the reference.
+    const path = "lut-preset/Custom/model.msgpack";
+    await changeUserFiles((files) => files.write(path, lutMsgpackDumps(model)));
+    return path;
   }
   return `${"0".repeat(8)}/absent.npz`;
 }
