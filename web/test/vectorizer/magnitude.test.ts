@@ -4,7 +4,7 @@
 // vectorizer.wasm (native/wasm/vectorizer/build.sh builds both).
 
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 
 interface CheckModule {
@@ -15,8 +15,13 @@ interface CheckModule {
 
 const root = new URL("../../../", import.meta.url);
 const fixtures = new URL("tests/fixtures/vectorizer-magnitude/", root);
+// Only native/wasm/vectorizer/build.sh makes this module; copied modules do not include it.
+const checkModule = new URL("build/test/vectorizer-magnitude/magnitude_check.js", root);
+const built = existsSync(checkModule);
 
-test("is identical to the wheel with one thread", async () => {
+test.skipIf(!built)(built
+  ? "is identical to the wheel with one thread"
+  : "native check: run native/wasm/vectorizer/build.sh first (build/test/vectorizer-magnitude is missing)", async () => {
   const reference = readFileSync(new URL("reference.bin", fixtures));
   const manifest = JSON.parse(readFileSync(new URL("manifest.json", fixtures), "utf8"));
   expect(createHash("sha256").update(reference).digest("hex")).toBe(manifest.reference_sha256);
@@ -27,8 +32,7 @@ test("is identical to the wheel with one thread", async () => {
   }
 
   const lines: string[] = [];
-  const url = new URL("build/test/vectorizer-magnitude/magnitude_check.js", root).href;
-  const factory = (await import(/* @vite-ignore */ url)).default;
+  const factory = (await import(/* @vite-ignore */ checkModule.href)).default;
   const module: CheckModule = await factory({ print: (line: string) => lines.push(line) });
   const data = module._malloc(reference.length);
   module.HEAPU8.set(reference, data);

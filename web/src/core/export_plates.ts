@@ -28,36 +28,6 @@ export interface OuterZipEntry<T> {
   data: T;
 }
 
-function copyMetadataValue(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(copyMetadataValue);
-  if (ArrayBuffer.isView(value)) return structuredClone(value);
-  if (value instanceof Map) {
-    return new Map([...value].map(([key, item]) => [key, copyMetadataValue(item)]));
-  }
-  if (value instanceof Set) return new Set([...value].map(copyMetadataValue));
-  if (typeof value === "object" && value !== null
-      && Object.getPrototypeOf(value) === Object.prototype) {
-    return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [key, copyMetadataValue(item)]),
-    );
-  }
-  return value;
-}
-
-/**
- * `Trimesh.copy()`: metadata is copied, export part ranges are not. The arrays of a
- * shared mesh are immutable here, so unlike trimesh they are not duplicated.
- */
-function copyMesh(mesh: Trimesh): Trimesh {
-  const result = new Trimesh(
-    mesh.vertices,
-    mesh.faces,
-    copyMetadataValue(mesh.metadata) as Record<string, unknown>,
-  );
-  result.visual = mesh.visual.copy(result);
-  return result;
-}
-
 /** `str(Path(path).with_suffix(".zip"))` for POSIX paths. */
 function withZipSuffix(path: string): string {
   const parts = path.split("/").filter((part) => part && part !== ".");
@@ -112,7 +82,7 @@ export async function exportSeparateBackingProjects<T>(
     const part = new Scene();
     const used = new Set<string>();
     for (const [geometryName, mesh] of meshes) {
-      part.addGeometry(copyMesh(mesh), geometryName);
+      part.addGeometry(mesh.copy(), geometryName);
       const materialName = mesh.metadata["bambu_material_name"];
       used.add(pyStr(pyBool(materialName) ? materialName : geometryName));
     }

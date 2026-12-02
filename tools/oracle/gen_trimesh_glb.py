@@ -85,6 +85,13 @@ CASES: list[dict[str, Any]] = [
          "visual": {"kind": "face", "colors": [[1, 2, 3, 255]] * 3}},
     ]},
     {"name": "empty scene", "geometry": []},
+    {"name": "scene metadata", "metadata": {
+        "layered_coordinate_domain": {"origin": [0.0, -2.5], "scale": 1, "unit": "mm"},
+        "_private": 1, "certified": True, "gltf_extensions": {"EXT_example": {"a": 1.5}},
+    }, "geometry": [
+        {"geom": "Red", "node": "Red", "vertices": BOX_V, "faces": BOX_F,
+         "metadata": {"gltf_extensions": {"EXT_mesh": {"b": [1, 2]}}}},
+    ]},
     {"name": "postprocessor", "postprocessor": "sort", "geometry": [
         {"geom": "Red", "node": "Red", "vertices": BOX_V, "faces": BOX_F[::-1],
          "visual": {"kind": "face", "colors": [[255, 0, 0, 255]] * 12}},
@@ -93,6 +100,7 @@ CASES: list[dict[str, Any]] = [
 
 for case in CASES:
     scene = trimesh.Scene()
+    scene.metadata.update(case.get("metadata", {}))
     for spec in case["geometry"]:
         scene.add_geometry(mesh(spec), node_name=spec["node"], geom_name=spec["geom"])
     kwargs = {}
