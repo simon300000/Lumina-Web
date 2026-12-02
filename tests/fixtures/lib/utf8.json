@@ -1,0 +1,291 @@
+[
+ {
+  "bytes": "",
+  "code_points": []
+ },
+ {
+  "bytes": "61",
+  "code_points": [
+   97
+  ]
+ },
+ {
+  "bytes": "00",
+  "code_points": [
+   0
+  ]
+ },
+ {
+  "bytes": "7f",
+  "code_points": [
+   127
+  ]
+ },
+ {
+  "bytes": "c3a9e4b8adf09f9880",
+  "code_points": [
+   233,
+   20013,
+   128512
+  ]
+ },
+ {
+  "bytes": "efbbbf61",
+  "code_points": [
+   65279,
+   97
+  ]
+ },
+ {
+  "bytes": "83",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+ },
+ {
+  "bytes": "6183",
+  "start": 1,
+  "end": 2,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0x83 in position 1: invalid start byte"
+ },
+ {
+  "bytes": "80",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte"
+ },
+ {
+  "bytes": "bf",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0xbf in position 0: invalid start byte"
+ },
+ {
+  "bytes": "c080",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0xc0 in position 0: invalid start byte"
+ },
+ {
+  "bytes": "c1bf",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0xc1 in position 0: invalid start byte"
+ },
+ {
+  "bytes": "c2",
+  "start": 0,
+  "end": 1,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode byte 0xc2 in position 0: unexpected end of data"
+ },
+ {
+  "bytes": "c261",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode byte 0xc2 in position 0: invalid continuation byte"
+ },
+ {
+  "bytes": "c280",
+  "code_points": [
+   128
+  ]
+ },
+ {
+  "bytes": "dfbf",
+  "code_points": [
+   2047
+  ]
+ },
+ {
+  "bytes": "e0",
+  "start": 0,
+  "end": 1,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode byte 0xe0 in position 0: unexpected end of data"
+ },
+ {
+  "bytes": "e08080",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode byte 0xe0 in position 0: invalid continuation byte"
+ },
+ {
+  "bytes": "e09fbf",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode byte 0xe0 in position 0: invalid continuation byte"
+ },
+ {
+  "bytes": "e0a0",
+  "start": 0,
+  "end": 2,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode bytes in position 0-1: unexpected end of data"
+ },
+ {
+  "bytes": "e0a061",
+  "start": 0,
+  "end": 2,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode bytes in position 0-1: invalid continuation byte"
+ },
+ {
+  "bytes": "e0a080",
+  "code_points": [
+   2048
+  ]
+ },
+ {
+  "bytes": "ed9fbf",
+  "code_points": [
+   55295
+  ]
+ },
+ {
+  "bytes": "eda080",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode byte 0xed in position 0: invalid continuation byte"
+ },
+ {
+  "bytes": "edbfbf",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode byte 0xed in position 0: invalid continuation byte"
+ },
+ {
+  "bytes": "ee80",
+  "start": 0,
+  "end": 2,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode bytes in position 0-1: unexpected end of data"
+ },
+ {
+  "bytes": "efbfbf",
+  "code_points": [
+   65535
+  ]
+ },
+ {
+  "bytes": "f0",
+  "start": 0,
+  "end": 1,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode byte 0xf0 in position 0: unexpected end of data"
+ },
+ {
+  "bytes": "f08fbfbf",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode byte 0xf0 in position 0: invalid continuation byte"
+ },
+ {
+  "bytes": "f090",
+  "start": 0,
+  "end": 2,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode bytes in position 0-1: unexpected end of data"
+ },
+ {
+  "bytes": "f09080",
+  "start": 0,
+  "end": 3,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode bytes in position 0-2: unexpected end of data"
+ },
+ {
+  "bytes": "f0908061",
+  "start": 0,
+  "end": 3,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode bytes in position 0-2: invalid continuation byte"
+ },
+ {
+  "bytes": "f0908080",
+  "code_points": [
+   65536
+  ]
+ },
+ {
+  "bytes": "f48fbfbf",
+  "code_points": [
+   1114111
+  ]
+ },
+ {
+  "bytes": "f4908080",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid continuation byte",
+  "message": "'utf-8' codec can't decode byte 0xf4 in position 0: invalid continuation byte"
+ },
+ {
+  "bytes": "f5808080",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0xf5 in position 0: invalid start byte"
+ },
+ {
+  "bytes": "f888808080",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0xf8 in position 0: invalid start byte"
+ },
+ {
+  "bytes": "fe",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0xfe in position 0: invalid start byte"
+ },
+ {
+  "bytes": "ff",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+ },
+ {
+  "bytes": "6162ff6364fe",
+  "start": 2,
+  "end": 3,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0xff in position 2: invalid start byte"
+ },
+ {
+  "bytes": "83a46e616d65",
+  "start": 0,
+  "end": 1,
+  "reason": "invalid start byte",
+  "message": "'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte"
+ },
+ {
+  "bytes": "e6b58be8af",
+  "start": 3,
+  "end": 5,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode bytes in position 3-4: unexpected end of data"
+ },
+ {
+  "bytes": "6f6b20e282",
+  "start": 3,
+  "end": 5,
+  "reason": "unexpected end of data",
+  "message": "'utf-8' codec can't decode bytes in position 3-4: unexpected end of data"
+ }
+]

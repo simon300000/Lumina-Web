@@ -340,6 +340,9 @@ registerError("LargeZipFile", LargeZipFile);
 export class ZlibError extends BuiltinError {}
 registerError("zlib.error", ZlibError);
 
+export class BadGzipFile extends OSError {}
+registerError("gzip.BadGzipFile", BadGzipFile);
+
 /** `lzma.LZMAError`. */
 export class LZMAError extends BuiltinError {}
 registerError("_lzma.LZMAError", LZMAError);

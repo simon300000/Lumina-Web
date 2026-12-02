@@ -18,6 +18,7 @@ Each component keeps its own license files. Notices for the original application
 | [Unicode Character Database](https://www.unicode.org/Public/15.0.0/) | 15.0.0, read through CPython 3.12.16 by `tools/oracle/gen_lib_text.py` | Lower case, case folding and decimal digits in `web/src/lib/unicode15.json` | Unicode-3.0 ([text](web/licenses/unicode-3.0.txt)). Copyright © 1991-2026 Unicode, Inc. |
 | [Lumina Workshop SDK](https://github.com/lumina-layer-studio/Lumina-Workshop-SDK) (npm `@lumina/workshop-sdk`) | 1.0.1, see [below](#lumina-workshop-sdk) | Workshop host in the original interface, unchanged | GPL-3.0-or-later ([text](upstream/third_party/interface-assets/GPL-3.0.txt)). Copyright (C) Lumina Layer Studio contributors |
 | [OpenCV](https://github.com/opencv/opencv) `core`, `imgproc` | 4.13.0 (`third_party/opencv4`) | image to SVG | Apache-2.0 (`LICENSE`, `COPYRIGHT`) |
+| Carotene (NVIDIA, in OpenCV), ported in `native/wasm/vectorizer/carotene_magnitude.hpp` | 0.0.1, from OpenCV `fe38fc60` (`third_party/opencv4/hal/carotene`) | `cv::magnitude` in image to SVG | BSD-3-Clause, in that file. Copyright (C) 2014-2015, NVIDIA Corporation |
 | [Clipper2](https://github.com/AngusJohnson/Clipper2) | 2.0.1 (`third_party/Clipper2`, unpatched) | image to SVG | BSL-1.0 |
 | [Potrace](https://potrace.sourceforge.net/) (`potracelib`) | 1.16, archive SHA-256 `be8248a1…5eb7acc` | image to SVG | GPL-2.0-or-later, used under GPL-3.0-or-later (`COPYING`, `README`). Copyright (C) 2001-2019 Peter Selinger |
 | [Little CMS](https://github.com/mm2/Little-CMS) | 2.19, archive SHA-256 `49e7e134…f552216` | JPEG color profiles in image to SVG | MIT (`LICENSE`). Copyright (c) 2023 Marti Maria Saguer |
@@ -83,6 +84,8 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
   `web/src/wasm/geos.ts` follow its code. License text: `native/wasm/geos/LICENSE.shapely`.
 - **earcut.hpp 3.2.3** (`third_party/earcut.hpp`, commit `c68c8835ccff2b7532d31d8fa8dfcf398f629498`,
   https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
+- **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
+  code. License text: `web/src/lib/LICENSE.trimesh`.
 
 ## NumPy licenses
 
