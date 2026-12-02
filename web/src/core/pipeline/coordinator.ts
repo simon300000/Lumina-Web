@@ -13,8 +13,15 @@ import {
 } from "../../engine/errors";
 import { Cv2Error } from "../../wasm/opencv";
 import { CachedPreviewAnalysisError } from "../errors";
+import type { TaskContext } from "../../engine/tasks";
 import { run as runP04 } from "./p04_cache_building";
 import { run as runP05 } from "./p05_palette_extraction";
+import { run as runS06, type VoxelContext } from "./s06_voxel_building";
+import { type MeshContext, run as runS07 } from "./s07_mesh_generation";
+import { run as runS12 } from "./s12_result_assembly";
+
+const s06: Step = (ctx, env) => runS06(ctx as VoxelContext, { reserve: env.context?.reserve });
+const s07: Step = (ctx, env) => runS07(ctx as MeshContext, { context: env.context });
 
 const log = getLogger("core.pipeline.coordinator");
 
@@ -22,7 +29,13 @@ const log = getLogger("core.pipeline.coordinator");
 export class NotPortedError extends Error {}
 
 export type PipelineContext = Record<string, any>;
-export type Step = (ctx: PipelineContext) => PipelineContext | Promise<PipelineContext>;
+/** What the steps need from where the pipeline runs. Not part of upstream's context. */
+export interface PipelineEnvironment {
+  /** The compute task, for helper Workers and the memory budget. Without it, work runs in this thread. */
+  context?: TaskContext;
+}
+
+export type Step = (ctx: PipelineContext, env: PipelineEnvironment) => PipelineContext | Promise<PipelineContext>;
 
 const notPorted = (label: string, needs: string): Step => () => {
   throw new NotPortedError(`${label} is not ported yet: it needs ${needs}`);
@@ -65,13 +78,13 @@ export const RASTER_STEPS: StepDefinition[] = [
   step("S03", notPorted("S03", "edit_projection and color_replay_scope (converterapi)"), 0.2, 0.25),
   step("S04", notPorted("S04", "its own port"), 0.25, 0.28, true),
   step("S05", notPorted("S05", "preview_color_utils, which needs ColorSystem (lutcore)"), 0.28, 0.35),
-  step("S06", notPorted("S06", "rastermesh"), 0.35, 0.45),
-  step("S07", notPorted("S07", "rastermesh"), 0.45, 0.6),
+  step("S06", s06, 0.35, 0.45),
+  step("S07", s07, 0.45, 0.6),
   step("S08", notPorted("S08", "rastermesh and trimesh"), 0.6, 0.68),
   step("S09", notPorted("S09", "threemf"), 0.68, 0.75),
   step("S10", notPorted("S10", "ColorRecipeLogger"), 0.75, 0.8, true),
   step("S11", notPorted("S11", "trimesh"), 0.8, 0.9),
-  step("S12", notPorted("S12", "Stats (services)"), 0.9, 1.0),
+  step("S12", runS12, 0.9, 1.0),
 ];
 
 /** P01 runs on its own, for an early error check. */
@@ -112,6 +125,7 @@ export async function runRasterPipeline(
   ctx: PipelineContext,
   s01: Step = S01,
   steps: readonly StepDefinition[] = RASTER_STEPS,
+  env: PipelineEnvironment = {},
 ): Promise<PipelineContext> {
   const started = performance.now();
   const timings: Record<string, number> = {};
@@ -121,7 +135,7 @@ export async function runRasterPipeline(
   let t0 = performance.now();
   try {
     validateSvgCompensationScope(ctx.svg_hole_compensation_enabled ?? false, ctx.image_path ?? "", ctx.modeling_mode);
-    ctx = await s01(ctx);
+    ctx = await s01(ctx, env);
   } catch (error) {
     if (!isHandledError(error)) throw error;
     ctx.error = `[S01] ${message(error)}`;
@@ -141,7 +155,7 @@ export async function runRasterPipeline(
     reportProgress(ctx, progressBefore, `${label} 执行中...`);
     t0 = performance.now();
     try {
-      ctx = await run(ctx);
+      ctx = await run(ctx, env);
     } catch (error) {
       if (error instanceof CachedPreviewAnalysisError || !isHandledError(error)) throw error;
       const fields = {
@@ -186,6 +200,7 @@ export async function runPreviewPipeline(
   ctx: PipelineContext,
   p01: Step = P01,
   steps: readonly StepDefinition[] = PREVIEW_STEPS,
+  env: PipelineEnvironment = {},
 ): Promise<PipelineContext> {
   const started = performance.now();
   const timings: Record<string, number> = {};
@@ -193,7 +208,7 @@ export async function runPreviewPipeline(
   let t0 = performance.now();
   try {
     validateSvgCompensationScope(ctx.svg_hole_compensation_enabled ?? false, String(ctx.image_path ?? ""), ctx.modeling_mode);
-    ctx = await p01(ctx);
+    ctx = await p01(ctx, env);
   } catch (error) {
     if (!isHandledError(error)) throw error;
     ctx.error = `[P01] ${message(error)}`;
@@ -210,7 +225,7 @@ export async function runPreviewPipeline(
     reportProgress(ctx, progressBefore, `${label} 执行中...`);
     t0 = performance.now();
     try {
-      ctx = await run(ctx);
+      ctx = await run(ctx, env);
     } catch (error) {
       if (!isHandledError(error)) throw error;
       const fields = { step: label, error_type: (error as Error).name, error_message: message(error) };
