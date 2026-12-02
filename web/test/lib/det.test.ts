@@ -98,6 +98,16 @@
 //   footprint from a payload (surface_footprint_from_payload); other callers were not traced.
 // Small samples do not cover these ranges. Values outside them are not covered.
 //
+// Known differences, decided by main after the first comparison (numerics-solvers 17fe904a, exit code 1):
+// 21 of the 120 geos matrices give the other sign of det < 0. All of them are synthetic, almost singular
+// matrices (|det| divided by the product of the column lengths is at most about 1e-16). The original uses
+// Apple's Accelerate, this file the public LAPACK 3.2, and they round differently there. All 19 product calls
+// and inf_twice agree. A wrong sign reverses the faces and normals of a mesh; whether the product can create
+// such matrices is not confirmed. These 21 cases are NOT passed: they are listed in KNOWN_DIFFERENCES and
+// shown as skipped. A separate normal test requires that exactly these 21 of the 120 give the other sign, so
+// a new difference or a difference that goes away fails it. The references, the limits and this list must
+// not be changed. Everything else keeps the rules above.
+//
 // Interface: a determinant for 3x3 matrices only, det3(m) with 9 values in row order, in
 // web/src/lib/det3.ts. There is no general det, slogdet or LU. geos's flipsWinding() passes
 // matrix[:3, :3] to it and keeps its own checks before that.
@@ -119,6 +129,9 @@ interface Case {
 /** "f64:" and 16 hex digits */
 const f64 = (text: string): number => Buffer.from(text.slice(4), 'hex').readDoubleBE();
 
+/** geos_120 cases with the other sign of det < 0. Not passed; see the comment at the top. */
+const KNOWN_DIFFERENCES = [24, 25, 62, 75, 82, 84, 85, 87, 96, 98, 100, 101, 103, 105, 108, 109, 110, 112, 113, 114, 118];
+
 const all: [group: string, name: string, c: Case][] = [
   ...saved.geos_120.cases.map((c: Case, i: number) => ['geos_120', String(i), c]),
   ['inf_twice', 'inf_twice', saved.inf_twice],
@@ -139,8 +152,10 @@ describe('numpy.linalg.det references', () => {
 /** Everything is also written to the file DET_REPORT, with the largest differences. */
 const results: Record<string, any>[] = [];
 
+const known = (group: string, name: string) => group === 'geos_120' && KNOWN_DIFFERENCES.includes(Number(name));
+
 describe('det3', () => {
-  it.each(all)('%s %s', (group, name, c) => {
+  it.each(all.filter(([group, name]) => !known(group, name)))('%s %s', (group, name, c) => {
     const matrix = c.matrix.map(f64);
     const before = [...matrix];
     const reference = f64(c.det);
@@ -160,6 +175,24 @@ describe('det3', () => {
       port_is_zero: det === 0, reference_is_zero: reference === 0, cofactor_differs: c.cofactor_differs,
     });
     expect(failures).toEqual([]);
+  });
+});
+
+// Known differences: the other sign of det < 0 for almost singular synthetic matrices (Accelerate and the
+// public LAPACK 3.2 round differently). Skipped, so they are not counted as passed.
+describe('det3 known differences', () => {
+  it.skip.each(all.filter(([group, name]) => known(group, name)))(
+    'known difference, not passed: %s %s gives the other sign of det < 0', () => {},
+  );
+});
+
+describe('det3 sign of the 120 geos cases', () => {
+  it('differs from the original for exactly the known differences', () => {
+    expect(KNOWN_DIFFERENCES).toHaveLength(21);
+    const differing = saved.geos_120.cases
+      .map((c: Case, i: number) => (det3(c.matrix.map(f64)) < 0 !== c.flips ? i : -1))
+      .filter((i: number) => i >= 0);
+    expect(differing).toEqual(KNOWN_DIFFERENCES);
   });
 });
 

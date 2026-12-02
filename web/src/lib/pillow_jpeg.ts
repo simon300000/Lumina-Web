@@ -7,7 +7,7 @@ import { IndexError, PySyntaxError, StructError } from '../engine/errors.ts';
 import {
   ByteReader, type TagValue, TiffDirectory, byteAt, i16be, i32be, i16le, i32le, loadExif, safeRead, startsWith,
 } from './pillow_exif.ts';
-import { ImageFile, type ImagePlugin } from './pillow_file.ts';
+import { ImageFile, type ImagePlugin, initImageFile } from './pillow_file.ts';
 
 const SOF_MARKERS = new Set([
   0xffc0, 0xffc1, 0xffc2, 0xffc3, 0xffc5, 0xffc6, 0xffc7, 0xffc9, 0xffca, 0xffcb, 0xffcd, 0xffce, 0xffcf, 0xffde,
@@ -55,7 +55,7 @@ class JpegImageFile extends ImageFile {
     super(bytes);
     this.format = 'JPEG';
     const { fp } = this;
-    if (!jpegPlugin.accept(fp.read(3))) throw new PySyntaxError('not a JPEG file');
+    if (!jpegPlugin.accept!(fp.read(3))) throw new PySyntaxError('not a JPEG file');
     let s: Uint8Array = Uint8Array.of(0xff);
     while (s.length) {
       if (s[0] !== 0xff) {
@@ -263,5 +263,5 @@ class JpegImageFile extends ImageFile {
 export const jpegPlugin: ImagePlugin = {
   format: 'JPEG',
   accept: (prefix) => startsWith(prefix, '\xff\xd8\xff'),
-  open: (bytes) => new JpegImageFile(bytes),
+  open: (bytes) => initImageFile(() => new JpegImageFile(bytes)),
 };

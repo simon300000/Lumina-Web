@@ -1,0 +1,1466 @@
+{
+ "inputs": {
+  "arrays": {
+   "matched_rgb": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "data": [
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0
+    ]
+   },
+   "quantized_image": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "data": [
+     250,
+     250,
+     250,
+     240,
+     10,
+     10,
+     230,
+     20,
+     20,
+     10,
+     10,
+     240,
+     250,
+     250,
+     250,
+     240,
+     10,
+     10,
+     10,
+     10,
+     240,
+     10,
+     10,
+     240,
+     251,
+     251,
+     251,
+     250,
+     250,
+     250,
+     10,
+     10,
+     240,
+     230,
+     20,
+     20
+    ]
+   },
+   "mask_solid": {
+    "dtype": "bool",
+    "shape": [
+     3,
+     4
+    ],
+    "data": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "material_matrix": {
+    "dtype": "int16",
+    "shape": [
+     3,
+     4,
+     5
+    ],
+    "data": [
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2
+    ]
+   },
+   "preview_rgba": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     4
+    ],
+    "data": [
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255
+    ]
+   },
+   "display_image": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     4
+    ],
+    "data": [
+     255,
+     255,
+     255,
+     200,
+     255,
+     0,
+     0,
+     200,
+     255,
+     0,
+     0,
+     200,
+     0,
+     0,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     0,
+     0,
+     200,
+     0,
+     0,
+     255,
+     200,
+     0,
+     0,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     0,
+     0,
+     255,
+     200,
+     255,
+     0,
+     0,
+     200
+    ]
+   }
+  },
+  "metadata": {
+   "target_w": 4,
+   "target_h": 3,
+   "target_width_mm": 40.5,
+   "layer_height_mm": 0.08,
+   "modeling_mode": "high-fidelity",
+   "material_source": "material_archive",
+   "color_mode": "4-Color (RYBW)",
+   "quantize_colors": 48,
+   "color_palette": [
+    {
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "hex": "#ffffff",
+     "count": 4,
+     "percentage": 36.36
+    },
+    {
+     "color": [
+      255,
+      0,
+      0
+     ],
+     "hex": "#ff0000",
+     "count": 4,
+     "percentage": 36.36
+    },
+    {
+     "color": [
+      0,
+      0,
+      255
+     ],
+     "hex": "#0000ff",
+     "count": 3,
+     "percentage": 27.27
+    }
+   ],
+   "color_conf": {
+    "slots": [
+     "White",
+     "Red",
+     "Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        250,
+        250,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        220,
+        20,
+        20,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        20,
+        20,
+        220,
+        255
+       ]
+      ]
+     ]
+    }
+   },
+   "preview_colors": null,
+   "slot_names": null,
+   "lut_match_info": {
+    "match_mode": "material_archive",
+    "note": "fixture"
+   }
+  },
+  "status_msg": "Preview fixture done"
+ },
+ "preview_errors": [
+  {
+   "name": "bad_material_source",
+   "form": {
+    "material_source": "bogus"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "Invalid material_source: bogus. Expected one of: lut, material_archive."
+   }
+  },
+  {
+   "name": "dynamic_with_lut",
+   "form": {
+    "material_dynamic_layer_count_enabled": "true"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "dynamic material layer count requires material_archive mode"
+   }
+  },
+  {
+   "name": "svg_ppm_step",
+   "form": {
+    "svg_pixels_per_mm": "10.05"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "svg_pixels_per_mm must use 0.1 increments"
+   }
+  },
+  {
+   "name": "outline_width_low",
+   "form": {
+    "outline_width": "0.1"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "greater_than_equal",
+      "loc": [
+       "body",
+       "outline_width"
+      ],
+      "msg": "Input should be greater than or equal to 0.5"
+     }
+    ]
+   }
+  },
+  {
+   "name": "regions_not_json",
+   "form": {
+    "replacement_regions": "{"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "replacement_regions must be a JSON array"
+   }
+  },
+  {
+   "name": "regions_not_list",
+   "form": {
+    "replacement_regions": "{}"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "replacement_regions must be a JSON array"
+   }
+  },
+  {
+   "name": "regions_bad_item",
+   "form": {
+    "replacement_regions": "[{\"a\": 1}]"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "replacement_regions contains invalid items"
+   }
+  },
+  {
+   "name": "legacy_multi_without_names",
+   "form": {
+    "source_kind": "legacy_multi"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "Choose a valid LUT or complete native material source, then try again."
+   }
+  },
+  {
+   "name": "backing_out_of_range",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "5",
+    "selected_materials": "[\"a\"]"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "material_backing_material_index is outside the selected_materials range: 5 >= 1."
+   }
+  },
+  {
+   "name": "backing_without_materials",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "2"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "material_backing_material_index requires selected_materials."
+   }
+  },
+  {
+   "name": "backing_not_int",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "x"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "int_parsing",
+      "loc": [
+       "body",
+       "material_backing_material_index"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "dynamic_duplicates",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "0",
+    "material_dynamic_layer_count_enabled": "true",
+    "selected_materials": "[\"A\", \"a \"]"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "Dynamic material mode does not allow duplicate selected_materials identities."
+   }
+  },
+  {
+   "name": "unsupported_extension",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "0"
+   },
+   "files": {
+    "image": [
+     "a.txt",
+     "text/plain"
+    ]
+   },
+   "status": 422,
+   "body": {
+    "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。"
+   }
+  },
+  {
+   "name": "unreadable_png",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "0"
+   },
+   "files": {
+    "image": [
+     "a.png",
+     "image/png"
+    ]
+   },
+   "status": 422,
+   "body": {
+    "detail": {
+     "error": "source_image_unreadable",
+     "message": "The image could not be read. Check that the file is not damaged, then re-export it as PNG, JPEG, or WebP and upload it again."
+    }
+   }
+  },
+  {
+   "name": "project_lut_with_archive",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "0"
+   },
+   "files": {
+    "image": [
+     "a.png",
+     "image/png"
+    ],
+    "project_lut": [
+     "lut.npy",
+     "application/octet-stream"
+    ]
+   },
+   "status": 422,
+   "body": {
+    "detail": "Project resources do not match the selected color source"
+   }
+  },
+  {
+   "name": "missing_image",
+   "form": {},
+   "files": {},
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "image"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   }
+  }
+ ],
+ "preview_ok": {
+  "form": {
+   "material_source": "material_archive",
+   "material_backing_material_index": "0",
+   "selected_materials": "[\"Mat A\", \"Mat B\", \"Mat C\"]",
+   "target_width_mm": "40.5",
+   "quantize_colors": "48",
+   "hue_weight": "0.25",
+   "enable_smooth_vector_preview": "false"
+  },
+  "status": 200,
+  "response": {
+   "material_dynamic_recipes": null,
+   "material_layer_benefit_curve": null,
+   "material_layer_benefit_scope": null,
+   "material_layer_benefit_pixel_count": null,
+   "operation_id": null,
+   "editor_content_revision": null,
+   "session_id": "<session>",
+   "status": "ok",
+   "message": "Preview fixture done",
+   "preview_url": "<file>",
+   "preview_glb_url": null,
+   "lut_match_mode": "material_archive",
+   "lut_match_info": {
+    "match_mode": "material_archive",
+    "note": "fixture"
+   },
+   "palette": [
+    {
+     "quantized_hex": "#fafafa",
+     "matched_hex": "#ffffff",
+     "pixel_count": 4,
+     "percentage": 36.36
+    },
+    {
+     "quantized_hex": "#e61414",
+     "matched_hex": "#ff0000",
+     "pixel_count": 4,
+     "percentage": 36.36
+    },
+    {
+     "quantized_hex": "#0a0af0",
+     "matched_hex": "#0000ff",
+     "pixel_count": 3,
+     "percentage": 27.27
+    }
+   ],
+   "dimensions": {
+    "width": 4,
+    "height": 3,
+    "width_mm": 40.5,
+    "height_mm": 30.375,
+    "preview_raw_url": "<file>"
+   },
+   "contours": null,
+   "warnings": [],
+   "performance_timing": {
+    "$keys": [
+     "endpoint_post_worker_ms",
+     "endpoint_to_enqueue_ms",
+     "overhead_ms",
+     "palette_ms",
+     "pickle_load_ms",
+     "queue_wait_ms",
+     "result_delivery_ms",
+     "segmented_glb_ms",
+     "total_ms",
+     "upload_ms",
+     "worker_execution_ms",
+     "worker_ms"
+    ]
+   }
+  },
+  "worker_args": [
+   "<path0>",
+   "__material_archive__",
+   40.5,
+   "4-Color (RYBW)",
+   "high-fidelity",
+   null,
+   null,
+   48,
+   true,
+   false,
+   2.0,
+   true,
+   false,
+   false,
+   null,
+   null,
+   0.25,
+   15.0,
+   false,
+   "material_archive",
+   [
+    "Mat A",
+    "Mat B",
+    "Mat C"
+   ],
+   null,
+   null,
+   null,
+   false,
+   false,
+   10.0,
+   null,
+   0,
+   false,
+   5,
+   10,
+   0.5,
+   false,
+   0.5,
+   0.1,
+   null
+  ],
+  "session": {
+   "color_layers": null,
+   "color_mode": "4-Color (RYBW)",
+   "editor_selection_content_generation": 0,
+   "editor_selection_mask": null,
+   "editor_selection_revision": 0,
+   "free_color_set": {
+    "$set": []
+   },
+   "gradient_groups": [],
+   "gradient_region_id_map": {
+    "$array": "uint32",
+    "shape": [
+     3,
+     4
+    ],
+    "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1"
+   },
+   "image_path": "<path0>",
+   "layer_height_mm": null,
+   "lut_db_names": [],
+   "lut_material_type": null,
+   "lut_name": "__material_archive__",
+   "lut_names": [],
+   "lut_path": "__material_archive__",
+   "lut_source_kind": "legacy_single",
+   "lut_vendor": null,
+   "material_backing_material_index": 0,
+   "material_delta_e00_tolerance": 0.5,
+   "material_dynamic_layer_count_enabled": false,
+   "material_grid_resolution": null,
+   "material_layer_count": null,
+   "material_layer_height_mm": null,
+   "material_max_layer_count": 10,
+   "material_min_layer_count": 5,
+   "material_source": "material_archive",
+   "model_enable": false,
+   "model_margin": null,
+   "model_only": false,
+   "model_threshold": null,
+   "modeling_mode": "high-fidelity",
+   "preview_cache": {
+    "schema": "preview_cache_artifact_v1",
+    "manifest_revision": 3,
+    "fields": {
+     "matched_rgb": {
+      "path": "<path1>",
+      "shape": [
+       3,
+       4,
+       3
+      ],
+      "dtype": "uint8",
+      "nbytes": 36,
+      "revision": 1
+     },
+     "quantized_image": {
+      "path": "<path2>",
+      "shape": [
+       3,
+       4,
+       3
+      ],
+      "dtype": "uint8",
+      "nbytes": 36,
+      "revision": 1
+     },
+     "mask_solid": {
+      "path": "<path3>",
+      "shape": [
+       3,
+       4
+      ],
+      "dtype": "bool",
+      "nbytes": 12,
+      "revision": 1
+     },
+     "material_matrix": {
+      "path": "<path4>",
+      "shape": [
+       3,
+       4,
+       5
+      ],
+      "dtype": "int16",
+      "nbytes": 120,
+      "revision": 1
+     },
+     "preview_rgba": {
+      "path": "<path5>",
+      "shape": [
+       3,
+       4,
+       4
+      ],
+      "dtype": "uint8",
+      "nbytes": 48,
+      "revision": 1
+     },
+     "original_matched_rgb": {
+      "path": "<path1>",
+      "shape": [
+       3,
+       4,
+       3
+      ],
+      "dtype": "uint8",
+      "nbytes": 36,
+      "revision": 1
+     },
+     "height_identity_rgb": {
+      "path": "<path1>",
+      "shape": [
+       3,
+       4,
+       3
+      ],
+      "dtype": "uint8",
+      "nbytes": 36,
+      "revision": 1
+     },
+     "original_material_matrix": {
+      "path": "<path4>",
+      "shape": [
+       3,
+       4,
+       5
+      ],
+      "dtype": "int16",
+      "nbytes": 120,
+      "revision": 1
+     },
+     "original_quantized_image": {
+      "path": "<path2>",
+      "shape": [
+       3,
+       4,
+       3
+      ],
+      "dtype": "uint8",
+      "nbytes": 36,
+      "revision": 1
+     }
+    },
+    "metadata": {
+     "target_w": 4,
+     "target_h": 3,
+     "target_width_mm": 40.5,
+     "layer_height_mm": 0.08,
+     "modeling_mode": "high-fidelity",
+     "material_source": "material_archive",
+     "color_mode": "4-Color (RYBW)",
+     "quantize_colors": 48,
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 4,
+       "percentage": 36.36
+      },
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 4,
+       "percentage": 36.36
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 3,
+       "percentage": 27.27
+      }
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_cache_revision": "<random>",
+     "enable_smooth_vector_preview": false,
+     "glb_job_token": "<random>",
+     "glb_url": null,
+     "glb_error": "3D preview could not be updated. Re-run preview and try again.",
+     "glb_renderer": null,
+     "glb_fallback_reason": null,
+     "glb_started_at": "<time>",
+     "glb_completed_at": "<time>"
+    }
+   },
+   "recipe_override_applied_masks": {},
+   "recipe_override_count": 0,
+   "recipe_overrides": [],
+   "replacement_redo_stack": [],
+   "replacement_regions": [],
+   "replacement_undo_stack": [],
+   "selected_materials": [
+    "Mat A",
+    "Mat B",
+    "Mat C"
+   ],
+   "source_basename": "a"
+  },
+  "temp_files": [
+   "<path1>",
+   "<path2>",
+   "<path3>",
+   "<path4>",
+   "<path5>",
+   "<path0>",
+   "<path6>",
+   "<path7>",
+   "<path8>",
+   "<path9>"
+  ],
+  "glb_status": {
+   "session_id": "<session>",
+   "status": "error",
+   "glb_url": null,
+   "job_token": "<random>",
+   "error": "3D preview could not be updated. Re-run preview and try again.",
+   "requested_renderer": "segmented",
+   "renderer": null,
+   "fallback_reason": null,
+   "color_contours": null
+  }
+ },
+ "layer_images_preview": {
+  "status": 200,
+  "response": {
+   "session_id": "<session>",
+   "layers": [
+    {
+     "layer_index": 0,
+     "name": "White",
+     "url": "<file>"
+    },
+    {
+     "layer_index": 1,
+     "name": "Red",
+     "url": "<file>"
+    },
+    {
+     "layer_index": 2,
+     "name": "Blue",
+     "url": "<file>"
+    },
+    {
+     "layer_index": 3,
+     "name": "Layer 3",
+     "url": "<file>"
+    },
+    {
+     "layer_index": 4,
+     "name": "Layer 4",
+     "url": "<file>"
+    }
+   ]
+  },
+  "decoded": [
+   {
+    "layer_index": 0,
+    "name": "White",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "ed05ced2aeb9bfcb481a81d36e5864be2375cd3d28268e09eeaf708f97f2ee59",
+    "filename": "layer_0.png"
+   },
+   {
+    "layer_index": 1,
+    "name": "Red",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "d5b08333686ae123ab9184d9ecf805f667e9d5d67f434b3a77a90ef95aead0a8",
+    "filename": "layer_1.png"
+   },
+   {
+    "layer_index": 2,
+    "name": "Blue",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "eef03de0dc079b6752fd4130ab30d472465e24619a4bfc63cadf88f26627a3b4",
+    "filename": "layer_2.png"
+   },
+   {
+    "layer_index": 3,
+    "name": "Layer 3",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "2d4dec0db5c183f8abdaed67bf3eab38b9d23a9acd18b15a9b9dbd753378ba9c",
+    "filename": "layer_3.png"
+   },
+   {
+    "layer_index": 4,
+    "name": "Layer 4",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "ed05ced2aeb9bfcb481a81d36e5864be2375cd3d28268e09eeaf708f97f2ee59",
+    "filename": "layer_4.png"
+   }
+  ],
+  "again": {
+   "session_id": "<session>",
+   "layers": [
+    {
+     "layer_index": 0,
+     "name": "White",
+     "url": "<file>"
+    },
+    {
+     "layer_index": 1,
+     "name": "Red",
+     "url": "<file>"
+    },
+    {
+     "layer_index": 2,
+     "name": "Blue",
+     "url": "<file>"
+    },
+    {
+     "layer_index": 3,
+     "name": "Layer 3",
+     "url": "<file>"
+    },
+    {
+     "layer_index": 4,
+     "name": "Layer 4",
+     "url": "<file>"
+    }
+   ]
+  },
+  "again_decoded": [
+   {
+    "layer_index": 0,
+    "name": "White",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "ed05ced2aeb9bfcb481a81d36e5864be2375cd3d28268e09eeaf708f97f2ee59",
+    "filename": "layer_0.png"
+   },
+   {
+    "layer_index": 1,
+    "name": "Red",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "d5b08333686ae123ab9184d9ecf805f667e9d5d67f434b3a77a90ef95aead0a8",
+    "filename": "layer_1.png"
+   },
+   {
+    "layer_index": 2,
+    "name": "Blue",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "eef03de0dc079b6752fd4130ab30d472465e24619a4bfc63cadf88f26627a3b4",
+    "filename": "layer_2.png"
+   },
+   {
+    "layer_index": 3,
+    "name": "Layer 3",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "2d4dec0db5c183f8abdaed67bf3eab38b9d23a9acd18b15a9b9dbd753378ba9c",
+    "filename": "layer_3.png"
+   },
+   {
+    "layer_index": 4,
+    "name": "Layer 4",
+    "mode": "RGBA",
+    "size": [
+     4,
+     3
+    ],
+    "rgba_sha256": "ed05ced2aeb9bfcb481a81d36e5864be2375cd3d28268e09eeaf708f97f2ee59",
+    "filename": "layer_4.png"
+   }
+  ]
+ },
+ "gradient_groups_preview": {
+  "status": 200,
+  "response": {
+   "session_id": "<session>",
+   "status": "ok",
+   "groups": []
+  }
+ },
+ "small": {
+  "glb_status_no_cache": {
+   "session_id": "<session>",
+   "status": "idle",
+   "glb_url": null,
+   "job_token": null,
+   "error": null,
+   "requested_renderer": null,
+   "renderer": null,
+   "fallback_reason": null,
+   "color_contours": null
+  },
+  "glb_status_missing": {
+   "status": 404,
+   "body": {
+    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+   }
+  },
+  "layer_images_no_cache": {
+   "status": 409,
+   "body": {
+    "detail": "Preview data is unavailable. Re-run preview and try again."
+   }
+  },
+  "layer_images_not_dict": {
+   "status": 400,
+   "body": {
+    "detail": "Invalid preview cache"
+   }
+  },
+  "layer_images_no_color_conf": {
+   "status": 400,
+   "body": {
+    "detail": "Preview cache missing required data"
+   }
+  },
+  "layer_images_no_matrix": {
+   "status": 500,
+   "text": "Internal Server Error"
+  },
+  "layer_images_memory": {
+   "status": 200,
+   "response": {
+    "session_id": "<session>",
+    "layers": [
+     {
+      "layer_index": 0,
+      "name": "White",
+      "url": "<file>"
+     },
+     {
+      "layer_index": 1,
+      "name": "Red",
+      "url": "<file>"
+     },
+     {
+      "layer_index": 2,
+      "name": "Blue",
+      "url": "<file>"
+     },
+     {
+      "layer_index": 3,
+      "name": "Extra",
+      "url": "<file>"
+     },
+     {
+      "layer_index": 4,
+      "name": "Layer 4",
+      "url": "<file>"
+     }
+    ]
+   },
+   "decoded": [
+    {
+     "layer_index": 0,
+     "name": "White",
+     "mode": "RGBA",
+     "size": [
+      4,
+      3
+     ],
+     "rgba_sha256": "2dd985ba1cad71933e3070f611e801aadce4d631b1214fc0772525c2be16c6cb",
+     "filename": "layer_0.png"
+    },
+    {
+     "layer_index": 1,
+     "name": "Red",
+     "mode": "RGBA",
+     "size": [
+      4,
+      3
+     ],
+     "rgba_sha256": "23559d4af0da090c1ffcad04f901ce24f80bafda281fecf4a5aed7e4db6fb776",
+     "filename": "layer_1.png"
+    },
+    {
+     "layer_index": 2,
+     "name": "Blue",
+     "mode": "RGBA",
+     "size": [
+      4,
+      3
+     ],
+     "rgba_sha256": "b01afe5e5033b58bcf7b9355d94ccc486bf0247fda0664fa8d9a181f72553ca1",
+     "filename": "layer_2.png"
+    },
+    {
+     "layer_index": 3,
+     "name": "Extra",
+     "mode": "RGBA",
+     "size": [
+      4,
+      3
+     ],
+     "rgba_sha256": "b16c70bbccbb747cf7a98ec1a42f02e14a253405e1fcde5c3e724d7a2c18be1c",
+     "filename": "layer_3.png"
+    },
+    {
+     "layer_index": 4,
+     "name": "Layer 4",
+     "mode": "RGBA",
+     "size": [
+      4,
+      3
+     ],
+     "rgba_sha256": "2dd985ba1cad71933e3070f611e801aadce4d631b1214fc0772525c2be16c6cb",
+     "filename": "layer_4.png"
+    }
+   ]
+  },
+  "layer_images_missing": {
+   "status": 404,
+   "body": {
+    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+   }
+  },
+  "gradient_groups_none": {
+   "status": 200,
+   "response": {
+    "session_id": "<session>",
+    "status": "unavailable",
+    "groups": []
+   }
+  }
+ },
+ "palette": {
+  "input": {
+   "matched_rgb": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "quantized_image": [
+    9,
+    9,
+    9,
+    5,
+    5,
+    5,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "mask_solid": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "shape": [
+    1,
+    4,
+    3
+   ],
+   "color_palette": [
+    {
+     "hex": "#010101",
+     "count": 2,
+     "percentage": 50.5
+    },
+    {
+     "hex": "#020202",
+     "count": 1,
+     "percentage": 25.25
+    },
+    {
+     "hex": "#030303",
+     "count": 0,
+     "percentage": 0.0
+    }
+   ]
+  },
+  "output": [
+   {
+    "quantized_hex": "#050505",
+    "matched_hex": "#010101",
+    "pixel_count": 2,
+    "percentage": 50.5
+   },
+   {
+    "quantized_hex": "#070707",
+    "matched_hex": "#020202",
+    "pixel_count": 1,
+    "percentage": 25.25
+   },
+   {
+    "quantized_hex": "#030303",
+    "matched_hex": "#030303",
+    "pixel_count": 0,
+    "percentage": 0.0
+   }
+  ],
+  "without_quantized": [
+   {
+    "quantized_hex": "#010101",
+    "matched_hex": "#010101",
+    "pixel_count": 2,
+    "percentage": 50.5
+   },
+   {
+    "quantized_hex": "#020202",
+    "matched_hex": "#020202",
+    "pixel_count": 1,
+    "percentage": 25.25
+   },
+   {
+    "quantized_hex": "#030303",
+    "matched_hex": "#030303",
+    "pixel_count": 0,
+    "percentage": 0.0
+   }
+  ]
+ },
+ "cleanup": {
+  "status": 200,
+  "response": {
+   "status": "success",
+   "cleaned": 10
+  },
+  "remaining": [
+   "<path1>",
+   "<path2>",
+   "<path3>",
+   "<path4>",
+   "<path5>",
+   "<path0>"
+  ]
+ }
+}

@@ -34,7 +34,13 @@ function snapshotContainers<T>(value: T, memo: Map<unknown, unknown>): T {
   if (prototype === Object.prototype || prototype === null) {
     const snapshot = Object.create(prototype as object | null) as Record<string, unknown>;
     memo.set(value, snapshot);
-    for (const [key, item] of Object.entries(value)) snapshot[key] = snapshotContainers(item, memo);
+    for (const [key, item] of Object.entries(value)) {
+      // Define the key, so that an own `__proto__` key (project files can have one) is copied as a key and does
+      // not change the prototype of the snapshot.
+      Object.defineProperty(snapshot, key, {
+        value: snapshotContainers(item, memo), enumerable: true, writable: true, configurable: true,
+      });
+    }
     return snapshot as T;
   }
   // Typed arrays and class instances keep their original references.
@@ -155,12 +161,15 @@ export class SessionStore {
     return cleaned;
   }
 
-  /** Close every session and return how many were closed. */
-  async clearAll(): Promise<number> {
+  /**
+   * Close every session and return how many were closed. `remove` deletes one file and returns whether it
+   * is gone.
+   */
+  async clearAll(remove: typeof removeFile = removeFile): Promise<number> {
     this.pruneRetired();
     let cleaned = 0;
     for (const id of [...this.store.keys()]) {
-      if ((await this.cleanupSession(id, null, true))[1]) cleaned += 1;
+      if ((await this.cleanupSession(id, null, true, remove))[1]) cleaned += 1;
     }
     return cleaned;
   }
@@ -171,6 +180,11 @@ export class SessionStore {
 
   getTempFilePaths(sessionId: string): string[] {
     return [...(this.tempFiles.get(sessionId) ?? [])];
+  }
+
+  /** The registered temporary files of every session. Used by the cache cleanup. */
+  getAllTempFilePaths(): string[] {
+    return [...this.tempFiles.values()].flat();
   }
 
   /** IDs of closing sessions that still need cleanup. */
@@ -207,6 +221,7 @@ export class SessionStore {
     sessionId: string,
     keepPaths: ReadonlySet<string> | null | undefined,
     removeSession: boolean,
+    remove: typeof removeFile = removeFile,
   ): Promise<[cleaned: number, closed: boolean]> {
     const keep = keepPaths ?? new Set<string>();
     this.pruneRetired();
@@ -219,7 +234,7 @@ export class SessionStore {
     for (const path of this.getTempFilePaths(sessionId)) {
       if (keep.has(path)) continue;
       attempted.add(path);
-      if (await removeFile(path)) cleaned += 1;
+      if (await remove(path)) cleaned += 1;
       else failed.add(path);
     }
 

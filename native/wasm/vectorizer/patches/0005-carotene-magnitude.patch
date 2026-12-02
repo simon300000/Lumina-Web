@@ -1,0 +1,28 @@
+--- a/modules/core/src/mathfuncs_core.simd.hpp
++++ b/modules/core/src/mathfuncs_core.simd.hpp
+@@ -3,6 +3,13 @@
+ // of this distribution and at http://opencv.org/license.html.
+ 
+ #include "mathfuncs.hpp"
++
++#if defined(__wasm_simd128__)
++// Lumina-Web: the float magnitude of the wheel's Carotene, which is not correctly rounded
++#include "opencv2/core/hal/intrin.hpp"
++#define LUMINA_CAROTENE_FMA(a, b, c) cv::v_fma(cv::v_float32x4(a), cv::v_float32x4(b), cv::v_float32x4(c)).val
++#include "carotene_magnitude.hpp"
++#endif
+ 
+ namespace cv { namespace hal {
+ 
+@@ -416,6 +423,11 @@
+ {
+     CV_INSTRUMENT_REGION();
+ 
++#if defined(__wasm_simd128__)
++    lumina_carotene::magnitude(x, y, mag, (size_t)len);
++    return;
++#endif
++
+     int i = 0;
+ 
+ #if (CV_SIMD || CV_SIMD_SCALABLE)

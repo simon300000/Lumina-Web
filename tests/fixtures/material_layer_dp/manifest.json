@@ -1,0 +1,15 @@
+{
+ "generator": "gen_material_layer_dp.py",
+ "source": "Upstream ec3df716 outputs for inputs made by gen_material_layer_dp.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 855725,
+   "sha256": "0bd8cf7ed1cdde63f8d4c2cc58feab98faaec958bb182e487d26c10631b99a9d"
+  },
+  "cases.json": {
+   "bytes": 174955,
+   "sha256": "ef28bf799e5575b261e01477cc7129d708c728b28a9f3101dd1d4864d8a2b05a"
+  }
+ }
+}

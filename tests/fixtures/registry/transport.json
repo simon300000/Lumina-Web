@@ -1,0 +1,3982 @@
+{
+ "valid_base": [
+  {
+   "url": "https://mirror.test",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/public/v1///",
+   "value": true
+  },
+  {
+   "url": "  https://mirror.test/a/  ",
+   "value": true
+  },
+  {
+   "url": "　https://mirror.test/a",
+   "value": false
+  },
+  {
+   "url": "https://MIRROR.Test/Public",
+   "value": true
+  },
+  {
+   "url": "HTTPS://mirror.test/a",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test:443/a",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test:8443",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test:",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test:0",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test:65535",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test:65536",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test:abc",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test:-1",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test:+80",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test:８０",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test:80:90",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test: 80",
+   "value": false
+  },
+  {
+   "url": "https://:80/a",
+   "value": false
+  },
+  {
+   "url": "https://",
+   "value": false
+  },
+  {
+   "url": "https:///a",
+   "value": false
+  },
+  {
+   "url": "https:/a",
+   "value": false
+  },
+  {
+   "url": "https:a",
+   "value": false
+  },
+  {
+   "url": "//mirror.test/a",
+   "value": false
+  },
+  {
+   "url": "mirror.test/a",
+   "value": false
+  },
+  {
+   "url": "/a",
+   "value": false
+  },
+  {
+   "url": "",
+   "value": false
+  },
+  {
+   "url": " ",
+   "value": false
+  },
+  {
+   "url": "/",
+   "value": false
+  },
+  {
+   "url": "https",
+   "value": false
+  },
+  {
+   "url": ":",
+   "value": false
+  },
+  {
+   "url": "://x",
+   "value": false
+  },
+  {
+   "url": "http://mirror.test/a",
+   "value": true
+  },
+  {
+   "url": "http://localhost",
+   "value": true
+  },
+  {
+   "url": "http://localhost:3000/a",
+   "value": true
+  },
+  {
+   "url": "http://LOCALHOST/a",
+   "value": true
+  },
+  {
+   "url": "http://localhost./a",
+   "value": true
+  },
+  {
+   "url": "http://localhost.evil.test",
+   "value": true
+  },
+  {
+   "url": "http://evil.test/localhost",
+   "value": true
+  },
+  {
+   "url": "http://127.0.0.1",
+   "value": true
+  },
+  {
+   "url": "http://127.0.0.1:8000/v1",
+   "value": true
+  },
+  {
+   "url": "http://127.0.0.2",
+   "value": true
+  },
+  {
+   "url": "http://127.1",
+   "value": true
+  },
+  {
+   "url": "http://0.0.0.0",
+   "value": true
+  },
+  {
+   "url": "http://[::1]",
+   "value": true
+  },
+  {
+   "url": "http://[::1]:8080/a",
+   "value": true
+  },
+  {
+   "url": "http://[0:0:0:0:0:0:0:1]/a",
+   "value": true
+  },
+  {
+   "url": "http://[::2]",
+   "value": true
+  },
+  {
+   "url": "http://[::1]x",
+   "value": false
+  },
+  {
+   "url": "http://[::1",
+   "value": false
+  },
+  {
+   "url": "http://::1]",
+   "value": false
+  },
+  {
+   "url": "http://::1/a",
+   "value": false
+  },
+  {
+   "url": "http://[]",
+   "value": false
+  },
+  {
+   "url": "http://x[::1]",
+   "value": false
+  },
+  {
+   "url": "https://[2001:db8::1]/a",
+   "value": true
+  },
+  {
+   "url": "https://[2001:DB8::1]:443/a",
+   "value": true
+  },
+  {
+   "url": "https://[2001:db8::1]:x/a",
+   "value": false
+  },
+  {
+   "url": "https://[::ffff:1.2.3.4]",
+   "value": true
+  },
+  {
+   "url": "https://[::01.2.3.4]",
+   "value": false
+  },
+  {
+   "url": "https://[1.2.3.4]",
+   "value": false
+  },
+  {
+   "url": "https://[x]",
+   "value": false
+  },
+  {
+   "url": "https://[v1.a]",
+   "value": true
+  },
+  {
+   "url": "https://[v1]",
+   "value": false
+  },
+  {
+   "url": "https://[1::2::3]",
+   "value": false
+  },
+  {
+   "url": "https://[00001::1]",
+   "value": false
+  },
+  {
+   "url": "https://[fe80::1%eth0]",
+   "value": false
+  },
+  {
+   "url": "ftp://mirror.test",
+   "value": false
+  },
+  {
+   "url": "file:///a",
+   "value": false
+  },
+  {
+   "url": "ws://mirror.test",
+   "value": false
+  },
+  {
+   "url": "javascript:alert(1)",
+   "value": false
+  },
+  {
+   "url": "data:text/plain,a",
+   "value": false
+  },
+  {
+   "url": "https://user@mirror.test",
+   "value": false
+  },
+  {
+   "url": "https://user:pass@mirror.test",
+   "value": false
+  },
+  {
+   "url": "https://:pass@mirror.test",
+   "value": false
+  },
+  {
+   "url": "https://@mirror.test",
+   "value": true
+  },
+  {
+   "url": "https://:@mirror.test",
+   "value": true
+  },
+  {
+   "url": "https://a@b@mirror.test",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test?x=1",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a?x",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a?",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test?",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a#b",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a#",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a?#",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/?/",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a\tb",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a\nb",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a\rb",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a\u001cb",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/ab",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a​b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a﻿b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a\u0000b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a\u0001b",
+   "value": true
+  },
+  {
+   "url": "\u0001https://mirror.test/a",
+   "value": true
+  },
+  {
+   "url": "﻿https://mirror.test/a",
+   "value": false
+  },
+  {
+   "url": "https://mir ror.test",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a%20b",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/%2e%2e",
+   "value": false
+  },
+  {
+   "url": "https://mirror%2etest",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a%",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a\\b",
+   "value": false
+  },
+  {
+   "url": "https:\\\\mirror.test",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test\\@evil.test",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/.",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/..",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/./a",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a/../b",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a/.",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/.hidden/...",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a..b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a/..;x",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a;x/..",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test/a;..",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a;",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test//a//b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a:b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/a@b",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/目录",
+   "value": true
+  },
+  {
+   "url": "https://目录.test/a",
+   "value": true
+  },
+  {
+   "url": "https://a℀b.test",
+   "value": false
+  },
+  {
+   "url": "https://a／b.test",
+   "value": false
+  },
+  {
+   "url": "https://a＠b.test",
+   "value": false
+  },
+  {
+   "url": "https://mirror.test.",
+   "value": true
+  },
+  {
+   "url": "https://-",
+   "value": true
+  },
+  {
+   "url": "https://*.test",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/",
+   "value": true
+  },
+  {
+   "url": " https://mirror.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "value": true
+  },
+  {
+   "url": "https://mirror.test/😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "value": true
+  }
+ ],
+ "map_package_url": [
+  {
+   "args": [
+    null,
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL must be a nonempty string"
+  },
+  {
+   "args": [
+    "",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL must be a nonempty string"
+  },
+  {
+   "args": [
+    5,
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL must be a nonempty string"
+  },
+  {
+   "args": [
+    1.0,
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL must be a nonempty string"
+  },
+  {
+   "args": [
+    [],
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL must be a nonempty string"
+  },
+  {
+   "args": [
+    {},
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL must be a nonempty string"
+  },
+  {
+   "args": [
+    true,
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL must be a nonempty string"
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "luts/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/luts/packages/a.zip\""
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "./packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "../v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "../packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/../luts/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/luts/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/../catalog.json",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/\""
+  },
+  {
+   "args": [
+    "packages",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages//a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "Packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "materials/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "catalog.json",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "https://mirror.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "https://mirror.test/public/v1//packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "HTTPS://MIRROR.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "https://mirror.test:443/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "https://mirror.test:/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "https://mirror.test:0/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "https://mirror.test:444/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "https://mirror.test:x/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "http://mirror.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "http://mirror.test:443/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "https://evil.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "//mirror.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "//evil.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "https://u@mirror.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "https://@mirror.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a.zip?x",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/a.zip?",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a.zip#x",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/a.zip#",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/%2e%2e/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/a%20b.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages\\a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/a b.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a b.zip\""
+  },
+  {
+   "args": [
+    "packages/a\tb.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/ab.zip\""
+  },
+  {
+   "args": [
+    "packages/a\nb.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/ab.zip\""
+  },
+  {
+   "args": [
+    "packages/a;b.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a;b.zip\""
+  },
+  {
+   "args": [
+    "packages;x/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/中.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/\\u4e2d.zip\""
+  },
+  {
+   "args": [
+    " packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a.zip ",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip \""
+  },
+  {
+   "args": [
+    "\u0001packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a/..",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/\""
+  },
+  {
+   "args": [
+    "packages/a/.",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a/\""
+  },
+  {
+   "args": [
+    "packages/a/./b.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "value": "\"https://target.test/x/packages/a/b.zip\""
+  },
+  {
+   "args": [
+    "ftp://mirror.test/public/v1/packages/a.zip",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "data:a",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "?x",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "#x",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "https://[::1",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "Invalid IPv6 URL"
+  },
+  {
+   "args": [
+    "https://[x]/a",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "'x' does not appear to be an IPv4 or IPv6 address"
+  },
+  {
+   "args": [
+    "https://[1.2.3.4]/a",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "An IPv4 address cannot be in brackets"
+  },
+  {
+   "args": [
+    "https://[v1]/a",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "IPvFuture address is invalid"
+  },
+  {
+   "args": [
+    "https://a℀b/a",
+    "https://mirror.test/public/v1",
+    "https://target.test/x/"
+   ],
+   "error": "ValueError",
+   "message": "netloc 'a℀b' contains invalid characters under NFKC normalization"
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "https://mirror.test",
+    "https://mirror.test"
+   ],
+   "value": "\"https://mirror.test/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "https://mirror.test/",
+    "//"
+   ],
+   "value": "\"/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "http://127.0.0.1:8080/a//",
+    ""
+   ],
+   "value": "\"/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "http://[::1]:8080/b/",
+    "http://[::1]:8080/b/"
+   ],
+   "value": "\"http://[::1]:8080/b/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "https://mirror.test/a;b/c;d",
+    "https://mirror.test/a;b/c;d"
+   ],
+   "value": "\"https://mirror.test/a;b/c;d/packages/a.zip\""
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "ftp://mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "packages/a.zip",
+    "https://u@mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "https://mirror.test",
+    "https://mirror.test"
+   ],
+   "value": "\"https://mirror.test/packages/a.zip\""
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "https://mirror.test/",
+    "//"
+   ],
+   "value": "\"/packages/a.zip\""
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "http://127.0.0.1:8080/a//",
+    ""
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "http://[::1]:8080/b/",
+    "http://[::1]:8080/b/"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "https://mirror.test/a;b/c;d",
+    "https://mirror.test/a;b/c;d"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "ftp://mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "/packages/a.zip",
+    "https://u@mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "https://mirror.test",
+    "https://mirror.test"
+   ],
+   "value": "\"https://mirror.test/luts/packages/\\u4e2d;x.zip\""
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "https://mirror.test/",
+    "//"
+   ],
+   "value": "\"/luts/packages/\\u4e2d;x.zip\""
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "http://127.0.0.1:8080/a//",
+    ""
+   ],
+   "value": "\"/luts/packages/\\u4e2d;x.zip\""
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "http://[::1]:8080/b/",
+    "http://[::1]:8080/b/"
+   ],
+   "value": "\"http://[::1]:8080/b/luts/packages/\\u4e2d;x.zip\""
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "https://mirror.test/a;b/c;d",
+    "https://mirror.test/a;b/c;d"
+   ],
+   "value": "\"https://mirror.test/a;b/c;d/luts/packages/\\u4e2d;x.zip\""
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "ftp://mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  },
+  {
+   "args": [
+    "luts/packages/中;x.zip",
+    "https://u@mirror.test/a",
+    "x"
+   ],
+   "error": "ValueError",
+   "message": "Registry package URL is outside the trusted package path"
+  }
+ ],
+ "retryable": [
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 304
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 400
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 401
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 403
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 404
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 407
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 408
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 409
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 410
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 425
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 428
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 429
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 430
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 499
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 500
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 501
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 503
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 504
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 511
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 599
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "ValueError"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "RuntimeError"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "OSError"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "TimeoutError"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPError"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "TransportError"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "TimeoutException"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "ConnectTimeout"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "ReadTimeout"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "NetworkError"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "ConnectError"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "ReadError"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "RemoteProtocolError"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "ValueError"
+    },
+    {
+     "type": "ReadError"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "RuntimeError"
+    },
+    {
+     "type": "ValueError"
+    },
+    {
+     "type": "ReadTimeout"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "ValueError"
+    },
+    {
+     "type": "HTTPStatusError",
+     "status": 503
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "ValueError"
+    },
+    {
+     "type": "HTTPStatusError",
+     "status": 404
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "ConnectError"
+    },
+    {
+     "type": "HTTPStatusError",
+     "status": 404
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "ConnectError"
+    },
+    {
+     "type": "ValueError"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "ConnectError"
+    },
+    {
+     "type": "TimeoutError"
+    }
+   ],
+   "value": true
+  },
+  {
+   "chain": [
+    {
+     "type": "ValueError"
+    },
+    {
+     "type": "RuntimeError"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 404
+    },
+    {
+     "type": "ReadError"
+    }
+   ],
+   "value": false
+  },
+  {
+   "chain": [
+    {
+     "type": "HTTPStatusError",
+     "status": 500
+    },
+    {
+     "type": "ValueError"
+    }
+   ],
+   "value": true
+  }
+ ],
+ "read": [
+  {
+   "plan": [
+    null
+   ],
+   "retry": true,
+   "value": "\"result 1\"",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    null
+   ],
+   "retry": false,
+   "value": "\"result 1\"",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "ConnectError",
+     "text": "first"
+    },
+    null
+   ],
+   "retry": true,
+   "value": "\"result 2\"",
+   "calls": [
+    "https://mirror.test/public/v1",
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": [
+    0.25
+   ]
+  },
+  {
+   "plan": [
+    {
+     "type": "ConnectError",
+     "text": "first"
+    },
+    null
+   ],
+   "retry": false,
+   "error": "ConnectError",
+   "message": "first",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "ConnectError",
+     "text": "first"
+    },
+    {
+     "type": "ReadError",
+     "text": "second"
+    }
+   ],
+   "retry": true,
+   "error": "ReadError",
+   "message": "second",
+   "calls": [
+    "https://mirror.test/public/v1",
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": [
+    0.25
+   ]
+  },
+  {
+   "plan": [
+    {
+     "type": "ConnectError",
+     "text": "first"
+    },
+    {
+     "type": "ReadError",
+     "text": "second"
+    }
+   ],
+   "retry": false,
+   "error": "ConnectError",
+   "message": "first",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "ReadTimeout",
+     "text": "first"
+    },
+    {
+     "type": "ValueError",
+     "text": "second"
+    }
+   ],
+   "retry": true,
+   "error": "ValueError",
+   "message": "second",
+   "calls": [
+    "https://mirror.test/public/v1",
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": [
+    0.25
+   ]
+  },
+  {
+   "plan": [
+    {
+     "type": "ReadTimeout",
+     "text": "first"
+    },
+    {
+     "type": "ValueError",
+     "text": "second"
+    }
+   ],
+   "retry": false,
+   "error": "ReadTimeout",
+   "message": "first",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "ValueError",
+     "text": "first"
+    },
+    null
+   ],
+   "retry": true,
+   "error": "ValueError",
+   "message": "first",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "ValueError",
+     "text": "first"
+    },
+    null
+   ],
+   "retry": false,
+   "error": "ValueError",
+   "message": "first",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "RuntimeError",
+     "text": "first"
+    },
+    null
+   ],
+   "retry": true,
+   "error": "RuntimeError",
+   "message": "first",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "RuntimeError",
+     "text": "first"
+    },
+    null
+   ],
+   "retry": false,
+   "error": "RuntimeError",
+   "message": "first",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "TimeoutError",
+     "text": "first"
+    },
+    {
+     "type": "TimeoutError",
+     "text": "second"
+    }
+   ],
+   "retry": true,
+   "error": "ReadTimeout",
+   "message": "second",
+   "calls": [
+    "https://mirror.test/public/v1",
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": [
+    0.25
+   ]
+  },
+  {
+   "plan": [
+    {
+     "type": "TimeoutError",
+     "text": "first"
+    },
+    {
+     "type": "TimeoutError",
+     "text": "second"
+    }
+   ],
+   "retry": false,
+   "error": "ReadTimeout",
+   "message": "first",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 404
+    },
+    null
+   ],
+   "retry": true,
+   "error": "HTTPStatusError",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 404
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 408
+    },
+    null
+   ],
+   "retry": true,
+   "value": "\"result 2\"",
+   "calls": [
+    "https://mirror.test/public/v1",
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": [
+    0.25
+   ]
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 408
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Client error '408 Request Timeout' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 429
+    },
+    null
+   ],
+   "retry": true,
+   "error": "HTTPStatusError",
+   "message": "Client error '429 Too Many Requests' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 429
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Client error '429 Too Many Requests' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 500
+    },
+    null
+   ],
+   "retry": true,
+   "value": "\"result 2\"",
+   "calls": [
+    "https://mirror.test/public/v1",
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": [
+    0.25
+   ]
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 500
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Server error '500 Internal Server Error' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 503
+    },
+    null
+   ],
+   "retry": true,
+   "value": "\"result 2\"",
+   "calls": [
+    "https://mirror.test/public/v1",
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": [
+    0.25
+   ]
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 503
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Server error '503 Service Unavailable' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 503,
+     "headers": {
+      "Retry-After": "0"
+     }
+    },
+    null
+   ],
+   "retry": true,
+   "error": "HTTPStatusError",
+   "message": "Server error '503 Service Unavailable' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 503,
+     "headers": {
+      "Retry-After": "0"
+     }
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Server error '503 Service Unavailable' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 503,
+     "headers": {
+      "retry-after": ""
+     }
+    },
+    null
+   ],
+   "retry": true,
+   "error": "HTTPStatusError",
+   "message": "Server error '503 Service Unavailable' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 503,
+     "headers": {
+      "retry-after": ""
+     }
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Server error '503 Service Unavailable' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 429,
+     "headers": {
+      "Retry-After": "5"
+     }
+    },
+    null
+   ],
+   "retry": true,
+   "error": "HTTPStatusError",
+   "message": "Client error '429 Too Many Requests' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 429,
+     "headers": {
+      "Retry-After": "5"
+     }
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Client error '429 Too Many Requests' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 500
+    },
+    {
+     "type": "HTTPStatusError",
+     "status": 429
+    },
+    null
+   ],
+   "retry": true,
+   "error": "HTTPStatusError",
+   "message": "Client error '429 Too Many Requests' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429",
+   "calls": [
+    "https://mirror.test/public/v1",
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": [
+    0.25
+   ]
+  },
+  {
+   "plan": [
+    {
+     "type": "HTTPStatusError",
+     "status": 500
+    },
+    {
+     "type": "HTTPStatusError",
+     "status": 429
+    },
+    null
+   ],
+   "retry": false,
+   "error": "HTTPStatusError",
+   "message": "Server error '500 Internal Server Error' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+   "calls": [
+    "https://mirror.test/public/v1"
+   ],
+   "sleeps": []
+  }
+ ],
+ "status_errors": [
+  {
+   "status": 100,
+   "message": "Informational response '100 Continue' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/100"
+  },
+  {
+   "status": 101,
+   "message": "Informational response '101 Switching Protocols' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/101"
+  },
+  {
+   "status": 102,
+   "message": "Informational response '102 Processing' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/102"
+  },
+  {
+   "status": 103,
+   "message": "Informational response '103 Early Hints' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103"
+  },
+  {
+   "status": 104,
+   "message": "Informational response '104 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/104"
+  },
+  {
+   "status": 105,
+   "message": "Informational response '105 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/105"
+  },
+  {
+   "status": 106,
+   "message": "Informational response '106 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/106"
+  },
+  {
+   "status": 107,
+   "message": "Informational response '107 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/107"
+  },
+  {
+   "status": 108,
+   "message": "Informational response '108 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/108"
+  },
+  {
+   "status": 109,
+   "message": "Informational response '109 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/109"
+  },
+  {
+   "status": 110,
+   "message": "Informational response '110 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/110"
+  },
+  {
+   "status": 111,
+   "message": "Informational response '111 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/111"
+  },
+  {
+   "status": 112,
+   "message": "Informational response '112 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/112"
+  },
+  {
+   "status": 113,
+   "message": "Informational response '113 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/113"
+  },
+  {
+   "status": 114,
+   "message": "Informational response '114 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/114"
+  },
+  {
+   "status": 115,
+   "message": "Informational response '115 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/115"
+  },
+  {
+   "status": 116,
+   "message": "Informational response '116 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/116"
+  },
+  {
+   "status": 117,
+   "message": "Informational response '117 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/117"
+  },
+  {
+   "status": 118,
+   "message": "Informational response '118 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/118"
+  },
+  {
+   "status": 119,
+   "message": "Informational response '119 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/119"
+  },
+  {
+   "status": 120,
+   "message": "Informational response '120 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/120"
+  },
+  {
+   "status": 121,
+   "message": "Informational response '121 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/121"
+  },
+  {
+   "status": 122,
+   "message": "Informational response '122 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/122"
+  },
+  {
+   "status": 123,
+   "message": "Informational response '123 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/123"
+  },
+  {
+   "status": 124,
+   "message": "Informational response '124 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/124"
+  },
+  {
+   "status": 125,
+   "message": "Informational response '125 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/125"
+  },
+  {
+   "status": 126,
+   "message": "Informational response '126 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/126"
+  },
+  {
+   "status": 127,
+   "message": "Informational response '127 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/127"
+  },
+  {
+   "status": 128,
+   "message": "Informational response '128 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/128"
+  },
+  {
+   "status": 129,
+   "message": "Informational response '129 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/129"
+  },
+  {
+   "status": 130,
+   "message": "Informational response '130 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/130"
+  },
+  {
+   "status": 131,
+   "message": "Informational response '131 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/131"
+  },
+  {
+   "status": 132,
+   "message": "Informational response '132 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/132"
+  },
+  {
+   "status": 133,
+   "message": "Informational response '133 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/133"
+  },
+  {
+   "status": 134,
+   "message": "Informational response '134 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/134"
+  },
+  {
+   "status": 135,
+   "message": "Informational response '135 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/135"
+  },
+  {
+   "status": 136,
+   "message": "Informational response '136 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/136"
+  },
+  {
+   "status": 137,
+   "message": "Informational response '137 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/137"
+  },
+  {
+   "status": 138,
+   "message": "Informational response '138 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/138"
+  },
+  {
+   "status": 139,
+   "message": "Informational response '139 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/139"
+  },
+  {
+   "status": 140,
+   "message": "Informational response '140 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/140"
+  },
+  {
+   "status": 141,
+   "message": "Informational response '141 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/141"
+  },
+  {
+   "status": 142,
+   "message": "Informational response '142 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/142"
+  },
+  {
+   "status": 143,
+   "message": "Informational response '143 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/143"
+  },
+  {
+   "status": 144,
+   "message": "Informational response '144 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/144"
+  },
+  {
+   "status": 145,
+   "message": "Informational response '145 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/145"
+  },
+  {
+   "status": 146,
+   "message": "Informational response '146 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/146"
+  },
+  {
+   "status": 147,
+   "message": "Informational response '147 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/147"
+  },
+  {
+   "status": 148,
+   "message": "Informational response '148 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/148"
+  },
+  {
+   "status": 149,
+   "message": "Informational response '149 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/149"
+  },
+  {
+   "status": 150,
+   "message": "Informational response '150 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/150"
+  },
+  {
+   "status": 151,
+   "message": "Informational response '151 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/151"
+  },
+  {
+   "status": 152,
+   "message": "Informational response '152 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/152"
+  },
+  {
+   "status": 153,
+   "message": "Informational response '153 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/153"
+  },
+  {
+   "status": 154,
+   "message": "Informational response '154 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/154"
+  },
+  {
+   "status": 155,
+   "message": "Informational response '155 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/155"
+  },
+  {
+   "status": 156,
+   "message": "Informational response '156 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/156"
+  },
+  {
+   "status": 157,
+   "message": "Informational response '157 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/157"
+  },
+  {
+   "status": 158,
+   "message": "Informational response '158 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/158"
+  },
+  {
+   "status": 159,
+   "message": "Informational response '159 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/159"
+  },
+  {
+   "status": 160,
+   "message": "Informational response '160 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/160"
+  },
+  {
+   "status": 161,
+   "message": "Informational response '161 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/161"
+  },
+  {
+   "status": 162,
+   "message": "Informational response '162 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/162"
+  },
+  {
+   "status": 163,
+   "message": "Informational response '163 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/163"
+  },
+  {
+   "status": 164,
+   "message": "Informational response '164 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/164"
+  },
+  {
+   "status": 165,
+   "message": "Informational response '165 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/165"
+  },
+  {
+   "status": 166,
+   "message": "Informational response '166 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/166"
+  },
+  {
+   "status": 167,
+   "message": "Informational response '167 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/167"
+  },
+  {
+   "status": 168,
+   "message": "Informational response '168 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/168"
+  },
+  {
+   "status": 169,
+   "message": "Informational response '169 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/169"
+  },
+  {
+   "status": 170,
+   "message": "Informational response '170 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/170"
+  },
+  {
+   "status": 171,
+   "message": "Informational response '171 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/171"
+  },
+  {
+   "status": 172,
+   "message": "Informational response '172 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/172"
+  },
+  {
+   "status": 173,
+   "message": "Informational response '173 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/173"
+  },
+  {
+   "status": 174,
+   "message": "Informational response '174 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/174"
+  },
+  {
+   "status": 175,
+   "message": "Informational response '175 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/175"
+  },
+  {
+   "status": 176,
+   "message": "Informational response '176 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/176"
+  },
+  {
+   "status": 177,
+   "message": "Informational response '177 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/177"
+  },
+  {
+   "status": 178,
+   "message": "Informational response '178 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/178"
+  },
+  {
+   "status": 179,
+   "message": "Informational response '179 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/179"
+  },
+  {
+   "status": 180,
+   "message": "Informational response '180 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/180"
+  },
+  {
+   "status": 181,
+   "message": "Informational response '181 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/181"
+  },
+  {
+   "status": 182,
+   "message": "Informational response '182 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/182"
+  },
+  {
+   "status": 183,
+   "message": "Informational response '183 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/183"
+  },
+  {
+   "status": 184,
+   "message": "Informational response '184 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/184"
+  },
+  {
+   "status": 185,
+   "message": "Informational response '185 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/185"
+  },
+  {
+   "status": 186,
+   "message": "Informational response '186 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/186"
+  },
+  {
+   "status": 187,
+   "message": "Informational response '187 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/187"
+  },
+  {
+   "status": 188,
+   "message": "Informational response '188 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/188"
+  },
+  {
+   "status": 189,
+   "message": "Informational response '189 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/189"
+  },
+  {
+   "status": 190,
+   "message": "Informational response '190 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/190"
+  },
+  {
+   "status": 191,
+   "message": "Informational response '191 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/191"
+  },
+  {
+   "status": 192,
+   "message": "Informational response '192 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/192"
+  },
+  {
+   "status": 193,
+   "message": "Informational response '193 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/193"
+  },
+  {
+   "status": 194,
+   "message": "Informational response '194 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/194"
+  },
+  {
+   "status": 195,
+   "message": "Informational response '195 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/195"
+  },
+  {
+   "status": 196,
+   "message": "Informational response '196 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/196"
+  },
+  {
+   "status": 197,
+   "message": "Informational response '197 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/197"
+  },
+  {
+   "status": 198,
+   "message": "Informational response '198 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/198"
+  },
+  {
+   "status": 199,
+   "message": "Informational response '199 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/199"
+  },
+  {
+   "status": 300,
+   "message": "Redirect response '300 Multiple Choices' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/300"
+  },
+  {
+   "status": 301,
+   "message": "Redirect response '301 Moved Permanently' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301"
+  },
+  {
+   "status": 302,
+   "message": "Redirect response '302 Found' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302"
+  },
+  {
+   "status": 303,
+   "message": "Redirect response '303 See Other' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/303"
+  },
+  {
+   "status": 304,
+   "message": "Redirect response '304 Not Modified' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/304"
+  },
+  {
+   "status": 305,
+   "message": "Redirect response '305 Use Proxy' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/305"
+  },
+  {
+   "status": 306,
+   "message": "Redirect response '306 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/306"
+  },
+  {
+   "status": 307,
+   "message": "Redirect response '307 Temporary Redirect' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307"
+  },
+  {
+   "status": 308,
+   "message": "Redirect response '308 Permanent Redirect' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/308"
+  },
+  {
+   "status": 309,
+   "message": "Redirect response '309 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/309"
+  },
+  {
+   "status": 310,
+   "message": "Redirect response '310 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/310"
+  },
+  {
+   "status": 311,
+   "message": "Redirect response '311 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/311"
+  },
+  {
+   "status": 312,
+   "message": "Redirect response '312 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/312"
+  },
+  {
+   "status": 313,
+   "message": "Redirect response '313 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/313"
+  },
+  {
+   "status": 314,
+   "message": "Redirect response '314 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/314"
+  },
+  {
+   "status": 315,
+   "message": "Redirect response '315 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/315"
+  },
+  {
+   "status": 316,
+   "message": "Redirect response '316 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/316"
+  },
+  {
+   "status": 317,
+   "message": "Redirect response '317 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/317"
+  },
+  {
+   "status": 318,
+   "message": "Redirect response '318 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/318"
+  },
+  {
+   "status": 319,
+   "message": "Redirect response '319 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/319"
+  },
+  {
+   "status": 320,
+   "message": "Redirect response '320 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/320"
+  },
+  {
+   "status": 321,
+   "message": "Redirect response '321 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/321"
+  },
+  {
+   "status": 322,
+   "message": "Redirect response '322 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/322"
+  },
+  {
+   "status": 323,
+   "message": "Redirect response '323 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/323"
+  },
+  {
+   "status": 324,
+   "message": "Redirect response '324 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/324"
+  },
+  {
+   "status": 325,
+   "message": "Redirect response '325 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/325"
+  },
+  {
+   "status": 326,
+   "message": "Redirect response '326 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/326"
+  },
+  {
+   "status": 327,
+   "message": "Redirect response '327 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/327"
+  },
+  {
+   "status": 328,
+   "message": "Redirect response '328 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/328"
+  },
+  {
+   "status": 329,
+   "message": "Redirect response '329 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/329"
+  },
+  {
+   "status": 330,
+   "message": "Redirect response '330 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/330"
+  },
+  {
+   "status": 331,
+   "message": "Redirect response '331 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/331"
+  },
+  {
+   "status": 332,
+   "message": "Redirect response '332 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/332"
+  },
+  {
+   "status": 333,
+   "message": "Redirect response '333 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/333"
+  },
+  {
+   "status": 334,
+   "message": "Redirect response '334 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/334"
+  },
+  {
+   "status": 335,
+   "message": "Redirect response '335 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/335"
+  },
+  {
+   "status": 336,
+   "message": "Redirect response '336 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/336"
+  },
+  {
+   "status": 337,
+   "message": "Redirect response '337 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/337"
+  },
+  {
+   "status": 338,
+   "message": "Redirect response '338 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/338"
+  },
+  {
+   "status": 339,
+   "message": "Redirect response '339 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/339"
+  },
+  {
+   "status": 340,
+   "message": "Redirect response '340 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/340"
+  },
+  {
+   "status": 341,
+   "message": "Redirect response '341 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/341"
+  },
+  {
+   "status": 342,
+   "message": "Redirect response '342 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/342"
+  },
+  {
+   "status": 343,
+   "message": "Redirect response '343 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/343"
+  },
+  {
+   "status": 344,
+   "message": "Redirect response '344 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/344"
+  },
+  {
+   "status": 345,
+   "message": "Redirect response '345 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/345"
+  },
+  {
+   "status": 346,
+   "message": "Redirect response '346 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/346"
+  },
+  {
+   "status": 347,
+   "message": "Redirect response '347 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/347"
+  },
+  {
+   "status": 348,
+   "message": "Redirect response '348 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/348"
+  },
+  {
+   "status": 349,
+   "message": "Redirect response '349 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/349"
+  },
+  {
+   "status": 350,
+   "message": "Redirect response '350 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/350"
+  },
+  {
+   "status": 351,
+   "message": "Redirect response '351 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/351"
+  },
+  {
+   "status": 352,
+   "message": "Redirect response '352 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/352"
+  },
+  {
+   "status": 353,
+   "message": "Redirect response '353 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/353"
+  },
+  {
+   "status": 354,
+   "message": "Redirect response '354 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/354"
+  },
+  {
+   "status": 355,
+   "message": "Redirect response '355 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/355"
+  },
+  {
+   "status": 356,
+   "message": "Redirect response '356 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/356"
+  },
+  {
+   "status": 357,
+   "message": "Redirect response '357 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/357"
+  },
+  {
+   "status": 358,
+   "message": "Redirect response '358 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/358"
+  },
+  {
+   "status": 359,
+   "message": "Redirect response '359 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/359"
+  },
+  {
+   "status": 360,
+   "message": "Redirect response '360 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/360"
+  },
+  {
+   "status": 361,
+   "message": "Redirect response '361 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/361"
+  },
+  {
+   "status": 362,
+   "message": "Redirect response '362 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/362"
+  },
+  {
+   "status": 363,
+   "message": "Redirect response '363 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/363"
+  },
+  {
+   "status": 364,
+   "message": "Redirect response '364 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/364"
+  },
+  {
+   "status": 365,
+   "message": "Redirect response '365 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/365"
+  },
+  {
+   "status": 366,
+   "message": "Redirect response '366 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/366"
+  },
+  {
+   "status": 367,
+   "message": "Redirect response '367 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/367"
+  },
+  {
+   "status": 368,
+   "message": "Redirect response '368 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/368"
+  },
+  {
+   "status": 369,
+   "message": "Redirect response '369 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/369"
+  },
+  {
+   "status": 370,
+   "message": "Redirect response '370 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/370"
+  },
+  {
+   "status": 371,
+   "message": "Redirect response '371 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/371"
+  },
+  {
+   "status": 372,
+   "message": "Redirect response '372 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/372"
+  },
+  {
+   "status": 373,
+   "message": "Redirect response '373 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/373"
+  },
+  {
+   "status": 374,
+   "message": "Redirect response '374 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/374"
+  },
+  {
+   "status": 375,
+   "message": "Redirect response '375 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/375"
+  },
+  {
+   "status": 376,
+   "message": "Redirect response '376 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/376"
+  },
+  {
+   "status": 377,
+   "message": "Redirect response '377 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/377"
+  },
+  {
+   "status": 378,
+   "message": "Redirect response '378 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/378"
+  },
+  {
+   "status": 379,
+   "message": "Redirect response '379 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/379"
+  },
+  {
+   "status": 380,
+   "message": "Redirect response '380 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/380"
+  },
+  {
+   "status": 381,
+   "message": "Redirect response '381 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/381"
+  },
+  {
+   "status": 382,
+   "message": "Redirect response '382 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/382"
+  },
+  {
+   "status": 383,
+   "message": "Redirect response '383 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/383"
+  },
+  {
+   "status": 384,
+   "message": "Redirect response '384 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/384"
+  },
+  {
+   "status": 385,
+   "message": "Redirect response '385 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/385"
+  },
+  {
+   "status": 386,
+   "message": "Redirect response '386 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/386"
+  },
+  {
+   "status": 387,
+   "message": "Redirect response '387 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/387"
+  },
+  {
+   "status": 388,
+   "message": "Redirect response '388 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/388"
+  },
+  {
+   "status": 389,
+   "message": "Redirect response '389 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/389"
+  },
+  {
+   "status": 390,
+   "message": "Redirect response '390 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/390"
+  },
+  {
+   "status": 391,
+   "message": "Redirect response '391 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/391"
+  },
+  {
+   "status": 392,
+   "message": "Redirect response '392 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/392"
+  },
+  {
+   "status": 393,
+   "message": "Redirect response '393 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/393"
+  },
+  {
+   "status": 394,
+   "message": "Redirect response '394 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/394"
+  },
+  {
+   "status": 395,
+   "message": "Redirect response '395 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/395"
+  },
+  {
+   "status": 396,
+   "message": "Redirect response '396 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/396"
+  },
+  {
+   "status": 397,
+   "message": "Redirect response '397 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/397"
+  },
+  {
+   "status": 398,
+   "message": "Redirect response '398 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/398"
+  },
+  {
+   "status": 399,
+   "message": "Redirect response '399 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/399"
+  },
+  {
+   "status": 400,
+   "message": "Client error '400 Bad Request' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400"
+  },
+  {
+   "status": 401,
+   "message": "Client error '401 Unauthorized' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401"
+  },
+  {
+   "status": 402,
+   "message": "Client error '402 Payment Required' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402"
+  },
+  {
+   "status": 403,
+   "message": "Client error '403 Forbidden' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+  },
+  {
+   "status": 404,
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "status": 405,
+   "message": "Client error '405 Method Not Allowed' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405"
+  },
+  {
+   "status": 406,
+   "message": "Client error '406 Not Acceptable' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/406"
+  },
+  {
+   "status": 407,
+   "message": "Client error '407 Proxy Authentication Required' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/407"
+  },
+  {
+   "status": 408,
+   "message": "Client error '408 Request Timeout' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408"
+  },
+  {
+   "status": 409,
+   "message": "Client error '409 Conflict' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409"
+  },
+  {
+   "status": 410,
+   "message": "Client error '410 Gone' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/410"
+  },
+  {
+   "status": 411,
+   "message": "Client error '411 Length Required' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/411"
+  },
+  {
+   "status": 412,
+   "message": "Client error '412 Precondition Failed' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/412"
+  },
+  {
+   "status": 413,
+   "message": "Client error '413 Request Entity Too Large' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413"
+  },
+  {
+   "status": 414,
+   "message": "Client error '414 Request-URI Too Long' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/414"
+  },
+  {
+   "status": 415,
+   "message": "Client error '415 Unsupported Media Type' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/415"
+  },
+  {
+   "status": 416,
+   "message": "Client error '416 Requested Range Not Satisfiable' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/416"
+  },
+  {
+   "status": 417,
+   "message": "Client error '417 Expectation Failed' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/417"
+  },
+  {
+   "status": 418,
+   "message": "Client error '418 I'm a teapot' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/418"
+  },
+  {
+   "status": 419,
+   "message": "Client error '419 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/419"
+  },
+  {
+   "status": 420,
+   "message": "Client error '420 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/420"
+  },
+  {
+   "status": 421,
+   "message": "Client error '421 Misdirected Request' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/421"
+  },
+  {
+   "status": 422,
+   "message": "Client error '422 Unprocessable Entity' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"
+  },
+  {
+   "status": 423,
+   "message": "Client error '423 Locked' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/423"
+  },
+  {
+   "status": 424,
+   "message": "Client error '424 Failed Dependency' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/424"
+  },
+  {
+   "status": 425,
+   "message": "Client error '425 Too Early' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/425"
+  },
+  {
+   "status": 426,
+   "message": "Client error '426 Upgrade Required' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/426"
+  },
+  {
+   "status": 427,
+   "message": "Client error '427 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/427"
+  },
+  {
+   "status": 428,
+   "message": "Client error '428 Precondition Required' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/428"
+  },
+  {
+   "status": 429,
+   "message": "Client error '429 Too Many Requests' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+  },
+  {
+   "status": 430,
+   "message": "Client error '430 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/430"
+  },
+  {
+   "status": 431,
+   "message": "Client error '431 Request Header Fields Too Large' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/431"
+  },
+  {
+   "status": 432,
+   "message": "Client error '432 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+  },
+  {
+   "status": 433,
+   "message": "Client error '433 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/433"
+  },
+  {
+   "status": 434,
+   "message": "Client error '434 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/434"
+  },
+  {
+   "status": 435,
+   "message": "Client error '435 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/435"
+  },
+  {
+   "status": 436,
+   "message": "Client error '436 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/436"
+  },
+  {
+   "status": 437,
+   "message": "Client error '437 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/437"
+  },
+  {
+   "status": 438,
+   "message": "Client error '438 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/438"
+  },
+  {
+   "status": 439,
+   "message": "Client error '439 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/439"
+  },
+  {
+   "status": 440,
+   "message": "Client error '440 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/440"
+  },
+  {
+   "status": 441,
+   "message": "Client error '441 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/441"
+  },
+  {
+   "status": 442,
+   "message": "Client error '442 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/442"
+  },
+  {
+   "status": 443,
+   "message": "Client error '443 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/443"
+  },
+  {
+   "status": 444,
+   "message": "Client error '444 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/444"
+  },
+  {
+   "status": 445,
+   "message": "Client error '445 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/445"
+  },
+  {
+   "status": 446,
+   "message": "Client error '446 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/446"
+  },
+  {
+   "status": 447,
+   "message": "Client error '447 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/447"
+  },
+  {
+   "status": 448,
+   "message": "Client error '448 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/448"
+  },
+  {
+   "status": 449,
+   "message": "Client error '449 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/449"
+  },
+  {
+   "status": 450,
+   "message": "Client error '450 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/450"
+  },
+  {
+   "status": 451,
+   "message": "Client error '451 Unavailable For Legal Reasons' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/451"
+  },
+  {
+   "status": 452,
+   "message": "Client error '452 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/452"
+  },
+  {
+   "status": 453,
+   "message": "Client error '453 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/453"
+  },
+  {
+   "status": 454,
+   "message": "Client error '454 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/454"
+  },
+  {
+   "status": 455,
+   "message": "Client error '455 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/455"
+  },
+  {
+   "status": 456,
+   "message": "Client error '456 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/456"
+  },
+  {
+   "status": 457,
+   "message": "Client error '457 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/457"
+  },
+  {
+   "status": 458,
+   "message": "Client error '458 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/458"
+  },
+  {
+   "status": 459,
+   "message": "Client error '459 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/459"
+  },
+  {
+   "status": 460,
+   "message": "Client error '460 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/460"
+  },
+  {
+   "status": 461,
+   "message": "Client error '461 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/461"
+  },
+  {
+   "status": 462,
+   "message": "Client error '462 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/462"
+  },
+  {
+   "status": 463,
+   "message": "Client error '463 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/463"
+  },
+  {
+   "status": 464,
+   "message": "Client error '464 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/464"
+  },
+  {
+   "status": 465,
+   "message": "Client error '465 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/465"
+  },
+  {
+   "status": 466,
+   "message": "Client error '466 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/466"
+  },
+  {
+   "status": 467,
+   "message": "Client error '467 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/467"
+  },
+  {
+   "status": 468,
+   "message": "Client error '468 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/468"
+  },
+  {
+   "status": 469,
+   "message": "Client error '469 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/469"
+  },
+  {
+   "status": 470,
+   "message": "Client error '470 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/470"
+  },
+  {
+   "status": 471,
+   "message": "Client error '471 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/471"
+  },
+  {
+   "status": 472,
+   "message": "Client error '472 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/472"
+  },
+  {
+   "status": 473,
+   "message": "Client error '473 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/473"
+  },
+  {
+   "status": 474,
+   "message": "Client error '474 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/474"
+  },
+  {
+   "status": 475,
+   "message": "Client error '475 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/475"
+  },
+  {
+   "status": 476,
+   "message": "Client error '476 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/476"
+  },
+  {
+   "status": 477,
+   "message": "Client error '477 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/477"
+  },
+  {
+   "status": 478,
+   "message": "Client error '478 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/478"
+  },
+  {
+   "status": 479,
+   "message": "Client error '479 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/479"
+  },
+  {
+   "status": 480,
+   "message": "Client error '480 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/480"
+  },
+  {
+   "status": 481,
+   "message": "Client error '481 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/481"
+  },
+  {
+   "status": 482,
+   "message": "Client error '482 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/482"
+  },
+  {
+   "status": 483,
+   "message": "Client error '483 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/483"
+  },
+  {
+   "status": 484,
+   "message": "Client error '484 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/484"
+  },
+  {
+   "status": 485,
+   "message": "Client error '485 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/485"
+  },
+  {
+   "status": 486,
+   "message": "Client error '486 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/486"
+  },
+  {
+   "status": 487,
+   "message": "Client error '487 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/487"
+  },
+  {
+   "status": 488,
+   "message": "Client error '488 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/488"
+  },
+  {
+   "status": 489,
+   "message": "Client error '489 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/489"
+  },
+  {
+   "status": 490,
+   "message": "Client error '490 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/490"
+  },
+  {
+   "status": 491,
+   "message": "Client error '491 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/491"
+  },
+  {
+   "status": 492,
+   "message": "Client error '492 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/492"
+  },
+  {
+   "status": 493,
+   "message": "Client error '493 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/493"
+  },
+  {
+   "status": 494,
+   "message": "Client error '494 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/494"
+  },
+  {
+   "status": 495,
+   "message": "Client error '495 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/495"
+  },
+  {
+   "status": 496,
+   "message": "Client error '496 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/496"
+  },
+  {
+   "status": 497,
+   "message": "Client error '497 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/497"
+  },
+  {
+   "status": 498,
+   "message": "Client error '498 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/498"
+  },
+  {
+   "status": 499,
+   "message": "Client error '499 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/499"
+  },
+  {
+   "status": 500,
+   "message": "Server error '500 Internal Server Error' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+  },
+  {
+   "status": 501,
+   "message": "Server error '501 Not Implemented' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/501"
+  },
+  {
+   "status": 502,
+   "message": "Server error '502 Bad Gateway' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+   "status": 503,
+   "message": "Server error '503 Service Unavailable' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+  },
+  {
+   "status": 504,
+   "message": "Server error '504 Gateway Timeout' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504"
+  },
+  {
+   "status": 505,
+   "message": "Server error '505 HTTP Version Not Supported' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/505"
+  },
+  {
+   "status": 506,
+   "message": "Server error '506 Variant Also Negotiates' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/506"
+  },
+  {
+   "status": 507,
+   "message": "Server error '507 Insufficient Storage' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/507"
+  },
+  {
+   "status": 508,
+   "message": "Server error '508 Loop Detected' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/508"
+  },
+  {
+   "status": 509,
+   "message": "Server error '509 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/509"
+  },
+  {
+   "status": 510,
+   "message": "Server error '510 Not Extended' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/510"
+  },
+  {
+   "status": 511,
+   "message": "Server error '511 Network Authentication Required' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/511"
+  },
+  {
+   "status": 512,
+   "message": "Server error '512 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/512"
+  },
+  {
+   "status": 513,
+   "message": "Server error '513 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/513"
+  },
+  {
+   "status": 514,
+   "message": "Server error '514 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/514"
+  },
+  {
+   "status": 515,
+   "message": "Server error '515 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/515"
+  },
+  {
+   "status": 516,
+   "message": "Server error '516 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/516"
+  },
+  {
+   "status": 517,
+   "message": "Server error '517 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/517"
+  },
+  {
+   "status": 518,
+   "message": "Server error '518 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/518"
+  },
+  {
+   "status": 519,
+   "message": "Server error '519 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/519"
+  },
+  {
+   "status": 520,
+   "message": "Server error '520 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/520"
+  },
+  {
+   "status": 521,
+   "message": "Server error '521 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/521"
+  },
+  {
+   "status": 522,
+   "message": "Server error '522 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/522"
+  },
+  {
+   "status": 523,
+   "message": "Server error '523 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/523"
+  },
+  {
+   "status": 524,
+   "message": "Server error '524 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/524"
+  },
+  {
+   "status": 525,
+   "message": "Server error '525 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/525"
+  },
+  {
+   "status": 526,
+   "message": "Server error '526 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/526"
+  },
+  {
+   "status": 527,
+   "message": "Server error '527 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/527"
+  },
+  {
+   "status": 528,
+   "message": "Server error '528 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/528"
+  },
+  {
+   "status": 529,
+   "message": "Server error '529 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/529"
+  },
+  {
+   "status": 530,
+   "message": "Server error '530 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/530"
+  },
+  {
+   "status": 531,
+   "message": "Server error '531 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/531"
+  },
+  {
+   "status": 532,
+   "message": "Server error '532 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/532"
+  },
+  {
+   "status": 533,
+   "message": "Server error '533 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/533"
+  },
+  {
+   "status": 534,
+   "message": "Server error '534 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/534"
+  },
+  {
+   "status": 535,
+   "message": "Server error '535 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/535"
+  },
+  {
+   "status": 536,
+   "message": "Server error '536 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/536"
+  },
+  {
+   "status": 537,
+   "message": "Server error '537 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/537"
+  },
+  {
+   "status": 538,
+   "message": "Server error '538 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/538"
+  },
+  {
+   "status": 539,
+   "message": "Server error '539 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/539"
+  },
+  {
+   "status": 540,
+   "message": "Server error '540 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/540"
+  },
+  {
+   "status": 541,
+   "message": "Server error '541 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/541"
+  },
+  {
+   "status": 542,
+   "message": "Server error '542 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/542"
+  },
+  {
+   "status": 543,
+   "message": "Server error '543 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/543"
+  },
+  {
+   "status": 544,
+   "message": "Server error '544 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/544"
+  },
+  {
+   "status": 545,
+   "message": "Server error '545 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/545"
+  },
+  {
+   "status": 546,
+   "message": "Server error '546 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/546"
+  },
+  {
+   "status": 547,
+   "message": "Server error '547 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/547"
+  },
+  {
+   "status": 548,
+   "message": "Server error '548 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/548"
+  },
+  {
+   "status": 549,
+   "message": "Server error '549 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/549"
+  },
+  {
+   "status": 550,
+   "message": "Server error '550 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/550"
+  },
+  {
+   "status": 551,
+   "message": "Server error '551 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/551"
+  },
+  {
+   "status": 552,
+   "message": "Server error '552 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/552"
+  },
+  {
+   "status": 553,
+   "message": "Server error '553 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/553"
+  },
+  {
+   "status": 554,
+   "message": "Server error '554 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/554"
+  },
+  {
+   "status": 555,
+   "message": "Server error '555 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/555"
+  },
+  {
+   "status": 556,
+   "message": "Server error '556 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/556"
+  },
+  {
+   "status": 557,
+   "message": "Server error '557 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/557"
+  },
+  {
+   "status": 558,
+   "message": "Server error '558 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/558"
+  },
+  {
+   "status": 559,
+   "message": "Server error '559 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/559"
+  },
+  {
+   "status": 560,
+   "message": "Server error '560 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/560"
+  },
+  {
+   "status": 561,
+   "message": "Server error '561 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/561"
+  },
+  {
+   "status": 562,
+   "message": "Server error '562 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/562"
+  },
+  {
+   "status": 563,
+   "message": "Server error '563 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/563"
+  },
+  {
+   "status": 564,
+   "message": "Server error '564 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/564"
+  },
+  {
+   "status": 565,
+   "message": "Server error '565 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/565"
+  },
+  {
+   "status": 566,
+   "message": "Server error '566 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/566"
+  },
+  {
+   "status": 567,
+   "message": "Server error '567 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/567"
+  },
+  {
+   "status": 568,
+   "message": "Server error '568 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/568"
+  },
+  {
+   "status": 569,
+   "message": "Server error '569 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/569"
+  },
+  {
+   "status": 570,
+   "message": "Server error '570 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/570"
+  },
+  {
+   "status": 571,
+   "message": "Server error '571 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/571"
+  },
+  {
+   "status": 572,
+   "message": "Server error '572 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/572"
+  },
+  {
+   "status": 573,
+   "message": "Server error '573 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/573"
+  },
+  {
+   "status": 574,
+   "message": "Server error '574 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/574"
+  },
+  {
+   "status": 575,
+   "message": "Server error '575 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/575"
+  },
+  {
+   "status": 576,
+   "message": "Server error '576 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/576"
+  },
+  {
+   "status": 577,
+   "message": "Server error '577 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/577"
+  },
+  {
+   "status": 578,
+   "message": "Server error '578 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/578"
+  },
+  {
+   "status": 579,
+   "message": "Server error '579 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/579"
+  },
+  {
+   "status": 580,
+   "message": "Server error '580 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/580"
+  },
+  {
+   "status": 581,
+   "message": "Server error '581 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/581"
+  },
+  {
+   "status": 582,
+   "message": "Server error '582 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/582"
+  },
+  {
+   "status": 583,
+   "message": "Server error '583 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/583"
+  },
+  {
+   "status": 584,
+   "message": "Server error '584 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/584"
+  },
+  {
+   "status": 585,
+   "message": "Server error '585 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/585"
+  },
+  {
+   "status": 586,
+   "message": "Server error '586 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/586"
+  },
+  {
+   "status": 587,
+   "message": "Server error '587 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/587"
+  },
+  {
+   "status": 588,
+   "message": "Server error '588 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/588"
+  },
+  {
+   "status": 589,
+   "message": "Server error '589 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/589"
+  },
+  {
+   "status": 590,
+   "message": "Server error '590 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/590"
+  },
+  {
+   "status": 591,
+   "message": "Server error '591 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/591"
+  },
+  {
+   "status": 592,
+   "message": "Server error '592 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/592"
+  },
+  {
+   "status": 593,
+   "message": "Server error '593 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/593"
+  },
+  {
+   "status": 594,
+   "message": "Server error '594 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/594"
+  },
+  {
+   "status": 595,
+   "message": "Server error '595 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/595"
+  },
+  {
+   "status": 596,
+   "message": "Server error '596 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/596"
+  },
+  {
+   "status": 597,
+   "message": "Server error '597 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/597"
+  },
+  {
+   "status": 598,
+   "message": "Server error '598 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/598"
+  },
+  {
+   "status": 599,
+   "message": "Server error '599 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/599"
+  },
+  {
+   "status": 600,
+   "message": "Invalid status code '600 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/600"
+  },
+  {
+   "status": 999,
+   "message": "Invalid status code '999 ' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/999"
+  }
+ ],
+ "status_error_urls": [
+  {
+   "url": "https://mirror.test",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test/a/catalog.json",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/a/catalog.json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://MIRROR.Test/A",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/A'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "HTTPS://mirror.test/a",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test:443/a",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test:8443/a",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test:8443/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "http://localhost:80/a",
+   "message": "Client error '404 Not Found' for url 'http://localhost/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "http://[::1]:8080/a",
+   "message": "Client error '404 Not Found' for url 'http://[::1]:8080/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test//a//b",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test//a//b'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test/目录/a",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/%E7%9B%AE%E5%BD%95/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test/a|b^c`d{e}f",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/a|b^c%60d%7Be%7Df'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test/a'b\"c<d>e",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/a'b%22c%3Cd%3Ee'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test/[a]!$&()*+,;=:@~_-",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/[a]!$&()*+,;=:@~_-'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://目录.test/a",
+   "message": "Client error '404 Not Found' for url 'https://xn--w2t383c.test/a'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  },
+  {
+   "url": "https://mirror.test/😀",
+   "message": "Client error '404 Not Found' for url 'https://mirror.test/%F0%9F%98%80'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  }
+ ]
+}

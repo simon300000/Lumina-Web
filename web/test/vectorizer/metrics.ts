@@ -19,6 +19,22 @@ export interface VectorizerOutput {
 // E: width, height and the resolved color count are equal (or equal to a desktop variant).
 // N/V: each difference between Web and desktop is at most the larger of the fixed limit below and
 // the difference between the desktop result and its own variants (other k-means RNG states).
+//
+// Added later, after checker1-512 and holes-512 had failed, so this is not independent of those failures.
+// It only makes the rules stricter; no limit above changed:
+// * topology must be equal, or within the spread of the desktop variants.
+// * The wheel's thread count adds no spread. The 88 cases in tests/fixtures/vectorizer-threads/summary.json gave
+//   one output each with the default, 1, 2, 8 and 18 threads (4 runs each; only confirmed runs are
+//   evidence for a thread count). That does not prove one output for other cases or all future runs.
+// * The limits above are not enough to accept a case: for example, they allow 67 changed shapes in
+//   checker1-512. vectorizer.test.ts and vectorizer_large.test.ts also require the wheel's exact SVG.
+//   checker1-512 and holes-512 must reach that too.
+// * Only if the wheel really gives different SVGs for one case, all of them are kept, and that case can get
+//   V limits from these outputs (never from a difference of the Web version). Other cases stay exact.
+// * Intermediate results have no tolerance. With several threads the wheel's cv::magnitude changes
+//   single values by up to 1 ulp, but those runs did not prove their thread count. They explain the cause
+//   and are no limit. The Web version uses one fixed way, the wheel's with one thread. Labels, paths, colors
+//   and the SVG keep the rules above.
 export const LIMITS: Record<keyof Difference, (expected: VectorizerOutput) => number> = {
   shapes: (e) => Math.max(3, 0.05 * e.num_shapes), // number of shapes
   paletteSize: (e) => Math.max(1, 0.02 * e.palette.length),
@@ -29,6 +45,7 @@ export const LIMITS: Record<keyof Difference, (expected: VectorizerOutput) => nu
   badPixels: () => 0.01, // pixels where a channel differs by more than 32 of 255
   outline: () => 0.002, // pixels where one side is opaque (alpha >= 128) and the other is not
   bounds: () => 1, // bounding box of all path points, in pixels
+  topology: () => 0, // number of outer contours, of holes or of strokes, for any color
 };
 
 export interface Difference {
@@ -41,6 +58,7 @@ export interface Difference {
   badPixels: number;
   outline: number;
   bounds: number;
+  topology: number;
 }
 
 let ready: Promise<void> | undefined;
@@ -79,17 +97,20 @@ function nearest(color: Rgb, palette: Rgb[]): [index: number, distance: number] 
 }
 
 interface PathStats {
-  fills: { color: Rgb; area: number }[];
+  fills: { color: Rgb; area: number; outer: number; holes: number }[];
+  strokes: Rgb[];
   box: [minX: number, minY: number, maxX: number, maxY: number] | null;
 }
 
-/** Filled area (holes have the opposite direction) and bounds of absolute M/C/Z paths. */
+/** Filled area (holes have the opposite direction), contours, strokes and bounds of absolute M/C/Z paths. */
 export function pathStats(svg: string): PathStats {
   const fills: PathStats["fills"] = [];
+  const strokes: Rgb[] = [];
   let box: PathStats["box"] = null;
-  for (const [, d, fill] of svg.matchAll(/<path d="([^"]*)" fill="([^"]*)"/g)) {
-    let area = 0;
+  for (const [, d, fill, stroke] of svg.matchAll(/<path d="([^"]*)" fill="([^"]*)"(?: stroke="([^"]*)")?/g)) {
+    const areas: number[] = [];
     for (const contour of d.split("M").slice(1)) {
+      let area = 0;
       const v = contour.match(/-?[\d.]+/g)!.map(Number);
       let [x0, y0] = v;
       const start = [x0, y0];
@@ -107,11 +128,17 @@ export function pathStats(svg: string): PathStats {
             3 * (x1 * y2 - x2 * y1) + 3 * (x1 * y3 - x3 * y1) + 6 * (x2 * y3 - x3 * y2)) / 20;
         [x0, y0] = [x3, y3];
       }
-      area += (x0 * start[1] - start[0] * y0) / 2;
+      areas.push(area + (x0 * start[1] - start[0] * y0) / 2);
     }
-    if (fill !== "none") fills.push({ color: parseHex(fill), area: Math.abs(area) });
+    if (fill === "none") {
+      strokes.push(parseHex(stroke));
+      continue;
+    }
+    const area = areas.reduce((sum, v) => sum + v, 0);
+    const holes = areas.filter((v) => v * area < 0).length;
+    fills.push({ color: parseHex(fill), area: Math.abs(area), outer: areas.length - holes, holes });
   }
-  return { fills, box };
+  return { fills, strokes, box };
 }
 
 export function compare(expected: VectorizerOutput, actual: VectorizerOutput): Difference {
@@ -131,6 +158,18 @@ export function compare(expected: VectorizerOutput, actual: VectorizerOutput): D
     return perColor;
   });
   const colorArea = areas[0].reduce((sum, a, i) => sum + Math.abs(a - areas[1][i]), 0) / 2 / imageArea;
+  // Outer contours, holes and strokes of each color of the expected palette
+  const counts = stats.map((s) => {
+    const perColor = new Int32Array((palettes[0].length + 1) * 3);
+    const add = (color: Rgb, kind: number, count: number) => (perColor[(nearest(color, palettes[0])[0] + 1) * 3 + kind] += count);
+    for (const f of s.fills) {
+      add(f.color, 0, f.outer);
+      add(f.color, 1, f.holes);
+    }
+    for (const color of s.strokes) add(color, 2, 1);
+    return perColor;
+  });
+  const topology = counts[0].reduce((max, count, i) => Math.max(max, Math.abs(count - counts[1][i])), 0);
   const boxes = stats.map((s) => s.box);
   const bounds =
     boxes[0] && boxes[1]
@@ -162,5 +201,6 @@ export function compare(expected: VectorizerOutput, actual: VectorizerOutput): D
     badPixels: bad / imageArea,
     outline: outline / imageArea,
     bounds,
+    topology,
   };
 }

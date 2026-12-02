@@ -1,0 +1,637 @@
+{
+ "cases": [
+  {
+   "parts": [
+    [
+     "Color",
+     {
+      "bambu_material_name": "White"
+     }
+    ],
+    [
+     "Backing",
+     {
+      "bambu_material_name": "White",
+      "lumina_print_role": "backing"
+     }
+    ]
+   ],
+   "palette": [
+    "White"
+   ],
+   "expected": {
+    "value": {
+     "target": "my.scene.zip",
+     "calls": [
+      {
+       "output_name": "plate_1_model.3mf",
+       "slot_names": [
+        "Color"
+       ],
+       "project_slot_names": [
+        "White"
+       ],
+       "preserve_template_filament_slots": false,
+       "base_height_mm": 0.0,
+       "color_height_mm": 0.8,
+       "metadata": [
+        {
+         "bambu_material_name": "White"
+        }
+       ],
+       "part_ranges": [
+        0
+       ]
+      },
+      {
+       "output_name": "plate_2_backing.3mf",
+       "slot_names": [
+        "Backing"
+       ],
+       "project_slot_names": [
+        "White"
+       ],
+       "preserve_template_filament_slots": false,
+       "base_height_mm": 1.2,
+       "color_height_mm": 0.0,
+       "metadata": [
+        {
+         "bambu_material_name": "White",
+         "lumina_print_role": "backing"
+        }
+       ],
+       "part_ranges": [
+        0
+       ]
+      }
+     ],
+     "entries": [
+      [
+       "plate_1_model.3mf",
+       true,
+       "plate_1_model.3mf"
+      ],
+      [
+       "plate_2_backing.3mf",
+       true,
+       "plate_2_backing.3mf"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "parts": [
+    [
+     "Color",
+     {
+      "bambu_material_name": "White"
+     }
+    ],
+    [
+     "Backing",
+     {
+      "bambu_material_name": "White",
+      "lumina_print_role": "backing"
+     }
+    ]
+   ],
+   "palette": [
+    "Base",
+    "Z",
+    "unused",
+    "back 1"
+   ],
+   "expected": {
+    "value": {
+     "target": "my.scene.zip",
+     "calls": [
+      {
+       "output_name": "plate_1_model.3mf",
+       "slot_names": [
+        "Color"
+       ],
+       "project_slot_names": [
+        "White"
+       ],
+       "preserve_template_filament_slots": false,
+       "base_height_mm": 0.0,
+       "color_height_mm": 0.8,
+       "metadata": [
+        {
+         "bambu_material_name": "White"
+        }
+       ],
+       "part_ranges": [
+        0
+       ]
+      },
+      {
+       "output_name": "plate_2_backing.3mf",
+       "slot_names": [
+        "Backing"
+       ],
+       "project_slot_names": [
+        "White"
+       ],
+       "preserve_template_filament_slots": false,
+       "base_height_mm": 1.2,
+       "color_height_mm": 0.0,
+       "metadata": [
+        {
+         "bambu_material_name": "White",
+         "lumina_print_role": "backing"
+        }
+       ],
+       "part_ranges": [
+        0
+       ]
+      }
+     ],
+     "entries": [
+      [
+       "plate_1_model.3mf",
+       true,
+       "plate_1_model.3mf"
+      ],
+      [
+       "plate_2_backing.3mf",
+       true,
+       "plate_2_backing.3mf"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "parts": [
+    [
+     "b",
+     {}
+    ],
+    [
+     "Z",
+     {
+      "bambu_material_name": ""
+     }
+    ],
+    [
+     "a",
+     {
+      "bambu_material_name": null
+     }
+    ],
+    [
+     "白",
+     {
+      "nested": {
+       "list": [
+        1,
+        {
+         "x": 2
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "😀",
+     {}
+    ],
+    [
+     "￮",
+     {}
+    ],
+    [
+     "back 2",
+     {
+      "lumina_print_role": "backing",
+      "bambu_material_name": "Base"
+     }
+    ],
+    [
+     "back 1",
+     {
+      "lumina_print_role": "backing"
+     }
+    ]
+   ],
+   "palette": [
+    "White"
+   ],
+   "expected": {
+    "value": {
+     "target": "my.scene.zip",
+     "calls": [
+      {
+       "output_name": "plate_1_model.3mf",
+       "slot_names": [
+        "b",
+        "Z",
+        "a",
+        "白",
+        "😀",
+        "￮"
+       ],
+       "project_slot_names": [
+        "Z",
+        "a",
+        "b",
+        "白",
+        "￮",
+        "😀"
+       ],
+       "preserve_template_filament_slots": false,
+       "base_height_mm": 0.0,
+       "color_height_mm": 0.8,
+       "metadata": [
+        {},
+        {
+         "bambu_material_name": ""
+        },
+        {
+         "bambu_material_name": null
+        },
+        {
+         "nested": {
+          "list": [
+           1,
+           {
+            "x": 2
+           }
+          ]
+         }
+        },
+        {},
+        {}
+       ],
+       "part_ranges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "output_name": "plate_2_backing.3mf",
+       "slot_names": [
+        "back 2",
+        "back 1"
+       ],
+       "project_slot_names": [
+        "Base",
+        "back 1"
+       ],
+       "preserve_template_filament_slots": false,
+       "base_height_mm": 1.2,
+       "color_height_mm": 0.0,
+       "metadata": [
+        {
+         "lumina_print_role": "backing",
+         "bambu_material_name": "Base"
+        },
+        {
+         "lumina_print_role": "backing"
+        }
+       ],
+       "part_ranges": [
+        0,
+        0
+       ]
+      }
+     ],
+     "entries": [
+      [
+       "plate_1_model.3mf",
+       true,
+       "plate_1_model.3mf"
+      ],
+      [
+       "plate_2_backing.3mf",
+       true,
+       "plate_2_backing.3mf"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "parts": [
+    [
+     "b",
+     {}
+    ],
+    [
+     "Z",
+     {
+      "bambu_material_name": ""
+     }
+    ],
+    [
+     "a",
+     {
+      "bambu_material_name": null
+     }
+    ],
+    [
+     "白",
+     {
+      "nested": {
+       "list": [
+        1,
+        {
+         "x": 2
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "😀",
+     {}
+    ],
+    [
+     "￮",
+     {}
+    ],
+    [
+     "back 2",
+     {
+      "lumina_print_role": "backing",
+      "bambu_material_name": "Base"
+     }
+    ],
+    [
+     "back 1",
+     {
+      "lumina_print_role": "backing"
+     }
+    ]
+   ],
+   "palette": [
+    "Base",
+    "Z",
+    "unused",
+    "back 1"
+   ],
+   "expected": {
+    "value": {
+     "target": "my.scene.zip",
+     "calls": [
+      {
+       "output_name": "plate_1_model.3mf",
+       "slot_names": [
+        "b",
+        "Z",
+        "a",
+        "白",
+        "😀",
+        "￮"
+       ],
+       "project_slot_names": [
+        "Z",
+        "a",
+        "b",
+        "白",
+        "￮",
+        "😀"
+       ],
+       "preserve_template_filament_slots": false,
+       "base_height_mm": 0.0,
+       "color_height_mm": 0.8,
+       "metadata": [
+        {},
+        {
+         "bambu_material_name": ""
+        },
+        {
+         "bambu_material_name": null
+        },
+        {
+         "nested": {
+          "list": [
+           1,
+           {
+            "x": 2
+           }
+          ]
+         }
+        },
+        {},
+        {}
+       ],
+       "part_ranges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "output_name": "plate_2_backing.3mf",
+       "slot_names": [
+        "back 2",
+        "back 1"
+       ],
+       "project_slot_names": [
+        "Base",
+        "back 1"
+       ],
+       "preserve_template_filament_slots": false,
+       "base_height_mm": 1.2,
+       "color_height_mm": 0.0,
+       "metadata": [
+        {
+         "lumina_print_role": "backing",
+         "bambu_material_name": "Base"
+        },
+        {
+         "lumina_print_role": "backing"
+        }
+       ],
+       "part_ranges": [
+        0,
+        0
+       ]
+      }
+     ],
+     "entries": [
+      [
+       "plate_1_model.3mf",
+       true,
+       "plate_1_model.3mf"
+      ],
+      [
+       "plate_2_backing.3mf",
+       true,
+       "plate_2_backing.3mf"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "parts": [
+    [
+     "Color",
+     {}
+    ]
+   ],
+   "palette": [
+    "White"
+   ],
+   "expected": {
+    "error": "Independent backing output requires both a model and an explicit backing part"
+   }
+  },
+  {
+   "parts": [
+    [
+     "Color",
+     {}
+    ]
+   ],
+   "palette": [
+    "Base",
+    "Z",
+    "unused",
+    "back 1"
+   ],
+   "expected": {
+    "error": "Independent backing output requires both a model and an explicit backing part"
+   }
+  },
+  {
+   "parts": [
+    [
+     "Backing",
+     {
+      "lumina_print_role": "backing"
+     }
+    ]
+   ],
+   "palette": [
+    "White"
+   ],
+   "expected": {
+    "error": "Independent backing output requires both a model and an explicit backing part"
+   }
+  },
+  {
+   "parts": [
+    [
+     "Backing",
+     {
+      "lumina_print_role": "backing"
+     }
+    ]
+   ],
+   "palette": [
+    "Base",
+    "Z",
+    "unused",
+    "back 1"
+   ],
+   "expected": {
+    "error": "Independent backing output requires both a model and an explicit backing part"
+   }
+  },
+  {
+   "parts": [
+    [
+     "Color",
+     {
+      "lumina_print_role": "model"
+     }
+    ],
+    [
+     "Backing",
+     {
+      "lumina_print_role": "other"
+     }
+    ]
+   ],
+   "palette": [
+    "White"
+   ],
+   "expected": {
+    "error": "Independent backing output requires both a model and an explicit backing part"
+   }
+  },
+  {
+   "parts": [
+    [
+     "Color",
+     {
+      "lumina_print_role": "model"
+     }
+    ],
+    [
+     "Backing",
+     {
+      "lumina_print_role": "other"
+     }
+    ]
+   ],
+   "palette": [
+    "Base",
+    "Z",
+    "unused",
+    "back 1"
+   ],
+   "expected": {
+    "error": "Independent backing output requires both a model and an explicit backing part"
+   }
+  }
+ ],
+ "suffixes": [
+  [
+   "scene.3mf",
+   "scene.zip"
+  ],
+  [
+   "scene",
+   "scene.zip"
+  ],
+  [
+   "a/b.c/scene",
+   "a/b.c/scene.zip"
+  ],
+  [
+   "/out/my.scene.3mf",
+   "/out/my.scene.zip"
+  ],
+  [
+   ".hidden",
+   ".hidden.zip"
+  ],
+  [
+   "trailing.",
+   "trailing..zip"
+  ],
+  [
+   "a//b/./c.3mf",
+   "a/b/c.zip"
+  ],
+  [
+   "../up.3mf",
+   "../up.zip"
+  ],
+  [
+   "/x.tar.gz",
+   "/x.tar.zip"
+  ],
+  [
+   "白.3mf",
+   "白.zip"
+  ],
+  [
+   "dir/",
+   "dir.zip"
+  ]
+ ]
+}

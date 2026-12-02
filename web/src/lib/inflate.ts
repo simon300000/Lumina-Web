@@ -85,6 +85,15 @@ function getFixedTables(): [Table, Table] {
 /** The input ended. This is not an error in zlib. */
 const END = -1;
 const INVALID = -2;
+/** Thrown inside the decoder when it would write a byte after `maxLength` and must stop. */
+const STOP = Symbol("stop");
+
+export interface LimitedInflateResult extends InflateResult {
+  /** True if the decoder stopped because it would write more than `maxLength` bytes. */
+  stopped: boolean;
+  /** The number of input bytes that belong to the finished stream. Only valid if `finished`. */
+  consumed: number;
+}
 
 class Inflater {
   private position = 0;
@@ -95,25 +104,45 @@ class Inflater {
   /** Used after `maxLength` bytes, when the output no longer contains the previous 32 KiB. */
   private window: Uint8Array | null = null;
 
-  constructor(private readonly input: Uint8Array, private readonly maxLength: number) {
+  /**
+   * With `stop`, the decoder ends where zlib's `inflate()` ends when its output is full: before the next byte
+   * that it would write. Errors after that point are not found.
+   */
+  constructor(
+    private readonly input: Uint8Array,
+    private readonly maxLength: number,
+    private readonly stop = false,
+  ) {
     // Do not trust the declared size: deflate data grows at most about 1032 times.
     this.output = new Uint8Array(Math.min(maxLength, Math.max(1024, input.length * 4)));
   }
 
-  run(): InflateResult {
+  run(): LimitedInflateResult {
     let finished = false;
-    while (!finished) {
-      const header = this.readBits(3);
-      if (header === END) break;
-      const type = header >> 1;
-      const complete = type === 0 ? this.stored()
-        : type === 1 ? this.codes(...getFixedTables())
-          : type === 2 ? this.dynamic()
-            : fail("invalid block type");
-      if (!complete) break;
-      finished = (header & 1) === 1;
+    let stopped = false;
+    try {
+      while (!finished) {
+        const header = this.readBits(3);
+        if (header === END) break;
+        const type = header >> 1;
+        const complete = type === 0 ? this.stored()
+          : type === 1 ? this.codes(...getFixedTables())
+            : type === 2 ? this.dynamic()
+              : fail("invalid block type");
+        if (!complete) break;
+        finished = (header & 1) === 1;
+      }
+    } catch (error) {
+      if (error !== STOP) throw error;
+      stopped = true;
     }
-    return { data: this.output.subarray(0, Math.min(this.total, this.maxLength)), finished };
+    return {
+      data: this.output.subarray(0, Math.min(this.total, this.maxLength)),
+      finished,
+      stopped,
+      // Unused bits of the last byte are dropped, as zlib does at the end of a stream.
+      consumed: this.position - (this.bitCount >> 3),
+    };
   }
 
   /** Add input until `count` bits are available. Returns false if the input ended. */
@@ -149,6 +178,7 @@ class Inflater {
   }
 
   private put(byte: number): void {
+    if (this.stop && this.total >= this.maxLength) throw STOP;
     const index = this.total++;
     if (index < this.maxLength) {
       if (index >= this.output.length) this.grow();
@@ -253,6 +283,8 @@ class Inflater {
       const distanceExtra = this.readBits(DISTANCE_EXTRA[distanceSymbol]);
       if (distanceExtra === END) return false;
       const distance = DISTANCE_BASE[distanceSymbol] + distanceExtra;
+      // zlib stops before it checks the distance if its output is full.
+      if (this.stop && this.total >= this.maxLength) throw STOP;
       if (distance > this.total) fail("invalid distance too far back");
       for (let count = LENGTH_BASE[symbol - 257] + extra; count > 0; count--) {
         this.put(this.byteAt(this.total - distance));
@@ -263,5 +295,11 @@ class Inflater {
 
 /** Data after the last block is ignored, like `zlib.decompressobj(-15)`. */
 export function inflateRaw(input: Uint8Array, maxLength: number): InflateResult {
-  return new Inflater(input, maxLength).run();
+  const { data, finished } = new Inflater(input, maxLength).run();
+  return { data, finished };
+}
+
+/** Like `zlib.decompressobj(-15).decompress(input, maxLength)`: it stops when the output is full. */
+export function inflateRawLimited(input: Uint8Array, maxLength: number): LimitedInflateResult {
+  return new Inflater(input, maxLength, true).run();
 }

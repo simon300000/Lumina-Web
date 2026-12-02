@@ -1,0 +1,23 @@
+{
+ "generator": "gen_registry_seed.py",
+ "source": "tools/oracle/gen_registry_seed.py: made from formulas and constants, then run through the original functions",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "board.json": {
+   "bytes": 1000674,
+   "sha256": "719a38b944116d6ca3acb228280ccd47174ee79aaf2bb1c6043a6c54ca67bfae"
+  },
+  "filament.json": {
+   "bytes": 337661,
+   "sha256": "c8432100f0229e82b99641cb10e5a14e6f5cc8c0a4434be69f175f17e8212b38"
+  },
+  "published.json": {
+   "bytes": 188617,
+   "sha256": "2313353fe929dc3342feaf71fa6843044adf1f6161059f64eca174be1a8fa509"
+  },
+  "seed.json": {
+   "bytes": 783733,
+   "sha256": "d3131bb4393c96f842184cad9eaff97e0aac8800b2d2498e01f2f08819d5db15"
+  }
+ }
+}

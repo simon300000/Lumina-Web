@@ -1,0 +1,291 @@
+{
+ "load_materials": [
+  {
+   "names": [
+    "PLA White",
+    "PLA Red",
+    "Brand/PLA Blue"
+   ],
+   "materials_dir": null,
+   "value": [
+    {
+     "name": "PLA 白",
+     "directory_name": "PLA White",
+     "E": [
+      0.95,
+      0.94,
+      0.93
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "estimated_rgb": [
+      250,
+      248,
+      245
+     ],
+     "material_type": "PLA"
+    },
+    {
+     "name": "PLA Red",
+     "directory_name": "PLA Red",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "material_type": null
+    },
+    {
+     "name": "Brand/PLA Blue",
+     "directory_name": "Brand/PLA Blue",
+     "E": [
+      0.05,
+      0.1,
+      0.7
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "estimated_rgb": [
+      10,
+      20,
+      255
+     ],
+     "material_type": null
+    }
+   ]
+  },
+  {
+   "names": [
+    "PLA Red",
+    "PLA Red"
+   ],
+   "materials_dir": null,
+   "value": [
+    {
+     "name": "PLA Red",
+     "directory_name": "PLA Red",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "material_type": null
+    },
+    {
+     "name": "PLA Red",
+     "directory_name": "PLA Red",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "material_type": null
+    }
+   ]
+  },
+  {
+   "names": [],
+   "materials_dir": null,
+   "error": [
+    "MaterialArchiveUnavailableError",
+    "At least one material must be selected"
+   ],
+   "error_type": "material_archive_unavailable"
+  },
+  {
+   "names": [
+    "missing dir"
+   ],
+   "materials_dir": null,
+   "error": [
+    "MaterialArchiveUnavailableError",
+    "Material directory not found: missing dir Select an available material or import a complete material archive."
+   ],
+   "error_type": "material_archive_unavailable"
+  },
+  {
+   "names": [
+    "no archive"
+   ],
+   "materials_dir": null,
+   "error": [
+    "MaterialArchiveUnavailableError",
+    "material.json not found in no archive Select an available material or import a complete material archive."
+   ],
+   "error_type": "material_archive_unavailable"
+  },
+  {
+   "names": [
+    "PLA Red",
+    "bad E"
+   ],
+   "materials_dir": null,
+   "error": [
+    "MaterialArchiveUnavailableError",
+    "Material 'bad E' cannot be used by the material solver: parameters.channels[0].E must contain numbers in [0, 1]. Re-fit Stage A or import a complete Lumina material export."
+   ],
+   "error_type": "material_archive_unavailable"
+  },
+  {
+   "names": [
+    "archive broken"
+   ],
+   "materials_dir": null,
+   "error": [
+    "MaterialArchiveUnavailableError",
+    "Material 'archive broken' has an unreadable material.json. Import a complete material archive."
+   ],
+   "error_type": "material_archive_unavailable"
+  },
+  {
+   "names": [
+    "_sync/PLA Synced"
+   ],
+   "materials_dir": null,
+   "error": [
+    "MaterialArchiveUnavailableError",
+    "Material '_sync/PLA Synced' belongs to an internal library directory. Choose a material from your library."
+   ],
+   "error_type": "material_archive_unavailable"
+  },
+  {
+   "names": [
+    "_sync/PLA Synced"
+   ],
+   "materials_dir": "materials",
+   "value": [
+    {
+     "name": "Synced",
+     "directory_name": "_sync/PLA Synced",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "material_type": null
+    }
+   ]
+  },
+  {
+   "names": [
+    "rgb overflow"
+   ],
+   "materials_dir": null,
+   "error": [
+    "OverflowError",
+    "Python integer 300 out of bounds for uint8"
+   ],
+   "error_type": null
+  },
+  {
+   "names": [
+    "rgb none"
+   ],
+   "materials_dir": null,
+   "error": [
+    "TypeError",
+    "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+   ],
+   "error_type": null
+  },
+  {
+   "names": [
+    "params missing"
+   ],
+   "materials_dir": null,
+   "error": [
+    "MaterialArchiveUnavailableError",
+    "Material 'params missing' cannot be used by the material solver: stage_a_params_file must reference an existing file inside the material directory. Re-fit Stage A or import a complete Lumina material export."
+   ],
+   "error_type": "material_archive_unavailable"
+  },
+  {
+   "names": [
+    "Brand/../PLA Red"
+   ],
+   "materials_dir": null,
+   "error": [
+    "MaterialArchiveUnavailableError",
+    "directory_name must not contain '.' or '..' segments"
+   ],
+   "error_type": "material_archive_unavailable"
+  }
+ ],
+ "numpy": "2.5.5"
+}

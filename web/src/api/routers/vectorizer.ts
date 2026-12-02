@@ -107,7 +107,7 @@ router.post("", {
   let svgPath: string | null = null;
   let svgRegistered = false;
   try {
-    imagePath = await ensurePngTempfile(image);
+    imagePath = await ensurePngTempfile(image, { signal: request.signal });
 
     let result: VectorizeWorkerResult;
     try {

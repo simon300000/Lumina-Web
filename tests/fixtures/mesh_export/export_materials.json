@@ -1,0 +1,2170 @@
+{
+ "coating": [
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    "PLA",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    "PLA",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    "PLA",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    "PLA",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    "PLA Basic",
+    "PLA+"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    "PLA Basic",
+    "PLA+"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    "PLA Basic",
+    "PLA+"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    "PLA Basic",
+    "PLA+"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    "petg",
+    "PETG HF"
+   ],
+   "expected": [
+    "Coating",
+    "PETG",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    "petg",
+    "PETG HF"
+   ],
+   "expected": [
+    "Coating",
+    "PETG",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    "petg",
+    "PETG HF"
+   ],
+   "expected": [
+    "Coating",
+    "PETG",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    "petg",
+    "PETG HF"
+   ],
+   "expected": [
+    "Coating",
+    "PETG",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1",
+    "材料 2"
+   ],
+   "types": [
+    "PETG",
+    "PETG",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1",
+    "PETG 2"
+   ],
+   "types": [
+    "PETG",
+    "PETG",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1",
+    "pla white 2"
+   ],
+   "types": [
+    "PETG",
+    "PETG",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1",
+    "PLAX 2"
+   ],
+   "types": [
+    "PETG",
+    "PETG",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    "ABS",
+    "ABS"
+   ],
+   "expected": [
+    "Coating",
+    "ABS",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    "ABS",
+    "ABS"
+   ],
+   "expected": [
+    "Coating",
+    "ABS",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    "ABS",
+    "ABS"
+   ],
+   "expected": [
+    "Coating",
+    "ABS",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    "ABS",
+    "ABS"
+   ],
+   "expected": [
+    "Coating",
+    "ABS",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    " abs ",
+    "ABS"
+   ],
+   "expected": [
+    "Coating",
+    "ABS",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    " abs ",
+    "ABS"
+   ],
+   "expected": [
+    "Coating",
+    "ABS",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    " abs ",
+    "ABS"
+   ],
+   "expected": [
+    "Coating",
+    "ABS",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    " abs ",
+    "ABS"
+   ],
+   "expected": [
+    "Coating",
+    "ABS",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    null,
+    null
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    null,
+    null
+   ],
+   "expected": [
+    "Coating",
+    "PETG",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    null,
+    null
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    null,
+    null
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [],
+   "types": [],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [],
+   "types": [],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [],
+   "types": [],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [],
+   "types": [],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0"
+   ],
+   "types": [
+    "XPLA"
+   ],
+   "expected": [
+    "Coating",
+    "XPLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0"
+   ],
+   "types": [
+    "XPLA"
+   ],
+   "expected": [
+    "Coating",
+    "XPLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0"
+   ],
+   "types": [
+    "XPLA"
+   ],
+   "expected": [
+    "Coating",
+    "XPLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0"
+   ],
+   "types": [
+    "XPLA"
+   ],
+   "expected": [
+    "Coating",
+    "XPLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0"
+   ],
+   "types": [
+    "PLA2"
+   ],
+   "expected": [
+    "Coating",
+    "PLA2",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0"
+   ],
+   "types": [
+    "PLA2"
+   ],
+   "expected": [
+    "Coating",
+    "PLA2",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0"
+   ],
+   "types": [
+    "PLA2"
+   ],
+   "expected": [
+    "Coating",
+    "PLA2",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0"
+   ],
+   "types": [
+    "PLA2"
+   ],
+   "expected": [
+    "Coating",
+    "PLA2",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    "PLA-CF",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    "PLA-CF",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    "PLA-CF",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    "PLA-CF",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    "",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    "",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    "",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    "",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "材料 0",
+    "材料 1"
+   ],
+   "types": [
+    "PLA/PETG",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PETG 0",
+    "PETG 1"
+   ],
+   "types": [
+    "PLA/PETG",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "pla white 0",
+    "pla white 1"
+   ],
+   "types": [
+    "PLA/PETG",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  },
+  {
+   "names": [
+    "PLAX 0",
+    "PLAX 1"
+   ],
+   "types": [
+    "PLA/PETG",
+    "PLA"
+   ],
+   "expected": [
+    "Coating",
+    "PLA",
+    [
+     200,
+     200,
+     200
+    ]
+   ]
+  }
+ ],
+ "preview": [
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      4,
+      5,
+      6
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      1,
+      2,
+      3
+     ],
+     "by name"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     0,
+     [
+      4,
+      5,
+      6
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      2,
+      3
+     ],
+     "by name"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      4,
+      5,
+      6,
+      255
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      4,
+      5,
+      6
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      4,
+      5,
+      6,
+      255
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      4,
+      5,
+      6
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "0",
+     [
+      4.9,
+      -5.9,
+      6.0
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      4,
+      -5,
+      6
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "0",
+     [
+      4.9,
+      -5.9,
+      6.0
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      4,
+      -5,
+      6
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "0",
+     [
+      9,
+      9,
+      9
+     ]
+    ],
+    [
+     0,
+     [
+      4,
+      5,
+      6
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      4,
+      5,
+      6
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "0",
+     [
+      9,
+      9,
+      9
+     ]
+    ],
+    [
+     0,
+     [
+      4,
+      5,
+      6
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      4,
+      5,
+      6
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "0",
+   "index": 3,
+   "colors": [
+    [
+     0,
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    [
+     3,
+     [
+      7,
+      8,
+      9
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      7,
+      8,
+      9
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "0",
+   "index": 3,
+   "colors": [
+    [
+     0,
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    [
+     3,
+     [
+      7,
+      8,
+      9
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      7,
+      8,
+      9
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2 (Red)",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      2,
+      2,
+      2
+     ],
+     "by slot"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2 (Red)",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2 (Red)",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     "1",
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      2,
+      2,
+      2
+     ],
+     "by slot"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2 (Red)",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     "1",
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2 (Red)",
+   "index": 5,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      200,
+      200,
+      200
+     ],
+     "fallback"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2 (Red)",
+   "index": 5,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      200,
+      200,
+      200
+     ],
+     "fallback"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2白",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2白",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2a",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2a",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2_",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2_",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      2,
+      2,
+      2
+     ],
+     "by slot"
+    ]
+   }
+  },
+  {
+   "name": "Slot 2",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot\t12-x",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ],
+    [
+     11,
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      3,
+      3,
+      3
+     ],
+     "by slot"
+    ]
+   }
+  },
+  {
+   "name": "Slot\t12-x",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ],
+    [
+     11,
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Slot ２",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      2,
+      2,
+      2
+     ],
+     "by slot"
+    ]
+   }
+  },
+  {
+   "name": "Slot ２",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "slot 2",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "slot 2",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "My Slot 2",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "My Slot 2",
+   "index": 0,
+   "colors": [
+    [
+     0,
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     1,
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      1,
+      1,
+      1
+     ],
+     "by index"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [],
+   "authoritative": false,
+   "expected": {
+    "value": [
+     [
+      200,
+      200,
+      200
+     ],
+     "fallback"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [],
+   "authoritative": true,
+   "expected": {
+    "value": [
+     [
+      200,
+      200,
+      200
+     ],
+     "fallback"
+    ]
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "error": "Preview color value must have at least 3 channels."
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "error": "Preview color value must have at least 3 channels."
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     "#fff"
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "error": "Unsupported preview color value: <class 'str'>"
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     "#fff"
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "error": "Unsupported preview color value: <class 'str'>"
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     null
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "error": "Unsupported preview color value: <class 'NoneType'>"
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     null
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "error": "Unsupported preview color value: <class 'NoneType'>"
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     5
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "error": "Unsupported preview color value: <class 'int'>"
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     5
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "error": "Unsupported preview color value: <class 'int'>"
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     {
+      "r": 1
+     }
+    ]
+   ],
+   "authoritative": false,
+   "expected": {
+    "error": "Unsupported preview color value: <class 'dict'>"
+   }
+  },
+  {
+   "name": "Red",
+   "index": 0,
+   "colors": [
+    [
+     "Red",
+     {
+      "r": 1
+     }
+    ]
+   ],
+   "authoritative": true,
+   "expected": {
+    "error": "Unsupported preview color value: <class 'dict'>"
+   }
+  }
+ ]
+}

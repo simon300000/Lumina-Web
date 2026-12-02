@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_analysis.py",
+ "source": "SVG files of tests/fixtures/common/svg and upstream tests/fixtures/svg_vector; LUT tests/fixtures/common/luts/rybw4.npy (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 281947,
+   "sha256": "c12f98eb3341ee5ddc2240fdb937c5856bd0698faadc85f243392dfe1b0620a5"
+  }
+ }
+}

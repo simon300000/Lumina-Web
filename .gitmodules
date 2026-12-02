@@ -27,3 +27,9 @@
 	path = third_party/opencv4
 	url = https://github.com/opencv/opencv.git
 	shallow = true
+[submodule "third_party/earcut.hpp"]
+	path = third_party/earcut.hpp
+	url = https://github.com/mapbox/earcut.hpp.git
+[submodule "third_party/expat"]
+	path = third_party/expat
+	url = https://github.com/libexpat/libexpat.git

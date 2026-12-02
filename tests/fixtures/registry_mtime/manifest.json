@@ -1,0 +1,11 @@
+{
+ "generator": "gen_registry_mtime.py",
+ "source": "Lumina-Layers ec3df716, run on files made by this script",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "mtime.json": {
+   "bytes": 23848,
+   "sha256": "6058a92eb7b829d017b28f714807c912adfc1a41593f23f0f2833cb3b2be1762"
+  }
+ }
+}

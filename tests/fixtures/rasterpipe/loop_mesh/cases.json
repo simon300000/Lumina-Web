@@ -1,0 +1,3053 @@
+{
+ "create": [
+  {
+   "args": [
+    4.0,
+    8.0,
+    2.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "9b41938dd91c4b45",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "38d26b8eb4e2737a",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    4.0,
+    8.0,
+    2.5,
+    1.6,
+    12.34,
+    -56.78,
+    30.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "dec18b0d00277fdf",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "dfcf7bb44b895af0",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    6.3,
+    11.7,
+    3.1,
+    0.08,
+    100.5,
+    3.25,
+    45.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "5e551cd2c7f48dc7",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "595eb34bae182660",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    6.3,
+    11.7,
+    3.1,
+    2.0,
+    -7.0,
+    9.0,
+    90.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "ce1c9f15d63339e8",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "431e70b27e728940",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    4.0,
+    8.0,
+    2.5,
+    1.0,
+    0.0,
+    0.0,
+    180.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "81354cf86bff0b12",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "a63c64a6670988fb",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    4.0,
+    8.0,
+    2.5,
+    1.0,
+    5.0,
+    5.0,
+    -135.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "94d3d7a0e4824151",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "909ef63cdfa3d897",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    4.0,
+    2.0,
+    2.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "43c2953a81d926f3",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "00898421bb8d51ec",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    20.0,
+    50.0,
+    15.0,
+    3.0,
+    1000.5,
+    -2000.25,
+    33.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "12c6c9470971b9bb",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "031a2a99666f0dd5",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    0.01,
+    0.02,
+    0.005,
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "19eb8bacbdf6dc86",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "bcc9c2f41524a4dc",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    4.0,
+    8.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "59ac68d843084440",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "d4184fc67587b20c",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    4.0,
+    8.0,
+    2.5,
+    -1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "949fcb384d4f9c46",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "2894b0bdd55a9d1b",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    4.0,
+    8.0,
+    2.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Height must be nonzero!"
+   }
+  },
+  {
+   "args": [
+    0.0,
+    8.0,
+    2.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "a8c3c5cbdcc95a47",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "0b7a6fef1b45aa26",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    -4.0,
+    8.0,
+    2.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "41569b8d56210772",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "c2518ecef3b67f5c",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  },
+  {
+   "args": [
+    4.0,
+    8.0,
+    -2.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "61af800467d163cd",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "7b0285ae6445c091",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   }
+  }
+ ],
+ "validate": {
+  "meshes": {
+   "loop": {
+    "vertices": {
+     "array": "7ad33659139e76d5",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "38d26b8eb4e2737a",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   },
+   "rotated": {
+    "vertices": {
+     "array": "62b1229ad837561c",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "f81e725d4655d71a",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "processed": true
+    }
+   },
+   "foot": {
+    "vertices": {
+     "array": "031bc40f707db40a",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "d15e82dcf576f614",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "shape": "box",
+     "extents": [
+      20.0,
+      20.4,
+      1.0
+     ]
+    }
+   },
+   "under": {
+    "vertices": {
+     "array": "6186ccb8905078b7",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "d15e82dcf576f614",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "shape": "box",
+     "extents": [
+      20.0,
+      20.4,
+      1.0
+     ]
+    }
+   },
+   "covered": {
+    "vertices": {
+     "array": "e9a4d7e1fab1322e",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "d15e82dcf576f614",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "shape": "box",
+     "extents": [
+      20.0,
+      40.0,
+      1.0
+     ]
+    }
+   },
+   "plug": {
+    "vertices": {
+     "array": "8b3894fa56c9e69e",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "d15e82dcf576f614",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "shape": "box",
+     "extents": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "full plug": {
+    "vertices": {
+     "array": "3d5cfc32b702286b",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "d15e82dcf576f614",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "shape": "box",
+     "extents": [
+      4.0,
+      4.0,
+      10.0
+     ]
+    }
+   },
+   "far": {
+    "vertices": {
+     "array": "817d366712eab2a2",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "d15e82dcf576f614",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "shape": "box",
+     "extents": [
+      20.0,
+      20.0,
+      1.0
+     ]
+    }
+   },
+   "backing": {
+    "vertices": {
+     "array": "031bc40f707db40a",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "d15e82dcf576f614",
+     "dtype": "<i8"
+    },
+    "metadata": {
+     "shape": "box",
+     "extents": [
+      20.0,
+      20.4,
+      1.0
+     ],
+     "lumina_print_role": "backing"
+    }
+   },
+   "empty": {
+    "vertices": {
+     "array": "89cb7ca6e30f90cc",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "0b7a6fef1b45aa26",
+     "dtype": "<i8"
+    },
+    "metadata": {}
+   },
+   "grid": {
+    "vertices": {
+     "array": "6384391b5180b977",
+     "dtype": "<f8"
+    },
+    "faces": {
+     "array": "0cdfb6dd3d399a34",
+     "dtype": "<i8"
+    },
+    "metadata": {}
+   }
+  },
+  "cases": [
+   {
+    "name": "joined",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Keychain_Loop",
+      "loop"
+     ],
+     [
+      "Body",
+      "foot"
+     ]
+    ]
+   },
+   {
+    "name": "joined",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Keychain_Loop",
+      "loop"
+     ],
+     [
+      "Body",
+      "foot"
+     ]
+    ]
+   },
+   {
+    "name": "joined, loop added first",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Keychain_Loop",
+      "loop"
+     ],
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Far",
+      "far"
+     ]
+    ]
+   },
+   {
+    "name": "joined, loop added first",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Keychain_Loop",
+      "loop"
+     ],
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Far",
+      "far"
+     ]
+    ]
+   },
+   {
+    "name": "rotated",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Keychain_Loop",
+      "rotated"
+     ]
+    ]
+   },
+   {
+    "name": "rotated",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Keychain_Loop",
+      "rotated"
+     ]
+    ]
+   },
+   {
+    "name": "detached",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Body",
+      "far"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "detached",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Body",
+      "far"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "no loop",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Body",
+      "foot"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "no loop",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Body",
+      "foot"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "only a loop",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "only a loop",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "below the loop",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Body",
+      "under"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "below the loop",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Body",
+      "under"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "hole covered",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Body",
+      "covered"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+    }
+   },
+   {
+    "name": "hole covered",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Body",
+      "covered"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+    }
+   },
+   {
+    "name": "hole partly covered",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Plug",
+      "plug"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ]
+   },
+   {
+    "name": "hole partly covered",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Plug",
+      "plug"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ]
+   },
+   {
+    "name": "hole filled",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Plug",
+      "full plug"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+    }
+   },
+   {
+    "name": "hole filled",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Plug",
+      "full plug"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+    }
+   },
+   {
+    "name": "backing only",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Backing",
+      "backing"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ]
+   },
+   {
+    "name": "backing only",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Backing",
+      "backing"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "empty mesh",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Empty",
+      "empty"
+     ],
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ]
+   },
+   {
+    "name": "empty mesh",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Empty",
+      "empty"
+     ],
+     [
+      "Body",
+      "foot"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ]
+   },
+   {
+    "name": "grid",
+    "separate_backing": false,
+    "nodes": [
+     [
+      "Grid",
+      "grid"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   },
+   {
+    "name": "grid",
+    "separate_backing": true,
+    "nodes": [
+     [
+      "Grid",
+      "grid"
+     ],
+     [
+      "Keychain_Loop",
+      "loop"
+     ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+    }
+   }
+  ]
+ },
+ "s08": [
+  {
+   "name": "carried colour",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1,
+    "color_rgba": [
+     1,
+     2,
+     3,
+     255
+    ],
+    "material_name": "Red"
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       1,
+       2,
+       3,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "color_rgba": [
+      1,
+      2,
+      3,
+      255
+     ],
+     "material_name": "Red"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "46f2b373165377d6",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "ee46191b187809ae",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "b9d582a4886f7964",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "carried colour, other name",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1,
+    "color_rgba": [
+     1,
+     2,
+     3,
+     255
+    ],
+    "material_name": "Blue"
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "material_name": "Red",
+     "color_source": "preview_int"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "46f2b373165377d6",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "ee46191b187809ae",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "2a54f8be4ca4024c",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "colour from preview colours",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "46f2b373165377d6",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "ee46191b187809ae",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "2a54f8be4ca4024c",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "colour by name",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 3
+   },
+   "preview_colors": [
+    [
+     "Yellow",
+     [
+      9,
+      8,
+      7
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      "Yellow",
+      [
+       9,
+       8,
+       7
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       9,
+       8,
+       7,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 3,
+     "material_name": "Yellow",
+     "color_rgba": [
+      9,
+      8,
+      7,
+      255
+     ],
+     "color_source": "preview_name"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "46f2b373165377d6",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "ee46191b187809ae",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Yellow"
+       },
+       "face_colors": {
+        "array": "b3451bcd4304636f",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "canonical colour",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 2
+   },
+   "preview_colors": [],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      "Keychain_Loop",
+      [
+       10,
+       41,
+       137,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 2,
+     "material_name": "Blue",
+     "color_rgba": [
+      10,
+      41,
+      137,
+      255
+     ],
+     "color_source": "canonical_name"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "46f2b373165377d6",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "ee46191b187809ae",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Blue"
+       },
+       "face_colors": {
+        "array": "27ef77c78b80573d",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "unresolved",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 7
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Loop material identity or preview color is unavailable"
+   },
+   "result": {
+    "loop_added": null,
+    "valid_slot_names": [
+     "White",
+     "Red"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 7
+    },
+    "geometry": [],
+    "nodes": []
+   }
+  },
+  {
+   "name": "no angle",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "c0e983fd490faa45",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "38d26b8eb4e2737a",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "2a54f8be4ca4024c",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "missing hole",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": false,
+    "valid_slot_names": [
+     "White",
+     "Red"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [],
+    "nodes": []
+   }
+  },
+  {
+   "name": "zero layers",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "total_layers": 0,
+   "result": {
+    "loop_added": false,
+    "valid_slot_names": [
+     "White",
+     "Red"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [],
+    "nodes": []
+   }
+  },
+  {
+   "name": "zero width",
+   "loop_info": {
+    "width_mm": 0.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 0.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "dd9e7118d3ba9936",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "0b7a6fef1b45aa26",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "70979ec057706ede",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "negative width",
+   "loop_info": {
+    "width_mm": -4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": -4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "3811a54c1b421834",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "2410ad811023204e",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "e109f53faa69fe1c",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "own layer height",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "layer_height_mm": 0.12,
+   "total_layers": 9,
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "98f393bace75ea07",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "ee46191b187809ae",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "2a54f8be4ca4024c",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "colour already set",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ],
+    [
+     "Keychain_Loop",
+     [
+      5,
+      5,
+      5,
+      5
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       5,
+       5,
+       5,
+       5
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "46f2b373165377d6",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "ee46191b187809ae",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "2a54f8be4ca4024c",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "failure keeps a set colour",
+   "loop_info": {
+    "width_mm": 0.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ],
+    [
+     "Keychain_Loop",
+     [
+      5,
+      5,
+      5,
+      5
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": true,
+    "valid_slot_names": [
+     "White",
+     "Red",
+     "Keychain_Loop"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ],
+     [
+      "Keychain_Loop",
+      [
+       5,
+       5,
+       5,
+       5
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 0.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1,
+     "material_name": "Red",
+     "color_rgba": [
+      220,
+      20,
+      60,
+      255
+     ],
+     "color_source": "preview_int"
+    },
+    "geometry": [
+     [
+      "Keychain_Loop",
+      {
+       "vertices": {
+        "array": "dd9e7118d3ba9936",
+        "dtype": "<f8"
+       },
+       "faces": {
+        "array": "0b7a6fef1b45aa26",
+        "dtype": "<i8"
+       },
+       "metadata": {
+        "processed": true,
+        "name": "Keychain_Loop",
+        "bambu_material_name": "Red"
+       },
+       "face_colors": {
+        "array": "70979ec057706ede",
+        "dtype": "|u1"
+       }
+      }
+     ]
+    ],
+    "nodes": [
+     "Keychain_Loop"
+    ]
+   }
+  },
+  {
+   "name": "no loop info",
+   "loop_info": null,
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "result": {
+    "loop_added": false,
+    "valid_slot_names": [
+     "White",
+     "Red"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ]
+    ],
+    "loop_info": null,
+    "geometry": [],
+    "nodes": []
+   }
+  },
+  {
+   "name": "loop not requested",
+   "loop_info": {
+    "width_mm": 4.0,
+    "length_mm": 8.0,
+    "hole_dia_mm": 2.5,
+    "attach_x_mm": 12.0,
+    "attach_y_mm": 30.0,
+    "angle_deg": 15.0,
+    "color_id": 1
+   },
+   "preview_colors": [
+    [
+     0,
+     [
+      255,
+      255,
+      255,
+      255
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      20,
+      60,
+      255
+     ]
+    ],
+    [
+     2,
+     [
+      0,
+      0,
+      255,
+      255
+     ]
+    ],
+    [
+     3,
+     [
+      250,
+      220,
+      0,
+      255
+     ]
+    ]
+   ],
+   "add_loop": false,
+   "result": {
+    "loop_added": false,
+    "valid_slot_names": [
+     "White",
+     "Red"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       250,
+       220,
+       0,
+       255
+      ]
+     ]
+    ],
+    "loop_info": {
+     "width_mm": 4.0,
+     "length_mm": 8.0,
+     "hole_dia_mm": 2.5,
+     "attach_x_mm": 12.0,
+     "attach_y_mm": 30.0,
+     "angle_deg": 15.0,
+     "color_id": 1
+    },
+    "geometry": [],
+    "nodes": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,6829 @@
+{
+ "geometries": {
+  "none": {
+   "geometry": null,
+   "normalized": null,
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "eccdeda396819b7b9a7e194b63a40a829c6b3305724ae6266d5915c617b7e1bb",
+     "array": "eccdeda396819b7b"
+    }
+   }
+  },
+  "empty": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": []
+   },
+   "normalized": null,
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "eccdeda396819b7b9a7e194b63a40a829c6b3305724ae6266d5915c617b7e1bb",
+     "array": "eccdeda396819b7b"
+    }
+   }
+  },
+  "empty_collection": {
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": []
+   },
+   "normalized": null,
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "eccdeda396819b7b9a7e194b63a40a829c6b3305724ae6266d5915c617b7e1bb",
+     "array": "eccdeda396819b7b"
+    }
+   }
+  },
+  "point": {
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.0,
+     3.0
+    ]
+   },
+   "normalized": null,
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "eccdeda396819b7b9a7e194b63a40a829c6b3305724ae6266d5915c617b7e1bb",
+     "array": "eccdeda396819b7b"
+    }
+   }
+  },
+  "line": {
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      9.0,
+      9.0
+     ]
+    ]
+   },
+   "normalized": null,
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "eccdeda396819b7b9a7e194b63a40a829c6b3305724ae6266d5915c617b7e1bb",
+     "array": "eccdeda396819b7b"
+    }
+   }
+  },
+  "multi": {
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        1.0,
+        1.0
+       ],
+       [
+        8.0,
+        1.0
+       ],
+       [
+        8.0,
+        8.0
+       ],
+       [
+        1.0,
+        8.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        10.0,
+        10.0
+       ],
+       [
+        20.0,
+        10.0
+       ],
+       [
+        20.0,
+        18.0
+       ],
+       [
+        10.0,
+        18.0
+       ],
+       [
+        10.0,
+        10.0
+       ]
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "f2a4c22c25f780f81dd53ad7b2ea8e359b3c066b406e392450bc5d23f0f9c427",
+     "array": "f2a4c22c25f780f8"
+    }
+   }
+  },
+  "overlapping_multi": {
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        1.0,
+        1.0
+       ],
+       [
+        12.0,
+        1.0
+       ],
+       [
+        12.0,
+        12.0
+       ],
+       [
+        1.0,
+        12.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        6.0,
+        6.0
+       ],
+       [
+        20.0,
+        6.0
+       ],
+       [
+        20.0,
+        18.0
+       ],
+       [
+        6.0,
+        18.0
+       ],
+       [
+        6.0,
+        6.0
+       ]
+      ]
+     ]
+    ]
+   },
+   "normalized": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "6e13cc88ca2921a48b3cb9f9e6cdb00dd7146474d3032b5684ef643d4f298b78",
+     "array": "6e13cc88ca2921a4"
+    }
+   }
+  },
+  "bowtie": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       22.0,
+       18.0
+      ],
+      [
+       22.0,
+       1.0
+      ],
+      [
+       1.0,
+       18.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "normalized": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "2cd0d7a806fb4ae73a58825f4efb77e9924fe6210eda4444aba24f2020059cd8",
+     "array": "2cd0d7a806fb4ae7"
+    }
+   }
+  },
+  "touching_hole": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       20.0,
+       1.0
+      ],
+      [
+       20.0,
+       18.0
+      ],
+      [
+       1.0,
+       18.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       10.0,
+       5.0
+      ],
+      [
+       5.0,
+       10.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    ]
+   },
+   "normalized": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "64235496384801db031f0951ebe4bb59e1aca1ec3bbc5214aaaa948b63f46a89",
+     "array": "64235496384801db"
+    }
+   }
+  },
+  "collection": {
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         1.0,
+         1.0
+        ],
+        [
+         12.0,
+         1.0
+        ],
+        [
+         12.0,
+         12.0
+        ],
+        [
+         1.0,
+         12.0
+        ],
+        [
+         1.0,
+         1.0
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        23.0,
+        19.0
+       ]
+      ]
+     },
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         6.0,
+         6.0
+        ],
+        [
+         20.0,
+         6.0
+        ],
+        [
+         20.0,
+         18.0
+        ],
+        [
+         6.0,
+         18.0
+        ],
+        [
+         6.0,
+         6.0
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "Point",
+      "coordinates": [
+       22.0,
+       2.0
+      ]
+     },
+     {
+      "type": "MultiPolygon",
+      "coordinates": [
+       [
+        [
+         [
+          14.0,
+          1.0
+         ],
+         [
+          18.0,
+          1.0
+         ],
+         [
+          18.0,
+          4.0
+         ],
+         [
+          14.0,
+          4.0
+         ],
+         [
+          14.0,
+          1.0
+         ]
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "9552508ae98713c1659d4ebaca38d31d25014b35f88dfe27d8e53e305e815173",
+     "array": "9552508ae98713c1"
+    }
+   }
+  },
+  "collection_lines": {
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        1.0,
+        1.0
+       ],
+       [
+        5.0,
+        5.0
+       ]
+      ]
+     }
+    ]
+   },
+   "normalized": null,
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "eccdeda396819b7b9a7e194b63a40a829c6b3305724ae6266d5915c617b7e1bb",
+     "array": "eccdeda396819b7b"
+    }
+   }
+  },
+  "nested": {
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "GeometryCollection",
+      "geometries": [
+       {
+        "type": "Polygon",
+        "coordinates": [
+         [
+          [
+           1.0,
+           1.0
+          ],
+          [
+           12.0,
+           1.0
+          ],
+          [
+           12.0,
+           12.0
+          ],
+          [
+           1.0,
+           12.0
+          ],
+          [
+           1.0,
+           1.0
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "normalized": null,
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "eccdeda396819b7b9a7e194b63a40a829c6b3305724ae6266d5915c617b7e1bb",
+     "array": "eccdeda396819b7b"
+    }
+   }
+  },
+  "center_edges": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       2.5,
+       2.5
+      ],
+      [
+       18.5,
+       2.5
+      ],
+      [
+       10.5,
+       17.5
+      ],
+      [
+       2.5,
+       2.5
+      ]
+     ]
+    ]
+   },
+   "normalized": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "6cb650ea94d7dc7bca381914ca3b9b4c89e48f7e24d85c8f93d4385083395899",
+     "array": "6cb650ea94d7dc7b"
+    }
+   }
+  },
+  "random_0": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.8918918918918919,
+       22.16216216216216
+      ],
+      [
+       1.8918918918918919,
+       18.37837837837838
+      ],
+      [
+       12.972972972972972,
+       19.45945945945946
+      ],
+      [
+       2.972972972972973,
+       11.08108108108108
+      ],
+      [
+       7.5675675675675675,
+       3.243243243243243
+      ],
+      [
+       3.243243243243243,
+       -1.3513513513513513
+      ],
+      [
+       27.567567567567565,
+       0.5405405405405405
+      ],
+      [
+       9.72972972972973,
+       11.621621621621621
+      ],
+      [
+       -1.8918918918918919,
+       22.16216216216216
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "0c5fa94a9e68a2d3d2c411fbd872959f5602d4f9e63374060d84716655c177bc",
+     "array": "0c5fa94a9e68a2d3"
+    }
+   }
+  },
+  "random_1": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       25.0,
+       6.25
+      ],
+      [
+       22.75,
+       12.25
+      ],
+      [
+       2.25,
+       17.75
+      ],
+      [
+       -2.0,
+       5.0
+      ],
+      [
+       0.75,
+       16.25
+      ],
+      [
+       21.0,
+       0.5
+      ],
+      [
+       10.75,
+       0.0
+      ],
+      [
+       26.5,
+       11.75
+      ],
+      [
+       25.0,
+       6.25
+      ]
+     ]
+    ]
+   },
+   "normalized": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "9da97409620836f49bf37c95d0fa887991ac1f552ff54458dc7dfcf2e378d26a",
+     "array": "9da97409620836f4"
+    }
+   }
+  },
+  "random_2": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       26.216216216216214,
+       19.18918918918919
+      ],
+      [
+       15.945945945945946,
+       0.8108108108108107
+      ],
+      [
+       16.216216216216214,
+       0.2702702702702702
+      ],
+      [
+       8.648648648648647,
+       15.945945945945946
+      ],
+      [
+       14.324324324324323,
+       18.10810810810811
+      ],
+      [
+       1.6216216216216215,
+       18.91891891891892
+      ],
+      [
+       -2.162162162162162,
+       7.837837837837838
+      ],
+      [
+       1.3513513513513513,
+       22.43243243243243
+      ],
+      [
+       18.37837837837838,
+       4.864864864864865
+      ],
+      [
+       26.216216216216214,
+       19.18918918918919
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "753a29f0cc60caef5069c8ec47c461c0f11d4ae28343d4c570c4744da66dbca0",
+     "array": "753a29f0cc60caef"
+    }
+   }
+  },
+  "random_3": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.75,
+       12.25
+      ],
+      [
+       24.0,
+       21.25
+      ],
+      [
+       4.5,
+       -2.75
+      ],
+      [
+       22.0,
+       9.0
+      ],
+      [
+       6.25,
+       6.0
+      ],
+      [
+       2.5,
+       21.75
+      ],
+      [
+       15.0,
+       9.75
+      ],
+      [
+       12.75,
+       15.5
+      ],
+      [
+       2.75,
+       10.5
+      ],
+      [
+       24.25,
+       10.25
+      ],
+      [
+       17.75,
+       12.25
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "40f8966372cc329d9896e011dcf99f4143f25cce367848de30c708fb6316e7e1",
+     "array": "40f8966372cc329d"
+    }
+   }
+  },
+  "random_4": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.027027027027025,
+       10.54054054054054
+      ],
+      [
+       4.0540540540540535,
+       8.91891891891892
+      ],
+      [
+       -2.7027027027027026,
+       3.513513513513513
+      ],
+      [
+       0.0,
+       5.135135135135135
+      ],
+      [
+       -1.8918918918918919,
+       12.432432432432432
+      ],
+      [
+       20.81081081081081,
+       24.054054054054053
+      ],
+      [
+       11.891891891891891,
+       19.45945945945946
+      ],
+      [
+       24.324324324324323,
+       -0.8108108108108107
+      ],
+      [
+       25.945945945945944,
+       4.324324324324324
+      ],
+      [
+       27.027027027027025,
+       11.891891891891891
+      ],
+      [
+       26.756756756756754,
+       8.108108108108107
+      ],
+      [
+       17.027027027027025,
+       10.54054054054054
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "19cdf6332cc7cbe04baa617c96ed4deafb70b2f07f1b0b71cd36251562fb9ea3",
+     "array": "19cdf6332cc7cbe0"
+    }
+   }
+  },
+  "random_5": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       19.5,
+       3.5
+      ],
+      [
+       -2.5,
+       7.25
+      ],
+      [
+       0.75,
+       1.25
+      ],
+      [
+       15.25,
+       12.75
+      ],
+      [
+       6.5,
+       22.75
+      ],
+      [
+       23.75,
+       20.5
+      ],
+      [
+       17.5,
+       0.0
+      ],
+      [
+       11.25,
+       1.75
+      ],
+      [
+       19.5,
+       3.5
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "4684b2223eded4663efdfcaf0009f9a0b757d132439152b53c7bd46f13a4bcf4",
+     "array": "4684b2223eded466"
+    }
+   }
+  },
+  "random_6": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.8108108108108107,
+       9.45945945945946
+      ],
+      [
+       20.81081081081081,
+       -2.7027027027027026
+      ],
+      [
+       5.135135135135135,
+       4.0540540540540535
+      ],
+      [
+       3.7837837837837838,
+       24.594594594594593
+      ],
+      [
+       8.108108108108107,
+       23.243243243243242
+      ],
+      [
+       5.135135135135135,
+       19.72972972972973
+      ],
+      [
+       25.405405405405403,
+       14.054054054054053
+      ],
+      [
+       11.891891891891891,
+       8.108108108108107
+      ],
+      [
+       -0.8108108108108107,
+       9.45945945945946
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "eedee85f4534556869317911bf9fae9400c8d7a9941feef0e9c70ce7b97f9e9b",
+     "array": "eedee85f45345568"
+    }
+   }
+  },
+  "random_7": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.5,
+       11.75
+      ],
+      [
+       6.5,
+       18.5
+      ],
+      [
+       7.25,
+       10.0
+      ],
+      [
+       20.5,
+       7.5
+      ],
+      [
+       2.75,
+       -2.5
+      ],
+      [
+       11.25,
+       1.75
+      ],
+      [
+       2.0,
+       5.75
+      ],
+      [
+       -1.5,
+       11.75
+      ]
+     ]
+    ]
+   },
+   "normalized": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "6a13c53b185a0d0fcb12907cf94c76c8d13720aacb2c486eb6e2db6bb653bd15",
+     "array": "6a13c53b185a0d0f"
+    }
+   }
+  },
+  "random_8": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.027027027027025,
+       22.7027027027027
+      ],
+      [
+       24.864864864864863,
+       -0.5405405405405405
+      ],
+      [
+       11.891891891891891,
+       21.62162162162162
+      ],
+      [
+       27.567567567567565,
+       10.54054054054054
+      ],
+      [
+       7.837837837837838,
+       16.756756756756754
+      ],
+      [
+       21.35135135135135,
+       -1.6216216216216215
+      ],
+      [
+       9.18918918918919,
+       18.10810810810811
+      ],
+      [
+       6.216216216216216,
+       16.756756756756754
+      ],
+      [
+       3.7837837837837838,
+       0.2702702702702702
+      ],
+      [
+       17.027027027027025,
+       22.7027027027027
+      ]
+     ]
+    ]
+   },
+   "normalized": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "de42ae5ec15122caa5da70634aa4c77065e20117a30240744769614c13da295e",
+     "array": "de42ae5ec15122ca"
+    }
+   }
+  },
+  "random_9": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       6.25,
+       7.5
+      ],
+      [
+       15.25,
+       2.25
+      ],
+      [
+       24.0,
+       5.0
+      ],
+      [
+       6.25,
+       7.5
+      ]
+     ]
+    ]
+   },
+   "normalized": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "de0529afadf76dd2a1948016d4102d3ebfa62d6b847239cfb01556188684329c",
+     "array": "de0529afadf76dd2"
+    }
+   }
+  },
+  "random_10": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       19.72972972972973,
+       -2.162162162162162
+      ],
+      [
+       1.6216216216216215,
+       11.35135135135135
+      ],
+      [
+       18.64864864864865,
+       0.5405405405405405
+      ],
+      [
+       24.054054054054053,
+       20.0
+      ],
+      [
+       17.56756756756757,
+       4.0540540540540535
+      ],
+      [
+       15.675675675675675,
+       11.621621621621621
+      ],
+      [
+       8.108108108108107,
+       17.297297297297295
+      ],
+      [
+       26.486486486486484,
+       22.7027027027027
+      ],
+      [
+       20.81081081081081,
+       17.297297297297295
+      ],
+      [
+       -3.243243243243243,
+       -1.081081081081081
+      ],
+      [
+       19.72972972972973,
+       -2.162162162162162
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "8e8f69960d8d3124ef6f8b6740d0660ad1e84fb219a1a20aab5fe7aa76ada0c8",
+     "array": "8e8f69960d8d3124"
+    }
+   }
+  },
+  "random_11": {
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       3.75,
+       10.75
+      ],
+      [
+       13.0,
+       14.0
+      ],
+      [
+       10.5,
+       -1.5
+      ],
+      [
+       1.5,
+       4.0
+      ],
+      [
+       17.75,
+       2.0
+      ],
+      [
+       0.0,
+       5.75
+      ],
+      [
+       10.5,
+       2.5
+      ],
+      [
+       5.5,
+       14.5
+      ],
+      [
+       20.0,
+       -0.75
+      ],
+      [
+       3.75,
+       10.75
+      ]
+     ]
+    ]
+   },
+   "normalized": "MultiPolygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "ec8dd3de8ebe237bacfcadc4bb8cc34ea913b92f80761e712299a74815339b2f",
+     "array": "ec8dd3de8ebe237b"
+    }
+   }
+  }
+ },
+ "volume": {
+  "dtype": "int8",
+  "shape": [
+   5,
+   20,
+   24
+  ],
+  "sha256": "25ac50a573e7d98817df88009ad80dd0722435ea79e8d8a0f5b3a1c797f1b8f6",
+  "array": "25ac50a573e7d988"
+ },
+ "meshes": [
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": true,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      615,
+      3
+     ],
+     "sha256": "01b29c95aa54c59c07ba65d34c0179f744c10e490205044ec00facb9800a59c2"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1178,
+      3
+     ],
+     "sha256": "a44829348d257ec9426a07d455366c3004e29612ea57e6eb0403af03d9897be3"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 266,
+      "component_count": 20,
+      "exposed_unit_face_count": 848,
+      "merged_patch_count": 463,
+      "component_chunk_count": 6,
+      "peak_component_patch_count": 220,
+      "vertex_count": 615,
+      "face_count": 1178,
+      "lattice_float32_bytes": 21516,
+      "materialized_bytes": 43032,
+      "source_contact_edge_pair_count": 52,
+      "source_contact_point_pair_count": 40,
+      "source_contact_normalized_edge_count": 1
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 463,
+      "lattice_patch_count": 463,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      20,
+      4
+     ],
+     "sha256": "1458cbfb3413460de76522537c505d01d26c936381464be032e1a1b198419e0c",
+     "array": "1458cbfb3413460d"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": true,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      444,
+      3
+     ],
+     "sha256": "b47aa6eb4fa7d3a2050b105667dde191e0921ce05c6646eff0ae8ad0fdc96b48"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      684,
+      3
+     ],
+     "sha256": "aac0d98ca2147f99bd50e8c30d18b5a80f3966ab5184195ea1b8108ce904dfc7"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 154,
+      "component_count": 51,
+      "exposed_unit_face_count": 692,
+      "merged_patch_count": 331,
+      "component_chunk_count": 5,
+      "peak_component_patch_count": 19,
+      "vertex_count": 444,
+      "face_count": 684,
+      "lattice_float32_bytes": 13536,
+      "materialized_bytes": 27072,
+      "source_contact_edge_pair_count": 67,
+      "source_contact_point_pair_count": 64,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 331,
+      "lattice_patch_count": 331,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      51,
+      4
+     ],
+     "sha256": "7f9793d48ff4bf288eb7d66c701055b60ec1004c635bb4274e0fa3bc698170de",
+     "array": "7f9793d48ff4bf28"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": true,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": false,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      28,
+      3
+     ],
+     "sha256": "6aa751841b2f3004d18796bceef52a05827be033c4f656118a3407ab9c9a2819",
+     "array": "6aa751841b2f3004"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      48,
+      3
+     ],
+     "sha256": "a76ce752ca99f3a65c12812399220286292fc2e9cc301ac2e7186d8fe1795097",
+     "array": "a76ce752ca99f3a6"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 515,
+      "component_count": 2,
+      "exposed_unit_face_count": 518,
+      "merged_patch_count": 20,
+      "component_chunk_count": 2,
+      "peak_component_patch_count": 14,
+      "vertex_count": 28,
+      "face_count": 48,
+      "lattice_float32_bytes": 912,
+      "materialized_bytes": 1824,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 20,
+      "lattice_patch_count": 20,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      2,
+      4
+     ],
+     "sha256": "7d4e94cae5c71a27fdba0d97d2e4c3abcbd90b1e55f6fbb2ddb0987b2a653fac",
+     "array": "7d4e94cae5c71a27"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": false,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      198,
+      3
+     ],
+     "sha256": "3c669987f6a40f846ac6d8c3f3bd1f9f84142c2fc0ffa16e130fdced1d2d5af5",
+     "array": "3c669987f6a40f84"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      396,
+      3
+     ],
+     "sha256": "981b2c5407d47491514fef41950b9799755e11ce5e80f15bbf09a45a7fb8faff"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 779,
+      "component_count": 2,
+      "exposed_unit_face_count": 888,
+      "merged_patch_count": 143,
+      "component_chunk_count": 2,
+      "peak_component_patch_count": 109,
+      "vertex_count": 198,
+      "face_count": 396,
+      "lattice_float32_bytes": 7128,
+      "materialized_bytes": 14256,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 143,
+      "lattice_patch_count": 143,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      2,
+      4
+     ],
+     "sha256": "203459038c18f5214d058f189da38d17f6c8b74c271695636d1667816d8ae5ed",
+     "array": "203459038c18f521"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": false,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": true,
+   "override": false,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      28,
+      3
+     ],
+     "sha256": "6aa751841b2f3004d18796bceef52a05827be033c4f656118a3407ab9c9a2819",
+     "array": "6aa751841b2f3004"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      48,
+      3
+     ],
+     "sha256": "a76ce752ca99f3a65c12812399220286292fc2e9cc301ac2e7186d8fe1795097",
+     "array": "a76ce752ca99f3a6"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 515,
+      "component_count": 2,
+      "exposed_unit_face_count": 518,
+      "merged_patch_count": 20,
+      "component_chunk_count": 2,
+      "peak_component_patch_count": 14,
+      "vertex_count": 28,
+      "face_count": 48,
+      "lattice_float32_bytes": 912,
+      "materialized_bytes": 1824,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 20,
+      "lattice_patch_count": 20,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      2,
+      4
+     ],
+     "sha256": "7d4e94cae5c71a27fdba0d97d2e4c3abcbd90b1e55f6fbb2ddb0987b2a653fac",
+     "array": "7d4e94cae5c71a27"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": true,
+   "override": false,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      198,
+      3
+     ],
+     "sha256": "3c669987f6a40f846ac6d8c3f3bd1f9f84142c2fc0ffa16e130fdced1d2d5af5",
+     "array": "3c669987f6a40f84"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      396,
+      3
+     ],
+     "sha256": "981b2c5407d47491514fef41950b9799755e11ce5e80f15bbf09a45a7fb8faff"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 779,
+      "component_count": 2,
+      "exposed_unit_face_count": 888,
+      "merged_patch_count": 143,
+      "component_chunk_count": 2,
+      "peak_component_patch_count": 109,
+      "vertex_count": 198,
+      "face_count": 396,
+      "lattice_float32_bytes": 7128,
+      "materialized_bytes": 14256,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 143,
+      "lattice_patch_count": 143,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      2,
+      4
+     ],
+     "sha256": "203459038c18f5214d058f189da38d17f6c8b74c271695636d1667816d8ae5ed",
+     "array": "203459038c18f521"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": true,
+   "override": false,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": false,
+   "override": true,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      615,
+      3
+     ],
+     "sha256": "01b29c95aa54c59c07ba65d34c0179f744c10e490205044ec00facb9800a59c2"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1178,
+      3
+     ],
+     "sha256": "a44829348d257ec9426a07d455366c3004e29612ea57e6eb0403af03d9897be3"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 266,
+      "component_count": 20,
+      "exposed_unit_face_count": 848,
+      "merged_patch_count": 463,
+      "component_chunk_count": 6,
+      "peak_component_patch_count": 220,
+      "vertex_count": 615,
+      "face_count": 1178,
+      "lattice_float32_bytes": 21516,
+      "materialized_bytes": 43032,
+      "source_contact_edge_pair_count": 52,
+      "source_contact_point_pair_count": 40,
+      "source_contact_normalized_edge_count": 1
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 463,
+      "lattice_patch_count": 463,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      20,
+      4
+     ],
+     "sha256": "1458cbfb3413460de76522537c505d01d26c936381464be032e1a1b198419e0c",
+     "array": "1458cbfb3413460d"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": false,
+   "override": true,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      444,
+      3
+     ],
+     "sha256": "b47aa6eb4fa7d3a2050b105667dde191e0921ce05c6646eff0ae8ad0fdc96b48"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      684,
+      3
+     ],
+     "sha256": "aac0d98ca2147f99bd50e8c30d18b5a80f3966ab5184195ea1b8108ce904dfc7"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 154,
+      "component_count": 51,
+      "exposed_unit_face_count": 692,
+      "merged_patch_count": 331,
+      "component_chunk_count": 5,
+      "peak_component_patch_count": 19,
+      "vertex_count": 444,
+      "face_count": 684,
+      "lattice_float32_bytes": 13536,
+      "materialized_bytes": 27072,
+      "source_contact_edge_pair_count": 67,
+      "source_contact_point_pair_count": 64,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 331,
+      "lattice_patch_count": 331,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      51,
+      4
+     ],
+     "sha256": "7f9793d48ff4bf288eb7d66c701055b60ec1004c635bb4274e0fa3bc698170de",
+     "array": "7f9793d48ff4bf28"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": null,
+   "call": "multi",
+   "shape": null,
+   "disable": false,
+   "override": true,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      506,
+      3
+     ],
+     "sha256": "27a2b7f19d8d38593d2f508ff999fb19f941ef0fcfcf0452092b08debcab24a0"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      988,
+      3
+     ],
+     "sha256": "b33d9f83514b7e1333de6e6790b205262085b7bfda81dd4572c44d7d9edcba6e"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 199,
+      "component_count": 13,
+      "exposed_unit_face_count": 612,
+      "merged_patch_count": 323,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 238,
+      "vertex_count": 506,
+      "face_count": 988,
+      "lattice_float32_bytes": 17928,
+      "materialized_bytes": 35856,
+      "source_contact_edge_pair_count": 36,
+      "source_contact_point_pair_count": 29,
+      "source_contact_normalized_edge_count": 40
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 323,
+      "lattice_patch_count": 323,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      13,
+      4
+     ],
+     "sha256": "1e4164ca3cd32a2e2d60d570eb9c3fcce154d6ade7ca4dce4b3df216e2ebe71b",
+     "array": "1e4164ca3cd32a2e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      231,
+      3
+     ],
+     "sha256": "ed44780a36fc0f22297168ba25b8b0ecf8722b2b6adcfcdfe9f8b95d36aaacba"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      358,
+      3
+     ],
+     "sha256": "939d580dc667a82f851b051c0cff59129ce97756121a39cf5fb1b8ead3aae574"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 91,
+      "component_count": 26,
+      "exposed_unit_face_count": 384,
+      "merged_patch_count": 171,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 17,
+      "vertex_count": 231,
+      "face_count": 358,
+      "lattice_float32_bytes": 7068,
+      "materialized_bytes": 14136,
+      "source_contact_edge_pair_count": 33,
+      "source_contact_point_pair_count": 31,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 171,
+      "lattice_patch_count": 171,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      26,
+      4
+     ],
+     "sha256": "6364e6645d2cae3de891bbaa6ddb482abb393b392798d23223a5a30c38bd9f50",
+     "array": "6364e6645d2cae3d"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      101,
+      3
+     ],
+     "sha256": "53290639a2a0b5602c0b8d9e4b54040f50ebb1146605f73623061a06e69b1d41",
+     "array": "53290639a2a0b560"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      198,
+      3
+     ],
+     "sha256": "25a14e1e12e17c513b3ea8238ecc449ae0b7eb36c3b47b9c364ff305e263200b",
+     "array": "25a14e1e12e17c51"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 356,
+      "component_count": 1,
+      "exposed_unit_face_count": 410,
+      "merged_patch_count": 75,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 75,
+      "vertex_count": 101,
+      "face_count": 198,
+      "lattice_float32_bytes": 3588,
+      "materialized_bytes": 7176,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 75,
+      "lattice_patch_count": 75,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9f86cac6ac8cae643f34e4b8a1e77e1c469f4c46be41e4388a7500a1f6f061fb",
+     "array": "9f86cac6ac8cae64"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      203,
+      3
+     ],
+     "sha256": "8f5f8b5a4257425907ad2634428fe8855dad2393494438055324bf2d5ad39f0f"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      410,
+      3
+     ],
+     "sha256": "f0b799cbf236443a5c489fd1353e5d1610030608dded14757251dd52f5a97279"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 496,
+      "component_count": 1,
+      "exposed_unit_face_count": 740,
+      "merged_patch_count": 148,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 148,
+      "vertex_count": 203,
+      "face_count": 410,
+      "lattice_float32_bytes": 7356,
+      "materialized_bytes": 14712,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 148,
+      "lattice_patch_count": 148,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "8476640e7ca15c9e0687a8795e5c0443d81073b932c556919fdaea8a3aa9acd4",
+     "array": "8476640e7ca15c9e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      101,
+      3
+     ],
+     "sha256": "53290639a2a0b5602c0b8d9e4b54040f50ebb1146605f73623061a06e69b1d41",
+     "array": "53290639a2a0b560"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      198,
+      3
+     ],
+     "sha256": "25a14e1e12e17c513b3ea8238ecc449ae0b7eb36c3b47b9c364ff305e263200b",
+     "array": "25a14e1e12e17c51"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 356,
+      "component_count": 1,
+      "exposed_unit_face_count": 410,
+      "merged_patch_count": 75,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 75,
+      "vertex_count": 101,
+      "face_count": 198,
+      "lattice_float32_bytes": 3588,
+      "materialized_bytes": 7176,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 75,
+      "lattice_patch_count": 75,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9f86cac6ac8cae643f34e4b8a1e77e1c469f4c46be41e4388a7500a1f6f061fb",
+     "array": "9f86cac6ac8cae64"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      203,
+      3
+     ],
+     "sha256": "8f5f8b5a4257425907ad2634428fe8855dad2393494438055324bf2d5ad39f0f"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      410,
+      3
+     ],
+     "sha256": "f0b799cbf236443a5c489fd1353e5d1610030608dded14757251dd52f5a97279"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 496,
+      "component_count": 1,
+      "exposed_unit_face_count": 740,
+      "merged_patch_count": 148,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 148,
+      "vertex_count": 203,
+      "face_count": 410,
+      "lattice_float32_bytes": 7356,
+      "materialized_bytes": 14712,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 148,
+      "lattice_patch_count": 148,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "8476640e7ca15c9e0687a8795e5c0443d81073b932c556919fdaea8a3aa9acd4",
+     "array": "8476640e7ca15c9e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      506,
+      3
+     ],
+     "sha256": "27a2b7f19d8d38593d2f508ff999fb19f941ef0fcfcf0452092b08debcab24a0"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      988,
+      3
+     ],
+     "sha256": "b33d9f83514b7e1333de6e6790b205262085b7bfda81dd4572c44d7d9edcba6e"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 199,
+      "component_count": 13,
+      "exposed_unit_face_count": 612,
+      "merged_patch_count": 323,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 238,
+      "vertex_count": 506,
+      "face_count": 988,
+      "lattice_float32_bytes": 17928,
+      "materialized_bytes": 35856,
+      "source_contact_edge_pair_count": 36,
+      "source_contact_point_pair_count": 29,
+      "source_contact_normalized_edge_count": 40
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 323,
+      "lattice_patch_count": 323,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      13,
+      4
+     ],
+     "sha256": "1e4164ca3cd32a2e2d60d570eb9c3fcce154d6ade7ca4dce4b3df216e2ebe71b",
+     "array": "1e4164ca3cd32a2e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      231,
+      3
+     ],
+     "sha256": "ed44780a36fc0f22297168ba25b8b0ecf8722b2b6adcfcdfe9f8b95d36aaacba"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      358,
+      3
+     ],
+     "sha256": "939d580dc667a82f851b051c0cff59129ce97756121a39cf5fb1b8ead3aae574"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 91,
+      "component_count": 26,
+      "exposed_unit_face_count": 384,
+      "merged_patch_count": 171,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 17,
+      "vertex_count": 231,
+      "face_count": 358,
+      "lattice_float32_bytes": 7068,
+      "materialized_bytes": 14136,
+      "source_contact_edge_pair_count": 33,
+      "source_contact_point_pair_count": 31,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 171,
+      "lattice_patch_count": 171,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      26,
+      4
+     ],
+     "sha256": "6364e6645d2cae3de891bbaa6ddb482abb393b392798d23223a5a30c38bd9f50",
+     "array": "6364e6645d2cae3d"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": true,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      506,
+      3
+     ],
+     "sha256": "27a2b7f19d8d38593d2f508ff999fb19f941ef0fcfcf0452092b08debcab24a0"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      988,
+      3
+     ],
+     "sha256": "b33d9f83514b7e1333de6e6790b205262085b7bfda81dd4572c44d7d9edcba6e"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 199,
+      "component_count": 13,
+      "exposed_unit_face_count": 612,
+      "merged_patch_count": 323,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 238,
+      "vertex_count": 506,
+      "face_count": 988,
+      "lattice_float32_bytes": 17928,
+      "materialized_bytes": 35856,
+      "source_contact_edge_pair_count": 36,
+      "source_contact_point_pair_count": 29,
+      "source_contact_normalized_edge_count": 40
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 323,
+      "lattice_patch_count": 323,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      13,
+      4
+     ],
+     "sha256": "1e4164ca3cd32a2e2d60d570eb9c3fcce154d6ade7ca4dce4b3df216e2ebe71b",
+     "array": "1e4164ca3cd32a2e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": true,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      231,
+      3
+     ],
+     "sha256": "ed44780a36fc0f22297168ba25b8b0ecf8722b2b6adcfcdfe9f8b95d36aaacba"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      358,
+      3
+     ],
+     "sha256": "939d580dc667a82f851b051c0cff59129ce97756121a39cf5fb1b8ead3aae574"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 91,
+      "component_count": 26,
+      "exposed_unit_face_count": 384,
+      "merged_patch_count": 171,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 17,
+      "vertex_count": 231,
+      "face_count": 358,
+      "lattice_float32_bytes": 7068,
+      "materialized_bytes": 14136,
+      "source_contact_edge_pair_count": 33,
+      "source_contact_point_pair_count": 31,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 171,
+      "lattice_patch_count": 171,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      26,
+      4
+     ],
+     "sha256": "6364e6645d2cae3de891bbaa6ddb482abb393b392798d23223a5a30c38bd9f50",
+     "array": "6364e6645d2cae3d"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": true,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": false,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      101,
+      3
+     ],
+     "sha256": "53290639a2a0b5602c0b8d9e4b54040f50ebb1146605f73623061a06e69b1d41",
+     "array": "53290639a2a0b560"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      198,
+      3
+     ],
+     "sha256": "25a14e1e12e17c513b3ea8238ecc449ae0b7eb36c3b47b9c364ff305e263200b",
+     "array": "25a14e1e12e17c51"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 356,
+      "component_count": 1,
+      "exposed_unit_face_count": 410,
+      "merged_patch_count": 75,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 75,
+      "vertex_count": 101,
+      "face_count": 198,
+      "lattice_float32_bytes": 3588,
+      "materialized_bytes": 7176,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 75,
+      "lattice_patch_count": 75,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9f86cac6ac8cae643f34e4b8a1e77e1c469f4c46be41e4388a7500a1f6f061fb",
+     "array": "9f86cac6ac8cae64"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": false,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      203,
+      3
+     ],
+     "sha256": "8f5f8b5a4257425907ad2634428fe8855dad2393494438055324bf2d5ad39f0f"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      410,
+      3
+     ],
+     "sha256": "f0b799cbf236443a5c489fd1353e5d1610030608dded14757251dd52f5a97279"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 496,
+      "component_count": 1,
+      "exposed_unit_face_count": 740,
+      "merged_patch_count": 148,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 148,
+      "vertex_count": 203,
+      "face_count": 410,
+      "lattice_float32_bytes": 7356,
+      "materialized_bytes": 14712,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 148,
+      "lattice_patch_count": 148,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "8476640e7ca15c9e0687a8795e5c0443d81073b932c556919fdaea8a3aa9acd4",
+     "array": "8476640e7ca15c9e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": false,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": true,
+   "override": false,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      101,
+      3
+     ],
+     "sha256": "53290639a2a0b5602c0b8d9e4b54040f50ebb1146605f73623061a06e69b1d41",
+     "array": "53290639a2a0b560"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      198,
+      3
+     ],
+     "sha256": "25a14e1e12e17c513b3ea8238ecc449ae0b7eb36c3b47b9c364ff305e263200b",
+     "array": "25a14e1e12e17c51"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 356,
+      "component_count": 1,
+      "exposed_unit_face_count": 410,
+      "merged_patch_count": 75,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 75,
+      "vertex_count": 101,
+      "face_count": 198,
+      "lattice_float32_bytes": 3588,
+      "materialized_bytes": 7176,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 75,
+      "lattice_patch_count": 75,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9f86cac6ac8cae643f34e4b8a1e77e1c469f4c46be41e4388a7500a1f6f061fb",
+     "array": "9f86cac6ac8cae64"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": true,
+   "override": false,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      203,
+      3
+     ],
+     "sha256": "8f5f8b5a4257425907ad2634428fe8855dad2393494438055324bf2d5ad39f0f"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      410,
+      3
+     ],
+     "sha256": "f0b799cbf236443a5c489fd1353e5d1610030608dded14757251dd52f5a97279"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 496,
+      "component_count": 1,
+      "exposed_unit_face_count": 740,
+      "merged_patch_count": 148,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 148,
+      "vertex_count": 203,
+      "face_count": 410,
+      "lattice_float32_bytes": 7356,
+      "materialized_bytes": 14712,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 148,
+      "lattice_patch_count": 148,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "8476640e7ca15c9e0687a8795e5c0443d81073b932c556919fdaea8a3aa9acd4",
+     "array": "8476640e7ca15c9e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": true,
+   "override": false,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": false,
+   "override": true,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      506,
+      3
+     ],
+     "sha256": "27a2b7f19d8d38593d2f508ff999fb19f941ef0fcfcf0452092b08debcab24a0"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      988,
+      3
+     ],
+     "sha256": "b33d9f83514b7e1333de6e6790b205262085b7bfda81dd4572c44d7d9edcba6e"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 199,
+      "component_count": 13,
+      "exposed_unit_face_count": 612,
+      "merged_patch_count": 323,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 238,
+      "vertex_count": 506,
+      "face_count": 988,
+      "lattice_float32_bytes": 17928,
+      "materialized_bytes": 35856,
+      "source_contact_edge_pair_count": 36,
+      "source_contact_point_pair_count": 29,
+      "source_contact_normalized_edge_count": 40
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 323,
+      "lattice_patch_count": 323,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      13,
+      4
+     ],
+     "sha256": "1e4164ca3cd32a2e2d60d570eb9c3fcce154d6ade7ca4dce4b3df216e2ebe71b",
+     "array": "1e4164ca3cd32a2e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": false,
+   "override": true,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      231,
+      3
+     ],
+     "sha256": "ed44780a36fc0f22297168ba25b8b0ecf8722b2b6adcfcdfe9f8b95d36aaacba"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      358,
+      3
+     ],
+     "sha256": "939d580dc667a82f851b051c0cff59129ce97756121a39cf5fb1b8ead3aae574"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 91,
+      "component_count": 26,
+      "exposed_unit_face_count": 384,
+      "merged_patch_count": 171,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 17,
+      "vertex_count": 231,
+      "face_count": 358,
+      "lattice_float32_bytes": 7068,
+      "materialized_bytes": 14136,
+      "source_contact_edge_pair_count": 33,
+      "source_contact_point_pair_count": 31,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 171,
+      "lattice_patch_count": 171,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      26,
+      4
+     ],
+     "sha256": "6364e6645d2cae3de891bbaa6ddb482abb393b392798d23223a5a30c38bd9f50",
+     "array": "6364e6645d2cae3d"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": null,
+   "disable": false,
+   "override": true,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": true,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      506,
+      3
+     ],
+     "sha256": "27a2b7f19d8d38593d2f508ff999fb19f941ef0fcfcf0452092b08debcab24a0"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      988,
+      3
+     ],
+     "sha256": "b33d9f83514b7e1333de6e6790b205262085b7bfda81dd4572c44d7d9edcba6e"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 199,
+      "component_count": 13,
+      "exposed_unit_face_count": 612,
+      "merged_patch_count": 323,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 238,
+      "vertex_count": 506,
+      "face_count": 988,
+      "lattice_float32_bytes": 17928,
+      "materialized_bytes": 35856,
+      "source_contact_edge_pair_count": 36,
+      "source_contact_point_pair_count": 29,
+      "source_contact_normalized_edge_count": 40
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 323,
+      "lattice_patch_count": 323,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      13,
+      4
+     ],
+     "sha256": "1e4164ca3cd32a2e2d60d570eb9c3fcce154d6ade7ca4dce4b3df216e2ebe71b",
+     "array": "1e4164ca3cd32a2e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": true,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      231,
+      3
+     ],
+     "sha256": "ed44780a36fc0f22297168ba25b8b0ecf8722b2b6adcfcdfe9f8b95d36aaacba"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      358,
+      3
+     ],
+     "sha256": "939d580dc667a82f851b051c0cff59129ce97756121a39cf5fb1b8ead3aae574"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 91,
+      "component_count": 26,
+      "exposed_unit_face_count": 384,
+      "merged_patch_count": 171,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 17,
+      "vertex_count": 231,
+      "face_count": 358,
+      "lattice_float32_bytes": 7068,
+      "materialized_bytes": 14136,
+      "source_contact_edge_pair_count": 33,
+      "source_contact_point_pair_count": 31,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 171,
+      "lattice_patch_count": 171,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      26,
+      4
+     ],
+     "sha256": "6364e6645d2cae3de891bbaa6ddb482abb393b392798d23223a5a30c38bd9f50",
+     "array": "6364e6645d2cae3d"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": true,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": false,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      101,
+      3
+     ],
+     "sha256": "53290639a2a0b5602c0b8d9e4b54040f50ebb1146605f73623061a06e69b1d41",
+     "array": "53290639a2a0b560"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      198,
+      3
+     ],
+     "sha256": "25a14e1e12e17c513b3ea8238ecc449ae0b7eb36c3b47b9c364ff305e263200b",
+     "array": "25a14e1e12e17c51"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 356,
+      "component_count": 1,
+      "exposed_unit_face_count": 410,
+      "merged_patch_count": 75,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 75,
+      "vertex_count": 101,
+      "face_count": 198,
+      "lattice_float32_bytes": 3588,
+      "materialized_bytes": 7176,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 75,
+      "lattice_patch_count": 75,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9f86cac6ac8cae643f34e4b8a1e77e1c469f4c46be41e4388a7500a1f6f061fb",
+     "array": "9f86cac6ac8cae64"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": false,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      203,
+      3
+     ],
+     "sha256": "8f5f8b5a4257425907ad2634428fe8855dad2393494438055324bf2d5ad39f0f"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      410,
+      3
+     ],
+     "sha256": "f0b799cbf236443a5c489fd1353e5d1610030608dded14757251dd52f5a97279"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 496,
+      "component_count": 1,
+      "exposed_unit_face_count": 740,
+      "merged_patch_count": 148,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 148,
+      "vertex_count": 203,
+      "face_count": 410,
+      "lattice_float32_bytes": 7356,
+      "materialized_bytes": 14712,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 148,
+      "lattice_patch_count": 148,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "8476640e7ca15c9e0687a8795e5c0443d81073b932c556919fdaea8a3aa9acd4",
+     "array": "8476640e7ca15c9e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": false,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": true,
+   "override": false,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      101,
+      3
+     ],
+     "sha256": "53290639a2a0b5602c0b8d9e4b54040f50ebb1146605f73623061a06e69b1d41",
+     "array": "53290639a2a0b560"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      198,
+      3
+     ],
+     "sha256": "25a14e1e12e17c513b3ea8238ecc449ae0b7eb36c3b47b9c364ff305e263200b",
+     "array": "25a14e1e12e17c51"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 356,
+      "component_count": 1,
+      "exposed_unit_face_count": 410,
+      "merged_patch_count": 75,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 75,
+      "vertex_count": 101,
+      "face_count": 198,
+      "lattice_float32_bytes": 3588,
+      "materialized_bytes": 7176,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 75,
+      "lattice_patch_count": 75,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9f86cac6ac8cae643f34e4b8a1e77e1c469f4c46be41e4388a7500a1f6f061fb",
+     "array": "9f86cac6ac8cae64"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": true,
+   "override": false,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      203,
+      3
+     ],
+     "sha256": "8f5f8b5a4257425907ad2634428fe8855dad2393494438055324bf2d5ad39f0f"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      410,
+      3
+     ],
+     "sha256": "f0b799cbf236443a5c489fd1353e5d1610030608dded14757251dd52f5a97279"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 496,
+      "component_count": 1,
+      "exposed_unit_face_count": 740,
+      "merged_patch_count": 148,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 148,
+      "vertex_count": 203,
+      "face_count": 410,
+      "lattice_float32_bytes": 7356,
+      "materialized_bytes": 14712,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 148,
+      "lattice_patch_count": 148,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "8476640e7ca15c9e0687a8795e5c0443d81073b932c556919fdaea8a3aa9acd4",
+     "array": "8476640e7ca15c9e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": true,
+   "override": false,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": false,
+   "override": true,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      506,
+      3
+     ],
+     "sha256": "27a2b7f19d8d38593d2f508ff999fb19f941ef0fcfcf0452092b08debcab24a0"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      988,
+      3
+     ],
+     "sha256": "b33d9f83514b7e1333de6e6790b205262085b7bfda81dd4572c44d7d9edcba6e"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 199,
+      "component_count": 13,
+      "exposed_unit_face_count": 612,
+      "merged_patch_count": 323,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 238,
+      "vertex_count": 506,
+      "face_count": 988,
+      "lattice_float32_bytes": 17928,
+      "materialized_bytes": 35856,
+      "source_contact_edge_pair_count": 36,
+      "source_contact_point_pair_count": 29,
+      "source_contact_normalized_edge_count": 40
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 323,
+      "lattice_patch_count": 323,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      13,
+      4
+     ],
+     "sha256": "1e4164ca3cd32a2e2d60d570eb9c3fcce154d6ade7ca4dce4b3df216e2ebe71b",
+     "array": "1e4164ca3cd32a2e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": false,
+   "override": true,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      231,
+      3
+     ],
+     "sha256": "ed44780a36fc0f22297168ba25b8b0ecf8722b2b6adcfcdfe9f8b95d36aaacba"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      358,
+      3
+     ],
+     "sha256": "939d580dc667a82f851b051c0cff59129ce97756121a39cf5fb1b8ead3aae574"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 91,
+      "component_count": 26,
+      "exposed_unit_face_count": 384,
+      "merged_patch_count": 171,
+      "component_chunk_count": 3,
+      "peak_component_patch_count": 17,
+      "vertex_count": 231,
+      "face_count": 358,
+      "lattice_float32_bytes": 7068,
+      "materialized_bytes": 14136,
+      "source_contact_edge_pair_count": 33,
+      "source_contact_point_pair_count": 31,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 171,
+      "lattice_patch_count": 171,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      26,
+      4
+     ],
+     "sha256": "6364e6645d2cae3de891bbaa6ddb482abb393b392798d23223a5a30c38bd9f50",
+     "array": "6364e6645d2cae3d"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": null,
+   "shape": [
+    7,
+    9
+   ],
+   "disable": false,
+   "override": true,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      1382,
+      3
+     ],
+     "sha256": "1f32bce2bbefa5ceeda8c5233053b05a4c082c9cb7f1e7b53ced04965924cc50"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      2728,
+      3
+     ],
+     "sha256": "4e743586a2d990f402c2018a4fbea7a5a0db489414a4d07a374fcbc1c1b9778a"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 549,
+      "component_count": 24,
+      "exposed_unit_face_count": 1670,
+      "merged_patch_count": 873,
+      "component_chunk_count": 6,
+      "peak_component_patch_count": 658,
+      "vertex_count": 1382,
+      "face_count": 2728,
+      "lattice_float32_bytes": 49320,
+      "materialized_bytes": 98640,
+      "source_contact_edge_pair_count": 82,
+      "source_contact_point_pair_count": 69,
+      "source_contact_normalized_edge_count": 114
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 873,
+      "lattice_patch_count": 873,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      24,
+      4
+     ],
+     "sha256": "77a5032ec209052e00805e63507e1c8665a0100a7455e994fe1542e7ba66f070",
+     "array": "77a5032ec209052e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      853,
+      3
+     ],
+     "sha256": "efa23aa77cd320cc6d1e6b401a4c15055efe07d9d3561058a79cc8b3bf97cb74"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1358,
+      3
+     ],
+     "sha256": "7830d30239e74453978529e59fade475b13212ba4643f897b0849fa9af765fab"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 342,
+      "component_count": 87,
+      "exposed_unit_face_count": 1414,
+      "merged_patch_count": 634,
+      "component_chunk_count": 13,
+      "peak_component_patch_count": 32,
+      "vertex_count": 853,
+      "face_count": 1358,
+      "lattice_float32_bytes": 26532,
+      "materialized_bytes": 53064,
+      "source_contact_edge_pair_count": 133,
+      "source_contact_point_pair_count": 137,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 634,
+      "lattice_patch_count": 634,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      87,
+      4
+     ],
+     "sha256": "5fb6232cc201bb3bc2fa7bbebe136fec6ba95dff9d95d5c0b0357b73031c492b",
+     "array": "5fb6232cc201bb3b"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      48,
+      3
+     ],
+     "sha256": "0f99cdae99dc53c0ed2ea750c67f709b69ad5a515ac006a395c0cf2df2c4eb47",
+     "array": "0f99cdae99dc53c0"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      88,
+      3
+     ],
+     "sha256": "ceb74f792444978d4041f0275859ee209b85414d9895b4f3bc3c6f396cb3da87",
+     "array": "ceb74f792444978d"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1058,
+      "component_count": 2,
+      "exposed_unit_face_count": 882,
+      "merged_patch_count": 34,
+      "component_chunk_count": 2,
+      "peak_component_patch_count": 28,
+      "vertex_count": 48,
+      "face_count": 88,
+      "lattice_float32_bytes": 1632,
+      "materialized_bytes": 3264,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 34,
+      "lattice_patch_count": 34,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      2,
+      4
+     ],
+     "sha256": "f585e6d1100843ffbefc6d09831b27b4bc443ce65dc23e7387bd438365da47f5",
+     "array": "f585e6d1100843ff"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      350,
+      3
+     ],
+     "sha256": "6256b75e106994457aa0c324907299213e931ae0f9ee54f9da5ca93e3af80474"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      704,
+      3
+     ],
+     "sha256": "e2aef0102f9925e999ab9c97f6f1dd031882f34873e9d7810ce90d8decb82a85"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1572,
+      "component_count": 2,
+      "exposed_unit_face_count": 1508,
+      "merged_patch_count": 238,
+      "component_chunk_count": 2,
+      "peak_component_patch_count": 213,
+      "vertex_count": 350,
+      "face_count": 704,
+      "lattice_float32_bytes": 12648,
+      "materialized_bytes": 25296,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 10
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 238,
+      "lattice_patch_count": 238,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      2,
+      4
+     ],
+     "sha256": "b42d44ccd7b74ec1cb81705cba90f5437d46556652544565f2290612c9729574",
+     "array": "b42d44ccd7b74ec1"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      48,
+      3
+     ],
+     "sha256": "0f99cdae99dc53c0ed2ea750c67f709b69ad5a515ac006a395c0cf2df2c4eb47",
+     "array": "0f99cdae99dc53c0"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      88,
+      3
+     ],
+     "sha256": "ceb74f792444978d4041f0275859ee209b85414d9895b4f3bc3c6f396cb3da87",
+     "array": "ceb74f792444978d"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1058,
+      "component_count": 2,
+      "exposed_unit_face_count": 882,
+      "merged_patch_count": 34,
+      "component_chunk_count": 2,
+      "peak_component_patch_count": 28,
+      "vertex_count": 48,
+      "face_count": 88,
+      "lattice_float32_bytes": 1632,
+      "materialized_bytes": 3264,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 34,
+      "lattice_patch_count": 34,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      2,
+      4
+     ],
+     "sha256": "f585e6d1100843ffbefc6d09831b27b4bc443ce65dc23e7387bd438365da47f5",
+     "array": "f585e6d1100843ff"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      350,
+      3
+     ],
+     "sha256": "6256b75e106994457aa0c324907299213e931ae0f9ee54f9da5ca93e3af80474"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      704,
+      3
+     ],
+     "sha256": "e2aef0102f9925e999ab9c97f6f1dd031882f34873e9d7810ce90d8decb82a85"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1572,
+      "component_count": 2,
+      "exposed_unit_face_count": 1508,
+      "merged_patch_count": 238,
+      "component_chunk_count": 2,
+      "peak_component_patch_count": 213,
+      "vertex_count": 350,
+      "face_count": 704,
+      "lattice_float32_bytes": 12648,
+      "materialized_bytes": 25296,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 10
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 238,
+      "lattice_patch_count": 238,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      2,
+      4
+     ],
+     "sha256": "b42d44ccd7b74ec1cb81705cba90f5437d46556652544565f2290612c9729574",
+     "array": "b42d44ccd7b74ec1"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      1382,
+      3
+     ],
+     "sha256": "1f32bce2bbefa5ceeda8c5233053b05a4c082c9cb7f1e7b53ced04965924cc50"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      2728,
+      3
+     ],
+     "sha256": "4e743586a2d990f402c2018a4fbea7a5a0db489414a4d07a374fcbc1c1b9778a"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 549,
+      "component_count": 24,
+      "exposed_unit_face_count": 1670,
+      "merged_patch_count": 873,
+      "component_chunk_count": 6,
+      "peak_component_patch_count": 658,
+      "vertex_count": 1382,
+      "face_count": 2728,
+      "lattice_float32_bytes": 49320,
+      "materialized_bytes": 98640,
+      "source_contact_edge_pair_count": 82,
+      "source_contact_point_pair_count": 69,
+      "source_contact_normalized_edge_count": 114
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 873,
+      "lattice_patch_count": 873,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      24,
+      4
+     ],
+     "sha256": "77a5032ec209052e00805e63507e1c8665a0100a7455e994fe1542e7ba66f070",
+     "array": "77a5032ec209052e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      853,
+      3
+     ],
+     "sha256": "efa23aa77cd320cc6d1e6b401a4c15055efe07d9d3561058a79cc8b3bf97cb74"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1358,
+      3
+     ],
+     "sha256": "7830d30239e74453978529e59fade475b13212ba4643f897b0849fa9af765fab"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 342,
+      "component_count": 87,
+      "exposed_unit_face_count": 1414,
+      "merged_patch_count": 634,
+      "component_chunk_count": 13,
+      "peak_component_patch_count": 32,
+      "vertex_count": 853,
+      "face_count": 1358,
+      "lattice_float32_bytes": 26532,
+      "materialized_bytes": 53064,
+      "source_contact_edge_pair_count": 133,
+      "source_contact_point_pair_count": 137,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 634,
+      "lattice_patch_count": 634,
+      "boundary_rasterized": true,
+      "boundary_enabled": true,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      87,
+      4
+     ],
+     "sha256": "5fb6232cc201bb3bc2fa7bbebe136fec6ba95dff9d95d5c0b0357b73031c492b",
+     "array": "5fb6232cc201bb3b"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "collection",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      2472,
+      3
+     ],
+     "sha256": "efc6b885d47b0c42630a1713e5ba955767ab28935d9ca5e672b8b57ffdadb1ea"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      4892,
+      3
+     ],
+     "sha256": "f5d7b4d2a7ba6a1634624fd18e497ed5e6f00e7cc2fb56043507696f8600d275"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 954,
+      "component_count": 44,
+      "exposed_unit_face_count": 2912,
+      "merged_patch_count": 1547,
+      "component_chunk_count": 8,
+      "peak_component_patch_count": 1232,
+      "vertex_count": 2472,
+      "face_count": 4892,
+      "lattice_float32_bytes": 88368,
+      "materialized_bytes": 176736,
+      "source_contact_edge_pair_count": 175,
+      "source_contact_point_pair_count": 157,
+      "source_contact_normalized_edge_count": 210
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1547,
+      "lattice_patch_count": 1547,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      44,
+      4
+     ],
+     "sha256": "93cdf5e22e00f89c263d9d9be2968f3a7318d67ec22bad80bf9b655f9857deab",
+     "array": "93cdf5e22e00f89c"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      1508,
+      3
+     ],
+     "sha256": "901d69f8713087aaa2225f985de74f42a92ed864c3b2e01ff250945b97620c95"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      2420,
+      3
+     ],
+     "sha256": "f4e7902c9d51dcef20fdae5f1ad59f8cae9d19882a8a63dd3eab73659f002f18"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 657,
+      "component_count": 149,
+      "exposed_unit_face_count": 2678,
+      "merged_patch_count": 1116,
+      "component_chunk_count": 28,
+      "peak_component_patch_count": 32,
+      "vertex_count": 1508,
+      "face_count": 2420,
+      "lattice_float32_bytes": 47136,
+      "materialized_bytes": 94272,
+      "source_contact_edge_pair_count": 252,
+      "source_contact_point_pair_count": 280,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1116,
+      "lattice_patch_count": 1116,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      149,
+      4
+     ],
+     "sha256": "730779b218aafcdad631d6b9730811565c330047d1b7a6f6962bc7cc5f4cb1fd",
+     "array": "730779b218aafcda"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      98,
+      3
+     ],
+     "sha256": "0e3055b959c5a929e05264a3128b8d28d57ecfed0bf3f2ba2ff7a47fa40091c5",
+     "array": "0e3055b959c5a929"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      192,
+      3
+     ],
+     "sha256": "faf232d80d2b54c5f134d31eaa9eb668c14e72277013b59b0a5183b2c82076eb",
+     "array": "faf232d80d2b54c5"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1905,
+      "component_count": 1,
+      "exposed_unit_face_count": 1356,
+      "merged_patch_count": 69,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 69,
+      "vertex_count": 98,
+      "face_count": 192,
+      "lattice_float32_bytes": 3480,
+      "materialized_bytes": 6960,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 1
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 69,
+      "lattice_patch_count": 69,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9ac2550d4c63968fbce8b5ad75ac9bab53f735925df6dac4e787967a3230ca80",
+     "array": "9ac2550d4c63968f"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      588,
+      3
+     ],
+     "sha256": "338476677ed93244cf7e412ddf71d9752beac266c048571eb503883222363ff3"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1192,
+      3
+     ],
+     "sha256": "66f3f99fc78d2eff10d4fe6a1d17e76127a9557bee374039459dc1be42244179"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 2806,
+      "component_count": 1,
+      "exposed_unit_face_count": 2396,
+      "merged_patch_count": 404,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 404,
+      "vertex_count": 588,
+      "face_count": 1192,
+      "lattice_float32_bytes": 21360,
+      "materialized_bytes": 42720,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 18
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 404,
+      "lattice_patch_count": 404,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "f52c55d93ca0c13e8b2a9eb81d1eaec8e28daf06ecc8c48aa01572e2a101f91d",
+     "array": "f52c55d93ca0c13e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      98,
+      3
+     ],
+     "sha256": "0e3055b959c5a929e05264a3128b8d28d57ecfed0bf3f2ba2ff7a47fa40091c5",
+     "array": "0e3055b959c5a929"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      192,
+      3
+     ],
+     "sha256": "faf232d80d2b54c5f134d31eaa9eb668c14e72277013b59b0a5183b2c82076eb",
+     "array": "faf232d80d2b54c5"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1905,
+      "component_count": 1,
+      "exposed_unit_face_count": 1356,
+      "merged_patch_count": 69,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 69,
+      "vertex_count": 98,
+      "face_count": 192,
+      "lattice_float32_bytes": 3480,
+      "materialized_bytes": 6960,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 1
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 69,
+      "lattice_patch_count": 69,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9ac2550d4c63968fbce8b5ad75ac9bab53f735925df6dac4e787967a3230ca80",
+     "array": "9ac2550d4c63968f"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      588,
+      3
+     ],
+     "sha256": "338476677ed93244cf7e412ddf71d9752beac266c048571eb503883222363ff3"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1192,
+      3
+     ],
+     "sha256": "66f3f99fc78d2eff10d4fe6a1d17e76127a9557bee374039459dc1be42244179"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 2806,
+      "component_count": 1,
+      "exposed_unit_face_count": 2396,
+      "merged_patch_count": 404,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 404,
+      "vertex_count": 588,
+      "face_count": 1192,
+      "lattice_float32_bytes": 21360,
+      "materialized_bytes": 42720,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 18
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 404,
+      "lattice_patch_count": 404,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "f52c55d93ca0c13e8b2a9eb81d1eaec8e28daf06ecc8c48aa01572e2a101f91d",
+     "array": "f52c55d93ca0c13e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      2472,
+      3
+     ],
+     "sha256": "efc6b885d47b0c42630a1713e5ba955767ab28935d9ca5e672b8b57ffdadb1ea"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      4892,
+      3
+     ],
+     "sha256": "f5d7b4d2a7ba6a1634624fd18e497ed5e6f00e7cc2fb56043507696f8600d275"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 954,
+      "component_count": 44,
+      "exposed_unit_face_count": 2912,
+      "merged_patch_count": 1547,
+      "component_chunk_count": 8,
+      "peak_component_patch_count": 1232,
+      "vertex_count": 2472,
+      "face_count": 4892,
+      "lattice_float32_bytes": 88368,
+      "materialized_bytes": 176736,
+      "source_contact_edge_pair_count": 175,
+      "source_contact_point_pair_count": 157,
+      "source_contact_normalized_edge_count": 210
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1547,
+      "lattice_patch_count": 1547,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      44,
+      4
+     ],
+     "sha256": "93cdf5e22e00f89c263d9d9be2968f3a7318d67ec22bad80bf9b655f9857deab",
+     "array": "93cdf5e22e00f89c"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      1508,
+      3
+     ],
+     "sha256": "901d69f8713087aaa2225f985de74f42a92ed864c3b2e01ff250945b97620c95"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      2420,
+      3
+     ],
+     "sha256": "f4e7902c9d51dcef20fdae5f1ad59f8cae9d19882a8a63dd3eab73659f002f18"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 657,
+      "component_count": 149,
+      "exposed_unit_face_count": 2678,
+      "merged_patch_count": 1116,
+      "component_chunk_count": 28,
+      "peak_component_patch_count": 32,
+      "vertex_count": 1508,
+      "face_count": 2420,
+      "lattice_float32_bytes": 47136,
+      "materialized_bytes": 94272,
+      "source_contact_edge_pair_count": 252,
+      "source_contact_point_pair_count": 280,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1116,
+      "lattice_patch_count": 1116,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      149,
+      4
+     ],
+     "sha256": "730779b218aafcdad631d6b9730811565c330047d1b7a6f6962bc7cc5f4cb1fd",
+     "array": "730779b218aafcda"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "point",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      2472,
+      3
+     ],
+     "sha256": "efc6b885d47b0c42630a1713e5ba955767ab28935d9ca5e672b8b57ffdadb1ea"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      4892,
+      3
+     ],
+     "sha256": "f5d7b4d2a7ba6a1634624fd18e497ed5e6f00e7cc2fb56043507696f8600d275"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 954,
+      "component_count": 44,
+      "exposed_unit_face_count": 2912,
+      "merged_patch_count": 1547,
+      "component_chunk_count": 8,
+      "peak_component_patch_count": 1232,
+      "vertex_count": 2472,
+      "face_count": 4892,
+      "lattice_float32_bytes": 88368,
+      "materialized_bytes": 176736,
+      "source_contact_edge_pair_count": 175,
+      "source_contact_point_pair_count": 157,
+      "source_contact_normalized_edge_count": 210
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1547,
+      "lattice_patch_count": 1547,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      44,
+      4
+     ],
+     "sha256": "93cdf5e22e00f89c263d9d9be2968f3a7318d67ec22bad80bf9b655f9857deab",
+     "array": "93cdf5e22e00f89c"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      1508,
+      3
+     ],
+     "sha256": "901d69f8713087aaa2225f985de74f42a92ed864c3b2e01ff250945b97620c95"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      2420,
+      3
+     ],
+     "sha256": "f4e7902c9d51dcef20fdae5f1ad59f8cae9d19882a8a63dd3eab73659f002f18"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 657,
+      "component_count": 149,
+      "exposed_unit_face_count": 2678,
+      "merged_patch_count": 1116,
+      "component_chunk_count": 28,
+      "peak_component_patch_count": 32,
+      "vertex_count": 1508,
+      "face_count": 2420,
+      "lattice_float32_bytes": 47136,
+      "materialized_bytes": 94272,
+      "source_contact_edge_pair_count": 252,
+      "source_contact_point_pair_count": 280,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1116,
+      "lattice_patch_count": 1116,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      149,
+      4
+     ],
+     "sha256": "730779b218aafcdad631d6b9730811565c330047d1b7a6f6962bc7cc5f4cb1fd",
+     "array": "730779b218aafcda"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      98,
+      3
+     ],
+     "sha256": "0e3055b959c5a929e05264a3128b8d28d57ecfed0bf3f2ba2ff7a47fa40091c5",
+     "array": "0e3055b959c5a929"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      192,
+      3
+     ],
+     "sha256": "faf232d80d2b54c5f134d31eaa9eb668c14e72277013b59b0a5183b2c82076eb",
+     "array": "faf232d80d2b54c5"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1905,
+      "component_count": 1,
+      "exposed_unit_face_count": 1356,
+      "merged_patch_count": 69,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 69,
+      "vertex_count": 98,
+      "face_count": 192,
+      "lattice_float32_bytes": 3480,
+      "materialized_bytes": 6960,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 1
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 69,
+      "lattice_patch_count": 69,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9ac2550d4c63968fbce8b5ad75ac9bab53f735925df6dac4e787967a3230ca80",
+     "array": "9ac2550d4c63968f"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      588,
+      3
+     ],
+     "sha256": "338476677ed93244cf7e412ddf71d9752beac266c048571eb503883222363ff3"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1192,
+      3
+     ],
+     "sha256": "66f3f99fc78d2eff10d4fe6a1d17e76127a9557bee374039459dc1be42244179"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 2806,
+      "component_count": 1,
+      "exposed_unit_face_count": 2396,
+      "merged_patch_count": 404,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 404,
+      "vertex_count": 588,
+      "face_count": 1192,
+      "lattice_float32_bytes": 21360,
+      "materialized_bytes": 42720,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 18
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 404,
+      "lattice_patch_count": 404,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "f52c55d93ca0c13e8b2a9eb81d1eaec8e28daf06ecc8c48aa01572e2a101f91d",
+     "array": "f52c55d93ca0c13e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      98,
+      3
+     ],
+     "sha256": "0e3055b959c5a929e05264a3128b8d28d57ecfed0bf3f2ba2ff7a47fa40091c5",
+     "array": "0e3055b959c5a929"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      192,
+      3
+     ],
+     "sha256": "faf232d80d2b54c5f134d31eaa9eb668c14e72277013b59b0a5183b2c82076eb",
+     "array": "faf232d80d2b54c5"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1905,
+      "component_count": 1,
+      "exposed_unit_face_count": 1356,
+      "merged_patch_count": 69,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 69,
+      "vertex_count": 98,
+      "face_count": 192,
+      "lattice_float32_bytes": 3480,
+      "materialized_bytes": 6960,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 1
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 69,
+      "lattice_patch_count": 69,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9ac2550d4c63968fbce8b5ad75ac9bab53f735925df6dac4e787967a3230ca80",
+     "array": "9ac2550d4c63968f"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      588,
+      3
+     ],
+     "sha256": "338476677ed93244cf7e412ddf71d9752beac266c048571eb503883222363ff3"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1192,
+      3
+     ],
+     "sha256": "66f3f99fc78d2eff10d4fe6a1d17e76127a9557bee374039459dc1be42244179"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 2806,
+      "component_count": 1,
+      "exposed_unit_face_count": 2396,
+      "merged_patch_count": 404,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 404,
+      "vertex_count": 588,
+      "face_count": 1192,
+      "lattice_float32_bytes": 21360,
+      "materialized_bytes": 42720,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 18
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 404,
+      "lattice_patch_count": 404,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "f52c55d93ca0c13e8b2a9eb81d1eaec8e28daf06ecc8c48aa01572e2a101f91d",
+     "array": "f52c55d93ca0c13e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      2472,
+      3
+     ],
+     "sha256": "efc6b885d47b0c42630a1713e5ba955767ab28935d9ca5e672b8b57ffdadb1ea"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      4892,
+      3
+     ],
+     "sha256": "f5d7b4d2a7ba6a1634624fd18e497ed5e6f00e7cc2fb56043507696f8600d275"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 954,
+      "component_count": 44,
+      "exposed_unit_face_count": 2912,
+      "merged_patch_count": 1547,
+      "component_chunk_count": 8,
+      "peak_component_patch_count": 1232,
+      "vertex_count": 2472,
+      "face_count": 4892,
+      "lattice_float32_bytes": 88368,
+      "materialized_bytes": 176736,
+      "source_contact_edge_pair_count": 175,
+      "source_contact_point_pair_count": 157,
+      "source_contact_normalized_edge_count": 210
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1547,
+      "lattice_patch_count": 1547,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      44,
+      4
+     ],
+     "sha256": "93cdf5e22e00f89c263d9d9be2968f3a7318d67ec22bad80bf9b655f9857deab",
+     "array": "93cdf5e22e00f89c"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      1508,
+      3
+     ],
+     "sha256": "901d69f8713087aaa2225f985de74f42a92ed864c3b2e01ff250945b97620c95"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      2420,
+      3
+     ],
+     "sha256": "f4e7902c9d51dcef20fdae5f1ad59f8cae9d19882a8a63dd3eab73659f002f18"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 657,
+      "component_count": 149,
+      "exposed_unit_face_count": 2678,
+      "merged_patch_count": 1116,
+      "component_chunk_count": 28,
+      "peak_component_patch_count": 32,
+      "vertex_count": 1508,
+      "face_count": 2420,
+      "lattice_float32_bytes": 47136,
+      "materialized_bytes": 94272,
+      "source_contact_edge_pair_count": 252,
+      "source_contact_point_pair_count": 280,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1116,
+      "lattice_patch_count": 1116,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      149,
+      4
+     ],
+     "sha256": "730779b218aafcdad631d6b9730811565c330047d1b7a6f6962bc7cc5f4cb1fd",
+     "array": "730779b218aafcda"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "bowtie",
+   "call": "empty",
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      2472,
+      3
+     ],
+     "sha256": "efc6b885d47b0c42630a1713e5ba955767ab28935d9ca5e672b8b57ffdadb1ea"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      4892,
+      3
+     ],
+     "sha256": "f5d7b4d2a7ba6a1634624fd18e497ed5e6f00e7cc2fb56043507696f8600d275"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 954,
+      "component_count": 44,
+      "exposed_unit_face_count": 2912,
+      "merged_patch_count": 1547,
+      "component_chunk_count": 8,
+      "peak_component_patch_count": 1232,
+      "vertex_count": 2472,
+      "face_count": 4892,
+      "lattice_float32_bytes": 88368,
+      "materialized_bytes": 176736,
+      "source_contact_edge_pair_count": 175,
+      "source_contact_point_pair_count": 157,
+      "source_contact_normalized_edge_count": 210
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1547,
+      "lattice_patch_count": 1547,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      44,
+      4
+     ],
+     "sha256": "93cdf5e22e00f89c263d9d9be2968f3a7318d67ec22bad80bf9b655f9857deab",
+     "array": "93cdf5e22e00f89c"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      1508,
+      3
+     ],
+     "sha256": "901d69f8713087aaa2225f985de74f42a92ed864c3b2e01ff250945b97620c95"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      2420,
+      3
+     ],
+     "sha256": "f4e7902c9d51dcef20fdae5f1ad59f8cae9d19882a8a63dd3eab73659f002f18"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 657,
+      "component_count": 149,
+      "exposed_unit_face_count": 2678,
+      "merged_patch_count": 1116,
+      "component_chunk_count": 28,
+      "peak_component_patch_count": 32,
+      "vertex_count": 1508,
+      "face_count": 2420,
+      "lattice_float32_bytes": 47136,
+      "materialized_bytes": 94272,
+      "source_contact_edge_pair_count": 252,
+      "source_contact_point_pair_count": 280,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1116,
+      "lattice_patch_count": 1116,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      149,
+      4
+     ],
+     "sha256": "730779b218aafcdad631d6b9730811565c330047d1b7a6f6962bc7cc5f4cb1fd",
+     "array": "730779b218aafcda"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      98,
+      3
+     ],
+     "sha256": "0e3055b959c5a929e05264a3128b8d28d57ecfed0bf3f2ba2ff7a47fa40091c5",
+     "array": "0e3055b959c5a929"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      192,
+      3
+     ],
+     "sha256": "faf232d80d2b54c5f134d31eaa9eb668c14e72277013b59b0a5183b2c82076eb",
+     "array": "faf232d80d2b54c5"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1905,
+      "component_count": 1,
+      "exposed_unit_face_count": 1356,
+      "merged_patch_count": 69,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 69,
+      "vertex_count": 98,
+      "face_count": 192,
+      "lattice_float32_bytes": 3480,
+      "materialized_bytes": 6960,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 1
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 69,
+      "lattice_patch_count": 69,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9ac2550d4c63968fbce8b5ad75ac9bab53f735925df6dac4e787967a3230ca80",
+     "array": "9ac2550d4c63968f"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      588,
+      3
+     ],
+     "sha256": "338476677ed93244cf7e412ddf71d9752beac266c048571eb503883222363ff3"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1192,
+      3
+     ],
+     "sha256": "66f3f99fc78d2eff10d4fe6a1d17e76127a9557bee374039459dc1be42244179"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 2806,
+      "component_count": 1,
+      "exposed_unit_face_count": 2396,
+      "merged_patch_count": 404,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 404,
+      "vertex_count": 588,
+      "face_count": 1192,
+      "lattice_float32_bytes": 21360,
+      "materialized_bytes": 42720,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 18
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 404,
+      "lattice_patch_count": 404,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "f52c55d93ca0c13e8b2a9eb81d1eaec8e28daf06ecc8c48aa01572e2a101f91d",
+     "array": "f52c55d93ca0c13e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": null,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      98,
+      3
+     ],
+     "sha256": "0e3055b959c5a929e05264a3128b8d28d57ecfed0bf3f2ba2ff7a47fa40091c5",
+     "array": "0e3055b959c5a929"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      192,
+      3
+     ],
+     "sha256": "faf232d80d2b54c5f134d31eaa9eb668c14e72277013b59b0a5183b2c82076eb",
+     "array": "faf232d80d2b54c5"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 1905,
+      "component_count": 1,
+      "exposed_unit_face_count": 1356,
+      "merged_patch_count": 69,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 69,
+      "vertex_count": 98,
+      "face_count": 192,
+      "lattice_float32_bytes": 3480,
+      "materialized_bytes": 6960,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 1
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 69,
+      "lattice_patch_count": 69,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "9ac2550d4c63968fbce8b5ad75ac9bab53f735925df6dac4e787967a3230ca80",
+     "array": "9ac2550d4c63968f"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      588,
+      3
+     ],
+     "sha256": "338476677ed93244cf7e412ddf71d9752beac266c048571eb503883222363ff3"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      1192,
+      3
+     ],
+     "sha256": "66f3f99fc78d2eff10d4fe6a1d17e76127a9557bee374039459dc1be42244179"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 2806,
+      "component_count": 1,
+      "exposed_unit_face_count": 2396,
+      "merged_patch_count": 404,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 404,
+      "vertex_count": 588,
+      "face_count": 1192,
+      "lattice_float32_bytes": 21360,
+      "materialized_bytes": 42720,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 18
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 404,
+      "lattice_patch_count": 404,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": true
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "f52c55d93ca0c13e8b2a9eb81d1eaec8e28daf06ecc8c48aa01572e2a101f91d",
+     "array": "f52c55d93ca0c13e"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": true,
+   "override": false,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 0,
+   "z_edges": null,
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      2472,
+      3
+     ],
+     "sha256": "efc6b885d47b0c42630a1713e5ba955767ab28935d9ca5e672b8b57ffdadb1ea"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      4892,
+      3
+     ],
+     "sha256": "f5d7b4d2a7ba6a1634624fd18e497ed5e6f00e7cc2fb56043507696f8600d275"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 954,
+      "component_count": 44,
+      "exposed_unit_face_count": 2912,
+      "merged_patch_count": 1547,
+      "component_chunk_count": 8,
+      "peak_component_patch_count": 1232,
+      "vertex_count": 2472,
+      "face_count": 4892,
+      "lattice_float32_bytes": 88368,
+      "materialized_bytes": 176736,
+      "source_contact_edge_pair_count": 175,
+      "source_contact_point_pair_count": 157,
+      "source_contact_normalized_edge_count": 210
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1547,
+      "lattice_patch_count": 1547,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      44,
+      4
+     ],
+     "sha256": "93cdf5e22e00f89c263d9d9be2968f3a7318d67ec22bad80bf9b655f9857deab",
+     "array": "93cdf5e22e00f89c"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 1,
+   "z_edges": {
+    "dtype": "int64",
+    "shape": [
+     6
+    ],
+    "sha256": "11d0407f2c7a08208f1330670c6efda20c040508c859533dfd92b491f1a7428b",
+    "array": "11d0407f2c7a0820"
+   },
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      1508,
+      3
+     ],
+     "sha256": "901d69f8713087aaa2225f985de74f42a92ed864c3b2e01ff250945b97620c95"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      2420,
+      3
+     ],
+     "sha256": "f4e7902c9d51dcef20fdae5f1ad59f8cae9d19882a8a63dd3eab73659f002f18"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 657,
+      "component_count": 149,
+      "exposed_unit_face_count": 2678,
+      "merged_patch_count": 1116,
+      "component_chunk_count": 28,
+      "peak_component_patch_count": 32,
+      "vertex_count": 1508,
+      "face_count": 2420,
+      "lattice_float32_bytes": 47136,
+      "materialized_bytes": 94272,
+      "source_contact_edge_pair_count": 252,
+      "source_contact_point_pair_count": 280,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2,
+     "raster_surface_stats": {
+      "patch_count": 1116,
+      "lattice_patch_count": 1116,
+      "boundary_rasterized": false,
+      "boundary_enabled": false,
+      "material_dilation_applied": false
+     }
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      149,
+      4
+     ],
+     "sha256": "730779b218aafcdad631d6b9730811565c330047d1b7a6f6962bc7cc5f4cb1fd",
+     "array": "730779b218aafcda"
+    },
+    "conditional": true
+   }
+  },
+  {
+   "own": "point",
+   "call": null,
+   "shape": [
+    20,
+    24
+   ],
+   "disable": false,
+   "override": true,
+   "material": 7,
+   "z_edges": null,
+   "mesh": null
+  }
+ ],
+ "files": [
+  {
+   "name": "not_json",
+   "bytes": [
+    123
+   ],
+   "error": "JSONDecodeError",
+   "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+  },
+  {
+   "name": "empty_file",
+   "bytes": [],
+   "error": "JSONDecodeError",
+   "message": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "name": "bom",
+   "bytes": [
+    239,
+    187,
+    191,
+    123,
+    125
+   ],
+   "error": "JSONDecodeError",
+   "message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+  },
+  {
+   "name": "bad_utf8",
+   "bytes": [
+    123,
+    34,
+    112,
+    111,
+    108,
+    121,
+    103,
+    111,
+    110,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    34,
+    255,
+    34,
+    125
+   ],
+   "error": "UnicodeDecodeError",
+   "message": "'utf-8' codec can't decode byte 0xff in position 16: invalid start byte"
+  },
+  {
+   "name": "closed",
+   "bytes": [
+    123,
+    34,
+    112,
+    111,
+    108,
+    121,
+    103,
+    111,
+    110,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    50,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    44,
+    32,
+    49,
+    56,
+    93,
+    44,
+    32,
+    91,
+    50,
+    44,
+    32,
+    49,
+    56,
+    93,
+    44,
+    32,
+    91,
+    50,
+    44,
+    32,
+    50,
+    93,
+    93,
+    44,
+    32,
+    34,
+    104,
+    111,
+    108,
+    101,
+    115,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    110,
+    117,
+    108,
+    108,
+    125
+   ],
+   "type": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "da50e35ce9aaad898aae8723337528f7d86300d7a6c7c0292599fd65fb370b71",
+     "array": "da50e35ce9aaad89"
+    }
+   }
+  },
+  {
+   "name": "two_holes",
+   "bytes": [
+    123,
+    34,
+    112,
+    111,
+    108,
+    121,
+    103,
+    111,
+    110,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    50,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    44,
+    32,
+    49,
+    56,
+    93,
+    44,
+    32,
+    91,
+    50,
+    44,
+    32,
+    49,
+    56,
+    93,
+    93,
+    44,
+    32,
+    34,
+    104,
+    111,
+    108,
+    101,
+    115,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    91,
+    54,
+    44,
+    32,
+    54,
+    93,
+    44,
+    32,
+    91,
+    49,
+    50,
+    44,
+    32,
+    54,
+    93,
+    44,
+    32,
+    91,
+    49,
+    50,
+    44,
+    32,
+    49,
+    50,
+    93,
+    44,
+    32,
+    91,
+    54,
+    44,
+    32,
+    49,
+    50,
+    93,
+    93,
+    44,
+    32,
+    91,
+    91,
+    49,
+    52,
+    44,
+    32,
+    52,
+    93,
+    44,
+    32,
+    91,
+    49,
+    56,
+    44,
+    32,
+    52,
+    93,
+    44,
+    32,
+    91,
+    49,
+    56,
+    44,
+    32,
+    49,
+    54,
+    93,
+    93,
+    93,
+    125
+   ],
+   "type": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "e89d91fa49d82f234629677249a7ce1fe470540eae6734f8717caeb550bce67b",
+     "array": "e89d91fa49d82f23"
+    }
+   }
+  },
+  {
+   "name": "hole_outside",
+   "bytes": [
+    123,
+    34,
+    112,
+    111,
+    108,
+    121,
+    103,
+    111,
+    110,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    50,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    44,
+    32,
+    49,
+    56,
+    93,
+    44,
+    32,
+    91,
+    50,
+    44,
+    32,
+    49,
+    56,
+    93,
+    93,
+    44,
+    32,
+    34,
+    104,
+    111,
+    108,
+    101,
+    115,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    91,
+    51,
+    48,
+    44,
+    32,
+    51,
+    48,
+    93,
+    44,
+    32,
+    91,
+    51,
+    51,
+    44,
+    32,
+    51,
+    48,
+    93,
+    44,
+    32,
+    91,
+    51,
+    51,
+    44,
+    32,
+    51,
+    51,
+    93,
+    93,
+    93,
+    125
+   ],
+   "type": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "da50e35ce9aaad898aae8723337528f7d86300d7a6c7c0292599fd65fb370b71",
+     "array": "da50e35ce9aaad89"
+    }
+   }
+  },
+  {
+   "name": "hole_covers",
+   "bytes": [
+    123,
+    34,
+    112,
+    111,
+    108,
+    121,
+    103,
+    111,
+    110,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    50,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    44,
+    32,
+    49,
+    56,
+    93,
+    44,
+    32,
+    91,
+    50,
+    44,
+    32,
+    49,
+    56,
+    93,
+    93,
+    44,
+    32,
+    34,
+    104,
+    111,
+    108,
+    101,
+    115,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    91,
+    49,
+    44,
+    32,
+    49,
+    93,
+    44,
+    32,
+    91,
+    50,
+    49,
+    44,
+    32,
+    49,
+    93,
+    44,
+    32,
+    91,
+    50,
+    49,
+    44,
+    32,
+    49,
+    57,
+    93,
+    44,
+    32,
+    91,
+    49,
+    44,
+    32,
+    49,
+    57,
+    93,
+    93,
+    93,
+    125
+   ],
+   "error": "ValueError",
+   "message": "Loaded piece boundary geometry is empty after normalization."
+  },
+  {
+   "name": "floats",
+   "bytes": [
+    123,
+    34,
+    112,
+    111,
+    108,
+    121,
+    103,
+    111,
+    110,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    50,
+    46,
+    50,
+    53,
+    44,
+    32,
+    50,
+    46,
+    53,
+    93,
+    44,
+    32,
+    91,
+    50,
+    48,
+    46,
+    49,
+    50,
+    53,
+    44,
+    32,
+    49,
+    46,
+    55,
+    53,
+    93,
+    44,
+    32,
+    91,
+    49,
+    49,
+    44,
+    32,
+    49,
+    56,
+    46,
+    53,
+    93,
+    93,
+    125
+   ],
+   "type": "Polygon",
+   "mask": {
+    "result": {
+     "dtype": "bool",
+     "shape": [
+      20,
+      24
+     ],
+     "sha256": "e4b67fd3fd0b4b231add4005c9a8a401df5641494363282a810e00c3ceb776bc",
+     "array": "e4b67fd3fd0b4b23"
+    }
+   }
+  },
+  {
+   "name": "null",
+   "bytes": [
+    123,
+    34,
+    112,
+    111,
+    108,
+    121,
+    103,
+    111,
+    110,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    110,
+    117,
+    108,
+    108,
+    125
+   ],
+   "error": "ValueError",
+   "message": "piece_boundary_geometry_path is missing a valid polygon_px ring."
+  },
+  {
+   "name": "collinear",
+   "bytes": [
+    123,
+    34,
+    112,
+    111,
+    108,
+    121,
+    103,
+    111,
+    110,
+    95,
+    112,
+    120,
+    34,
+    58,
+    32,
+    91,
+    91,
+    49,
+    44,
+    32,
+    49,
+    93,
+    44,
+    32,
+    91,
+    50,
+    44,
+    32,
+    50,
+    93,
+    44,
+    32,
+    91,
+    51,
+    44,
+    32,
+    51,
+    93,
+    44,
+    32,
+    91,
+    52,
+    44,
+    32,
+    52,
+    93,
+    93,
+    125
+   ],
+   "error": "ValueError",
+   "message": "Loaded piece boundary geometry is empty after normalization."
+  }
+ ],
+ "isclose": [
+  {
+   "scale": 1,
+   "arguments": [
+    "float",
+    "float"
+   ],
+   "options": {
+    "rtol": [
+     "float",
+     0.0
+    ],
+    "atol": [
+     "float",
+     1e-09
+    ]
+   }
+  },
+  {
+   "scale": 41,
+   "arguments": [
+    "float",
+    "float"
+   ],
+   "options": {
+    "rtol": [
+     "float",
+     0.0
+    ],
+    "atol": [
+     "float",
+     1e-09
+    ]
+   }
+  },
+  {
+   "scale": 42,
+   "arguments": [
+    "float",
+    "float"
+   ],
+   "options": {
+    "rtol": [
+     "float",
+     0.0
+    ],
+    "atol": [
+     "float64",
+     1.052853804139886e-09
+    ]
+   }
+  },
+  {
+   "scale": 64,
+   "arguments": [
+    "float",
+    "float"
+   ],
+   "options": {
+    "rtol": [
+     "float",
+     0.0
+    ],
+    "atol": [
+     "float64",
+     3.725290298461914e-09
+    ]
+   }
+  },
+  {
+   "scale": 256,
+   "arguments": [
+    "float",
+    "float"
+   ],
+   "options": {
+    "rtol": [
+     "float",
+     0.0
+    ],
+    "atol": [
+     "float64",
+     2.384185791015625e-07
+    ]
+   }
+  }
+ ]
+}

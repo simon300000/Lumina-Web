@@ -6,6 +6,11 @@ Each component keeps its own license files. Notices for the original application
 | Component | Version | Used for | License |
 |---|---|---|---|
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
+| [fatcat-metadata](https://github.com/MOVIBALE/fatcat-metadata) | 0.1.11 (`third_party/fatcat-metadata`, changed by [this patch](native/wasm/fatcat/patches/0001-32-bit-extruder-index.patch)); `wasm/fatcat_neroued.ts` is ported from its Python adapter | `fatcat.wasm` and `fatcat-data.bin` | AGPL-3.0-only (`LICENSE`, `NOTICE.md`, `COPYRIGHT.md`). The data pack contains slicer presets; their sources and licenses are in `third_party/fatcat-metadata/licenses/third-party/` (see `manifest.json` there) |
+| [neroued_3mf](https://github.com/neroued/neroued_3mf) | 0.4.2 (`third_party/neroued_3mf`, changed by [this patch](native/wasm/n3mf/patches/0001-64-bit-sizes-and-4gib-limit.patch)) | `n3mf.wasm` | AGPL-3.0-or-later (`LICENSE`) |
+| [JSON for Modern C++](https://github.com/nlohmann/json) | 3.12.0 (archive SHA-256 in [build.sh](native/wasm/fatcat/build.sh)) | `fatcat.wasm` | MIT ([text](native/wasm/fatcat/licenses/nlohmann-json.txt)) |
+| [TinyXML-2](https://github.com/leethomason/tinyxml2) | 10.0.0 (archive SHA-256 in build.sh) | `fatcat.wasm` | Zlib ([text](native/wasm/fatcat/licenses/tinyxml2.txt)) |
+| [zlib](https://zlib.net/) | 1.3.1 (release archive, SHA-256 in [build.sh](native/wasm/n3mf/build.sh)) | `n3mf.wasm` | Zlib ([text](native/wasm/n3mf/licenses/zlib.txt)) |
 | [bzip2](https://sourceware.org/bzip2/) (libbzip2) | 1.0.8 | Decoder, changed and rewritten in TypeScript in `web/src/lib/bz2.ts`, for bzip2 data in ZIP files. The random table is also in `tools/oracle/zip_streams.py`. | bzip2 ([text](web/licenses/bzip2.txt)). Copyright (c) 1996-2019 Julian R Seward |
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4, archive SHA-256 `0014c788…f55b2591d9` | LZMA decoder, rewritten in TypeScript in `web/src/lib/lzma.ts`, for LZMA data in ZIP files. This software includes code from XZ Utils. | 0BSD ([text](web/licenses/xz-0BSD.txt)). Copyright (C) The XZ Utils authors and contributors |
 | [zlib](https://zlib.net/) | 1.3.2 license text | Checks and error texts of `inflate()`, followed in `web/src/lib/inflate.ts` | Zlib (`third_party/opencv5/3rdparty/zlib/LICENSE`). (C) 1995-2026 Jean-loup Gailly and Mark Adler |
@@ -13,6 +18,7 @@ Each component keeps its own license files. Notices for the original application
 | [Unicode Character Database](https://www.unicode.org/Public/15.0.0/) | 15.0.0, read through CPython 3.12.16 by `tools/oracle/gen_lib_text.py` | Lower case, case folding and decimal digits in `web/src/lib/unicode15.json` | Unicode-3.0 ([text](web/licenses/unicode-3.0.txt)). Copyright © 1991-2026 Unicode, Inc. |
 | [Lumina Workshop SDK](https://github.com/lumina-layer-studio/Lumina-Workshop-SDK) (npm `@lumina/workshop-sdk`) | 1.0.1, see [below](#lumina-workshop-sdk) | Workshop host in the original interface, unchanged | GPL-3.0-or-later ([text](upstream/third_party/interface-assets/GPL-3.0.txt)). Copyright (C) Lumina Layer Studio contributors |
 | [OpenCV](https://github.com/opencv/opencv) `core`, `imgproc` | 4.13.0 (`third_party/opencv4`) | image to SVG | Apache-2.0 (`LICENSE`, `COPYRIGHT`) |
+| Carotene (NVIDIA, in OpenCV), ported in `native/wasm/vectorizer/carotene_magnitude.hpp` | 0.0.1, from OpenCV `fe38fc60` (`third_party/opencv4/hal/carotene`) | `cv::magnitude` in image to SVG | BSD-3-Clause, in that file. Copyright (C) 2014-2015, NVIDIA Corporation |
 | [Clipper2](https://github.com/AngusJohnson/Clipper2) | 2.0.1 (`third_party/Clipper2`, unpatched) | image to SVG | BSL-1.0 |
 | [Potrace](https://potrace.sourceforge.net/) (`potracelib`) | 1.16, archive SHA-256 `be8248a1…5eb7acc` | image to SVG | GPL-2.0-or-later, used under GPL-3.0-or-later (`COPYING`, `README`). Copyright (C) 2001-2019 Peter Selinger |
 | [Little CMS](https://github.com/mm2/Little-CMS) | 2.19, archive SHA-256 `49e7e134…f552216` | JPEG color profiles in image to SVG | MIT (`LICENSE`). Copyright (c) 2023 Marti Maria Saguer |
@@ -23,10 +29,24 @@ Each component keeps its own license files. Notices for the original application
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4 (release archive, SHA-256 in build.sh) | TIFF LZMA decoding in `imagecodec.wasm` | 0BSD ([text](native/wasm/imagecodec/licenses/xz-0BSD.txt)) |
 | [libtiff](https://libtiff.gitlab.io/libtiff/) | 4.7.2, from `third_party/opencv5/3rdparty/libtiff` | TIFF decoding in `imagecodec.wasm` | libtiff (`third_party/opencv5/3rdparty/libtiff/LICENSE.md`) |
 | [libwebp](https://chromium.googlesource.com/webm/libwebp) | 1.6.0, from `third_party/opencv5/3rdparty/libwebp` | WebP decoding in `imagecodec.wasm` | BSD-3-Clause (`third_party/opencv5/3rdparty/libwebp/COPYING`) |
+| [LibRaw](https://github.com/LibRaw/LibRaw) | 0.22.2, revision `b93f6e45` (archive SHA-256 in [build.sh](native/wasm/libraw/build.sh); changed by [this patch](native/wasm/libraw/patches/0001-macos-math.patch), 2026-12-02) | RAW decoding in `libraw.wasm` | LGPL-2.1, chosen instead of CDDL-1.0 ([text](native/wasm/libraw/licenses/LibRaw-LGPL-2.1.txt), [copyright](native/wasm/libraw/licenses/LibRaw-COPYRIGHT.txt)). Change the source or patch and run `native/wasm/libraw/build.sh` to build and relink it. |
+| [rawpy](https://github.com/letmaik/rawpy) | 0.28.0 | Decoding steps and black level calculation, rewritten in `native/wasm/libraw/binding.cpp` and `web/src/wasm/libraw.ts` | MIT ([text](native/wasm/libraw/licenses/rawpy-MIT.txt)) |
+| [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) | 3.1.3 (release archive, SHA-256 in build.sh) | Lossy DNG files in `libraw.wasm`. This software is based in part on the work of the Independent JPEG Group. | IJG, BSD-3-Clause ([text](native/wasm/libraw/licenses/libjpeg-turbo.md), [IJG](native/wasm/libraw/licenses/libjpeg-turbo-README.ijg)) |
+| [zlib](https://zlib.net/) | 1.3.1 (release archive, SHA-256 in build.sh) | Deflate-compressed DNG files in `libraw.wasm` | Zlib ([text](native/wasm/libraw/licenses/zlib.txt)) |
+| [resvg](https://github.com/linebender/resvg) and the 57 other crates in `resvg.wasm` | 0.48.1; every version and SHA-256 is in [Cargo.lock](native/wasm/resvg/Cargo.lock), which matches resvg-py 0.5.0. Not changed. | High-fidelity SVG | resvg: Apache-2.0 or MIT. License and full texts of every crate: [crates.txt](native/wasm/resvg/licenses/crates.txt), written by [gen_licenses.py](native/wasm/resvg/gen_licenses.py) |
+| [resvg-py](https://github.com/baseplate-admin/resvg-py) | 0.5.0 (PyPI source archive, SHA-256 `6d3bf8e8…abcdfd46`) | Parameters, steps and messages, rewritten in `native/wasm/resvg/src/lib.rs` and `web/src/wasm/resvg.ts` | MIT ([text](native/wasm/resvg/licenses/resvg-py-MIT.txt)) |
+| [Rust standard library](https://github.com/rust-lang/rust) | 1.100.1 | Part of `resvg.wasm` | MIT or Apache-2.0, with parts under other licenses ([text](native/wasm/resvg/licenses/rust-std-COPYRIGHT.html)) |
 | [SciPy](https://github.com/scipy/scipy) | 1.18.1 (PyPI source archive) | `KDTree`, `ndimage` labels and distance transform, `cdist`, `qmc.Sobol` and part of `least_squares` ported to TypeScript in `web/src/lib/{kdtree,label,cdist,sobol,least_squares}.ts` | BSD-3-Clause ([text](web/src/lib/licenses/scipy.txt)) |
-| [LAPACK and reference BLAS](https://www.netlib.org/lapack/) | 3.2 and 3.2.2, the copy in the NumPy 2.5.5 source archive (`numpy/linalg/lapack_lite`) | the part of `dgesdd` for 2 columns and `dgetrf` for 3x3 matrices, ported to TypeScript in `web/src/lib/svd2.ts` and `det3.ts` | BSD-3-Clause ([text](web/src/lib/licenses/lapack.txt)) |
+| [LAPACK and reference BLAS](https://www.netlib.org/lapack/) | 3.2 and 3.2.2, the copy in the NumPy 2.5.5 source archive (`numpy/linalg/lapack_lite`) | the part of `dgesdd` for 2 columns and `dgetrf` (as `dgetf2`) for 3x3 matrices, ported to TypeScript in `web/src/lib/svd2.ts` and `det3.ts` | BSD-3-Clause ([text](web/src/lib/licenses/lapack.txt)) |
 | [Sobol' direction numbers](https://web.maths.unsw.edu.au/~fkuo/sobol/) | `new-joe-kuo-6`, dimensions 1 to 30, from the SciPy 1.18.1 source archive | `web/src/lib/sobol.ts` | BSD-3-Clause ([text](web/src/lib/licenses/joe-kuo.txt)). Copyright (c) 2008 Frances Y. Kuo and Stephen Joe |
 | [LLVM libc++](https://github.com/llvm/llvm-project) | 17.0.6 behavior, ported from the copy in Emscripten 7.0.1 | `nth_element` and the helpers it uses, ported to TypeScript in `web/src/lib/kdtree.ts` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
+| [libheif](https://github.com/strukturag/libheif) | 1.23.7 (release archive, SHA-256 in [build.sh](native/wasm/heif/build.sh); changed by [this patch](native/wasm/heif/patches/0001-keep-hevc-filters.patch), 2026-12-02, which keeps the deblocking and SAO filters) | HEIC/HEIF decoding in `heif.wasm`. No encoder and no AV1 decoder | LGPL-3.0 for the library ([text](native/wasm/heif/licenses/libheif-COPYING.txt)). Change the source or patch and run `native/wasm/heif/build.sh` to build and relink it. |
+| [libde265](https://github.com/strukturag/libde265) | 1.1.3 (release archive, SHA-256 in build.sh; not changed) | HEVC decoding in `heif.wasm` | LGPL-3.0 for the library ([text](native/wasm/heif/licenses/libde265-COPYING.txt)); rebuilt and relinked in the same way |
+| [pillow-heif](https://github.com/bigcat88/pillow_heif) | 1.9.0 (PyPI source archive, SHA-256 `8a13d151…da803ea4c`) | File reading steps and metadata, rewritten in `native/wasm/heif/binding.cpp` and `web/src/wasm/heif.ts`. Its wheel also has the GPL-2.0 x265 encoder, which is not used here. | BSD-3-Clause ([text](native/wasm/heif/licenses/pillow-heif-BSD-3-Clause.txt)) |
+| [colormath](https://github.com/gtaylor/python-colormath) | 3.0.0 (reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | sRGB/Lab conversion and CIEDE2000 ported to TypeScript in `web/src/lib/color_diff.ts` | BSD-3-Clause ([text](web/src/lib/licenses/colormath.txt), copied from `colormath-3.0.0.dist-info/licenses/LICENSE.txt` of that wheel) |
+| [GDAL](https://github.com/OSGeo/gdal) | 3.12.2 (source files read from the release tag; they are listed in the header of `web/src/lib/rasterio_features.ts`) | `GDALPolygonize` (the edge tracing of `polygonize_polygonizer`), `GDALRasterizeGeometries` with ALL_TOUCHED (`llrasterize`), the affine part of `GDALGenImgProjTransform` and `OGRLineString::isClockwise`, ported to TypeScript in `web/src/lib/rasterio_features.ts` | MIT ([text](web/src/lib/licenses/gdal.txt), the project's own LICENSE.TXT, byte for byte the same as `rasterio/gdal_data/LICENSE.TXT` of the rasterio 1.5.2 wheel, SHA-256 `1dae3468e81d00da56e2936f74d33b8b3ad09d726437f19ce209a5dabea41f77`). Copyright (c) 2000-2020 Frank Warmerdam and others, 2009-2020 Even Rouault |
+| [rasterio](https://github.com/rasterio/rasterio) | 1.5.2 (the behaviour of `rasterio.features.shapes` and `rasterize`; reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | the two functions as called by `vector_glb_preview.py` and `s11_glb_preview.py`, ported to TypeScript in `web/src/lib/rasterio_features.ts` | BSD-3-Clause ([text](web/src/lib/licenses/rasterio.txt), copied from `rasterio-1.5.2.dist-info/licenses/LICENSE.txt` of that wheel, SHA-256 `7666d012678c262c12e4e1ac77c0d1a2080bf020dd19c6745a2e4e874d8208d4`). Copyright (c) 2013-2021 Mapbox |
+| [LLVM libc++](https://github.com/llvm/llvm-project) | 23.1.3, the copy in Emscripten 7.0.1 | Insertion and rehashing of `__hash_table`, adapted in [this patch](native/wasm/geos/patches/0001-64-bit-node-order.patch) to `geos.wasm` | Apache-2.0 WITH LLVM-exception ([text](web/src/lib/licenses/llvm-libcxx.txt)) |
 | [FreeType](https://freetype.org) | 2.14.3 (release archive, SHA-256 in build.sh; module list reduced by [this patch](native/wasm/imagecodec/patches/freetype-modules.patch)) | Text drawing in `imagecodec.wasm`. Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved. | FTL ([text](native/wasm/imagecodec/licenses/freetype-FTL.txt)) |
 | [Little CMS](https://github.com/mm2/Little-CMS) | 2.19.1 (release archive, SHA-256 in build.sh) | LAB to sRGB conversion in `imagecodec.wasm` | MIT ([text](native/wasm/imagecodec/licenses/lcms2.txt)) |
 | [Aileron Regular](https://dotcolon.net/fonts/aileron/) | 1.102, the subset embedded in Pillow 13.0.0 ([file](native/wasm/imagecodec/fonts/Aileron-Regular-Pillow.ttf), SHA-256 `69853909b940023570964e29cffe30da95aea8de3627736b5cd15ab30143169f`) | Default text font, as in `ImageFont.load_default()` | CC0 1.0 ("No Rights Reserved" in the font and on its page) |
@@ -42,7 +62,9 @@ Each component keeps its own license files. Notices for the original application
 | Rubik font (in OpenCV) | bundled with OpenCV 5.1.0 | `putText` in `opencv.wasm` | OFL-1.1, `third_party/opencv5/modules/imgproc/fonts/Rubik_OFL.txt` |
 | [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
 | Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
-| [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `cross`, `norm`, `det`, `add.reduceat` and row `einsum` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts`, `np_reduce.ts` and `det3.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `cross`, `norm`, `det` (3x3), `add.reduceat` and row `einsum` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts`, `np_reduce.ts` and `det3.ts`; `linspace`, `interp`, `isclose` and `allclose` in `web/src/lib/np_math.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| LunaSVG (Neroued fork) with PlutoVG, Clipper2, and code derived from FreeType, stb and ChromaPrint3D | see [native/lumina-svg-core/THIRD_PARTY_NOTICES.md](native/lumina-svg-core/THIRD_PARTY_NOTICES.md) | `svg-core.wasm`; LunaSVG and Clipper2 are built with the patches in `native/lumina-svg-core/patches/` and `native/wasm/svg-core/patches/` | MIT, BSL-1.0, FTL, MIT/public domain and Apache-2.0; texts in `native/lumina-svg-core/THIRD_PARTY_LICENSES/` |
+| [msgpack-python](https://github.com/msgpack/msgpack-python) | 1.2.4 (PyPI source archive; reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | `unpackb` and `packb` ported to TypeScript in `web/src/lib/msgpack.ts` | Apache-2.0 ([notice](web/src/lib/licenses/msgpack-python.txt), the package's own COPYING; [full text](web/src/lib/licenses/apache-2.0.txt)). Copyright (C) 2008-2011 INADA Naoki |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
@@ -62,6 +84,66 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
   applies in any case.
 - Workshop modules are separate packages and can contain another version of the SDK. They are not part of this
   repository or the site.
+
+### Vector geometry
+
+- **GEOS 3.14.1** (`third_party/geos`, commit `c389f532d25fe6228861d9b19339f9cb57ca4bdb`,
+  https://libgeos.org) — LGPL-2.1, see `third_party/geos/COPYING`. Built as the separate WebAssembly module
+  `geos.wasm` by `native/wasm/geos/build.sh`. Our changes are in `native/wasm/geos/patches/` and are applied
+  only to the build copy. To use a modified GEOS, change the sources or patches, run the script again, and
+  replace `geos.js` and `geos.wasm`. GEOS also contains Ryu and nlohmann/json; their notices are copied to `web/licenses/third_party/geos/`.
+- **Shapely 2.2.0** (https://github.com/shapely/shapely) — BSD-3-Clause, Copyright (c) 2007 Sean C. Gillies,
+  2019 Casper van der Wel, 2007-2022 Shapely Contributors. Parts of `native/wasm/geos/binding.cpp` and
+  `web/src/wasm/geos.ts` follow its code. License text: `native/wasm/geos/LICENSE.shapely`.
+- **earcut.hpp 3.2.3** (`third_party/earcut.hpp`, commit `c68c8835ccff2b7532d31d8fa8dfcf398f629498`,
+  https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE` (copy in
+  `web/licenses/third_party/earcut.hpp/LICENSE`).
+- **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
+  code. License text: `web/src/lib/LICENSE.trimesh`.
+- **svgelements 1.9.6** (https://github.com/meerk40t/svgelements) — MIT, Copyright (c) 2019 meerk40t. The files in
+  `web/src/lib/svgelements/`, except `scipy.ts`, are a TypeScript port of the parts that Lumina uses. License text:
+  `web/src/lib/svgelements/LICENSE.svgelements`.
+- **SciPy 1.18.1** (https://github.com/scipy/scipy) and **xsf** (commit `f7b85f505a94fd398024478d2e747b01dd2d7a6d`,
+  https://github.com/scipy/xsf) — BSD-3-Clause. `web/src/lib/svgelements/scipy.ts` is a TypeScript port of
+  `quad` (the C translation of QUADPACK) and `ellipeinc` (from the Cephes Math Library). License texts:
+  `web/src/lib/svgelements/LICENSE.scipy`.
+
+### XML
+
+- **libexpat 2.9.0** (`third_party/expat`, tag `R_2_9_0`, commit `a76b1174c1ea52abb639a4c69d52b630a8a106a2`,
+  https://github.com/libexpat/libexpat) — MIT, see `third_party/expat/COPYING` (copied unchanged to
+  `native/wasm/expat/licenses/expat-COPYING.txt` for the license page). Built without changes into `expat.wasm` by
+  `native/wasm/expat/build.sh`.
+- **CPython 3.12.16** (https://github.com/python/cpython, tag `v3.12.16`) — PSF-2.0, Copyright (c) 2001 Python
+  Software Foundation; All Rights Reserved. `_elementtree.c`: Copyright (c) 1999-2009 by Secret Labs AB and
+  Fredrik Lundh. `ElementTree.py` and `ElementPath.py`: Copyright (c) 1999-2009 by Fredrik Lundh. License text:
+  `native/wasm/expat/LICENSE.cpython`, with the notices of the two Python files. `native/wasm/expat/binding.c` and
+  `web/src/lib/element_tree.ts` are ported from `Modules/_elementtree.c`, `Modules/pyexpat.c`,
+  `Lib/xml/etree/ElementTree.py` and `Lib/xml/etree/ElementPath.py`. Changes: the handlers write operations for
+  JavaScript instead of creating Python objects, and the tree code is rewritten in TypeScript without recursion,
+  only for the functions that upstream uses. `native/wasm/expat/python_codecs.h` is a table generated from
+  Python's codecs.
+
+## License page
+
+The site publishes `/licenses/index.html` with the license texts (see `web/licenses-plugin.ts` and
+`web/licenses-list.ts`). It lists the npm packages whose code is in the published files, and the build fails if
+a text is missing. Texts from submodules, Emscripten and downloads are copied by `tools/licenses/extract.mjs`;
+their sources and SHA-256 are in [web/licenses/SOURCES.json](web/licenses/SOURCES.json).
+
+- **@react-three/fiber 9.6.1** (npm, MIT): the package has no license file. The text is taken from tag `v9.6.1`
+  (`2a528745e9aa7c9e6cca41e404b59d45cf0d0cc7`) of https://github.com/pmndrs/react-three-fiber, whose
+  `packages/fiber/package.json` has version 9.6.1: [LICENSE](web/licenses/npm/@react-three__fiber@9.6.1/LICENSE).
+- **Emscripten 7.0.1 runtime**: the JavaScript glue and the libraries linked into every WASM module (musl,
+  dlmalloc, compiler-rt, and libc++ and libc++abi for C++). Texts in `web/licenses/toolchain/emscripten-7.0.1/`.
+  Which libraries each module links is taken from the default build settings and still has to be confirmed by
+  its owner.
+- **ChromaPrint3D data**: the license is published unchanged from
+  `upstream/native/lumina-svg-core/THIRD_PARTY_LICENSES/ChromaPrint3D.txt`; the data is described in
+  [upstream/THIRD_PARTY_NOTICES.md](upstream/THIRD_PARTY_NOTICES.md).
+
+Before a public release, the address of the corresponding source and a description of the changes must be added.
+They do not exist yet.
 
 ## NumPy licenses
 
@@ -248,6 +330,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+To confirm before a public release: HEVC, the format that `heif.wasm` decodes, is covered by patent pools, and
+the copyright licenses above do not include patent licenses. Also confirm the LGPL source, notice and relinking
+terms for LibRaw, libheif and libde265. This file only records facts; it is not a legal opinion.
+
 ## Development and testing only
 
 These packages are not part of the published site.
@@ -257,6 +343,15 @@ These packages are not part of the published site.
 | `@playwright/test` | 1.65.1 | Apache-2.0 | https://github.com/microsoft/playwright |
 | `@resvg/resvg-wasm` | 2.6.2 | MPL-2.0 | https://github.com/yisibl/resvg-js |
 | `fake-indexeddb` | 6.2.5 | Apache-2.0 | https://github.com/dumbmatter/fakeIndexedDB |
+
+Rust (MIT or Apache-2.0) builds `resvg.wasm`. `tools/setup-rust.sh` installs it only into `.toolchain/`, with
+`--no-modify-path` and without changing any profile. It downloads rustup 1.29.3 from
+https://static.rust-lang.org/rustup/archive/ and checks its official SHA-256 (macOS arm64 `63752a19…4de20f9f`,
+Linux x86_64 `b1c8cb14…680e6c55`; full values in the script). rustup then installs Rust 1.100.1 with the
+`wasm32-unknown-unknown` target and checks the downloads itself.
+
+The test font `tests/fixtures/heicraw/svg/aileron.ttf` is a subset of [Aileron](https://dotcolon.net/fonts/aileron)
+by dotcolon (CC0-1.0), as embedded in Pillow 13.0.0.
 
 The interface uses the packages in `upstream/frontend/pnpm-lock.yaml`.
 

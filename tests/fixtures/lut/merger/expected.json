@@ -1,0 +1,9475 @@
+{
+ "metadata": {
+  "m8": {
+   "palette": {
+    "White": {
+     "material": "PLA Basic"
+    },
+    "Cyan": {
+     "material": "PLA"
+    },
+    "Magenta": {
+     "material": "PLA"
+    },
+    "Yellow": {
+     "material": "PLA"
+    },
+    "Black": {
+     "material": "PLA"
+    },
+    "Red": {
+     "material": "PETG",
+     "hex_color": "#EE0000"
+    },
+    "Deep Blue": {
+     "material": "PLA"
+    },
+    "Green": {
+     "material": "PLA"
+    }
+   },
+   "manufacturer": "M8",
+   "type": "PLA",
+   "color_mode": "8-Color Max",
+   "max_color_layers": 5,
+   "layer_height_mm": 0.08,
+   "line_width_mm": 0.42,
+   "base_layers": 10,
+   "base_channel_idx": 0,
+   "layer_order": "Top2Bottom"
+  },
+  "bw_empty": {
+   "palette": {},
+   "color_mode": "BW (Black & White)",
+   "layer_height_mm": 0.08000001,
+   "line_width_mm": 0.4
+  },
+  "m6": {
+   "palette": {
+    "White": {
+     "material": "PLA Basic"
+    },
+    "Cyan": {
+     "material": "PLA",
+     "hex_color": "#00FFFF"
+    },
+    "Magenta": {
+     "material": "PLA"
+    },
+    "Green": {
+     "material": "PLA"
+    },
+    "Yellow": {
+     "material": "PLA"
+    },
+    "Black": {
+     "material": "PLA"
+    },
+    "Orange": {
+     "material": "PLA"
+    },
+    "Brown": {
+     "material": "PLA"
+    }
+   },
+   "manufacturer": "M6",
+   "color_mode": "6-Color (RYBWGK 1296)",
+   "layer_height_mm": 0.1,
+   "line_width_mm": 0.42,
+   "base_layers": 4,
+   "base_channel_idx": 1,
+   "layer_order": "Bottom2Top"
+  },
+  "rybw4": {
+   "palette": {
+    "White": {
+     "material": "PLA Basic"
+    },
+    "Red": {
+     "material": "A"
+    },
+    "Yellow": {
+     "material": "B"
+    },
+    "Blue": {
+     "material": "C"
+    }
+   },
+   "color_mode": "4-Color (RYBW)",
+   "layer_height_mm": 0.12
+  },
+  "pred_a": {
+   "palette": {
+    "White": {
+     "material": "PLA Basic"
+    },
+    "Red": {
+     "material": "PLA"
+    }
+   },
+   "color_mode": "8-Color Max",
+   "runtime_package": {
+    "modes": [
+     1,
+     2.5
+    ],
+    "名": "x"
+   },
+   "schema_version": "2.0",
+   "capabilities": [
+    "z",
+    "custom_recipe"
+   ]
+  },
+  "pred_b": {
+   "palette": {
+    "White": {
+     "material": "PLA Basic"
+    },
+    "Red": {
+     "material": "PLA"
+    }
+   },
+   "color_mode": "BW",
+   "runtime_package": {
+    "名": "x",
+    "modes": [
+     1,
+     2.5
+    ]
+   },
+   "schema_version": "2.0",
+   "capabilities": [
+    "custom_recipe",
+    "z"
+   ]
+  },
+  "pred_c": {
+   "palette": {
+    "White": {
+     "material": "PLA Basic"
+    },
+    "Red": {
+     "material": "PLA"
+    }
+   },
+   "color_mode": "BW",
+   "runtime_package": {
+    "modes": [
+     1,
+     2.6
+    ]
+   },
+   "schema_version": "2.0"
+  },
+  "pred_d": {
+   "palette": {
+    "White": {
+     "material": "PLA Basic"
+    },
+    "Black": {
+     "material": "PLA"
+    }
+   },
+   "color_mode": "BW",
+   "runtime_package": {
+    "modes": [
+     1,
+     2.5
+    ],
+    "名": "x"
+   },
+   "schema_version": "2.0",
+   "capabilities": [
+    "z",
+    "custom_recipe"
+   ]
+  },
+  "plain_d": {
+   "palette": {
+    "White": {
+     "material": "PLA Basic"
+    },
+    "Black": {
+     "material": "PLA"
+    }
+   },
+   "color_mode": "BW"
+  }
+ },
+ "detect": [
+  [
+   "BW 黑白.npy",
+   {
+    "value": [
+     "BW",
+     32
+    ]
+   }
+  ],
+  [
+   "RYBW top.npy",
+   {
+    "value": [
+     "4-Color",
+     1024
+    ]
+   }
+  ],
+  [
+   "sub/dir/CMYW 6-color.npy",
+   {
+    "value": [
+     "6-Color",
+     1296
+    ]
+   }
+  ],
+  [
+   "Custom/flat8色.npy",
+   {
+    "value": [
+     "8-Color",
+     2738
+    ]
+   }
+  ],
+  [
+   "sub/5COLOR.npy",
+   {
+    "value": [
+     "5-Color Extended",
+     2468
+    ]
+   }
+  ],
+  [
+   "Custom/merged.npz",
+   {
+    "value": [
+     "Merged",
+     40
+    ]
+   }
+  ],
+  [
+   "Custom/no_rgb.npz",
+   {
+    "error": [
+     "ValueError",
+     "Invalid .npz: missing 'rgb' or 'stacks' key"
+    ]
+   }
+  ],
+  [
+   "Custom/plain.npz",
+   {
+    "value": [
+     "Merged",
+     12
+    ]
+   }
+  ],
+  [
+   "Cloud/merged3d.npz",
+   {
+    "value": [
+     "Merged",
+     2
+    ]
+   }
+  ],
+  [
+   "Custom/keyed.json",
+   {
+    "value": [
+     "4-Color (RYBW)",
+     13
+    ]
+   }
+  ],
+  [
+   "Custom/a.json",
+   {
+    "value": [
+     "4-Color (RYBW)",
+     1
+    ]
+   }
+  ],
+  [
+   "Custom/keyed_count.json",
+   {
+    "value": [
+     "BW (Black & White)",
+     1296
+    ]
+   }
+  ],
+  [
+   "Custom/keyed_mode.json",
+   {
+    "value": [
+     "6-Color (RYBWGK 1296)",
+     0
+    ]
+   }
+  ],
+  [
+   "Custom/nested_mode.json",
+   {
+    "value": [
+     "8-Color Max",
+     0
+    ]
+   }
+  ],
+  [
+   "Custom/keyed6.json",
+   {
+    "value": [
+     "Merged",
+     3
+    ]
+   }
+  ],
+  [
+   "Custom/flat.json",
+   {
+    "value": [
+     "Merged",
+     6
+    ]
+   }
+  ],
+  [
+   "Custom/keyed_missing.json",
+   {
+    "value": [
+     "BW",
+     32
+    ]
+   }
+  ],
+  [
+   "Custom/keyed.msgpack",
+   {
+    "value": [
+     "4-Color (RYBW)",
+     2
+    ]
+   }
+  ],
+  [
+   "Custom/pkg.msgpack",
+   {
+    "value": [
+     "4-Color (RYBW)",
+     0
+    ]
+   }
+  ],
+  [
+   "Custom/a.npy",
+   {
+    "value": [
+     "4-Color",
+     1024
+    ]
+   }
+  ],
+  [
+   "Custom/int64.npy",
+   {
+    "value": [
+     "BW",
+     36
+    ]
+   }
+  ],
+  [
+   "Custom/one_dim.npy",
+   {
+    "value": [
+     "Merged",
+     4
+    ]
+   }
+  ],
+  [
+   "Custom/empty.npy",
+   {
+    "value": [
+     "Merged",
+     0
+    ]
+   }
+  ],
+  [
+   "Custom/uint16.npy",
+   {
+    "value": [
+     "6-Color",
+     1296
+    ]
+   }
+  ],
+  [
+   "UPPER.NPY",
+   {
+    "value": [
+     "Merged",
+     4
+    ]
+   }
+  ],
+  [
+   "Custom/missing.npy",
+   {
+    "error": [
+     "FileNotFoundError",
+     "LUT file not found: lut-preset/Custom/missing.npy"
+    ]
+   }
+  ],
+  [
+   "ab-BW-cd.npy",
+   {
+    "value": [
+     "Merged",
+     5
+    ]
+   }
+  ]
+ ],
+ "load": [
+  [
+   [
+    "BW 黑白.npy",
+    "BW"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       32,
+       3
+      ],
+      "digest": "afd3adbf3466118710b472bf59cf320961f9596de164096f522f14051c35adfc"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       32,
+       5
+      ],
+      "digest": "93c0d485cd9f87e17e1354422381032c6323c21a50926fba44a2f6489bfe31f6"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "RYBW top.npy",
+    "4-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1024,
+       3
+      ],
+      "digest": "ac3a4f1f209feba19eddd6ae163746051256ea03ce63d112acbfe63739466eea"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       1024,
+       5
+      ],
+      "digest": "a7757ee684e4ee950956ebda7f913e20bae3500e132e258bbbb0c540407e98b5"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "sub/dir/CMYW 6-color.npy",
+    "6-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1296,
+       3
+      ],
+      "digest": "d9eea21db62456812b3e9e23db36a4beadd5985b0c2473b9754fb88dfedab67c"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       1296,
+       5
+      ],
+      "digest": "dc0e5dd91f22a01d5cac7922f0fd83987464747c01a5b97cfeabd2e11cc4274d"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/flat8色.npy",
+    "8-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       2738,
+       3
+      ],
+      "digest": "f491cf92c03370a21ee978c6f31252190c1c1592fa60d27726e95c772fb0aef2"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       2738,
+       5
+      ],
+      "digest": "1a6bcca720a1f1726ac81daa81bf0d0ac6c3e8444927c2b1dd8da9413d5b0bd6"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "sub/5COLOR.npy",
+    "5-Color Extended"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       2468,
+       3
+      ],
+      "digest": "7291876600355efbed81e70c2b53e2671d0e2558439403aa547eca85292fd178"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       2468,
+       6
+      ],
+      "digest": "6d958e41878cd8994cec5eab28efbf4199df82190f004ddcdc58c5ccaab6f4c2"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/merged.npz",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       40,
+       3
+      ],
+      "digest": "f9b00f6cf6ef9df077b397eb0ad0e0e76f61fe7b98653bd49274326da8075c73"
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       40,
+       5
+      ],
+      "digest": "d2e6b1ac4697e90c0074444da5ba7a442c7d85492d35950e760091616148b0b1"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/plain.npz",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "int16",
+      "shape": [
+       12,
+       3
+      ],
+      "data": [
+       202,
+       47,
+       25,
+       29,
+       141,
+       5,
+       218,
+       106,
+       11,
+       106,
+       153,
+       185,
+       45,
+       46,
+       142,
+       233,
+       97,
+       244,
+       73,
+       173,
+       113,
+       144,
+       192,
+       38,
+       254,
+       144,
+       149,
+       241,
+       204,
+       139,
+       217,
+       255,
+       139,
+       60,
+       179,
+       83
+      ]
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       12,
+       5
+      ],
+      "data": [
+       5,
+       2,
+       6,
+       7,
+       1,
+       0,
+       5,
+       3,
+       4,
+       4,
+       2,
+       -1,
+       0,
+       2,
+       4,
+       3,
+       4,
+       5,
+       3,
+       3,
+       1,
+       0,
+       6,
+       0,
+       6,
+       2,
+       6,
+       1,
+       1,
+       3,
+       3,
+       6,
+       -1,
+       3,
+       6,
+       3,
+       0,
+       -1,
+       6,
+       0,
+       5,
+       4,
+       3,
+       -1,
+       -1,
+       2,
+       5,
+       1,
+       0,
+       0,
+       2,
+       3,
+       3,
+       1,
+       -1,
+       2,
+       7,
+       3,
+       1,
+       3
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Cloud/merged3d.npz",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       2,
+       4,
+       3,
+       3
+      ],
+      "digest": "92c97f9097a82efb2422c6d9581ede9771a4e43b3784be531b17fa1265a16f3e"
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       24,
+       5
+      ],
+      "digest": "22b283853e1f69c7e81a2aab0a42a90206664bfe327d274a624302b835e6eb92"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed.json",
+    "4-Color (RYBW)"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       13,
+       3
+      ],
+      "data": [
+       0,
+       255,
+       0,
+       7,
+       255,
+       0,
+       14,
+       255,
+       0,
+       21,
+       255,
+       0,
+       28,
+       255,
+       0,
+       35,
+       255,
+       0,
+       42,
+       255,
+       1,
+       49,
+       255,
+       2,
+       56,
+       255,
+       3,
+       63,
+       255,
+       4,
+       70,
+       255,
+       5,
+       1,
+       2,
+       1,
+       255,
+       0,
+       0
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       13,
+       5
+      ],
+      "digest": "b410b3f265a4790296bd263ef43e0fbcbe29b84bdb93b8c7a0293d3764549124"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/a.json",
+    "4-Color (RYBW)"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1,
+       3
+      ],
+      "data": [
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       1,
+       5
+      ],
+      "data": [
+       0,
+       5,
+       3,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed_count.json",
+    "BW (Black & White)"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1296,
+       3
+      ],
+      "digest": "b9630810ca92eef5f4541b2c1ca64fe673527ec9f7e87e7ed497d04bd560ca47"
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       1296,
+       5
+      ],
+      "digest": "ee2f84e051f2953528917ab11fd8c5dee16ee89874bd1ebc9657800fa7542d31"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed_mode.json",
+    "6-Color (RYBWGK 1296)"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       0,
+       3
+      ],
+      "data": []
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       0,
+       5
+      ],
+      "data": []
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/nested_mode.json",
+    "8-Color Max"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       0,
+       3
+      ],
+      "data": []
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       0,
+       5
+      ],
+      "data": []
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed6.json",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       3,
+       3
+      ],
+      "data": [
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       3,
+       3,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       3,
+       6
+      ],
+      "data": [
+       0,
+       5,
+       3,
+       6,
+       0,
+       5,
+       0,
+       5,
+       3,
+       6,
+       0,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/flat.json",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       10,
+       20,
+       30,
+       255,
+       0,
+       5,
+       1,
+       2,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       6,
+       5
+      ],
+      "data": [
+       0,
+       5,
+       -1,
+       6,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed_missing.json",
+    "BW"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       32,
+       3
+      ],
+      "digest": "b1990f85b0668624c92e8b6c7dfb1ef4760709b66ccb6f8655cc0f13e3c23e57"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       32,
+       5
+      ],
+      "digest": "93c0d485cd9f87e17e1354422381032c6323c21a50926fba44a2f6489bfe31f6"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed.msgpack",
+    "4-Color (RYBW)"
+   ],
+   {
+    "error": [
+     "ValueError",
+     "This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`."
+    ]
+   }
+  ],
+  [
+   [
+    "Custom/pkg.msgpack",
+    "4-Color (RYBW)"
+   ],
+   {
+    "error": [
+     "ValueError",
+     "This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`."
+    ]
+   }
+  ],
+  [
+   [
+    "Custom/a.npy",
+    "4-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1024,
+       3
+      ],
+      "digest": "81a1cd4f7852b7949deb97e7f6490e58cec83a2984fb4d277f4aa9354b4a2dcb"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       1024,
+       5
+      ],
+      "digest": "a7757ee684e4ee950956ebda7f913e20bae3500e132e258bbbb0c540407e98b5"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/int64.npy",
+    "BW"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "int64",
+      "shape": [
+       36,
+       3
+      ],
+      "digest": "4e1c18901fbf60e277aba3baa1d2fc1bbab0cac41c6b3c63631dd93b28ca53b8"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       36,
+       5
+      ],
+      "digest": "2f9c704cb98e6d74a469e83d31de155341a9df51e791aef776685f0a2ad256a7"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/one_dim.npy",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       4,
+       3
+      ],
+      "data": [
+       181,
+       119,
+       216,
+       210,
+       170,
+       134,
+       227,
+       237,
+       244,
+       229,
+       205,
+       232
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       4,
+       5
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/empty.npy",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       0,
+       3
+      ],
+      "data": []
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       0,
+       5
+      ],
+      "data": []
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/uint16.npy",
+    "6-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint16",
+      "shape": [
+       1296,
+       3
+      ],
+      "digest": "d3bdcb5c85d0995f4379fefe65958c7d1bc80a6bbdade29acb91933eb0ff2e52"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       1296,
+       5
+      ],
+      "digest": "dc0e5dd91f22a01d5cac7922f0fd83987464747c01a5b97cfeabd2e11cc4274d"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "UPPER.NPY",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       4,
+       3
+      ],
+      "data": [
+       163,
+       44,
+       147,
+       241,
+       227,
+       28,
+       199,
+       106,
+       79,
+       247,
+       181,
+       44
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       4,
+       5
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "ab-BW-cd.npy",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       5,
+       3
+      ],
+      "data": [
+       201,
+       210,
+       11,
+       121,
+       177,
+       57,
+       7,
+       200,
+       70,
+       92,
+       24,
+       154,
+       153,
+       189,
+       29
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       5,
+       5
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "sub/dir/CMYW 6-color.npy",
+    "6-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1296,
+       3
+      ],
+      "digest": "d9eea21db62456812b3e9e23db36a4beadd5985b0c2473b9754fb88dfedab67c"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       1296,
+       5
+      ],
+      "digest": "dc0e5dd91f22a01d5cac7922f0fd83987464747c01a5b97cfeabd2e11cc4274d"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/a.npy",
+    "4-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1024,
+       3
+      ],
+      "digest": "81a1cd4f7852b7949deb97e7f6490e58cec83a2984fb4d277f4aa9354b4a2dcb"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       1024,
+       5
+      ],
+      "digest": "a7757ee684e4ee950956ebda7f913e20bae3500e132e258bbbb0c540407e98b5"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "BW 黑白.npy",
+    "Merged"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       32,
+       3
+      ],
+      "digest": "afd3adbf3466118710b472bf59cf320961f9596de164096f522f14051c35adfc"
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       32,
+       5
+      ],
+      "digest": "1eeb20a7f3d755dc4942dd3d429c8968f4b7560f7babbd7e0e021c9a4e2678d9"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "BW 黑白.npy",
+    "6-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       32,
+       3
+      ],
+      "digest": "afd3adbf3466118710b472bf59cf320961f9596de164096f522f14051c35adfc"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       32,
+       5
+      ],
+      "digest": "0428ba02a0735d2dc4adfc0e30225de1b93f741f55db1883de28741bf97670ca"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "BW 黑白.npy",
+    "8-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       32,
+       3
+      ],
+      "digest": "afd3adbf3466118710b472bf59cf320961f9596de164096f522f14051c35adfc"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       32,
+       5
+      ],
+      "digest": "938d986407bfa382b3f449790db9228c3949e9d40ac0a41518e963d4e80b4b0f"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "BW 黑白.npy",
+    "5-Color Extended"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       32,
+       3
+      ],
+      "digest": "afd3adbf3466118710b472bf59cf320961f9596de164096f522f14051c35adfc"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       32,
+       6
+      ],
+      "digest": "e424006b5ff7f7415f93cfb8c198541a3c2359e1257649fef4459ffd6d79741a"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "BW 黑白.npy",
+    "BW"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       32,
+       3
+      ],
+      "digest": "afd3adbf3466118710b472bf59cf320961f9596de164096f522f14051c35adfc"
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       32,
+       5
+      ],
+      "digest": "93c0d485cd9f87e17e1354422381032c6323c21a50926fba44a2f6489bfe31f6"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed.json",
+    "6-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       13,
+       3
+      ],
+      "data": [
+       0,
+       255,
+       0,
+       7,
+       255,
+       0,
+       14,
+       255,
+       0,
+       21,
+       255,
+       0,
+       28,
+       255,
+       0,
+       35,
+       255,
+       0,
+       42,
+       255,
+       1,
+       49,
+       255,
+       2,
+       56,
+       255,
+       3,
+       63,
+       255,
+       4,
+       70,
+       255,
+       5,
+       1,
+       2,
+       1,
+       255,
+       0,
+       0
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       13,
+       5
+      ],
+      "digest": "b410b3f265a4790296bd263ef43e0fbcbe29b84bdb93b8c7a0293d3764549124"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/a.json",
+    "4-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1,
+       3
+      ],
+      "data": [
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       1,
+       5
+      ],
+      "data": [
+       0,
+       5,
+       3,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed_nopalette.json",
+    "4-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1,
+       3
+      ],
+      "data": [
+       9,
+       9,
+       9
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       1,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       -1,
+       3,
+       1
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/flat.json",
+    "8-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       10,
+       20,
+       30,
+       255,
+       0,
+       5,
+       1,
+       2,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       6,
+       5
+      ],
+      "data": [
+       0,
+       5,
+       -1,
+       6,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed.msgpack",
+    "4-Color"
+   ],
+   {
+    "error": [
+     "ValueError",
+     "This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`."
+    ]
+   }
+  ],
+  [
+   [
+    "Custom/empty.npy",
+    "BW"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       0,
+       3
+      ],
+      "data": []
+     },
+     "stacks": {
+      "dtype": "float64",
+      "shape": [
+       0
+      ],
+      "data": []
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/empty.npy",
+    "6-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       0,
+       3
+      ],
+      "data": []
+     },
+     "stacks": {
+      "dtype": "float64",
+      "shape": [
+       0
+      ],
+      "data": []
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed_count.json",
+    "6-Color (RYBWGK 1296)"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1296,
+       3
+      ],
+      "digest": "b9630810ca92eef5f4541b2c1ca64fe673527ec9f7e87e7ed497d04bd560ca47"
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       1296,
+       5
+      ],
+      "digest": "ee2f84e051f2953528917ab11fd8c5dee16ee89874bd1ebc9657800fa7542d31"
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/one_dim.npy",
+    "4-Color"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       4,
+       3
+      ],
+      "data": [
+       181,
+       119,
+       216,
+       210,
+       170,
+       134,
+       227,
+       237,
+       244,
+       229,
+       205,
+       232
+      ]
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       4,
+       5
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       5,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       6
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Custom/merged.npz",
+    "BW"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       40,
+       3
+      ],
+      "digest": "f9b00f6cf6ef9df077b397eb0ad0e0e76f61fe7b98653bd49274326da8075c73"
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       40,
+       5
+      ],
+      "digest": "d2e6b1ac4697e90c0074444da5ba7a442c7d85492d35950e760091616148b0b1"
+     }
+    }
+   }
+  ]
+ ],
+ "rebuild": [
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    0,
+    "BW",
+    "x.npy"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7,
+       128,
+       128,
+       128,
+       255,
+       0,
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "float64",
+      "shape": [
+       0
+      ],
+      "data": []
+     }
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    6,
+    "4-Color",
+    null
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7,
+       128,
+       128,
+       128,
+       255,
+       0,
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       6,
+       5
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    6,
+    "4-Color",
+    "a-CMYW.npy"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7,
+       128,
+       128,
+       128,
+       255,
+       0,
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       6,
+       5
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    1296,
+    "6-Color",
+    null
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7,
+       128,
+       128,
+       128,
+       255,
+       0,
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       1296,
+       5
+      ],
+      "digest": "0a2a42311b209a6bf26ddcb9481fdcb9a04cf98e8691fff4ef7782cafdd3c36a"
+     }
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    3,
+    "6-Color",
+    "x-rybw.npy"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       3,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7
+      ]
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       3,
+       5
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       5,
+       5,
+       5,
+       5,
+       5,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    2468,
+    "5-Color Extended",
+    "x.json"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7,
+       128,
+       128,
+       128,
+       255,
+       0,
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       2468,
+       6
+      ],
+      "digest": "6d958e41878cd8994cec5eab28efbf4199df82190f004ddcdc58c5ccaab6f4c2"
+     }
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    3,
+    "5-Color Extended",
+    "lut-preset/Custom/merged.npz"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7,
+       128,
+       128,
+       128,
+       255,
+       0,
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       40,
+       5
+      ],
+      "digest": "0999d9c47b3bc186c441b5894a3ceb1225f7cee7b3a24d90d75b34fe6159cb5e"
+     }
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    6,
+    "Unknown",
+    "x.npy"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7,
+       128,
+       128,
+       128,
+       255,
+       0,
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       6,
+       5
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      12,
+      200,
+      7,
+      128,
+      128,
+      128,
+      255,
+      0,
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    6,
+    "5-Color Extended",
+    "y.npy"
+   ],
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       6,
+       3
+      ],
+      "data": [
+       0,
+       0,
+       0,
+       255,
+       255,
+       255,
+       12,
+       200,
+       7,
+       128,
+       128,
+       128,
+       255,
+       0,
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "stacks": {
+      "dtype": "int64",
+      "shape": [
+       6,
+       6
+      ],
+      "data": [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       5,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       3,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       6,
+       -1,
+       0,
+       0,
+       0,
+       5,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       5,
+       5
+      ]
+     }
+    }
+   }
+  ]
+ ],
+ "compat": [
+  [
+   [],
+   [
+    false,
+    "至少需要两个 LUT"
+   ]
+  ],
+  [
+   [
+    "6-Color"
+   ],
+   [
+    false,
+    "至少需要两个 LUT"
+   ]
+  ],
+  [
+   [
+    "BW",
+    "4-Color"
+   ],
+   [
+    false,
+    "合并组合必须包含至少一个 6色或8色 LUT"
+   ]
+  ],
+  [
+   [
+    "6-Color",
+    "BW",
+    "4-Color"
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  [
+   [
+    "6-Color",
+    "Merged"
+   ],
+   [
+    false,
+    "6色模式下不允许包含: Merged"
+   ]
+  ],
+  [
+   [
+    "8-Color",
+    "Merged",
+    "5-Color Extended"
+   ],
+   [
+    false,
+    "不允许包含已合并的 LUT: Merged, 5-Color Extended"
+   ]
+  ],
+  [
+   [
+    "8-Color",
+    "6-Color",
+    "BW"
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  [
+   [
+    "6-Color",
+    "8-Color"
+   ],
+   [
+    true,
+    ""
+   ]
+  ],
+  [
+   [
+    "6-Color",
+    "5-Color Extended",
+    "x"
+   ],
+   [
+    false,
+    "6色模式下不允许包含: 5-Color Extended, x"
+   ]
+  ],
+  [
+   [
+    "4-Color",
+    "BW"
+   ],
+   [
+    false,
+    "合并组合必须包含至少一个 6色或8色 LUT"
+   ]
+  ]
+ ],
+ "print_params": [
+  [
+   [],
+   [
+    true,
+    []
+   ]
+  ],
+  [
+   [
+    "m8"
+   ],
+   [
+    true,
+    []
+   ]
+  ],
+  [
+   [
+    "m8",
+    "m8"
+   ],
+   [
+    true,
+    []
+   ]
+  ],
+  [
+   [
+    "m8",
+    "bw_empty"
+   ],
+   [
+    false,
+    [
+     "line_width_mm 不一致: 0.4000, 0.4200"
+    ]
+   ]
+  ],
+  [
+   [
+    "m8",
+    "bw_empty",
+    "m6",
+    "rybw4"
+   ],
+   [
+    false,
+    [
+     "layer_height_mm 不一致: 0.0800, 0.1000, 0.1200",
+     "line_width_mm 不一致: 0.4000, 0.4200"
+    ]
+   ]
+  ],
+  [
+   [
+    "rybw4",
+    "m6"
+   ],
+   [
+    false,
+    [
+     "layer_height_mm 不一致: 0.1000, 0.1200"
+    ]
+   ]
+  ]
+ ],
+ "normalize": [
+  [
+   [
+    null,
+    "BW",
+    null,
+    null
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      0,
+      0
+     ],
+     "data": []
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int64",
+     "shape": [
+      3,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "BW",
+    "x.npy",
+    null
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      3,
+      5
+     ],
+     "data": [
+      0,
+      4,
+      4,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "float64",
+     "shape": [
+      2,
+      5
+     ],
+     "data": [
+      0.5,
+      1.5,
+      2.5,
+      3.5,
+      3.5,
+      3.5,
+      2.5,
+      1.5,
+      0.5,
+      0.5
+     ]
+    },
+    "4-Color",
+    "my CMYW.npy",
+    null
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      2,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      3,
+      2,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      1,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      3
+     ]
+    },
+    "4-Color",
+    "x.npy",
+    "rybw4"
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      5
+     ],
+     "data": [
+      0,
+      5,
+      3,
+      6,
+      6
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      2
+     ],
+     "data": [
+      0,
+      1
+     ]
+    },
+    "BW",
+    null,
+    null
+   ],
+   {
+    "error": [
+     "ValueError",
+     "Stacks for LUT comparison must be a 2D array"
+    ]
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      0,
+      5
+     ],
+     "data": []
+    },
+    "BW",
+    null,
+    null
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      0,
+      5
+     ],
+     "data": []
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "6-Color",
+    "x.npy",
+    "m6"
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      5,
+      6,
+      7,
+      3,
+      4
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "6-Color",
+    "x.npy",
+    null
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      7,
+      3,
+      4
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    },
+    "5-Color Extended",
+    null,
+    null
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      5,
+      3,
+      6,
+      4,
+      7
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    },
+    "8-Color",
+    null,
+    null
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    },
+    "Odd",
+    "x.npy",
+    null
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      6
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    }
+   }
+  ]
+ ],
+ "labels": [
+  "Air",
+  "White",
+  "Green",
+  "Unknown(8)",
+  "Unknown(-2)",
+  "Yellow"
+ ],
+ "compare": [
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      7,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      200,
+      100,
+      50,
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      90,
+      90,
+      90,
+      10,
+      20,
+      31,
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "dtype": "int32",
+     "shape": [
+      7,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      180,
+      110,
+      60,
+      3,
+      1,
+      0,
+      250,
+      250,
+      250,
+      0,
+      0,
+      255,
+      11,
+      21,
+      30
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      5,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    },
+    3
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 4,
+      "recipe_coverage_a": 0.666667,
+      "recipe_coverage_b": 0.8,
+      "mean_delta_e00": 1.982323,
+      "median_delta_e00": 0.907712,
+      "p95_delta_e00": 5.346266,
+      "max_delta_e00": 6.113868,
+      "identical_rgb_count": 1,
+      "recipes_only_in_a": 2,
+      "recipes_only_in_b": 1
+     },
+     "warnings": [
+      "LUT A contains 1 duplicate recipe rows; kept the first occurrence for each recipe",
+      "LUT B row mismatch: rgb=6, stacks=5; using first 5"
+     ],
+     "worst_diffs": [
+      {
+       "recipe_key": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "recipe": [
+        "Cyan",
+        "Cyan",
+        "Cyan",
+        "Cyan",
+        "Cyan"
+       ],
+       "rgb_a": [
+        200,
+        100,
+        50
+       ],
+       "rgb_b": [
+        180,
+        110,
+        60
+       ],
+       "hex_a": "#C86432",
+       "hex_b": "#B46E3C",
+       "delta_e00": 6.113868
+      },
+      {
+       "recipe_key": [
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "recipe": [
+        "Black",
+        "Black",
+        "Black",
+        "Black",
+        "Black"
+       ],
+       "rgb_a": [
+        255,
+        255,
+        255
+       ],
+       "rgb_b": [
+        250,
+        250,
+        250
+       ],
+       "hex_a": "#FFFFFF",
+       "hex_b": "#FAFAFA",
+       "delta_e00": 0.996523
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "White",
+        "White"
+       ],
+       "rgb_a": [
+        0,
+        0,
+        0
+       ],
+       "rgb_b": [
+        3,
+        1,
+        0
+       ],
+       "hex_a": "#000000",
+       "hex_b": "#030100",
+       "delta_e00": 0.818901
+      }
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      7,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      200,
+      100,
+      50,
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      90,
+      90,
+      90,
+      10,
+      20,
+      31,
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "dtype": "int32",
+     "shape": [
+      7,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      180,
+      110,
+      60,
+      3,
+      1,
+      0,
+      250,
+      250,
+      250,
+      0,
+      0,
+      255,
+      11,
+      21,
+      30
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      5,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    },
+    10
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 4,
+      "recipe_coverage_a": 0.666667,
+      "recipe_coverage_b": 0.8,
+      "mean_delta_e00": 1.982323,
+      "median_delta_e00": 0.907712,
+      "p95_delta_e00": 5.346266,
+      "max_delta_e00": 6.113868,
+      "identical_rgb_count": 1,
+      "recipes_only_in_a": 2,
+      "recipes_only_in_b": 1
+     },
+     "warnings": [
+      "LUT A contains 1 duplicate recipe rows; kept the first occurrence for each recipe",
+      "LUT B row mismatch: rgb=6, stacks=5; using first 5"
+     ],
+     "worst_diffs": [
+      {
+       "recipe_key": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "recipe": [
+        "Cyan",
+        "Cyan",
+        "Cyan",
+        "Cyan",
+        "Cyan"
+       ],
+       "rgb_a": [
+        200,
+        100,
+        50
+       ],
+       "rgb_b": [
+        180,
+        110,
+        60
+       ],
+       "hex_a": "#C86432",
+       "hex_b": "#B46E3C",
+       "delta_e00": 6.113868
+      },
+      {
+       "recipe_key": [
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "recipe": [
+        "Black",
+        "Black",
+        "Black",
+        "Black",
+        "Black"
+       ],
+       "rgb_a": [
+        255,
+        255,
+        255
+       ],
+       "rgb_b": [
+        250,
+        250,
+        250
+       ],
+       "hex_a": "#FFFFFF",
+       "hex_b": "#FAFAFA",
+       "delta_e00": 0.996523
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "White",
+        "White"
+       ],
+       "rgb_a": [
+        0,
+        0,
+        0
+       ],
+       "rgb_b": [
+        3,
+        1,
+        0
+       ],
+       "hex_a": "#000000",
+       "hex_b": "#030100",
+       "delta_e00": 0.818901
+      },
+      {
+       "recipe_key": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ],
+       "recipe": [
+        "White",
+        "Cyan",
+        "Magenta",
+        "Yellow",
+        "Black"
+       ],
+       "rgb_a": [
+        10,
+        20,
+        30
+       ],
+       "rgb_b": [
+        10,
+        20,
+        30
+       ],
+       "hex_a": "#0A141E",
+       "hex_b": "#0A141E",
+       "delta_e00": 0.0
+      }
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      2,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      200,
+      100,
+      50
+     ]
+    },
+    {
+     "dtype": "int32",
+     "shape": [
+      2,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "dtype": "uint8",
+     "shape": [
+      2,
+      3
+     ],
+     "data": [
+      3,
+      1,
+      0,
+      250,
+      250,
+      250
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      2,
+      5
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
+    },
+    10
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 0,
+      "recipe_coverage_a": 0.0,
+      "recipe_coverage_b": 0.0,
+      "mean_delta_e00": 0.0,
+      "median_delta_e00": 0.0,
+      "p95_delta_e00": 0.0,
+      "max_delta_e00": 0.0,
+      "identical_rgb_count": 0,
+      "recipes_only_in_a": 2,
+      "recipes_only_in_b": 2
+     },
+     "warnings": [],
+     "worst_diffs": []
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      0,
+      3
+     ],
+     "data": []
+    },
+    {
+     "dtype": "int32",
+     "shape": [
+      0,
+      5
+     ],
+     "data": []
+    },
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      180,
+      110,
+      60,
+      3,
+      1,
+      0,
+      250,
+      250,
+      250,
+      0,
+      0,
+      255,
+      11,
+      21,
+      30
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      5,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    },
+    10
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 0,
+      "recipe_coverage_a": 0.0,
+      "recipe_coverage_b": 0.0,
+      "mean_delta_e00": 0.0,
+      "median_delta_e00": 0.0,
+      "p95_delta_e00": 0.0,
+      "max_delta_e00": 0.0,
+      "identical_rgb_count": 0,
+      "recipes_only_in_a": 0,
+      "recipes_only_in_b": 5
+     },
+     "warnings": [
+      "LUT B row mismatch: rgb=6, stacks=5; using first 5"
+     ],
+     "worst_diffs": []
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      7,
+      2
+     ],
+     "data": [
+      10,
+      20,
+      200,
+      100,
+      0,
+      0,
+      255,
+      255,
+      90,
+      90,
+      10,
+      20,
+      5,
+      5
+     ]
+    },
+    {
+     "dtype": "int32",
+     "shape": [
+      7,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      180,
+      110,
+      60,
+      3,
+      1,
+      0,
+      250,
+      250,
+      250,
+      0,
+      0,
+      255,
+      11,
+      21,
+      30
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      5,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    },
+    10
+   ],
+   {
+    "error": [
+     "ValueError",
+     "LUT A RGB data must be shaped as (N, 3)"
+    ]
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      7,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      200,
+      100,
+      50,
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      90,
+      90,
+      90,
+      10,
+      20,
+      31,
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "dtype": "int32",
+     "shape": [
+      7,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      2
+     ],
+     "data": [
+      10,
+      20,
+      180,
+      110,
+      3,
+      1,
+      250,
+      250,
+      0,
+      0,
+      11,
+      21
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      5,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    },
+    10
+   ],
+   {
+    "error": [
+     "ValueError",
+     "LUT B RGB data must be shaped as (N, 3)"
+    ]
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      7,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      200,
+      100,
+      50,
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      90,
+      90,
+      90,
+      10,
+      20,
+      31,
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "dtype": "int32",
+     "shape": [
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      180,
+      110,
+      60,
+      3,
+      1,
+      0,
+      250,
+      250,
+      250,
+      0,
+      0,
+      255,
+      11,
+      21,
+      30
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      5,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      7
+     ]
+    },
+    10
+   ],
+   {
+    "error": [
+     "ValueError",
+     "Stacks for LUT comparison must be 2D arrays"
+    ]
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "uint8",
+     "shape": [
+      7,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      200,
+      100,
+      50,
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      90,
+      90,
+      90,
+      10,
+      20,
+      31,
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "dtype": "float64",
+     "shape": [
+      7,
+      5
+     ],
+     "data": [
+      0.25,
+      1.25,
+      2.25,
+      3.25,
+      4.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      4.25,
+      4.25,
+      4.25,
+      4.25,
+      4.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      0.25,
+      1.25,
+      2.25,
+      3.25,
+      5.25
+     ]
+    },
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      10,
+      20,
+      30,
+      180,
+      110,
+      60,
+      3,
+      1,
+      0,
+      250,
+      250,
+      250,
+      0,
+      0,
+      255,
+      11,
+      21,
+      30
+     ]
+    },
+    {
+     "dtype": "int32",
+     "shape": [
+      6,
+      6
+     ],
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    10
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 0,
+      "recipe_coverage_a": 0.0,
+      "recipe_coverage_b": 0.0,
+      "mean_delta_e00": 0.0,
+      "median_delta_e00": 0.0,
+      "p95_delta_e00": 0.0,
+      "max_delta_e00": 0.0,
+      "identical_rgb_count": 0,
+      "recipes_only_in_a": 6,
+      "recipes_only_in_b": 1
+     },
+     "warnings": [
+      "LUT A contains 1 duplicate recipe rows; kept the first occurrence for each recipe",
+      "LUT B contains 5 duplicate recipe rows; kept the first occurrence for each recipe"
+     ],
+     "worst_diffs": []
+    }
+   }
+  ]
+ ],
+ "compare_files": [
+  [
+   [
+    "RYBW top.npy",
+    "Custom/a.npy"
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 243,
+      "recipe_coverage_a": 1.0,
+      "recipe_coverage_b": 0.237305,
+      "mean_delta_e00": 47.481943,
+      "median_delta_e00": 46.304693,
+      "p95_delta_e00": 86.563872,
+      "max_delta_e00": 108.73817,
+      "identical_rgb_count": 0,
+      "recipes_only_in_a": 0,
+      "recipes_only_in_b": 781
+     },
+     "warnings": [
+      "LUT A contains 781 duplicate recipe rows; kept the first occurrence for each recipe"
+     ],
+     "worst_diffs": [
+      {
+       "recipe_key": [
+        5,
+        6,
+        0,
+        0,
+        5
+       ],
+       "recipe": [
+        "Red",
+        "Deep Blue",
+        "White",
+        "White",
+        "Red"
+       ],
+       "rgb_a": [
+        97,
+        242,
+        3
+       ],
+       "rgb_b": [
+        175,
+        2,
+        243
+       ],
+       "hex_a": "#61F203",
+       "hex_b": "#AF02F3",
+       "delta_e00": 108.73817
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        6,
+        0,
+        0
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "Deep Blue",
+        "White",
+        "White"
+       ],
+       "rgb_a": [
+        60,
+        12,
+        166
+       ],
+       "rgb_b": [
+        218,
+        242,
+        77
+       ],
+       "hex_a": "#3C0CA6",
+       "hex_b": "#DAF24D",
+       "delta_e00": 102.852493
+      },
+      {
+       "recipe_key": [
+        6,
+        6,
+        6,
+        5,
+        5
+       ],
+       "recipe": [
+        "Deep Blue",
+        "Deep Blue",
+        "Deep Blue",
+        "Red",
+        "Red"
+       ],
+       "rgb_a": [
+        179,
+        58,
+        208
+       ],
+       "rgb_b": [
+        62,
+        234,
+        84
+       ],
+       "hex_a": "#B33AD0",
+       "hex_b": "#3EEA54",
+       "delta_e00": 99.705635
+      },
+      {
+       "recipe_key": [
+        0,
+        5,
+        6,
+        5,
+        6
+       ],
+       "recipe": [
+        "White",
+        "Red",
+        "Deep Blue",
+        "Red",
+        "Deep Blue"
+       ],
+       "rgb_a": [
+        200,
+        15,
+        230
+       ],
+       "rgb_b": [
+        138,
+        232,
+        78
+       ],
+       "hex_a": "#C80FE6",
+       "hex_b": "#8AE84E",
+       "delta_e00": 99.607261
+      },
+      {
+       "recipe_key": [
+        6,
+        5,
+        6,
+        6,
+        5
+       ],
+       "recipe": [
+        "Deep Blue",
+        "Red",
+        "Deep Blue",
+        "Deep Blue",
+        "Red"
+       ],
+       "rgb_a": [
+        13,
+        242,
+        27
+       ],
+       "rgb_b": [
+        200,
+        87,
+        198
+       ],
+       "hex_a": "#0DF21B",
+       "hex_b": "#C857C6",
+       "delta_e00": 96.962873
+      },
+      {
+       "recipe_key": [
+        6,
+        0,
+        5,
+        0,
+        5
+       ],
+       "recipe": [
+        "Deep Blue",
+        "White",
+        "Red",
+        "White",
+        "Red"
+       ],
+       "rgb_a": [
+        145,
+        199,
+        25
+       ],
+       "rgb_b": [
+        128,
+        20,
+        207
+       ],
+       "hex_a": "#91C719",
+       "hex_b": "#8014CF",
+       "delta_e00": 96.069368
+      },
+      {
+       "recipe_key": [
+        5,
+        5,
+        0,
+        0,
+        6
+       ],
+       "recipe": [
+        "Red",
+        "Red",
+        "White",
+        "White",
+        "Deep Blue"
+       ],
+       "rgb_a": [
+        147,
+        36,
+        172
+       ],
+       "rgb_b": [
+        82,
+        203,
+        55
+       ],
+       "hex_a": "#9324AC",
+       "hex_b": "#52CB37",
+       "delta_e00": 95.889733
+      },
+      {
+       "recipe_key": [
+        6,
+        5,
+        5,
+        0,
+        5
+       ],
+       "recipe": [
+        "Deep Blue",
+        "Red",
+        "Red",
+        "White",
+        "Red"
+       ],
+       "rgb_a": [
+        95,
+        30,
+        161
+       ],
+       "rgb_b": [
+        209,
+        210,
+        11
+       ],
+       "hex_a": "#5F1EA1",
+       "hex_b": "#D1D20B",
+       "delta_e00": 91.96458
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        5,
+        5,
+        5
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "Red",
+        "Red",
+        "Red"
+       ],
+       "rgb_a": [
+        43,
+        250,
+        137
+       ],
+       "rgb_b": [
+        182,
+        45,
+        104
+       ],
+       "hex_a": "#2BFA89",
+       "hex_b": "#B62D68",
+       "delta_e00": 91.312783
+      },
+      {
+       "recipe_key": [
+        5,
+        6,
+        0,
+        6,
+        5
+       ],
+       "recipe": [
+        "Red",
+        "Deep Blue",
+        "White",
+        "Deep Blue",
+        "Red"
+       ],
+       "rgb_a": [
+        62,
+        1,
+        25
+       ],
+       "rgb_b": [
+        152,
+        230,
+        160
+       ],
+       "hex_a": "#3E0119",
+       "hex_b": "#98E6A0",
+       "delta_e00": 91.000435
+      }
+     ]
+    }
+   }
+  ],
+  [
+   [
+    "sub/dir/CMYW 6-color.npy",
+    "sub/dir/CMYW 6-color.npy"
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 780,
+      "recipe_coverage_a": 1.0,
+      "recipe_coverage_b": 1.0,
+      "mean_delta_e00": 0.0,
+      "median_delta_e00": 0.0,
+      "p95_delta_e00": 0.0,
+      "max_delta_e00": 0.0,
+      "identical_rgb_count": 780,
+      "recipes_only_in_a": 0,
+      "recipes_only_in_b": 0
+     },
+     "warnings": [
+      "LUT A contains 516 duplicate recipe rows; kept the first occurrence for each recipe",
+      "LUT B contains 516 duplicate recipe rows; kept the first occurrence for each recipe"
+     ],
+     "worst_diffs": [
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "White",
+        "White"
+       ],
+       "rgb_a": [
+        251,
+        54,
+        138
+       ],
+       "rgb_b": [
+        251,
+        54,
+        138
+       ],
+       "hex_a": "#FB368A",
+       "hex_b": "#FB368A",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "White",
+        "Cyan"
+       ],
+       "rgb_a": [
+        182,
+        208,
+        143
+       ],
+       "rgb_b": [
+        182,
+        208,
+        143
+       ],
+       "hex_a": "#B6D08F",
+       "hex_b": "#B6D08F",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        0,
+        2
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "White",
+        "Magenta"
+       ],
+       "rgb_a": [
+        221,
+        121,
+        238
+       ],
+       "rgb_b": [
+        221,
+        121,
+        238
+       ],
+       "hex_a": "#DD79EE",
+       "hex_b": "#DD79EE",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        0,
+        7
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "White",
+        "Green"
+       ],
+       "rgb_a": [
+        51,
+        116,
+        84
+       ],
+       "rgb_b": [
+        51,
+        116,
+        84
+       ],
+       "hex_a": "#337454",
+       "hex_b": "#337454",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        1,
+        2
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "Cyan",
+        "Magenta"
+       ],
+       "rgb_a": [
+        224,
+        84,
+        190
+       ],
+       "rgb_b": [
+        224,
+        84,
+        190
+       ],
+       "hex_a": "#E054BE",
+       "hex_b": "#E054BE",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        2,
+        1
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "Magenta",
+        "Cyan"
+       ],
+       "rgb_a": [
+        59,
+        200,
+        119
+       ],
+       "rgb_b": [
+        59,
+        200,
+        119
+       ],
+       "hex_a": "#3BC877",
+       "hex_b": "#3BC877",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        3,
+        0
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "Yellow",
+        "White"
+       ],
+       "rgb_a": [
+        10,
+        82,
+        218
+       ],
+       "rgb_b": [
+        10,
+        82,
+        218
+       ],
+       "hex_a": "#0A52DA",
+       "hex_b": "#0A52DA",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        7,
+        0
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "Green",
+        "White"
+       ],
+       "rgb_a": [
+        19,
+        232,
+        19
+       ],
+       "rgb_b": [
+        19,
+        232,
+        19
+       ],
+       "hex_a": "#13E813",
+       "hex_b": "#13E813",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        7,
+        1
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "Green",
+        "Cyan"
+       ],
+       "rgb_a": [
+        217,
+        169,
+        205
+       ],
+       "rgb_b": [
+        217,
+        169,
+        205
+       ],
+       "hex_a": "#D9A9CD",
+       "hex_b": "#D9A9CD",
+       "delta_e00": 0.0
+      },
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        7,
+        2
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "Green",
+        "Magenta"
+       ],
+       "rgb_a": [
+        128,
+        166,
+        172
+       ],
+       "rgb_b": [
+        128,
+        166,
+        172
+       ],
+       "hex_a": "#80A6AC",
+       "hex_b": "#80A6AC",
+       "delta_e00": 0.0
+      }
+     ]
+    }
+   }
+  ],
+  [
+   [
+    "BW 黑白.npy",
+    "RYBW top.npy"
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 1,
+      "recipe_coverage_a": 0.03125,
+      "recipe_coverage_b": 0.004115,
+      "mean_delta_e00": 49.336688,
+      "median_delta_e00": 49.336688,
+      "p95_delta_e00": 49.336688,
+      "max_delta_e00": 49.336688,
+      "identical_rgb_count": 0,
+      "recipes_only_in_a": 31,
+      "recipes_only_in_b": 242
+     },
+     "warnings": [
+      "LUT B contains 781 duplicate recipe rows; kept the first occurrence for each recipe"
+     ],
+     "worst_diffs": [
+      {
+       "recipe_key": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "recipe": [
+        "White",
+        "White",
+        "White",
+        "White",
+        "White"
+       ],
+       "rgb_a": [
+        175,
+        11,
+        160
+       ],
+       "rgb_b": [
+        1,
+        143,
+        175
+       ],
+       "hex_a": "#AF0BA0",
+       "hex_b": "#018FAF",
+       "delta_e00": 49.336688
+      }
+     ]
+    }
+   }
+  ],
+  [
+   [
+    "Custom/keyed.json",
+    "Custom/a.json"
+   ],
+   {
+    "value": {
+     "stats": {
+      "matched_recipe_count": 1,
+      "recipe_coverage_a": 0.090909,
+      "recipe_coverage_b": 1.0,
+      "mean_delta_e00": 87.912839,
+      "median_delta_e00": 87.912839,
+      "p95_delta_e00": 87.912839,
+      "max_delta_e00": 87.912839,
+      "identical_rgb_count": 0,
+      "recipes_only_in_a": 10,
+      "recipes_only_in_b": 0
+     },
+     "warnings": [
+      "LUT A contains 2 duplicate recipe rows; kept the first occurrence for each recipe"
+     ],
+     "worst_diffs": [
+      {
+       "recipe_key": [
+        0,
+        5,
+        3,
+        6,
+        0
+       ],
+       "recipe": [
+        "White",
+        "Red",
+        "Yellow",
+        "Deep Blue",
+        "White"
+       ],
+       "rgb_a": [
+        0,
+        255,
+        0
+       ],
+       "rgb_b": [
+        1,
+        2,
+        3
+       ],
+       "hex_a": "#00FF00",
+       "hex_b": "#010203",
+       "delta_e00": 87.912839
+      }
+     ]
+    }
+   }
+  ]
+ ],
+ "palettes": [
+  [
+   [
+    [
+     "m8",
+     "m6",
+     "rybw4"
+    ],
+    [
+     3,
+     2,
+     1
+    ]
+   ],
+   [
+    [
+     "White",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Cyan",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Magenta",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Yellow",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Black",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Red",
+     "PETG",
+     "#EE0000",
+     null
+    ],
+    [
+     "Deep Blue",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Green",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Blue",
+     "C",
+     null,
+     null
+    ],
+    [
+     "Brown",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Orange",
+     "PLA",
+     null,
+     null
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     "m6",
+     "m8"
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   [
+    [
+     "White",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Cyan",
+     "PLA",
+     "#00FFFF",
+     null
+    ],
+    [
+     "Magenta",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Yellow",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Black",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Red",
+     "PETG",
+     "#EE0000",
+     null
+    ],
+    [
+     "Deep Blue",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Green",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Brown",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Orange",
+     "PLA",
+     null,
+     null
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     "rybw4",
+     "m6",
+     "pred_d"
+    ],
+    [
+     1,
+     1,
+     5
+    ]
+   ],
+   [
+    [
+     "White",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Cyan",
+     "PLA",
+     "#00FFFF",
+     null
+    ],
+    [
+     "Magenta",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Yellow",
+     "B",
+     null,
+     null
+    ],
+    [
+     "Black",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Red",
+     "A",
+     null,
+     null
+    ],
+    [
+     "Green",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Blue",
+     "C",
+     null,
+     null
+    ],
+    [
+     "Brown",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Orange",
+     "PLA",
+     null,
+     null
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     "m8"
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     "White",
+     "PLA Basic",
+     null,
+     null
+    ],
+    [
+     "Cyan",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Magenta",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Yellow",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Black",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Red",
+     "PETG",
+     "#EE0000",
+     null
+    ],
+    [
+     "Deep Blue",
+     "PLA",
+     null,
+     null
+    ],
+    [
+     "Green",
+     "PLA",
+     null,
+     null
+    ]
+   ]
+  ],
+  [
+   [
+    [],
+    []
+   ],
+   []
+  ]
+ ],
+ "remaps": [
+  [
+   [
+    "m8",
+    "m6"
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     3
+    ]
+   ]
+  ],
+  [
+   [
+    "m6",
+    "rybw4"
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  ],
+  [
+   [
+    "rybw4",
+    "rybw4"
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  ],
+  [
+   [
+    "bw_empty",
+    "m8"
+   ],
+   []
+  ]
+ ],
+ "reindex": [
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      2,
+      5
+     ],
+     "data": [
+      0,
+      5,
+      3,
+      6,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "rybw4"
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      2,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int64",
+     "shape": [
+      1,
+      5
+     ],
+     "data": [
+      0,
+      5,
+      3,
+      6,
+      -1
+     ]
+    },
+    "m8"
+   ],
+   {
+    "value": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      5
+     ],
+     "data": [
+      0,
+      5,
+      3,
+      6,
+      -1
+     ]
+    }
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      1,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      9,
+      4,
+      -1
+     ]
+    },
+    "rybw4"
+   ],
+   {
+    "error": [
+     "ValueError",
+     "Missing palette entries for canonical channels: Cyan, Black, 9"
+    ]
+   }
+  ],
+  [
+   [
+    {
+     "dtype": "int32",
+     "shape": [
+      1,
+      5
+     ],
+     "data": [
+      0,
+      7,
+      4,
+      1,
+      2
+     ]
+    },
+    "m6"
+   ],
+   {
+    "value": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      5
+     ],
+     "data": [
+      0,
+      3,
+      5,
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  [
+   [
+    null,
+    "m8"
+   ],
+   {
+    "value": null
+   }
+  ]
+ ],
+ "merge": [
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        5,
+        3
+       ],
+       "data": [
+        129,
+        128,
+        128,
+        255,
+        255,
+        254,
+        30,
+        200,
+        30,
+        10,
+        251,
+        10,
+        60,
+        60,
+        200
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        5,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        7,
+        7,
+        7,
+        3,
+        7,
+        7,
+        7,
+        7,
+        7,
+        1,
+        2,
+        1,
+        2,
+        1
+       ]
+      },
+      "6-Color"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": [
+     "bw_empty",
+     "m8",
+     "m6"
+    ],
+    "names": [
+     "bw",
+     "eight",
+     "six"
+    ]
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       9,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       129,
+       128,
+       128,
+       255,
+       255,
+       254,
+       30,
+       200,
+       30,
+       60,
+       60,
+       200
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       9,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6,
+       0,
+       1,
+       2,
+       3,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       7,
+       7,
+       7,
+       7,
+       3,
+       1,
+       2,
+       1,
+       2,
+       1
+      ]
+     },
+     "stats": {
+      "total_before": 15,
+      "total_after": 9,
+      "exact_dupes": 1,
+      "similar_removed": 5,
+      "warnings": [
+       "layer_height_mm 不一致: 0.0800, 0.1000",
+       "line_width_mm 不一致: 0.4000, 0.4200"
+      ]
+     },
+     "merged_metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA\"}, \"Magenta\": {\"material\": \"PLA\"}, \"Yellow\": {\"material\": \"PLA\"}, \"Black\": {\"material\": \"PLA\"}, \"Red\": {\"material\": \"PETG\", \"hex_color\": \"#EE0000\"}, \"Deep Blue\": {\"material\": \"PLA\"}, \"Green\": {\"material\": \"PLA\"}, \"Brown\": {\"material\": \"PLA\"}, \"Orange\": {\"material\": \"PLA\"}}, \"manufacturer\": \"M8\", \"type\": \"PLA\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\"}",
+     "entry_sources": [
+      "eight",
+      "eight",
+      "eight",
+      "eight",
+      "eight",
+      "six",
+      "six",
+      "six",
+      "six"
+     ],
+     "saved": null,
+     "inputs_unchanged": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        5,
+        3
+       ],
+       "data": [
+        129,
+        128,
+        128,
+        255,
+        255,
+        254,
+        30,
+        200,
+        30,
+        10,
+        251,
+        10,
+        60,
+        60,
+        200
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        5,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        7,
+        7,
+        7,
+        3,
+        7,
+        7,
+        7,
+        7,
+        7,
+        1,
+        2,
+        1,
+        2,
+        1
+       ]
+      },
+      "6-Color"
+     ]
+    ],
+    "threshold": 0,
+    "metadata": null,
+    "names": null
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       14,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       101,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       129,
+       128,
+       128,
+       255,
+       255,
+       254,
+       30,
+       200,
+       30,
+       10,
+       251,
+       10,
+       60,
+       60,
+       200,
+       255,
+       255,
+       255,
+       128,
+       128,
+       128,
+       99,
+       100,
+       100
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       14,
+       5
+      ],
+      "digest": "72d2bea93dc0624c808279a5f78076c638e31dd4886a257557e932e7a5d32da0"
+     },
+     "stats": {
+      "total_before": 15,
+      "total_after": 14,
+      "exact_dupes": 1,
+      "similar_removed": 0,
+      "warnings": []
+     },
+     "merged_metadata": null,
+     "entry_sources": [
+      "LUT-1",
+      "LUT-1",
+      "LUT-1",
+      "LUT-1",
+      "LUT-1",
+      "LUT-1",
+      "LUT-2",
+      "LUT-2",
+      "LUT-2",
+      "LUT-2",
+      "LUT-2",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0"
+     ],
+     "saved": null,
+     "inputs_unchanged": null
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        5,
+        3
+       ],
+       "data": [
+        129,
+        128,
+        128,
+        255,
+        255,
+        254,
+        30,
+        200,
+        30,
+        10,
+        251,
+        10,
+        60,
+        60,
+        200
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        5,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        7,
+        7,
+        7,
+        3,
+        7,
+        7,
+        7,
+        7,
+        7,
+        1,
+        2,
+        1,
+        2,
+        1
+       ]
+      },
+      "6-Color"
+     ]
+    ],
+    "threshold": 10.0,
+    "metadata": [],
+    "names": []
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       8,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       129,
+       128,
+       128,
+       255,
+       255,
+       254,
+       30,
+       200,
+       30
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       8,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6,
+       0,
+       1,
+       2,
+       3,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       7,
+       7,
+       7,
+       7,
+       3
+      ]
+     },
+     "stats": {
+      "total_before": 15,
+      "total_after": 8,
+      "exact_dupes": 1,
+      "similar_removed": 6,
+      "warnings": []
+     },
+     "merged_metadata": null,
+     "entry_sources": [
+      "LUT-1",
+      "LUT-1",
+      "LUT-1",
+      "LUT-1",
+      "LUT-1",
+      "LUT-2",
+      "LUT-2",
+      "LUT-2"
+     ],
+     "saved": null,
+     "inputs_unchanged": []
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        5,
+        3
+       ],
+       "data": [
+        129,
+        128,
+        128,
+        255,
+        255,
+        254,
+        30,
+        200,
+        30,
+        10,
+        251,
+        10,
+        60,
+        60,
+        200
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        5,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        7,
+        7,
+        7,
+        3,
+        7,
+        7,
+        7,
+        7,
+        7,
+        1,
+        2,
+        1,
+        2,
+        1
+       ]
+      },
+      "6-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 1.5,
+    "metadata": [
+     "m6",
+     "bw_empty"
+    ],
+    "names": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       7,
+       3
+      ],
+      "data": [
+       129,
+       128,
+       128,
+       255,
+       255,
+       254,
+       30,
+       200,
+       30,
+       10,
+       251,
+       10,
+       60,
+       60,
+       200,
+       0,
+       0,
+       0,
+       99,
+       100,
+       100
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       7,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       7,
+       7,
+       7,
+       7,
+       3,
+       7,
+       7,
+       7,
+       7,
+       7,
+       1,
+       2,
+       1,
+       2,
+       1,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       0,
+       4,
+       0,
+       4
+      ]
+     },
+     "stats": {
+      "total_before": 9,
+      "total_after": 7,
+      "exact_dupes": 0,
+      "similar_removed": 2,
+      "warnings": [
+       "layer_height_mm 不一致: 0.0800, 0.1000",
+       "line_width_mm 不一致: 0.4000, 0.4200"
+      ]
+     },
+     "merged_metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA\", \"hex_color\": \"#00FFFF\"}, \"Magenta\": {\"material\": \"PLA\"}, \"Yellow\": {\"material\": \"PLA\"}, \"Black\": {\"material\": \"PLA\"}, \"Green\": {\"material\": \"PLA\"}, \"Brown\": {\"material\": \"PLA\"}, \"Orange\": {\"material\": \"PLA\"}}, \"manufacturer\": \"M6\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.1, \"line_width_mm\": 0.42, \"base_layers\": 4, \"base_channel_idx\": 1, \"layer_order\": \"Bottom2Top\", \"color_mode\": \"6-Color (RYBWGK 1296)\"}",
+     "entry_sources": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "b",
+      "b"
+     ],
+     "saved": null,
+     "inputs_unchanged": [
+      true,
+      true
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": [
+     "pred_a",
+     "pred_b"
+    ],
+    "names": null
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       7,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       255,
+       255,
+       255,
+       128,
+       128,
+       128
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       7,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       4,
+       0
+      ]
+     },
+     "stats": {
+      "total_before": 10,
+      "total_after": 7,
+      "exact_dupes": 1,
+      "similar_removed": 2,
+      "warnings": []
+     },
+     "merged_metadata": "{\"runtime_package\": {\"modes\": [1, 2.5], \"名\": \"x\"}, \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\", \"schema_version\": \"2.0\", \"capabilities\": [\"custom_recipe\", \"legacy_lookup\", \"predictive_match\", \"z\"]}",
+     "entry_sources": [
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-1",
+      "LUT-1"
+     ],
+     "saved": null,
+     "inputs_unchanged": [
+      true,
+      true
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": [
+     "pred_a",
+     "pred_c"
+    ],
+    "names": null
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       7,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       255,
+       255,
+       255,
+       128,
+       128,
+       128
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       7,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       4,
+       0
+      ]
+     },
+     "stats": {
+      "total_before": 10,
+      "total_after": 7,
+      "exact_dupes": 1,
+      "similar_removed": 2,
+      "warnings": [
+       "predictive metadata dropped: incompatible predictive payloads across source LUTs"
+      ]
+     },
+     "merged_metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Red\": {\"material\": \"PLA\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\"}",
+     "entry_sources": [
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-1",
+      "LUT-1"
+     ],
+     "saved": null,
+     "inputs_unchanged": [
+      true,
+      true
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": [
+     "pred_a",
+     "pred_d"
+    ],
+    "names": null
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       7,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       255,
+       255,
+       255,
+       128,
+       128,
+       128
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       7,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       4,
+       0
+      ]
+     },
+     "stats": {
+      "total_before": 10,
+      "total_after": 7,
+      "exact_dupes": 1,
+      "similar_removed": 2,
+      "warnings": [
+       "predictive metadata dropped: incompatible predictive payloads across source LUTs"
+      ]
+     },
+     "merged_metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA\"}, \"Red\": {\"material\": \"PLA\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\"}",
+     "entry_sources": [
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-1",
+      "LUT-1"
+     ],
+     "saved": null,
+     "inputs_unchanged": [
+      true,
+      true
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": [
+     "pred_d",
+     "plain_d"
+    ],
+    "names": null
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       7,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       255,
+       255,
+       255,
+       128,
+       128,
+       128
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       7,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       4,
+       0
+      ]
+     },
+     "stats": {
+      "total_before": 10,
+      "total_after": 7,
+      "exact_dupes": 1,
+      "similar_removed": 2,
+      "warnings": []
+     },
+     "merged_metadata": "{\"runtime_package\": {\"modes\": [1, 2.5], \"名\": \"x\"}, \"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"BW\", \"schema_version\": \"2.0\", \"capabilities\": [\"custom_recipe\", \"legacy_lookup\", \"predictive_match\", \"z\"]}",
+     "entry_sources": [
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-1",
+      "LUT-1"
+     ],
+     "saved": null,
+     "inputs_unchanged": [
+      true,
+      true
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "entries": [],
+    "threshold": 3.0,
+    "metadata": null,
+    "names": null
+   },
+   {
+    "error": [
+     "ValueError",
+     "No LUT entries to merge"
+    ]
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        5,
+        3
+       ],
+       "data": [
+        129,
+        128,
+        128,
+        255,
+        255,
+        254,
+        30,
+        200,
+        30,
+        10,
+        251,
+        10,
+        60,
+        60,
+        200
+       ]
+      },
+      {
+       "dtype": "int32",
+       "shape": [
+        5,
+        6
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "5-Color Extended"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": null,
+    "names": null
+   },
+   {
+    "error": [
+     "ValueError",
+     "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (9,) + inhomogeneous part."
+    ]
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        0,
+        3
+       ],
+       "data": []
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        0,
+        5
+       ],
+       "data": []
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": null,
+    "names": null
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       5,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       5,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     },
+     "stats": {
+      "total_before": 6,
+      "total_after": 5,
+      "exact_dupes": 0,
+      "similar_removed": 1,
+      "warnings": []
+     },
+     "merged_metadata": null,
+     "entry_sources": [
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0"
+     ],
+     "saved": null,
+     "inputs_unchanged": null
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        0,
+        3
+       ],
+       "data": []
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        0,
+        5
+       ],
+       "data": []
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": null,
+    "names": null
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       0
+      ],
+      "data": []
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       0
+      ],
+      "data": []
+     },
+     "stats": {
+      "total_before": 0,
+      "total_after": 0,
+      "exact_dupes": 0,
+      "similar_removed": 0,
+      "warnings": []
+     },
+     "merged_metadata": null,
+     "entry_sources": [],
+     "saved": null,
+     "inputs_unchanged": null
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": [
+     "m8",
+     "bw_empty"
+    ],
+    "names": null,
+    "output": "Merged_out.npz"
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       7,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       255,
+       255,
+       255,
+       128,
+       128,
+       128
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       7,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       4,
+       0
+      ]
+     },
+     "stats": {
+      "total_before": 10,
+      "total_after": 7,
+      "exact_dupes": 1,
+      "similar_removed": 2,
+      "warnings": [
+       "line_width_mm 不一致: 0.4000, 0.4200"
+      ]
+     },
+     "merged_metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA\"}, \"Magenta\": {\"material\": \"PLA\"}, \"Yellow\": {\"material\": \"PLA\"}, \"Black\": {\"material\": \"PLA\"}, \"Red\": {\"material\": \"PETG\", \"hex_color\": \"#EE0000\"}, \"Deep Blue\": {\"material\": \"PLA\"}, \"Green\": {\"material\": \"PLA\"}}, \"manufacturer\": \"M8\", \"type\": \"PLA\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\"}",
+     "entry_sources": [
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-1",
+      "LUT-1"
+     ],
+     "saved": {
+      "rgb": {
+       "dtype": "uint8",
+       "shape": [
+        7,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128
+       ]
+      },
+      "stacks": {
+       "dtype": "int32",
+       "shape": [
+        7,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0
+       ]
+      },
+      "metadata_json": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA\"}, \"Magenta\": {\"material\": \"PLA\"}, \"Yellow\": {\"material\": \"PLA\"}, \"Black\": {\"material\": \"PLA\"}, \"Red\": {\"material\": \"PETG\", \"hex_color\": \"#EE0000\"}, \"Deep Blue\": {\"material\": \"PLA\"}, \"Green\": {\"material\": \"PLA\"}}, \"manufacturer\": \"M8\", \"type\": \"PLA\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"8-Color Max\"}"
+     },
+     "inputs_unchanged": [
+      true,
+      true
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "entries": [
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      },
+      "8-Color"
+     ],
+     [
+      {
+       "dtype": "uint8",
+       "shape": [
+        4,
+        3
+       ],
+       "data": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        128,
+        128,
+        128,
+        99,
+        100,
+        100
+       ]
+      },
+      {
+       "dtype": "int64",
+       "shape": [
+        4,
+        5
+       ],
+       "data": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+       ]
+      },
+      "BW"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": null,
+    "names": null,
+    "output": "Merged_none.npz"
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       7,
+       3
+      ],
+      "data": [
+       100,
+       100,
+       100,
+       0,
+       0,
+       0,
+       250,
+       10,
+       10,
+       10,
+       250,
+       10,
+       10,
+       10,
+       250,
+       255,
+       255,
+       255,
+       128,
+       128,
+       128
+      ]
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       7,
+       5
+      ],
+      "data": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       7,
+       7,
+       7,
+       7,
+       7,
+       6,
+       6,
+       6,
+       6,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       4,
+       0
+      ]
+     },
+     "stats": {
+      "total_before": 10,
+      "total_after": 7,
+      "exact_dupes": 1,
+      "similar_removed": 2,
+      "warnings": []
+     },
+     "merged_metadata": null,
+     "entry_sources": [
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-0",
+      "LUT-1",
+      "LUT-1"
+     ],
+     "saved": null,
+     "inputs_unchanged": null
+    }
+   }
+  ],
+  [
+   {
+    "library": [
+     [
+      "BW 黑白.npy",
+      "BW"
+     ],
+     [
+      "sub/dir/CMYW 6-color.npy",
+      "6-Color"
+     ],
+     [
+      "RYBW top.npy",
+      "4-Color"
+     ]
+    ],
+    "threshold": 3.0,
+    "metadata": null,
+    "names": [
+     "BW 黑白",
+     "CMYW 6-color",
+     "RYBW top"
+    ]
+   },
+   {
+    "value": {
+     "rgb": {
+      "dtype": "uint8",
+      "shape": [
+       1091,
+       3
+      ],
+      "digest": "f746d0daafc6145a1196ecc745bd829ef2dea02f209d06bd882b6b20801d57aa"
+     },
+     "stacks": {
+      "dtype": "int32",
+      "shape": [
+       1091,
+       5
+      ],
+      "digest": "714571423507079a99d6258f3ab8512ca3dcc3f76f4d226d4ebe351d93844f60"
+     },
+     "stats": {
+      "total_before": 2352,
+      "total_after": 1091,
+      "exact_dupes": 0,
+      "similar_removed": 1261,
+      "warnings": []
+     },
+     "merged_metadata": null,
+     "entry_sources": {
+      "count": 1091,
+      "joined": "CMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nCMYW 6-color\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nRYBW top\nBW 黑白\nBW 黑白\nBW 黑白\nBW 黑白\nBW 黑白"
+     },
+     "saved": null,
+     "inputs_unchanged": null
+    }
+   }
+  ]
+ ],
+ "save_merged": [
+  [
+   [
+    "Merged_x.npz",
+    {
+     "dtype": "uint8",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      100,
+      100,
+      100,
+      101,
+      100,
+      100,
+      0,
+      0,
+      0,
+      250,
+      10,
+      10,
+      10,
+      250,
+      10,
+      10,
+      10,
+      250
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      6,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      6,
+      6,
+      6,
+      6
+     ]
+    }
+   ],
+   {
+    "value": {
+     "path": "Merged_x.npz",
+     "arrays": {
+      "rgb": {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100,
+        101,
+        100,
+        100,
+        0,
+        0,
+        0,
+        250,
+        10,
+        10,
+        10,
+        250,
+        10,
+        10,
+        10,
+        250
+       ]
+      },
+      "stacks": {
+       "dtype": "int32",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      }
+     }
+    }
+   }
+  ],
+  [
+   [
+    "Merged_y.json",
+    {
+     "dtype": "int64",
+     "shape": [
+      6,
+      3
+     ],
+     "data": [
+      300,
+      300,
+      300,
+      301,
+      300,
+      300,
+      200,
+      200,
+      200,
+      450,
+      210,
+      210,
+      210,
+      450,
+      210,
+      210,
+      210,
+      450
+     ]
+    },
+    {
+     "dtype": "float64",
+     "shape": [
+      6,
+      5
+     ],
+     "data": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0
+     ]
+    }
+   ],
+   {
+    "value": {
+     "path": "Merged_y.npz",
+     "arrays": {
+      "rgb": {
+       "dtype": "uint8",
+       "shape": [
+        6,
+        3
+       ],
+       "data": [
+        44,
+        44,
+        44,
+        45,
+        44,
+        44,
+        200,
+        200,
+        200,
+        194,
+        210,
+        210,
+        210,
+        194,
+        210,
+        210,
+        210,
+        194
+       ]
+      },
+      "stacks": {
+       "dtype": "int32",
+       "shape": [
+        6,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+       ]
+      }
+     }
+    }
+   }
+  ],
+  [
+   [
+    "noext",
+    {
+     "dtype": "uint8",
+     "shape": [
+      1,
+      3
+     ],
+     "data": [
+      100,
+      100,
+      100
+     ]
+    },
+    {
+     "dtype": "int64",
+     "shape": [
+      1,
+      5
+     ],
+     "data": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   {
+    "value": {
+     "path": "noext.npz",
+     "arrays": {
+      "rgb": {
+       "dtype": "uint8",
+       "shape": [
+        1,
+        3
+       ],
+       "data": [
+        100,
+        100,
+        100
+       ]
+      },
+      "stacks": {
+       "dtype": "int32",
+       "shape": [
+        1,
+        5
+       ],
+       "data": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     }
+    }
+   }
+  ]
+ ],
+ "constants": {
+  "size_to_mode": [
+   [
+    32,
+    "BW"
+   ],
+   [
+    1024,
+    "4-Color"
+   ],
+   [
+    1296,
+    "6-Color"
+   ],
+   [
+    2468,
+    "5-Color Extended"
+   ],
+   [
+    2738,
+    "8-Color"
+   ]
+  ],
+  "mode_priority": [
+   [
+    "Merged",
+    -1
+   ],
+   [
+    "BW",
+    0
+   ],
+   [
+    "4-Color",
+    1
+   ],
+   [
+    "5-Color Extended",
+    1
+   ],
+   [
+    "6-Color",
+    2
+   ],
+   [
+    "8-Color",
+    3
+   ]
+  ],
+  "mode_max_material": [
+   [
+    "BW",
+    1
+   ],
+   [
+    "4-Color",
+    3
+   ],
+   [
+    "6-Color",
+    5
+   ],
+   [
+    "5-Color Extended",
+    4
+   ],
+   [
+    "8-Color",
+    7
+   ],
+   [
+    "Merged",
+    7
+   ]
+  ],
+  "detect_by_size": [
+   [
+    0,
+    null
+   ],
+   [
+    29,
+    null
+   ],
+   [
+    30,
+    "BW"
+   ],
+   [
+    32,
+    "BW"
+   ],
+   [
+    36,
+    "BW"
+   ],
+   [
+    37,
+    null
+   ],
+   [
+    1024,
+    "4-Color"
+   ],
+   [
+    1296,
+    "6-Color"
+   ],
+   [
+    2468,
+    "5-Color Extended"
+   ],
+   [
+    2738,
+    "8-Color"
+   ],
+   [
+    5,
+    null
+   ]
+  ]
+ }
+}

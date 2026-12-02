@@ -1,0 +1,15 @@
+{
+ "generator": "gen_material_inverse.py",
+ "source": "Upstream ec3df716 outputs for inputs made by gen_material_inverse.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 19006,
+   "sha256": "55e1ff2b1dd4a9adc77c712093478317b64449c6f64320376b0afd2dab742ab2"
+  },
+  "cases.json": {
+   "bytes": 49265,
+   "sha256": "6c0bb29969770fdecb549613447cca9d0a5dc94617e312ffed8062a5d4b4d3c9"
+  }
+ }
+}

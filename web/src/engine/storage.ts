@@ -11,9 +11,20 @@
  * `writeFile` and `openFileWriter` need a dedicated Worker: the engine or a compute Worker.
  */
 import { transaction, toStorageError } from "./db";
-import { FileNotFoundError, OSError } from "./errors";
+import { FileNotFoundError, OSError, registerError } from "./errors";
 
 const ROOT = "lumina";
+
+/**
+ * Storage accepted fewer bytes than were written, without another error. Like NumPy's `tofile`, which reports
+ * `OSError("<requested> requested and <written> written")` without an errno. Counts are bytes.
+ */
+export class ShortWriteError extends OSError {
+  constructor(readonly requested: number, readonly written: number) {
+    super(`${requested} requested and ${written} written`);
+  }
+}
+registerError("ShortWriteError", ShortWriteError);
 
 export type FileData = string | BufferSource | Blob;
 
@@ -30,8 +41,8 @@ interface Backend {
   open(path: string): Promise<FileWriter>;
   /** A snapshot of the file, or null if it does not exist. */
   read(path: string): Promise<File | null>;
-  /** Delete one file. A missing file is not an error. */
-  remove(path: string): Promise<void>;
+  /** Delete one file. Returns false if it was already missing, which is not an error. */
+  remove(path: string): Promise<boolean>;
   list(): Promise<string[]>;
 }
 
@@ -64,6 +75,7 @@ class OpfsWriter implements FileWriter {
 
   write(data: BufferSource): void {
     let bytes = toBytes(data);
+    const requested = bytes.byteLength;
     while (bytes.byteLength > 0) {
       let written: number;
       try {
@@ -71,7 +83,7 @@ class OpfsWriter implements FileWriter {
       } catch (error) {
         throw toStorageError(error);
       }
-      if (written <= 0) throw new OSError("Failed to write file bytes");
+      if (written <= 0) throw new ShortWriteError(requested, requested - bytes.byteLength);
       this.size += written;
       bytes = bytes.subarray(written);
     }
@@ -129,12 +141,14 @@ class OpfsBackend implements Backend {
     }
   }
 
-  async remove(path: string): Promise<void> {
+  async remove(path: string): Promise<boolean> {
     const [directory, name] = splitPath(path);
     try {
       await (await this.directory(directory, false)).removeEntry(name);
+      return true;
     } catch (error) {
       if (!isNotFound(error)) throw toStorageError(error);
+      return false;
     }
   }
 
@@ -186,8 +200,8 @@ class MemoryBackend implements Backend {
     return this.files.get(path) ?? null;
   }
 
-  async remove(path: string): Promise<void> {
-    this.files.delete(path);
+  async remove(path: string): Promise<boolean> {
+    return this.files.delete(path);
   }
 
   async list(): Promise<string[]> {
@@ -241,6 +255,11 @@ export async function writeFile(data: FileData, suffix = ""): Promise<string> {
   return writer.path;
 }
 
+/** Paths of all files of all engines (`<engine id>/<name>`). Used by the cache cleanup. */
+export function listFilePaths(): Promise<string[]> {
+  return backend.list();
+}
+
 /** The file as a Blob that is read on demand, or null if it does not exist. */
 export function readFile(path: string): Promise<File | null> {
   return backend.read(path);
@@ -270,6 +289,24 @@ export function removeFile(path: string): Promise<boolean> {
       return !(await fileExists(path));
     }
   }) as Promise<boolean>;
+}
+
+/**
+ * Like `removeFile`, but also returns the size of the file that this call deleted, or null if it deleted
+ * nothing. If the size cannot be read, the file is kept.
+ */
+export function deleteFile(path: string): Promise<{ removed: boolean; bytes: number | null }> {
+  return navigator.locks.request(`lumina-file:${path}`, { ifAvailable: true }, async (lock) => {
+    if (lock === null) return { removed: false, bytes: null };
+    let size: number | null = null;
+    try {
+      size = (await backend.read(path))?.size ?? null;
+      return { removed: true, bytes: (await backend.remove(path)) ? size : null };
+    } catch {
+      const removed = !(await fileExists(path));
+      return { removed, bytes: removed ? size : null };
+    }
+  }) as Promise<{ removed: boolean; bytes: number | null }>;
 }
 
 /** Keep a file from being deleted while it is read. Returns a function that ends the protection. */

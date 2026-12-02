@@ -1,0 +1,31 @@
+--- a/modules/core/include/opencv2/core/hal/intrin_wasm.hpp
++++ b/modules/core/include/opencv2/core/hal/intrin_wasm.hpp
+@@ -833,14 +833,22 @@
+ // Rounding the sum twice is only wrong when its low 29 bits are exactly one half.
+ inline v128_t v128_fma_f32x4(const v128_t& a, const v128_t& b, const v128_t& c)
+ {
+-    v128_t lo = wasm_f64x2_add(wasm_f64x2_mul(wasm_f64x2_promote_low_f32x4(a),
+-        wasm_f64x2_promote_low_f32x4(b)), wasm_f64x2_promote_low_f32x4(c));
+-    v128_t hi = wasm_f64x2_add(wasm_f64x2_mul(
++    v128_t c_lo = wasm_f64x2_promote_low_f32x4(c);
++    v128_t c_hi = wasm_f64x2_promote_low_f32x4(wasm_i32x4_shuffle(c, c, 2, 3, 2, 3));
++    v128_t product_lo = wasm_f64x2_mul(wasm_f64x2_promote_low_f32x4(a), wasm_f64x2_promote_low_f32x4(b));
++    v128_t product_hi = wasm_f64x2_mul(
+         wasm_f64x2_promote_low_f32x4(wasm_i32x4_shuffle(a, a, 2, 3, 2, 3)),
+-        wasm_f64x2_promote_low_f32x4(wasm_i32x4_shuffle(b, b, 2, 3, 2, 3))),
+-        wasm_f64x2_promote_low_f32x4(wasm_i32x4_shuffle(c, c, 2, 3, 2, 3)));
++        wasm_f64x2_promote_low_f32x4(wasm_i32x4_shuffle(b, b, 2, 3, 2, 3)));
++    v128_t lo = wasm_f64x2_add(product_lo, c_lo), hi = wasm_f64x2_add(product_hi, c_hi);
+     v128_t low_bits = wasm_v128_and(wasm_i32x4_shuffle(lo, hi, 0, 2, 4, 6), wasm_i32x4_splat(0x1fffffff));
+-    if (wasm_v128_any_true(wasm_i32x4_eq(low_bits, wasm_i32x4_splat(0x10000000))))
++    v128_t half = wasm_i32x4_eq(low_bits, wasm_i32x4_splat(0x10000000));
++    // Halves are common when the operands have few significant bits, but then the sum is exact, so
++    // one rounding is right. This is the same test as in musl's fmaf.
++    if (wasm_v128_any_true(half) && wasm_v128_any_true(wasm_v128_andnot(half, wasm_i32x4_shuffle(
++            wasm_v128_and(wasm_f64x2_eq(wasm_f64x2_sub(lo, product_lo), c_lo),
++                          wasm_f64x2_eq(wasm_f64x2_sub(lo, c_lo), product_lo)),
++            wasm_v128_and(wasm_f64x2_eq(wasm_f64x2_sub(hi, product_hi), c_hi),
++                          wasm_f64x2_eq(wasm_f64x2_sub(hi, c_hi), product_hi)), 0, 2, 4, 6))))
+     {
+         return wasm_f32x4_make(
+             __builtin_fmaf(wasm_f32x4_extract_lane(a, 0), wasm_f32x4_extract_lane(b, 0), wasm_f32x4_extract_lane(c, 0)),

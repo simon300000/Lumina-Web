@@ -1,0 +1,477 @@
+{
+ "height": 12,
+ "total_layers": 5,
+ "rgba": [
+  10,
+  20,
+  30,
+  255
+ ],
+ "runs": [
+  {
+   "setting": "v1",
+   "requested": "shapely_v1",
+   "v2_import_ok": null,
+   "warnings": [],
+   "meshes": [
+    {
+     "name": "one pixel",
+     "mask": {
+      "array": "867786547a4fc008",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "d93041f0d4030985",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "cd744a4cd41b45c3",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "7229b89dce43f265",
+       "dtype": "|u1"
+      },
+      "volume": 5.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "block",
+     "mask": {
+      "array": "638a7de4f604e7ab",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "3e3cb40caf6d14f6",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "4899ab3d63785d53",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "bb61bf76a71f6586",
+       "dtype": "|u1"
+      },
+      "volume": 280.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "hole",
+     "mask": {
+      "array": "e911e2f6980cd7d5",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "79f4328e2f5392f2",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "b9e0dc0c15a2f445",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "f2aa3cf20a7885a9",
+       "dtype": "|u1"
+      },
+      "volume": 260.0,
+      "watertight": false
+     }
+    },
+    {
+     "name": "diagonal contact",
+     "mask": {
+      "array": "371f189b491fe75d",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "fe8f2a6d3a1f210c",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "2fcd9b4ce2fa14c2",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "ee948b7c3ce29487",
+       "dtype": "|u1"
+      },
+      "volume": 160.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "two parts",
+     "mask": {
+      "array": "4b0467fa8a8e04e3",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "af2f95a04ba8197f",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "d3e2cc561606c034",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "a1b6d2c05ae05bc0",
+       "dtype": "|u1"
+      },
+      "volume": 420.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "empty",
+     "mask": {
+      "array": "f76bb10f3af11be5",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": null
+    }
+   ]
+  },
+  {
+   "setting": "fallback",
+   "requested": "rasterio_manifold3d",
+   "v2_import_ok": false,
+   "warnings": [
+    {
+     "message": "GLB kernel v2 unavailable, will fall back to shapely_v1",
+     "extra": {
+      "event": "glb_kernel_v2_unavailable",
+      "error_type": "ModuleNotFoundError",
+      "error_message": "No module named 'rasterio'"
+     }
+    },
+    {
+     "message": "LUMINA_GLB_KERNEL=v2 requested but unavailable, using shapely_v1",
+     "extra": {
+      "event": "glb_kernel_v2_requested_unavailable",
+      "import_error": "ModuleNotFoundError: No module named 'rasterio'",
+      "error_type": "ImportError",
+      "fallback_kernel": "shapely_v1"
+     }
+    }
+   ],
+   "meshes": [
+    {
+     "name": "one pixel",
+     "mask": {
+      "array": "867786547a4fc008",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "d93041f0d4030985",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "cd744a4cd41b45c3",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "7229b89dce43f265",
+       "dtype": "|u1"
+      },
+      "volume": 5.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "block",
+     "mask": {
+      "array": "638a7de4f604e7ab",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "3e3cb40caf6d14f6",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "4899ab3d63785d53",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "bb61bf76a71f6586",
+       "dtype": "|u1"
+      },
+      "volume": 280.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "hole",
+     "mask": {
+      "array": "e911e2f6980cd7d5",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "79f4328e2f5392f2",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "b9e0dc0c15a2f445",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "f2aa3cf20a7885a9",
+       "dtype": "|u1"
+      },
+      "volume": 260.0,
+      "watertight": false
+     }
+    },
+    {
+     "name": "diagonal contact",
+     "mask": {
+      "array": "371f189b491fe75d",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "fe8f2a6d3a1f210c",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "2fcd9b4ce2fa14c2",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "ee948b7c3ce29487",
+       "dtype": "|u1"
+      },
+      "volume": 160.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "two parts",
+     "mask": {
+      "array": "4b0467fa8a8e04e3",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "af2f95a04ba8197f",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "d3e2cc561606c034",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "a1b6d2c05ae05bc0",
+       "dtype": "|u1"
+      },
+      "volume": 420.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "empty",
+     "mask": {
+      "array": "f76bb10f3af11be5",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": null
+    }
+   ]
+  },
+  {
+   "setting": "default",
+   "requested": "rasterio_manifold3d",
+   "v2_import_ok": true,
+   "warnings": [],
+   "meshes": [
+    {
+     "name": "one pixel",
+     "mask": {
+      "array": "867786547a4fc008",
+      "dtype": "|b1"
+     },
+     "used": [
+      "rasterio_manifold3d"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "3d2a68a5cdbebd96",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "b62ecaaf52dbc3a5",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "7229b89dce43f265",
+       "dtype": "|u1"
+      },
+      "volume": 5.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "block",
+     "mask": {
+      "array": "638a7de4f604e7ab",
+      "dtype": "|b1"
+     },
+     "used": [
+      "rasterio_manifold3d"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "93fcfd7e2372c705",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "b62ecaaf52dbc3a5",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "7229b89dce43f265",
+       "dtype": "|u1"
+      },
+      "volume": 280.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "hole",
+     "mask": {
+      "array": "e911e2f6980cd7d5",
+      "dtype": "|b1"
+     },
+     "used": [
+      "rasterio_manifold3d"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "ce694a6254f95900",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "ab79290de7a3ad9f",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "b5ca1cb886689243",
+       "dtype": "|u1"
+      },
+      "volume": 260.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "diagonal contact",
+     "mask": {
+      "array": "371f189b491fe75d",
+      "dtype": "|b1"
+     },
+     "used": [
+      "rasterio_manifold3d"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "e57a1c800617facd",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "fdc3402f5b1b6bf3",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "765e11fe93e7a4bd",
+       "dtype": "|u1"
+      },
+      "volume": 160.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "two parts",
+     "mask": {
+      "array": "4b0467fa8a8e04e3",
+      "dtype": "|b1"
+     },
+     "used": [
+      "rasterio_manifold3d"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "fc8544b5a7a78698",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "f1a3dc37dfb41ce7",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "765e11fe93e7a4bd",
+       "dtype": "|u1"
+      },
+      "volume": 420.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "empty",
+     "mask": {
+      "array": "f76bb10f3af11be5",
+      "dtype": "|b1"
+     },
+     "used": [
+      "rasterio_manifold3d"
+     ],
+     "mesh": null
+    }
+   ]
+  }
+ ]
+}

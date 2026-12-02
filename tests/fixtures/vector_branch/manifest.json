@@ -1,0 +1,15 @@
+{
+ "generator": "gen_vector_branch.py",
+ "source": "SVG and LUT files of tests/fixtures/common (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 201587,
+   "sha256": "b5431814b609895605c662d9b189ec555cfb8c5205fe4350ff43da95df23fbd4"
+  },
+  "cases.json": {
+   "bytes": 62236,
+   "sha256": "66c8d9ca9bf956562631b5e603269514e4ef851bb7ddfb9aefb744e9e5e9c94e"
+  }
+ }
+}

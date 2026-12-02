@@ -1,9 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { E2E_DIST, api, apiJson, expect, openApp, test } from "./fixtures";
+import { E2E_DIST, api, apiJson, createNextVersion, expect, openApp, registryPath, test } from "./fixtures";
 
 test("first visit reloads once, isolates the page and shows the main interface", async ({ page, site }) => {
   let navigations = 0;
@@ -65,7 +61,7 @@ test("opens again offline with saved data and cached static files", async ({ pag
   await page.reload();
   await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
   expect((await api(page, "GET", image)).status).toBe(200);
-  expect((await api(page, "GET", "/data/machine_registry/registry.json")).status).toBe(200);
+  expect((await api(page, "GET", registryPath(E2E_DIST))).status).toBe(200);
   expect(await apiJson(page, "GET", "/api/e2e/library?path=materials/a/material.json")).toEqual({ text: "saved" });
   expect(await apiJson(page, "GET", "/api/e2e/large/cache")).toEqual({ text: "large" });
   await site.start();
@@ -91,15 +87,7 @@ test("unknown API, data and image paths never return the page", async ({ page, s
 });
 
 test("a new version waits for old tabs and does not reload them", async ({ context, page, site }) => {
-  const next = mkdtempSync(join(tmpdir(), "lumina-e2e-"));
-  cpSync(E2E_DIST, next, { recursive: true });
-  const integrity = (text: string) => `sha256-${createHash("sha256").update(text).digest("base64")}`;
-  const html = readFileSync(join(next, "index.html"), "utf8");
-  const nextHtml = html.replace("<title>Lumina Studio</title>", "<title>Lumina Studio 2</title>");
-  const worker = readFileSync(join(next, "sw.js"), "utf8");
-  expect(worker).toContain(integrity(html));
-  writeFileSync(join(next, "index.html"), nextHtml);
-  writeFileSync(join(next, "sw.js"), worker.replace(integrity(html), integrity(nextHtml)));
+  const next = createNextVersion();
 
   await openApp(page, site);
   let navigations = 0;
