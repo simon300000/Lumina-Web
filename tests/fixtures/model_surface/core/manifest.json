@@ -4,8 +4,8 @@
  "license": "AGPL-3.0-only (generated test data)",
  "files": {
   "core.json": {
-   "bytes": 515011,
-   "sha256": "3bb56d73babe55cbb82f2230ec0bb161f1d56f5194ff1cae96d54aa3821bf6d8"
+   "bytes": 515010,
+   "sha256": "ab77ca8eadcba952930f86c2c23f460c62f32c5f8a121ae2246b7e07bfe1a37b"
   },
   "core.npz": {
    "bytes": 23972,

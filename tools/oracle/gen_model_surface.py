@@ -84,7 +84,8 @@ def from_manifold(solid):
 
 
 def manifold_of(vertices, faces):
-    return m3d.Manifold(m3d.Mesh64(np.asarray(vertices, np.float64), np.asarray(faces, np.uint64)))
+    # Writable copies: read-only TrackedArray views are rejected by the binding.
+    return m3d.Manifold(m3d.Mesh64(np.array(vertices, np.float64), np.array(faces, np.uint64)))
 
 
 def frame_with_hole():

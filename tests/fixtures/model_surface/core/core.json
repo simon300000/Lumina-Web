@@ -12529,8 +12529,8 @@
      ],
      "components": 1,
      "cavities": 0,
-     "genus": null,
-     "manifold_status": "error",
+     "genus": 0,
+     "manifold_status": "NoError",
      "metadata": {
       "processed": true,
       "name": "surface_base",
