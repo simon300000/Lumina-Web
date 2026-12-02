@@ -11,7 +11,7 @@
 //
 // Not ported yet, and raising VectorNotPortedError instead: colour replacements, hole compensation, the
 // material-archive matcher hooks, the hue-aware matcher (hue_weight > 0), the palette of .json/.msgpack/.npz LUTs,
-// the session's parse/clip cache file, and the hole filter of the legacy path (core/vector_structure.py, owned by
+// and the hole filter of the legacy path (core/vector_structure.py, owned by
 // legacysvg). `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
 import { ColorSystem } from "../../config/color_system.ts";
@@ -37,6 +37,7 @@ import {
 import { splitDisconnectedShapes } from "./legacy_geometry.ts";
 import { clipOcclusion, postprocessClippedShapes } from "./legacy_occlusion.ts";
 import { type LegacyProcessor, parseSvg } from "./legacy_parse.ts";
+import { loadParseClipCacheArtifact } from "./parse_clip_cache.ts";
 
 /**
  * The colour matcher that analyze_svg and _match_colors use: the slice of LuminaImageProcessor (LUT) or of
@@ -91,6 +92,11 @@ export interface AnalyzeSvgOptions {
   cv?: OpenCV | null;
   /** Python's call depth where upstream calls `_parse_svg` (legacy parser's recursion limit). Default 1. */
   callerDepth?: number;
+  /**
+   * The bytes of the session's parse/clip cache file at `_parse_clip_cache_path`, read by the caller. Absent or
+   * null: the file cannot be read, which upstream also treats as no cached entry.
+   */
+  parseClipCacheArtifact?: Uint8Array | null;
 }
 
 /** `VectorConfig.VECTOR_NEAR_FILL_QUERY_DELTA_E` */
@@ -100,6 +106,25 @@ const MIN_COLOR_HOLE_AREA_MM2 = 1.0;
 
 /** `_VECTOR_PARSE_CLIP_CACHE`, process-wide like upstream's (one per Worker here). */
 const PARSE_CLIP_CACHE = new Map<string, ParseClipCacheEntry>();
+
+/** `_vector_parse_clip_cache_key` for this processor; the vector branch stores it with its cache file. */
+export function vectorParseClipCacheKey(
+  processor: VectorProcessor, svg: Uint8Array, targetWidthMm: number, native: NativeSvgModule | null,
+): string {
+  return parseClipCacheKey(svg, {
+    targetWidthMm,
+    samplingPrecision: processor.sampling_precision,
+    expandStrokeToFill: Boolean(processor.expand_stroke_to_fill),
+    gradientColorBands: processor.gradient_color_bands,
+    nativeBuildIdentity: nativeBuildIdentity(native),
+    nativeRuntimeIdentity: nativeRuntimeIdentity(native),
+  });
+}
+
+/** `_VECTOR_PARSE_CLIP_CACHE.get(key)`: a plain lookup, which does not make the entry the newest. */
+export function peekParseClipCacheEntry(key: string): ParseClipCacheEntry | null {
+  return PARSE_CLIP_CACHE.get(key) ?? null;
+}
 
 /** For tests: empties the in-memory parse/clip cache. */
 export function clearParseClipCache(): void {
@@ -231,17 +256,11 @@ export class VectorProcessor implements LegacyProcessor {
 
     // === Stage 1+2: parse and occlusion clip, with the cache ===
     // The key cannot fail here: upstream only fails when the file cannot be read.
-    const cacheKey = parseClipCacheKey(svg, {
-      targetWidthMm,
-      samplingPrecision: this.sampling_precision,
-      expandStrokeToFill,
-      gradientColorBands: this.gradient_color_bands,
-      nativeBuildIdentity: nativeBuildIdentity(native),
-      nativeRuntimeIdentity: nativeRuntimeIdentity(native),
-    });
+    const cacheKey = vectorParseClipCacheKey(this, svg, targetWidthMm, native);
     let cachedEntry = getParseClipCacheEntry(PARSE_CLIP_CACHE, cacheKey);
     if (cachedEntry === null && this._parse_clip_cache_path) {
-      throw new VectorNotPortedError("the parse/clip cache file of a session is not ported yet");
+      cachedEntry = loadParseClipCacheArtifact(options.parseClipCacheArtifact, cacheKey, native);
+      if (cachedEntry !== null) storeParseClipCacheEntry(PARSE_CLIP_CACHE, cacheKey, cachedEntry);
     }
 
     let shapeData: ShapeRecord[];

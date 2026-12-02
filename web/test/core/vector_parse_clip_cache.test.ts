@@ -20,14 +20,16 @@
 //     the provenance, and without shape data it gives an empty shape_data.
 //   - Writing a value that cannot be encoded raises, so that nothing is silently dropped.
 import { beforeAll, describe, expect, it } from "vitest";
-import { type NativeSvgModule, loadNativeModule } from "../../src/core/native_svg_adapter.ts";
+import {
+  type NativeSvgModule, loadNativeModule, nativeBuildIdentity, nativeRuntimeIdentity,
+} from "../../src/core/native_svg_adapter.ts";
 import { SvgCoordinateDomain } from "../../src/core/svg_coordinate_domain.ts";
-import type { ParseClipCacheEntry } from "../../src/core/vector_engine/legacy_cache.ts";
+import { type ParseClipCacheEntry, copyParseClipCacheEntry } from "../../src/core/vector_engine/legacy_cache.ts";
 import {
   PARSE_CLIP_ARTIFACT_SCHEMA, loadParseClipCacheArtifact, loadParseClipCacheArtifactByProvenance,
   parseClipCacheProvenance, readParseClipCacheArtifact, serializeParseClipCache,
 } from "../../src/core/vector_engine/parse_clip_cache.ts";
-import { Polygon, fromWkt, initGeos } from "../../src/wasm/geos.ts";
+import { Polygon, fromWkt, initGeos, toWkbHex } from "../../src/wasm/geos.ts";
 import { disposeSvgCore } from "../../src/wasm/svg_core.ts";
 import { identical } from "./legacy_svg_compare.ts";
 
@@ -40,9 +42,7 @@ beforeAll(async () => {
 
 /** A key as legacy_cache.parseClipCacheKey makes it, with this runtime. */
 function keyFor(module: NativeSvgModule | null, text = "<svg/>"): string {
-  const runtime = module === null ? ["legacy", "native_dependency_unavailable", 0] : ["native", module.SVG_CORE_VERSION, module.RESULT_SCHEMA_VERSION];
-  const build = module === null ? "native_dependency_unavailable" : "build";
-  return JSON.stringify([60, 0.02, false, null, text, build, 1, ...runtime]);
+  return JSON.stringify([60, 0.02, false, null, text, nativeBuildIdentity(module), 1, ...nativeRuntimeIdentity(module)]);
 }
 
 function entry(): ParseClipCacheEntry {
@@ -69,15 +69,18 @@ const bytesOf = (value: unknown) => new TextEncoder().encode(JSON.stringify(valu
 describe("parse/clip cache file", () => {
   it("reads back exactly what was written", () => {
     const key = keyFor(native);
-    const original = entry();
-    const loaded = loadParseClipCacheArtifact(serializeParseClipCache(key, original), key, native)!;
+    // Loading restores the grid precision of the domain, as upstream's copy does: compare with that copy.
+    const original = copyParseClipCacheEntry(entry());
+    const loaded = loadParseClipCacheArtifact(serializeParseClipCache(key, entry()), key, native)!;
     expect(loaded).not.toBeNull();
     const [a, b] = [loaded.clipped_shapes, original.clipped_shapes];
     expect(a.map((r) => Object.keys(r))).toEqual(b.map((r) => Object.keys(r)));
     expect(Object.is(a[0]!.odd, -0) && Number.isNaN(a[0]!.missing) && a[0]!.big === Infinity && a[0]!.small === -Infinity).toBe(true);
     expect(a[1]!.wide).toBe(2n ** 70n);
     expect(a[1]!.rgba).toEqual(new Float64Array([0.1, 0.2]));
-    for (let i = 0; i < b.length; i += 1) expect(identical(a[i]!.geometry as Polygon, b[i]!.geometry as Polygon)).toBe(true);
+    expect(a.map((r) => toWkbHex(r.geometry as Polygon))).toEqual(b.map((r) => toWkbHex(r.geometry as Polygon)));
+    expect(b.map((_, i) => [i, identical(a[i]!.geometry as Polygon, b[i]!.geometry as Polygon), (a[i]!.geometry as Polygon).geomType, (b[i]!.geometry as Polygon).geomType]))
+      .toEqual(b.map((r, i) => [i, true, (r.geometry as Polygon).geomType, (r.geometry as Polygon).geomType]));
     expect((a[1]!.geometry as Polygon).isEmpty).toBe(true);
     expect(identical(loaded.silhouette, original.silhouette)).toBe(true);
     expect(loaded.shape_data[0]!.native_paint_contributors).toEqual([{ source_kind: "fill", weight: 0.5 }]);

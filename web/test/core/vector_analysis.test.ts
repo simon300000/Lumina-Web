@@ -40,8 +40,10 @@ import { loadNpz } from "../../src/lib/npy.ts";
 import { type NativeSvgModule, loadNativeModule } from "../../src/core/native_svg_adapter.ts";
 import { VectorAnalysis } from "../../src/core/vector_engine/analysis.ts";
 import { initLegacySvg } from "../../src/core/vector_engine/legacy_entry.ts";
+import { serializeParseClipCache } from "../../src/core/vector_engine/parse_clip_cache.ts";
 import {
-  VectorNotPortedError, VectorProcessor, clearParseClipCache, lutMatcher,
+  VectorNotPortedError, VectorProcessor, clearParseClipCache, lutMatcher, peekParseClipCacheEntry,
+  vectorParseClipCacheKey,
 } from "../../src/core/vector_engine/processor.ts";
 import { type MaybeGeometry, fromWkb, initGeos } from "../../src/wasm/geos.ts";
 import { type OpenCV, loadOpenCV } from "../../src/wasm/opencv.ts";
@@ -182,6 +184,33 @@ describe("VectorProcessor.analyzeSvg", () => {
       change(analysis);
       expect(count(analysis)).toBeGreaterThan(0);
     }
+  });
+
+  it("reuses the session's parse/clip cache file", () => {
+    const wanted = reference.cases.find((c: { name: string }) => c.name === "common/occlusion");
+    const svg = new Uint8Array(readFileSync(new URL(SVG_FILES[wanted.name]!, root)));
+    const processorOf = () => VectorProcessor.fromImgProcessor(rybw4Lut(cv), reference.inputs.color_mode);
+    clearParseClipCache();
+    const first = processorOf();
+    const fresh = first.analyzeSvg(svg, 60, null, { native, cv });
+    const key = vectorParseClipCacheKey(first, svg, 60, native);
+    const file = serializeParseClipCache(key, peekParseClipCacheEntry(key)!);
+    clearParseClipCache();
+    const second = processorOf();
+    second._parse_clip_cache_path = "session/vector_parse_clip_cache";
+    const cached = second.analyzeSvg(svg, 60, null, { native, cv, parseClipCacheArtifact: file });
+    expect(cached.stage_timings.native_cache_hit).toBe(true);
+    const out: string[] = [];
+    differences(cached.matched_shapes, wanted.analysis.matched_shapes, num(wanted.analysis.scale_factor), "matched_shapes", out);
+    differences(cached.silhouette, wanted.analysis.silhouette, num(wanted.analysis.scale_factor), "silhouette", out);
+    expect(out).toEqual([]);
+    expect(cached.matched_shapes.map((s) => s.recipe)).toEqual(fresh.matched_shapes.map((s) => s.recipe));
+    // A file for another document is not used: the analysis parses again.
+    clearParseClipCache();
+    const third = processorOf();
+    third._parse_clip_cache_path = "session/vector_parse_clip_cache";
+    const other = new Uint8Array(readFileSync(new URL(SVG_FILES["common/holes"]!, root)));
+    expect(third.analyzeSvg(other, 60, null, { native, cv, parseClipCacheArtifact: file }).stage_timings.native_cache_hit).toBe(false);
   });
 
   for (const wanted of reference.cases) {
