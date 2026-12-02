@@ -1,0 +1,16 @@
+{
+ "generator": "gen_numerics_math_scalar.py",
+ "source": "Synthetic samples made by this script with formulas and seeded random numbers",
+ "license": "AGPL-3.0-only",
+ "numpy": "2.5.5",
+ "files": {
+  "cases.json": {
+   "bytes": 65229,
+   "sha256": "c08a874802a3932df15c4a215e7ed32ff413ee29cbfa4f848212510eb8a81ae8"
+  },
+  "inputs.npz": {
+   "bytes": 25545,
+   "sha256": "97f960f03dd61bdd1ee503953a81548e979b6d31bb2bbb906725aec49bc87050"
+  }
+ }
+}

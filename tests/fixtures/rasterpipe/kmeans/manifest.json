@@ -1,0 +1,11 @@
+{
+ "generator": "gen_rasterpipe_kmeans.py",
+ "source": "Upstream ec3df716 types for the synthetic LUTs in ../../common",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "types.json": {
+   "bytes": 2451,
+   "sha256": "7a02d76d6be3311349e84d1e8993303a0449a03373a98889a1de5f0b0005dbb4"
+  }
+ }
+}
