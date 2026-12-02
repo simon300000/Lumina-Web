@@ -1,0 +1,21 @@
+{
+ "generator": "gen_element_tree.py",
+ "source": "tools/oracle/gen_element_tree.py",
+ "license": "AGPL-3.0-only",
+ "python": "3.12.16",
+ "expat": "expat_2.9.0",
+ "files": {
+  "documents.json.gz": {
+   "bytes": 294192,
+   "sha256": "a1bd2cabab7adebc3d5de67a7e2285008e88c2ccd0d3fcea47f106f07d572c10"
+  },
+  "encodings.json.gz": {
+   "bytes": 16041,
+   "sha256": "4cca0fd5f17722c8d6602f172c15de77bce6ac0fc5e38bc1175248a1ed0626f3"
+  },
+  "recursion.json.gz": {
+   "bytes": 3612,
+   "sha256": "454cfa986e9d7ce0642b5f70d107d576049b51920eb90af78ab6218fd07b1e6c"
+  }
+ }
+}
