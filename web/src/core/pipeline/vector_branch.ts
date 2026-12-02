@@ -931,6 +931,12 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       preserveTemplateFilamentSlots: String(ctx.material_source || "lut") === "material_archive" ? false : null,
     });
     const outPath = exportedPath;
+    // Web only: the name the file has in Python (os.path.basename(out_path)), for the download; the storage path is
+    // random. A separate backing project is a .zip, as the exported path says.
+    const exportedSuffix = /\.[^./]+$/.exec(String(exportedPath))?.[0] ?? "";
+    ctx.out_filename = exportedSuffix && !outputName.endsWith(exportedSuffix)
+      ? outputName.replace(/(?<=[^/])\.[^./]+$/, "") + exportedSuffix
+      : outputName;
     vectorTiming.export_3mf_s = (performance.now() - exportStarted) / 1000;
     if (Boolean(ctx.center_on_bed ?? true)) centerSceneOnPrinterBed(scene, ctx.printer_id ?? "bambu-h2d");
 
