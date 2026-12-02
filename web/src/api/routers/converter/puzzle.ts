@@ -21,7 +21,7 @@ import { packLutSource, unpackLutSource } from "../../../core/projects/dependenc
 import { TempDirectory } from "../../../core/projects/temp_directory";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { rasterizeBoundaryGeometry } from "../../../core/mesh_generators";
-import { nativeFileExists } from "../../../core/native_reference";
+import { nativeFileExists, readNativeFile } from "../../../core/native_reference";
 import { type NdArray, isNdArray } from "../../../core/ndarray";
 import { REQUIRED_PREVIEW_ANALYSIS_REUSE } from "../../../core/preview_analysis_cache";
 import {
@@ -41,7 +41,7 @@ import { changeUserFiles, listUserFiles } from "../../../engine/user_files";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import {
-  fileExists, getEngineId, listFilePaths, readFile, removeFile,
+  fileExists, getEngineId, listFilePaths, removeFile,
 } from "../../../engine/storage";
 import { type NpyArray, saveNpy } from "../../../lib/npy";
 import { type Raster } from "../../../lib/pillow_core";
@@ -660,9 +660,8 @@ async function snapshotPuzzleLut(
     return unpackLutSource(await packLutSource(lutPath), target);
   }
   // Some classic LUT variants infer their metadata from the filename.
-  const file = await readFile(lutPath);
-  if (file === null) throw new FileNotFoundError(2, "No such file or directory", lutPath);
-  return target.write(baseName(lutPath), new Uint8Array(await file.arrayBuffer()));
+  // The LUT can be a library, bundled or storage file (core/native_reference).
+  return target.write(baseName(lutPath), await readNativeFile(lutPath));
 }
 
 /** `shutil.copytree(materials_dir, work_dir / "materials")` for a materials directory in user files. */
