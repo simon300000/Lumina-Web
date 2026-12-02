@@ -1,0 +1,248 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) core/converter.py @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// The entry points of the raster pipeline: convert_image_to_3d, generate_preview_cached and
+// build_image_model_context. Parameters keep the Python names and defaults. The helpers that converter.py
+// re-exports from the pipeline steps are imported from those steps directly.
+// Not ported yet: the backing material of a material archive (it needs material_lut_synthesis), and the
+// preview update helpers after generate_preview_cached.
+
+import { readFileBytes } from "../engine/storage";
+import { loadNpy } from "../lib/npy";
+import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "./material_dynamic_errors";
+import { NotPortedError, type PipelineContext, runPreviewPipeline, runRasterPipeline } from "./pipeline/coordinator";
+
+/** Re-raises a typed dynamic-layer failure that a step kept in the context. */
+function raiseDynamicMaterialPipelineError(ctx: PipelineContext): void {
+  const failure = ctx.material_dynamic_layer_error?.exception;
+  if (failure instanceof DynamicMaterialCandidateError || failure instanceof DynamicMaterialSolverError) throw failure;
+}
+
+/** The board and separate-backing slots. Only a material archive changes them. */
+function resolveBackingColorIds(
+  materialSource: string,
+  materialBackingMaterialIndex: number | null,
+  backingColorId: number,
+  separateBackingColorId: number | null,
+): [number, number | null] {
+  if (materialSource === "material_archive" && (materialBackingMaterialIndex !== null || separateBackingColorId === null)) {
+    throw new NotPortedError("The backing of a material archive needs material_lut_synthesis, which is not ported yet");
+  }
+  return [backingColorId, separateBackingColorId];
+}
+
+/** convert_image_to_3d's parameters and defaults, in the order of its context. */
+export const CONVERT_DEFAULTS = {
+  image_path: undefined as unknown as string,
+  lut_path: undefined as unknown,
+  target_width_mm: undefined as unknown as number,
+  spacer_thick: undefined as unknown as number,
+  structure_mode: undefined as unknown as string,
+  color_mode: undefined as unknown as string,
+  add_loop: undefined as unknown as boolean,
+  loop_width: undefined as unknown as number,
+  loop_length: undefined as unknown as number,
+  loop_hole: undefined as unknown as number,
+  loop_pos: undefined as unknown,
+  modeling_mode: "vector" as string,
+  color_layers: null as number | null,
+  layer_height_mm: null as number | null,
+  model_enable: false,
+  model_only: false,
+  model_threshold: null as number | null,
+  model_margin: null as number | null,
+  quantize_colors: 32,
+  blur_kernel: 0,
+  smooth_sigma: 10,
+  color_replacements: null as unknown,
+  replacement_regions: null as unknown,
+  recipe_overrides: null as unknown,
+  recipe_override_masks_path: null as string | null,
+  backing_color_id: 0,
+  separate_backing_color_id: null as number | null,
+  separate_backing: false,
+  enable_relief: false,
+  color_height_map: null as unknown,
+  height_mode: "color",
+  heightmap_path: null as string | null,
+  heightmap_max_height: null as number | null,
+  enable_cleanup: true,
+  enable_outline: false,
+  outline_width: 2.0,
+  enable_cloisonne: false,
+  wire_width_mm: 0.4,
+  wire_height_mm: 0.4,
+  free_color_set: null as unknown,
+  enable_coating: false,
+  coating_height_mm: 0.08,
+  coating_material: null as Record<string, string> | null,
+  backing_output: "same_project",
+  hue_weight: 0.0,
+  chroma_gate: 15.0,
+  matched_rgb_path: null as string | null,
+  mask_solid_path: null as string | null,
+  backing_mask_path: null as string | null,
+  quantized_image_path: null as string | null,
+  material_matrix_path: null as string | null,
+  reuse_preview_analysis: false,
+  cached_raster_pixel_scale: null as number | null,
+  preview_glb_path: null as string | null,
+  vector_parse_clip_cache_path: null as string | null,
+  piece_boundary_geometry_path: null as string | null,
+  disable_material_dilation: true,
+  loop_angle: 0.0,
+  loop_offset_x: 0.0,
+  loop_offset_y: 0.0,
+  loop_position_preset: "top-center" as string | null,
+  printer_id: "bambu-h2d",
+  slicer: "BambuStudio",
+  nozzle_size: "0.4",
+  device_profile_id: null as string | null,
+  build_plate_id: null as string | null,
+  external_spool_material: null as string | null,
+  native_filament_profiles: null as Record<string, string> | null,
+  custom_3mf_template_id: null as string | null,
+  enable_base_layer_height_modifier: true,
+  center_on_bed: true,
+  relief_global_max_height: null as number | null,
+  enable_fridge_magnet: false,
+  fridge_magnets: null as unknown,
+  material_source: "lut",
+  selected_materials: null as string[] | null,
+  materials_dir: null as string | null,
+  material_layer_count: null as number | null,
+  material_layer_height_mm: null as number | null,
+  material_grid_resolution: null as number | null,
+  material_backing_material_index: null as number | null,
+  use_lut_constrained: false,
+  auto_dynamic_range: false,
+  high_precision_3d_preview: false,
+  svg_pixels_per_mm: 10.0,
+  backing_infill_density_percent: 100,
+  enable_wipe_tower_auto_placement: true,
+  height_identity_rgb_path: null as string | null,
+  original_matched_rgb_path: null as string | null,
+  original_material_matrix_path: null as string | null,
+  edit_projection: null as Record<string, unknown> | null,
+  final_material_matrix_is_authoritative: false,
+  final_material_matrix_authority_mask_path: null as string | null,
+  cover_source_path: null as string | null,
+  export_transform_metadata: null as Record<string, unknown> | null,
+  export_only_3mf_path: null as string | null,
+  material_dynamic_layer_count_enabled: false,
+  material_min_layer_count: 5,
+  material_max_layer_count: 10,
+  material_delta_e00_tolerance: 0.5,
+  svg_hole_compensation_enabled: false,
+  svg_hole_max_area_mm2: 0.5,
+  svg_hole_max_width_mm: 0.1,
+  batch_preview: false,
+};
+const REQUIRED = ["image_path", "lut_path", "target_width_mm", "spacer_thick", "structure_mode", "color_mode",
+  "add_loop", "loop_width", "loop_length", "loop_hole", "loop_pos"] as const;
+
+export type ConvertParams = Partial<typeof CONVERT_DEFAULTS> & { progress?: PipelineContext["progress"] };
+export type ConvertResult = [
+  threemfPath: string | null, glbPath: string | null, preview: unknown, statusMessage: string, recipePath: string | null,
+];
+
+/** Runs the raster pipeline for callers that need the scene, possibly stopping after a step. */
+export async function buildImageModelContext(
+  params: PipelineContext,
+  stopAfterStep: string | null = null,
+): Promise<PipelineContext> {
+  const ctx: PipelineContext = { ...params, progress: params.progress ?? null };
+  // The API makes its own GLB preview, so the vector branch does not need a 2D preview.
+  ctx.need_2d_preview = false;
+  ctx.cover_source_path = ctx.cover_source_path || ctx.image_path;
+  if (stopAfterStep) ctx.stop_after_step = stopAfterStep;
+  return runRasterPipeline(ctx);
+}
+
+/** Converts an image to a 3D model: [3mf path, glb path, preview image, status message, recipe path]. */
+export async function convertImageTo3d(params: ConvertParams): Promise<ConvertResult> {
+  for (const name of REQUIRED) {
+    if (!(name in params)) throw new TypeError(`convertImageTo3d() is missing the parameter ${name}`);
+  }
+  const unknown = Object.keys(params).filter((key) => !(key in CONVERT_DEFAULTS) && key !== "progress");
+  if (unknown.length) throw new TypeError(`convertImageTo3d() got unknown parameters: ${unknown.join(", ")}`);
+  const args = { ...CONVERT_DEFAULTS, ...params };
+  const [backingColorId, separateBackingColorId] = resolveBackingColorIds(
+    args.material_source, args.material_backing_material_index, args.backing_color_id, args.separate_backing_color_id,
+  );
+
+  const ctx: PipelineContext = {};
+  for (const key of Object.keys(CONVERT_DEFAULTS) as (keyof typeof CONVERT_DEFAULTS)[]) {
+    if (key === "backing_mask_path") {
+      // np.load(backing_mask_path, mmap_mode="r", allow_pickle=False)
+      ctx.backing_mask = args.backing_mask_path === null ? null : loadNpy(await readFileBytes(args.backing_mask_path));
+    } else {
+      ctx[key] = args[key];
+    }
+  }
+  ctx.backing_color_id = backingColorId;
+  ctx.separate_backing_color_id = separateBackingColorId;
+  ctx.native_filament_profiles = { ...(args.native_filament_profiles ?? {}) };
+
+  const result = await buildImageModelContext({ ...ctx, progress: params.progress ?? null });
+  raiseDynamicMaterialPipelineError(result);
+  if (result.error) return [null, null, null, result.error, null];
+  return result.result_tuple ?? [null, null, null, "[ERROR] No result", null];
+}
+
+/** generate_preview_cached's parameters and defaults, in the order of its context. */
+export const PREVIEW_DEFAULTS = {
+  materials_dir: null as string | null,
+  image_path: undefined as unknown as string,
+  lut_path: undefined as unknown,
+  target_width_mm: undefined as unknown as number,
+  color_mode: undefined as unknown as string,
+  modeling_mode: "high-fidelity" as string,
+  color_layers: null as number | null,
+  layer_height_mm: null as number | null,
+  model_enable: false,
+  model_only: false,
+  model_threshold: null as number | null,
+  model_margin: null as number | null,
+  quantize_colors: 64,
+  backing_color_id: 0,
+  enable_cleanup: true,
+  enable_outline: false,
+  outline_width: 2.0,
+  is_dark: true,
+  hue_weight: 0.0,
+  chroma_gate: 15.0,
+  material_source: "lut",
+  selected_materials: null as string[] | null,
+  material_layer_count: null as number | null,
+  material_layer_height_mm: null as number | null,
+  material_grid_resolution: null as number | null,
+  use_lut_constrained: false,
+  auto_dynamic_range: false,
+  high_precision_3d_preview: false,
+  svg_pixels_per_mm: 10.0,
+  replacement_regions: null as unknown,
+  material_backing_material_index: null as number | null,
+  material_dynamic_layer_count_enabled: false,
+  material_min_layer_count: 5,
+  material_max_layer_count: 10,
+  material_delta_e00_tolerance: 0.5,
+  svg_hole_compensation_enabled: false,
+  svg_hole_max_area_mm2: 0.5,
+  svg_hole_max_width_mm: 0.1,
+};
+export type PreviewParams = Partial<typeof PREVIEW_DEFAULTS>;
+
+/** The preview: [display image, cache, status message], or [null, null, error]. */
+export async function generatePreviewCached(params: PreviewParams): Promise<[unknown, unknown, string]> {
+  for (const name of ["image_path", "lut_path", "target_width_mm", "color_mode"] as const) {
+    if (!(name in params)) throw new TypeError(`generatePreviewCached() is missing the parameter ${name}`);
+  }
+  const unknown = Object.keys(params).filter((key) => !(key in PREVIEW_DEFAULTS));
+  if (unknown.length) throw new TypeError(`generatePreviewCached() got unknown parameters: ${unknown.join(", ")}`);
+  const ctx = await runPreviewPipeline({ ...PREVIEW_DEFAULTS, ...params });
+  raiseDynamicMaterialPipelineError(ctx);
+  if (ctx.error) return [null, null, ctx.error];
+  return [ctx.display_image ?? null, ctx.cache ?? null, ctx.status_msg ?? "[OK]"];
+}

@@ -46,7 +46,8 @@ test("GEOS and earcut work in a compute Worker", async ({ page, site }) => {
   expect(trackedBytes).toBeGreaterThan(loadedBytes); // GEOS and earcut
   expect(finalTrackedBytes - trackedBytes).toBe(finalBytes - loadedBytes);
 
-  for (const file of ["geos/geos.js", "geos/geos.wasm", "earcut/earcut.js", "earcut/earcut.wasm"]) {
-    expect(site.requests).toContain(`GET /wasm/${file}`);
+  for (const file of ["geos.js", "geos.wasm", "earcut.js", "earcut.wasm"]) {
+    expect(site.requests.filter((request) => /^GET \/wasm\/[0-9a-f]{16}\//.test(request) && request.endsWith(`/${file}`)))
+      .toHaveLength(1);
   }
 });

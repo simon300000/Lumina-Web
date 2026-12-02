@@ -1,0 +1,1090 @@
+{
+ "groups": [
+  {
+   "name": "row_7710",
+   "n": 8,
+   "over_180": 0,
+   "known_differences": 0
+  },
+  {
+   "name": "integers_opposite",
+   "n": 600,
+   "over_180": 45,
+   "known_differences": 1
+  },
+  {
+   "name": "float32_opposite",
+   "n": 600,
+   "over_180": 44,
+   "known_differences": 1
+  },
+  {
+   "name": "opposite_steps",
+   "n": 600,
+   "over_180": 37,
+   "known_differences": 0
+  },
+  {
+   "name": "counterexamples",
+   "n": 26,
+   "over_180": 15,
+   "known_differences": 26,
+   "searched": 12000
+  },
+  {
+   "name": "exact_angles",
+   "n": 128,
+   "over_180": 24,
+   "known_differences": 0
+  },
+  {
+   "name": "around_zero",
+   "n": 200,
+   "over_180": 52,
+   "known_differences": 0
+  },
+  {
+   "name": "zero_chroma",
+   "n": 67,
+   "over_180": 8,
+   "known_differences": 0
+  },
+  {
+   "name": "same_direction",
+   "n": 300,
+   "over_180": 0,
+   "known_differences": 2
+  },
+  {
+   "name": "not_finite",
+   "n": 18,
+   "over_180": 0,
+   "known_differences": 0
+  },
+  {
+   "name": "delta_e",
+   "n": 7732,
+   "over_180": 1733,
+   "known_differences": 0,
+   "file": "color/cases.npz"
+  }
+ ],
+ "known_differences": [
+  {
+   "group": "integers_opposite",
+   "row": 334,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    true,
+    true
+   ],
+   "macos_delta": 51.64731216688216,
+   "exact_delta": 62.9818087129978
+  },
+  {
+   "group": "float32_opposite",
+   "row": 455,
+   "macos_flags": [
+    true,
+    false
+   ],
+   "exact_flags": [
+    false,
+    false
+   ],
+   "macos_delta": 94.35880093062089,
+   "exact_delta": 57.65504689194725
+  },
+  {
+   "group": "counterexamples",
+   "row": 0,
+   "macos_flags": [
+    true,
+    false
+   ],
+   "exact_flags": [
+    false,
+    false
+   ],
+   "macos_delta": 74.73072278351655,
+   "exact_delta": 57.81535313511005
+  },
+  {
+   "group": "counterexamples",
+   "row": 1,
+   "macos_flags": [
+    true,
+    false
+   ],
+   "exact_flags": [
+    false,
+    false
+   ],
+   "macos_delta": 48.83495258609342,
+   "exact_delta": 46.509477817596384
+  },
+  {
+   "group": "counterexamples",
+   "row": 2,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    true,
+    true
+   ],
+   "macos_delta": 31.255764997962924,
+   "exact_delta": 31.980371400380086
+  },
+  {
+   "group": "counterexamples",
+   "row": 3,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    true,
+    true
+   ],
+   "macos_delta": 82.07353885519701,
+   "exact_delta": 83.88833050849426
+  },
+  {
+   "group": "counterexamples",
+   "row": 4,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    true,
+    true
+   ],
+   "macos_delta": 75.27165458007197,
+   "exact_delta": 123.34588487045269
+  },
+  {
+   "group": "counterexamples",
+   "row": 5,
+   "macos_flags": [
+    false,
+    false
+   ],
+   "exact_flags": [
+    true,
+    false
+   ],
+   "macos_delta": 59.44077780773094,
+   "exact_delta": 74.7509244818335
+  },
+  {
+   "group": "counterexamples",
+   "row": 6,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 66.26426358582891,
+   "exact_delta": 48.94310852685662
+  },
+  {
+   "group": "counterexamples",
+   "row": 7,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 114.28697761305466,
+   "exact_delta": 68.9252386054482
+  },
+  {
+   "group": "counterexamples",
+   "row": 8,
+   "macos_flags": [
+    false,
+    false
+   ],
+   "exact_flags": [
+    true,
+    false
+   ],
+   "macos_delta": 72.20381538677746,
+   "exact_delta": 115.49642096130727
+  },
+  {
+   "group": "counterexamples",
+   "row": 9,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 82.45119725092678,
+   "exact_delta": 74.4724402199057
+  },
+  {
+   "group": "counterexamples",
+   "row": 10,
+   "macos_flags": [
+    false,
+    false
+   ],
+   "exact_flags": [
+    true,
+    false
+   ],
+   "macos_delta": 76.31136623224084,
+   "exact_delta": 84.44121719540848
+  },
+  {
+   "group": "counterexamples",
+   "row": 11,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    true,
+    true
+   ],
+   "macos_delta": 80.75081308198767,
+   "exact_delta": 126.0281436983059
+  },
+  {
+   "group": "counterexamples",
+   "row": 12,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 78.9151009463869,
+   "exact_delta": 70.70799162121644
+  },
+  {
+   "group": "counterexamples",
+   "row": 13,
+   "macos_flags": [
+    true,
+    false
+   ],
+   "exact_flags": [
+    false,
+    false
+   ],
+   "macos_delta": 86.4335564059665,
+   "exact_delta": 74.8159910176532
+  },
+  {
+   "group": "counterexamples",
+   "row": 14,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 93.7918688335243,
+   "exact_delta": 74.29585687006737
+  },
+  {
+   "group": "counterexamples",
+   "row": 15,
+   "macos_flags": [
+    false,
+    false
+   ],
+   "exact_flags": [
+    true,
+    false
+   ],
+   "macos_delta": 98.7188388081926,
+   "exact_delta": 141.36157832223094
+  },
+  {
+   "group": "counterexamples",
+   "row": 16,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    true,
+    true
+   ],
+   "macos_delta": 49.28080938009315,
+   "exact_delta": 63.56044492713477
+  },
+  {
+   "group": "counterexamples",
+   "row": 17,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 85.89318470032238,
+   "exact_delta": 58.8062300998776
+  },
+  {
+   "group": "counterexamples",
+   "row": 18,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 114.42017713659111,
+   "exact_delta": 69.54872170947161
+  },
+  {
+   "group": "counterexamples",
+   "row": 19,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    true,
+    true
+   ],
+   "macos_delta": 52.715597422089125,
+   "exact_delta": 65.15560136780284
+  },
+  {
+   "group": "counterexamples",
+   "row": 20,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 62.11946057973691,
+   "exact_delta": 59.30536822278989
+  },
+  {
+   "group": "counterexamples",
+   "row": 21,
+   "macos_flags": [
+    true,
+    false
+   ],
+   "exact_flags": [
+    false,
+    false
+   ],
+   "macos_delta": 67.02668655793131,
+   "exact_delta": 48.91538884887157
+  },
+  {
+   "group": "counterexamples",
+   "row": 22,
+   "macos_flags": [
+    true,
+    true
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 99.85579519300592,
+   "exact_delta": 80.79860233895909
+  },
+  {
+   "group": "counterexamples",
+   "row": 23,
+   "macos_flags": [
+    true,
+    false
+   ],
+   "exact_flags": [
+    false,
+    false
+   ],
+   "macos_delta": 70.24268300518185,
+   "exact_delta": 46.640363731067794
+  },
+  {
+   "group": "counterexamples",
+   "row": 24,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    true,
+    true
+   ],
+   "macos_delta": 50.8872679036366,
+   "exact_delta": 58.65094322372081
+  },
+  {
+   "group": "counterexamples",
+   "row": 25,
+   "macos_flags": [
+    true,
+    false
+   ],
+   "exact_flags": [
+    false,
+    false
+   ],
+   "macos_delta": 74.97007790495996,
+   "exact_delta": 59.18830174292775
+  },
+  {
+   "group": "same_direction",
+   "row": 52,
+   "macos_flags": [
+    false,
+    false
+   ],
+   "exact_flags": [
+    false,
+    true
+   ],
+   "macos_delta": 11.868901558682408,
+   "exact_delta": 11.868901558682408
+  },
+  {
+   "group": "same_direction",
+   "row": 149,
+   "macos_flags": [
+    false,
+    true
+   ],
+   "exact_flags": [
+    false,
+    false
+   ],
+   "macos_delta": 33.97286201257769,
+   "exact_delta": 33.97286201257769
+  }
+ ],
+ "lut_names": [
+  "bw",
+  "rybw4",
+  "cmyw4"
+ ],
+ "merges": [
+  {
+   "key": "merge.0",
+   "threshold": 0.0,
+   "exact_dupes": 10,
+   "similar_removed": 0,
+   "total_after": 506
+  },
+  {
+   "key": "merge.1",
+   "threshold": 0.5,
+   "exact_dupes": 10,
+   "similar_removed": 14,
+   "total_after": 492
+  },
+  {
+   "key": "merge.2",
+   "threshold": 1.0,
+   "exact_dupes": 10,
+   "similar_removed": 39,
+   "total_after": 467
+  },
+  {
+   "key": "merge.3",
+   "threshold": 2.0,
+   "exact_dupes": 10,
+   "similar_removed": 150,
+   "total_after": 356
+  },
+  {
+   "key": "merge.4",
+   "threshold": 3.0,
+   "exact_dupes": 10,
+   "similar_removed": 252,
+   "total_after": 254
+  },
+  {
+   "key": "merge.5",
+   "threshold": 5.0,
+   "exact_dupes": 10,
+   "similar_removed": 394,
+   "total_after": 112
+  },
+  {
+   "key": "merge.6",
+   "threshold": 10.0,
+   "exact_dupes": 10,
+   "similar_removed": 474,
+   "total_after": 32
+  },
+  {
+   "key": "merge.7",
+   "threshold": 1.0083156757355698,
+   "exact_dupes": 10,
+   "similar_removed": 40,
+   "total_after": 466
+  },
+  {
+   "key": "merge.8",
+   "threshold": 1.0083156797355697,
+   "exact_dupes": 10,
+   "similar_removed": 41,
+   "total_after": 465
+  },
+  {
+   "key": "merge.9",
+   "threshold": 5.02434312020448,
+   "exact_dupes": 10,
+   "similar_removed": 394,
+   "total_after": 112
+  },
+  {
+   "key": "merge.10",
+   "threshold": 5.0243431242044805,
+   "exact_dupes": 10,
+   "similar_removed": 394,
+   "total_after": 112
+  },
+  {
+   "key": "merge.11",
+   "threshold": 7.984199813227409,
+   "exact_dupes": 10,
+   "similar_removed": 458,
+   "total_after": 48
+  },
+  {
+   "key": "merge.12",
+   "threshold": 7.98419981722741,
+   "exact_dupes": 10,
+   "similar_removed": 458,
+   "total_after": 48
+  }
+ ],
+ "compare": {
+  "stats": {
+   "matched_recipe_count": 240,
+   "recipe_coverage_a": 1.0,
+   "recipe_coverage_b": 1.0,
+   "mean_delta_e00": 3.160067,
+   "median_delta_e00": 3.153625,
+   "p95_delta_e00": 7.345612,
+   "max_delta_e00": 11.762116,
+   "identical_rgb_count": 48,
+   "recipes_only_in_a": 0,
+   "recipes_only_in_b": 0
+  },
+  "order": [
+   18,
+   14,
+   123,
+   143,
+   11,
+   229,
+   231,
+   189,
+   4,
+   24,
+   197,
+   62,
+   82,
+   236,
+   201,
+   217,
+   122,
+   142,
+   76,
+   107,
+   199,
+   47,
+   6,
+   26,
+   68,
+   57,
+   96,
+   108,
+   19,
+   56,
+   212,
+   202,
+   183,
+   77,
+   156,
+   117,
+   234,
+   12,
+   13,
+   216,
+   128,
+   126,
+   54,
+   29,
+   218,
+   237,
+   219,
+   228,
+   59,
+   194,
+   87,
+   1,
+   161,
+   63,
+   83,
+   111,
+   64,
+   84,
+   7,
+   27,
+   118,
+   74,
+   73,
+   72,
+   152,
+   9,
+   149,
+   78,
+   71,
+   21,
+   112,
+   159,
+   2,
+   103,
+   239,
+   208,
+   158,
+   38,
+   137,
+   37,
+   233,
+   67,
+   22,
+   34,
+   113,
+   104,
+   99,
+   101,
+   209,
+   179,
+   224,
+   31,
+   221,
+   114,
+   121,
+   141,
+   174,
+   172,
+   33,
+   3,
+   23,
+   124,
+   144,
+   203,
+   44,
+   129,
+   148,
+   192,
+   178,
+   51,
+   222,
+   92,
+   198,
+   153,
+   154,
+   52,
+   204,
+   8,
+   28,
+   86,
+   36,
+   188,
+   177,
+   191,
+   49,
+   109,
+   223,
+   182,
+   132,
+   147,
+   16,
+   17,
+   173,
+   238,
+   232,
+   187,
+   127,
+   151,
+   46,
+   32,
+   193,
+   139,
+   146,
+   214,
+   94,
+   69,
+   58,
+   167,
+   166,
+   133,
+   97,
+   61,
+   81,
+   41,
+   136,
+   48,
+   88,
+   43,
+   213,
+   93,
+   184,
+   134,
+   79,
+   66,
+   168,
+   227,
+   196,
+   164,
+   53,
+   163,
+   169,
+   89,
+   186,
+   157,
+   102,
+   42,
+   119,
+   176,
+   206,
+   131,
+   162,
+   98,
+   211,
+   39,
+   207,
+   116,
+   91,
+   171,
+   106,
+   226,
+   181,
+   138,
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100,
+   105,
+   110,
+   115,
+   120,
+   125,
+   130,
+   135,
+   140,
+   145,
+   150,
+   155,
+   160,
+   165,
+   170,
+   175,
+   180,
+   185,
+   190,
+   195,
+   200,
+   205,
+   210,
+   215,
+   220,
+   225,
+   230,
+   235
+  ],
+  "delta_e00": [
+   11.762116,
+   10.995319,
+   10.731306,
+   10.731306,
+   10.584729,
+   8.602882,
+   8.512783,
+   8.369472,
+   8.155293,
+   8.155293,
+   7.404071,
+   7.345612,
+   7.345612,
+   7.189417,
+   7.1203,
+   6.959115,
+   6.933453,
+   6.933453,
+   6.560504,
+   6.340824,
+   6.241955,
+   6.209496,
+   6.161136,
+   6.161136,
+   6.023553,
+   6.012033,
+   5.921564,
+   5.913007,
+   5.843004,
+   5.804654,
+   5.795393,
+   5.743348,
+   5.720064,
+   5.643025,
+   5.513967,
+   5.470617,
+   5.464287,
+   5.440974,
+   5.342185,
+   5.340448,
+   5.312871,
+   5.279312,
+   5.245202,
+   5.094739,
+   5.082852,
+   5.049197,
+   5.025137,
+   4.945374,
+   4.94214,
+   4.932052,
+   4.787128,
+   4.686288,
+   4.641127,
+   4.608609,
+   4.608609,
+   4.524334,
+   4.45545,
+   4.45545,
+   4.373295,
+   4.373295,
+   4.362919,
+   4.340538,
+   4.335881,
+   4.322265,
+   4.292823,
+   4.284529,
+   4.227098,
+   4.217048,
+   4.085708,
+   4.046731,
+   4.035554,
+   4.017872,
+   3.973954,
+   3.955811,
+   3.933129,
+   3.917186,
+   3.860413,
+   3.840655,
+   3.83866,
+   3.796022,
+   3.794524,
+   3.731538,
+   3.712256,
+   3.699641,
+   3.644483,
+   3.606872,
+   3.605956,
+   3.582369,
+   3.578821,
+   3.574915,
+   3.557065,
+   3.555502,
+   3.546225,
+   3.540287,
+   3.515437,
+   3.515437,
+   3.514668,
+   3.512191,
+   3.506397,
+   3.496683,
+   3.496683,
+   3.472126,
+   3.472126,
+   3.44859,
+   3.434039,
+   3.430735,
+   3.418691,
+   3.417478,
+   3.374432,
+   3.367881,
+   3.353376,
+   3.350245,
+   3.345377,
+   3.272156,
+   3.271205,
+   3.240142,
+   3.226299,
+   3.174514,
+   3.174514,
+   3.170727,
+   3.136524,
+   3.113073,
+   3.077811,
+   3.041401,
+   3.011022,
+   3.010836,
+   2.989083,
+   2.949982,
+   2.864866,
+   2.803461,
+   2.762971,
+   2.725903,
+   2.724641,
+   2.70067,
+   2.677101,
+   2.675213,
+   2.627372,
+   2.624251,
+   2.5311,
+   2.522971,
+   2.511637,
+   2.502827,
+   2.443687,
+   2.43569,
+   2.411707,
+   2.399395,
+   2.395151,
+   2.381267,
+   2.354375,
+   2.345024,
+   2.343476,
+   2.329599,
+   2.329599,
+   2.320205,
+   2.313481,
+   2.274083,
+   2.267979,
+   2.237371,
+   2.23309,
+   2.217038,
+   2.205697,
+   2.184482,
+   2.16326,
+   2.160985,
+   2.119187,
+   2.104164,
+   2.095033,
+   2.093993,
+   2.003819,
+   1.992919,
+   1.880882,
+   1.86758,
+   1.860454,
+   1.85939,
+   1.851027,
+   1.814567,
+   1.813754,
+   1.807515,
+   1.763258,
+   1.734842,
+   1.653845,
+   1.566462,
+   1.508515,
+   1.477664,
+   1.442583,
+   1.440373,
+   1.35412,
+   1.347674,
+   1.336866,
+   1.335383,
+   1.206523,
+   0.443722,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}
