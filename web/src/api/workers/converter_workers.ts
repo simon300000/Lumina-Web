@@ -15,7 +15,15 @@ import { BrowserTemplateStore } from "../../core/custom_3mf_template_store";
 import { setTemplateStore } from "../../core/custom_3mf_templates";
 import { CachedPreviewAnalysisError } from "../../core/errors";
 import { ensureMachineRegistrySource } from "../machine_registry_source";
-import { pyBool } from "../../lib/py_builtins";
+import {
+  formatGeneral, pyBool, pyFloatValue, pyGetItem, pyIntNumber, pyIterate, pyLower, pyStr,
+} from "../../lib/py_builtins";
+import { MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY } from "../../core/model_surface/assembly";
+import { buildSurfaceOverlayScene } from "../../core/model_surface/pipeline";
+import { surfaceFootprintFromPayload } from "../../core/model_surface/serialization";
+import { rasterizeSvg } from "../../core/pipeline/processing_ops/svg_rasterizer";
+import { exportSceneWithBambuMetadata } from "../../utils/bambu_3mf_writer";
+import { initManifold } from "../../wasm/manifold";
 import type { TaskContext } from "../../engine/tasks";
 import { type NdArray, isNdArray } from "../../core/ndarray";
 import { previewDimensions } from "../../core/preview_sizing";
@@ -30,7 +38,7 @@ import {
 import { type NativeSvgModule, loadNativeModule } from "../../core/native_svg_adapter";
 import { PrinterConfig } from "../../config/printer_config";
 import {
-  EOFError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
+  EOFError, ImportError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
 } from "../../engine/errors";
 import { openFileWriter, readFile, readFileBytes, removeFile, writeFile } from "../../engine/storage";
 import { transferResult } from "../../engine/tasks";
@@ -492,6 +500,202 @@ export async function workerGenerateModel(
     result.mirror_span_mm = mirrorSpanMm;
   }
   return result;
+}
+
+// ---------------------------------------------------------------- model surface
+
+/** `tempfile.mkstemp(suffix=".3mf")`-style name: the download name upstream gives the 3MF. */
+function mkstempName(suffix: string): string {
+  const letters = "abcdefghijklmnopqrstuvwxyz0123456789_";
+  const random = crypto.getRandomValues(new Uint8Array(8));
+  return `tmp${Array.from(random, (value) => letters[value % letters.length]).join("")}${suffix}`;
+}
+
+/**
+ * Generate a 3MF by embedding image-converter layers into a model surface. `image_path` is the already
+ * rendered surface artwork (PNG or SVG); `params` holds the model path, footprint payload, pocket depth and
+ * converter params.
+ */
+export async function workerGenerateModelSurfaceOverlay(
+  { image_path: imagePath, lut_path: lutPath, params }:
+    { image_path: string; lut_path: string; params: Record<string, unknown> },
+  context?: TaskContext,
+): Promise<ModelWorkerResult> {
+  // The pipeline decodes images with the Pillow port and needs these modules in this Worker.
+  await Promise.all([initImageCodec(), initGeos(), initEarcut(), initManifold()]);
+  const normalizedParams = await normalizePuzzlePieceTargetWidth(imagePath, params);
+  let converterParams: Record<string, unknown> = { ...((normalizedParams.converter_params as object) || {}) };
+  if (Object.keys(converterParams).length === 0) {
+    converterParams = Object.fromEntries(Object.entries(normalizedParams).filter(([key]) =>
+      !key.startsWith("surface_") && key !== "converter_params"));
+  }
+  // Keep the worker entry point safe when called outside the HTTP router. A model surface has one display
+  // side; a second colour stack would be embedded behind the uploaded body and reappear in upper slicer layers.
+  converterParams.structure_mode = "Single-sided";
+  converterParams.enable_relief = false;
+  converterParams.enable_cloisonne = false;
+  converterParams.enable_coating = false;
+  if (pyIntNumber(Object.hasOwn(converterParams, "backing_infill_density_percent")
+    ? converterParams.backing_infill_density_percent : 100) < 100) {
+    throw new ValueError("Sparse backing infill is not supported for model surface generation.");
+  }
+
+  const footprintPayload = normalizedParams.surface_footprint;
+  if (footprintPayload === null || typeof footprintPayload !== "object" || Array.isArray(footprintPayload)) {
+    throw new ValueError("surface_footprint must be a JSON object");
+  }
+  const footprint = surfaceFootprintFromPayload(footprintPayload);
+  const pocketDepthMm = pyFloatValue(Object.hasOwn(normalizedParams, "surface_pocket_depth_mm")
+    ? normalizedParams.surface_pocket_depth_mm : 0.4);
+  const modelPath = pyStr(pyGetItem(normalizedParams, "surface_model_path"));
+  const modelTransform = normalizedParams.surface_model_transform ?? null;
+  if (modelTransform !== null && (typeof modelTransform !== "object" || Array.isArray(modelTransform))) {
+    throw new ValueError("surface_model_transform must be a JSON object");
+  }
+  const started = performance.now();
+  let outPath: string | null = null;
+  let threemfFilename: string | null = null;
+  let slotCount = 0;
+  log.debug("Worker model-surface generation started", {
+    event: "worker_model_surface_started",
+    image_name: imagePath.split("/").at(-1),
+    model_name: modelPath.split("/").at(-1),
+    target_width_mm: converterParams.target_width_mm,
+    color_mode: converterParams.color_mode,
+    pocket_depth_mm: pocketDepthMm,
+  });
+  try {
+    const overlay = await buildSurfaceOverlayScene({
+      modelPath, artworkImagePath: imagePath, lutPath, converterParams, footprint, pocketDepthMm,
+      modelTransform: modelTransform as Record<string, unknown> | null,
+    }, { context });
+    slotCount = overlay.slotNames.length;
+    const displayLayerHeightMm = resolveModelSurfaceDisplayLayerHeightMm(converterParams, {
+      actualLayerHeightsMm: overlay.scene.metadata[MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY],
+    });
+    const coverSource = await resolveModelSurfaceCoverSource(imagePath, {
+      targetWidthMm: pyFloatValue(Object.hasOwn(converterParams, "target_width_mm") ? converterParams.target_width_mm : 60.0),
+    });
+    await ensureMachineRegistrySource();
+    setTemplateStore(new BrowserTemplateStore());
+    threemfFilename = mkstempName(".3mf");
+    const materialTypes = overlay.scene.metadata.material_types as ReadonlyMap<string, string | null> | undefined;
+    const nativeProfiles = normalizedParams.native_filament_profiles;
+    outPath = await exportSceneWithBambuMetadata({
+      scene: overlay.scene,
+      outputPath: threemfFilename,
+      slotNames: overlay.slotNames,
+      previewColors: overlay.previewColors,
+      projectSlotNames: overlay.projectSlotNames,
+      materialTypes: materialTypes ?? null,
+      externalSpoolMaterial: (normalizedParams.external_spool_material as string | null | undefined) ?? null,
+      nativeFilamentProfiles: nativeProfiles instanceof Map ? nativeProfiles
+        : nativeProfiles ? new Map(Object.entries(nativeProfiles as Record<string, string>)) : null,
+      preserveTemplateFilamentSlots: converterParams.material_source === "material_archive" ? false : null,
+      settings: { layer_height: formatGeneral(displayLayerHeightMm) },
+      colorMode: pyStr(Object.hasOwn(converterParams, "color_mode") ? converterParams.color_mode : "4-Color"),
+      printerId: pyStr(Object.hasOwn(normalizedParams, "printer_id") ? normalizedParams.printer_id : "bambu-h2d"),
+      custom3mfTemplateId: (normalizedParams.custom_3mf_template_id as string | null | undefined) ?? null,
+      slicer: pyStr(Object.hasOwn(normalizedParams, "slicer") ? normalizedParams.slicer : "BambuStudio"),
+      nozzleSize: pyStr(Object.hasOwn(normalizedParams, "nozzle_size") ? normalizedParams.nozzle_size : "0.4"),
+      coverSource,
+      deviceProfileId: (normalizedParams.device_profile_id as string | undefined) || null,
+      buildPlateId: (normalizedParams.build_plate_id as string | undefined) || null,
+      enableBaseLayerHeightModifier: false,
+      enableWipeTowerAutoPlacement: pyBool(Object.hasOwn(converterParams, "enable_wipe_tower_auto_placement")
+        ? converterParams.enable_wipe_tower_auto_placement : true),
+    });
+  } catch (error) {
+    if (error instanceof ValueError || error instanceof PyTypeError || error instanceof KeyError ||
+      error instanceof OSError || error instanceof RuntimeError) {
+      if (outPath !== null) await cleanupWorkerTempPaths([outPath]);
+      log.error("Worker model-surface generation failed", {
+        event: "worker_model_surface_failed", error_type: error.name, error_message: error.message, error,
+      });
+    }
+    throw error;
+  }
+  log.debug("Worker model-surface generation complete", {
+    event: "worker_model_surface_done",
+    duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
+    threemf_path: outPath,
+    threemf_bytes: await fileBytes(outPath),
+    slot_count: slotCount,
+  });
+  return {
+    threemf_path: outPath, glb_path: null, status_msg: "Surface overlay model generated", threemf_filename: threemfFilename,
+  };
+}
+
+/** A writer-compatible cover source for model-surface exports: SVG artwork is rasterized to PNG bytes. */
+export async function resolveModelSurfaceCoverSource(
+  imagePath: string, { targetWidthMm }: { targetWidthMm: number },
+): Promise<string | Uint8Array | null> {
+  const name = imagePath.split("/").at(-1) ?? "";
+  const dot = name.lastIndexOf(".");
+  if (pyLower(dot > 0 ? name.slice(dot) : "") !== ".svg") return imagePath;
+  try {
+    const coverRgba = await rasterizeSvg(imagePath, targetWidthMm, 2.0, {
+      cropToContent: false, _minQualityPx: 1, _maxLongestPx: 512, _cacheResult: false,
+    });
+    return encodePng(Image.fromArray(coverRgba), { optimize: false });
+  } catch (error) {
+    if (error instanceof OSError || error instanceof ValueError || error instanceof RuntimeError ||
+      error instanceof ImportError) {
+      log.warning("Model-surface SVG cover render failed; using placeholder", {
+        event: "model_surface_cover_render_failed", error_type: error.name, error_message: error.message, path: imagePath,
+      });
+      return null;
+    }
+    throw error;
+  }
+}
+
+/** Resolve the uniform slicer layer height for a surface display stack. */
+export function resolveModelSurfaceDisplayLayerHeightMm(
+  converterParams: Record<string, unknown>, { actualLayerHeightsMm = null }: { actualLayerHeightsMm?: unknown } = {},
+): number {
+  let rawSchedule = actualLayerHeightsMm;
+  if (rawSchedule === null || rawSchedule === undefined) rawSchedule = converterParams.display_layer_heights_mm ?? null;
+  if (rawSchedule !== null && rawSchedule !== undefined) {
+    let schedule: number[];
+    try {
+      schedule = Array.from(pyIterate(rawSchedule), (value) => pyFloatValue(value));
+    } catch (error) {
+      if (error instanceof PyTypeError || error instanceof ValueError) {
+        throw new ValueError("Model-surface display layer heights are invalid.");
+      }
+      throw error;
+    }
+    if (schedule.length === 0 || schedule.some((value) => !Number.isFinite(value) || value <= 0.0)) {
+      throw new ValueError("Model-surface display layer heights must be positive and finite.");
+    }
+    if (schedule.slice(1).some((value) => Math.abs(value - schedule[0]!) > 1e-9)) {
+      throw new ValueError("Model-surface non-uniform display layer heights require slicer range metadata support.");
+    }
+    return schedule[0]!;
+  }
+
+  const materialSource = pyStr(converterParams.material_source || "lut");
+  let rawHeight = converterParams.layer_height_mm ?? null;
+  if (materialSource === "material_archive") {
+    const archiveHeight = converterParams.material_layer_height_mm ?? null;
+    if (archiveHeight !== null) rawHeight = archiveHeight;
+  }
+  if (rawHeight === null) rawHeight = PrinterConfig.LAYER_HEIGHT;
+  let heightMm: number;
+  try {
+    heightMm = pyFloatValue(rawHeight);
+  } catch (error) {
+    if (error instanceof PyTypeError || error instanceof ValueError) {
+      throw new ValueError("Model-surface display layer height must be a number.");
+    }
+    throw error;
+  }
+  if (!Number.isFinite(heightMm) || heightMm <= 0.0) {
+    throw new ValueError("Model-surface display layer height must be positive and finite.");
+  }
+  return heightMm;
 }
 
 // ---------------------------------------------------------------- preview GLB (async_glb.py)
