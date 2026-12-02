@@ -27,7 +27,10 @@
 //     relative;
 //   - NaN only where the reference has NaN, infinities with the same sign.
 //
-// Not compared: the times in stage_timings. svg_coordinate_domain is compared field by field under the same
+// Not compared: the times in stage_timings, and three values of the runtime in it: native_extension_path (a local
+// path, replaced by a placeholder in the reference), native_build_identity (the hash of the native module, which
+// is another file in the Web) and native_replay_worker_count (the number of threads). This was added after the
+// first generation stopped on the local path, before any Web result existed. svg_coordinate_domain is compared field by field under the same
 // rules. Features that are not on the default path (hue_weight > 0, hole compensation, colour replacements,
 // material archives) are not covered here; until they are ported they must raise, not be skipped.
 import { describe, it } from "vitest";

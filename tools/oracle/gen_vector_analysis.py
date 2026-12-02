@@ -81,8 +81,13 @@ def enc(value):
     return {"object": type(value).__name__}
 
 
+# Values of the runtime, not of the SVG. The path of the native extension is local, so it is replaced.
+RUNTIME_KEYS = ("native_extension_path",)
+
+
 def non_timing(stage_timings: dict) -> dict:
-    return {k: v for k, v in stage_timings.items() if not str(k).endswith(TIMING_SUFFIXES)}
+    return {k: (f"<{k}>" if k in RUNTIME_KEYS else v) for k, v in stage_timings.items()
+            if not str(k).endswith(TIMING_SUFFIXES)}
 
 
 def run_case(name: str, path: Path) -> dict:
