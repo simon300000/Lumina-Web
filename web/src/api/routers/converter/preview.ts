@@ -21,7 +21,7 @@ import { PrinterConfig } from "../../../config/printer_config";
 import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
-  EOFError, KeyError, NotImplementedError, OSError, PyTypeError, ValueError,
+  EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, ValueError,
 } from "../../../engine/errors";
 import { HTTPException } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
@@ -30,7 +30,8 @@ import { fileExists, getEngineId, readFile, readFileBytes, removeFile } from "..
 import { LUTManager, type SourceSelection } from "../../../utils/lut_manager";
 import { loadNpy } from "../../../lib/npy";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
-import { pyStrip } from "../../../lib/py_builtins";
+import { type Element, initElementTree, parse as parseElementTree } from "../../../lib/element_tree";
+import { pyFloatFromString, pyRoundInt, pyStrip } from "../../../lib/py_builtins";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { dynamicMaterialResultFromCache } from "../../dynamic_material_response";
 import { toHttpException } from "../../errors";
@@ -207,12 +208,74 @@ function estimateMaterialMatrixItemsize(materialSource: string, selectedMaterial
   return SIGNED_ITEMSIZE.find(([, min, max]) => -1 >= min && maxIndex <= max)?.[0] ?? 8;
 }
 
+const VECTOR_PREVIEW_CACHE_MAX_WIDTH_PX = 1600;
+
+/** `_parse_svg_length`: the leading number of a length ("12mm" is 12); null for "%" or no number. */
+function parseSvgLength(raw: string | undefined): number | null {
+  if (raw === undefined) return null;
+  const value = pyStrip(raw);
+  if (!value || value.endsWith("%")) return null;
+  // str.isdigit() (decimal digits) or one of ".+-eE", up to the first other character.
+  const chars = /^[\p{Nd}.+\-eE]*/u.exec(value)![0];
+  if (!chars) return null;
+  try {
+    return pyFloatFromString(chars);
+  } catch (error) {
+    if (error instanceof ValueError) return null;
+    throw error;
+  }
+}
+
+/** `_parse_svg_aspect_ratio`: height/width from the root viewBox, else from width and height; null otherwise. */
+async function parseSvgAspectRatio(svgPath: string): Promise<number | null> {
+  let root: Element;
+  try {
+    await initElementTree();
+    root = parseElementTree(await readFileBytes(svgPath));
+  } catch (error) {
+    if (error instanceof ParseError || error instanceof OSError) return null;
+    throw error;
+  }
+  const viewBox = root.attrib.get("viewBox") || root.attrib.get("viewbox");
+  if (viewBox) {
+    // str.split(): runs of white space.
+    const parts = pyStrip(viewBox.replaceAll(",", " ")).split(/\s+/).filter(Boolean);
+    if (parts.length === 4) {
+      let width: number;
+      let height: number;
+      try {
+        width = pyFloatFromString(parts[2]!);
+        height = pyFloatFromString(parts[3]!);
+      } catch (error) {
+        if (error instanceof ValueError) return null;
+        throw error;
+      }
+      if (width > 0 && height > 0) return height / width;
+    }
+  }
+  const width = parseSvgLength(root.attrib.get("width"));
+  const height = parseSvgLength(root.attrib.get("height"));
+  if (width === null || height === null || width <= 0 || height <= 0) return null;
+  return height / width;
+}
+
 async function estimatePreviewTargetDimensions(
   imagePath: string,
-  { targetWidthMm, modelingMode }: { targetWidthMm: number; modelingMode: string; svgPixelsPerMm: number },
+  { targetWidthMm, modelingMode, svgPixelsPerMm }:
+    { targetWidthMm: number; modelingMode: string; svgPixelsPerMm: number },
 ): Promise<[number, number] | null> {
   if (imagePath.toLowerCase().endsWith(".svg")) {
-    throw new NotImplementedError("_parse_svg_aspect_ratio needs xml.etree.ElementTree, which is not ported yet");
+    const pixelsPerMm = modelingMode === "high-fidelity" ? svgPixelsPerMm : SVG_PIXELS_PER_MM_DEFAULT;
+    let width = Math.max(1, Math.trunc(targetWidthMm * pixelsPerMm));
+    const aspectRatio = await parseSvgAspectRatio(imagePath);
+    if (aspectRatio === null) return null;
+    let height = Math.max(1, Math.trunc(width * aspectRatio));
+    if (modelingMode === "vector" && width > VECTOR_PREVIEW_CACHE_MAX_WIDTH_PX) {
+      const ratio = VECTOR_PREVIEW_CACHE_MAX_WIDTH_PX / width;
+      width = VECTOR_PREVIEW_CACHE_MAX_WIDTH_PX;
+      height = Math.max(1, pyRoundInt(height * ratio));
+    }
+    return [width, height];
   }
   let sourceWidth: number;
   let sourceHeight: number;
