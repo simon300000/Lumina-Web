@@ -17,7 +17,7 @@
 
 // ------------------------------------------------------------------ integers
 
-const FLOAT64 = { precision: 53, smallest: -1074 };
+export const FLOAT64 = { precision: 53, smallest: -1074 };
 const FLOAT32 = { precision: 24, smallest: -149 };
 type Format = typeof FLOAT64;
 
@@ -30,13 +30,13 @@ function bitLength(value: bigint): number {
 }
 
 /** 2**exponent from its bits, for -1074 <= exponent <= 1023. */
-function powerOfTwo(exponent: number): number {
+export function powerOfTwo(exponent: number): number {
   view.setBigUint64(0, exponent >= -1022 ? BigInt(exponent + 1023) << 52n : 1n << BigInt(exponent + 1074));
   return view.getFloat64(0);
 }
 
 /** value * 2**-bits for value >= 0, rounded to nearest with ties to even. The result is exact as a double. */
-function roundTo(value: bigint, bits: number, { precision, smallest }: Format): number {
+export function roundTo(value: bigint, bits: number, { precision, smallest }: Format): number {
   const exponent = Math.max(bitLength(value) - bits - precision, smallest);
   const shift = bits + exponent;
   if (shift <= 0) return Number(value << BigInt(-shift)) * powerOfTwo(exponent);
@@ -48,7 +48,7 @@ function roundTo(value: bigint, bits: number, { precision, smallest }: Format): 
 }
 
 /** Integers with value = result[0] * 2**result[1], for finite value > 0. */
-function decode(value: number): [bigint, number] {
+export function decode(value: number): [bigint, number] {
   view.setFloat64(0, value);
   const bits = view.getBigUint64(0);
   const exponent = Number(bits >> 52n);
@@ -201,7 +201,7 @@ const BELOW_ONE = 1 - powerOfTwo(-52);
 const ABOVE_ONE = 1 + powerOfTwo(-52);
 
 /** The exact value of a * b - product, for product = a * b as a double (Dekker and Veltkamp). */
-function productError(a: number, b: number, product: number): number {
+export function productError(a: number, b: number, product: number): number {
   const p = 134217729 * a;
   const a1 = p - (p - a);
   const a2 = a - a1;
