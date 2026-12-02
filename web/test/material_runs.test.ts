@@ -231,7 +231,7 @@ describe("_compute_session_white_c0_reference", () => {
 
 it("materialRuns implements the port", () => {
   expect(Object.keys(materialRuns).sort()).toEqual([
-    "aggregateStageARuns", "buildVerificationRun", "collectRunImageSources", "coerceImageSource",
+    "aggregateStageARuns", "buildVerificationRun", "coerceImageSource", "collectRunImageSources",
     "computeSessionWhiteC0Reference", "loadExistingVerificationRuns", "measuredGradientPreview",
     "summarizeVerificationRuns", "updateStageAPayloadMaterialName",
   ]);
