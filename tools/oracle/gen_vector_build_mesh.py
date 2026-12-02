@@ -5,13 +5,15 @@ Settings are the API defaults of /generate for an SVG: 4-Color (RYBW) with rybw4
 Double-sided, target width 60 mm, backing 1.2 mm, backing slot 0 merged into its
 material, no coating, outline, relief or magnets. Each case stores the build_mesh input
 (the analysis from analyze_svg), every lumina-svg-core call made inside build_mesh, and
-each material mesh as digests and invariants. Mesh vertices are compared as float32,
+each material mesh as digests and invariants. The results of
+resolve_structure_plan (vector_structure, ported by legacysvg) are recorded as well. Mesh vertices are compared as float32,
 the type the 3MF writer uses.
 
 Acceptance for mesh.ts, fixed before the first comparison (tolerances.json mesh_vertices_mm:
 float32 values written to 3MF from the same float64 input are E):
 - The analysis is read from the fixture and the lumina-svg-core calls are replayed: every
-  call's arguments are exactly the same.
+  call's arguments are exactly the same. resolve_structure_plan is replayed from its
+  recorded result (same outline width).
 - Per material, in scene order: name, mesh name, face colour, vertex count, face count,
   watertight and winding flags are E; the sorted float32 vertices and the index-free
   sorted float32 triangles (each starting at its smallest corner, winding kept) are E;
@@ -32,6 +34,7 @@ from oracle_common import FIXTURES, ROOT, UPSTREAM, array_digest, deterministic,
 
 from core.layered_coordinate_domain import LAYERED_COORDINATE_DOMAIN_KEY
 from core.svg_coordinate_domain import PRINT_GRID_KEY, SvgCoordinateDomain
+import core.vector_engine
 from core.vector_engine import VectorProcessor
 from geos_common import Pool
 
@@ -79,6 +82,20 @@ def recorded(name, function):
         return result
     return call
 
+
+# vector_structure is ported separately (legacysvg); its results inside build_mesh are recorded,
+# so that mesh.ts can be compared on its own.
+structures: list[dict] = []
+_resolve_structure_plan = core.vector_engine.resolve_structure_plan
+
+
+def recorded_structure(analysis, outline_width_mm=0.0):
+    plan = _resolve_structure_plan(analysis, outline_width_mm)
+    structures.append({"outline_width_mm": float(outline_width_mm), "plan": plan})
+    return plan
+
+
+core.vector_engine.resolve_structure_plan = recorded_structure
 
 # svg_coordinate_domain imports these names inside its functions.
 lumina_svg_core.project_regions_to_grid = recorded("project", lumina_svg_core.project_regions_to_grid)
@@ -166,6 +183,7 @@ def run_case(name: str, path) -> dict:
             else path.relative_to(ROOT).as_posix(),
             "analysis": record_analysis(pool, analysis)}
     calls.clear()
+    structures.clear()
     recording = True
     try:
         scene = processor.build_mesh(
@@ -181,6 +199,12 @@ def run_case(name: str, path) -> dict:
     finally:
         recording = False
     case["calls"] = list(calls)
+    case["structure_plans"] = [{
+        "outline_width_mm": item["outline_width_mm"],
+        "body": pool.add(item["plan"].body), "envelope": pool.add(item["plan"].envelope),
+        "outline": pool.add(item["plan"].outline), "mm_per_unit": float(item["plan"].mm_per_unit),
+        "precision_grid": float(item["plan"].precision_grid),
+    } for item in structures]
     save_npz(OUT / f"{name}.npz", **pool.arrays("pool"))
     return case
 

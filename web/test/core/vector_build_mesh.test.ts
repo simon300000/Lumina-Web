@@ -1,0 +1,215 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+/**
+ * Compares vector_engine/mesh.ts (VectorProcessor.build_mesh) with upstream, using the
+ * references of tools/oracle/gen_vector_build_mesh.py (API defaults for an SVG).
+ *
+ * Acceptance, fixed before the first comparison (tolerances.json mesh_vertices_mm):
+ * - The analysis is read from the fixture; the lumina-svg-core calls are replayed and
+ *   their arguments are exactly the same; resolve_structure_plan (legacysvg) is replayed
+ *   from its recorded result for the same outline width.
+ * - Per material, in scene order: name, mesh name, face colour, vertex and face counts,
+ *   watertight and winding flags are E; the sorted float32 vertices and the index-free
+ *   sorted float32 triangles are E; bounds are E as float64.
+ * - Volume and area are summed in another order: relative 1e-12.
+ * - The layered coordinate domain and errors (type and message) are E.
+ */
+import { createHash } from "node:crypto";
+import { beforeAll, describe, expect, test } from "vitest";
+import { SvgCoordinateDomain, type PrintGridKernel } from "../../src/core/svg_coordinate_domain.ts";
+import { VectorAnalysis, type MatchedShape } from "../../src/core/vector_engine/analysis.ts";
+import { type StructurePlan, buildMesh } from "../../src/core/vector_engine/mesh.ts";
+import { VectorProcessor } from "../../src/core/vector_engine/processor.ts";
+import { ValueError } from "../../src/engine/errors.ts";
+import type { Trimesh } from "../../src/lib/trimesh.ts";
+import * as ops from "../../src/lib/trimesh_ops.ts";
+import { initEarcut } from "../../src/wasm/earcut.ts";
+import * as g from "../../src/wasm/geos.ts";
+import { readJson, readNpz, readPool } from "../wasm/geos_fixtures.ts";
+
+const SUM_TOLERANCE = 1e-12;
+const root = "../vector_build_mesh/";
+
+interface Call { name: string; units: number | null; input: number[][][]; output?: [number[], number[][]][][]; error?: [string, string] }
+interface Material {
+  name: string; mesh_name: string; vertex_count: number; face_count: number;
+  sorted_vertices_f32: string; sorted_triangles_f32: string; bounds: number[];
+  watertight: boolean; winding: boolean; volume: number; area: number; face_color: number[];
+}
+interface Shape { geometry: number; recipe: number[]; print_geometry?: number; svg_print_grid_mm?: number }
+interface Case {
+  name: string;
+  analysis: {
+    matched_shapes: Shape[]; clipped_shapes: number[]; silhouette: number | null; scale_factor: number;
+    bbox: [number, number, number, number]; slot_names: string[]; num_channels: number; num_layers: number;
+    preview_colors: Record<string, number[]>; svg_coordinate_domain: Record<string, unknown> | null;
+  };
+  calls: Call[];
+  structure_plans: { outline_width_mm: number; body: number; envelope: number; mm_per_unit: number }[];
+  materials?: Material[];
+  scene_domain?: Record<string, unknown>;
+  error?: [string, string];
+}
+
+const fixture = readJson<{ cases: Case[] }>(`${root}cases.json`);
+
+beforeAll(async () => {
+  await Promise.all([g.initGeos(), initEarcut()]);
+});
+
+function replayKernel(calls: readonly Call[]): { kernel: PrintGridKernel; used: () => number } {
+  let next = 0;
+  const answer = (name: string, regions: readonly (readonly Float64Array[])[], units: number | null) => {
+    const call = calls[next++]!;
+    expect([name, units, regions.map((rings) => rings.map((ring) => [...ring]))]).toEqual([call.name, call.units, call.input]);
+    if (call.error) throw new ValueError(call.error[1]);
+    return call.output!.map((region) =>
+      region.map(([shell, holes]) => [Float64Array.from(shell), holes.map((hole) => Float64Array.from(hole))] as [Float64Array, Float64Array[]]));
+  };
+  return {
+    kernel: {
+      projectRegionsToGrid: (regions, units) => answer("project", regions, units),
+      canonicalizeGridRegions: (regions) => answer("canonicalize", regions, null),
+    },
+    used: () => next,
+  };
+}
+
+function analysisOf(c: Case, pool: g.MaybeGeometry[]): VectorAnalysis {
+  const a = c.analysis;
+  const geometry = (index: number) => pool[index]!;
+  const domain = a.svg_coordinate_domain;
+  const matched = a.matched_shapes.map((shape) => ({
+    geometry: geometry(shape.geometry), recipe: shape.recipe, color: [0, 0, 0], draw_order: 0,
+    ...(shape.print_geometry !== undefined ? { print_geometry: geometry(shape.print_geometry) } : {}),
+    ...(shape.svg_print_grid_mm !== undefined ? { svg_print_grid_mm: shape.svg_print_grid_mm } : {}),
+  }) as unknown as MatchedShape);
+  const previewColors = new Map<number | string, number[]>(
+    Object.entries(a.preview_colors).map(([key, value]) => [/^\d+$/.test(key) ? Number(key) : key, value]));
+  return new VectorAnalysis({
+    shape_data: [],
+    clipped_shapes: a.clipped_shapes.map((index) => ({ geometry: geometry(index), color: [0, 0, 0], draw_order: 0 })),
+    matched_shapes: matched,
+    silhouette: a.silhouette === null ? null : geometry(a.silhouette),
+    scale_factor: a.scale_factor,
+    bbox: a.bbox,
+    color_conf: {},
+    slot_names: a.slot_names,
+    num_channels: a.num_channels,
+    num_layers: a.num_layers,
+    preview_colors: previewColors,
+    svg_coordinate_domain: domain === null ? null : new SvgCoordinateDomain({
+      sourceGridSize: domain.source_grid_size as number,
+      sourceMmPerUnit: domain.source_mm_per_unit as number,
+      sourceBbox: domain.source_bbox as g.Bounds,
+      version: domain.version as number,
+      frameOriginMm: domain.frame_origin_mm as [number, number],
+      frameExtentMm: domain.frame_extent_mm as [number, number] | null,
+      sourceViewportBounds: domain.source_viewport_bounds as g.Bounds | null,
+    }),
+  });
+}
+
+/** Replays resolve_structure_plan; inUnits follows VectorStructurePlan.in_units. */
+function replayStructure(c: Case, pool: g.MaybeGeometry[]) {
+  let next = 0;
+  const resolve = (_analysis: VectorAnalysis, outlineWidthMm: number): StructurePlan => {
+    const recorded = c.structure_plans[next++]!;
+    expect(outlineWidthMm).toBe(recorded.outline_width_mm);
+    return {
+      body: pool[recorded.body]!,
+      envelope: pool[recorded.envelope]!,
+      inUnits: (geometry, mmPerUnit) => {
+        if (recorded.mm_per_unit === mmPerUnit) return geometry;
+        const factor = recorded.mm_per_unit / mmPerUnit;
+        return g.scale(geometry, factor, factor, [0, 0]);
+      },
+    };
+  };
+  return { resolve, used: () => next };
+}
+
+function digest(dtype: string, shape: string, data: Float32Array): string {
+  return createHash("sha256").update(`${dtype}|${shape}|`)
+    .update(new Uint8Array(data.buffer, data.byteOffset, data.byteLength)).digest("hex");
+}
+
+const compareRows = (a: ArrayLike<number>, b: ArrayLike<number>): number => {
+  for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return a[i]! - b[i]!;
+  return 0;
+};
+
+function describeMesh(name: string, mesh: Trimesh): Omit<Material, "volume" | "area"> & { volume: number; area: number } {
+  const f32 = Float32Array.from(mesh.vertices, (value) => value + 0);
+  const rows = Array.from({ length: mesh.vertexCount }, (_, i) => f32.subarray(3 * i, 3 * i + 3));
+  const sorted = [...rows].sort(compareRows).filter((row, i, all) => i === 0 || compareRows(row, all[i - 1]!) !== 0);
+  const triangles = Array.from({ length: mesh.faceCount }, (_, face) => {
+    const corners = [0, 1, 2].map((k) => rows[mesh.faces[3 * face + k]!]!);
+    let first = 0;
+    for (let k = 1; k < 3; k += 1) if (compareRows(corners[k]!, corners[first]!) < 0) first = k;
+    return [0, 1, 2].flatMap((k) => [...corners[(first + k) % 3]!]);
+  }).sort(compareRows);
+  const { isWatertight, isWindingConsistent } = ops.checkWatertight(mesh);
+  const bounds = mesh.bounds!;
+  return {
+    name,
+    mesh_name: String(mesh.metadata.name),
+    vertex_count: mesh.vertexCount,
+    face_count: mesh.faceCount,
+    sorted_vertices_f32: digest("<f4", `${sorted.length},3`, Float32Array.from(sorted.flatMap((row) => [...row]))),
+    sorted_triangles_f32: digest("<f4", `${triangles.length},9`, Float32Array.from(triangles.flat())),
+    bounds: [...bounds],
+    watertight: isWatertight,
+    winding: isWindingConsistent,
+    volume: ops.meshVolume(mesh),
+    area: ops.meshArea(mesh),
+    face_color: [...mesh.visual.faceColors.subarray(0, 4)],
+  };
+}
+
+describe.each(fixture.cases)("$name", (c) => {
+  test("build_mesh with the API defaults", async () => {
+    const pool = readPool(readNpz(`${root}${c.name}.npz`), "pool");
+    const analysis = analysisOf(c, pool);
+    const processor = VectorProcessor.fromImgProcessor({} as never, "4-Color (RYBW)");
+    Object.assign(processor, {
+      enable_fridge_magnet: false, fridge_magnets: [], enable_coating: false, coating_height_mm: 0.0,
+      coating_material: null, enable_outline: false, outline_width_mm: 2.0, auto_dynamic_range: false,
+      _merge_backing_into_material: true,
+    });
+    const { kernel, used } = replayKernel(c.calls);
+    const structure = replayStructure(c, pool);
+    let scene;
+    try {
+      scene = await buildMesh(processor, analysis, 1.2, {
+        structureMode: "Double-sided", backingColorId: 0, enableRelief: null, kernel,
+        resolveStructurePlan: structure.resolve,
+      });
+    } catch (error) {
+      expect(c.error).toBeDefined();
+      expect([(error as Error).name, (error as Error).message]).toEqual(c.error);
+      return;
+    }
+    expect(c.error).toBeUndefined();
+    expect(used()).toBe(c.calls.length);
+    expect(structure.used()).toBe(c.structure_plans.length);
+    expect((analysis.coordinate_domain as { toMetadata(): unknown }).toMetadata()).toEqual(c.scene_domain);
+
+    const actual = [...scene.geometry].map(([name, mesh]) => describeMesh(name, mesh));
+    const expected = c.materials!;
+    const exact = (m: Material) => {
+      const { volume: _v, area: _a, ...rest } = m;
+      return { ...rest, bounds: rest.bounds.map((value) => value + 0) };
+    };
+    const pick = (m: Material) => {
+      const { name, mesh_name, vertex_count, face_count, sorted_vertices_f32, sorted_triangles_f32, bounds,
+        watertight, winding, face_color } = m;
+      return exact({ name, mesh_name, vertex_count, face_count, sorted_vertices_f32, sorted_triangles_f32, bounds,
+        watertight, winding, face_color, volume: 0, area: 0 });
+    };
+    expect(actual.map(pick)).toEqual(expected.map(pick));
+    actual.forEach((m, i) => {
+      expect(Math.abs(m.volume - expected[i]!.volume)).toBeLessThanOrEqual(SUM_TOLERANCE * Math.abs(expected[i]!.volume));
+      expect(Math.abs(m.area - expected[i]!.area)).toBeLessThanOrEqual(SUM_TOLERANCE * Math.abs(expected[i]!.area));
+    });
+  });
+});

@@ -5658,6 +5658,16 @@
       ]
      ]
     }
+   ],
+   "structure_plans": [
+    {
+     "outline_width_mm": 0.0,
+     "body": 11,
+     "envelope": 12,
+     "outline": 13,
+     "mm_per_unit": 0.51539607552,
+     "precision_grid": 1.1641532182693481e-10
+    }
    ]
   },
   {
@@ -6491,6 +6501,16 @@
        ]
       ]
      ]
+    }
+   ],
+   "structure_plans": [
+    {
+     "outline_width_mm": 0.0,
+     "body": 9,
+     "envelope": 10,
+     "outline": 11,
+     "mm_per_unit": 1.03079215104,
+     "precision_grid": 5.820766091346741e-11
     }
    ]
   },
@@ -11154,6 +11174,16 @@
       ]
      ]
     }
+   ],
+   "structure_plans": [
+    {
+     "outline_width_mm": 0.0,
+     "body": 11,
+     "envelope": 12,
+     "outline": 13,
+     "mm_per_unit": 2.06158430208,
+     "precision_grid": 2.9103830456733704e-11
+    }
    ]
   },
   {
@@ -11756,6 +11786,16 @@
        ]
       ]
      ]
+    }
+   ],
+   "structure_plans": [
+    {
+     "outline_width_mm": 0.0,
+     "body": 9,
+     "envelope": 10,
+     "outline": 11,
+     "mm_per_unit": 2.06158430208,
+     "precision_grid": 2.9103830456733704e-11
     }
    ]
   },
@@ -13729,6 +13769,16 @@
       ]
      ]
     }
+   ],
+   "structure_plans": [
+    {
+     "outline_width_mm": 0.0,
+     "body": 5,
+     "envelope": 6,
+     "outline": 7,
+     "mm_per_unit": 0.25769803776,
+     "precision_grid": 2.3283064365386963e-10
+    }
    ]
   },
   {
@@ -13996,7 +14046,17 @@
      0.4000000059604645
     ]
    },
-   "calls": []
+   "calls": [],
+   "structure_plans": [
+    {
+     "outline_width_mm": 0.0,
+     "body": 7,
+     "envelope": 8,
+     "outline": 9,
+     "mm_per_unit": 1.0,
+     "precision_grid": 0.0
+    }
+   ]
   }
  ]
 }
